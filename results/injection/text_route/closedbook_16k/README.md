@@ -1,9 +1,9 @@
 # closedbook_16k - text route (`or_text_prefill`)
 
-Status: PARTIAL snapshot (current stage: incorrect)  (2026-12-06 20:12 UTC)
+Status: PARTIAL snapshot (current stage: ablate)  (2026-12-06 20:22 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
-Items: TwoHopFact closed book, 16k token cap rerun; v3 export has 120 items, 480 traces, 1286 interventions.
+Items: TwoHopFact closed book, 16k token cap rerun; v3 export has 120 items, 480 traces, 7792 interventions.
 Run id: `closedbook_16k_or_text_v1`. Raw run dir `.runs/closedbook_16k` is gitignored; shards/ holds the v3 export (gz).
 
 Files: SUMMARY.md/rates.csv/coverage.csv/fig_* (injection scorer), analysis/ (ablation, monitor, incorrect figures), shards/.
