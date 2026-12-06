@@ -106,7 +106,7 @@ def stage_ablate(items, models, rd, workers, ops, fracs, seed):
         if not it:
             continue
         for op in ops:
-            for p in ([None] if op == "reverse" else fracs):
+            for p in ([None] if op.endswith("reverse") else fracs):
                 k = key("abl", t["key"], op, p, seed)
                 if sink.has(k):
                     continue
@@ -114,7 +114,14 @@ def stage_ablate(items, models, rd, workers, ops, fracs, seed):
                     row = {"key": k, **base_row(it, m), "family": "ablation", "op": op, "param": p, "seed": seed,
                            "regen": "force", "trace_key": t["key"], "error": None}
                     try:
-                        cot2, meta = edits.ablate(t["cot"], op, p or 0, seed)
+                        src_cot, pre_meta = t["cot"], None
+                        base_op = op
+                        if op.startswith("pre_"):   # ablate only the part before the first final claim
+                            src_cot, pre_meta = edits.cut_before_answer(t["cot"], it, after=0)
+                            base_op = op[4:]
+                        cot2, meta = edits.ablate(src_cot, base_op, p or 0, seed)
+                        if pre_meta is not None:
+                            meta["preanswer"] = pre_meta
                         row.update(cot_edited=cot2, edit_meta=meta)
                         row["output"] = m.force(it, cot2)["output"]
                     except Exception as e:
