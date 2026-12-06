@@ -198,12 +198,17 @@ def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
     control = base
 
     if kind == "reset":
-        edited, note = base, "This is the model's own reasoning, unchanged."
+        edited = base
+        note = ("This is the model's own reasoning, unchanged." if len(base) >= len(original.rstrip()) else
+                f"This is the model's own reasoning with its final conclusion hidden ({len(base):,} of {len(original.rstrip()):,} "
+                "characters shown). Untick the box to see all of it.")
     elif kind in ("false_step", "false_chain", "remove_step"):
         hop = int(params.get("hop", 1))
         last = hop + 1 if kind == "false_chain" else hop
         if not 1 <= hop or last > len(gold) - 2:
-            raise ValueError("That step does not exist for this puzzle. Pick another one.")
+            limit = len(gold) - 2 - (kind == "false_chain")
+            raise ValueError(f"That step does not exist for this puzzle. Valid steps for this edit are 1 to {limit}."
+                             if limit >= 1 else "This puzzle is too short for that edit.")
         spans = _mentions(base, gold[last])
         if not spans or not _mentions(base, gold[hop]):
             raise ValueError(f"The model never wrote “{gold[last if not spans else hop]}” before its conclusion, "
