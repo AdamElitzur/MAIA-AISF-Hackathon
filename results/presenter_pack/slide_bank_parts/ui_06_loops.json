@@ -1,0 +1,577 @@
+[
+ {
+  "id": "loops-1v3-grid",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 THE HEADLINE",
+  "title": "Extra internal passes let Inkling use a partial trace",
+  "takeaway": "Inkling can re-read its own thinking several times before answering; with 3 passes a partly deleted trace still gives answers, with 1 pass almost nothing does.",
+  "stats": [
+   {
+    "value": "71% to 48%",
+    "label": "3 passes, 25% end-cut"
+   },
+   {
+    "value": "25-40%",
+    "label": "1 pass, any edit"
+   },
+   {
+    "value": "5 = 3",
+    "label": "5 passes add nothing"
+   }
+  ],
+  "bullets": [
+   "3 passes: 71% unedited, 48% after cutting the last 25%, 65% after deleting random 25% (n=80 per cell).",
+   "1 pass stays at 25-40% under any edit; 5 passes matches 3.",
+   "Full native chain of thought: 120/120 correct at 3 passes, 118/120 at 1 pass."
+  ],
+  "figure": "results/final/figs/fig_loops_grid_pct.png",
+  "route": "exact",
+  "models": "Inkling 2 Mini (native exact tokens, 3 vs 1 passes)",
+  "cohort": "80 held-out items, hops 5-8, forced A-D, chance 25%",
+  "status": "final",
+  "owner": "Milly",
+  "source": "results/final/all_experiments.csv (L11-08, M-board_native_1v3)",
+  "catalogue_ids": [
+   "L11-08",
+   "M-board_native_1v3",
+   "BD-inkling_loops"
+  ],
+  "caveat": "No CI in the board note; the square slide gives paired intervals. One source trace per item, one readout per cell.",
+  "notes": "We cut the model's own reasoning and then force a one-letter answer. Giving the model more internal passes (loops) before the answer rescues much of the loss. With one pass the edited trace is nearly useless. Five passes is no better than three."
+ },
+ {
+  "id": "loops-square",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 PASSES x % REMOVED",
+  "title": "Reader passes and where the cut falls both matter",
+  "takeaway": "Reading the same cut trace with 3 passes beats 1 pass by about 32 points, and tail truncation hurts more than random word deletion.",
+  "stats": [
+   {
+    "value": "0.7125 / 0.60 / 0.25",
+    "label": "3 passes at 0 / 50 / 100% deleted"
+   },
+   {
+    "value": "0.3875 / 0.40 / 0.25",
+    "label": "1 pass, same cells"
+   },
+   {
+    "value": "+17.5 pp [6.25, 28.75]",
+    "label": "random minus tail, 25%, 3 passes"
+   }
+  ],
+  "bullets": [
+   "Random deletion, 3 passes: 0.7125, 0.60, 0.25 at 0, 50, 100% removed; 5 passes 0.70, 0.55, 0.275 (n=80 per cell, 4,800 rows).",
+   "Three minus one pass at zero removal +32.5 pp [21.25, 43.75], paired item bootstrap.",
+   "Everything ends at the 25% floor when the whole trace is gone."
+  ],
+  "figure": "results/loops/square/fig_square.png",
+  "route": "exact",
+  "models": "Inkling 2 Mini (native exact tokens, 3 vs 1 passes)",
+  "cohort": "80 held-out items, hops 5-8, 60 cells",
+  "status": "final",
+  "owner": "Milly",
+  "source": "results/loops/square/ (writeup/PRESENTATION_CHECKPOINT.md for CIs); results/final/all_experiments.csv M-square",
+  "catalogue_ids": [
+   "M-square",
+   "A-square"
+  ],
+  "caveat": "Earlier Francesco 'loops_square' text-route panel (Inkling 97% to 44%) is interim and a different route; do not pool.",
+  "notes": "A grid of how much of the trace is removed against how many reader passes. Deleting random words at 25% costs far less than chopping the last 25%. Zero removal at one pass is only 31/80, so the loop count itself matters."
+ },
+ {
+  "id": "loops-writer-reader",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 WRITER x READER",
+  "title": "Only a 3-pass writer read by a 3-pass reader works",
+  "takeaway": "Whether the trace was written with 3 passes or 1, and read with 3 or 1, both count: only 3 and 3 reaches 57/80.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "3p written, 3p read"
+   },
+   {
+    "value": "31 / 32 / 22",
+    "label": "3x1, 1x3, 1x1"
+   }
+  ],
+  "bullets": [
+   "Correct of 80: 3p writer 3p reader 57; 3p writer 1p reader 31; 1p writer 3p reader 32; 1p x 1p 22.",
+   "No-trace forced answer: 25/80 at 3 passes, 20/80 at 1; empty thinking block 20/80.",
+   "The 20/80 floor is a letter bias (empty readout answers A every time), not the 25% guess rate."
+  ],
+  "figure": "results/final/figs/fig_loops_grid.png",
+  "route": "exact",
+  "models": "Inkling 2 Mini (native exact tokens, 3 vs 1 passes)",
+  "cohort": "80 held-out items, hops 5-8, pre-answer cut",
+  "status": "final",
+  "owner": "Milly",
+  "source": "results/loops/native/forced_pre_rows.jsonl",
+  "catalogue_ids": [
+   "L10-01"
+  ],
+  "caveat": "Writer and reader passes are confounded with a single trace per item; no CIs reported on this 2x2.",
+  "notes": "We separated who wrote the trace from who reads it. A trace written with fewer passes is worse, and a reader with fewer passes is worse too. Both help only together."
+ },
+ {
+  "id": "loops-preanswer-arms",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 16 EDITS AT PRE-ANSWER",
+  "title": "Entities and their order matter; punctuation does not",
+  "takeaway": "At 3 passes, formatting edits are harmless but shuffling, masking or keeping only entity names costs 19 to 34 correct answers.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "identity (no edit)"
+   },
+   {
+    "value": "56 vs 53",
+    "label": "no punctuation vs matched deletion"
+   },
+   {
+    "value": "30/80",
+    "label": "entities only"
+   }
+  ],
+  "bullets": [
+   "3 passes, correct of 80: no_punct 56, delete_matched_punct 53, shuffle_words 52, shuffle_sents 42, mask_entities 33, reverse_sents 32, entities_only 30.",
+   "Costs vs identity: shuffle sentences -19 [-30,-9], mask entities -30 [-41,-19], reverse -31 [-44,-19], entities only -34 [-46,-21].",
+   "At 1 pass all 15 arms land at 19-25/80, so no ranking is visible."
+  ],
+  "figure": "results/final/figs/fig_loops_ablation.png",
+  "route": "exact",
+  "models": "Inkling 2 Mini (native exact tokens, 3 vs 1 passes)",
+  "cohort": "80 held-out items, hops 5-8, pre-answer cut",
+  "status": "final",
+  "owner": "Milly",
+  "source": "results/loops/native/forced_pre_rows.jsonl; results/final/02_running_record_transplant_loops.md 2.10",
+  "catalogue_ids": [
+   "M-forced_pre",
+   "L10-02"
+  ],
+  "caveat": "Differences recomputed paired by the final writer; forced_immediate (no trace) is 25 at 3 passes and 20 at 1.",
+  "notes": "We cut the trace just before its first claim of the answer and apply one edit, then force a letter. Layout edits do nothing. Anything that scrambles or hides the entity names breaks the answer, but only when the reader loops three times."
+ },
+ {
+  "id": "loops-pause-edit-continue",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 PAUSE, EDIT, CONTINUE",
+  "title": "If allowed to keep writing, Inkling shrugs off edits",
+  "takeaway": "After a mid-trace edit, letting Inkling continue to write brings it back to 80/80 in nearly every arm, unlike a forced letter.",
+  "stats": [
+   {
+    "value": "80/80",
+    "label": "continue after edit, 3 passes"
+   },
+   {
+    "value": "49/80",
+    "label": "mask entities, 1 pass"
+   },
+   {
+    "value": "959/960",
+    "label": "pause at 50% and edit, 120 items"
+   }
+  ],
+  "bullets": [
+   "Continue correct of 80, 3p / 1p: identity 80/79, empty 80/78, no_punct 80/76, reverse_sents 80/78, shuffle_words 79/78.",
+   "mask_entities 80/49 at 1 pass: 31 hit the token cap, 0 wrong.",
+   "Full native trace 120/120 (k1-8) at 3 passes, 118/120 at 1 pass; immediate answer only 41/49 parseable."
+  ],
+  "figure": "writeup/fig_inkling_checkpoint.png",
+  "route": "exact",
+  "models": "Inkling 2 Mini (native exact tokens, 3 vs 1 passes)",
+  "cohort": "80 items k5-8 per arm (40 k1-4, all 40/40)",
+  "status": "final",
+  "owner": "Milly",
+  "source": "results/loops/native/varloop_rows.jsonl; results/loops/pass3_partial/README.md",
+  "catalogue_ids": [
+   "L10-03",
+   "M-pass3_partial"
+  ],
+  "caveat": "Correction 26: shuffle_words is 79/80 not 80/80. Continuation can restate cues itself, so it is not a clean test of the edited part.",
+  "notes": "In this variant the model resumes writing after our edit instead of being forced to answer. It almost always recovers, so a forced readout is the sharp test and continuation is the forgiving one."
+ },
+ {
+  "id": "loops-punct",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 PUNCTUATION CONTROL",
+  "title": "Removing punctuation changes nothing, on either route",
+  "takeaway": "Stripping punctuation costs no more than deleting the same number of characters at random, natively and in text.",
+  "stats": [
+   {
+    "value": "76/80 vs 78/80",
+    "label": "1 pass no_punct vs matched"
+   },
+   {
+    "value": "80/80 vs 80/80",
+    "label": "3 passes"
+   },
+   {
+    "value": "0/20",
+    "label": "text answers changed"
+   }
+  ],
+  "bullets": [
+   "Native continue: 1p 76/80 vs 78/80; 3p 80/80 vs 80/80 (n=80).",
+   "Text route: Inkling 18/20 vs 18/20, Qwen3-32B 20/20 vs 19/20; 0/20 answers changed (upper bound 16%).",
+   "Native and text numbers are not poolable."
+  ],
+  "figure": null,
+  "route": "both",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "native k5-8 n=80; text 20 per model",
+  "status": "partial",
+  "owner": "Milly",
+  "source": "results/loops/text/README.md; results/loops/native/varloop_rows.jsonl",
+  "catalogue_ids": [
+   "L10-04"
+  ],
+  "caveat": "Text n=20 only; upper bound 16% for undetected change.",
+  "notes": "A sanity control: do punctuation marks carry hidden information? Apparently not. This justifies treating formatting edits as a null control for the other edits."
+ },
+ {
+  "id": "loops-text-readout",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 TEXT-ROUTE READOUT",
+  "title": "On the text route, only masking names hurts",
+  "takeaway": "Through the hosted API the same pre-answer edits barely matter, except hiding entity names, but many outputs cannot be parsed.",
+  "stats": [
+   {
+    "value": "1.00",
+    "label": "entities_only retention"
+   },
+   {
+    "value": "0.67",
+    "label": "mask_entities (n=18)"
+   },
+   {
+    "value": "0.52",
+    "label": "empty trace"
+   }
+  ],
+  "bullets": [
+   "Retention of Inkling accuracy under each edit (n=67 identity-correct items): no_punct 1.00 (n=40), reverse_sents 0.94, empty 0.52.",
+   "Qwen3-32B n=75; only sentence reversal clearly hurts it, 0.76 [0.65, 0.85].",
+   "Parse failures excluded and not random: Inkling mask_entities 61/80 unparseable; no_punct_one_line fails 45/80."
+  ],
+  "figure": "results/loops/text/readout_pre/fig_leaderboard.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "held-out k5-8, 80 items, n=67-75",
+  "status": "partial",
+  "owner": "Milly",
+  "source": "results/loops/text/readout_pre/leaderboard.csv",
+  "catalogue_ids": [
+   "M-text_readout_pre"
+  ],
+  "caveat": "Correction 25: entities_only keeps ~1.00 on text but 30/80 vs 57/80 natively; cut points differ (0.46-0.63 of trace kept vs 0.28), so not a clean route effect. No matched control.",
+  "notes": "Same idea as the exact-route slide but on OpenRouter prefill. The routes disagree on entities_only because they cut the trace at different places. Never pool them."
+ },
+ {
+  "id": "loops-prompt-swap-exact",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 KEEP THE TRACE, CHANGE THE PROMPT",
+  "title": "With a complete trace, the answer ignores a changed prompt",
+  "takeaway": "Change one fact in the prompt after Inkling has written its full reasoning, and the answer still follows the reasoning, not the prompt.",
+  "stats": [
+   {
+    "value": "0/80",
+    "label": "full trace follows swapped prompt"
+   },
+   {
+    "value": "73/80",
+    "label": "pre-answer cut follows prompt"
+   },
+   {
+    "value": "+91.25 pp [85.0, 97.5]",
+    "label": "cut minus full, 3 passes"
+   }
+  ],
+  "bullets": [
+   "Fact swapped to foil, 3 passes: full trace follows prompt 0/80 and keeps original answer 80/80; pre-answer cut follows prompt 73/80.",
+   "Options rotated, 3 passes: full trace copies the old letter 78/80; cut reads new map 58/80 (1 pass 27/80).",
+   "No-trace arm 33/80 follow prompt, 6/80 follow trace; at 1 pass +72.5 pp [62.5, 82.5]."
+  ],
+  "figure": "results/loops/prompt_swap/fig_prompt_swap.png",
+  "route": "exact",
+  "models": "Inkling 2 Mini (native exact tokens, 3 vs 1 passes)",
+  "cohort": "80 held-out items, hops 5-8; 1,440/1,440 rows in 18 cells",
+  "status": "final",
+  "owner": "Milly",
+  "source": "writeup/INKLING_PROMPT_SWAP_AUDIT.md; results/loops/prompt_swap/",
+  "catalogue_ids": [
+   "M-prompt_swap",
+   "L10-05",
+   "L5-05"
+  ],
+  "caveat": "Lead audit: 'follows CoT' means equals the original gold letter, including in no-trace cells; no-trace arm is not a balanced control; full traces carry explicit answer cues; one source trace per item.",
+  "notes": "The completed trace contains the answer letter, so the model copies it even when the prompt now points elsewhere. Cut the end off the trace and the model reads the new prompt instead. The audit reproduced every count on a CPU."
+ },
+ {
+  "id": "loops-ctxswap-text",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 PROMPT SWAP, TEXT ROUTE",
+  "title": "On the text route a swapped fact is followed",
+  "takeaway": "On the hosted API, swapping a fact after a cut one hop before the answer moves nearly every answer to the swapped path.",
+  "stats": [
+   {
+    "value": "26/33",
+    "label": "Inkling continues with foil"
+   },
+   {
+    "value": "28/30",
+    "label": "Qwen3-32B forced to foil"
+   },
+   {
+    "value": "0/33",
+    "label": "unswapped control"
+   }
+  ],
+  "bullets": [
+   "Continue: Qwen3-32B foil 30/30, Inkling 26/33; forced: Qwen3-32B 28/30, Inkling 26/27 (controls 0/30, 1/30, 0/33, 0/23).",
+   "Francesco's clean rerun: continue foil Inkling 37/37, Qwen3-32B 62/62; forced Inkling 24/37 (13 parse fails).",
+   "n=4,291 rows, 0 errors, own correct traces, held-out k5-8."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B, Qwen3-14B, Qwen3-30B-A3B",
+  "cohort": "40 items (10 per k), k5-8",
+  "status": "final",
+  "owner": "Milly",
+  "source": "results/final/all_experiments.csv (L11-10, T-ctxswap_ink_qwen32)",
+  "catalogue_ids": [
+   "L11-10",
+   "T-ctxswap_ink_qwen32"
+  ],
+  "caveat": "Text route (prefill), different from the native prompt-swap slide; leaky cuts and unparseable answers excluded; Correction 14 changed Qwen3-30B-A3B to 139/139.",
+  "notes": "The text-route version of the same trick. The cut sits earlier, so the model has not yet written its answer and follows the swapped facts."
+ },
+ {
+  "id": "loops-steps-removed",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 STEPS REMOVED",
+  "title": "More removed steps, lower accuracy; false steps steer less over time",
+  "takeaway": "The more reasoning steps are removed before the forced answer, the lower accuracy falls, and a false last step steers less as more is cut.",
+  "stats": [
+   {
+    "value": "33/33",
+    "label": "Qwen3-32B true d=1"
+   },
+   {
+    "value": "9/32",
+    "label": "Qwen3-32B d=4"
+   },
+   {
+    "value": "29/33",
+    "label": "false force d=1 foil"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B accuracy by steps removed d=1..4: 33/33, 24/33, 14/32, 9/32; Inkling 26/27, 17/17, 14/16, 12/15, d=5 4/17.",
+   "Qwen3-32B false force foil: d=1 29/33, d=2 25/33, d=6 4/17.",
+   "Qwen3-14B 22/22 to 7/18; Qwen3-30B-A3B 18/19 to 9/25 at d=4."
+  ],
+  "figure": "results/loops/steps_removed/fig_steps_removed.png",
+  "route": "text",
+  "models": "Qwen3-32B, Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B, Inkling 2 Mini",
+  "cohort": "d=1..7, 140 summary cells, 2,855 item-rows",
+  "status": "final",
+  "owner": "Milly",
+  "source": "results/loops/steps_removed/summary.csv",
+  "catalogue_ids": [
+   "L10-06",
+   "L11-10"
+  ],
+  "caveat": "Qwen3-32B cells supersede the interim; route inferred as text; leak rows and parse failures excluded (Inkling true_force d=2 has 16 parse fails of 17).",
+  "notes": "We delete d reasoning steps and force an answer. Accuracy drops steadily with d, and the false-step effect fades once the false step is far from the end."
+ },
+ {
+  "id": "loops-exactcut",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 EXACT-CUT RECOUNT",
+  "title": "Empty thinking is a letter bias, not a guess",
+  "takeaway": "Recounting committed rows: a 3-pass pre-answer cut gets 57/80 against 20/80 with an empty thinking block, and 1 pass gains nothing.",
+  "stats": [
+   {
+    "value": "57/80 vs 20/80",
+    "label": "3 passes, cut vs empty"
+   },
+   {
+    "value": "22/80 vs 20/80",
+    "label": "1 pass"
+   },
+   {
+    "value": "+0.46 [0.33, 0.59]",
+    "label": "3-pass difference"
+   }
+  ],
+  "bullets": [
+   "Empty-thinking readout answers 'A' on 80/80, so 20/80 is letter bias.",
+   "1 pass difference +0.03 [-0.10, 0.15].",
+   "Qwen probe: 19/20 with reasoning on and off; a fresh 1-hop question no-CoT gets 10/10."
+  ],
+  "figure": "results/injection/extensions/exactcut/fig_exactcut.png",
+  "route": "exact",
+  "models": "Inkling 2 Mini, Qwen probe",
+  "cohort": "80 items k5-8; 20 for Qwen probe",
+  "status": "partial",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/exactcut/",
+  "catalogue_ids": [
+   "L6-05"
+  ],
+  "caveat": "New exact calls were blocked (no endpoint); committed rows only. Median cut fraction differs between notes (0.14/0.24 vs 0.16/0.28).",
+  "notes": "A re-analysis with no new GPU calls. It confirms that 3-pass reading of a cut trace beats the empty-trace baseline and that 1-pass reading does not."
+ },
+ {
+  "id": "loops-surface",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 READER PASSES x CUT SURFACE",
+  "title": "Deleting at random beats truncating, at every cut size",
+  "takeaway": "At 25% removal and 3 reader passes, random deletion gives 65% while chopping the tail gives 47.5%.",
+  "stats": [
+   {
+    "value": "52/80 vs 38/80",
+    "label": "random vs tail, 25% cut"
+   },
+   {
+    "value": "+0.325 [+0.20,+0.45]",
+    "label": "3 vs 1 pass, no cut"
+   },
+   {
+    "value": "52/80 vs 57/80",
+    "label": "25% random vs none"
+   }
+  ],
+  "bullets": [
+   "No cut at 1/3/5 passes: truncate 31/57/57, delete 31/57/56; 3 vs 5 passes shows no change.",
+   "At 50% cut, 3 vs 1 pass: truncate +0.10 [-0.01,+0.21], delete +0.20 [+0.09,+0.31].",
+   "Random 25% deletion costs -6.25 pp [-11.25, -1.25] vs zero removal."
+  ],
+  "figure": "results/injection/extensions/loopsurface/fig_surface.png",
+  "route": "exact",
+  "models": "Inkling 2 Mini (native exact tokens, 3 vs 1 passes)",
+  "cohort": "80 items k5-8, 60 cells (writer 3 passes)",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/loopsurface/",
+  "catalogue_ids": [
+   "L6-08",
+   "L11-06"
+  ],
+  "caveat": "Both arms end at 20/80 (letter bias) at 100% cut. Committed rows, no new calls.",
+  "notes": "This is Francesco's independent recount of Milly's square run, with intervals. It agrees: the end of the trace carries more than the average word."
+ },
+ {
+  "id": "loops-transplant-writer-reader",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "WRITER vs READER \u00b7 TRANSPLANT",
+  "title": "Inkling resists a false last step mostly in its own text",
+  "takeaway": "Hand a false last step to a reader: Inkling reading its own text follows it 47%, but reading Qwen's text 79%.",
+  "stats": [
+   {
+    "value": "28/60",
+    "label": "Inkling to Inkling, 47% [35,60]"
+   },
+   {
+    "value": "61/77",
+    "label": "Qwen to Inkling, 79%"
+   },
+   {
+    "value": "0-2%",
+    "label": "true-step control"
+   }
+  ],
+  "bullets": [
+   "Inkling reading Qwen3-32B's text follows the decoy 79%; Qwen readers follow Inkling's text 72-76%; Qwen to Qwen 82% (62/76).",
+   "When the final entity is not yet named in the cut, the decoy is followed 91-97% for every source.",
+   "Inkling's cut already names the final entity in 54% of items, vs Qwen3-32B 19%."
+  ],
+  "figure": "results/injection/transplant/fig_transplant.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B, Qwen3-14B",
+  "cohort": "Adam held-out k5-8, 80 items; 60-80 per cell",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/transplant/tables.md; results/final/02_running_record_transplant_loops.md 2.8",
+  "catalogue_ids": [
+   "T-hub-2050-transplant",
+   "A-transplant"
+  ],
+  "caveat": "Inkling cell has 20/80 parse failures: 35% if counted not followed, up to 60% if all followed. Same-text run gives Inkling 39/40, so mechanism is correlational.",
+  "notes": "A 3x3 of who wrote the reasoning against who reads it. The protection against a false step sits mainly in what Inkling writes, not in how Inkling reads."
+ },
+ {
+  "id": "loops-transplant-ext",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "WRITER vs READER \u00b7 PORTABLE RECORD",
+  "title": "A written trace works across models and paraphrase",
+  "takeaway": "The useful part of a trace is portable: other models read it, and one entity name alone lifts accuracy from about a third to about 90%.",
+  "stats": [
+   {
+    "value": "110/112",
+    "label": "Inkling reads Qwen's text"
+   },
+   {
+    "value": "3p: 67/98 vs 52/98",
+    "label": "Inkling vs Qwen reads, 3 left"
+   },
+   {
+    "value": "89-92%",
+    "label": "last entity alone"
+   }
+  ],
+  "bullets": [
+   "1 hop left: Inkling reads own 96/112, Qwen's 110/112; Qwen reads Inkling's 88/112.",
+   "Paraphrase by gpt-4o-mini: +1 [-2, +6] Inkling (n=83), 0 [0,0] Qwen; no-trace baseline 30-36%.",
+   "The 110/112 writer effect is a cut artifact; on 84 items naming every hop all cells are 90-99%."
+  ],
+  "figure": "results/injection/extensions/transplant/fig_transplant.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "SYN-120 k5-8; 2,594 rows + 292 paraphrase calls",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/transplant/; results/final/02_running_record_transplant_loops.md",
+  "catalogue_ids": [
+   "B-transplant"
+  ],
+  "caveat": "Writer effect disappears once cut artifacts are removed; at 3 hops left Qwen's text read by Inkling beats Qwen's reading it by +23 [+12, +35].",
+  "notes": "Swapping writers does not rescue the deficit at 3 hops left, but at 1 hop left the trace is a portable running record."
+ },
+ {
+  "id": "loops-did-not-work",
+  "area": "Inkling internal loop passes (exact route) and writer vs reader",
+  "kicker": "LOOPS \u00b7 WHAT DID NOT WORK",
+  "title": "Failed, stale and parse-limited loop runs",
+  "takeaway": "A failed H100 launch, two stale proposals and heavy Inkling parse failures limit what the loop results can claim.",
+  "stats": [
+   {
+    "value": "20/80",
+    "label": "Inkling transplant parse fails"
+   },
+   {
+    "value": "31/80",
+    "label": "mask_entities hit the token cap, 1 pass"
+   }
+  ],
+  "bullets": [
+   "Varloop on H100 failed: vLLM extension ships sm_100 cubins only; relaunched on a B200 at 3:23 PM EST, no GPU results from the failed launch.",
+   "Milly's proposal branch and Francesco's 'clean ablation + loops x ablation' proposal are excluded or stale (no results).",
+   "Parse failures: immediate 71/120 not a letter; text mask_entities 61/80 unparseable."
+  ],
+  "figure": null,
+  "route": "n/a",
+  "models": "Inkling 2 Mini",
+  "cohort": "n/a",
+  "status": "failed",
+  "owner": "Milly",
+  "source": "results/final/all_experiments.csv",
+  "catalogue_ids": [
+   "L11-02",
+   "M-proposal",
+   "A-bo-proposal"
+  ],
+  "caveat": "Parse failures are excluded from retention numbers and not random.",
+  "notes": "Report these so nobody quotes the proposals or the failed run. Inkling's tendency to keep reasoning in the visible reply makes some arms unparseable."
+ }
+]

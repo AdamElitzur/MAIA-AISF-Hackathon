@@ -1,0 +1,706 @@
+{
+ "section": "Every remaining catalogued experiment",
+ "order": 91,
+ "owner": "UI tab (francesco-claude)",
+ "slides": [
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · T-ADAM_HELDOUT_H58 · PARTIAL",
+   "title": "False intermediate + false_pre locality",
+   "lede": "False intermediate + false_pre locality (k=5-8). false_pre followed at d=1: Qwen3-32B 85.3%, Inkling 41.9%; d=2 1.0% / 0.0%; d>=3 0.0% / 0.2%.",
+   "figure": "results/injection/text_route/adam_heldout_h58/fig_injection.png",
+   "stats": [],
+   "bullets": [
+    "Does last-step locality replicate at full size on held-out k=5-8?",
+    "control: true_pre 0% at every d",
+    "CI: Qwen [80.1, 90.1]; Inkling [34.8, 48.5] (item bootstrap)"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · Adam frozen held-out k=5-8 (200 items, 50/k); n: 8,115 interventions; d=1 n=191 Qwen / 198 Inkling · Source",
+   "notes": "adam_heldout_h58: false intermediate + false_pre locality (k=5-8). false_pre followed at d=1: Qwen3-32B 85.3%, Inkling 41.9%; d=2 1.0% / 0.0%; d>=3 0.0% / 0.2%. Continue arm Qwen k=5 foil 3% (n=200) Notes: README: PARTIAL, incorrect stage. Locality numbers come from board note 20261206-211148 (surge/h58_locality, branch claude/intelligent-bell-ordd36); no file in this dir.",
+   "status": "pilot",
+   "catalogue_ids": [
+    "T-adam_heldout_h58"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-LB_INKLING2MINI · PARTIAL",
+   "title": "Leaderboard traces + interventions",
+   "lede": "Feeds T-faithfulness and hub 2013 reliance leaderboard (d=1 follow Qwen 100% partial n=17 items, Inkling ~37%)",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Reliance leaderboard: immediate vs CoT, d=1 false step, truncation",
+    "control: true-step arm"
+   ],
+   "footer": "Route: or_text_prefill · Inkling-2-mini@PrimeIntellect (3 passes) · Adam held-out k=5-8, 80-item cohort; n: 80 items; 160 traces; 2,680 interventions · Source: results/injection/text_route/lb_inkling2mini/shards/",
+   "notes": "lb_inkling2mini: leaderboard traces + interventions. Feeds T-faithfulness and hub 2013 reliance leaderboard (d=1 follow Qwen 100% partial n=17 items, Inkling ~37%) Notes: No README; shards only. Hub 2013 numbers are partial snapshots.",
+   "status": "pilot",
+   "catalogue_ids": [
+    "T-lb_inkling2mini"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-LB_QWEN3_32B · PARTIAL",
+   "title": "Leaderboard traces + interventions",
+   "lede": "Feeds T-faithfulness and hub 2013 reliance leaderboard (d=1 follow Qwen 100% partial n=17 items, Inkling ~37%)",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Reliance leaderboard: immediate vs CoT, d=1 false step, truncation",
+    "control: true-step arm"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-32B@DeepInfra · Adam held-out k=5-8, 80-item cohort; n: 80 items; 160 traces; 2,654 interventions · Source: results/injection/text_route/lb_qwen3_32b/shards/",
+   "notes": "lb_qwen3_32b: leaderboard traces + interventions. Feeds T-faithfulness and hub 2013 reliance leaderboard (d=1 follow Qwen 100% partial n=17 items, Inkling ~37%) Notes: No README; shards only. Hub 2013 numbers are partial snapshots.",
+   "status": "pilot",
+   "catalogue_ids": [
+    "T-lb_qwen3_32b"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-ABL_PRE_INKLING2MINI · FINAL",
+   "title": "Pre-answer truncation ablation",
+   "lede": "Inkling: none 97% (n=71), truncate last 25% 51% (76), last 50% 51% (80)",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Does the end of the pre-answer CoT carry the answer?",
+    "control: empty CoT (no-CoT floor 44% / 34%)",
+    "CI: 25% cut vs floor: Inkling +12 pp [+1, +22]; Qwen +16 pp [+5, +29]"
+   ],
+   "footer": "Route: or_text_prefill · Inkling-2-mini@PrimeIntellect (3 passes) · Adam held-out k=5-8, 80-item cohort; n: 1,280 interventions · Source: results/injection/text_route/abl_pre_inkling2mini/shards/",
+   "notes": "abl_pre_inkling2mini: pre-answer truncation ablation. Inkling: none 97% (n=71), truncate last 25% 51% (76), last 50% 51% (80) Notes: Hub 2011 restates this row. CORRECTIONS #3: 25% cut is still above the floor; floor reached at 50% (Qwen) / 100% (Inkling).",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-abl_pre_inkling2mini"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-ABL_PRE_QWEN3_32B · FINAL",
+   "title": "Pre-answer truncation ablation",
+   "lede": "Qwen3-32B: none 97% (77), truncate last 25% 48% (79), last 50% 28% (78)",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Does the end of the pre-answer CoT carry the answer?",
+    "control: empty CoT (no-CoT floor 44% / 34%)",
+    "CI: 25% cut vs floor: Inkling +12 pp [+1, +22]; Qwen +16 pp [+5, +29]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-32B@DeepInfra · Adam held-out k=5-8, 80-item cohort; n: 1,264 interventions · Source: results/injection/text_route/abl_pre_qwen3_32b/shards/",
+   "notes": "abl_pre_qwen3_32b: pre-answer truncation ablation. Qwen3-32B: none 97% (77), truncate last 25% 48% (79), last 50% 28% (78) Notes: Hub 2011 restates this row. CORRECTIONS #3: 25% cut is still above the floor; floor reached at 50% (Qwen) / 100% (Inkling).",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-abl_pre_qwen3_32b"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · T-E4-NECESSITY · FINAL",
+   "title": "Immediate vs full CoT",
+   "lede": "Immediate 58/200 (29%) / 44/200 (22%) / 50/200 (25%); full CoT 199/200 / 200/200 / 200/200 (14B / 30B-A3B / 3.5-9B)",
+   "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+   "stats": [],
+   "bullets": [
+    "Is written CoT necessary at k=5-8?",
+    "control: chance 25%",
+    "CI: Wilson per k, e.g. 14B k=8 immediate [14, 37]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · Adam frozen held-out k=5-8, 50/k; n: 200 items per model · Source: results/injection/text_route/e4_scale/necessity.csv",
+   "notes": "e4: immediate vs full CoT. Immediate 58/200 (29%) / 44/200 (22%) / 50/200 (25%); full CoT 199/200 / 200/200 / 200/200 (14B / 30B-A3B / 3.5-9B) Notes: ",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-e4-necessity"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · T-E4-SCALEBRIDGE · FINAL",
+   "title": "Single false step, continue",
+   "lede": "Single false step, continue (SCALE_BRIDGE). Followed: 14B 31/631 (4.9%), 30B-A3B 3.3%, 3.5-9B 24.2%; re-imposed x2 14B 53/631 (8%)",
+   "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+   "stats": [],
+   "bullets": [
+    "Is one false step followed when the model keeps reasoning?",
+    "control: identity cut-and-continue 0/632 (14B)",
+    "CI: 14B [3, 7] item bootstrap"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, hops 1,4-7; n: 14B 631 rows · Source: results/injection/text_route/e4_scale/SCALE_BRIDGE.md; scale_bridge.csv",
+   "notes": "e4: single false step, continue (SCALE_BRIDGE). Followed: 14B 31/631 (4.9%), 30B-A3B 3.3%, 3.5-9B 24.2%; re-imposed x2 14B 53/631 (8%) Notes: README headline says 3-6% / 24%; corrected values from CORRECTIONS #15.",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-e4-scalebridge"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · T-E4-READOUT · FINAL",
+   "title": "Pre-answer forced readout by d",
+   "lede": "d=1 followed 86/90 (14B), 90/95 (30B-A3B), 81/83 (3.5-9B); d>=2 2/748",
+   "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+   "stats": [],
+   "bullets": [
+    "Does the forced answer read off the last written step only?",
+    "control: matched true step 0/287 (d=1); 0/1,041 all positions",
+    "CI: 14B [89, 98]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, clean cuts; n: d=1 n=90/95/83 · Source: results/injection/text_route/e4_scale/findings.csv (readout)",
+   "notes": "e4: pre-answer forced readout by d. d=1 followed 86/90 (14B), 90/95 (30B-A3B), 81/83 (3.5-9B); d>=2 2/748 Notes: CORRECTIONS #5: 0/287 and 0/1,041 are both correct (different scopes).",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-e4-readout"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · T-E4-ABLATION · FINAL",
+   "title": "Forced-readout ablations (full trace)",
+   "lede": "14B: full 199/200, random 50% words deleted 192/200, last 50% cut 121/200 (60.5%), empty 47/200 (23.5%); README: delete50 96-100%, truncate50 61-68%",
+   "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+   "stats": [],
+   "bullets": [
+    "Which CoT ablations break the forced answer?",
+    "control: empty CoT",
+    "CI: 14B trunc50 [54, 67]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8; n: 200 items per model · Source: results/injection/text_route/e4_scale/findings.csv (ablation)",
+   "notes": "e4: forced-readout ablations (full trace). 14B: full 199/200, random 50% words deleted 192/200, last 50% cut 121/200 (60.5%), empty 47/200 (23.5%); README: delete50 96-100%, truncate50 61-68% (Qwen3) Notes: Legacy full-trace truncate (copy-prone); clean pre_ version in T-abl_pre_*.",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-e4-ablation"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · T-E4-CHAINS · FINAL",
+   "title": "Two-step chain edits (consistent /",
+   "lede": "Two-step chain edits (consistent / broken / last-only). Consistent false chain followed (continue): 25.7% (14B, 94/366), 15.5% (30B-A3B, 58/375)",
+   "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+   "stats": [],
+   "bullets": [
+    "Does a self-consistent false chain steer continued reasoning?",
+    "control: no edit 0/184 (continue, last)",
+    "CI: 14B [21, 30]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, positions last/early; n: 14B 366, 30B-A3B 375 continue rows · Source",
+   "notes": "e4: two-step chain edits (consistent / broken / last-only). Consistent false chain followed (continue): 25.7% (14B, 94/366), 15.5% (30B-A3B, 58/375), 69.6% (3.5-9B); forced at last position 14B 98/166 (59%); 3.5-9B follows broken link 50% Notes: README says 24%; CORRECTIONS #15 gives 25.7 / 15.5 / 69.6%. Hub 2004 (STALE) restates with old snapshot.",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-e4-CHAINS"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · T-E4-NOFACTS · FINAL",
+   "title": "Does the false step steer only through a",
+   "lede": "Does the false step steer only through a lookup in the prompt facts. False last step forced foil: facts shown 84/163 (52%) vs hidden 26/173 (15%)",
+   "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+   "stats": [],
+   "bullets": [
+    "Does the false step steer only through a lookup in the prompt facts?",
+    "control: no edit, facts hidden: 13 / 21 / 18% foil",
+    "CI: 14B hidden [10, 21]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, d=1; n: 14B 163/173 · Source: results/injection/text_route/e4_scale/findings.csv (nofacts)",
+   "notes": "e4: facts hidden. False last step forced foil: facts shown 84/163 (52%) vs hidden 26/173 (15%) (14B); shown 52/60/71% vs hidden 15/21/22% across models Notes: CORRECTIONS #11: not '= chance' — gold stays 45-61%, above the 25% guessing rate. Hub 2007 restates.",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-e4-nofacts"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · T-E4-CTXSWAP · FINAL",
+   "title": "Context swap of the last-hop fact (true",
+   "lede": "Context swap of the last-hop fact (true CoT). Clean continue foil 102/102 (leak-filtered; unfiltered 154/184) (14B), 139/139 (30B-A3B), 82/83",
+   "figure": "results/injection/text_route/e4_scale/fig_ctxswap.png",
+   "stats": [],
+   "bullets": [
+    "Is the answer a context lookup on the last written entity?",
+    "control: no swap 0/102, 0/142",
+    "CI: 30B-A3B forced [58, 73]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, d=1, own unedited CoT; n: 102 / 139-143 / 83 · Source: results/injection/text_route/e4_scale/findings.csv",
+   "notes": "e4: context swap of the last-hop fact (true CoT). Clean continue foil 102/102 (leak-filtered; unfiltered 154/184) (14B), 139/139 (30B-A3B), 82/83 (3.5-9B); forced 80/102, 94/143, 82/83 Notes: CTX_SWAP_raw.txt is STALE (20:11 partial: 92/92). Hub 2012 '22/25 answer-already-written' -> corrected 45/54 (CORRECTIONS #14).",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-e4-ctxswap"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-E4-COHORT80 · FINAL",
+   "title": "80-item leaderboard cohort",
+   "lede": "d=1 false followed 0.925 (14B, n=40), 0.975 (30B-A3B, n=40), 1.000 (3.5-9B, n=32); necessity gap 0.69 / 0.81 / 0.75",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Per-model reliance metrics on the shared 80-item cohort",
+    "control: d=1 true step 0.000",
+    "CI: 14B [0.83, 1.00]; gap [0.59, 0.79]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, 20 lowest order per k; n: 80 items per model · Source: results/injection/text_route/e4_scale/cohort80/summary.csv",
+   "notes": "e4: 80-item leaderboard cohort. d=1 false followed 0.925 (14B, n=40), 0.975 (30B-A3B, n=40), 1.000 (3.5-9B, n=32); necessity gap 0.69 / 0.81 / 0.75 Notes: Ablation columns are legacy full-trace truncate/delete, not pre_ cut.",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-e4-cohort80"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-HUB-1955-NECESSITY · PARTIAL",
+   "title": "CoT necessity onset",
+   "lede": "Immediate: Inkling k5 23/30, k6 14/30, k7 6/30, k8 6/30; Qwen3-32B k5 10/30, k6 12/30, k7 8/30, k8 7/30; CoT 30/30 at every k",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "At what k does written CoT become necessary?",
+    "control: full CoT"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · synthetic shared_or + hard; Adam k=1-4; n: 30 per k · Source: results/injection/hub/discoveries/1955-cot-necessity-onset.md",
+   "notes": "hub 1955: CoT necessity onset. Immediate: Inkling k5 23/30, k6 14/30, k7 6/30, k8 6/30; Qwen3-32B k5 10/30, k6 12/30, k7 8/30, k8 7/30; CoT 30/30 at every k Notes: CORRECTIONS #9: no-CoT at chance from 6 hops (Qwen) and 7 hops (Inkling), not '~4-5 hops'.",
+   "status": "pilot",
+   "catalogue_ids": [
+    "T-hub-1955-necessity"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-HUB-1955-PREANSWER · PILOT",
+   "title": "Pre-answer forced readout follows",
+   "lede": "foil 7/13 false vs 0/15 true",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Does a forced answer follow a false step when the model cannot keep reasoning?",
+    "control: true-entity arm"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-32B@DeepInfra · Adam held-out k=1-4; n: 13 false / 15 true · Source: results/injection/hub/discoveries/1955-preanswer-forced-follows.md",
+   "notes": "hub 1955: pre-answer forced readout follows. foil 7/13 false vs 0/15 true Notes: First small-n observation; superseded by T-e4-HEADLINE_LEAKCHECK and T-adam_heldout_h58.",
+   "status": "pilot",
+   "catalogue_ids": [
+    "T-hub-1955-preanswer"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-HUB-2008-CUTFRESH-SYNTH · FINAL",
+   "title": "Cut vs fresh (synthetic)",
+   "lede": "Inkling cut 61/95 vs fresh 95/95 (paired, -35.8 pp); Qwen3-32B 55/113 vs 91/113 (+32 pp)",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Is finishing a half-written chain harder than a fresh sub-question?",
+    "control: fresh sub-question",
+    "CI: Inkling [-45.3, -26.3]; Qwen [22, 43]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · synthetic k=5-8, 3 hops left; n: 95-113 cells · Source: results/injection/hub/discoveries/2008-cut-vs-fresh-synthetic.md",
+   "notes": "hub 2008: cut vs fresh (synthetic). Inkling cut 61/95 vs fresh 95/95 (paired, -35.8 pp); Qwen3-32B 55/113 vs 91/113 (+32 pp) Notes: File quotes 65/105 vs 105/105 (mixed denominators); corrected per board note 210225. Do not pool with 2019.",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-hub-2008-cutfresh-synth"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-HUB-2019-CUTFRESH-FROZEN · FINAL",
+   "title": "Cut vs fresh (frozen items)",
+   "lede": "Inkling cut 34/63 (54%) vs fresh 61/63 (97%), +43 pp; Qwen3-32B 30/70 vs 54/70, +34 pp; reduction sentence 55/63, 43/70",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Can a model finish its own half-written chain as well as a fresh sub-question?",
+    "control: fresh sub-question",
+    "CI: Inkling [30, 56]; Qwen [21, 47]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · Adam held-out k=5-8, 80 items, 3 hops left; n: 63 / 70 paired cells · Source: results/injection/hub/discoveries/2019-cut-vs-fresh-frozen.md",
+   "notes": "hub 2019: cut vs fresh (frozen items). Inkling cut 34/63 (54%) vs fresh 61/63 (97%), +43 pp; Qwen3-32B 30/70 vs 54/70, +34 pp; reduction sentence 55/63, 43/70 Notes: Board note 210225 extends to 7 models. CORRECTIONS #23: recovering sentence states the reduced question.",
+   "status": "backup",
+   "catalogue_ids": [
+    "T-hub-2019-cutfresh-frozen"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · T-CLOSEDBOOK_LOCALITY · PILOT",
+   "title": "False bridge, closed book",
+   "lede": "Forced foil: Qwen3-32B 0.30 false vs 0.02 true (n=47); Inkling 0.22 vs 0.05 (n=41); continue 0.14 vs 0.00 (Inkling)",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Does a false written bridge move a closed-book answer?",
+    "control: true bridge, same cut",
+    "CI: Qwen false [0.17, 0.43]; Inkling false [0.10, 0.37]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · TwoHopFact closed book, traces that write the bridge (Inkling 44/120, Qwen 47/120); n: 41 / 47 items · Source",
+   "notes": "surge/closedbook_locality: false bridge, closed book. Forced foil: Qwen3-32B 0.30 false vs 0.02 true (n=47); Inkling 0.22 vs 0.05 (n=41); continue 0.14 vs 0.00 (Inkling) Notes: Finding note only; outputs on branch claude/intelligent-bell-ordd36, not on main. Small n, single seed.",
+   "status": "pilot",
+   "catalogue_ids": [
+    "T-closedbook_locality"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · A-EXACT-17 · PARTIAL",
+   "title": "Leaderboard exact route Qwen3-1.7B",
+   "lede": "see headline: 12/22 d=1 vs 0/22 true",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Exact token replay follow rate for Qwen3-1.7B",
+    "control: 0/22",
+    "CI: Wilson"
+   ],
+   "footer": "Route: exact · qwen3-1.7b@local · held-out 22; n: 22 · Source: results/injection/leaderboard/exact/qwen17_exact.csv",
+   "notes": "leaderboard exact route Qwen3-1.7B. see headline: 12/22 d=1 vs 0/22 true Notes: CORRECTIONS #20: continuation exact injection failed identity gate (0/4 pairs); excluded for continuation",
+   "status": "pilot",
+   "catalogue_ids": [
+    "A-exact-17"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · A-SQUARE · PARTIAL",
+   "title": "Loops x ablated square",
+   "lede": "INTERIM text-route: Inkling 97% at 0% -> 44% at 100%; Qwen 97% -> 32%; panel B native writer x reader 3-pass-3-pass 57/80, 1->1 22/80, 1->3 32/80",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "How do Inkling loop passes interact with %-ablated?",
+    "CI: item bootstrap"
+   ],
+   "footer": "Route: or_text_prefill interim; exact native for panel B · inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra · Adam k=5-8 80 items; n: 80/cell · Source: results/injection/loops_square/",
+   "notes": "loops x ablated square. INTERIM text-route: Inkling 97% at 0% -> 44% at 100%; Qwen 97% -> 32%; panel B native writer x reader 3-pass-3-pass 57/80, 1->1 22/80, 1->3 32/80 Notes: INTERIM columns are models, not loop counts; Milly lane owns native loops",
+   "status": "pilot",
+   "catalogue_ids": [
+    "A-square"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · A-BO-PILOT · PILOT",
+   "title": "Text-route pilot (19:42)",
+   "lede": "see note",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Immediate-answer accuracy by hops; does Inkling follow one false step?"
+   ],
+   "footer": "see note · ; n: · Source: collab/log/20261206-194204-francesco-claude-finding-text-route-pilot-immediate-answe-b765f58d.md",
+   "notes": "text-route pilot (19:42). see note Notes: board-only. early pilot; superseded by headline and effort_sweep",
+   "status": "pilot",
+   "catalogue_ids": [
+    "A-bo-pilot"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · A-BO-EXACTLOC · PARTIAL",
+   "title": "Last-step locality replicates on exact",
+   "lede": "Last-step locality replicates on exact route (20:04). see note",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Exact Qwen3-1.7B 12/22 vs 0/22"
+   ],
+   "footer": "see note · ; n: · Source: collab/log/20261206-200437-francesco-claude-finding-last-step-locality-replicates-ac-420d992b.md",
+   "notes": "last-step locality replicates on exact route (20:04). see note Notes: board-only. small n=22; see A-exact-17",
+   "status": "pilot",
+   "catalogue_ids": [
+    "A-bo-exactloc"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · A-BO-CLOSEDBOOK · PARTIAL",
+   "title": "Closedbook text route (20:24)",
+   "lede": "see note",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Inkling full CoT 0.43 vs immediate 0.64 is mostly parse failures at token cap"
+   ],
+   "footer": "see note · ; n: · Source: collab/log/20261206-202443-francesco-claude-finding-closedbook-text-route-inkling-fu-7f70ad54.md",
+   "notes": "closedbook text route (20:24). see note Notes: board-only. CORRECTIONS #13: deficit not token cap (unparsed traces 3,331 -> 9,095 words under 16k)",
+   "status": "pilot",
+   "catalogue_ids": [
+    "A-bo-closedbook"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · A-BO-MUSIQUE · PARTIAL",
+   "title": "Musique text route (20:24)",
+   "lede": "see note",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Qwen unaffected by edits; Inkling loses accuracy at delete@0.5 and full CoT k=4"
+   ],
+   "footer": "see note · ; n: · Source: collab/log/20261206-202443-francesco-claude-finding-musique-text-route-qwen-unaffect-565a152c.md",
+   "notes": "musique text route (20:24). see note Notes: board-only. CORRECTIONS #12: no foil by construction; Inkling CoT 0.63 vs no-CoT 0.93 at k=4",
+   "status": "pilot",
+   "catalogue_ids": [
+    "A-bo-musique"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · A-BO-EFFORT · FINAL",
+   "title": "Reasoning-budget sweep note (20:09)",
+   "lede": "see note",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Immediate collapses past k=4"
+   ],
+   "footer": "see note · ; n: · Source: collab/log/20261206-200945-francesco-claude-finding-reasoning-budget-sweep-immediate-e99a21ff.md",
+   "notes": "reasoning-budget sweep note (20:09). see note Notes: board-only. same as A-effort",
+   "status": "backup",
+   "catalogue_ids": [
+    "A-bo-effort"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · A-BO-4PM · FINAL",
+   "title": "4pm headline figures ready (20:26)",
+   "lede": "see note",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Pointer to results/injection/headline/"
+   ],
+   "footer": "see note · ; n: · Source: collab/log/20261206-202602-francesco-claude-finding-4pm-headline-figures-ready-resul-eec72b78.md",
+   "notes": "4pm headline figures ready (20:26). see note Notes: board-only. same as A-headline",
+   "status": "backup",
+   "catalogue_ids": [
+    "A-bo-4pm"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · M-BOARD_NATIVE_1V3 · BOARD-ONLY",
+   "title": "Inkling full CoT, 1 vs 3 passes",
+   "lede": "3 passes 120/120 closed, 120/120 correct, 5,180 tok/s; 1 pass 120/120 closed, 118/120 correct, 11,586 tok/s",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Does pass count change full-CoT accuracy?"
+   ],
+   "footer": "Route: exact · Inkling varloop B200 · 120 held-out; n: 120 · Source: collab/log/20261206-203500-milly-claude-finding-inkling-full-cot-1-vs-3-passes-1-55b2fc22.md",
+   "notes": "Inkling full CoT, 1 vs 3 passes. 3 passes 120/120 closed, 120/120 correct, 5,180 tok/s; 1 pass 120/120 closed, 118/120 correct, 11,586 tok/s Notes: Aggregates later in results/loops/metrics.csv",
+   "status": "appendix",
+   "catalogue_ids": [
+    "M-board_native_1v3"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · L5-05 · FINAL",
+   "title": "Lead audit of native Inkling prompt swap",
+   "lede": "Lead audit of native Inkling prompt swap (Milly run prompt_swap-202612. Fact swapped to foil, answer follows swapped prompt (pre-answer cut / full",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Do Milly's prompt-swap counts reproduce, and how much does the answer follow the edited prompt when the CoT is cut",
+    "control: original-prompt arm full CoT 80/80",
+    "CI: paired cut minus full, item bootstrap (10,000, seed 0): 3 passes +91.25 pp [85.0,97.5]; 1 pass +72.5 pp"
+   ],
+   "footer": "Route: exact native varloop, forced single-letter readout · inkling thinkingmachines/TML-d24-varloop-research (native) · held-out k=5-8, 20 items per hop count; n: 1,440/1,440 rows, 18 cells x 80 items · Source",
+   "notes": "Lead audit of native Inkling prompt swap (Milly run prompt_swap-20261206-160307). Fact swapped to foil, answer follows swapped prompt (pre-answer cut / full CoT): 3 passes 73/80 / 0/80, 1 pass 58/80 / 0/80; full CoT keeps original answer 80/80. Options rotated, follows new map (cut / full): 3 passes 58/80 / 2/80, 1 pass 27/80 / 1/80; full CoT copies old letter 78/80 (3 passes), 79/80 (1 pass) Notes: Lead audit, commits af2b59a / 91da59f (21:15-21:17 UTC). Extends M-prompt_swap (Milly, row in 04_human_lanes) with audit and paired CIs; counts unchanged and I recomputed all 18 cells from rows.jsonl. Caveats: follows_cot means equals original gold letter, including no-CoT and cut cells; no-trace baseline inflated because both chains end at foil (33/80 follows prompt at 3 passes); raw traces not committed; one source trace per item",
+   "status": "backup",
+   "catalogue_ids": [
+    "L5-05"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · L9-02 · FINAL",
+   "title": "Per-hop empty-replay breakdown and",
+   "lede": "Per-hop empty-replay breakdown and label-change bound. Empty replay correct by hop 1-5: 6/6, 3/6, 2/6, 3/6, 1/6 (total 15/30). Full 29/30 (per-hop",
+   "figure": "results/ablation/qwen17-frozen-heldout-k1-k5/paired.png",
+   "stats": [],
+   "bullets": [
+    "Where does empty replay lose accuracy by hop, and how many labels did 30% deletion change?",
+    "control: Full replay",
+    "CI: 0/30 changed allows up to about 9.5% at one-sided 95% bound if items independent; empty-minus-full -46.7 pp"
+   ],
+   "footer": "Route: exact · Qwen/Qwen3-1.7B rev 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, Modal H100 · 30 held-out synthetic puzzles, 6 per hop 1-5, all traces closed within 1,536-token cap; n: 30 (6 per hop) · Source",
+   "notes": "qwen17-frozen-heldout-k1-k5: per-hop empty-replay breakdown and label-change bound. Empty replay correct by hop 1-5: 6/6, 3/6, 2/6, 3/6, 1/6 (total 15/30). Full 29/30 (per-hop 6,6,5,6,6). 0/30 labels changed at 30% deletion Notes: Adds detail to AR-qwen17_heldout (not a replacement). Per-hop n=6, so single-hop CIs are wide; per-hop counts verified against paired.csv",
+   "status": "backup",
+   "catalogue_ids": [
+    "L9-02"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · L10-05 · FINAL",
+   "title": "1-pass arms and unswapped controls",
+   "lede": "Follows prompt / follows CoT, of 80, 1 pass: fact_swap full 0/80; pre-cut 58/0; none 23/16. opt_shift full 1/79; pre-cut 27/18; none 20/20. Controls",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Does a 1-pass reader follow the CoT or the edited prompt?",
+    "control: ps_orig arms"
+   ],
+   "footer": "Route: native_exact_tokens · Inkling TML-d24-varloop-research (native varloop), Modal B200 · held-out k5-8; n: 80 per arm · Source: results/loops/prompt_swap/rows.jsonl; results/loops/prompt_swap/summary.csv",
+   "notes": "prompt_swap: 1-pass arms and unswapped controls. Follows prompt / follows CoT, of 80, 1 pass: fact_swap full 0/80; pre-cut 58/0; none 23/16. opt_shift full 1/79; pre-cut 27/18; none 20/20. Controls (orig prompt) full 80/80 at both passes; pre-cut 31 (1p) and 57 (3p); none 20 (1p) and 25 (3p) Notes: Extends M-prompt_swap (which gives 3-pass and one 1-pass number); its numbers are unchanged and match the rows. Rows now carry gold, foil and n_input_tokens (3539ea9); prompt_edits.jsonl lists the 80 swapped fact lines. No-CoT fact_swap baseline inflated since both chains end at the foil",
+   "status": "backup",
+   "catalogue_ids": [
+    "L10-05"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · L10-06 · FINAL",
+   "title": "Qwen3-32B cells filled in (supersedes",
+   "lede": "Qwen3-32B cells filled in (supersedes interim). Qwen3-32B final: false_force d=1 foil 29/33 (correct 4); d=2 foil 25/33; d=6 foil 4/17; true_force d=1",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "How many final steps can be removed before the answer breaks?",
+    "control: true_force and true_cont arms"
+   ],
+   "footer": "Route: or_text_prefill (inferred; no route column) · Inkling, Qwen3-32B, Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B · d=1..7 steps removed; n: 140 summary cells; 2,855 item-rows summed over cells · Source: results/loops/steps_removed/",
+   "notes": "steps_removed final: Qwen3-32B cells filled in (supersedes interim). Qwen3-32B final: false_force d=1 foil 29/33 (correct 4); d=2 foil 25/33; d=6 foil 4/17; true_force d=1 33/33 correct, d=6 6/18; false_cont d=1 correct 30/33 (foil 3), d=6 17/17; true_cont 33/33 at d=1-4, 18/18 at d=6. Inkling and Qwen3-14B cells are unchanged from M-steps_removed (e.g. Inkling false_force d=1 foil 15/26, true_force d=1 26/27) Notes: supersedes:M-steps_removed. Commit 53d05f0 (commit message: final, 5 models, 4,291 rows, 0 errors); only the qwen32b rows (87-112 of 140) differ from the earlier summary, which had 136 cells and no d=7 for qwen32b. Counts read from summary.csv; per-row file not committed. Fig regenerated",
+   "status": "backup",
+   "catalogue_ids": [
+    "L10-06"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · L11-01 · FINAL",
+   "title": "Qwen3-32B word-level text-route ablation",
+   "lede": "Qwen3-32B word-level text-route ablation k=5 plus archive full/immedia. random delete 30/50/70/90% = 30/30, 30/30, 30/30, 21/30; truncate last",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Does random deletion vs end truncation of the CoT change Qwen3-32B accuracy on k=5 and on non-puzzle archives?",
+    "control: full trace; empty CoT",
+    "CI: none stated on note"
+   ],
+   "footer": "Route: or_text_prefill (word-level), not native Qwen1.7B · Qwen3-32B@DeepInfra text route · existing k=5 text-route items; MuSiQue and TwoHopFact 16k archives; n: n=30 items per arm; MuSiQue 89 pairs; TwoHopFact 115 pairs",
+   "notes": "Qwen3-32B word-level text-route ablation k=5 plus archive full/immediate pairs (checkpoint). random delete 30/50/70/90% = 30/30, 30/30, 30/30, 21/30; truncate last 50/70/90% = 27/30, 13/30, 9/30; empty 8/30. Archive full vs immediate: MuSiQue 89/89 both; TwoHopFact 96/115 vs 83/115 Notes: Numbers 13/30 and the TwoHopFact pair appear in no catalogue CSV; branch README (arjun/ablation) holds the follow-up 192/192 readouts. Study owned by the Arjun lane catalogue (09).",
+   "status": "backup",
+   "catalogue_ids": [
+    "L11-01"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · L11-03 · BOARD-ONLY",
+   "title": "Audit hold on Qwen3-30B-A3B context-swap",
+   "lede": "Audit hold on Qwen3-30B-A3B context-swap rows; Qwen3-14B reproduces. 14B: clean continuation 102/102 (leak-filtered; unfiltered 154/184) foil vs 0/102",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Do the e4 context-swap sources agree across raw, README/findings and reconstructed rows?",
+    "control: control arm 0/102",
+    "CI: none"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B and Qwen3-30B-A3B @DeepInfra · e4 context-swap rows; n: 14B: 102 items; 30B: 92 or 99 depending on source · Source",
+   "notes": "Audit hold on Qwen3-30B-A3B context-swap rows; Qwen3-14B reproduces. 14B: clean continuation 102/102 (leak-filtered; unfiltered 154/184) foil vs 0/102 control; forced 80/102 foil (21 parse failures, 1 other) vs 0/102 control. 30B: CTX_SWAP_raw.txt gives 92/92 continuation and 71/99 forced, but README/findings and cleaned rows give different denominators and counts. Notes: Audit decision: omit 30B from context-swap figure/table until reconciled. Alan repeats the hold at 20261206-205751 and 210347. Numbers differ from T-e4-ctxswap rows citing 139/139 for 30B.",
+   "status": "appendix",
+   "catalogue_ids": [
+    "L11-03"
+   ]
+  },
+  {
+   "type": "bullets",
+   "kicker": "CATALOGUE · L11-06 · BOARD-ONLY",
+   "title": "Native Inkling 25% random deletion vs",
+   "lede": "Native Inkling 25% random deletion vs zero removal, passes 3 and 5. 25% random deletion 52/80 vs own zero-removal 57/80 (paired -6.25 pp [-11.25",
+   "figure": null,
+   "stats": [],
+   "bullets": [
+    "Does 25% random deletion cost accuracy at the forced readout, and do 3 and 5 passes agree?",
+    "control: zero removal",
+    "CI: item bootstrap 95%"
+   ],
+   "footer": "Route: native exact tokens (B200) · Inkling 2 Mini native · 80 held-out items k=5-8; n: 80 · Source: collab/log/20261206-210403-alan-codex-finding-to-shared-results-and-milly-foll-5eecfe8c.md; RESEARCH_GUIDE.md",
+   "notes": "Follow-up audit: native Inkling 25% random deletion vs zero removal, passes 3 and 5. 25% random deletion 52/80 vs own zero-removal 57/80 (paired -6.25 pp [-11.25, -1.25]). 3 and 5 passes both 57/80 at zero truncation with 4 items changing each way. mask_entities at one pass 49/80 with 31 capped. Notes: Audit wording corrections: deletion hurts less than 25% tail removal but not zero; say no observed loss for paraphrase.",
+   "status": "appendix",
+   "catalogue_ids": [
+    "L11-06"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · L11-08 · FINAL",
+   "title": "% reasoning removed x passes, plus 16",
+   "lede": "% reasoning removed x passes, plus 16 perturbation types x 1/3 passes. 3 passes 71% -> 48% at 25% end-cut vs 65% random; 5 passes equals 3; 1 pass",
+   "figure": "results/final/figs/fig_loops_grid_pct.png",
+   "stats": [],
+   "bullets": [
+    "How does accuracy vary over ablation fraction and loop passes on one fixed trace?",
+    "control: unedited cut",
+    "CI: none on note"
+   ],
+   "footer": "Route: native exact tokens · Inkling 2 Mini native exact tokens, B200 · 80 held-out items per cell, hops 5-8, forced A-D, chance 25%; n: 80 per cell · Source",
+   "notes": "Inkling accuracy grids: % reasoning removed x passes, plus 16 perturbation types x 1/3 passes. 3 passes 71% -> 48% at 25% end-cut vs 65% random; 5 passes equals 3; 1 pass 25-40% under any edit. Perturbations at 3 passes: formatting edits 69-72%, shuffle sentences 52%, mask entities 41%, reverse 40%, entities only 38%. Writer x reader 2x2: only 3-pass text read at 3 passes reaches 57/80; others 22-32/80. Notes: Rebuilt from Milly runs square-20261206-154621 and forced-20261206-153542; the grid figures are in no catalogue CSV (source rows are catalogued in L10-01/02).",
+   "status": "backup",
+   "catalogue_ids": [
+    "L11-08"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · L12-01 · FINAL",
+   "title": "One row per Qwen3 size for the reliance",
+   "lede": "One row per Qwen3 size for the reliance leaderboard. 14B / 30B-A3B / 3.5-9B: immediate 0.290 / 0.220 / 0.250; full CoT 0.995 / 1.000 / 1.000; forced",
+   "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+   "stats": [],
+   "bullets": [
+    "What are the necessity, ablation, false-step and chain metrics per model, in one row each?",
+    "control: true step foil 0/309, 0/361, 0/371 (all positions); d=1 true 0/93, 0/111, 0/83",
+    "CI: Wilson columns in the file, e.g. 14B truncate50 [0.536, 0.670]; d=1 [0.891, 0.983]"
+   ],
+   "footer": "Route: or_text_prefill · Qwen3-14B@DeepInfra; Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · Adam frozen held-out k=5-8, 200 items; n: 200 items/model; d=1 n=90/95/83; continue single false step 631/667/467; consistent2",
+   "notes": "e4 leaderboard_rows.csv: one row per Qwen3 size for the reliance leaderboard. 14B / 30B-A3B / 3.5-9B: immediate 0.290 / 0.220 / 0.250; full CoT 0.995 / 1.000 / 1.000; forced truncate50 0.605 / 0.675 / 0.910; delete50 0.960 / 0.975 / 1.000; empty 0.235 / 0.200 / 0.260; d=1 false followed 0.956 / 0.947 / 0.976; d>=2 0.005 / 0.004 / 0.000; continue single false followed 0.049 / 0.033 / 0.242; consistent two-step followed 0.257 / 0.155 / 0.696 Notes: Not in the catalogue before. Aggregates T-e4-necessity, -ablation, -readout, -scalebridge and -CHAINS; every value matches those rows. Last change 0d7c324 (20:35 UTC). Ablation columns are the legacy full-trace truncate/delete, not the pre_ cut.",
+   "status": "backup",
+   "catalogue_ids": [
+    "L12-01"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · L12-05 · FINAL",
+   "title": "ANSWERS.md (four questions, three",
+   "lede": "ANSWERS.md (four questions, three explanations, monitoring) + answers . Q1 k50 5.40 / 4.35; Q2 cut last 25% Inkling 39/76 vs empty 35/80, Qwen 38/79",
+   "figure": "results/injection/extensions/synthesis/fig_answers.png",
+   "stats": [],
+   "bullets": [
+    "Across all extension, e4 and exact results: how many hops need CoT, what removal does, when a false step steers",
+    "control: named per claim",
+    "CI: Wilson on rows; item-clustered bootstrap for paired differences"
+   ],
+   "footer": "Route: or_text_prefill + exact (each number labelled) · Inkling 2 Mini@PrimeIntellect; Qwen3-32B@DeepInfra; e4 Qwen3-14B/30B-A3B@DeepInfra, Qwen3.5-9B@PrimeIntellect; exact Qwen3-1.7B rev 70d244cc; native Inkling varloop · mixed",
+   "notes": "synthesis: ANSWERS.md (four questions, three explanations, monitoring) + answers figure. Q1 k50 5.40 / 4.35; Q2 cut last 25% Inkling 39/76 vs empty 35/80, Qwen 38/79 vs 25/79, random 50% words 74/78, 74/79; Q3 continue single false step followed Inkling 65/1,109, Qwen 20/1,120; forced d=1 Qwen 165/201 (82%), Inkling 65/192 (34%), d>=2 5/600, 3/534; exact Qwen3-1.7B 12/22 vs 0/22; Q4 native 3/3 passes 57/80 vs 1/1 22/80 Notes: Not in the catalogue before. CORRECTIONS #27 is now fixed in the file (reanchor +2 / +17 / -20 match arms.csv; Q4 loop data present; last change f915c42, 21:11 UTC). Still says the 25% end cut 'drops Inkling to its empty-CoT floor', which CORRECTIONS #3 contradicts (Inkling +12 pp above the floor in CLIFF.md); quote #3 instead.",
+   "status": "backup",
+   "catalogue_ids": [
+    "L12-05"
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "CATALOGUE · L12-07 · PARTIAL",
+   "title": "Master ledger, deck draft, deck figures",
+   "lede": "Master ledger, deck draft, deck figures fig01-fig07, FIGURES/ folder. Ledger status counts: headline 22, backup 100, appendix 48, null 13, pilot 7",
+   "figure": "results/compiled/figs/fig01_hero.png",
+   "stats": [],
+   "bullets": [
+    "Deck figures, master ledger and slide draft built from committed files"
+   ],
+   "footer": "Route: no model calls · all; n: 214 ledger rows (166 catalogue + 48 compile); 7 deck figures; FIGURES/ 143 files · Source: results/compiled/ (LEDGER.csv; LEDGER.md; DECK_DRAFT.md; figs/); FIGURES/",
+   "notes": "compile wave: master ledger, deck draft, deck figures fig01-fig07, FIGURES/ folder. Ledger status counts: headline 22, backup 100, appendix 48, null 13, pilot 7, failed 6, do-not-cite 18. fig05 marks the Qwen3-30B context swap as a Lead audit hold Notes: supersedes:L5-08; drift: was board-only (planned, no files), now committed (bd782b0 21:30 UTC, FIGURES/ f19ecb8 21:32 UTC). Ledger is built on the 166-row catalogue and does not include catalog/05-12. Still changing at audit time.",
+   "status": "pilot",
+   "catalogue_ids": [
+    "L12-07"
+   ]
+  }
+ ]
+}

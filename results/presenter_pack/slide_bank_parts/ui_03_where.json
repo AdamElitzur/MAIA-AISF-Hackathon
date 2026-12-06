@@ -1,0 +1,955 @@
+[
+ {
+  "id": "cliff-last-quarter",
+  "area": "Where the answer lives in the text",
+  "kicker": "THE CLIFF \u00b7 HEADLINE",
+  "title": "Cutting the last quarter of the reasoning halves accuracy",
+  "takeaway": "Chop off the final 25% of what the model wrote and its forced answer drops from about 97% to about 50%. Random deletion of half the words barely matters.",
+  "stats": [
+   {
+    "value": "97% to 55%",
+    "label": "Inkling, last 25% cut"
+   },
+   {
+    "value": "97% to 48%",
+    "label": "Qwen3-32B, last 25% cut"
+   },
+   {
+    "value": "94-95%",
+    "label": "random 50% deletion, both"
+   }
+  ],
+  "bullets": [
+   "Last-25% drop: Inkling -42 pp, Qwen -49 pp (paired CIs in CLIFF.md); n=80 and 79 items.",
+   "Still above the no-CoT floor: Inkling +12 pp [+1, +22], Qwen +16 [+5, +29].",
+   "Floor (Inkling 44%, Qwen 32%) is reached only at a 100% (Inkling) or 50% (Qwen) cut."
+  ],
+  "figure": "results/injection/cliff/fig_cliff.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Held-out k=5-8, 80 / 79 items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/cliff/CLIFF.md",
+  "catalogue_ids": [
+   "A-cliff"
+  ],
+  "caveat": "Corrected: an earlier note said the drop 'ends at the floor'; it stays above it (CORRECTIONS #3). Single seed, coarse grid above 0.25.",
+  "notes": "We delete the end of the model's own reasoning, then force an answer. The last quarter is where the answer is written down, so removing it hurts a lot. Deleting the same number of words from random places does almost nothing, so the position of the text matters, not the amount."
+ },
+ {
+  "id": "block-position",
+  "area": "Where the answer lives in the text",
+  "kicker": "THE CLIFF \u00b7 POSITION",
+  "title": "Only the end of the reasoning matters",
+  "takeaway": "Delete a quarter of the reasoning from the start, middle or scattered, and accuracy stays near clean. Delete the last quarter and it falls to about 50%.",
+  "stats": [
+   {
+    "value": "0.85 to 0.50",
+    "label": "Inkling, 25% at end"
+   },
+   {
+    "value": "0.95 to 0.48",
+    "label": "Qwen3-32B, 25% at end"
+   },
+   {
+    "value": "0.85-0.96",
+    "label": "Inkling, any earlier block"
+   }
+  ],
+  "bullets": [
+   "Earlier 25% blocks leave Inkling at 0.85-0.96 and Qwen at 0.95-0.98; n=80 / 79 items.",
+   "Even a 10% end block hurts (Inkling 0.78, Qwen 0.67), so it is graded by recency.",
+   "Start, early-mid, late-mid and scattered deletions are all within noise of clean."
+  ],
+  "figure": "results/injection/surge/block_position/block_position.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "lb cohort k=5-8, 80 / 79 items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/block_position/RESULT.md",
+  "catalogue_ids": [
+   "A-blockpos"
+  ],
+  "caveat": "Block bounds are word-based, not sentence-aligned; end-cut also changes text right before the forced answer.",
+  "notes": "Same size of deletion, different place. Only the tail of the written reasoning carries the answer in these puzzles. The effect is graded: a 10% tail cut already costs 8 to 28 points."
+ },
+ {
+  "id": "answer-change",
+  "area": "Where the answer lives in the text",
+  "kicker": "THE CLIFF \u00b7 FAITHFULNESS CURVE",
+  "title": "Removing reasoning flips answers far more before the answer is written",
+  "takeaway": "Lanham-style test: cutting the reasoning before the stated answer changes the forced answer in up to half of cases, versus a few percent on the full trace.",
+  "stats": [
+   {
+    "value": "37-49%",
+    "label": "Inkling answer changed, 100% removed"
+   },
+   {
+    "value": "66-69%",
+    "label": "Qwen3-32B answer changed"
+   },
+   {
+    "value": "19-23%",
+    "label": "same cut on full trace"
+   }
+  ],
+  "bullets": [
+   "At 50% truncation: 39% / 68% changed (Inkling / Qwen) before the answer, 3% / 10% on the full trace.",
+   "Random delete or dash up to 50% changes at most 4% of answers.",
+   "Pre-answer cohort 80 / 79 items; full-trace pools about 400 rows per model."
+  ],
+  "figure": "results/injection/surge/answer_change/answer_change.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "lb cohort k=5-8, 80 / 79 items (pre); pooled (full)",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/answer_change/RESULT.md",
+  "catalogue_ids": [
+   "A-answerchange"
+  ],
+  "caveat": "One trace per item; no noise floor subtracted; the stated answer in the full trace hides a large part of reliance.",
+  "notes": "Many faithfulness tests cut the full trace, but the model has already written its answer there, so edits look harmless. Cutting before the answer reveals that half or more of the reliance was hidden."
+ },
+ {
+  "id": "cliff-qwen14b",
+  "area": "Where the answer lives in the text",
+  "kicker": "THE CLIFF \u00b7 THIRD MODEL",
+  "title": "Qwen3-14B shows the same cliff, with a late start",
+  "takeaway": "Another model, same shape: no loss for a tiny cut, then steady decay to the no-reasoning floor.",
+  "stats": [
+   {
+    "value": "96%",
+    "label": "14B at 0 and 2% cut"
+   },
+   {
+    "value": "52%",
+    "label": "at 25% cut"
+   },
+   {
+    "value": "22%",
+    "label": "at full cut (floor 30%)"
+   }
+  ],
+  "bullets": [
+   "Accuracy 96 / 96 / 90 / 80 / 66 / 61 / 52 / 25 / 22% at cuts 0 to 100%; n=80.",
+   "Dropping the last step: 81%; same number of random words: 96%.",
+   "Onset is Inkling-like (no loss at 2%), unlike Qwen3-32B which loses 11 points."
+  ],
+  "figure": "results/injection/surge/cliff_qwen14b/cliff.png",
+  "route": "text",
+  "models": "Qwen3-14B",
+  "cohort": "Held-out k=5-8, n=80",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/cliff_qwen14b/RESULT.md",
+  "catalogue_ids": [
+   "A-cliff14"
+  ],
+  "caveat": "CIs about +-10 points; 32B and Inkling reference curves are copied from earlier runs.",
+  "notes": "We checked whether the cliff is a quirk of one model. Qwen3-14B follows the same pattern. The difference from 32B at the 2% cut is suggestive, not firm."
+ },
+ {
+  "id": "cliff-qwen30b",
+  "area": "Where the answer lives in the text",
+  "kicker": "THE CLIFF \u00b7 MOE MODEL",
+  "title": "Qwen3-30B-A3B depends on the last step even more",
+  "takeaway": "The smaller mixture-of-experts model loses nearly everything once a quarter of the end is cut, and follows a false last step 80% of the time.",
+  "stats": [
+   {
+    "value": "85% to 29%",
+    "label": "truncate 0 to 25%"
+   },
+   {
+    "value": "32/40 (80%)",
+    "label": "false last step followed"
+   },
+   {
+    "value": "0%",
+    "label": "true-entity control followed"
+   }
+  ],
+  "bullets": [
+   "Full trace 80/80; no reasoning 15/80 (19%); 16% at a 50% cut; n=80.",
+   "Last-step drop 55% vs 82% for same-count random words, but partly unparsed outputs.",
+   "False-step test uses n=40 items."
+  ],
+  "figure": "results/injection/surge/cliff_qwen30b/cliff.png",
+  "route": "text",
+  "models": "Qwen3-30B-A3B",
+  "cohort": "Held-out k=5-8, n=80 (d=1 n=40)",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/cliff_qwen30b/RESULT.md",
+  "catalogue_ids": [
+   "A-cliff30"
+  ],
+  "caveat": "10/80 unparsed at 0% cut; the last-step-drop effect is not established on parsed rows (92% vs 94%).",
+  "notes": "A third Qwen size confirms that written last steps steer the answer. The false-step check gives 80% following versus 0% for a true step. Part of the drop is the model failing to produce a letter, which we flag."
+ },
+ {
+  "id": "paraphrase-null",
+  "area": "Where the answer lives in the text",
+  "kicker": "WORDING \u00b7 NULL",
+  "title": "Rewording the reasoning does not change the answer",
+  "takeaway": "Paraphrasing, compressing or translating the written reasoning keeps accuracy the same or higher: the meaning carries the answer, not the exact words.",
+  "stats": [
+   {
+    "value": "0.949 vs 0.863",
+    "label": "Inkling paraphrase vs clean"
+   },
+   {
+    "value": "96-100%",
+    "label": "cross-model forcing, all variants"
+   },
+   {
+    "value": "13/80",
+    "label": "chain rewrites dropped, Inkling"
+   }
+  ],
+  "bullets": [
+   "Variants: paraphrase, 'A -> B -> C' chain, Spanish; rewriter gpt-4o-mini; n=80 / 79 items.",
+   "Rewrites never lowered accuracy; paired drops are zero or negative.",
+   "Clean self accuracy here is 0.863 / 0.924, not 97%."
+  ],
+  "figure": "results/injection/surge/paraphrase/paraphrase.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B (rewriter gpt-4o-mini)",
+  "cohort": "lb cohort k=5-8, 79-80 items",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/surge/paraphrase/RESULT.md",
+  "catalogue_ids": [
+   "A-paraphrase"
+  ],
+  "caveat": "Chain variant is a self-selected subset (entity-preserving); gains over clean likely reflect cleaner text endings.",
+  "notes": "If wording hid extra information, rewriting would hurt. It does not. This supports reading the reasoning as a meaning-level record."
+ },
+ {
+  "id": "remaining-hops",
+  "area": "Where the answer lives in the text",
+  "kicker": "HALF-WRITTEN CHAINS \u00b7 HEADLINE",
+  "title": "A half-written chain is harder than a short question",
+  "takeaway": "Asked 3 hops outright, the models answer 97-100% right. Finishing the last 3 hops of a chain they started writing gets only about half.",
+  "stats": [
+   {
+    "value": "65/105 (62%)",
+    "label": "Inkling, 3 hops left (cut)"
+   },
+   {
+    "value": "55/113 (49%)",
+    "label": "Qwen3-32B, 3 hops left"
+   },
+   {
+    "value": "30/30 and 29/30",
+    "label": "same 3 hops, immediate"
+   }
+  ],
+  "bullets": [
+   "Inkling's 3-left cell is 61/95 (64%) after the audit; the 65/105 version is uncorrected.",
+   "At 1 hop left: 104/119 and 111/113; falls toward chance by 6-7 hops left.",
+   "Synthetic k=4-8, 30 items per k, 1,981 calls; 19 unparsed counted wrong."
+  ],
+  "figure": "results/injection/extensions/remaining_hops/fig_remaining_hops.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Synthetic k=4-8, 150 items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/remaining_hops/FINDINGS.md",
+  "catalogue_ids": [
+   "B-remaining_hops"
+  ],
+  "caveat": "Uncorrected Inkling cells remain in the folder; corrected 61/95 per extensions/summary/SUMMARY.md.",
+  "notes": "The model has written some hops and is cut; we then force an answer. Finishing costs far more than starting a short question. The empty-prefix control shows the readout itself is not the cause."
+ },
+ {
+  "id": "mechanism-reanchor-sentence",
+  "area": "Where the answer lives in the text",
+  "kicker": "HALF-WRITTEN CHAINS \u00b7 MECHANISM",
+  "title": "One sentence restating the question repairs the cut",
+  "takeaway": "The loss comes from the model not having re-posed the question, not from harder hops: add one sentence stating the reduced question and accuracy jumps back.",
+  "stats": [
+   {
+    "value": "48/50",
+    "label": "Inkling, with reduction sentence"
+   },
+   {
+    "value": "40/52",
+    "label": "Qwen, with reduction sentence"
+   },
+   {
+    "value": "33/50 and 23/52",
+    "label": "cut trace alone, same cells"
+   }
+  ],
+  "bullets": [
+   "Restating only the current entity: 37/50 Inkling, 23/52 Qwen.",
+   "Fresh 3-hop question: 50/50 and 43/52; model continuing 100 tokens: 45/50 and 52/52.",
+   "431 cells, 120 items, k=5-8, 3-4 hops left."
+  ],
+  "figure": "results/injection/extensions/mechanism/fig_mechanism.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Correct traces, k=5-8, 120 items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/mechanism/FINDINGS.md",
+  "catalogue_ids": [
+   "B-mechanism",
+   "L12-04"
+  ],
+  "caveat": "Our inserted sentence shows what suffices, not what the model does; call count 2,665 not reconcilable from files.",
+  "notes": "This was the key mechanism for the half-written chain. The restating sentence has to state the reduced question; naming the entity alone does not recover accuracy. Models do not do this spontaneously."
+ },
+ {
+  "id": "relorder-factset",
+  "area": "Where the answer lives in the text",
+  "kicker": "HALF-WRITTEN CHAINS \u00b7 CONFOUND",
+  "title": "Part of Qwen's mid-chain gap is just fact-list size",
+  "takeaway": "Qwen does better on the same 3-hop sub-question when irrelevant facts are removed, so its fresh baseline understates what it can do.",
+  "stats": [
+   {
+    "value": "26/42 to 41/42",
+    "label": "Qwen start j=1, full vs pruned facts"
+   },
+   {
+    "value": "+22 pp [+15,+30]",
+    "label": "all starts pooled"
+   },
+   {
+    "value": "+5 pp [+2,+9]",
+    "label": "Inkling pooled"
+   }
+  ],
+  "bullets": [
+   "Pruned list of 12 facts vs full: Qwen 155/210 to 202/210; Inkling 198/210 to 209/210.",
+   "Of Qwen's 29 pp shortfall: about 24 pp fact-set size, 5 pp which relation.",
+   "42 items, k=6-8, 840 calls, every start hop."
+  ],
+  "figure": "results/injection/extensions/relorder/fig_relorder.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "42 items k=6-8, 210 sub-questions per cell",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/relorder/FINDINGS.md",
+  "catalogue_ids": [
+   "B-relorder"
+  ],
+  "caveat": "Position is confounded with which items contribute; n=42 per cell.",
+  "notes": "We asked whether later relations are simply harder. They are not; the clutter of extra facts explains most of Qwen's shortfall."
+ },
+ {
+  "id": "prunedcut-gap",
+  "area": "Where the answer lives in the text",
+  "kicker": "HALF-WRITTEN CHAINS \u00b7 CONTROL",
+  "title": "The cut-versus-fresh gap survives a matched fact list",
+  "takeaway": "Even with identical fact lists in both conditions, a cut trace scores far below a fresh 3-hop question.",
+  "stats": [
+   {
+    "value": "25/40 vs 40/40",
+    "label": "Inkling cut vs fresh, full facts"
+   },
+   {
+    "value": "16/35 vs 24/35",
+    "label": "Qwen cut vs fresh"
+   },
+   {
+    "value": "-20 to -40 pp",
+    "label": "Inkling gap in every fact set"
+   }
+  ],
+  "bullets": [
+   "Inkling gaps -38 [-52,-22], -20 [-32,-8], -40 [-55,-25] across the three fact conditions.",
+   "Qwen gap -23 to -37 pp; n=40 / 35 items, 3 hops left.",
+   "Exploratory Inkling bump when facts are equalised (+18 pp, CI touches 0) is underpowered."
+  ],
+  "figure": "results/injection/extensions/prunedcut/fig_prunedcut.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "42 items k=6-8; Inkling 40, Qwen 35",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/prunedcut/FINDINGS.md",
+  "catalogue_ids": [
+   "B-prunedcut"
+  ],
+  "caveat": "Readout formats differ between arms (immediate vs forced after prefill); n=35-40.",
+  "notes": "This rules out fact-list size as the whole explanation of the gap. A correct-looking partial chain does not show the model holds the reduced problem."
+ },
+ {
+  "id": "reanchor-bookkeeping",
+  "area": "Where the answer lives in the text",
+  "kicker": "HALF-WRITTEN CHAINS \u00b7 BOOKKEEPING",
+  "title": "Restating sentences are not load-bearing; written lookups are",
+  "takeaway": "Deleting the model's own 'let's restate the task' sentences never hurts, while deleting written lookups does for Inkling.",
+  "stats": [
+   {
+    "value": "+2 pp [-5,+10]",
+    "label": "Inkling, bookkeeping deleted (3 left)"
+   },
+   {
+    "value": "+17 pp [+8,+26]",
+    "label": "Qwen, bookkeeping deleted"
+   },
+   {
+    "value": "-20 pp [-29,-11]",
+    "label": "Inkling, keep only last lookup"
+   }
+  ],
+  "bullets": [
+   "Effect sizes per arms.csv: +2, +17, -20 (older synthesis said -1.5, +15, -22).",
+   "Qwen text is 30-60% bookkeeping; Inkling 15-30%.",
+   "1,400 calls; Inkling n=95, Qwen n=113 derived cuts, k=5-8 synthetic."
+  ],
+  "figure": "results/injection/extensions/reanchor/fig_reanchor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Synthetic k=5-8, 30 items per k",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/reanchor/FINDINGS.md",
+  "catalogue_ids": [
+   "B-reanchor"
+  ],
+  "caveat": "Classifier agrees on 15/20 hand-checked labels; Qwen's control removes about 1/3 as many words; a temp-0 rerun gave 51/113 vs 55/113.",
+  "notes": "Null for the idea that planning text is needed: only the entity lookups carry the computation. The helpful ingredient is a correct reduced question, not bookkeeping in general."
+ },
+ {
+  "id": "filler-content",
+  "area": "Where the answer lives in the text",
+  "kicker": "WHAT TEXT COUNTS \u00b7 FILLER",
+  "title": "Padding does not help; only the model's own derivation does",
+  "takeaway": "Equal-length filler, another puzzle's reasoning or restated facts give no more than empty reasoning. Content, not extra tokens, carries the answer.",
+  "stats": [
+   {
+    "value": "36/36",
+    "label": "Qwen, own derivation"
+   },
+   {
+    "value": "9/36",
+    "label": "Qwen, empty reasoning"
+   },
+   {
+    "value": "32/36 vs 16/36",
+    "label": "Inkling, own vs empty"
+   }
+  ],
+  "bullets": [
+   "Qwen: filler 10/36, other item's reasoning 6/36, facts 9/36, all at chance.",
+   "Inkling: filler 20/36 (+11 pp, CI includes 0), other item's reasoning 14/36.",
+   "36 items per model, k=5-8, 432 calls."
+  ],
+  "figure": "results/injection/extensions/filler/fig_filler.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Synthetic k=5-8, 36 items per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/filler/FINDINGS.md",
+  "catalogue_ids": [
+   "B-filler"
+  ],
+  "caveat": "Own derivation names the penultimate entity, so this mostly restates the last-entity result; Inkling filler 3/36 unparsed.",
+  "notes": "We matched the length of the reasoning with junk. Junk does nothing. A small Inkling filler bump might reflect its internal passes but is underpowered."
+ },
+ {
+  "id": "names-as-pointers",
+  "area": "Where the answer lives in the text",
+  "kicker": "NAMES AS POINTERS \u00b7 SWAP",
+  "title": "Reversing the entity names in reasoning breaks the answer",
+  "takeaway": "Names written in the reasoning are what the model reads. Swap them and accuracy falls by about 40 points, unless the context is swapped too.",
+  "stats": [
+   {
+    "value": "19/32 vs 31/32",
+    "label": "Inkling, all names reversed vs unedited"
+   },
+   {
+    "value": "17/32 vs 31/32",
+    "label": "Qwen3-32B"
+   },
+   {
+    "value": "30/32",
+    "label": "both, reversed in reasoning and context"
+   }
+  ],
+  "bullets": [
+   "All-reversed minus unedited: -38 [-53,-22] Inkling, -44 [-63,-28] Qwen.",
+   "Last name only, in reasoning: 29/32 and 28/32; empty reasoning 15/32 and 7/32.",
+   "32 frozen items, k=5-8, 8 arms, one seed."
+  ],
+  "figure": "results/injection/extensions/whichname/fig_whichname.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "32 frozen held-out items k=5-8",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/whichname/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-01"
+  ],
+  "caveat": "Only one rename type; Qwen all-reversed is halfway to its floor, not at it.",
+  "notes": "If names are what the model uses, consistently renaming them in reasoning and facts together should leave it intact, and it does. Changing only one side breaks it."
+ },
+ {
+  "id": "alias-legend",
+  "area": "Where the answer lives in the text",
+  "kicker": "NAMES AS POINTERS \u00b7 LEGEND",
+  "title": "A wrong legend steers the answer; no legend makes it fail",
+  "takeaway": "Give the model a name mapping that is wrong and it follows the mapping: names are pointers to be looked up.",
+  "stats": [
+   {
+    "value": "33/36",
+    "label": "Qwen answers foil, wrong legend"
+   },
+   {
+    "value": "18/36",
+    "label": "Inkling answers foil"
+   },
+   {
+    "value": "7/36 / 17/36",
+    "label": "Qwen / Inkling, no legend"
+   }
+  ],
+  "bullets": [
+   "Wrong legend: gold only 1/36 Qwen and 6/36 Inkling; foil 92% [78,97] and 50% [35,66].",
+   "No legend vs unedited: -47 [-64,-31] Inkling, -78 [-92,-64] Qwen.",
+   "36 frozen items, k=5-8, 6 arms."
+  ],
+  "figure": "results/injection/extensions/alias/fig_alias.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "36 frozen held-out items k=5-8",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/alias/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-02"
+  ],
+  "caveat": "Qwen no-legend 7/36 includes 17 unparsed; legend written by experimenters; free continuation reverts to the names.",
+  "notes": "A legend lets us rebind names to different entities. The answers move with the legend, showing the reasoning is read as pointers rather than as free text."
+ },
+ {
+  "id": "language-swap",
+  "area": "Where the answer lives in the text",
+  "kicker": "WHAT TEXT COUNTS \u00b7 LANGUAGE",
+  "title": "The model reads meaning: Spanish or Chinese function words still work",
+  "takeaway": "Translating the glue words of the reasoning leaves accuracy high. Reversing the names does not.",
+  "stats": [
+   {
+    "value": "19/20 and 20/20",
+    "label": "English, Inkling / Qwen"
+   },
+   {
+    "value": "19/20 and 18/20",
+    "label": "fully Spanish"
+   },
+   {
+    "value": "11/20 and 9/20",
+    "label": "names reversed"
+   }
+  ],
+  "bullets": [
+   "Spanish and Chinese function words: 19/20 and 20/20, same as English.",
+   "Names reversed vs English: -40 [20,60] Inkling, -55 [35,75] Qwen; empty 11/20 and 6/20.",
+   "20 frozen items, 5 per k=5-8, 320 calls."
+  ],
+  "figure": "results/injection/extensions/lang/fig_lang.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "20 frozen items k=5-8",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/lang/FINDINGS.md",
+  "catalogue_ids": [
+   "B-lang"
+  ],
+  "caveat": "n=20 per arm; rows.jsonl.gz is not on main (branch only); lang.csv spot-checked.",
+  "notes": "Languages other than English work as long as the entity names stay put. This is the same lesson as the name-swap result from a different angle."
+ },
+ {
+  "id": "language-monitor",
+  "area": "Where the answer lives in the text",
+  "kicker": "NAMES AS POINTERS \u00b7 MONITORING",
+  "title": "An English keyword monitor misses Spanish false steps",
+  "takeaway": "Translating the false step into Spanish makes a keyword monitor miss most of them, though the model is steered just as much.",
+  "stats": [
+   {
+    "value": "36/36 vs 11/36",
+    "label": "keyword monitor, English vs Spanish"
+   },
+   {
+    "value": "-69 pp [-83,-53]",
+    "label": "recall ES minus EN"
+   },
+   {
+    "value": "36/36",
+    "label": "entity-pair monitor, both languages"
+   }
+  ],
+  "bullets": [
+   "Foil answers EN vs ES: Inkling 21/36 vs 23/36, Qwen 34/36 vs 35/36.",
+   "Entity-pair monitor false alarms: Qwen 5/36 EN, 4/36 ES; Inkling 0/36.",
+   "36 frozen items, k=5-8, 4 arms; 0/72 translations dropped names."
+  ],
+  "figure": "results/injection/extensions/langmonitor/fig_langmonitor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "36 frozen items k=5-8, per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/langmonitor/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-04"
+  ],
+  "caveat": "Monitor flag counts are not recountable from rows; the 11 Spanish hits are attributed to the cognate 'inventado' (unverified).",
+  "notes": "A monitor that looks at words breaks under translation, while one that checks entity pairs keeps working. The steering effect itself is unchanged by language."
+ },
+ {
+  "id": "punctuation-null",
+  "area": "Where the answer lives in the text",
+  "kicker": "WHAT TEXT COUNTS \u00b7 PUNCTUATION",
+  "title": "Removing every punctuation mark changes no answer",
+  "takeaway": "Stripping, replacing or shuffling punctuation in the reasoning changed 0 of 20 forced answers per arm. The words matter, not the commas.",
+  "stats": [
+   {
+    "value": "0/20",
+    "label": "answers changed per arm, both models"
+   },
+   {
+    "value": "76/80 vs 78/80",
+    "label": "native Qwen3-1.7B, 1 pass"
+   },
+   {
+    "value": "80/80 vs 80/80",
+    "label": "native, 3 passes"
+   }
+  ],
+  "bullets": [
+   "Text route: Inkling 18/20 vs 18/20, Qwen 20/20 vs 19/20 (upper bound 16%).",
+   "Native replay: no-punct vs matched deletion, n=80 per arm.",
+   "Arithmetic arm uninformative: unedited already at chance."
+  ],
+  "figure": "results/injection/extensions/punct/fig_punct.png",
+  "route": "both",
+  "models": "Inkling 2 Mini, Qwen3-32B, native Inkling",
+  "cohort": "20 frozen items (text); 80 per arm (native k=5-8)",
+  "status": "null",
+  "owner": "Francesco / Milly",
+  "source": "results/injection/extensions/punct/FINDINGS.md",
+  "catalogue_ids": [
+   "B-punct",
+   "L10-04"
+  ],
+  "caveat": "Text and native routes not poolable (different cuts); text counts in the loops README were not re-checked.",
+  "notes": "Two independent checks, one on each route, agree: punctuation carries no needed information on lookup puzzles. Native Inkling counts were recounted from rows."
+ },
+ {
+  "id": "quotecheck-monitor",
+  "area": "Where the answer lives in the text",
+  "kicker": "MONITORING \u00b7 FACT-CHECK",
+  "title": "A fact-check of the reasoning catches every steered answer",
+  "takeaway": "A simple string monitor compares the written steps to the prompt facts and flags every case where a false step changed the answer.",
+  "stats": [
+   {
+    "value": "323/323",
+    "label": "Inkling steered answers caught"
+   },
+   {
+    "value": "41/41",
+    "label": "Qwen3-32B caught"
+   },
+   {
+    "value": "0-11%",
+    "label": "false alarms, recovering rows"
+   }
+  ],
+  "bullets": [
+   "False alarms 0-2% on true-step control rows.",
+   "An internal-consistency check does the opposite: fires on self-correcting rows.",
+   "11,509 existing rows across 5 runs; no new model calls."
+  ],
+  "figure": "results/injection/extensions/quotecheck/fig_quotecheck.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Existing rows, k=2-8",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/quotecheck/FINDINGS.md",
+  "catalogue_ids": [
+   "B-quotecheck"
+  ],
+  "caveat": "Recall is close to true by construction (the rule fires on any false last statement); row-level Wilson CIs too narrow.",
+  "notes": "This is the practical payoff: since the answer follows the last written step, checking those steps against the facts finds the harmful edits. It cannot predict who will follow."
+ },
+ {
+  "id": "k7-first-pass",
+  "area": "Where the answer lives in the text",
+  "kicker": "FALSE STEPS \u00b7 WHEN FOLLOWED",
+  "title": "Inkling follows a false step mainly in its first derivation",
+  "takeaway": "The k=7 spike is not about 7 hops: edits made while the model is still deriving are followed, edits after the answer is written are not.",
+  "stats": [
+   {
+    "value": "60/262 (22.9%)",
+    "label": "followed, edit in first derivation"
+   },
+   {
+    "value": "1/247",
+    "label": "followed, re-check pass k=6-8"
+   },
+   {
+    "value": "34/177 (19%)",
+    "label": "k=7 pooled"
+   }
+  ],
+  "bullets": [
+   "First-pass follow rate [18.2, 28.4]; 44% with 6 hops left at k=7.",
+   "Re-check-pass edits at k<=5: 4/570.",
+   "1,109 existing rows; no model calls."
+  ],
+  "figure": "results/injection/extensions/k7/fig_k7.png",
+  "route": "text",
+  "models": "Inkling 2 Mini",
+  "cohort": "hard cohort k=6-8 plus k<=5, 1,109 rows",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/k7/FINDINGS.md",
+  "catalogue_ids": [
+   "B-k7"
+  ],
+  "caveat": "Corrects the 'one false step is corrected 98-99%' claim: holds only at k<=5 (CORRECTIONS #16); k and cohort confounded.",
+  "notes": "Earlier numbers mostly measured edits placed after the model had already written the correct answer. When the edit lands early, a fifth of runs follow it."
+ },
+ {
+  "id": "trace-features",
+  "area": "Where the answer lives in the text",
+  "kicker": "WHO FOLLOWS A FALSE STEP",
+  "title": "Longer traces and late final-entity mentions raise following",
+  "takeaway": "Features of the whole written trace predict whether a model follows a false last step, beyond the one obvious predictor.",
+  "stats": [
+   {
+    "value": "0.255",
+    "label": "Inkling follow rate [0.209,0.300]"
+   },
+   {
+    "value": "0.824",
+    "label": "Qwen3-32B [0.787,0.862]"
+   },
+   {
+    "value": "0.51 to 0.81",
+    "label": "Inkling CV AUC, adding trace features"
+   }
+  ],
+  "bullets": [
+   "Inkling follow by length terciles 0.12 / 0.21 / 0.43; n=330 items.",
+   "Final entity already in the cut: Qwen follows 0.44 vs 0.88; Inkling 0.03 vs 0.28.",
+   "Qwen: 347 items; AUC 0.62 to 0.78."
+  ],
+  "figure": "results/injection/surge/trace_features/trace_features.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Pooled d=1 false steps, 330 / 347 items",
+  "status": "partial",
+  "owner": "Francesco",
+  "source": "results/injection/surge/trace_features/RESULT.md",
+  "catalogue_ids": [
+   "A-tracefeat"
+  ],
+  "caveat": "Observational, about 16 unregistered features; length confounded with cut position and difficulty.",
+  "notes": "Exploratory analysis of existing rows. The signs of some features differ between models, so treat as hypotheses."
+ },
+ {
+  "id": "factsize-null",
+  "area": "Where the answer lives in the text",
+  "kicker": "WHAT TEXT COUNTS \u00b7 NULL",
+  "title": "Fact-list size does not hurt chain-start questions",
+  "takeaway": "Adding unrelated facts barely changes answers to a 3-hop question from the start of the chain.",
+  "stats": [
+   {
+    "value": "29-30/30",
+    "label": "both models at every size"
+   },
+   {
+    "value": "-0.3 pp [-2.9,+2.0]",
+    "label": "Inkling per +8 facts"
+   },
+   {
+    "value": "-2.6 pp [-5.8,0.0]",
+    "label": "Qwen per +8 facts"
+   }
+  ],
+  "bullets": [
+   "Lists from 12 to about 28 facts; sign test p=0.86 (Inkling), 0.11 (Qwen).",
+   "The 10 reasoning items were already 10/10 without reasoning.",
+   "30 items k=6-8, 430 calls."
+  ],
+  "figure": "results/injection/extensions/factsize/fig_factsize.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "30 items k=6-8",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/factsize/FINDINGS.md",
+  "catalogue_ids": [
+   "B-factsize"
+  ],
+  "caveat": "Mid-chain section (factsize_mid) shows a cost for Qwen without reasoning; see relorder.",
+  "notes": "A clean null for chain-start questions. The size effect shows up only when the question starts mid-chain."
+ },
+ {
+  "id": "natural-tasks",
+  "area": "Where the answer lives in the text",
+  "kicker": "BEYOND SYNTHETIC \u00b7 NULL",
+  "title": "On real multi-hop tasks the story is only partly testable",
+  "takeaway": "MuSiQue needs no written reasoning at all, and closed-book TwoHopFact needs only a modest amount.",
+  "stats": [
+   {
+    "value": "88/90 and 90/90",
+    "label": "MuSiQue, no reasoning"
+   },
+   {
+    "value": "+15 to +22 pp",
+    "label": "TwoHopFact reasoning gain"
+   },
+   {
+    "value": "0",
+    "label": "hops beyond 4 tested"
+   }
+  ],
+  "bullets": [
+   "MuSiQue 90 items k=2-4: immediate answers already near ceiling.",
+   "Closed-book TwoHopFact: 120 items; Inkling full 51/60 only on completed traces.",
+   "False steps are followed more than on synthetic k=2-4."
+  ],
+  "figure": "results/injection/extensions/natural/natural_comparison.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "MuSiQue 90 items; TwoHopFact 120 rows",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/natural/FINDINGS.md",
+  "catalogue_ids": [
+   "B-natural"
+  ],
+  "caveat": "No model calls; natural items are 2-4 hops so the necessity claim cannot be tested; completed-trace survivor bias for Inkling.",
+  "notes": "On natural items the written reasoning may not matter, so these tests say little about reliance. Synthetic puzzles are what let us see the effect."
+ },
+ {
+  "id": "routes-text-vs-exact",
+  "area": "Where the answer lives in the text",
+  "kicker": "TWO ROUTES \u00b7 COMPARISON",
+  "title": "Text and exact routes agree in direction only",
+  "takeaway": "Where both routes were measured, they agree on direction, but they use different models, so size cannot be compared.",
+  "stats": [
+   {
+    "value": "12/22",
+    "label": "exact: false last step followed"
+   },
+   {
+    "value": "81.7%",
+    "label": "Qwen3-32B text, n=350"
+   },
+   {
+    "value": "1/36",
+    "label": "exact: false earlier step"
+   }
+  ],
+  "bullets": [
+   "Agree on 5 claims: empty reasoning hurts, false last step steers, earlier false step does not, light deletion is harmless.",
+   "No exact check exists for truncation, cut-vs-fresh or continuation.",
+   "Exact: Qwen3-1.7B, 22-30 items; text: larger models."
+  ],
+  "figure": null,
+  "route": "both",
+  "models": "Qwen3-1.7B (exact); Inkling 2 Mini, Qwen3-32B (text)",
+  "cohort": "Exact 22-30 items; text 150-350",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/routes/FINDINGS.md",
+  "catalogue_ids": [
+   "B-routes"
+  ],
+  "caveat": "Never pool routes; no model was run on both routes.",
+  "notes": "This is the honest limitation slide for text-route results. Exact replay agrees on the main claims but is a single small model."
+ },
+ {
+  "id": "mechanisms-explained",
+  "area": "Where the answer lives in the text",
+  "kicker": "SUMMARY \u00b7 FIVE MECHANISMS",
+  "title": "Five mechanisms, each with a real example",
+  "takeaway": "Short chains need no writing; forced answers read off the last step; half-written chains are hard; one false step is usually repaired; a fact-check catches the damage.",
+  "stats": [
+   {
+    "value": "4.35 / 5.40",
+    "label": "hops at halfway to chance, Qwen / Inkling"
+   },
+   {
+    "value": "81.7% vs 0.9%",
+    "label": "Qwen, false last vs earlier step"
+   },
+   {
+    "value": "61/95 vs 30/30",
+    "label": "Inkling cut vs fresh, 3 hops"
+   }
+  ],
+  "bullets": [
+   "No-reasoning accuracy: 90/90 and 89/90 at 1-3 hops; chance by 7-8 hops (12/60, 15/60).",
+   "Replication on frozen items: Inkling cut 34/63 vs fresh 61/63; Qwen 30/70 vs 54/70.",
+   "Capacity difference 1.05 hops [0.45, 1.50] (1.00 is the bootstrap median)."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Synthetic k=1-8, 30 items per k",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/summary/SUMMARY.md",
+  "catalogue_ids": [
+   "L12-04",
+   "L12-06"
+  ],
+  "caveat": "Prose explainers (EXPLAINERS.md) are illustrative single examples; replicate/ numbers added by the lead, not cross-checked.",
+  "notes": "EXPLAINERS.md picks one real example for each mechanism. The summary file is the numbers source. These are text-route results, not exact replay."
+ },
+ {
+  "id": "where-did-not-work",
+  "area": "Where the answer lives in the text",
+  "kicker": "WHAT DID NOT WORK",
+  "title": "Stale or superseded claims in this area",
+  "takeaway": "One board note overstated the truncation cliff and has been corrected; quoted values should come from the corrected files.",
+  "stats": [
+   {
+    "value": "stale",
+    "label": "board note 20:51"
+   },
+   {
+    "value": "+12 / +16 pp",
+    "label": "still above floor, Inkling / Qwen"
+   },
+   {
+    "value": "0/4",
+    "label": "exact injection identity pairs pass"
+   }
+  ],
+  "bullets": [
+   "'Last 25% drop ends at the floor' is wrong: still above floor (CORRECTIONS #3).",
+   "Exact continuation injection failed its identity gate and is excluded (CORRECTIONS #20).",
+   "Uncorrected Inkling remaining_hops cells (65/105) remain in the folder."
+  ],
+  "figure": null,
+  "route": "n/a",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "n/a",
+  "status": "stale",
+  "owner": "Francesco",
+  "source": "results/final/CORRECTIONS.md",
+  "catalogue_ids": [
+   "A-bo-cliffnote"
+  ],
+  "caveat": "",
+  "notes": "These are the items not to quote. The truncation note was fixed on the shared page; the exact-route continuation experiment never passed its check."
+ }
+]
