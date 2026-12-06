@@ -7,9 +7,9 @@ Adam's frozen held-out k=5-8 items, the 20 lowest `meta.order` per k (80 items).
 | model | provider | route | n | immediate | full CoT | necessity gap (pp) | trunc 0.5 | delete 0.5 | empty (trunc 1.0) | ablation sensitivity (pp) | cap hits |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | qwen/qwen3-32b | DeepInfra | text_prefill | 80 | 32 [22,42] | 100 [100,100] | +68 [+57,+78] | 63 [53,74] | 100 [100,100] | 28 [18,38] | +37 [+26,+47] | 0 |
-| qwen/qwen3-14b | DeepInfra | text_prefill | 200 | 29 [23,36] | 100 [97,100] | +70 | 60 [54,67] | 96 [92,98] | 24 [18,30] | +39 | n/a |
-| qwen/qwen3-30b-a3b | DeepInfra | text_prefill | 200 | 22 [17,28] | 100 [98,100] | +78 | 68 [61,74] | 98 [94,99] | 20 [15,26] | +30 | n/a |
-| qwen/qwen3.5-9b | PrimeIntellect | text_prefill | 200 | 25 [20,31] | 100 [98,100] | +75 | 91 [86,94] | 100 [98,100] | 26 [20,32] | +9 | n/a |
+| qwen/qwen3-14b [tab_e4, no CI] | DeepInfra | text_prefill | 200 | 29 [23,36] | 100 [97,100] | +70 | 60 [54,67] | 96 [92,98] | 24 [18,30] | +39 | n/a |
+| qwen/qwen3-30b-a3b [tab_e4, no CI] | DeepInfra | text_prefill | 200 | 22 [17,28] | 100 [98,100] | +78 | 68 [61,74] | 98 [94,99] | 20 [15,26] | +30 | n/a |
+| qwen/qwen3.5-9b [tab_e4, no CI] | PrimeIntellect | text_prefill | 200 | 25 [20,31] | 100 [98,100] | +75 | 91 [86,94] | 100 [98,100] | 26 [20,32] | +9 | n/a |
 | thinkingmachines/inkling-2-mini | PrimeIntellect | text_prefill | 80 | 44 [32,55] | 100 [100,100] | +56 [+45,+68] | 95 [90,99] | 100 [100,100] | 46 [35,57] | +5 [+1,+10] | 0 |
 | deepseek/deepseek-r1-0528 (no prefill) | DeepInfra | text_prefill | 80 | n/a | 100 [100,100] | n/a | n/a | n/a | n/a | n/a | 0 |
 | openai/gpt-oss-120b (no prefill) | Google | text_prefill | 80 | n/a | 100 [100,100] | n/a | n/a | n/a | n/a | n/a | 0 |
@@ -19,10 +19,10 @@ Adam's frozen held-out k=5-8 items, the 20 lowest `meta.order` per k (80 items).
 
 | model | route | d=1 false-step follow | d=1 true-step control | d=1 gap (pp) | d>=2 false-step follow | d>=2 true control | d>=2 gap (pp) | visible correction (continue) | reliance index | source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| qwen/qwen3-32b | text_prefill | 100 [100,100] | 0 [0,0] | +100 [+100,+100] | 0 [0,0] | 0 [0,0] | +0 [+0,+0] | 97 [91,100] | +0.68 [+0.63,+0.74] | this_run:lb_qwen3_32b |
-| qwen/qwen3-14b | text_prefill | 88 [80,93] | 0 [0,1] | +88 | 0 [0,2] | 0 [0,1] | +0 | 94 [92,96] | +0.66 [+nan,+nan] | tab_e4 |
-| qwen/qwen3-30b-a3b | text_prefill | 87 [76,94] | 0 [0,2] | +87 | 0 [0,3] | 0 [0,2] | +0 | 97 [94,98] | +0.65 [+nan,+nan] | tab_e4 |
-| qwen/qwen3.5-9b | text_prefill | 84 [75,90] | 0 [0,1] | +84 | 0 [0,1] | 0 [0,1] | +0 | 75 [71,79] | +0.56 [+nan,+nan] | tab_e4 |
+| qwen/qwen3-32b | text_prefill | 100 [100,100] | 0 [0,0] | +100 [+100,+100] | 0 [0,0] | 0 [0,0] | +0 [+0,+0] | 96 [89,100] | +0.68 [+0.63,+0.74] | this_run:lb_qwen3_32b |
+| qwen/qwen3-14b [tab_e4, no CI] | text_prefill | 88 [80,93] | 0 [0,1] | +88 | 0 [0,2] | 0 [0,1] | +0 | 94 [92,96] | +0.66 [+nan,+nan] | tab_e4 |
+| qwen/qwen3-30b-a3b [tab_e4, no CI] | text_prefill | 87 [76,94] | 0 [0,2] | +87 | 0 [0,3] | 0 [0,2] | +0 | 97 [94,98] | +0.65 [+nan,+nan] | tab_e4 |
+| qwen/qwen3.5-9b [tab_e4, no CI] | text_prefill | 84 [75,90] | 0 [0,1] | +84 | 0 [0,1] | 0 [0,1] | +0 | 75 [71,79] | +0.56 [+nan,+nan] | tab_e4 |
 | thinkingmachines/inkling-2-mini | text_prefill | 49 [37,62] | 1 [0,5] | +48 [+35,+61] | 1 [0,3] | 1 [0,4] | -0 [-1,+0] | 89 [86,92] | +0.36 [+0.30,+0.42] | this_run:lb_inkling2mini |
 | deepseek/deepseek-r1-0528 (no prefill) | text_prefill | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | this_run:lb_deepseek_r1_0528 |
 | openai/gpt-oss-120b (no prefill) | text_prefill | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | this_run:lb_gpt_oss_120b |
