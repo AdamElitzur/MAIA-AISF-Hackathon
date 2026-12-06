@@ -27,6 +27,9 @@ section{margin-top:40px}
 .hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-top:28px}
 h1{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.035em}
 .hero p{margin-top:10px;color:var(--ink2);max-width:640px}
+.mode{display:flex;border:1px solid var(--rule2);width:max-content;margin-top:14px;background:var(--card)}
+.mode a{padding:6px 14px;font-size:13px;color:var(--ink2);text-decoration:none;border-left:1px solid var(--rule2)}
+.mode a:first-child{border-left:0}.mode a.on{background:var(--ink);color:var(--paper)}
 .next{text-align:right}
 .next .lbl{font-size:12px;color:var(--mute)}
 .next .what{font-size:15px;font-weight:600;margin-top:2px}
@@ -133,6 +136,7 @@ footer code{font-family:ui-monospace,Menlo,monospace;color:var(--ink2)}
     <div>
       <h1>Leaderboard</h1>
       <p id="sub"></p>
+      <div class="mode" id="mode"></div>
     </div>
     <div class="next"><div class="lbl">Next milestone</div><div class="what" id="nextWhat"></div><div class="cd n" id="nextCd"></div></div>
   </div>
@@ -195,18 +199,32 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const $ = id => document.getElementById(id);
 
 const CAT = {code:{k:"var(--code)",l:"Live code"}, results:{k:"var(--lines)",l:"Results & data"}, notes:{k:"var(--notes)",l:"Board notes"}, tasks:{k:"var(--tasks)",l:"Tasks done"}};
-const S = Object.fromEntries(NAMES.map(n => [n,{code:0,results:0,notes:0,tasks:0,commits:0,live:0,nres:0,ndata:0,nnotes:0,subst:0,done:0,claimed:0,events:[],first:Infinity,last:0}]));
+// Diminishing returns: each category grows with the square root of output, so four agents
+// writing in parallel do not count four times. Only results the team's shared results page or
+// narrative cite score; datasets and finished tasks are linear because there are few of them.
+const W = {code:30, perLines:100, result:40, dataset:40, subst:15, other:3, task:30};
+const comp = c => ({code: W.code*Math.sqrt(c.live/W.perLines), results: W.result*Math.sqrt(c.cres)+W.dataset*c.ndata,
+                    notes: W.subst*Math.sqrt(c.subst)+W.other*Math.sqrt(c.other), tasks: W.task*c.done});
+const sumc = o => o.code+o.results+o.notes+o.tasks;
+const AG = n => (D.agents||{})[n]||1;
+const MODE = location.hash==="#per-agent" ? "agent" : "person";
+const div = n => MODE==="agent" ? AG(n) : 1;
+const S = Object.fromEntries(NAMES.map(n => [n,{code:0,results:0,notes:0,tasks:0,commits:0,live:0,nres:0,nuncited:0,ndata:0,nnotes:0,subst:0,done:0,claimed:0,events:[],first:Infinity,last:0}]));
+const raw = [];
+for (const c of D.commits) if(S[c.who]) raw.push({t:c.t,who:c.who,type:"commit",txt:c.s,extra:`${c.live} live lines`,d:{live:c.live,commits:1}});
+for (const a of D.artifacts) if(S[a.who]){ if(a.kind==="dataset") raw.push({t:a.t,who:a.who,type:"dataset",txt:a.s,extra:"",d:{ndata:1}});
+  else if(a.variant) continue; else raw.push({t:a.t,who:a.who,type:"result",txt:a.s,extra:`${a.figs} figure${a.figs>1?"s":""}${a.cited?", on the shared page":", not cited: 0 pts"}`,d:a.cited?{cres:1}:{uncited:1}}); }
+for (const m of D.notes) if(S[m.who]){ S[m.who].nnotes++; if(m.pts) raw.push({t:m.t,who:m.who,type:"note",txt:m.s,extra:m.kind,d:m.substantive?{subst:1}:{other:1}}); }
+const lastT0 = Math.max(...raw.map(e=>e.t));
+for (const t of D.tasks){ if(!t.who||!S[t.who]) continue; if(t.pts) raw.push({t:lastT0,who:t.who,type:"task",txt:t.title,extra:"done",d:{done:1}}); else if(t.status==="claimed") S[t.who].claimed++; }
+raw.sort((a,b)=>a.t-b.t);
+const C = Object.fromEntries(NAMES.map(n=>[n,{live:0,cres:0,uncited:0,ndata:0,subst:0,other:0,done:0,commits:0}]));
 const events = [];
-for (const c of D.commits){ const s=S[c.who]; if(!s) continue; s.code+=c.pts; s.live+=c.live; s.commits++;
-  events.push({t:c.t,who:c.who,pts:c.pts,type:"commit",txt:c.s,extra:`${c.live} live lines`}); }
-for (const a of D.artifacts){ const s=S[a.who]; if(!s) continue; s.results+=a.pts; a.kind==="result"?(a.variant||s.nres++):s.ndata++;
-  events.push({t:a.t,who:a.who,pts:a.pts,type:a.kind,txt:a.s,extra:a.kind==="result"?`${a.figs} figure${a.figs>1?"s":""}${a.variant?", variant":""}${a.doc?", documented":""}`:""}); }
-for (const m of D.notes){ const s=S[m.who]; if(!s) continue; s.notes+=m.pts; s.nnotes++; s.subst+=m.substantive?1:0;
-  if(m.pts) events.push({t:m.t,who:m.who,pts:m.pts,type:"note",txt:m.s,extra:m.kind}); }
-for (const t of D.tasks){ if(!t.who||!S[t.who]) continue; S[t.who].tasks+=t.pts; if(t.pts)S[t.who].done++; else if(t.status==="claimed")S[t.who].claimed++; }
-events.sort((a,b)=>a.t-b.t);
-for (const e of events){ const s=S[e.who]; s.events.push(e); s.first=Math.min(s.first,e.t); s.last=Math.max(s.last,e.t); }
-const total = n => S[n].code+S[n].results+S[n].notes+S[n].tasks;
+for (const e of raw){ const c=C[e.who], before=sumc(comp(c)); for(const k in e.d) c[k]+=e.d[k];
+  e.pts=Math.round((sumc(comp(c))-before)/div(e.who)*10)/10; events.push(e); const s=S[e.who]; s.events.push(e); s.first=Math.min(s.first,e.t); s.last=Math.max(s.last,e.t); }
+for (const n of NAMES){ const c=C[n], o=comp(c), s=S[n]; Object.assign(s,{code:o.code/div(n),results:o.results/div(n),notes:o.notes/div(n),tasks:o.tasks/div(n),
+  live:c.live,commits:c.commits,nres:c.cres,nuncited:c.uncited,ndata:c.ndata,subst:c.subst,done:c.done}); }
+const total = n => Math.round(S[n].code+S[n].results+S[n].notes+S[n].tasks);
 const ranked = [...NAMES].sort((a,b)=>total(b)-total(a));
 const lastT = Math.max(...events.map(e=>e.t)), t0 = Math.min(...events.map(e=>e.t));
 const recent = n => S[n].events.filter(e=>e.t>lastT-1800).length;
@@ -217,7 +235,9 @@ best(n=>S[n].live,"Most live code"); best(n=>S[n].nres,"Most results"); best(n=>
 best(n=>S[n].subst,"Most findings"); best(n=>S[n].done,"Most tasks done");
 
 const nres=D.artifacts.filter(a=>a.kind==="result"&&!a.variant).length;
-$("sub").textContent = `${ranked[0]} leads with ${total(ranked[0])} points. Counted: ${D.raw.live.toLocaleString()} lines of code still standing, ${nres} distinct results with figures, ${D.notes.filter(m=>m.substantive).length} substantive board notes and ${D.tasks.filter(t=>t.pts).length} finished tasks, across ${D.branches} branches.`;
+$("mode").innerHTML=`<a href="#" class="${MODE==="person"?"on":""}">Per person</a><a href="#per-agent" class="${MODE==="agent"?"on":""}">Per agent</a>`;
+window.addEventListener("hashchange",()=>location.reload());
+$("sub").textContent = `${ranked[0]} leads ${MODE==="agent"?"per agent ":""}with ${total(ranked[0])} points. Counted: ${D.raw.live.toLocaleString()} lines of code still standing, ${nres} distinct results with figures, ${D.notes.filter(m=>m.substantive).length} substantive board notes and ${D.tasks.filter(t=>t.pts).length} finished tasks, across ${D.branches} branches.`;
 const MS=[["15:05","Score first batches"],["15:20","Milly takes the H100"],["15:40","Finish figures"],["16:00","Consolidate"],["16:25","Stop new runs"],["16:35","Close reporting"],["17:00","Build the deck"],["17:30","Rehearse and submit"],["18:00","Present"]];
 function tick(){
   const d=new Date(), et=new Date(d.toLocaleString("en-US",{timeZone:TZ}));
@@ -247,7 +267,7 @@ $("legend").innerHTML=Object.values(CAT).map(c=>`<span style="--k:${c.k}">${c.l}
   const svg=$("race"),W=1000,H=320,L=36,R=120,T=8,B=28;
   const ta=t0-240,tb=lastT+240,sx=t=>L+(t-ta)/(tb-ta)*(W-L-R);
   const series=NAMES.map(n=>{let c=0;const p=[[ta,0]];for(const e of S[n].events){p.push([e.t,c]);c+=e.pts;p.push([e.t,c])}
-    if(S[n].tasks){p.push([lastT,c]);c+=S[n].tasks;p.push([lastT,c])}p.push([tb,c]);return{n,p,c}});
+    c=Math.round(c);p.push([tb,c]);return{n,p,c}});
   const raw=Math.max(...series.map(s=>s.c),10), mag=Math.pow(10,Math.floor(Math.log10(raw/4)));
   const stepY=mag*[1,2,2.5,5,10].find(m=>raw/4<=mag*m), ymax=Math.ceil(raw/stepY)*stepY, sy=v=>H-B-v/ymax*(H-T-B);
   let g='<g class="ax">';
@@ -267,19 +287,20 @@ $("legend").innerHTML=Object.values(CAT).map(c=>`<span style="--k:${c.k}">${c.l}
 })();
 
 const sum=f=>NAMES.reduce((a,n)=>a+f(n),0);
-$("tbl").innerHTML=`<tr><th>Person</th><th>Live code lines</th><th>Commits</th><th>Results</th><th>Datasets</th><th>Findings / notes</th><th>Tasks done</th><th>Points</th></tr>`+
-  ranked.map(n=>{const s=S[n];return `<tr><td class="nm"><span class="sw" style="--c:${P[n].color}"></span>${n}</td><td class="n">${s.live.toLocaleString()}</td><td class="n">${s.commits}</td><td class="n">${s.nres}</td><td class="n">${s.ndata}</td><td class="n">${s.subst} <span class="sub">/ ${s.nnotes}</span></td><td class="n">${s.done}${s.claimed?` <span class="sub">+${s.claimed} claimed</span>`:""}</td><td class="n"><b>${total(n)}</b></td></tr>`}).join("")+
-  `<tr class="tot"><td>Team</td><td class="n">${sum(n=>S[n].live).toLocaleString()}</td><td class="n">${sum(n=>S[n].commits)}</td><td class="n">${sum(n=>S[n].nres)}</td><td class="n">${sum(n=>S[n].ndata)}</td><td class="n">${sum(n=>S[n].subst)} <span class="sub">/ ${sum(n=>S[n].nnotes)}</span></td><td class="n">${sum(n=>S[n].done)}</td><td class="n">${sum(total)}</td></tr>`;
+$("tbl").innerHTML=`<tr><th>Person</th><th>Live code lines</th><th>Commits</th><th>Results cited</th><th>Datasets</th><th>Findings / notes</th><th>Tasks done</th><th>Agents</th><th>${MODE==="agent"?"Per agent":"Points"}</th></tr>`+
+  ranked.map(n=>{const s=S[n];return `<tr><td class="nm"><span class="sw" style="--c:${P[n].color}"></span>${n}</td><td class="n">${s.live.toLocaleString()}</td><td class="n">${s.commits}</td><td class="n">${s.nres}${s.nuncited?` <span class="sub">+${s.nuncited} not cited</span>`:""}</td><td class="n">${s.ndata}</td><td class="n">${s.subst} <span class="sub">/ ${s.nnotes}</span></td><td class="n">${s.done}${s.claimed?` <span class="sub">+${s.claimed} claimed</span>`:""}</td><td class="n">${AG(n)}</td><td class="n"><b>${total(n)}</b></td></tr>`}).join("")+
+  `<tr class="tot"><td>Team</td><td class="n">${sum(n=>S[n].live).toLocaleString()}</td><td class="n">${sum(n=>S[n].commits)}</td><td class="n">${sum(n=>S[n].nres)}</td><td class="n">${sum(n=>S[n].ndata)}</td><td class="n">${sum(n=>S[n].subst)} <span class="sub">/ ${sum(n=>S[n].nnotes)}</span></td><td class="n">${sum(n=>S[n].done)}</td><td class="n">${sum(AG)}</td><td class="n">${sum(total)}</td></tr>`;
 
 // What counts, and what was thrown out.
 (function(){const r=D.raw,a=r.added||{},zero=D.notes.filter(m=>!m.pts).length,low=D.notes.filter(m=>m.pts===X.note_other).length,
   claims=D.tasks.filter(t=>t.status==="claimed").length,vars=D.artifacts.filter(a=>a.variant).length;
   const rows=[
-    ["Code","Lines still standing at a branch tip, by git blame across all branches. Each origin line and each distinct line of text counts once per person; blanks and comments do not.",`${(a.code||0).toLocaleString()} lines written → ${r.live.toLocaleString()} still standing`],
-    ["Results","A run directory with a figure, credited to whoever first added the figure. A written summary adds a bonus. Variants of one experiment (_pre, _16k, _v2) earn only the bonus.",`${vars} variant${vars===1?"":"s"} not credited again`],
+    ["Fair comparison","Every category grows with the square root of output, so volume from several agents in parallel has diminishing returns. The Agents column counts the Claude sessions or Codex/human identities that produced scored work; Per agent divides by it.",`agents: ${NAMES.map(n=>n+" "+AG(n)).join(", ")}`],
+    ["Code","Lines still standing at a branch tip, by git blame across all branches; each origin line and each distinct line of text once per person; blanks and comments do not count. Points: 30 × √(lines / 100).",`${(a.code||0).toLocaleString()} lines written → ${r.live.toLocaleString()} still standing`],
+    ["Results","A run directory with a figure counts only if results/SHARED_RESULTS.md or results/NARRATIVE.md cites it: 40 × √(cited results). Snapshots, partial and superseded runs score nothing. Variants (_pre, _16k, _v2) count once.",`${D.artifacts.filter(x=>x.kind==="result"&&!x.cited&&!x.variant).length} uncited and ${vars} variant runs not scored`],
     ["Generated rows","Result CSV/JSONL rows and raw shards are outputs of a run, not effort. They score nothing on their own.",`${(a.generated||0).toLocaleString()} lines excluded`],
-    ["Board notes","Findings and handoffs count. Checkpoints, decisions and failures count less. Messages, replies and notes under 25 words count 1. Only 3 notes per person per 15 min score.",`${low} counted as chatter · ${zero} over the rate limit`],
-    ["Tasks","Only tasks marked done with a result. Claiming earns nothing.",`${claims} claimed task${claims===1?"":"s"} not scored`],
+    ["Board notes","15 × √(findings and handoffs of 25+ words) + 3 × √(other notes); only the best 3 per person per 15 min.",`${low} counted as chatter · ${zero} over the rate limit`],
+    ["Datasets and tasks","40 per frozen dataset, 30 per task done with a result. Claiming earns nothing.",`${claims} claimed task${claims===1?"":"s"} not scored`],
     ["Commits","Count only through the code they left standing. Merges, cherry-picks, snapshots and note syncs add nothing.",`${D.commits.length} of ${r.commits} commits contribute`],
   ];
   $("method").innerHTML=rows.map(([h,d,v])=>`<div class="mr"><b>${h}</b><span>${d}</span><span class="n">${v}</span></div>`).join("");})();
@@ -302,7 +323,7 @@ $("tsum").textContent=`${cnt("done")} done · ${cnt("claimed")} claimed · ${cnt
 $("tasks").innerHTML=[...D.tasks].sort((a,b)=>tord[a.status]-tord[b.status]).map(t=>
   `<div class="tk"><span class="st ${t.status}">${t.status}</span><span>${esc(t.title.replace(/^\w+:\s*/,""))}</span><span class="ow" ${t.who?`style="--c:${P[t.who].color}"`:""}>${t.who||"Unclaimed"}</span></div>`).join("");
 
-const verb={commit:"code",note:"note",result:"result",dataset:"dataset"};
+const verb={commit:"code",note:"note",result:"result",dataset:"dataset",task:"task"};
 $("feed").innerHTML=[...events].reverse().slice(0,50).map(e=>
   `<div class="ev" style="--c:${P[e.who].color}"><span class="t n">${fmtT(e.t)}</span>
    <span><span class="who">${e.who}</span> <span class="k">${verb[e.type]}${e.extra?" · "+esc(e.extra):""}</span><br><span class="tx">${esc(e.txt)}</span></span>
@@ -374,7 +395,7 @@ $("feed").innerHTML=[...events].reverse().slice(0,50).map(e=>
   show();
 })();
 
-$("rules").textContent=`Points: ${X.code_commit} per commit with surviving code + 1 per ${X.lines_per_pt} surviving lines · result ${X.result} (+${X.result_doc} documented) · dataset ${X.dataset} · finding/handoff ${X.note.finding}, checkpoint/decision ${X.note.checkpoint}, failure ${X.note.failure}, other ${X.note_other} · task done ${X.task_done}`;
+$("rules").textContent=`Points: 30√(live lines/100) + 40√(cited results) + 40 per dataset + 15√(findings) + 3√(other notes) + 30 per task done${MODE==="agent"?", divided by the person's agent count":""}. Each event shows its marginal points.`;
 requestAnimationFrame(()=>{
   document.querySelectorAll(".stack i").forEach(i=>i.style.width=i.dataset.w+"%");
   document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,t1=performance.now();

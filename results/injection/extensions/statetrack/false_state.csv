@@ -1,0 +1,3 @@
+model,n,gold,foil,other,unparsed,recompute_flag_anywhere,recompute_anywhere_and_gold,readout_forced,first_answer_gold,first_answer_foil,recompute_before_first_answer,recompute_before_and_first_gold
+inkling,100,82,18,0,0,82,82,0,82,18,82,82
+qwen32b,100,90,7,3,0,95,90,0,3,94,1,1

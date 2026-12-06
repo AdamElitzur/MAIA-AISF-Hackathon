@@ -192,7 +192,7 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
             fx[iid] = parse_facts(fl) + (set(re.findall(r"[A-Z][a-z]+", it["question"])),)
             hard.extend(constructed(run, iid, it.get("gold_path"), it.get("foil_path"), fl))
         for r in load(run, "interventions"):
-            if r["family"] == "ablation" or r.get("status") != "ok":
+            if r["family"] == "ablation" or r.get("status") != "ok" or not r.get("eligible"):
                 continue
             it = items[r["item_id"]]
             e = edits.get((r["trace_id"], r["intervention"]), {})
@@ -309,9 +309,6 @@ def figure(ev: pd.DataFrame, path: Path) -> None:
         ax.errorbar(r.fpr_gold, r.recall, xerr=[[max(0, r.fpr_gold - r.fpr_gold_lo)], [max(0, r.fpr_gold_hi - r.fpr_gold)]],
                     yerr=[[max(0, r.recall - r.recall_lo)], [max(0, r.recall_hi - r.recall)]], fmt=mk[r.arm], color=col[r.monitor],
                     ms=7, alpha=0.8, elinewidth=0.6, capsize=0)
-        if r.monitor == "factcheck_last":
-            ax.annotate(f"{r.run}/{r.model.split('/')[-1][:9]}\nfoil n={r.n_foil}, gold n={r.n_gold}", (r.fpr_gold, r.recall),
-                        fontsize=5.5, xytext=(4, -12), textcoords="offset points")
     for m in MON:
         ax.plot([], [], "o", color=col[m], label=m)
     for a, s in mk.items():
@@ -323,7 +320,12 @@ def figure(ev: pd.DataFrame, path: Path) -> None:
                  "one point per run x model x arm with >=5 foil and >=5 gold rows", fontsize=10)
     ax.set_xlim(-0.03, 1.03)
     ax.set_ylim(-0.03, 1.03)
-    ax.legend(fontsize=7, loc="lower right", ncol=2)
+    cells = e[e.monitor == "factcheck_last"]
+    txt = "cells (run / model / arm: foil n, gold n)\n" + "\n".join(
+        f"{r.run} / {r.model.split('/')[-1]} / {r.arm}: {r.n_foil}, {r.n_gold}" for _, r in cells.iterrows())
+    ax.text(0.17, 0.90, txt, fontsize=6.3, family="monospace", va="top", transform=ax.transAxes,
+            bbox=dict(fc="white", ec="#cccccc", lw=0.5))
+    ax.legend(fontsize=7, loc="lower center", ncol=2, bbox_to_anchor=(0.36, 0.02))
     fig.tight_layout()
     fig.savefig(path, dpi=150)
 

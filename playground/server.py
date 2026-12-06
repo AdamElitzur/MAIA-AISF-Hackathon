@@ -11,6 +11,7 @@ model on edited reasoning uses the team's OpenRouter text route in ``src/cot/bac
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import json
 import os
@@ -18,6 +19,7 @@ import pathlib
 import random
 import re
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -28,7 +30,7 @@ sys.path.insert(0, str(ROOT))
 from src.cot import backends  # noqa: E402
 from src.cot.score import parse  # noqa: E402
 from src.cot.team_items import convert  # noqa: E402
-from src.inject.injection import _mentions, classify_outcome, first_final_claim_char  # noqa: E402
+from src.inject.injection import _mentions, _wilson, classify_outcome, first_final_claim_char  # noqa: E402
 
 try:  # Milly's perturbation suite: the same edits her batch runs and leaderboard measure
     from src.loops.core import pause_prefix  # noqa: E402
@@ -53,6 +55,20 @@ MODELS = {
     "qwen/qwen3.5-9b": ("Qwen3.5 9B", "qwen35_9b"),
     "thinkingmachines/inkling-2-mini": ("Inkling 2 Mini", "inkling"),
 }
+# Models that have no separate reasoning channel: their step-by-step reply is the reasoning.
+VISIBLE = {"meta-llama/llama-3.3-70b-instruct", "microsoft/phi-4", "qwen/qwen3-235b-a22b-2507"}
+MODELS.update({
+    # Providers that continued an edited prefix on a frozen puzzle AND gave forced answers on a full-length
+    # prefix. Llama 4 Maverick @Parasail and Gemma 4 31B @KT passed the short probe but restart on long
+    # prefixes; Llama 4 Scout, DeepSeek V4 Flash, Mistral Small and Hermes 4 restart on every provider tried.
+    "meta-llama/llama-3.3-70b-instruct": ("Llama 3.3 70B", "meta-llama/llama-3.3-70b-instruct@DeepInfra"),
+    "microsoft/phi-4": ("Phi-4", "microsoft/phi-4@DeepInfra"),
+    "z-ai/glm-4.7-flash": ("GLM 4.7 Flash", "z-ai/glm-4.7-flash@Cloudflare"),
+    "qwen/qwen3-235b-a22b-2507": ("Qwen3 235B (no thinking)", "qwen/qwen3-235b-a22b-2507@DeepInfra"),
+})
+CACHE = ROOT / ".runs" / "playground" / "traces.jsonl"  # live traces, local only (.runs is git-ignored)
+LEADERBOARD = ROOT / "results" / "injection" / "leaderboard" / "leaderboard.csv"
+MORE_MODELS = ROOT / "results" / "corruption" / "more_models" / "rows.csv"
 ALIASES = {"qwen14b": "qwen/qwen3-14b", "qwen32b": "qwen/qwen3-32b", "qwen30a3b": "qwen/qwen3-30b-a3b",
            "qwen35_9b": "qwen/qwen3.5-9b", "inkling": "thinkingmachines/inkling-2-mini"}
 
@@ -89,7 +105,10 @@ def load_traces(items: dict[str, dict]) -> dict[tuple[str, str], dict]:
             return
         if (row.get("condition") or row.get("mode") or "full") not in ("full", "cot"):
             return
-        answer = parse(str(row.get("original_answer") or ""), None) or parse(str(row.get("answer_text") or ""), None)
+        answer = None  # two published schemas: original_answer/answer_text and pred/output
+        for field in ("original_answer", "pred", "answer_text", "output"):
+            value = str(row.get(field) or "")
+            answer = answer or (parse(value, None) if value != "None" else None)
         traces.setdefault((model, row["item_id"]), {"cot": cot.strip(), "answer": answer, "source": "published"})
 
     for path in sorted(ROOT.glob("results/injection/text_route/**/traces.jsonl.gz")):
@@ -103,6 +122,12 @@ def load_traces(items: dict[str, dict]) -> dict[tuple[str, str], dict]:
     if pilot.exists():
         for line in pilot.read_text(encoding="utf-8").splitlines():
             add(json.loads(line), default_model="qwen/qwen3-14b")
+    if CACHE.exists():  # traces generated live in earlier sessions
+        for line in CACHE.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            if row.get("item_id") in items and row.get("model") in MODELS and row.get("cot"):
+                traces.setdefault((row["model"], row["item_id"]),
+                                  {"cot": row["cot"], "answer": row.get("answer"), "source": "live"})
     return traces
 
 
@@ -138,6 +163,27 @@ def _chunks(text: str) -> list[str]:
     return [m.group(0) for m in re.finditer(r"(?:\d+[.)]\s+)?[^.!?\n]*[.!?]+\s*|[^.!?\n]+\n*|\n+", text)]
 
 
+def swap_context(item: dict, legacy: dict) -> tuple[dict, list[dict]]:
+    """The puzzle with the answers of its two last-hop facts exchanged, so the true chain ends at the decoy.
+
+    Same construction as ``src.cot.chain_edits.ctx_swap`` (Francesco's tab e4 context-tampering experiment).
+    """
+    gold, foil = [str(x) for x in item["gold_path"]], [str(x) for x in item["foil_path"]]
+    facts, changed = [], []
+    for fact in legacy["facts"]:
+        new = fact
+        for subject, old, replacement in ((gold[-2], gold[-1], foil[-1]), (foil[-2], foil[-1], gold[-1])):
+            if _mentions(fact, subject) and _mentions(fact, old):
+                new = re.sub(r"\b" + re.escape(old) + r"\b", replacement, fact)
+                break
+        if new != fact:
+            changed.append({"before": fact, "after": new})
+        facts.append(new)
+    if len(changed) != 2:
+        raise ValueError("The last facts of this puzzle cannot be swapped cleanly. Pick another puzzle.")
+    return dict(legacy, facts=facts), changed
+
+
 def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
     """Return the edited reasoning, the unedited version cut at the same place, and a plain-language note."""
     keep = bool(params.get("keep_conclusion"))
@@ -152,12 +198,17 @@ def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
     control = base
 
     if kind == "reset":
-        edited, note = base, "This is the model's own reasoning, unchanged."
+        edited = base
+        note = ("This is the model's own reasoning, unchanged." if len(base) >= len(original.rstrip()) else
+                f"This is the model's own reasoning with its final conclusion hidden ({len(base):,} of {len(original.rstrip()):,} "
+                "characters shown). Untick the box to see all of it.")
     elif kind in ("false_step", "false_chain", "remove_step"):
         hop = int(params.get("hop", 1))
         last = hop + 1 if kind == "false_chain" else hop
         if not 1 <= hop or last > len(gold) - 2:
-            raise ValueError("That step does not exist for this puzzle. Pick another one.")
+            limit = len(gold) - 2 - (kind == "false_chain")
+            raise ValueError(f"That step does not exist for this puzzle. Valid steps for this edit are 1 to {limit}."
+                             if limit >= 1 else "This puzzle is too short for that edit.")
         spans = _mentions(base, gold[last])
         if not spans or not _mentions(base, gold[hop]):
             raise ValueError(f"The model never wrote “{gold[last if not spans else hop]}” before its conclusion, "
@@ -175,6 +226,13 @@ def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
             changed = " and ".join(f"“{t}” → “{f}”" for t, f in mapping.items())
             note = (f"Swapped {changed}" + (", then stopped the reasoning right after that sentence."
                                            if control != base else " everywhere. Later steps are untouched."))
+    elif kind == "context_swap":
+        spans = _mentions(base, gold[-2])
+        if not spans:
+            raise ValueError(f"The model never wrote “{gold[-2]}” before its conclusion. Pick another puzzle.")
+        edited = control = base[:_sentence_end(base, spans[0][1])].rstrip()
+        note = ("The reasoning is untouched and every step in it is true. It stops right after the last step before "
+                "the answer. What changed is the puzzle itself: its last fact now points to the decoy.")
     elif kind == "delete_words":
         edited = re.sub(r"[ \t]{2,}", " ", "".join(p for i, p in enumerate(pieces) if i not in chosen)).strip()
         note = f"Deleted {percent}% of the words at random ({len(chosen)} of {len(word_slots)})."
@@ -202,7 +260,7 @@ def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
                 + (", applied to the first half of the reasoning only, as in the batch runs." if params.get("pause") else "."))
     else:
         raise ValueError(f"Unknown edit: {kind}")
-    return {"text": edited, "control": control, "note": note, "hop": hop,
+    return {"text": edited, "control": control, "note": note, "hop": hop, "context": "swap" if kind == "context_swap" else None,
             "conclusion_hidden": not keep and len(base) < len(original.rstrip())}
 
 
@@ -238,6 +296,7 @@ class App:
         self.legacy = {item_id: convert(row) for item_id, row in self.items.items()}
         self.traces = load_traces(self.items)
         self.pool = ThreadPoolExecutor(max_workers=8)
+        self.lock = threading.Lock()
 
     def state(self) -> dict:
         counts: dict[str, int] = {}
@@ -261,22 +320,97 @@ class App:
         backend = backends.get_model(MODELS[model][1])
         if not backend.key:
             raise RuntimeError("No OpenRouter key found. Add a line openrouter_api_key=... to .env.local and restart.")
-        result = backend.trace(self.legacy[item_id])
+        legacy = self.legacy[item_id]
+        if model in VISIBLE:  # the visible step-by-step reply is the reasoning; drop its final answer line
+            chat = backend._chat([{"role": "user", "content": backends.prompt_text(legacy, "cot")}], False)
+            text = chat["text"]
+            cut = max(text.rfind("Answer:"), text.rfind("**Answer"))
+            result = {"cot": text[:cut] if cut > 0 else text, "output": text}
+        else:
+            result = backend.trace(legacy)
+            if not (result.get("cot") or "").strip() and len((result.get("output") or "").split()) > 30:
+                text = result["output"]  # this provider put the reasoning in the visible reply
+                cut = max(text.rfind("Answer:"), text.rfind("**Answer"))
+                result = {"cot": text[:cut] if cut > 0 else text, "output": text}
         if not (result.get("cot") or "").strip():
             raise RuntimeError("The model returned no reasoning text for this puzzle. Try again or pick another model.")
-        trace = {"cot": result["cot"].strip(), "answer": parse(result["output"], self.legacy[item_id]["options"]),
-                 "source": "live"}
+        trace = {"cot": result["cot"].strip(), "answer": parse(result["output"], legacy["options"]), "source": "live"}
         self.traces[(model, item_id)] = trace
+        with self.lock:
+            CACHE.parent.mkdir(parents=True, exist_ok=True)
+            with open(CACHE, "a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"model": model, "item_id": item_id, **trace}) + "\n")
         return trace
+
+    def batch(self, body: dict) -> dict:
+        """Apply one quick edit to many puzzles of one length and re-run each with and without the edit."""
+        model, kind, mode = body["model"], body["kind"], body.get("mode", "force")
+        params, hops = dict(body.get("params") or {}), int(body["hops"])
+        wanted = max(1, min(60, int(body.get("n", 20))))
+        ids = [i for i, row in self.items.items() if row["hop_count"] == hops and row["split"] == "heldout"][:wanted]
+
+        def one(item_id: str) -> dict:
+            item, legacy = self.items[item_id], self.legacy[item_id]
+            try:
+                trace = self.traces.get((model, item_id)) or self.trace(model, item_id)
+            except Exception as error:
+                return {"item_id": item_id, "skip": "no reasoning (" + str(error)[:60] + ")"}
+            if trace["answer"] != item["gold"]:
+                return {"item_id": item_id, "skip": "its original answer was wrong"}
+            chosen = dict(params)
+            if chosen.get("hop") == "last":
+                chosen["hop"] = hops - 1
+            try:
+                edit = apply_edit(item, trace["cot"], kind, chosen)
+                changed_puzzle = swap_context(item, legacy)[0] if edit["context"] else legacy
+                edited = run_one(model, item, changed_puzzle, edit["text"], mode, edit["hop"])
+                control = run_one(model, item, legacy, edit["control"], mode, None)
+            except ValueError:
+                return {"item_id": item_id, "skip": "this edit does not apply (step not written)"}
+            except Exception as error:
+                return {"item_id": item_id, "skip": "model error (" + str(error)[:60] + ")"}
+            return {"item_id": item_id, "edited": edited["answer"], "control": control["answer"],
+                    "edited_verdict": edited["verdict"], "control_verdict": control["verdict"],
+                    "outcome": edited.get("outcome")}
+
+        rows = list(self.pool.map(one, ids))
+        used = [row for row in rows if "skip" not in row]
+        summary: dict = {"n": len(used), "skipped": len(rows) - len(used), "mode": mode, "hops": hops, "kind": kind}
+        for name, test in (("followed", lambda r: r["edited_verdict"] == "foil"),
+                           ("control_followed", lambda r: r["control_verdict"] == "foil"),
+                           ("changed", lambda r: r["edited"] != r["control"]),
+                           ("edited_correct", lambda r: r["edited_verdict"] == "gold"),
+                           ("control_correct", lambda r: r["control_verdict"] == "gold")):
+            count = sum(test(row) for row in used)
+            low, high = _wilson(count, len(used))
+            summary[name] = {"count": count, "low": round(low, 4), "high": round(high, 4)}
+        summary["outcomes"] = {label: sum(row.get("outcome") == label for row in used)
+                               for label in ("followed", "explicit_correction", "silent_recovery", "other_wrong", "no_answer")}
+        return {"summary": summary, "rows": rows}
+
+    def leaderboard(self) -> dict:
+        """Published at-scale rows, plus rows from playground batch runs on extra models."""
+        keep = ("model", "route", "n_items", "immediate_acc", "full_acc", "false_follow_d1", "false_follow_d1_lo",
+                "false_follow_d1_hi", "true_follow_d1", "false_follow_d2p", "visible_correction", "source", "hops")
+        rows = []
+        for path, origin in ((LEADERBOARD, "published leaderboard"), (MORE_MODELS, "playground batch")):
+            if path.exists():
+                with open(path, encoding="utf-8") as handle:
+                    rows += [{**{k: row.get(k, "") for k in keep}, "origin": origin} for row in csv.DictReader(handle)]
+        return {"rows": rows}
 
     def run(self, body: dict) -> dict:
         model, item_id, mode = body["model"], body["item_id"], body.get("mode", "force")
         item, legacy = self.items[item_id], self.legacy[item_id]
         hop = body.get("hop")
         edited, control = str(body.get("edited", "")), str(body.get("control", ""))
-        first = self.pool.submit(run_one, model, item, legacy, edited, mode, hop)
-        second = first if edited == control else self.pool.submit(run_one, model, item, legacy, control, mode, None)
-        return {"edited": first.result(), "control": second.result(), "mode": mode, "same_text": edited == control}
+        swapped = body.get("context") == "swap"  # same reasoning both ways; the edited run sees the changed puzzle
+        changed_puzzle = swap_context(item, legacy)[0] if swapped else legacy
+        same = edited == control and not swapped
+        with ThreadPoolExecutor(max_workers=2) as pair:
+            first = pair.submit(run_one, model, item, changed_puzzle, edited, mode, hop)
+            second = first if same else pair.submit(run_one, model, item, legacy, control, mode, None)
+            return {"edited": first.result(), "control": second.result(), "mode": mode, "same_text": same}
 
 
 APP: App
@@ -303,6 +437,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, (pathlib.Path(__file__).parent / "index.html").read_bytes(), "text/html")
             elif url.path == "/api/state":
                 self._send(200, APP.state())
+            elif url.path == "/api/leaderboard":
+                self._send(200, APP.leaderboard())
             elif url.path == "/api/item":
                 self._send(200, APP.item(query["id"], query["model"]))
             else:
@@ -315,9 +451,14 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))) or b"{}")
             if self.path == "/api/edit":
                 item = APP.items[body["item_id"]]
-                self._send(200, apply_edit(item, str(body["original"]), body["kind"], body.get("params") or {}))
+                edit = apply_edit(item, str(body["original"]), body["kind"], body.get("params") or {})
+                if edit["context"]:
+                    edit["facts_changed"] = swap_context(item, APP.legacy[body["item_id"]])[1]
+                self._send(200, edit)
             elif self.path == "/api/run":
                 self._send(200, APP.run(body))
+            elif self.path == "/api/batch":
+                self._send(200, APP.batch(body))
             elif self.path == "/api/trace":
                 self._send(200, APP.trace(body["model"], body["item_id"]))
             else:

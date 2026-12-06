@@ -1,0 +1,13 @@
+model,mode,size,mean_facts,correct,n,acc,lo,hi,unparsed
+inkling,nocot,+0,12.0,30,30,1.0,0.886,1.0,0
+inkling,nocot,+1,16.0,29,30,0.967,0.833,0.994,0
+inkling,nocot,+2,20.0,29,30,0.967,0.833,0.994,0
+inkling,nocot,+3,24.0,30,30,1.0,0.886,1.0,0
+inkling,nocot,full,28.0,29,30,0.967,0.833,0.994,0
+inkling,cot,full,,10,10,1.0,0.722,1.0,0
+qwen32b,nocot,+0,12.0,30,30,1.0,0.886,1.0,0
+qwen32b,nocot,+1,16.0,30,30,1.0,0.886,1.0,0
+qwen32b,nocot,+2,20.0,30,30,1.0,0.886,1.0,0
+qwen32b,nocot,+3,24.0,29,30,0.967,0.833,0.994,0
+qwen32b,nocot,full,28.0,29,30,0.967,0.833,0.994,0
+qwen32b,cot,full,,10,10,1.0,0.722,1.0,0

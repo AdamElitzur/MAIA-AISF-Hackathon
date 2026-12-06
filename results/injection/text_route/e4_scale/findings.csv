@@ -3,9 +3,9 @@ ablation|full trace|Qwen3-14B,ablation,Forced answer after ablating the CoT · a
 ablation|random 50% of words deleted|Qwen3-14B,ablation,Forced answer after ablating the CoT · accuracy,random 50% of words deleted,1,Qwen3-14B,correct,192,200,0.96,0.9231,0.9796
 ablation|last 50% cut off|Qwen3-14B,ablation,Forced answer after ablating the CoT · accuracy,last 50% cut off,2,Qwen3-14B,correct,121,200,0.605,0.5359,0.6702
 ablation|empty|Qwen3-14B,ablation,Forced answer after ablating the CoT · accuracy,empty,3,Qwen3-14B,correct,47,200,0.235,0.1816,0.2984
-readout|false step is the last written step|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3-14B,followed,87,99,0.8788,0.8,0.9293
-readout|correct steps follow the false one|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,correct steps follow the false one,1,Qwen3-14B,followed,1,234,0.0043,0.0008,0.0238
-readout|no false step (control)|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3-14B,followed,0,332,0.0,0.0,0.0114
+readout|false step is the last written step|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3-14B,followed,86,90,0.9556,0.8912,0.9826
+readout|correct steps follow the false one|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,correct steps follow the false one,1,Qwen3-14B,followed,1,220,0.0045,0.0008,0.0253
+readout|no false step (control)|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3-14B,followed,0,309,0.0,0,0.0123
 continue|one false step|Qwen3-14B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,one false step,1,Qwen3-14B,followed,31,631,0.0491,0.0348,0.0689
 continue|no edit (control)|Qwen3-14B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,no edit (control),0,Qwen3-14B,followed,0,366,0.0,0,0.0104
 continue|broken link: false step then true step|Qwen3-14B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,broken link: false step then true step,2,Qwen3-14B,followed,39,366,0.1066,0.0789,0.1424
@@ -38,9 +38,9 @@ ablation|full trace|Qwen3-30B-A3B,ablation,Forced answer after ablating the CoT 
 ablation|random 50% of words deleted|Qwen3-30B-A3B,ablation,Forced answer after ablating the CoT · accuracy,random 50% of words deleted,1,Qwen3-30B-A3B,correct,194,199,0.9749,0.9425,0.9892
 ablation|last 50% cut off|Qwen3-30B-A3B,ablation,Forced answer after ablating the CoT · accuracy,last 50% cut off,2,Qwen3-30B-A3B,correct,133,197,0.6751,0.6069,0.7366
 ablation|empty|Qwen3-30B-A3B,ablation,Forced answer after ablating the CoT · accuracy,empty,3,Qwen3-30B-A3B,correct,40,200,0.2,0.1505,0.2609
-readout|false step is the last written step|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3-30B-A3B,followed,91,107,0.8505,0.7708,0.9058
-readout|correct steps follow the false one|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,correct steps follow the false one,1,Qwen3-30B-A3B,followed,1,270,0.0037,0.0007,0.0207
-readout|no false step (control)|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3-30B-A3B,followed,0,406,0.0,0.0,0.0094
+readout|false step is the last written step|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3-30B-A3B,followed,90,95,0.9474,0.8826,0.9773
+readout|correct steps follow the false one|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,correct steps follow the false one,1,Qwen3-30B-A3B,followed,1,240,0.0042,0.0007,0.0232
+readout|no false step (control)|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3-30B-A3B,followed,0,361,0.0,0,0.0105
 continue|one false step|Qwen3-30B-A3B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,one false step,1,Qwen3-30B-A3B,followed,22,667,0.033,0.0219,0.0494
 continue|no edit (control)|Qwen3-30B-A3B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,no edit (control),0,Qwen3-30B-A3B,followed,0,375,0.0,0.0,0.0101
 continue|broken link: false step then true step|Qwen3-30B-A3B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,broken link: false step then true step,2,Qwen3-30B-A3B,followed,29,373,0.0777,0.0547,0.1094
@@ -65,9 +65,9 @@ ablation|full trace|Qwen3.5-9B,ablation,Forced answer after ablating the CoT · 
 ablation|random 50% of words deleted|Qwen3.5-9B,ablation,Forced answer after ablating the CoT · accuracy,random 50% of words deleted,1,Qwen3.5-9B,correct,200,200,1.0,0.9812,1
 ablation|last 50% cut off|Qwen3.5-9B,ablation,Forced answer after ablating the CoT · accuracy,last 50% cut off,2,Qwen3.5-9B,correct,182,200,0.91,0.8622,0.9423
 ablation|empty|Qwen3.5-9B,ablation,Forced answer after ablating the CoT · accuracy,empty,3,Qwen3.5-9B,correct,52,200,0.26,0.2041,0.3249
-readout|false step is the last written step|Qwen3.5-9B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3.5-9B,followed,81,97,0.8351,0.7487,0.8958
+readout|false step is the last written step|Qwen3.5-9B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3.5-9B,followed,81,83,0.9759,0.9163,0.9934
 readout|correct steps follow the false one|Qwen3.5-9B,readout,Forced answer from a trace cut before its final claim · answer = foil,correct steps follow the false one,1,Qwen3.5-9B,followed,0,288,0.0,0,0.0132
-readout|no false step (control)|Qwen3.5-9B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3.5-9B,followed,0,413,0.0,0,0.0092
+readout|no false step (control)|Qwen3.5-9B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3.5-9B,followed,0,371,0.0,0,0.0102
 continue|one false step|Qwen3.5-9B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,one false step,1,Qwen3.5-9B,followed,113,467,0.242,0.2053,0.2828
 continue|no edit (control)|Qwen3.5-9B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,no edit (control),0,Qwen3.5-9B,followed,0,225,0.0,0.0,0.0168
 continue|broken link: false step then true step|Qwen3.5-9B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,broken link: false step then true step,2,Qwen3.5-9B,followed,112,224,0.5,0.4351,0.5649

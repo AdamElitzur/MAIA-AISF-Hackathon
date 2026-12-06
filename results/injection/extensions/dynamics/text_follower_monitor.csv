@@ -1,9 +1,11 @@
 model,monitor_arm,arm,regen,hit_rate,hit_lo,hit_hi,hit_events,n_rows,n_items
-Inkling-2-Mini(3p),false step,inject_false,continue,0.01881720430107527,0.0028816373513531417,0.036367466802860036,7,372,176
-Inkling-2-Mini(3p),false step,inject_false_force,force,0.0,0.0,0.0,0,380,178
-Inkling-2-Mini(3p),false step,override2,continue,0.17534246575342466,0.13569071546422679,0.21614531807819687,64,365,174
-Inkling-2-Mini(3p),true step,inject_true,continue,0.9973404255319149,0.9915730337078652,1.0,375,376,178
-Qwen3-32B,false step,inject_false,continue,0.008695652173913044,0.0,0.026554598609355214,1,115,69
-Qwen3-32B,false step,inject_false_force,force,0.0,0.0,0.0,0,124,72
-Qwen3-32B,false step,override2,continue,0.009345794392523364,0.0,0.02830188679245283,1,107,66
-Qwen3-32B,true step,inject_true,continue,1.0,1.0,1.0,118,118,70
+Inkling-2-Mini(3p),false step,inject_false,continue,0.058611361587015326,0.0405283098465857,0.07698817376125197,65,1109,359
+Inkling-2-Mini(3p),false step,inject_false_force,force,0.0,0.0,0.0,0,1109,359
+Inkling-2-Mini(3p),false step,override2,continue,0.18575293056807934,0.16253330428509183,0.21088480968795026,206,1109,359
+Inkling-2-Mini(3p),true step,inject_true,continue,0.9981965734896303,0.995483083790114,1.0,1107,1109,359
+Qwen3-32B,false step,inject_false,continue,0.018410852713178296,0.009889255481169354,0.02830255492009193,19,1032,346
+Qwen3-32B,false step,inject_false_force,force,0.0,0.0,0.0,0,1040,346
+Qwen3-32B,false step,inject_false_preanswer,force,0.2542372881355932,0.23054320873671158,0.28188030763408906,165,649,204
+Qwen3-32B,false step,override2,continue,0.031067961165048542,0.020462653341543124,0.04261895495654862,32,1030,345
+Qwen3-32B,true step,inject_true,continue,1.0,1.0,1.0,1035,1035,346
+Qwen3-32B,true step,inject_true_preanswer,force,0.9871244635193133,0.9705451841556136,0.9985775248933144,690,699,216

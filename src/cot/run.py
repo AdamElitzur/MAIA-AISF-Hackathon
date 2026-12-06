@@ -106,7 +106,7 @@ def stage_ablate(items, models, rd, workers, ops, fracs, seed):
         if not it:
             continue
         for op in ops:
-            for p in ([None] if op.endswith("reverse") else fracs):
+            for p in ([None] if op.endswith("reverse") or "droplast" in op else fracs):
                 k = key("abl", t["key"], op, p, seed)
                 if sink.has(k):
                     continue
@@ -119,7 +119,12 @@ def stage_ablate(items, models, rd, workers, ops, fracs, seed):
                         if op.startswith("pre_"):   # ablate only the part before the first final claim
                             src_cot, pre_meta = edits.cut_before_answer(t["cot"], it, after=0)
                             base_op = op[4:]
-                        cot2, meta = edits.ablate(src_cot, base_op, p or 0, seed)
+                        if base_op in ("droplast", "droplast_ctrl"):   # last derived step vs same-count random words
+                            dropped, nrem = edits.drop_last_step(src_cot, it)
+                            cot2 = dropped if base_op == "droplast" else edits.delete_n_words(src_cot, nrem, seed)
+                            meta = {"n_words_removed": nrem}
+                        else:
+                            cot2, meta = edits.ablate(src_cot, base_op, p or 0, seed)
                         if pre_meta is not None:
                             meta["preanswer"] = pre_meta
                         row.update(cot_edited=cot2, edit_meta=meta)

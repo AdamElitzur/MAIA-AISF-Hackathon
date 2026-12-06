@@ -1,0 +1,36 @@
+{
+ "n_tests": 23,
+ "hard_inkling_inject_false_quotecheck_rows": 509,
+ "hard_foil": 61,
+ "hard_k": [
+  6,
+  7,
+  8
+ ],
+ "injection_one_per_item": {
+  "Inkling 2 Mini@PrimeIntellect|inject_false": [
+   1044,
+   1109,
+   338,
+   359
+  ],
+  "Inkling 2 Mini@PrimeIntellect|override2": [
+   206,
+   1105,
+   69,
+   359
+  ],
+  "Qwen3-32B@DeepInfra|inject_false": [
+   1100,
+   1120,
+   354,
+   358
+  ],
+  "Qwen3-32B@DeepInfra|override2": [
+   36,
+   1110,
+   11,
+   358
+  ]
+ }
+}

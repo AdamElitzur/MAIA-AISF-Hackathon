@@ -100,6 +100,11 @@ def wilson(x, n, z=1.96):
 
 
 def analyze(args):
+    import gzip as _gz  # clean clone: rebuild .runs from the committed gzipped rows
+    if not RUN.exists():
+        RUN.mkdir(parents=True)
+        for p in OUT.glob("*.jsonl.gz"):
+            (RUN / p.name[:-3]).write_bytes(_gz.open(p).read())
     items, traces = load()
     rows = [json.loads(l) for l in open(RUN / "rows.jsonl")]
     OUT.mkdir(parents=True, exist_ok=True)
