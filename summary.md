@@ -24,6 +24,10 @@ Together these results support a measured claim: a written trace can carry usefu
 | Does it generalize beyond lookup? | In arithmetic, forced answers follow a falsified final value 139/139 for Inkling and 137/140 for Qwen3-32B. Continuing after a middle error gives gold 99/119 and 107/116 respectively. [Arithmetic study](results/injection/extensions/nonlookup/FINDINGS.md) | Hosted text-prefill, selected traces, one run; the one-step-left control is near chance. A separate staged ablation comparison hits floor on arithmetic, which is a different measurement. |
 | Can a reader resume a partial chain? | With three hops left, Inkling's forced cut gives 34/63 vs 61/63 on a fresh sub-question; Qwen3-32B gives 30/70 vs 54/70. [Frozen replication](results/injection/extensions/replicate/FINDINGS.md) | The fresh arm changes the question; only eligible cuts enter the paired comparison. This comparison alone cannot identify the cause of the gap. |
 
+### Exploratory cross-model continuation pilot
+
+On 12 matched lookup puzzles, Qwen3-32B received a partial reasoning trace written by Inkling or Qwen, or no trace. After up to 64 visible continuation tokens and a forced answer, intact Inkling text scored 12/12, intact Qwen text 11/12, and empty text 4/12. At zero continuation tokens the corresponding scores were 8/12, 8/12 and 3/12. Among Inkling-written traces, deleting the last 25% gave 3/12 at zero tokens and 12/12 after 64; random deletion gave 6/11 parsed and 11/12. This is a small selected hosted text-prefill pilot, not a direct comparison of hidden representations. Source lengths differed substantially, 82/84 continuations hit their cap, and the empty continuation request had no assistant-prefill message. [Protocol, complete results and caveats](results/injection/extensions/foreign_budget/README.md)
+
 ## Audit holds and corrections for owners
 
 | Issue | Evidence and action |
