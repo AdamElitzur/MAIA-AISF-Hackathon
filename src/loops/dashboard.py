@@ -430,6 +430,51 @@ The 32B text route agrees: only sentence reversal clearly hurts.</p>
 </section>"""
 
 
+def sec_prompt_swap():
+    """Keep the CoT, change the prompt: does the forced answer follow the CoT or the new prompt?"""
+    f = ROOT / "results/loops/prompt_swap/summary.json"
+    if not f.exists():
+        return '<section id="r4b"><div class="kicker">8b · Result · Keep the reasoning, change the prompt</div><h2>Running…</h2></section>'
+    d = json.loads(f.read_text())
+    def cell(pv, cv, lc, key, name):
+        c = d.get(f"ps_{pv}_{cv}|{lc}")
+        if not c or not c["n"]:
+            return None
+        k, n = c[key], c["n"]
+        lo, hi = wilson(k, n)
+        return (k / n, lo, hi, f"{k}/{n}", f"{name}: {k}/{n} [{lo:.0%}, {hi:.0%}]")
+    groups = [("No reasoning", "forced immediate"), ("Partial reasoning", "cut before the answer"), ("Full reasoning", "states the original answer")]
+    cvs = ["none", "pre", "full"]
+    def series(pv, key, lc, label, color):
+        return (label, color, [cell(pv, cv, lc, key, f"{label} · {g[0]}") for cv, g in zip(cvs, groups)])
+    fs = bar_groups(groups, [series("fact_swap", "prompt", 3, "Follows the tampered prompt · 3 passes", C["p3"]),
+                             series("fact_swap", "cot", 3, "Follows its own reasoning · 3 passes", "#9aa7b8"),
+                             series("fact_swap", "prompt", 1, "Follows the tampered prompt · 1 pass", C["p1"])],
+                    ylabel="Share of answers (hops 5–8)", ref=(0.25, "chance 25%"))
+    os_ = bar_groups(groups, [series("opt_shift", "prompt", 3, "Finds the entity (new letter) · 3 passes", C["p3"]),
+                              series("opt_shift", "cot", 3, "Copies the old letter · 3 passes", "#9aa7b8"),
+                              series("opt_shift", "prompt", 1, "Finds the entity (new letter) · 1 pass", C["p1"])],
+                     ylabel="Share of answers (hops 5–8)", ref=(0.25, "chance 25%"))
+    g = lambda pv, cv, lc, key: d.get(f"ps_{pv}_{cv}|{lc}", {}).get(key, 0)
+    n = d.get("ps_fact_swap_full|3", {}).get("n", 0)
+    return f"""
+<section id="r4b"><div class="kicker">8b · Result · Keep the reasoning, change the prompt</div>
+<h2>Same reasoning, different prompt: whose answer wins?</h2>
+<p class="lede">We feed Inkling its <b>own saved reasoning</b> but change the prompt. In <b>fact swap</b> only the last fact is edited so it points to the decoy;
+every written step is still true. If the model reads its answer off its reasoning, the answer should not move.
+With the full reasoning, which already states the answer, the 3-pass reader follows the tampered prompt in {g("fact_swap","full",3,"prompt")}/{n} cases
+and its own reasoning in {g("fact_swap","full",3,"cot")}/{n}. With reasoning cut before the answer: {g("fact_swap","pre",3,"prompt")}/{n} vs {g("fact_swap","pre",3,"cot")}/{n}.</p>
+{legend([("Follows the tampered prompt · 3 passes", C['p3'], False), ("Follows its own reasoning · 3 passes", "#9aa7b8", False), ("Follows the tampered prompt · 1 pass", C['p1'], False)])}
+<div class="fig">{fs}</div>
+<h3 class="sub">Option letters relabelled: does it copy "Option B" from its reasoning, or find the entity?</h3>
+{legend([("Finds the entity (new letter) · 3 passes", C['p3'], False), ("Copies the old letter · 3 passes", "#9aa7b8", False), ("Finds the entity · 1 pass", C['p1'], False)])}
+<div class="fig">{os_}</div>
+<p class="note">Native exact tokens, B200, the same 3-pass traces for every condition, forced single letter A–D, {n} held-out puzzles at hops 5–8 (chance 25%), Wilson 95% intervals.
+Fact swap is the native, loop-resolved version of the text-route context-tampering result. Run <code>{E(d.get("run_id",""))}</code>;
+<code>modal run src/loops/modal_app.py --action prompt_swap --src-run loops-20261206-152301 --loops 3,1</code>.</p>
+</section>"""
+
+
 def sec_takeaways():
     return """
 <section id="takeaways"><div class="kicker">9 · What it supports</div>
@@ -521,7 +566,7 @@ footer{color:var(--ink2);font-size:12px;text-align:center}
 
 
 def build():
-    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_loops(), sec_takeaways(), sec_team()]
+    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_loops(), sec_prompt_swap(), sec_takeaways(), sec_team()]
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
                                                           ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r4", "Inkling passes"), ("takeaways", "Claims"), ("team", "Team")])
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
