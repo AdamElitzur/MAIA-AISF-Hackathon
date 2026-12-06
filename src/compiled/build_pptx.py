@@ -74,9 +74,9 @@ def fit_picture(sl, path, x, y, w, h, frame=True):
     f = ROOT / path
     if f not in _img_cache:
         im = Image.open(f)
-        if im.width > 2200:  # keep the file importable: cap very large PNGs
+        if im.width > 1700:  # keep the file importable: cap very large PNGs
             im = im.convert("RGB") if im.mode in ("P", "LA") else im
-            im = im.resize((2200, round(im.height * 2200 / im.width)))
+            im = im.resize((1700, round(im.height * 1700 / im.width)))
             b = io.BytesIO(); im.save(b, "PNG", optimize=True); _img_cache[f] = (b.getvalue(), im.width, im.height)
         else:
             _img_cache[f] = (f.read_bytes(), im.width, im.height)
@@ -138,12 +138,12 @@ class Deck:
 
     def add(self, sp, where):
         t = sp.get("type", "figure")
-        kicker = clip(sp.get("kicker", ""), LIM["kicker"], where, "kicker")
-        title = clip(sp.get("title", ""), LIM["title"], where, "title").rstrip(".")
-        lede = clip(sp.get("lede", ""), LIM["lede"], where, "lede")
-        bullets = [clip(b, LIM["bullet"], where, "bullet") for b in sp.get("bullets", [])][:5]
-        stats = sp.get("stats", [])
-        footer = clip(sp.get("footer", ""), LIM["footer"], where, "footer")
+        kicker = clip(sp.get("kicker") or "", LIM["kicker"], where, "kicker")
+        title = clip(sp.get("title") or "", LIM["title"], where, "title").rstrip(".")
+        lede = clip(sp.get("lede") or "", LIM["lede"], where, "lede")
+        bullets = [clip(str(b), LIM["bullet"], where, "bullet") for b in (sp.get("bullets") or []) if b][:5]
+        stats = [st for st in (sp.get("stats") or []) if isinstance(st, dict)]
+        footer = clip(sp.get("footer") or "", LIM["footer"], where, "footer")
         fig = sp.get("figure")
         if fig and not (ROOT / fig).is_file():
             problems.append(f"{where}: missing figure {fig}"); fig = None
@@ -205,7 +205,7 @@ def figure_library():
     from src.compiled import collect_figures as cf
     used, seen = set(), set()
     for _, _, d in load_specs():
-        used |= {s.get("figure") for s in d.get("slides", []) if s.get("figure")}
+        used |= {s.get("figure") for s in (d.get("slides") or []) if isinstance(s, dict) and s.get("figure")}
     rows = []
     for sec, src, cap in cf.M:
         if src in seen or not (ROOT / src).is_file():
@@ -220,12 +220,15 @@ def main():
     specs = load_specs()
     total = 0
     deck.add({"type": "section", "kicker": "MAIA × AISF HACKATHON · RESULTS LIBRARY", "title": "Every experiment, finding, figure",
-              "lede": "Import any slide into the final deck. Sections follow the story: need the chain, the end matters, false last step, repair, monitoring, loops, scope, models, limits. "
-                      "A tag at top right marks each slide: headline, backup, appendix, null, pilot, failed or post-lock.",
+              "lede": "Import any slide into the final deck. Most surprising results first, then every experiment by theme, then every figure.",
+              "bullets": ["Tag at top right: headline, backup, appendix, null, pilot, failed, post-lock.", "Footer: route, cohort, n and source file for every number.", "Speaker notes on every result slide."],
               "notes": "Built by python -m src.compiled.build_pptx from results/compiled/slides/*.json. Sources are in each slide's footer."}, "cover")
     for _, name, d in specs:
-        for i, sp in enumerate(d.get("slides", []), 1):
-            deck.add(sp, f"{name}#{i}"); total += 1
+        for i, sp in enumerate(d.get("slides") or [], 1):
+            try:
+                deck.add(sp, f"{name}#{i}"); total += 1
+            except Exception as e:
+                problems.append(f"{name}#{i}: build error {e!r}")
     lib = figure_library()
     extra = [r for r in lib if not r[3]]
     deck.add({"type": "section", "kicker": "FIGURE LIBRARY", "title": "Every other figure",
