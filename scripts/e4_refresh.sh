@@ -12,4 +12,7 @@ python3 -m src.eval.e4_leaderboard --models qwen14b qwen30a3b qwen35_9b --out $O
 python3 -m src.eval.e4_more_summary --models qwen14b qwen30a3b qwen35_9b --out $O/QUOTE_LASTDEL.md > /dev/null
 python3 -m src.eval.e4_tidy --out $O
 python3 -m src.eval.e4_export --out $O/rows > /dev/null
+
+python3 -m src.eval.plot_ctxswap > /dev/null
 echo "refreshed $O"
+python3 -m src.eval.e4_cohort80 --out $O/cohort80 > /dev/null
