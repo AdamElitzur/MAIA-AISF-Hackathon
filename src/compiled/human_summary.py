@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / "FIGURES"
-PARTS = ["tab_a.md", "e4.md", "extensions.md", "ui.md"]
+PARTS = ["ui.md", "tab_a.md", "adam.md", "milly.md", "alan.md", "arjun.md", "e4.md", "extensions.md"]
 BRANCHES = ["origin/claude/exciting-edison-xm96pe", "origin/claude/charming-brahmagupta-z40xxc", "origin/main"]
 LANE_BRANCHES = ["origin/milly/loops", "origin/adam/data", "origin/alan/replay", "origin/arjun/ablation", "origin/milly/proposal"]
 DNC = re.compile(r"(text_route/[^/]+/fig_injection\.png|or_text_prefill_v1|qwen17-frozen-pilot|text_route/adam_heldout_h58/)")
