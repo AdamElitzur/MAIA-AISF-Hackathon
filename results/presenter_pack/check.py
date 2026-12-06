@@ -15,6 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARED = "results/SHARED_RESULTS.md"
 OUT = ROOT / "results/presenter_pack/INDEX.md"
 E4 = "origin/claude/exciting-edison-xm96pe"
+BACKUPS = [
+    ("results/final/figs/fig_loops_grid_pct.png", "At the trained 3 passes, cutting 25% from the end drops Inkling from 71% to 48%; deleting 25% at random keeps 65%; 5 passes add nothing; 1 pass stays at 25–40%."),
+    ("results/final/figs/fig_loops_grid.png", "Formatting edits are harmless (69–72%); reordering or removing entities hurts (38–52%); only 3-pass text read at 3 passes reaches 57/80."),
+]
 SHORT = {"e4_scale/": "results/injection/text_route/e4_scale/",
          "extensions/": "results/injection/extensions/",
          "text_route/": "results/injection/text_route/",
@@ -127,6 +131,13 @@ def main():
         n, _, t = label.partition(". ") if label[:1].isdigit() else ("backup", "", label)
         L.append(f"| {n if n != last else ''} | {t[:110] if n != last and n != 'backup' else ''} | `{p}` | {status} |")
         last = n
+    # Extra deck backups sent by tab e4 (captions are theirs, quoted verbatim).
+    L += ["", "### Extra backups from tab e4 (Inkling loops grids)", "",
+          "Run IDs `square-20261206-154621`, `forced-20261206-153542`; n=80 per cell, hops 5–8, chance 25%; exact route. Rebuild: `python3 -m src.eval.plot_loops_grid`.", "",
+          "| file | caption (tab e4) | on main? |", "|---|---|---|"]
+    for p, cap in BACKUPS:
+        w = where(p)
+        L.append(f"| `{p}` (+ .pdf) | {cap} | {'yes' if w == 'main' else f'**no**, on `{w}`' if w else '**missing**'} |")
     L += ["", "## Every cited figure, by section (with n, cohort and route on the shared page)", "",
           "| section | claim | file | on main? |", "|---|---|---|---|"]
     for sec, label, p in rest:
