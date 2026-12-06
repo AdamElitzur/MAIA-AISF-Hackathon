@@ -112,7 +112,7 @@ def analyze(a):
     import csv, collections
     from src.cot.ext import capacity as cap
     its = {json.loads(l)["id"]: json.loads(l) for l in open(OUT / "items.jsonl")}
-    rows = [json.loads(l) for l in open(RUN / "rows.jsonl")]
+    rows = list({r["key"]: r for r in map(json.loads, open(RUN / "rows.jsonl"))}.values())  # dedupe by key
     with gzip.open(OUT / "rows.jsonl.gz", "wt") as f:
         for r in rows: f.write(json.dumps(r) + "\n")
     th, fn, _ = cap.grids()["M2 probit capacity (c,s)"]
