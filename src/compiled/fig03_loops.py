@@ -57,11 +57,11 @@ def main():
             a.text(gi + (j - 1) * w, 100 * v + 7, f"{100 * v:.0f}", ha="center", fontsize=11)
     a.axhline(25, color="#64748b", lw=1, ls="--"); a.text(2.55, 26, "chance", fontsize=10, color="#64748b", ha="right")
     a.set_xticks(range(3)); a.set_xticklabels([g[0] for g in groups], fontsize=12)
-    a.set_ylim(0, 100); a.set_ylabel("accuracy (%)", fontsize=14)
+    a.set_ylim(0, 135); a.set_yticks(range(0, 101, 20)); a.set_ylabel("accuracy (%)", fontsize=14)
     a.set_title("A. Same partial text, more silent passes", fontsize=14, loc="left")
-    a.legend(fontsize=12, frameon=False, loc="upper right")
+    a.legend(fontsize=12, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.86), ncol=3)
     k1, n1 = sq[("sq_truncate", 0, 1)]; k3, n3 = sq[("sq_truncate", 0, 3)]
-    a.text(-0.4, 92, f"3 vs 1 pass, 0% removed: +{100 * (k3 - k1) / n1:.1f} pp\npaired, 95% CI [21.25, 43.75]", fontsize=12, va="top",
+    a.text(-0.4, 112, f"3 vs 1 pass, 0% removed: +{100 * (k3 - k1) / n1:.1f} pp\npaired, 95% CI [21.25, 43.75]", fontsize=12, va="top", ha="left",
            bbox=dict(boxstyle="round", fc="white", ec="#f47230"))
     # Panel B
     conds = [("Full CoT", "ps_fact_swap_full"), ("CoT cut\nbefore answer", "ps_fact_swap_pre"), ("No CoT*", "ps_fact_swap_none")]
@@ -78,24 +78,23 @@ def main():
             b.text(x0 + w / 2, 100 * int(r["follows_cot"]) / n + 7, f"{r['follows_cot']}", ha="center", fontsize=10, color=FOOT)
             b.text(x0, -9, f"{npass}p", ha="center", fontsize=10, color=FOOT)
     b.set_xticks(range(3)); b.set_xticklabels([c[0] for c in conds], fontsize=12); b.tick_params(axis="x", pad=18)
-    b.set_ylim(0, 100); b.set_ylabel("answers out of 80 (%)", fontsize=14)
+    b.set_ylim(0, 135); b.set_yticks(range(0, 101, 20)); b.set_ylabel("answers out of 80 (%)", fontsize=14)
     b.set_title("B. Prompt's final fact swapped; trace left as written", fontsize=14, loc="left")
-    b.legend(fontsize=11, frameon=False, loc="upper center", ncol=1)
-    b.text(1.5, 55, "cut vs full CoT, 3 passes:\n+91.25 pp [85, 97.5]", fontsize=12, ha="center",
+    b.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.86), ncol=2, columnspacing=1, fontsize=10)
+    b.text(-0.45, 112, "cut vs full CoT, 3 passes: +91.25 pp [85, 97.5]", fontsize=12, ha="left", va="top",
            bbox=dict(boxstyle="round", fc="white", ec="#f47230"))
     for ax in (a, b):
         ax.yaxis.grid(True, color="#e5e7eb"); ax.set_axisbelow(True)
         for s in ("top", "right"): ax.spines[s].set_visible(False)
-    fig.suptitle("Extra silent passes finish the steps the text leaves out, but a written conclusion overrides the prompt.",
-                 fontsize=20, x=0.01, ha="left", y=0.98, wrap=True)
+    fig.suptitle("Extra silent passes finish the steps the text leaves out,\nbut a written conclusion overrides the prompt.",
+                 fontsize=20, x=0.01, ha="left", y=0.985)
     fig.text(0.01, 0.005,
-             "Route: native exact tokens, Inkling 2 Mini (varloop). Runs: square-20261206-154621 (A: n=80/cell, hops 5-8; 3 passes is the post-training setting, 1 and 5 are off-distribution), "
-             "prompt_swap-20261206-160307 (B: n=80/cell, 3-pass source traces).\n"
-             "CI: A, B bars = Wilson 95% computed from counts (sources give none); paired differences = 95% item bootstrap (writeup/INKLING_PROMPT_SWAP_AUDIT.md; A pair as supplied). "
-             "*No CoT: 'follows CoT' = original gold letter, no trace to follow; baseline not a balanced 4-option control.\n"
+             "Route: native exact tokens, Inkling 2 Mini varloop. Runs: square-20261206-154621 (A: n=80/cell, hops 5-8; 3 passes = post-training setting, 1 and 5 off-distribution);\n"
+             "prompt_swap-20261206-160307 (B: n=80/cell, 3-pass source traces). CI: bars = Wilson 95% computed from counts (sources give none);\n"
+             "paired differences = 95% item bootstrap (A pair as supplied; B from writeup/INKLING_PROMPT_SWAP_AUDIT.md). *No CoT: 'follows CoT' = original gold letter, no trace; not a balanced 4-option control.\n"
              "Sources: results/loops/square/rows.jsonl, results/loops/prompt_swap/summary.csv.   data: Milly (native Inkling varloop, B200)",
              fontsize=10, color=FOOT, va="bottom")
-    fig.tight_layout(rect=(0, 0.1, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.1, 1, 0.9))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(f"{OUT}.{ext}", dpi=200)

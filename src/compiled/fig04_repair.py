@@ -37,7 +37,7 @@ def style(ax):
 
 def main():
     fig = plt.figure(figsize=(13.33, 7.5))
-    gs = fig.add_gridspec(1, 4, width_ratios=[1.25, 1.0, 1.0, .75], left=.055, right=.99, top=.80, bottom=.25, wspace=.35)
+    gs = fig.add_gridspec(1, 4, width_ratios=[1.2, 1.15, 1.0, .8], left=.055, right=.99, top=.76, bottom=.27, wspace=.5)
     axA, axB, axC1, axC2 = [fig.add_subplot(g) for g in gs]
     cols = {"Inkling 2 Mini": INK, "Qwen3-32B": QW}
 
@@ -51,10 +51,10 @@ def main():
     axA.set_xticks(range(5)); axA.set_xticklabels([str(b) for b in BUDGET])
     axA.set_xlabel("continuation budget B (tokens)", fontsize=14); axA.set_ylabel("foil rate (false answer)", fontsize=14)
     axA.set_title("A. More room to reason", fontsize=14, loc="left"); style(axA)
-    axA.legend(fontsize=10, frameon=False, loc="upper right")
+    axA.legend(fontsize=9, frameon=False, loc="upper right", bbox_to_anchor=(1.02, 1.0))
 
     # B
-    labs = ["false step,\nfacts shown", "false step,\nfacts removed", "true step,\nfacts removed\n(guess floor)"]
+    labs = ["false\n+facts", "false\nno facts", "true, no\nfacts\n(floor)"]
     for i, (m, rows) in enumerate(B.items()):
         for j, t in enumerate(rows):
             x = j + (i - .5) * .38
@@ -83,15 +83,15 @@ def main():
         axC2.bar(j, p, .6, color=INK)
         axC2.errorbar(j, p, yerr=[[p - lo], [hi - p]], color="black", capsize=3, lw=1.1)
         axC2.text(j, hi + .02, f"{a}/{n}", ha="center", fontsize=11)
-    axC2.set_xticks([0, 1]); axC2.set_xticklabels(["edit before\nanswer written", "edit after\nanswer written"], fontsize=10)
-    axC2.set_title("Inkling, k=6-8", fontsize=12, loc="left"); style(axC2)
+    axC2.set_xticks([0, 1]); axC2.set_xticklabels(["before\nanswer", "after\nanswer"], fontsize=10)
+    axC2.set_title("Inkling: edit position\n(k=6-8)", fontsize=12, loc="left"); style(axC2)
 
-    fig.text(.01, .94, "Given room to keep reasoning, models repair a single false step, but only when the true facts are on the page.",
+    fig.text(.01, .965, "Given room to keep reasoning, models repair a single false step, but only when the true facts are on the page.",
              fontsize=20, ha="left", va="top", wrap=True)
     fig.text(.01, .015,
-             "Route: text (OpenRouter prefill, temperature 0). Cohorts: A,B own-trace false_d1/true_d1 (A n=31-40 per cell, B n=63-80); C1 synthetic k=7-8, n=32 items/model, "
-             "C2 Inkling hard cohort k=6-8 (60/262 vs 1/247).\nCI: 95% item bootstrap (A, B), Wilson (C1, C2). Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra. "
-             "Sources: results/injection/surge/recovery_budget/RESULT.md; surge/facts_removed/RESULT.md;\n"
+             "Route: text (OpenRouter prefill, temperature 0). Cohorts: A,B own-trace false_d1/true_d1 (A n=31-40 per cell, B n=63-80); C1 synthetic k=7-8, n=32 items/model,\n"
+             "C2 Inkling hard cohort k=6-8 (60/262 vs 1/247). CI: 95% item bootstrap (A, B), Wilson (C1, C2). Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra. "
+             "\nSources: results/injection/surge/recovery_budget/RESULT.md; surge/facts_removed/RESULT.md;\n"
              "results/injection/extensions/chaindose/FINDINGS.md; extensions/beforeafter/FINDINGS.md; extensions/k7/FINDINGS.md.",
              fontsize=10, color=GREY, va="bottom")
     for ext in ("png", "pdf"):

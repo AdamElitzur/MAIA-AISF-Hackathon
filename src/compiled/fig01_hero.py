@@ -57,7 +57,7 @@ def main():
     H, Hd = h58(), head()
     OUT.mkdir(parents=True, exist_ok=True)
     fig = plt.figure(figsize=(13.33, 7.5))
-    ax = fig.add_axes([.07, .20, .55, .62]); bx = fig.add_axes([.70, .20, .27, .62])
+    ax = fig.add_axes([.07, .22, .50, .60]); bx = fig.add_axes([.74, .22, .17, .60])
     groups = [("Qwen3-32B\ntext route", Q32, H[("Qwen3-32B", "false_pre")][0], H[("Qwen3-32B", "false_pre")][1], H[("Qwen3-32B", "true_pre")][0], None),
               ("Inkling 2 Mini\ntext route", INK, H[("Inkling 2 Mini", "false_pre")][0], H[("Inkling 2 Mini", "false_pre")][1], H[("Inkling 2 Mini", "true_pre")][0], None),
               ("Qwen3-1.7B\nEXACT route", Q17, Hd["false_d1"], Hd["false_d2plus"], Hd["true"], "//")]
@@ -73,7 +73,7 @@ def main():
                        Patch(fc="#94a3b8", alpha=.45, label="false step one earlier (text: d=2; exact: d≥2)"),
                        Patch(fc=CTRL, label="true-step control"),
                        Patch(fc="white", ec="#0f172a", hatch="//", label="hatched = exact route (token replay)")],
-              fontsize=11, frameon=False, loc="upper right")
+              fontsize=11, frameon=False, loc="upper right", bbox_to_anchor=(1.0, 1.0))
     ax.set_title("A. Edit position, held-out puzzles", fontsize=14, loc="left")
     # panel B
     rows = tableb()[::-1]
@@ -81,15 +81,15 @@ def main():
         col = INK if m.startswith("inkling") else (Q32 if m == "qwen3-32b" else OTHER)
         bx.barh(i, f, .6, color=col); bx.errorbar(f, i, xerr=[[f - lo], [hi - f]], color="black", capsize=3, lw=1.2)
         bx.barh(i, max(c, .8), .6, color=CTRL)
-        bx.text(103, i, f"{f:.0f}% (n={n})", va="center", fontsize=11)
+        bx.text(104, i, f"{f:.0f}% (n={n})", va="center", fontsize=11)
     nm = {"inkling-2-mini": "Inkling 2 Mini", "qwen3-32b": "Qwen3-32B", "qwen3.5-9b": "Qwen3.5-9B", "qwen3-30b-a3b": "Qwen3-30B-A3B", "qwen3-14b": "Qwen3-14B"}
     bx.set_yticks(range(len(rows))); bx.set_yticklabels([nm.get(r[0], r[0]) for r in rows], fontsize=12)
-    bx.set_xlim(0, 135); bx.set_xticks([0, 50, 100]); bx.set_xlabel("d=1 follow, leak-filtered (%)", fontsize=14)
+    bx.set_xlim(0, 160); bx.set_xticks([0, 50, 100]); bx.set_xlabel("d=1 follow, leak-filtered (%)", fontsize=14)
     for s in ("top", "right"): bx.spines[s].set_visible(False)
     bx.set_title("B. Five models, text route\n(grey stub = true-step control)", fontsize=14, loc="left")
     fig.text(.02, .93, "A false LAST written step steers the answer; the same edit one step earlier does almost nothing.", fontsize=20, ha="left", va="center")
-    fig.text(.02, .02, "Panel A text route (OpenRouter prefill; Qwen3-32B n=191, Inkling n=198, k=5-8, 200 items; 95% item-bootstrap CI) and EXACT route (Qwen3-1.7B token replay, 22 items k=3-5, d≥2 n=36; 95% Wilson CI); routes never pooled.\n"
-             "Panel B: leak-filtered Adam held-out k=5-8, 80-item cohort, text route, 95% item-bootstrap CI. Sources: results/injection/surge/h58_locality/RESULT.md, "
+    fig.text(.02, .015, "Panel A text route (OpenRouter prefill; Qwen3-32B n=191, Inkling n=198,\nk=5-8, 200 items; 95% item-bootstrap CI) and EXACT route (Qwen3-1.7B token replay, 22 items k=3-5, d≥2 n=36; 95% Wilson CI); routes never pooled.\n"
+             "Panel B: leak-filtered Adam held-out k=5-8, 80-item cohort, text route, 95% item-bootstrap CI. Sources:\nresults/injection/surge/h58_locality/RESULT.md, "
              "results/injection/headline/headline.csv, results/injection/leaderboard/TABLE_B_CLEAN.md", fontsize=10, color=GREY, va="bottom")
     for e in ("png", "pdf"): fig.savefig(OUT / f"fig01_hero.{e}", dpi=200)
     print("ok", {k: (v[0][0], v[1][0]) for k, v in H.items()}, Hd)
