@@ -6,9 +6,11 @@ Correct a number there, not here, via a `finding: to shared-results — …` boa
 
 **Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.
 
-Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `00e6d7a`).
+Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `813c280`).
 
 **Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead); see also [`FINAL_RESULTS.md`](../final/FINAL_RESULTS.md), [`CORRECTIONS.md`](../final/CORRECTIONS.md) and [`catalog/`](../final/catalog/).
+
+**All figures in one place:** [`FIGURES/README.md`](../../FIGURES/README.md) (captions and source paths; the deck set is `FIGURES/01_deck/`).
 
 ## Deck plan v2: slide figures
 
@@ -151,11 +153,12 @@ Run IDs `square-20261206-154621`, `forced-20261206-153542`; n=80 per cell, hops 
 - **Routes are never pooled.** Text = OpenRouter assistant prefill; exact = native token replay (Qwen3-1.7B, Inkling loops). Each slide states which.
 - **Pending:** see *In flight* on the shared page. Deck figures marked **no** above need their branch merged to main before 5:00.
 
-## Figures on main with no claim on the shared page (2 in 2 folders)
+## Figures on main with no claim on the shared page (9 in 3 folders)
 
 These have **no stated n or route**. Do not put one on a slide until its owner adds a row to the shared page.
 
 - `results/ablation/qwen17-frozen-pilot/`: 1 figure (paired)
+- `results/compiled/figs/`: 7 figures (fig01_hero, fig02_cliff, fig03_loops, fig04_repair, fig05_monitor, fig06_scope…)
 - `results/replay/qwen17-frozen-heldout-k1-k5/`: 1 figure (accuracy_by_hop)
 
 Covered by a cited folder but not cited by file: 125 figures (per-arm breakdowns).
