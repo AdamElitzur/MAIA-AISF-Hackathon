@@ -89,7 +89,8 @@ def load_inputs(args):
         item = items.get(item_id, {})
         trace = dict(row, item_id=item_id, gold=item.get('gold', row.get('gold')),
                      hop_count=item.get('hop_count', row.get('hop_count', row.get('k'))),
-                     loop_count=row.get('loop_count', row.get('passes')))
+                     loop_count=row.get('loop_count', row.get('passes')),
+                     bench=row.get('bench') or ('synthetic-hops' if item.get('hop_count') else None))
         if any(values and trace.get(key) not in values for key, values in (
             ('model', args.models), ('loop_count', args.passes), ('hop_count', args.hops),
             ('bench', args.benchmarks),
@@ -154,6 +155,8 @@ def prepare(trace, row, order, manifest, tokenizer, mode, mock):
         percent_retained=percent if method == 'A4' else None, filler_id=edit.filler_id,
         terminal_answer=terminal_answer(original) if isinstance(original, str) else None,
     )
+    if method == 'A5':
+        row['cot_original'] = original
     return {
         'evaluation_id': row['evaluation_id'], 'trace': trace,
         'input_token_ids': prompt_ids + edit.token_ids + closure + slot,
@@ -176,7 +179,8 @@ def record_response(row, request, response):
     if (answer not in set(LABELS) or not isinstance(continuation, str)
             or (continuation.strip() and continuation.strip() != answer)
             or response.get('reopened_thinking') or generated != 1):
-        row.update(status='invalid_answer', continuation=continuation, n_new_tokens=generated)
+        row.update(status='invalid_answer', continuation=continuation, n_new_tokens=generated,
+                   reopened_thinking=bool(response.get('reopened_thinking')))
         return
     score = response.get('correct', answer == request['trace']['gold'])
     if type(score) is not bool or score != (answer == request['trace']['gold']):
@@ -199,6 +203,7 @@ def make_row(args, trace, method, param, seed, manifest):
               method, param, seed, manifest]
     return {
         'evaluation_id': stable_id(*fields), 'trace_id': source,
+        'config_id': stable_id(args.run_id, args.mode, args.backend, args.mock, manifest),
         'run_id': args.run_id, 'source_run_id': trace.get('run_id'),
         'item_id': trace['item_id'], 'id': trace['item_id'], 'bench': trace.get('bench'),
         'hop_count': trace['hop_count'], 'k': trace['hop_count'], 'model': trace.get('model'),
@@ -249,13 +254,22 @@ def run(args):
     args.output_dir.mkdir(parents=True, exist_ok=True)
     previously = {}
     if args.resume and path.exists():
-        for row in read_rows(path):
-            if '_invalid' in row:
-                raise ValueError(f"repair incomplete JSONL before resuming: {row['_invalid']}")
-            if (row.get('run_id'), row.get('source'), row.get('route')) != (
-                    args.run_id, 'mock' if args.mock else 'model', args.mode):
-                raise ValueError('resume must use the same run ID, source and route')
-            previously[row['evaluation_id']] = row['status']
+        config_id = stable_id(args.run_id, args.mode, args.backend, args.mock, manifest)
+        with path.open('rb+') as saved:
+            while line := saved.readline():
+                try:
+                    row = json.loads(line)
+                except (ValueError, UnicodeError):
+                    if line.endswith(b'\n'):
+                        raise ValueError(f'malformed completed JSONL line in {path}') from None
+                    saved.truncate(saved.tell() - len(line))
+                    print(f'Removed an incomplete final row from {path}', file=sys.stderr)
+                    break
+                if row.get('config_id') != config_id:
+                    raise ValueError('resume requires the same run ID, backend, mode, and manifest')
+                previously[row['evaluation_id']] = row['status']
+                if not line.endswith(b'\n'):
+                    saved.write(b'\n')
     stream = path.open('a' if args.resume else 'x', encoding='utf-8', newline='\n')
     submitted = written = 0
     backend = None
