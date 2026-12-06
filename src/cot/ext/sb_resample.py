@@ -109,7 +109,7 @@ def wilson(x, n, z=1.96):
     p = x/n; d = 1+z*z/n; c = (p+z*z/2/n)/d; h = z*((p*(1-p)/n+z*z/4/n/n)**.5)/d; return c-h, c+h
 
 def analyze():
-    rows = [json.loads(l) for l in open(RUN)]
+    rows = [json.loads(l) for l in (open(RUN) if RUN.exists() else gzip.open(OUT/"rows.jsonl.gz", "rt"))]
     with gzip.open(OUT/"rows.jsonl.gz", "wt") as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False)+"\n")
     AR = ARMS + ["false2_d2", "full"]; cell = collections.defaultdict(dict)

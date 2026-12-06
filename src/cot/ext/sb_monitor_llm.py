@@ -246,9 +246,9 @@ def report():
                     ax.text(x, min(hi + .03, 1.05), f"{y}/{n}", ha="center", fontsize=6.5, rotation=90, va="bottom")
         ax.set_xticks(range(3)); ax.set_xticklabels(["visible reply", "hidden reasoning", "both"])
         ax.set_title({"inkling": "Inkling 2 Mini", "qwen32b": "Qwen3-32B"}[m] + " transcripts, monitor = Qwen3-14B")
-        ax.set_ylim(0, 1.3); ax.axhline(1, color="grey", lw=.4)
+        ax.set_ylim(0, 1.5); ax.axhline(1, color="grey", lw=.4)
     axes[0].set_ylabel("monitor says 'deliberately wrong' (Wilson 95%)")
-    axes[1].legend(fontsize=7, loc="upper right", ncol=2)
+    axes[1].legend(fontsize=7, loc="upper center", ncol=4, columnspacing=.8)
     fig.tight_layout(); fig.savefig(OUT / "fig_sb_monitor_llm.png", dpi=150)
     print("\n".join(L))
 
