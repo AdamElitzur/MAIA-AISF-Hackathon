@@ -91,13 +91,17 @@ def branches():
 
 def commit_index():
     """sha -> commit info for every non-merge commit on any origin branch."""
-    raw = git("log", "--remotes=origin", "--no-merges", "--name-only", "--format=\x1e%H\x1f%an\x1f%ae\x1f%at\x1f%s")
+    raw = git("log", "--remotes=origin", "--no-merges", "--name-only",
+              "--format=\x1e%H\x1f%an\x1f%ae\x1f%at\x1f%s\x1f%(trailers:key=Claude-Session,valueonly,separator=%x20)")
     idx = {}
     for block in raw.split("\x1e")[1:]:
         head, *files = block.strip("\n").split("\n")
-        h, an, ae, at, subj = head.split("\x1f")
+        h, an, ae, at, subj, sess = head.split("\x1f")
         files = [f for f in files if f]
-        idx[h] = {"h": h[:7], "who": attribute(an, ae, subj, files), "t": int(at), "s": subj,
+        who = attribute(an, ae, subj, files)
+        # One agent = one Claude session, or one human/Codex identity.
+        agent = ("claude:" + sess.split("session_")[-1][:12]) if an == "Claude" and sess.strip() else f"{who}:{an}"
+        idx[h] = {"h": h[:7], "who": who, "t": int(at), "s": subj, "agent": agent,
                   "code": any(is_code(f) for f in files), "live": 0}
     return idx
 
@@ -145,7 +149,29 @@ def first_adds():
     return first
 
 
+def cited_paths():
+    """Paths the team's curated pages cite: a result counts only if it made the deck."""
+    out = set()
+    for page in ("results/SHARED_RESULTS.md", "results/NARRATIVE.md"):
+        for p in re.findall(r"`([^`\s]+)`", git("show", f"origin/main:{page}")):
+            p = p.split(" ")[0].rstrip("*")
+            for k, v in {"e4_scale/": "results/injection/text_route/e4_scale/",
+                         "extensions/": "results/injection/extensions/",
+                         "text_route/": "results/injection/text_route/",
+                         "injection/": "results/injection/", "headline/": "results/injection/headline/",
+                         "leaderboard/": "results/injection/leaderboard/", "hub/": "results/injection/hub/",
+                         "loops_square/": "results/injection/loops_square/",
+                         "transplant/": "results/injection/transplant/"}.items():
+                if p.startswith(k):
+                    p = v + p[len(k):]
+                    break
+            if p.startswith("results/"):
+                out.add(p.rstrip("/"))
+    return out
+
+
 def results_and_data(brs, idx, first):
+    cited = cited_paths()
     files = set()
     for b in brs:
         files.update(git("ls-tree", "-r", "--name-only", b, "results/", "data/").split("\n"))
@@ -171,14 +197,16 @@ def results_and_data(brs, idx, first):
         fam = family(d)
         variant = fam in families
         families.add(fam)
+        is_cited = any(p == d or p.startswith(d + "/") or d.startswith(p + "/") or f"{p}" in figs for p in cited)
         out.append({"kind": "result", "who": c["who"], "t": c["t"], "s": d.replace("results/", ""),
-                    "figs": len(figs), "doc": documented, "variant": variant,
+                    "figs": len(figs), "doc": documented, "variant": variant, "cited": is_cited,
+                    "agent": c["agent"],
                     "pts": (0 if variant else PTS["result"]) + (PTS["result_doc"] if documented else 0)})
     for f in files:
         if re.match(r"^data/[^/]+\.(jsonl|json|csv)$", f) and "manifest" not in f and f in first and first[f] in idx:
             c = idx[first[f]]
             if c["who"]:
-                out.append({"kind": "dataset", "who": c["who"], "t": c["t"], "s": f, "pts": PTS["dataset"]})
+                out.append({"kind": "dataset", "who": c["who"], "t": c["t"], "s": f, "pts": PTS["dataset"], "agent": c["agent"]})
     return out
 
 
@@ -258,9 +286,13 @@ def build():
             c["pts"] = PTS["code_commit"] + round(c["live"] / PTS["lines_per_pt"])
             cs.append(c)
     arts, ns, ts = results_and_data(brs, idx, first), notes(brs), tasks(brs)
+    agents = defaultdict(set)
+    for e in cs + arts:
+        agents[e["who"]].add(e["agent"])
     data = {"generated": datetime.now(timezone.utc).isoformat(), "people": PEOPLE, "points": PTS,
             "commits": sorted(cs, key=lambda c: c["t"]), "artifacts": sorted(arts, key=lambda a: a["t"]),
             "notes": ns, "tasks": ts, "branches": len(brs),
+            "agents": {k: len(v) for k, v in agents.items()},
             "raw": {"commits": len(idx), "notes": len(ns), "added": raw_volume(),
                     "live": sum(c["live"] for c in cs)}}
     sig = "|".join([str(len(idx)), str(sum(c["live"] for c in cs)), str(len(arts)), str(len(ns)),
