@@ -11,6 +11,16 @@ Command: `python -m src.eval.loops_square`. Figure: `fig_square.png/.pdf`; value
 
 INTERIM: no `runner_forced` rows from the loops lane were available when this was built. Columns are two text-route models, NOT loop counts, and there is no rescue panel. Sources: `.runs/fine_trunc_*` (op pre_truncate, 0-25%) and `.runs/abl_pre_*` (50-100%). The real square replaces this when rerun after Milly's rows land.
 
+## Panel B: native writer x reader (forced pre-answer, 50% cut, hops 5-8, n=80/cell, chance 20-25%)
+
+From `results/loops/native/forced_pre_rows.jsonl` (arms pre_identity, pre_cross_from1/3_identity), run forced-20261206-153542. Rows = passes that wrote the trace, columns = passes at readout.
+
+| writer \ reader | 1 | 3 |
+|---|---|---|
+| 1 | 22/80 | 32/80 |
+| 3 | 31/80 | 57/80 |
+
+1 pass is off the 3-pass post-training distribution.
 ## Side table: native loops, hops 5-8, 1 vs 3 passes (`results/loops/metrics.csv`, origin/milly/loops)
 
 Pooled over hop bands 5-6 and 7-8. correct / scored (attempted); may be partial and is not the pre-truncate square.
