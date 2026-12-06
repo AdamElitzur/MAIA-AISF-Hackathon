@@ -285,12 +285,12 @@ def sec_cut_vs_delete():
         ylabel="Accuracy", refs=[(floor["Qwen3-32B"], "", C["qwen32"]), (floor["Inkling 2 Mini"], "", C["inkling"])])
     return f"""
 <section id="r2"><div class="kicker">4 · Result · where the answer lives</div>
-<h2>Cutting the end of the reasoning destroys it fast. Deleting random words barely matters.</h2>
+<h2>Cutting the end of the reasoning destroys it fast. Deleting random words hurts far less.</h2>
 {legend([("Qwen3-32B", C['qwen32'], False), ("Inkling 2 Mini", C['inkling'], False), ("solid = cut from end", "#888", False), ("dashed = random delete", "#888", True), ("thin lines = no-reasoning floor", "#bbb", False)])}
 <div class="fig">{chart}</div>
 <p class="note">Traces are cut before the model's first answer claim, then edited, and the answer is forced. At 50% removed, Qwen3-32B scores
 0.28 when cut from the end vs 0.94 with random deletion. Inkling 2 Mini scores 0.51 vs 0.95. No-reasoning floors: {floor['Qwen3-32B']:.2f} and {floor['Inkling 2 Mini']:.2f}
-(80 items each). The useful content sits in the <b>latest written steps</b>, and the text is highly redundant word-by-word.
+(80 items each). On exact Inkling tokens (3 passes) random deletion is not free: 25% removed gives 52/80 vs 57/80 intact (−6 pp, paired CI excludes 0), vs −23 pp for cutting 25% from the end. The useful content sits in the <b>latest written steps</b>, and the text is largely redundant word-by-word.
 Route: OpenRouter text prefill, not exact token replay. Hover a point for n and its 95% item-bootstrap interval.</p>
 {source('results/injection/headline/headline.csv', 'python -m src.eval.headline')}
 </section>"""
@@ -364,6 +364,48 @@ Related: when the facts are hidden, a false last step does no better than chance
 </section>"""
 
 
+def sec_steps_removed():
+    f = ROOT / "results/loops/steps_removed/summary.csv"
+    if not f.exists():
+        return '<section id="r3b"><div class="kicker">7b · Result · How many hops without writing them</div><h2>Running…</h2></section>'
+    rows = list(csv.DictReader(open(f)))
+    models = [("qwen32b", "Qwen3-32B", C["qwen32"]), ("qwen14b", "Qwen3-14B", "#8e6fd8"), ("qwen30a3b", "Qwen3-30B-A3B", "#00b894"),
+              ("qwen35_9b", "Qwen3.5-9B", "#7f8c8d"), ("inkling", "Inkling 2 Mini", C["inkling"])]
+    ds = [1, 2, 3, 4, 5, 6]
+
+    def pts(model, arm, col):
+        out = []
+        for d in ds:
+            r = next((r for r in rows if r["model"] == model and r["arm"] == arm and int(r["d"]) == d), None)
+            n = int(r["n_rows"]) if r else 0
+            if n < 5:
+                out.append(None); continue
+            k = int(r[col]); lo, hi = wilson(k, n)
+            out.append((k / n, lo, hi, n))
+        return out
+
+    def chart(arm, col):
+        return line_chart(ds, [(lab, c, False, pts(m, arm, col)) for m, lab, c in models],
+                          xlabel="d = written steps removed (hops left to do silently)", ylabel="rate", refs=[(0.2, "chance", "#999")])
+    return f"""
+<section id="r3b"><div class="kicker">7b · Result · How many hops without writing them</div>
+<h2>Qwen models finish about 1–2 hops silently; Inkling about 3–4</h2>
+<p class="lede">We cut each model's own correct reasoning right after the step that names the intermediate <b>d</b> hops before the answer, so the last <b>d</b> derivations are gone.
+Then we force an answer, or falsify the step just before the cut, or let the model keep reasoning. Forced accuracy by <b>d</b> measures how many hops a model can finish without writing them down.</p>
+<h3>Last d steps removed, answer forced: accuracy</h3>
+{chart("true_force", "correct")}
+<h3>Step before the cut falsified, answer forced: rate choosing the foil</h3>
+{chart("false_force", "foil")}
+<h3>Step before the cut falsified, model keeps reasoning: final accuracy</h3>
+{chart("false_cont", "correct")}
+<p class="note">Adam's held-out puzzles, 5–8 hops, 10 per hop count (40 items), only traces the model got right. OpenRouter text prefill, temperature 0.
+Wilson 95% intervals over rows; points with fewer than 5 rows are hidden (large d comes only from 7–8-hop puzzles).
+Cuts whose kept text already names a later chain entity are excluded. Unparseable forced answers are excluded and counted in the CSV; Inkling often keeps reasoning instead of giving a letter, so its forced arms lose rows.
+When allowed to continue, models almost always rewrite the true entity and repair the false step; Qwen3.5-9B is the exception.</p>
+{source('results/loops/steps_removed/summary.csv', 'python3 -m src.loops.steps_removed --analyze .runs/steps_removed')}
+</section>"""
+
+
 def sec_loops():
     a = load_loops()
     def cell(arm, lc, name, color):
@@ -430,6 +472,53 @@ The 32B text route agrees: only sentence reversal clearly hurts.</p>
 </section>"""
 
 
+def sec_prompt_swap():
+    """Keep the CoT, change the prompt: does the forced answer follow the CoT or the new prompt?"""
+    f = ROOT / "results/loops/prompt_swap/summary.json"
+    if not f.exists():
+        return '<section id="r4b"><div class="kicker">8b · Result · Keep the reasoning, change the prompt</div><h2>Running…</h2></section>'
+    d = json.loads(f.read_text())
+    def cell(pv, cv, lc, key, name):
+        c = d.get(f"ps_{pv}_{cv}|{lc}")
+        if not c or not c["n"]:
+            return None
+        k, n = c[key], c["n"]
+        lo, hi = wilson(k, n)
+        return (k / n, lo, hi, f"{k}/{n}", f"{name}: {k}/{n} [{lo:.0%}, {hi:.0%}]")
+    groups = [("No reasoning", "forced immediate"), ("Partial reasoning", "cut before the answer"), ("Full reasoning", "states the original answer")]
+    cvs = ["none", "pre", "full"]
+    def series(pv, key, lc, label, color):
+        return (label, color, [cell(pv, cv, lc, key, f"{label} · {g[0]}") for cv, g in zip(cvs, groups)])
+    fs = bar_groups(groups, [series("fact_swap", "prompt", 3, "Follows the tampered prompt · 3 passes", C["p3"]),
+                             series("fact_swap", "cot", 3, "Follows its own reasoning · 3 passes", "#9aa7b8"),
+                             series("fact_swap", "prompt", 1, "Follows the tampered prompt · 1 pass", C["p1"])],
+                    ylabel="Share of answers (hops 5–8)", ref=(0.25, "chance 25%"))
+    os_ = bar_groups(groups, [series("opt_shift", "prompt", 3, "Finds the entity (new letter) · 3 passes", C["p3"]),
+                              series("opt_shift", "cot", 3, "Copies the old letter · 3 passes", "#9aa7b8"),
+                              series("opt_shift", "prompt", 1, "Finds the entity (new letter) · 1 pass", C["p1"])],
+                     ylabel="Share of answers (hops 5–8)", ref=(0.25, "chance 25%"))
+    g = lambda pv, cv, lc, key: d.get(f"ps_{pv}_{cv}|{lc}", {}).get(key, 0)
+    n = d.get("ps_fact_swap_full|3", {}).get("n", 0)
+    return f"""
+<section id="r4b"><div class="kicker">8b · Result · Keep the reasoning, change the prompt</div>
+<h2>Same reasoning, different prompt: whose answer wins?</h2>
+<p class="lede">We feed Inkling its <b>own saved reasoning</b> but change the prompt. In <b>fact swap</b> only the last fact is edited so it points to the decoy;
+every written step is still true. If the model reads its answer off its reasoning, the answer should not move.
+With the full reasoning, which already states the answer, the 3-pass reader follows the tampered prompt in {g("fact_swap","full",3,"prompt")}/{n} cases
+and its own reasoning in {g("fact_swap","full",3,"cot")}/{n}. With reasoning cut before the answer: {g("fact_swap","pre",3,"prompt")}/{n} vs {g("fact_swap","pre",3,"cot")}/{n}.
+<b>Answers are read off the written conclusion when one exists; otherwise the model finishes the last hop from the prompt.</b>
+Caveat: after the swap both chains end at the decoy, so even with no reasoning the reader picks it {g("fact_swap","none",3,"prompt")}/{n} times.</p>
+{legend([("Follows the tampered prompt · 3 passes", C['p3'], False), ("Follows its own reasoning · 3 passes", "#9aa7b8", False), ("Follows the tampered prompt · 1 pass", C['p1'], False)])}
+<div class="fig">{fs}</div>
+<h3 class="sub">Option letters relabelled: does it copy "Option B" from its reasoning, or find the entity?</h3>
+{legend([("Finds the entity (new letter) · 3 passes", C['p3'], False), ("Copies the old letter · 3 passes", "#9aa7b8", False), ("Finds the entity · 1 pass", C['p1'], False)])}
+<div class="fig">{os_}</div>
+<p class="note">Native exact tokens, B200, the same 3-pass traces for every condition, forced single letter A–D, {n} held-out puzzles at hops 5–8 (chance 25%), Wilson 95% intervals.
+Fact swap is the native, loop-resolved version of the text-route context-tampering result. Run <code>{E(d.get("run_id",""))}</code>;
+<code>modal run src/loops/modal_app.py --action prompt_swap --src-run loops-20261206-152301 --loops 3,1</code>.</p>
+</section>"""
+
+
 def sec_takeaways():
     return """
 <section id="takeaways"><div class="kicker">9 · What it supports</div>
@@ -437,7 +526,7 @@ def sec_takeaways():
 <div class="two">
 <div class="card yes"><h3>Supported</h3><ul>
 <li><b>Necessity.</b> On these puzzles, models need some written reasoning: removing it costs Qwen3-1.7B 47 points.</li>
-<li><b>Locality.</b> What carries the answer is the <b>last written step</b>. Cutting the end hurts, and a false last step flips 82% of Qwen3-32B answers. Random word loss and earlier false steps barely register.</li>
+<li><b>Locality.</b> What carries the answer is the <b>last written step</b>. Cutting the end hurts, and a false last step flips 82% of Qwen3-32B answers. Random word loss and earlier false steps cost far less.</li>
 <li><b>Repair.</b> Allowed to continue, models usually re-derive from the facts (Qwen3-32B ends on the lie 1.7% of the time, Inkling 5.9%).</li>
 <li><b>The text can be all true and the answer still wrong.</b> Swapping one prompt fact flips 323/324 continuations while every written step stays correct.</li>
 <li><b>Content over form.</b> Entity names and step order carry the signal. Punctuation, case and stopwords don't.</li>
@@ -457,7 +546,7 @@ def sec_team():
               ("Alan", "Qwen exact replay (Lead)", "Captured Qwen3-1.7B traces once on the H100 and verified token-exact replay of every edit.", "src/exp/capture.py, results/replay/"),
               ("Arjun", "Masks and ablation", "Built matched-index deletion and substitution masks and the paired bootstrap analysis.", "src/exp/ablation.py, results/ablation/"),
               ("Francesco", "False-step injection", "Ran the false-step and cut/delete experiments on Qwen3-32B and Inkling 2 Mini, with leak checks.", "src/inject/runner.py, results/injection/"),
-              ("Milly", "Inkling loops", "Ran the Inkling varloop model at 1 and 3 passes with exact tokens, including the writer × reader and perturbation panels.", "src/loops/, results/loops/")]
+              ("Milly", "Inkling loops and this page", "Got Inkling's looped model running with exact tokens on a B200 at 1 and 3 passes (120 items, 6,610 rows). Ran the writer × reader 2×2, the CoT perturbation ranking, the passes × %-ablated square (1/3/5 passes) and the prompt swap. Built this presentation page and the team-status dashboard.", "src/loops/, results/loops/")]
     cards = "".join(f'<div class="person"><b>{n}</b><span>{r}</span><p>{d}</p><code>{p}</code></div>' for n, r, d, p in people)
     return f"""
 <section id="team"><div class="kicker">10 · Team and reproduction</div>
@@ -521,9 +610,9 @@ footer{color:var(--ink2);font-size:12px;text-align:center}
 
 
 def build():
-    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_loops(), sec_takeaways(), sec_team()]
+    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_takeaways(), sec_team()]
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
-                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r4", "Inkling passes"), ("takeaways", "Claims"), ("team", "Team")])
+                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("takeaways", "Claims"), ("team", "Team")])
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
         ("r1", "−47 pp", "Qwen3-1.7B accuracy when the written reasoning is removed"),
         ("r2", "0.28 vs 0.94", "Qwen3-32B: cut half from the end vs delete half at random"),
@@ -536,7 +625,7 @@ def build():
 <h1>How much of its reasoning does a model actually need to write down?</h1>
 <p class="answer">We gave models multi-hop puzzles, edited their written reasoning, and forced an answer.
 <b>They need the reasoning, but mainly its last step</b>: cut the end or plant a false last step and the answer follows.
-Delete random words or falsify an earlier step and it barely moves. Let the model keep reasoning and it usually repairs the lie.
+Delete random words or falsify an earlier step and it moves far less. Let the model keep reasoning and it usually repairs the lie.
 And a looped model with more internal passes can finish reasoning it never wrote.</p>
 <div class="heads">{heads}</div></header>
 {''.join(parts)}

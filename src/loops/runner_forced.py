@@ -91,6 +91,47 @@ if MODE == "square":
                 txt = " ".join(kept)
                 jobs.append((it, f"{arm}_{pp}", ids.readout(pr, ids.encode(txt) if txt else []),
                              {"edit": arm, "p": pp, "source_loop_count": 3, "pre_words": len(words)}))
+def fact_swap(it):
+    """Tamper the LAST-hop fact in the prompt so it points to the foil's final entity (options unchanged)."""
+    g, f = it["gold_path"], it["foil_path"][-1]
+    lines = it["question"].split("\n")
+    hit = [i for i, l in enumerate(lines) if l.startswith("- ") and g[-2] in l and g[-1] in l]
+    if len(hit) != 1:
+        return None
+    lines[hit[0]] = lines[hit[0]].replace(g[-1], f)
+    return "\n".join(lines), it["foil"]
+
+
+def opt_shift(it):
+    """Cyclically relabel options (A->B, B->C, C->D, D->A): same entities, gold entity gets a new letter."""
+    q = it["question"]
+    head, sep, _ = q.rpartition("Options:")
+    if not sep:
+        return None
+    shift = {"A": "B", "B": "C", "C": "D", "D": "A"}
+    new = {shift[k]: v for k, v in it["options"].items()}
+    return head + "Options:\n" + "\n".join(f"{k}) {new[k]}" for k in "ABCD"), shift[it["gold"]]
+
+
+if MODE == "prompt_swap":
+    # Keep the CoT, change the prompt. Does the forced answer follow the CoT or the (new) prompt?
+    src = traces.get(3, {})
+    for iid, it in items.items():
+        t = src.get(iid)
+        if it["hop_count"] < 5 or not t or not t["closed"]:
+            continue
+        full = t["thinking_text"]
+        pre, _ = preanswer(full, it)
+        variants = {"orig": (it["question"], it["gold"]), "fact_swap": fact_swap(it), "opt_shift": opt_shift(it)}
+        for pv, v in variants.items():
+            if v is None:
+                continue
+            q, prompt_answer = v
+            pr = ids.prompt(q)
+            for cv, cot in (("none", None), ("pre", pre), ("full", full)):
+                inp = ids.immediate(pr) if cot is None else ids.readout(pr, ids.encode(cot))
+                jobs.append((it, f"ps_{pv}_{cv}", inp, {"prompt_variant": pv, "cot_variant": cv,
+                             "prompt_answer": prompt_answer, "cot_answer": it["gold"], "source_loop_count": 3}))
 for iid, it in (items.items() if MODE == "forced" else []):
     pr = ids.prompt(it["question"])
     jobs.append((it, "forced_immediate", ids.immediate(pr), {}))
@@ -137,6 +178,18 @@ with out.open("a") as f:
     f.write(json.dumps({"type": "batch", "phase": "forced", "loop_count": loops, "rows": len(rows), "seconds": secs}) + "\n")
 imm = [r for r in rows if r["arm"] == "forced_immediate"]
 pid = [r for r in rows if r["arm"] == "pre_identity"]
+if MODE == "prompt_swap":
+    for r in rows:
+        r["follows_prompt"] = r["answer"] == r["prompt_answer"] if r["answer"] else None
+        r["follows_cot"] = r["answer"] == r["cot_answer"] if r["answer"] else None
+    with out.open("a") as f:
+        for r in rows:
+            f.write(json.dumps({"type": "ps_flags", "item_id": r["item_id"], "arm": r["arm"], "loop_count": loops,
+                                "follows_prompt": r["follows_prompt"], "follows_cot": r["follows_cot"]}) + "\n")
+    for arm in sorted({r["arm"] for r in rows}):
+        rs = [r for r in rows if r["arm"] == arm]
+        print(f"PSWAP N={loops} {arm} prompt {sum(bool(r['follows_prompt']) for r in rs)}/{len(rs)} "
+              f"cot {sum(bool(r['follows_cot']) for r in rs)}/{len(rs)}", flush=True)
 if MODE == "square":
     for arm in ("sq_truncate", "sq_delete"):
         cells = [f"{pp}:{sum(bool(r['correct']) for r in rows if r['arm'] == f'{arm}_{pp}')}" for pp in SQ_P]

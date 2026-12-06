@@ -49,9 +49,10 @@ def main():
     panel(axes[1], same_text(), "B. Nine readers, IDENTICAL reasoning text\n(Adam same_text, 40 items k=5-8)")
     fig.suptitle("Swap the last written intermediate for a wrong entity: the forced answer follows it",
                  fontsize=16, x=.01, ha="left")
-    fig.text(.01, .005, "Text route (OpenRouter prefill, pinned providers), pre-answer cut, forced A-D. Grey stub = same edit with the TRUE entity "
-             "(0-2%). Bars: 95% CI (A item bootstrap, B Wilson). Earlier-step edits (d>=2): <=2%.", fontsize=10, color="#334155")
-    fig.tight_layout(rect=(0, .03, 1, .93))
+    fig.text(.01, .005, "Text route (OpenRouter prefill, pinned providers), pre-answer cut, forced A-D. Grey stub = same edit with the TRUE entity (0-2%). "
+             "Bars: 95% CI (A item bootstrap, B Wilson).\nPanel A only: earlier-step edits (d>=2) <=2%. Panel B prefix = puzzle fact sentences; "
+             "own-words control (same 40 items): Inkling 37/40, Qwen3-32B 34/40, Phi-4 38/40, Llama-3.3-70B 15/40.", fontsize=10, color="#334155")
+    fig.tight_layout(rect=(0, .06, 1, .93))
     for ext in ("png", "pdf"):
         fig.savefig(f"results/injection/deck/fig_false_last_step.{ext}", dpi=200)
     print("ok")
