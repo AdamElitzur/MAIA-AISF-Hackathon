@@ -115,4 +115,28 @@ def analyze():
 
 
 if __name__ == "__main__":
-    {"run": run, "analyze": analyze}[sys.argv[1]]()
+    {"run": run, "analyze": analyze, "fig": lambda: None}[sys.argv[1]]()
+
+
+def fig():
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    rows = list(csv.DictReader(open(OUT / "exactcut.csv")))
+    R = [json.loads(l) for l in open(ROOT / "results/loops/native/forced_pre_rows.jsonl")]
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    for ax, L in zip(axs, (1, 3)):
+        for arm, lab, c in (("pre_identity", "own thinking cut before first answer-entity mention", "#2a6fdb"),
+                            ("pre_empty", "empty thinking (no-CoT)", "#888")):
+            xs, ys, lo, hi = [], [], [], []
+            for k in range(1, 9):
+                rs = [r for r in R if r["arm"] == arm and r["hop_count"] == k and r["loop_count"] == L]
+                x, n = sum(r["correct"] for r in rs), len(rs)
+                a, b = wilson(x, n); xs.append(k); ys.append(x / n); lo.append(x / n - a); hi.append(b - x / n)
+            ax.errorbar(xs, ys, yerr=[lo, hi], marker="o", label=lab, color=c, capsize=3)
+        ax.axhline(0.25, ls=":", color="k", lw=0.8); ax.set_title(f"Inkling native exact tokens, passes={L}")
+        ax.set_xlabel("hop count k"); ax.set_ylim(0, 1.05)
+    axs[0].set_ylabel("forced-answer accuracy (Wilson 95%)"); axs[0].legend(fontsize=7, loc="lower left")
+    fig.tight_layout(); fig.savefig(OUT / "fig_exactcut.png", dpi=130)
+
+
+if __name__ == "__main__" and sys.argv[1] == "fig":
+    fig()

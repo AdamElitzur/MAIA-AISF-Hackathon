@@ -32,7 +32,8 @@ def sec_extensions():
     rows7 = [(lab, cf(m, "cut"), cf(m, "fresh")) for m, lab in m7]
     for m in dict.fromkeys(r["model"] for r in vis):
         g = {r["arm"]: (int(r["correct"]), int(r["n"])) for r in vis if r["model"] == m and r["hops_left"] == "3"}
-        rows7.append((m.split("/")[-1].split("@")[0], g.get("cut"), g.get("fresh")))
+        short = m.split("/")[-1].split("@")[0]
+        rows7.append(({"llama-3.3-70b-instruct": "Llama-3.3-70B", "phi-4": "Phi-4"}.get(short, short), g.get("cut"), g.get("fresh")))
     rows7 = [r for r in rows7 if r[1] and r[2]]
     ch1 = bar_groups([(lab, f"n={c[1]}") for lab, c, _ in rows7],
                      [("Cut chain, 3 hops left", "#9aa7b8", [kn(*c, f"{lab} · cut") for lab, c, _ in rows7]),
@@ -71,9 +72,9 @@ def sec_extensions():
     def bao(model, arm):
         r = next((r for r in ba if r["scope"] == "all" and r["model"] == model and r["arm"] == arm), None)
         return kn(int(r["foil"]), int(r["usable"]), f"{model} · {arm}") if r else None
-    g4 = [("Text false", "forced", cfo, "text"), ("Context swapped", "forced", cfo, "ctx"), ("False step early", "forced", cfo, "early"),
-          ("False, no answer yet", "continued", bao, "A_false"), ("False after answer", "continued", bao, "E_false"),
-          ("+ “Re-checking”", "continued", bao, "B_false"), ("+ double-check", "continued", bao, "D_false")]
+    g4 = [("Text false", "forced", cfo, "text"), ("Context swapped", "forced", cfo, "ctx"), ("Early step false", "forced", cfo, "early"),
+          ("Before answer", "continued", bao, "A_false"), ("After answer", "continued", bao, "E_false"),
+          ("+ Re-checking", "continued", bao, "B_false"), ("+ double-check", "continued", bao, "D_false")]
     ch4 = bar_groups([(a, s) for a, s, _, _ in g4], [(n, c, [f(m, arm) for _, _, f, arm in g4]) for m, (n, c) in [("inkling", ink), ("qwen32b", qw)]],
                      height=300, ylabel="Answer = foil")
     # 5. also checked
@@ -127,6 +128,7 @@ A single false step is repaired when the model keeps reasoning, but two consiste
 {source(EXT + '/figpack/numbers.csv')}{source(EXT + '/chaindose/dose_table.csv')}
 <h3 class="sub">Text vs context conflict, and where the false step sits</h3>
 {lg}<div class="fig">{ch4}</div>
+<p class="note">Forced: last written step false / prompt fact swapped / an earlier step false. Continued: false step written before any answer, after the true chain and answer, after it with “Re-checking”, and with “Let me double-check each step against the facts.” appended.</p>
 {source(EXT + '/conflict/conflict.csv')}{source(EXT + '/beforeafter/summary.csv')}
 <h3 class="sub">Also checked</h3>
 {tbl}
