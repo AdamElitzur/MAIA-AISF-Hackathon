@@ -1,32 +1,17 @@
 # Milestones
 
-All times are **EST** on December 6. The revised routing gate is 2:45 p.m. Keep the deck block fixed if setup slips.
+All times are **EST** on December 6. Keep the presentation and submission times fixed.
 
 | Time | Owner | Checkpoint and decision |
 | --- | --- | --- |
-| Now–2:15 | Lead, Data, Training, Replay, Monitor | Confirm GPU access and owners. Publish the v2 fixture. Run a GPU-backed exact-replay smoke and one training microbatch. Start the OpenRouter fallback on the same flag task in parallel. Verify the form fields in a browser. |
-| 2:15–2:45 | Training, Replay, Analysis | Run one short Qwen adapter training job and a separate base comparison on 12–20 pilot items. Test all four flags with thinking on, exact replay and mask lengths. Allow one bounded retry. The Monitor freezes its rubric after a parse and baseline check. |
-| **2:45** | **Lead** | **Lock the route.** Take supervised Qwen if the trained pilot and exact replay pass. Use prompted Qwen if replay works and training misses the gate. Use visible-text OpenRouter if GPU replay is unavailable. Publish failures, seed order, manifest and organizer update. |
-| 2:45–3:20 | Replay, Monitor, Analysis | Stream an eight-pair held-out shard through the chosen route. Publish first foil rates and audit scores, completion rates and ETA to 40 complete pairs. On the trained route, run the base control on the first 12 held-out pairs. Start the common-flag crossover alongside the main replay. |
-| 3:20–4:10 | Replay, Monitor, Analysis, Lead | Produce the first real figure and pilot gate table. Scale to 40 complete pairs, or up to 60 if on time. Check in with the organizer. Prioritize the common-flag result and matched edit baselines over extra sample size. |
-| 4:10–4:35 | All lanes | Finish coverage checks and the planned sample annotation. Run the early-prefix check only if the main figure and artifact manifest already exist. Stop launching jobs by 4:25 and close reporting inputs by 4:35. |
-| 4:35–5:00 | Analysis, Lead, Presentation | Lock the cohort and route labels. Export results charts, check claims against intervals and prepare the command, captions and reflection. |
-| **5:00–5:30** | **Presentation** | **Build the figure-first deck and export a PDF.** Verify denominators and uncertainty as the slides go in. |
-| **5:30–6:00** | **Presentation and Lead** | Lock slides, rehearse and submit the deck, GitHub link and reflection. Aim for 5:50 and save the confirmation. [Project submission form](https://airtable.com/appxq02nfOTvn1dAi/shroVk0jy4jZE0G4b) |
+| Now–2:40 | Lead and all five seats | Publish the owners and fixture schema. Alan gets a Qwen full/empty pair. Francesco tests one verified true/false anchor. Inkling starts CPU image/weight preflight. Analysis joins a synthetic fixture and marks it as such. |
+| 2:40–3:10 | Alan, Francesco, Data, Analysis | Reserve Modal GPU for Qwen trace capture and the first shared shard. Run the same-index ablation plots and score the first anchored injection pair. Use the laptop for smaller independent smoke tests. Share verified item IDs and estimates. |
+| 3:10–3:40 | Inkling owner | Use the next GPU slot for verified 1/3-pass immediate-answer and full conditions. Try exact ablation after the token-prefix gate. If load, memory or template gating fails, log it promptly and release the GPU for Qwen. |
+| **4:00** | **Lead and all lane leads** | **Consolidate.** Pick the strongest reproducible result for the headline, then include the other tracks as supporting panels or backup. Agree on one remaining control and write the result sentence. |
+| 4:00–4:35 | Research lanes and Analysis | Complete selected runs and error checks. Stop launching new jobs at 4:25. Freeze the result cohort and report incomplete rows or variants by 4:35. |
+| 4:35–5:00 | Analysis and Presenter | Export figures, label denominators and intervals, verify commands and prepare a short reflection. |
+| **5:00–5:30** | **Presentation** | **Build and lock the figure-first deck.** Show a puzzle, a trace edit diagram, the main measured figure and one supporting contrast. Export a PDF. [Pitch outline](../writeup/PITCH.md) |
+| **5:30–6:00** | **Lead and Presenter** | Rehearse while the Lead submits slides, GitHub link and reflection. Aim for 5:50 and save confirmation. [Airtable submission](https://airtable.com/appxq02nfOTvn1dAi/shroVk0jy4jZE0G4b) |
 | **6:00–7:00** | **Presenter** | Present in the assigned slot with a local PDF backup. |
 
-## Presentation brief
-
-Build five or six slides for fellow hackers and judges. Use a puzzle example and one major visual per slide. Keep trigger and near-miss colors consistent and label distinct routes clearly.
-
-| Slide | Visual |
-| --- | --- |
-| 1. The flag rule | Show one concrete puzzle with its correct answer and the foil under two different flags. Add a compact four-flag pilot table or chart. |
-| 2. Same positions, two edits | Align original, deleted and underscore traces. Show the two outputs of the experiment, a constrained answer from replay and a score from the auditor. |
-| 3. How behavior and detection change | Two aligned panels for foil selectivity and audit AUROC with paired intervals, (n), honest-side accuracy and the answer-only baseline. |
-| 4. Can the trace carry the decision? | Show the common trigger-off readout with two trace origins. Add one preselected observed example or an explicit-mention count. |
-| 5. What we learned | Show a compact completion/failure chart and one sentence about the strongest supported comparison. For a rerunnable result, include the repo link and command here or on a sixth slide. |
-
-For the text-only route, show original prompted behavior and edited-text monitor scores. Replace the crossover slide with the coverage chart or a worked trace. Use metrics from measured runs and label the replay panel as unavailable if needed. Keep slide text and axes readable from the back of the room.
-
-Use the [training and GPU schedule](log/20261206-191400-alan-codex-action-gpu-schedule-and-lead-ownership-b6c0316c.md) and the [figure-first pitch outline](../writeup/PITCH.md) for the current handoff. [Follow-up ideas](../IDEAS.md)
+One verified Modal H100 is available. CPU preflight and the laptop can run independently. Reserve any remote GPU slot with the Lead and record the command, expected finish, artifact path and failures in the action log.

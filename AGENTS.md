@@ -2,12 +2,24 @@
 
 This file applies to Claude and Codex teams. `CLAUDE.md` imports it. The Lead owns the shared protocol, milestones and integration.
 
+## Five-person assignment
+
+| Human seat | Owns | Agent scope |
+| --- | --- | --- |
+| 1. Alan | Project 1, CoT ablation | `src/exp/`, `configs/actor/`. Alan owns implementation and run decisions for this track. |
+| 2. Francesco | Project 2 | `src/inject/`. The injection subagent owns the initial implementation until handoff. |
+| 3. Inkling owner | Project 3 | `src/loops/`. The Inkling subagent owns the initial implementation until handoff. |
+| 4. Shared data owner | Multi-hop puzzles and verification | `src/data/`, `data/`. The data subagent owns the generator until handoff. |
+| 5. Analysis and presentation owner | Joined analysis, figures and deck | `src/eval/`, `results/`, `writeup/`. |
+
+This Codex thread orchestrates the five seats, the shared protocol, one Modal GPU queue and merges into `main`. Fill the remaining human handles at the next check-in. Agents assist their owner and use distinct worktrees or disjoint paths. Arrange a single writer and explicit handoff for each path. The data subagent has no ablation implementation assignment.
+
 ## Start here
 
 1. Fetch: `git fetch origin --prune`. Read [the merged plan](collab/PLAN.md), [milestones](collab/MILESTONES.md) and the [experiment protocol](cot-dropout-hackathon.md).
 2. Run `scripts/collab status --all`. Get the Lead’s lane assignment and use its branch in a dedicated checkout or worktree. Use one writer per lane and per branch, with different working trees for independent writers. A Claude and a Codex team may exchange review or work on assigned disjoint lanes.
 3. Set `COLLAB_WHO=<handle>-claude` or `<handle>-codex`. Claim your assigned task, commit just the claim file and push it before starting. Verify the remote claim appears on the board. Raise a conflicting or unreachable claim to the Lead promptly.
-4. Start on the smallest slice using the flag-policy v2 contract. Use fixture rows whenever upstream is building. Tag existing wrong-hint outputs by route and preserve them for reference.
+4. Start on the smallest slice using the shared multi-hop v3 contract. Use fixture rows whenever upstream is building. Keep the earlier wrong-hint and flag-policy pilots under distinct run IDs.
 
 ## Parallel work
 
@@ -33,6 +45,6 @@ Copy only small sanitized summaries and figures into `results/`. Keep raw output
 
 ## Finish
 
-At the 2:45 p.m. EST route decision, record pilot metrics and failed gates in an action or failure note. Training publishes the adapter manifest and Replay publishes exact-token smoke results. Switch only on the Lead’s recorded decision.
+At each checkpoint, record denominators, GPU runtime and failed gates in an action or failure note. Ask the Lead to reserve the single Modal GPU before launching. Publish CPU preflight and fixture work in parallel. Follow the consolidation decision at 4:00 p.m. EST.
 
 Freeze research at 5:00 p.m. EST. Release the figure assets and reproducibility command before the presentation block, verify the deck at 5:30, and route submission through the Lead. Report completed (n), failures and any abandoned comparisons. Only start runs or send external material within your human’s authorization.
