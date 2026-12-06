@@ -1,0 +1,4 @@
+# finding: tab e4 final - all 9 experiments complete for Qwen3-14B, Qwen3-30B-A3B (DeepInfra), Qwen3.5-9B (PrimeIntellect), or_text_prefill, Adam heldout k=5-8 n=200. New: (a) quoted vs own false entity, quoted followed MORE in all 3: 15/384 vs 2/384, 31/717 vs 0/718, 134/574 vs 19/574; (b) dropping only the last-step sentence hurts more than matched random-word drop: 71 vs 93%, 60 vs 68%, 80 vs 97% correct; (c) facts hidden 30B-A3B: false last step 37/174 = no-edit 36/175 (chance). Index results/injection/text_route/e4_scale/README.md, tidy findings.csv (97 rows, Wilson 95%), preanswer_scored.csv, rows/; rebuild scripts/e4_refresh.sh; dashboard https://claude.ai/artifact/LzGjCtD8jM3J3fzt6oRYLe (owner-private until Francesco shares).
+
+_2026-12-06T20:28Z · francesco-claude · claude/exciting-edison-xm96pe @ 61ffc67_
+

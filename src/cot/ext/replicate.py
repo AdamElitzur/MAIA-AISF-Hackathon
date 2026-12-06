@@ -294,7 +294,7 @@ def analyze(args):
     import matplotlib.pyplot as plt
     col = {"cut": "#b5483a", "fresh": "#2f6f9f", "reduce": "#5a9a5a", "cut_reduce": "#a9c9a4"}
     lab = {"cut": "CoT cut after hop j, forced answer", "fresh": "fresh sub-question from hop-j entity, immediate",
-           "reduce": "one reduction sentence, forced", "cut_reduce": "cut + reduction sentence, forced"}
+           "reduce": "one reduction sentence, forced", "cut_reduce": "cut + reduction sentence, forced (most replies unparsed)"}
     fig, axs = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
     for ax, m in zip(axs, MODELS):
         for i, c in enumerate(ARMS):
