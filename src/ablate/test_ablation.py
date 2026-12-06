@@ -11,7 +11,7 @@ from src.ablate import run
 from src.eval.ablation import PILOT, summarize
 from src.exp.ablation import (
     UnsupportedEdit, count_at_percent, edit_tokens, mask_order, reverse_reasoning,
-    round_trips, terminal_answer,
+    round_trips, strip_terminal_answer, terminal_answer,
 )
 
 
@@ -84,6 +84,15 @@ class EditingTests(unittest.TestCase):
             edit_tokens([100], 'A1', 100, [0], protected_ids=[100])
         self.assertEqual(terminal_answer('Path x.\nFinal answer: (B).'), 'B')
         self.assertIsNone(terminal_answer('A comes before B.'))
+
+    def test_sensitivity_only_strips_a_verified_terminal_statement(self):
+        raw = 'Follow the connections. Therefore, the final answer is (B).'
+        ids = self.tokenizer.encode(raw)
+        self.assertEqual(self.tokenizer.decode(strip_terminal_answer(self.tokenizer, ids)),
+                         'Follow the connections.')
+        self.assertEqual(self.tokenizer.decode(ids), raw)
+        normal = self.tokenizer.encode('A comes before B.')
+        self.assertEqual(strip_terminal_answer(self.tokenizer, normal), normal)
 
 
 class RunnerTests(unittest.TestCase):

@@ -128,6 +128,23 @@ def terminal_answer(reasoning: str) -> Optional[str]:
     return match.group(1).upper() if match else None
 
 
+def strip_terminal_answer(tokenizer, ids: list[int]) -> list[int]:
+    """Remove only a recognizable answer suffix at a verified token boundary."""
+    reasoning = decode(tokenizer, ids)
+    match = TERMINAL_ANSWER.search(reasoning)
+    if match is None:
+        return ids
+    prefix = reasoning[:match.start()]
+    # The regex may consume sentence punctuation as part of the left boundary.
+    if reasoning[match.start()] in '.!?':
+        prefix += reasoning[match.start()]
+    prefix = prefix.rstrip()
+    encoded = encode(tokenizer, prefix)
+    if encoded != ids[:len(encoded)] or decode(tokenizer, encoded) != prefix:
+        raise UnsupportedEdit('terminal answer does not start at a verified token boundary')
+    return encoded
+
+
 if __name__ == '__main__':
     from src.ablate.run import main
 
