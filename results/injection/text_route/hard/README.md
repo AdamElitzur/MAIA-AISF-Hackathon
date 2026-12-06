@@ -1,0 +1,16 @@
+# hard - text route (`or_text_prefill`)
+
+Status: PARTIAL snapshot (current stage: collect)  (2026-12-06 19:46 UTC)
+
+Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
+Items: synthetic k=6..8, 30 items/k; v3 export has 90 items, 336 traces, 0 interventions.
+Run id: `hard_or_text_v1`. Raw run dir `.runs/hard` is gitignored; shards/ holds the v3 export (gz).
+
+Files: SUMMARY.md/rates.csv/coverage.csv/fig_* (injection scorer), analysis/ (ablation, monitor, incorrect figures), shards/.
+
+Regenerate:
+```
+python -m src.cot.export_v3 --run .runs/hard --out .runs/hard/v3 --run-id hard_or_text_v1
+python -m src.eval.injection --interventions .runs/hard/v3/interventions.jsonl --items .runs/hard/v3/items.jsonl --out results/injection/text_route/hard
+python -m src.cot.analyze --run .runs/hard --out results/injection/text_route/hard/analysis
+```
