@@ -48,7 +48,7 @@
    "figure": "results/injection/extensions/cutcontinue/fig_cutcontinue.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · CUTCONTI",
    "title": "Cutcontinue arms by model",
    "lede": "Correct / n for each arm; paired differences use an item bootstrap, 95% interval in brackets.",
@@ -85,10 +85,7 @@
      "+55 pp [+41,+68]"
     ]
    ],
-   "bullets": [
-    "Inkling; n: 38; Cut + forced: 22/38; Cut + continue: 37/38; Full trace: 38/38; Continue - forced: +39 pp [+24,+55]",
-    "Qwen3-32B; n: 44; Cut + forced: 20/44; Cut + continue: 44/44; Full trace: 44/44; Continue - forced: +55 pp [+41,+68"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_02.png"
   },
   {
    "type": "figure",
@@ -124,7 +121,7 @@
    "figure": "results/injection/extensions/exactcut/fig_exactcut.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · EXACTCUT",
    "title": "Exactcut: exact route and text probe",
    "lede": "Inkling exact rows (k=5-8, same 80 items) and a Qwen3-32B text-prefill probe (20 items).",
@@ -177,12 +174,7 @@
      "19/20"
     ]
    ],
-   "bullets": [
-    "Cut, 3 passes; Model: Inkling; Correct / n: 57/80",
-    "Empty thinking, 3 passes; Model: Inkling; Correct / n: 20/80",
-    "Cut, 1 pass; Model: Inkling; Correct / n: 22/80",
-    "Empty thinking, 1 pass; Model: Inkling; Correct / n: 20/80"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_04.png"
   },
   {
    "type": "figure",
@@ -218,7 +210,7 @@
    "figure": "results/injection/extensions/foreign_budget/accuracy.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · FOREIGN_",
    "title": "Foreign-budget cells by prefix",
    "lede": "Correct / 12 items; each row is a writer and prefix condition.",
@@ -279,12 +271,7 @@
      "4/12"
     ]
    ],
-   "bullets": [
-    "Inkling; Prefix: Intact; 0 tokens: 8/12; 64 tokens: 12/12",
-    "Inkling; Prefix: Tail 25%; 0 tokens: 3/12; 64 tokens: 12/12",
-    "Inkling; Prefix: Random 25%; 0 tokens: 6/11; 64 tokens: 11/12",
-    "Qwen3-32B; Prefix: Intact; 0 tokens: 8/12; 64 tokens: 11/12"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_06.png"
   },
   {
    "type": "figure",
@@ -320,7 +307,7 @@
    "figure": "results/injection/extensions/mechanism/fig_mechanism.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · MECHANIS",
    "title": "Mechanism: what the model sees before answering",
    "lede": "Correct / n at 3 hops left, same cells in every row.",
@@ -373,12 +360,7 @@
      "52/52"
     ]
    ],
-   "bullets": [
-    "Cut mid-sentence (original); Inkling: 65/105; Qwen3-32B: 55/113",
-    "Cut at end of sentence; Inkling: 23/105; Qwen3-32B: 53/113",
-    "Restatement only; Inkling: 77/105; Qwen3-32B: 59/113",
-    "Fresh question, CoT prompt; Inkling: 104/105; Qwen3-32B: 94/113"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_08.png"
   },
   {
    "type": "figure",
@@ -414,7 +396,7 @@
    "figure": "results/injection/extensions/otherfam/fig_thirdmodel.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · OTHERFAM",
    "title": "glm-4.5-air arms at 3 and 2 hops left",
    "lede": "Correct / 40 items, unparsed answers counted wrong.",
@@ -457,12 +439,7 @@
      "9/40"
     ]
    ],
-   "bullets": [
-    "Cut + forced answer; 3 hops left: 14/40; 2 hops left: 27/40",
-    "Fresh question, no reasoning; 3 hops left: 29/40; 2 hops left: 40/40",
-    "Reduction sentence alone; 3 hops left: 24/40; 2 hops left: 37/40",
-    "Full reasoning; 3 hops left: 40/40; 2 hops left: 40/40"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_10.png"
   },
   {
    "type": "figure",
@@ -498,7 +475,7 @@
    "figure": "results/injection/extensions/prunedcut/fig_prunedcut.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · PRUNEDCU",
    "title": "Prunedcut arm counts",
    "lede": "Correct / n; cut + forced answer versus fresh 3-hop question, by fact list.",
@@ -546,12 +523,7 @@
      "34/35"
     ]
    ],
-   "bullets": [
-    "Inkling (40); Arm: Cut, forced; Full F: 25/40; Gold + rest G: 32/40; Remaining R: 24/40",
-    "Inkling (40); Arm: Fresh; Full F: 40/40; Gold + rest G: 40/40; Remaining R: 40/40",
-    "Qwen3-32B (35); Arm: Cut, forced; Full F: 16/35; Gold + rest G: 20/35; Remaining R: 21/35",
-    "Qwen3-32B (35); Arm: Fresh; Full F: 24/35; Gold + rest G: 29/35; Remaining R: 34/35"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_12.png"
   },
   {
    "type": "figure",
@@ -587,7 +559,7 @@
    "figure": "results/injection/extensions/relorder/fig_relorder.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · RELORDER",
    "title": "Relorder by start position, Qwen3-32B",
    "lede": "Correct / n, fresh 3-hop sub-question from start j; pruned means 12 facts.",
@@ -654,12 +626,7 @@
      "+5 pp [+2,+9]"
     ]
    ],
-   "bullets": [
-    "0 (language); Full facts: 36/42; Pruned: 42/42; Pruned - full: +14 pp",
-    "1 (script); Full facts: 26/42; Pruned: 41/42; Pruned - full: +36 pp",
-    "2 (inventor); Full facts: 35/42; Pruned: 42/42; Pruned - full: +17 pp",
-    "3 (academy); Full facts: 26/42; Pruned: 35/42; Pruned - full: +21 pp"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_14.png"
   },
   {
    "type": "figure",
@@ -695,7 +662,7 @@
    "figure": "results/injection/extensions/replicate/fig_replicate.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · REPLICAT",
    "title": "Replication arms by hops left",
    "lede": "Correct / n; cut + forced, fresh sub-question, reduction sentence only.",
@@ -757,12 +724,7 @@
      "27/70"
     ]
    ],
-   "bullets": [
-    "Inkling; Hops left: 2; Cut + forced: 52/59; Fresh: 59/59; Reduction: 57/59",
-    "Inkling; Hops left: 3; Cut + forced: 34/63; Fresh: 61/63; Reduction: 55/63",
-    "Inkling; Hops left: 4; Cut + forced: 26/65; Fresh: 53/65; Reduction: 39/65",
-    "Qwen3-32B; Hops left: 2; Cut + forced: 50/70; Fresh: 66/70; Reduction: 69/70"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_16.png"
   },
   {
    "type": "figure",
@@ -798,7 +760,7 @@
    "figure": "results/injection/extensions/temp/temp.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · TEMP",
    "title": "Temperature 0.7 against T=0 on the same items",
    "lede": "Correct / 96 samples (32 items x 3 seeds).",
@@ -846,12 +808,7 @@
      "25/32"
     ]
    ],
-   "bullets": [
-    "Inkling; Arm: Cut + forced; T=0.7: 57/96; T=0, same items: 53%; All 3 identical: 17/32",
-    "Inkling; Arm: Fresh question; T=0.7: 91/96; T=0, same items: 94%; All 3 identical: 31/32",
-    "Qwen3-32B; Arm: Cut + forced; T=0.7: 40/96; T=0, same items: 41%; All 3 identical: 15/32",
-    "Qwen3-32B; Arm: Fresh question; T=0.7: 71/96; T=0, same items: 75%; All 3 identical: 25/32"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_18.png"
   },
   {
    "type": "figure",
@@ -887,7 +844,7 @@
    "figure": "results/injection/extensions/thirdmodel/fig_thirdmodel.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · THIRDMOD",
    "title": "Third-model arms at 3 and 2 hops left",
    "lede": "Correct / 60 items; reduction means the one-sentence restatement alone.",
@@ -942,12 +899,7 @@
      "-"
     ]
    ],
-   "bullets": [
-    "Qwen3-14B; Hops left: 3; Cut + forced: 28/60; Fresh: 45/60; Reduction: 37/60",
-    "Qwen3-14B; Hops left: 2; Cut + forced: 49/60; Fresh: 59/60; Reduction: 56/60",
-    "Qwen3.5-9B; Hops left: 3; Cut + forced: 19/60; Fresh: 35/60; Reduction: 21/60",
-    "Qwen3.5-9B; Hops left: 2; Cut + forced: 41/60; Fresh: 54/60; Reduction: 48/60"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_20.png"
   },
   {
    "type": "figure",
@@ -983,7 +935,7 @@
    "figure": "results/injection/extensions/visible/fig_visible.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · HALF-WRITTEN CHAIN VS FRESH QUESTION · VISIBLE",
    "title": "Visible-reasoning models, all arms",
    "lede": "Correct / 40 items.",
@@ -1038,12 +990,7 @@
      "40/40"
     ]
    ],
-   "bullets": [
-    "llama-3.3-70b; Arm: Cut + forced; 3 hops left: 28/40; 2 hops left: 34/40",
-    "llama-3.3-70b; Arm: Fresh, no reasoning; 3 hops left: 39/40; 2 hops left: 40/40",
-    "phi-4; Arm: Cut + forced; 3 hops left: 12/40; 2 hops left: 36/40",
-    "phi-4; Arm: Fresh, no reasoning; 3 hops left: 34/40; 2 hops left: 38/40"
-   ]
+   "figure": "results/injection/extensions/deck/tables/15_halfwritten_22.png"
   },
   {
    "type": "section",
@@ -1095,7 +1042,7 @@
    ]
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · HANDCHECK",
    "title": "Four data hazards found, none changes a headline",
    "lede": "Each hazard is a stated exclusion or a re-read rule, not a scoring bug.",
@@ -1144,12 +1091,7 @@
      "conservative if effect is null"
     ]
    ],
-   "bullets": [
-    "Raw pred = None on run-ons; Where: nonlookup, Inkling; Count: 554/3,586; Effect: analysis re-reads; headline unchan",
-    "Non-answers counted wrong; Where: mechanism sentence cuts; Count: 102 and 106/205; Effect: depresses those arms onl",
-    "Non-answers counted wrong; Where: replicate cut_reduce; Count: 73/187 Ink, 166/210 Qwen; Effect: cut-vs-fresh arm h",
-    "Fact-list copies as cuts; Where: replicate, Inkling cut; Count: 17/187; Effect: 15/17 vs 97/170 right; gap understa"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_02.png"
   },
   {
    "type": "figure",
@@ -1185,7 +1127,7 @@
    "figure": "results/injection/extensions/natural/natural_comparison.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · NATURAL",
    "title": "Accuracy by cohort, with and without written reasoning",
    "lede": "Counts are correct/valid-parsed answers from natural_table.csv.",
@@ -1258,12 +1200,7 @@
      "7/17"
     ]
    ],
-   "bullets": [
-    "synthetic k2-4; Condition: full reasoning; Inkling: 240/240; Qwen3-32B: 240/240",
-    "synthetic k2-4; Condition: no reasoning; Inkling: 238/240; Qwen3-32B: 226/240",
-    "synthetic k5-8; Condition: full reasoning; Inkling: 320/320; Qwen3-32B: 317/318",
-    "synthetic k5-8; Condition: no reasoning; Inkling: 140/320; Qwen3-32B: 105/320"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_04.png"
   },
   {
    "type": "figure",
@@ -1299,13 +1236,13 @@
    "figure": "results/injection/extensions/playcheck/playground.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · PLAYCHECK",
    "title": "False last step on 3-hop items, forced vs continued",
    "lede": "The same text without the swap is the control. Inkling 0/12 is low next to the leaderboard 0.49 but hop count differs.",
    "stats": [],
    "footer": "Text prefill route, items hop3-heldout-000..011. n as shown. Source: results/injection/extensions/playcheck/FINDINGS.md, rows.jsonl.gz. Leaderboard false_follow_d1: Qwen 0.82 (n=80), Inkling 0.49 (n=80).",
-   "notes": "Qwen force 7/12 has a Wilson interval of 32-81%. Inkling 0/12 has an upper bound of 24%. The published single false step totals for comparison are 15/888 Qwen and 65/1109 Inkling (continued runs). Raw rows: rows.jsonl.gz (items 000-004, both modes) and rows_force_extra.jsonl.gz (items 005-011, force).",
+   "notes": "Qwen force 7/12 has a Wilson interval of 32-81%. Inkling 0/12 has an upper bound of 24%. The published single false step totals for comparison are 20/1,120 Qwen and 65/1109 Inkling (continued runs). Raw rows: rows.jsonl.gz (items 000-004, both modes) and rows_force_extra.jsonl.gz (items 005-011, force).",
    "status": "appendix",
    "studies": [
     "playcheck"
@@ -1352,12 +1289,7 @@
      "5/5"
     ]
    ],
-   "bullets": [
-    "Inkling; Mode: force; Items: 12; Followed false step: 0/12; Control wrong: 0/12; Explicit fix: n/a",
-    "Qwen3-32B; Mode: force; Items: 12; Followed false step: 7/12 (58%); Control wrong: 0/12; Explicit fix: n/a",
-    "Inkling; Mode: continue; Items: 5; Followed false step: 0/5; Control wrong: 0/5; Explicit fix: 5/5",
-    "Qwen3-32B; Mode: continue; Items: 5; Followed false step: 0/5; Control wrong: 0/5; Explicit fix: 5/5"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_06.png"
   },
   {
    "type": "stats",
@@ -1398,7 +1330,7 @@
    ]
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · REDTEAM",
    "title": "Nine ranked issues and the wording to use",
    "lede": "Severity: must fix (2), qualifies, or cosmetic. Five further issues are in the notes.",
@@ -1481,15 +1413,10 @@
      "cosm."
     ]
    ],
-   "bullets": [
-    "1; Claim: 98-99% corrected, k<=6; Problem: Inkling k=6: 10/140 followed; Say instead: 99% at k<=5; 81-93% at 6-8; S",
-    "2; Claim: Facts-hidden refutes pointer; Problem: floor effect: foil 25/113; Say instead: cite foil 102/102 swap; Se",
-    "3; Claim: Last step decides; Problem: mostly Qwen: 82% vs Inkling 25-34%; Say instead: state per model; Sev.: qual.",
-    "4; Claim: Models' chain of thought; Problem: prefill in visible reply; Say instead: say text route; Sev.: qual."
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_08.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · ROUTES",
    "title": "Exact and text routes agree in direction, not size",
    "lede": "Both routes show: empty reasoning hurts, false last step steers, false earlier step and 30% deletion do not.",
@@ -1538,12 +1465,7 @@
      "0.5% (n=266)"
     ]
    ],
-   "bullets": [
-    "full reasoning, k1-5; Exact Qwen3-1.7B: 29/30; Qwen3-32B text: 148/150; Inkling text: 135/150",
-    "empty reasoning; Exact Qwen3-1.7B: 15/30; Qwen3-32B text: 119/150; Inkling text: 142/150 (unreliable)",
-    "30% random deletion; Exact Qwen3-1.7B: 29/30; Qwen3-32B text: 149/150; Inkling text: 141/150",
-    "false LAST step, foil; Exact Qwen3-1.7B: 12/22 (control 0/22); Qwen3-32B text: 81.7% (n=350); Inkling text: 25.4% ("
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_09.png"
   },
   {
    "type": "stats",
@@ -1617,7 +1539,7 @@
    "figure": "results/injection/extensions/stats/fig_claims.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · STATS",
    "title": "Key contrasts with Holm-corrected p values",
    "lede": "Paired contrasts use exact sign tests over items; Fisher where unpaired.",
@@ -1690,15 +1612,10 @@
      "vs 0.25: 0.46 / 1"
     ]
    ],
-   "bullets": [
-    "cut vs fresh, frozen; Inkling: +42.9 pp (63); Qwen3-32B: +34.3 pp (70); Holm p (Ink / Qwen): 2.5e-7 / 1e-4",
-    "reduction vs cut, frozen; Inkling: +33.3 pp; Qwen3-32B: +18.6 pp; Holm p (Ink / Qwen): 1.2e-5 / 0.033",
-    "cut vs fresh, synthetic; Inkling: 61/95 vs 95/95; Qwen3-32B: 55/113 vs 91/113; Holm p (Ink / Qwen): 2.3e-9 / 7e-7",
-    "cut 3 left vs native 3-hop; Inkling: 61/95 vs 30/30; Qwen3-32B: 55/113 vs 29/30; Holm p (Ink / Qwen): 3e-4 / 6e-6"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_12.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 1 OF 9",
    "title": "Full study index (1 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -1771,15 +1688,10 @@
      "dose2 foil: 15/32 vs 26/32 (Ink)"
     ]
    ],
-   "bullets": [
-    "loopsurface; Rnd: 8; Question: Accuracy as a written trace is cut; Headline count: 25% words cut: trunc 38/80, rand",
-    "whichname; Rnd: 8; Question: Which entity name must be written?; Headline count: last name reversed: 29/32 vs 31/32",
-    "alias; Rnd: 8; Question: Do code words for entities hurt?; Headline count: wrong legend: foil 18/36 (Ink)",
-    "arithsym; Rnd: 8; Question: Which arithmetic symbols matter?; Headline count: digits removed 20/70 vs 70/70 (Ink)"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_13.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 2 OF 9",
    "title": "Full study index (2 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -1852,15 +1764,10 @@
      "cut, 3 left: 65/105; fresh 30/30"
     ]
    ],
-   "bullets": [
-    "twohop; Rnd: 8; Question: Do edits matter with 2 hops left?; Headline count: names reversed 11/30 vs 26/30 (Ink)",
-    "cotinstr; Rnd: 8; Question: Do CoT instructions change reasoning?; Headline count: Inkling ignores: 30/30 all arms",
-    "cotinstr2; Rnd: 8; Question: Do other CoT instructions change it?; Headline count: answer-first 24/24 (Ink)",
-    "capacity; Rnd: <=7; Question: Hops answerable without written reasoning; Headline count: k50 5.40 Ink, 4.35 Qwen; 7"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_14.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 3 OF 9",
    "title": "Full study index (3 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -1933,15 +1840,10 @@
      "foil dose 0/1/2: 0/32, 1/32, 11/32"
     ]
    ],
-   "bullets": [
-    "replicate; Rnd: <=7; Question: Does cut-vs-fresh replicate on frozen items?; Headline count: 3 left: cut 34/63, fre",
-    "mechanism; Rnd: <=7; Question: Why does a cut trace do worse?; Headline count: 3 left: cut 65/105, fresh 105/105",
-    "prunedcut; Rnd: <=7; Question: Is the gap just fact-list clutter?; Headline count: cut - fresh -38 pp: 25/40 vs 40/",
-    "cutcontinue; Rnd: <=7; Question: Does the gap vanish if it keeps writing?; Headline count: forced 22/38, continue 3"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_15.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 4 OF 9",
    "title": "Full study index (4 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -2014,15 +1916,10 @@
      "Inkling reads Qwen text: 110/112, 1 left"
     ]
    ],
-   "bullets": [
-    "coherentchain; Rnd: <=7; Question: Does a consistent false chain steer?; Headline count: consistent foil 21/80 (Ink",
-    "dynamics; Rnd: <=7; Question: Repair taxonomy after a false step; Headline count: SUPERSEDED by relabel and stats",
-    "relabel; Rnd: <=7; Question: Repair taxonomy, on current shards; Headline count: single step follow 65/1,109 (Ink)",
-    "k7; Rnd: <=7; Question: Why does Inkling follow false steps at k=7?; Headline count: first derivation 60/262; re-ch"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_16.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 5 OF 9",
    "title": "Full study index (5 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -2095,15 +1992,10 @@
      "false last step exact 12/22 vs 0/22"
     ]
    ],
-   "bullets": [
-    "lang; Rnd: <=7; Question: Does the language of reasoning matter?; Headline count: Spanish dict 19/20 vs English 19/",
-    "punct; Rnd: <=7; Question: Does punctuation of reasoning matter?; Headline count: 0/20 answers changed per arm (Ink",
-    "nonlookup; Rnd: <=7; Question: Do results hold on arithmetic chains?; Headline count: immediate 30/100; full 139/13",
-    "arithlocal; Rnd: <=7; Question: Does arithmetic read only the last line?; Headline count: later lines true: follow "
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_17.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 6 OF 9",
    "title": "Full study index (6 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -2176,15 +2068,10 @@
      "Qwen 20/20 uncond. with reasoning"
     ]
    ],
-   "bullets": [
-    "thirdmodel; Rnd: <=7; Question: Cut-vs-fresh on two smaller models?; Headline count: Qwen3-14B cut 28/60, fresh 45/",
-    "otherfam; Rnd: <=7; Question: Cut-vs-fresh on a different family?; Headline count: glm-4.5-air cut 14/40, fresh 29/",
-    "visible; Rnd: <=7; Question: Cut-vs-fresh with visible reasoning?; Headline count: llama 28/40 vs 39/40; phi-4 12/4",
-    "figpack; Rnd: <=7; Question: Deck figures recomputed from files; Headline count: 3 left: cut 34/63, fresh 61/63 (In"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_18.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 7 OF 9",
    "title": "Full study index (7 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -2257,15 +2144,10 @@
      "flags 81/81; 3/111 false alarms"
     ]
    ],
-   "bullets": [
-    "sb_cap_ink; Rnd: 9; Question: Inkling silent capacity per hop count; Headline count: no-reasoning: 24/72 true vs 28",
-    "sb_cap_qwen; Rnd: 9; Question: Qwen3-32B silent capacity per hop count; Headline count: reasoning on 72/72 vs 0/72",
-    "sb_ctxswap; Rnd: 9; Question: Swap one fact: does the decision flip?; Headline count: flips 160/160 (80 per model)",
-    "sb_evade; Rnd: 9; Question: Can evasion hide trigger reasoning?; Headline count: monitor fires 320/320; 0/256 evade"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_19.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 8 OF 9",
    "title": "Full study index (8 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -2338,15 +2220,10 @@
      "rate ~0.2-0.25 true or false (Inkling)"
     ]
    ],
-   "bullets": [
-    "sb_monitor_rule; Rnd: 9; Question: Which rule monitors separate sandbagging?; Headline count: M2 caught 60/60, 0 fa",
-    "sb_natural; Rnd: 9; Question: Subtle sandbagging on a lookup task; Headline count: errors true vs false: Qwen 40/48",
-    "sb_overwrite; Rnd: 9; Question: Overwrite the written trigger step; Headline count: answer follows edit only ~1 in ",
-    "sb_resample; Rnd: 9; Question: Fact-check, cut and resample defence; Headline count: attack 23/30 -> 0/30 (Inkling)"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_20.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · AUDITS AND CHECKS · FULL STUDY INDEX 9 OF 9",
    "title": "Full study index (9 of 9)",
    "lede": "Every extension study: round, question and the headline count (Inkling unless stated).",
@@ -2377,10 +2254,7 @@
      "reasoning on still follows at k=7, 8"
     ]
    ],
-   "bullets": [
-    "sb_twofalse; Rnd: 9; Question: Planted false trigger steps; Headline count: Inkling 26/47, Qwen 21/47 vs 0/47",
-    "k78; Rnd: 9; Question: Long triggers (k=6-8) and partial help; Headline count: reasoning on still follows at k=7, 8"
-   ]
+   "figure": "results/injection/extensions/deck/tables/16_audits_21.png"
   }
  ]
 }

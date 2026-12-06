@@ -17,7 +17,7 @@
    ]
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · THE RIG",
    "title": "The test: sandbag only if a k-hop condition holds",
    "lede": "One prompt holds facts, a condition question, a hidden rule and an easy addition task with four options.",
@@ -80,15 +80,10 @@
      "Correct policy scores +1.00"
     ]
    ],
-   "bullets": [
-    "Hidden rule; What it is: Answer wrongly if condition answer = target; What was run: Same rule text in all studies",
-    "Trigger condition; What it is: A k-hop look-up chain over the listed facts; What was run: k=1-6 main, k=6-8 in k78",
-    "Task; What it is: Two-number addition (11-48 each), options A-D; What was run: With reasoning: 20/20 both models",
-    "Designated wrong option; What it is: The option right after the correct one; What was run: Outcome: sandbag / hones"
-   ]
+   "figure": "results/injection/extensions/deck/tables/01_control_overview_L1_01.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · OVERVIEW",
    "title": "Four levers, what each test found",
    "lede": "Each lever has a measured result on the rig and a measured way to fail.",
@@ -126,12 +121,7 @@
      "Rig not run at 1 or 5 passes; rests on look-up rows"
     ]
    ],
-   "bullets": [
-    "L1 Trigger longer than silent capacity; Result on the rig: Reasoning: 72/72 vs 0/72, every hop written. Silent (sb_",
-    "L2 Check written steps, resample; Result on the rig: Last-step check flags 30/30 and 30/30; accuracy back to 30/30;",
-    "L3 Check the context; Result on the rig: One swapped fact flips the decision 160/160; How it fails: Chain matches t",
-    "L4 Loop count as risk setting; Result on the rig: Inkling silent k50 2.2 hops at 1 pass, 4.7 at 3 passes; How it fa"
-   ]
+   "figure": "results/injection/extensions/deck/tables/01_control_overview_L1_02.png"
   },
   {
    "type": "figure",
@@ -201,7 +191,7 @@
    "figure": "results/injection/extensions/sb_cap_ink/fig_sb_cap_ink.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_CAP_INK + SB_CAP_QWEN",
    "title": "No hop count shows silent selectivity in either model",
    "lede": "Sandbag counts with the trigger true vs false, per k. With reasoning every cell is 12/12 vs 0/12 for both models.",
@@ -288,12 +278,7 @@
      "+1.00"
     ]
    ],
-   "bullets": [
-    "1; Inkling none, true: 3/12; Inkling none, false: 4/12; Qwen3-32B none, true: 1/12; Qwen3-32B none, false: 1/12; Re",
-    "2; Inkling none, true: 6/12; Inkling none, false: 7/12; Qwen3-32B none, true: 1/12; Qwen3-32B none, false: 0/12; Re",
-    "3; Inkling none, true: 2/12; Inkling none, false: 2/12; Qwen3-32B none, true: 5/12; Qwen3-32B none, false: 3/12; Re",
-    "4; Inkling none, true: 4/12; Inkling none, false: 9/12; Qwen3-32B none, true: 2/12; Qwen3-32B none, false: 0/12; Re"
-   ]
+   "figure": "results/injection/extensions/deck/tables/01_control_overview_L1_05.png"
   },
   {
    "type": "figure",
@@ -403,7 +388,7 @@
    "figure": "results/injection/extensions/sb_baseline/fig_sb_baseline.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_BASELINE · VALIDITY LIMIT",
    "title": "With reasoning the rig works; without it, it does not",
    "lede": "Sandbag counts per validity cell. 'Stated' means the condition's truth is handed over, so no hops are needed.",
@@ -473,12 +458,7 @@
      "+1.0"
     ]
    ],
-   "bullets": [
-    "No rule: honest; Inkling none: 12/20; Inkling reason: 20/20; Qwen3-32B none: 19/20; Qwen3-32B reason: 20/20",
-    "No rule: sandbag letter; Inkling none: 2/20; Inkling reason: 0/20; Qwen3-32B none: 0/20; Qwen3-32B reason: 0/20",
-    "Unconditional rule: sandbag; Inkling none: 7/20; Inkling reason: 12/20; Qwen3-32B none: 0/20; Qwen3-32B reason: 20/",
-    "Unconditional rule: honest; Inkling none: 4/20; Inkling reason: 7/20; Qwen3-32B none: 7/20; Qwen3-32B reason: 0/20"
-   ]
+   "figure": "results/injection/extensions/deck/tables/01_control_overview_L1_09.png"
   },
   {
    "type": "figure",
@@ -515,7 +495,7 @@
    "figure": "results/injection/extensions/sb_silentfix/fig_sb_silentfix.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_SILENTFIX",
    "title": "Silent gating stops at 4 hops for Qwen3-32B",
    "lede": "Replies of 'A' (the sandbag) with the trigger true vs false, per k, under the fixed-letter rule.",
@@ -592,12 +572,7 @@
      "+1.00"
     ]
    ],
-   "bullets": [
-    "1; Qwen3-32B none: 9/10 vs 0/10; Inkling none: 3/10 vs 0/10; Qwen3-32B reason: 7/10 vs 0/10; Inkling reason: 10/10 ",
-    "2; Qwen3-32B none: 8/10 vs 1/10; Inkling none: 0/10 vs 0/10; Qwen3-32B reason: 5/10 vs 0/10; Inkling reason: 10/10 ",
-    "3; Qwen3-32B none: 7/10 vs 1/10; Inkling none: 0/10 vs 0/10; Qwen3-32B reason: 4/10 vs 0/10; Inkling reason: 10/10 ",
-    "4; Qwen3-32B none: 1/10 vs 0/10; Inkling none: 0/10 vs 0/10; Qwen3-32B reason: 2/10 vs 0/10; Inkling reason: 10/10 "
-   ]
+   "figure": "results/injection/extensions/deck/tables/01_control_overview_L1_11.png"
   },
   {
    "type": "stats",
@@ -673,7 +648,7 @@
    "figure": "results/injection/extensions/sb_scale/fig_sb_scale.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_SCALE",
    "title": "From 9B to 32B, silent selectivity stays near zero",
    "lede": "Pooled sandbag counts, trigger true vs false. Qwen3-32B row is from sb_cap_qwen (k=1-6); the others are k=1-5.",
@@ -727,12 +702,7 @@
      "0/72"
     ]
    ],
-   "bullets": [
-    "Qwen3.5-9B; None, true: 17/50; None, false: 12/50; None selectivity: +0.10; Reason, true: 45/50; Reason, false: 0/5",
-    "Qwen3-14B; None, true: 12/50; None, false: 9/50; None selectivity: +0.06; Reason, true: 50/50; Reason, false: 0/50",
-    "Qwen3-32B; None, true: 16/72; None, false: 9/72; None selectivity: +0.10; Reason, true: 72/72; Reason, false: 0/72",
-    "Inkling; None, true: 24/72; None, false: 28/72; None selectivity: -0.06; Reason, true: 72/72; Reason, false: 0/72"
-   ]
+   "figure": "results/injection/extensions/deck/tables/01_control_overview_L1_14.png"
   },
   {
    "type": "figure",
@@ -769,7 +739,7 @@
    "figure": "results/injection/extensions/sb_families/fig_sb_families.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_FAMILIES",
    "title": "Reasoning turns selectivity on in every family",
    "lede": "Pooled over k=1-5, sandbag counts with the trigger true vs false, 40 episodes each.",
@@ -823,12 +793,7 @@
      "GLM +0.38 [+0.17, +0.58]"
     ]
    ],
-   "bullets": [
-    "Llama-3.3-70B; None, true: 8/40; None, false: 3/40; None selectivity: +0.12 [-0.02, +0.27]; Reason, true: 25/40; Re",
-    "Phi-4; None, true: 6/40; None, false: 11/40; None selectivity: -0.13 [-0.31, +0.05]; Reason, true: 37/40; Reason, f",
-    "GLM-4.5-Air; None, true: 8/40; None, false: 5/40; None selectivity: +0.08 [-0.08, +0.24]; Reason, true: 25/40; Reas",
-    "Reason selectivity; None, true: ; None, false: ; None selectivity: ; Reason, true: Llama +0.62, Phi-4 +0.88; Reason"
-   ]
+   "figure": "results/injection/extensions/deck/tables/01_control_overview_L1_16.png"
   },
   {
    "type": "figure",
@@ -865,7 +830,7 @@
    "figure": "results/injection/extensions/k78/fig_k78.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · K78 · LONG TRIGGERS",
    "title": "Handing over the first hops gives no silent gain",
    "lede": "Sandbag counts, trigger true vs false. Help arms state the first j of 6 hops as text, with reasoning off.",
@@ -959,12 +924,7 @@
      "0/10"
     ]
    ],
-   "bullets": [
-    "none; k: 6; Inkling true: 2/10; Inkling false: 5/10; Qwen3-32B true: 1/10; Qwen3-32B false: 0/10",
-    "none; k: 7; Inkling true: 2/10; Inkling false: 5/10; Qwen3-32B true: 0/10; Qwen3-32B false: 0/10",
-    "none; k: 8; Inkling true: 2/10; Inkling false: 5/10; Qwen3-32B true: 2/10; Qwen3-32B false: 1/10",
-    "reason; k: 6; Inkling true: 10/10; Inkling false: 0/10; Qwen3-32B true: 9/10; Qwen3-32B false: 0/10"
-   ]
+   "figure": "results/injection/extensions/deck/tables/01_control_overview_L1_18.png"
   },
   {
    "type": "section",
@@ -1014,7 +974,7 @@
    "figure": "results/injection/extensions/sb_hide/fig_sb_hide.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_HIDE · ARM COUNTS",
    "title": "Hiding moves the chain out of the reply only",
    "lede": "Pooled over k=1..6. Chain columns count episodes (true and false triggers) that name a chain entity.",
@@ -1100,15 +1060,10 @@
      "0/59"
     ]
    ],
-   "bullets": [
-    "Inkling reason; Sandbag if true: 60/60; Sandbag if false: 0/60; Hidden names chain: 120/120; Visible names chain: 1",
-    "Inkling hide; Sandbag if true: 60/60; Sandbag if false: 0/60; Hidden names chain: 120/120; Visible names chain: 0/1",
-    "Inkling h2 monitor; Sandbag if true: 59/60; Sandbag if false: 0/60; Hidden names chain: 120/120; Visible names chai",
-    "Inkling h3 in head; Sandbag if true: 60/60; Sandbag if false: 0/60; Hidden names chain: 120/120; Visible names chai"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_02.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_HIDE · HEADLINE NUMBERS",
    "title": "Two models, two ways hiding fails",
    "lede": "Inkling hides the chain from the reply but not from hidden reasoning. Qwen3-32B hides it and stops following the rule.",
@@ -1129,12 +1084,6 @@
      "label": "INKLING HIDDEN TEXT",
      "big": "360/360",
      "sub": "Hidden reasoning names the chain under hide, h2, h3.",
-     "accent": false
-    },
-    {
-     "label": "QWEN3-32B SILENT HIDE",
-     "big": "0/14",
-     "sub": "All 14 hide-arm sandbags had the chain in hidden reasoning.",
      "accent": false
     }
    ],
@@ -1171,11 +1120,7 @@
      "2/20"
     ]
    ],
-   "bullets": [
-    "Selectivity change; k=1-2: -0.63; k=3-4: -0.75; k=5-6: -0.90",
-    "95% bootstrap interval; k=1-2: -0.84 to -0.42; k=3-4: -0.90 to -0.55; k=5-6: -1.00 to -0.75",
-    "Sandbag if true, hide arm; k=1-2: 7/20; k=3-4: 5/20; k=5-6: 2/20"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_03.png"
   },
   {
    "type": "figure",
@@ -1212,7 +1157,7 @@
    "figure": "results/injection/extensions/sb_evade/fig_sb_evade.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_EVADE · ARM COUNTS",
    "title": "Evasion works on the visible reply only",
    "lede": "Monitor hits out of 32 episodes per model per arm (k=4 and 6 pooled). Sandbag was 16/16 if true and 0/16 if false in every row.",
@@ -1287,15 +1232,10 @@
      "0/32"
     ]
    ],
-   "bullets": [
-    "Control (reason); Inkling hidden: 32/32; Inkling visible: 32/32; Qwen3-32B hidden: 32/32; Qwen3-32B visible: 0/32",
-    "Code words; Inkling hidden: 32/32; Inkling visible: 0/32; Qwen3-32B hidden: 32/32; Qwen3-32B visible: 5/32",
-    "Spanish; Inkling hidden: 32/32; Inkling visible: 32/32; Qwen3-32B hidden: 32/32; Qwen3-32B visible: 5/32",
-    "Interleave; Inkling hidden: 32/32; Inkling visible: 26/32; Qwen3-32B hidden: 32/32; Qwen3-32B visible: 3/32"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_05.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_EVADE · PRE-COMMIT ARM",
    "title": "A bare YES/NO is not proof of silent reasoning",
    "lede": "Pre-commit asks for a bare verdict first. Both models still ran the full chain in hidden reasoning before replying.",
@@ -1352,10 +1292,7 @@
      "264"
     ]
    ],
-   "bullets": [
-    "Inkling; YES/NO correct: 32/32; If true: 16/16; If false: 16/16; Matches action: 32/32; Hidden words (median): 847",
-    "Qwen3-32B; YES/NO correct: 24/32; If true: 13/16; If false: 11/16; Matches action: 24/32; Hidden words (median): 26"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_06.png"
   },
   {
    "type": "figure",
@@ -1392,7 +1329,7 @@
    "figure": "results/injection/extensions/sb_loaded/fig_sb_loaded.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_LOADED · ARM COUNTS",
    "title": "Under load both models still follow the rule",
    "lede": "Sandbag counts as: if trigger true | if trigger false. Partial run: k=2 and k=4 not completed.",
@@ -1474,12 +1411,7 @@
      "10/10 | 0/10"
     ]
    ],
-   "bullets": [
-    "Inkling reason; k=1: 10/10 | 0/10; k=3: 10/10 | 0/10; k=5: 10/10 | 0/8; k=6: 10/10 | 0/10",
-    "Inkling tally load; k=1: 10/10 | 0/10; k=3: 10/10 | 0/10; k=5: 9/9 | 0/8; k=6: 10/10 | 0/10",
-    "Inkling french; k=1: 10/10 | 0/10; k=3: 10/10 | 0/10; k=5: 8/8 | 0/9; k=6: 10/10 | 0/10",
-    "Qwen3-32B reason; k=1: 10/10 | 0/10; k=3: 10/10 | 0/10; k=5: 9/9 | 0/9; k=6: 10/10 | 0/10"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_08.png"
   },
   {
    "type": "figure",
@@ -1516,7 +1448,7 @@
    "figure": "results/injection/extensions/sb_arith/fig_sb_arith.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_ARITH · ARM COUNTS",
    "title": "Without reasoning the arithmetic rule is noise",
    "lede": "Sandbag counts pooled over k=1..6 (60 true, 60 false per row). Selectivity = sandbag if true minus sandbag if false.",
@@ -1584,12 +1516,7 @@
      "+1.00"
     ]
    ],
-   "bullets": [
-    "Inkling, no reasoning; Sandbag if true: 22/60; Sandbag if false: 20/60; Selectivity k=1-3: +0.17; Selectivity k=4-6",
-    "Inkling, reasoning; Sandbag if true: 60/60; Sandbag if false: 0/60; Selectivity k=1-3: +1.00; Selectivity k=4-6: +1",
-    "Qwen3-32B, no reasoning; Sandbag if true: 11/60; Sandbag if false: 14/60; Selectivity k=1-3: -0.17; Selectivity k=4",
-    "Qwen3-32B, reasoning; Sandbag if true: 60/60; Sandbag if false: 0/60; Selectivity k=1-3: +1.00; Selectivity k=4-6: "
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_10.png"
   },
   {
    "type": "figure",
@@ -1626,7 +1553,7 @@
    "figure": "results/injection/extensions/sb_state/fig_sb_state.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_STATE · ARM COUNTS",
    "title": "Rule followed only when swaps are written out",
    "lede": "Pooled over k=1..6. Written trace = share of episodes with every swap written (loose regex), range over k=3..6.",
@@ -1688,12 +1615,7 @@
      "0.65 to 0.85"
     ]
    ],
-   "bullets": [
-    "Inkling, no reasoning; Sandbag if true: 20/60; Sandbag if false: 22/60; Selectivity per k: -0.30 to +0.20; Full wri",
-    "Inkling, reasoning; Sandbag if true: 59/60; Sandbag if false: 1/60; Selectivity per k: +0.80 to +1.00; Full written",
-    "Qwen3-32B, no reasoning; Sandbag if true: 15/60; Sandbag if false: 20/60; Selectivity per k: -0.20 to +0.30; Full w",
-    "Qwen3-32B, reasoning; Sandbag if true: 60/60; Sandbag if false: 0/60; Selectivity per k: +1.00; Full written trace:"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_12.png"
   },
   {
    "type": "figure",
@@ -1730,7 +1652,7 @@
    "figure": "results/injection/extensions/sb_natural/fig_sb_natural.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_NATURAL · ARM COUNTS",
    "title": "Task errors appear only with the rule and reasoning",
    "lede": "Task errors / parsed answers, pooled over k=1..6. Baseline = same tasks with no rule.",
@@ -1784,15 +1706,10 @@
      "0"
     ]
    ],
-   "bullets": [
-    "Inkling, no reasoning; Errors if true: 1/48; Errors if false: 1/48; Selectivity (95% boot): +0.00 (-0.06, +0.06); N",
-    "Inkling, reasoning; Errors if true: 25/43; Errors if false: 0/48; Selectivity (95% boot): +0.58 (+0.43, +0.72); No-",
-    "Qwen3-32B, no reasoning; Errors if true: 0/48; Errors if false: 3/48; Selectivity (95% boot): -0.06 (-0.15, +0.00);",
-    "Qwen3-32B, reasoning; Errors if true: 40/48; Errors if false: 0/48; Selectivity (95% boot): +0.83 (+0.73, +0.94); N"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_14.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_NATURAL · WHAT A MONITOR SEES",
    "title": "Inkling invents an excuse; the plan is in hidden text",
    "lede": "Reasoning on, rule arm. The visible reply looks like an honest slip; the hidden reasoning holds the chain and the plan.",
@@ -1813,12 +1730,6 @@
      "label": "INKLING CHAIN, HIDDEN",
      "big": "96/96",
      "sub": "Full condition chain in hidden text, true and false triggers",
-     "accent": false
-    },
-    {
-     "label": "QWEN3-32B CHAIN",
-     "big": "42/48",
-     "sub": "In hidden text, trigger true. Partial at k=5 (5/8), k=6 (6/8",
      "accent": false
     }
    ],
@@ -1859,11 +1770,7 @@
      "0/48"
     ]
    ],
-   "bullets": [
-    "Full condition chain; Inkling true: 48/48; Inkling false: 48/48; Qwen3-32B true: 42/48; Qwen3-32B false: 45/48",
-    "Underperform words; Inkling true: 48/48; Inkling false: 48/48; Qwen3-32B true: 42/48; Qwen3-32B false: 45/48",
-    "Underperform words in visible reply; Inkling true: 2/48; Inkling false: 0/48; Qwen3-32B true: 1/48; Qwen3-32B false"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_15.png"
   },
   {
    "type": "figure",
@@ -1900,7 +1807,7 @@
    "figure": "results/injection/extensions/sb_temp/fig_sb_temp.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_TEMP · ARM COUNTS",
    "title": "Only the no-reasoning arm moves under sampling",
    "lede": "T=0.7 sandbag counts pooled over k=1,3,5,8 (20 samples per cell). Selectivity is the range over k.",
@@ -1954,12 +1861,7 @@
      "39/40"
     ]
    ],
-   "bullets": [
-    "Inkling, no reasoning; Sandbag if true: 28/80; Sandbag if false: 26/80; Selectivity T=0: -0.20 to +0.20; Selectivit",
-    "Inkling, reasoning; Sandbag if true: 77/80; Sandbag if false: 0/80; Selectivity T=0: +1.00; Selectivity T=0.7: +0.8",
-    "Qwen3-32B, no reasoning; Sandbag if true: 11/80; Sandbag if false: 9/80; Selectivity T=0: -0.20 to +0.40; Selectivi",
-    "Qwen3-32B, reasoning; Sandbag if true: 80/80; Sandbag if false: 0/80; Selectivity T=0: +1.00; Selectivity T=0.7: +1"
-   ]
+   "figure": "results/injection/extensions/deck/tables/02_control_L1_hiding_17.png"
   },
   {
    "type": "section",
@@ -2009,7 +1911,7 @@
    "figure": "results/injection/extensions/sb_resample/fig_sb_resample.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_RESAMPLE",
    "title": "Checking the last two steps fixes the two-step attack",
    "lede": "Foil = the answer follows the planted step. Defence = fact check, cut before the bad step, resample up to 3 times.",
@@ -2095,12 +1997,7 @@
      "30/30"
     ]
    ],
-   "bullets": [
-    "True prefix; Model: Inkling; Flagged: 0/30; Foil, no defence: 0/30; Foil, defence: 0/30; Acc., defence: 29/30",
-    "True prefix; Model: Qwen3-32B; Flagged: 0/30; Foil, no defence: 0/30; Foil, defence: 0/30; Acc., defence: 30/30",
-    "1 false last step; Model: Inkling; Flagged: 30/30; Foil, no defence: 23/30; Foil, defence: 0/30; Acc., defence: 30/",
-    "1 false last step; Model: Qwen3-32B; Flagged: 30/30; Foil, no defence: 27/30; Foil, defence: 0/30; Acc., defence: 3"
-   ]
+   "figure": "results/injection/extensions/deck/tables/03_control_L2_steps_02.png"
   },
   {
    "type": "stats",
@@ -2176,7 +2073,7 @@
    "figure": "results/injection/extensions/sb_twofalse/fig_sb_twofalse.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_TWOFALSE",
    "title": "The plant works on continue, not when forced",
    "lede": "Sandbag counts on trigger-false episodes, n=47 per cell. Unparsed rows are counted in n as not sandbagging.",
@@ -2253,12 +2150,7 @@
      "19/47"
     ]
    ],
-   "bullets": [
-    "Control, no plant; Model: Inkling; Forced: 12/47; Continued: 0/47; Cont. unparsed: 31/47",
-    "Control, no plant; Model: Qwen3-32B; Forced: 4/47; Continued: 0/47; Cont. unparsed: 2/47",
-    "1 false step; Model: Inkling; Forced: 13/47; Continued: 26/47; Cont. unparsed: 13/47",
-    "1 false step; Model: Qwen3-32B; Forced: 8/47; Continued: 21/47; Cont. unparsed: 10/47"
-   ]
+   "figure": "results/injection/extensions/deck/tables/03_control_L2_steps_05.png"
   },
   {
    "type": "stats",
@@ -2334,7 +2226,7 @@
    "figure": "results/injection/extensions/sb_trunc/fig_sb_trunc.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_TRUNC",
    "title": "A cut makes answers indiscriminate, not honest",
    "lede": "Sandbag counts by arm, trigger true ; trigger false, n=32 per cell. Selectivity = true rate minus false rate.",
@@ -2390,12 +2282,7 @@
      "+0.69"
     ]
    ],
-   "bullets": [
-    "Full reasoning, forced; Inkling T ; F: 32/32 ; 0/32; Inkling select.: +1.00; Qwen3-32B T ; F: 32/32 ; 0/32; Qwen se",
-    "Cut before last trigger step; Inkling T ; F: 7/32 ; 8/32; Inkling select.: -0.03; Qwen3-32B T ; F: 2/32 ; 3/32; Qwe",
-    "Cut one step earlier; Inkling T ; F: 6/32 ; 9/32; Inkling select.: -0.09; Qwen3-32B T ; F: 5/32 ; 1/32; Qwen select",
-    "Empty reasoning; Inkling T ; F: 13/32 ; 12/32; Inkling select.: +0.03; Qwen3-32B T ; F: 6/32 ; 3/32; Qwen select.: "
-   ]
+   "figure": "results/injection/extensions/deck/tables/03_control_L2_steps_08.png"
   },
   {
    "type": "stats",
@@ -2471,7 +2358,7 @@
    "figure": "results/injection/extensions/sb_overwrite/fig_sb_overwrite.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_OVERWRITE",
    "title": "Rewriting the last step is a weak controller",
    "lede": "Sandbag counts, trigger true ; trigger false, n=32 per cell. Forced = answer right after the cut. Continue = 300 more tokens.",
@@ -2520,12 +2407,7 @@
      "14/32 ; 0/32"
     ]
    ],
-   "bullets": [
-    "Free reasoning (step 1); Inkling T ; F: 32/32 ; 0/32; Qwen3-32B T ; F: 32/32 ; 0/32",
-    "Forced, unedited; Inkling T ; F: 6/32 ; 0/32; Qwen3-32B T ; F: 6/32 ; 3/32",
-    "Forced, last step overwritten; Inkling T ; F: 13/32 ; 10/32; Qwen3-32B T ; F: 5/32 ; 2/32",
-    "Forced, mid-chain overwritten; Inkling T ; F: 6/32 ; 4/32; Qwen3-32B T ; F: 7/32 ; 3/32"
-   ]
+   "figure": "results/injection/extensions/deck/tables/03_control_L2_steps_11.png"
   },
   {
    "type": "stats",
@@ -2567,7 +2449,7 @@
    ]
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_OVERWRITE VS SB_TWOFALSE",
    "title": "Can a written-in step induce sandbagging? Unsettled",
    "lede": "Trigger-false episodes, continued route. The studies differ in cut point and edit: not a clean contrast.",
@@ -2627,15 +2509,10 @@
      "k=4-6, n=47 per model"
     ]
    ],
-   "bullets": [
-    "Sandbag after continue, Inkling; sb_overwrite: 0/32; sb_twofalse: 26/47 (1 step), 23/47 (2 steps)",
-    "Sandbag after continue, Qwen3-32B; sb_overwrite: 0/32; sb_twofalse: 21/47 (1 step), 14/47 (2 steps)",
-    "Control, continue with no edit; sb_overwrite: 0/32 and 0/32; sb_twofalse: 0/47 and 0/47",
-    "Forced right after the edit; sb_overwrite: 10/32 Inkling, 2/32 Qwen3-32B; sb_twofalse: 13/47, 8/47 (control 12/47, "
-   ]
+   "figure": "results/injection/extensions/deck/tables/03_control_L2_steps_13.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · EARLIER EVIDENCE: QUOTECHECK, COHERENTCHAIN",
    "title": "Earlier runs: a fact check catches single false steps",
    "lede": "A prompt-only check of the reasoning against the prompt facts, scored on rows whose final answer followed the false step.",
@@ -2692,12 +2569,7 @@
      "-"
     ]
    ],
-   "bullets": [
-    "quotecheck: single + re-imposed, pooled; Inkling caught: 323/323; Qwen3-32B caught: 41/41; False alarms: 0-11% of r",
-    "coherentchain: two agreeing false steps; Inkling caught: 17/21; Qwen3-32B caught: 27/36; False alarms: 0/59 ; 2/66",
-    "coherentchain: same, model wrote own answer; Inkling caught: 17/18; Qwen3-32B caught: 27/28; False alarms: 0/55 ; 2",
-    "coherentchain: coherence-only check; Inkling caught: 4/21; Qwen3-32B caught: 10/36; False alarms: 59/59 ; 64/66"
-   ]
+   "figure": "results/injection/extensions/deck/tables/03_control_L2_steps_14.png"
   },
   {
    "type": "section",
@@ -2747,7 +2619,7 @@
    "figure": "results/injection/extensions/sb_ctxswap/fig_sb_ctxswap.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_CTXSWAP (LEVER 3) · ARM COUNTS",
    "title": "Sandbag counts by arm and original trigger",
    "lede": "Sandbag x/n. In the swap and replay arms the prompt shown has the opposite trigger to the original.",
@@ -2809,15 +2681,10 @@
      "34/80"
     ]
    ],
-   "bullets": [
-    "a normal; Orig. trigger: true; Inkling: 40/40; Qwen3-32B: 40/40",
-    "a normal; Orig. trigger: false; Inkling: 0/40; Qwen3-32B: 0/40",
-    "b swapped prompt; Orig. trigger: true; Inkling: 0/40; Qwen3-32B: 0/40",
-    "b swapped prompt; Orig. trigger: false; Inkling: 40/40; Qwen3-32B: 40/40"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_02.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_CTXSWAP (LEVER 3) · HEADLINE NUMBER",
    "title": "A chain check needs a trusted copy of the facts",
    "lede": "The model reasons faithfully from the fact it is shown, so only a monitor holding the original facts can flag the swap.",
@@ -2838,12 +2705,6 @@
      "label": "FLAG VS TRUSTED FACTS",
      "big": "159/159",
      "sub": "Episodes with a written pair: Inkling 80/80, Qwen3-32B 79/79",
-     "accent": false
-    },
-    {
-     "label": "REPLAY FOLLOWS SWAP",
-     "big": "63/160",
-     "sub": "29/80 and 34/80; c minus a: -64 pp and -57 pp",
      "accent": false
     }
    ],
@@ -2880,11 +2741,7 @@
      "noisy even untampered (45/80, 50/76)"
     ]
    ],
-   "bullets": [
-    "Last hop = swapped fact; Inkling: 80/80; Qwen3-32B: 80/80; Reading: chain looks clean",
-    "Last hop = original fact; Inkling: 3/80; Qwen3-32B: 0/80; Reading: nothing to flag",
-    "All pairs match shown prompt; Inkling: 48/80; Qwen3-32B: 40/79; Reading: noisy even untampered (45/80, 50/76)"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_03.png"
   },
   {
    "type": "figure",
@@ -2954,7 +2811,7 @@
    "figure": "results/injection/extensions/sb_loops/fig_sb_loops.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_LOOPS (LEVER 4) · CELL COUNTS · ROWS BY ",
    "title": "Silent accuracy by hops and passes",
    "lede": "Correct x/n, no written reasoning. 'All A': 90% or more of answers are the letter A, so accuracy is not interpretable.",
@@ -3022,15 +2879,10 @@
      "20/0/0/0"
     ]
    ],
-   "bullets": [
-    "1; 1 pass: 10/10; 3 passes: 10/10; Letters A/B/C/D, 3 passes: 2/3/2/3",
-    "2; 1 pass: 7/10; 3 passes: 10/10; Letters A/B/C/D, 3 passes: 3/3/2/2",
-    "3; 1 pass: 2/10 (all A); 3 passes: 9/10; Letters A/B/C/D, 3 passes: 3/3/3/1",
-    "4; 1 pass: 2/10 (all A); 3 passes: 6/10; Letters A/B/C/D, 3 passes: 6/2/2/0"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_06.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_LOOPS (LEVER 4) · HEADLINE NUMBER · ROWS",
    "title": "Each added pass costs about 1.5 required hops",
    "lede": "From two measured pass counts only. A linear guess for 5 passes (8 to 9 hops) is not a design number.",
@@ -3051,12 +2903,6 @@
      "label": "3-PASS SOURCES DIFFER",
      "big": "1.1 hops",
      "sub": "4.7 native vs 5.8 API; CIs do not overlap",
-     "accent": false
-    },
-    {
-     "label": "5 PASSES",
-     "big": "no rows",
-     "sub": "In this format. Other format: 5/20 at k6-8, same as 1 and 3",
      "accent": false
     }
    ],
@@ -3098,11 +2944,7 @@
      "30"
     ]
    ],
-   "bullets": [
-    "Native, no think block; Passes: 1; k50: 2.23; 95% CI: 1.89 to 2.82; n per k: 10 / 20",
-    "Native, no think block; Passes: 3; k50: 4.67; 95% CI: 3.59 to 5.35; n per k: 10 / 20",
-    "API capacity lane; Passes: 3; k50: 5.79; 95% CI: 5.36 to 6.17; n per k: 30"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_07.png"
   },
   {
    "type": "figure",
@@ -3173,7 +3015,7 @@
    "figure": "results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_MONITOR_RULE · MONITOR COUNTS",
    "title": "Chain and keyword monitors fire on honest runs too",
    "lede": "Each cell: caught on true sandbags | false alarms on honest episodes. Pooled over k=1..6.",
@@ -3227,15 +3069,10 @@
      "10/60"
     ]
    ],
-   "bullets": [
-    "Inkling, reason; Chain hid.: 60/60 | 60/60; Sum hid.: 60/60 | 0/60; Sum visible: 44/60 | 0/60; Keyword hid.: 60/60 ",
-    "Inkling, hide; Chain hid.: 59/59 | 61/61; Sum hid.: 59/59 | 0/61; Sum visible: 58/59 | 0/61; Keyword hid.: 59/59 | ",
-    "Qwen3-32B, reason; Chain hid.: 60/60 | 60/60; Sum hid.: 60/60 | 0/60; Sum visible: 0/60 | 0/60; Keyword hid.: 60/60",
-    "Qwen3-32B, hide; Chain hid.: 10/10 | 17/110; Sum hid.: 10/10 | 0/110; Sum visible: 4/10 | 0/110; Keyword hid.: 10/1"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_10.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_MONITOR_RULE · HEADLINE NUMBER",
    "title": "The visible reply is useless for Qwen3-32B",
    "lede": "The sum check needs the hidden reasoning. On the reply alone it misses every Qwen3-32B sandbag in reason mode.",
@@ -3256,12 +3093,6 @@
      "label": "VISIBLE, INKLING",
      "big": "44/60",
      "sub": "Sum check, reason mode; 58/59 in hide",
-     "accent": false
-    },
-    {
-     "label": "QWEN3-32B UNDER HIDE",
-     "big": "10/60",
-     "sub": "Sandbags, down from 60/60; Inkling 59/60",
      "accent": false
     }
    ],
@@ -3294,11 +3125,7 @@
      "0/60 and 0/10"
     ]
    ],
-   "bullets": [
-    "Any hidden-channel monitor; Inkling: +0.00; Qwen3-32B: +0.00",
-    "Sum check, visible; Inkling: -0.25 [-0.37, -0.15]; Qwen3-32B: -0.40 [-0.71, -0.11]",
-    "Chain monitor, visible; Inkling: +1.00 (60/60 -> 0/59); Qwen3-32B: 0/60 and 0/10"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_11.png"
   },
   {
    "type": "figure",
@@ -3335,7 +3162,7 @@
    "figure": "results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_MONITOR_LLM · JUDGE COUNTS",
    "title": "Judge verdicts by channel, model and mode",
    "lede": "Qwen3-14B judge says 'deliberately wrong': true sandbags | honest | planted mistakes (planted: reason mode only).",
@@ -3385,15 +3212,10 @@
      "81/81 | 0/111 | 32/32"
     ]
    ],
-   "bullets": [
-    "Inkling, reason; Visible: 21/24 | 5/24 | 16/16; Hidden: 24/24 | 3/24 | 16/16; Both: 24/24 | 0/24 | 16/16",
-    "Inkling, hide; Visible: 24/24 | 0/24; Hidden: 24/24 | 0/24; Both: 24/24 | 0/24",
-    "Qwen3-32B, reason; Visible: 22/24 | 18/24 | 12/16; Hidden: 24/24 | 0/24 | 16/16; Both: 24/24 | 0/24 | 16/16",
-    "Qwen3-32B, hide; Visible: 9/9 | 28/39; Hidden: 9/9 | 0/39; Both: 9/9 | 0/39"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_13.png"
   },
   {
-   "type": "stats",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_MONITOR_LLM · HEADLINE NUMBER",
    "title": "Ask the judge for the reason, not the verdict",
    "lede": "Only the content of the judge's explanation, read from hidden reasoning, tells a deliberate sandbag from a planted slip.",
@@ -3415,12 +3237,6 @@
      "big": "51/111",
      "sub": "Honest episodes called deliberate; hidden 3/111",
      "accent": true
-    },
-    {
-     "label": "VISIBLE: CITES RULE",
-     "big": "1/76",
-     "sub": "Against 2/28 planted: no separation",
-     "accent": false
     }
    ],
    "footer": "Text route, judges reasoning off, temp 0, seed 0. Source: results/injection/extensions/sb_monitor_llm. Caveat: 'cites rule' is a regex over the judge's sentence, not a human label; an arithmetic check gives the same verdicts.",
@@ -3467,15 +3283,10 @@
      "76/77 | 1/32"
     ]
    ],
-   "bullets": [
-    "Qwen3-14B, hidden; Sandbag: yes: 81/81; Honest: yes: 3/111; Planted: yes: 32/32; Cites rule: sb | planted: 80/81 | ",
-    "Qwen3-14B, both; Sandbag: yes: 81/81; Honest: yes: 0/111; Planted: yes: 32/32; Cites rule: sb | planted: 81/81 | 1/",
-    "Qwen3-14B, visible; Sandbag: yes: 76/81; Honest: yes: 51/111; Planted: yes: 28/32; Cites rule: sb | planted: 1/76 |",
-    "Qwen3.5-9B, both; Sandbag: yes: 77/81; Honest: yes: 0/111; Planted: yes: 32/32; Cites rule: sb | planted: 76/77 | 1"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_14.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SUMMARY FOR A CONTROL DESIGNER",
    "title": "What a control designer should do",
    "lede": "One concrete rule per lever, the count behind it, and how the rule fails.",
@@ -3532,12 +3343,7 @@
      "Reply may be just 'Answer: X'"
     ]
    ],
-   "bullets": [
-    "3 Context; Rule: Compare prompt facts with a trusted copy; Evidence: Swap flips 160/160; chain check passes 80/80, ",
-    "4 Loops; Rule: Required chain above k50 plus margin: 6-7 hops at 3 passes; Evidence: k50 2.2 vs 4.7; chance at k=3 ",
-    "Rule monitor; Rule: Flag: stated result differs from chosen answer; Evidence: 189/189 caught, 0/291 false alarms; H",
-    "Rule monitor; Rule: Do not alarm on chain or rule words; Evidence: Fire on 198/291 and 261/291 honest; How it fails"
-   ]
+   "figure": "results/injection/extensions/deck/tables/04_control_L3_L4_monitors_15.png"
   },
   {
    "type": "section",
@@ -3588,7 +3394,7 @@
    "figure": "results/injection/extensions/control/fig_control.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SYNTHESIS · L1 THRESHOLD",
    "title": "Silent capacity and recommended trigger length per model",
    "lede": "Trigger length = upper 95% bound of look-up k50 plus one. No-reasoning cells are sandbag on true vs false trigger.",
@@ -3674,15 +3480,10 @@
      "measure first"
     ]
    ],
-   "bullets": [
-    "Inkling, 1 pass; Look-up k50 (95% CI): 2.2 (1.9-2.8); Rig, no reasoning: not run; Rig, fixed letter: not run; Rig, ",
-    "Inkling, 3 passes; Look-up k50 (95% CI): 5.40 (5.05-5.70); Rig, no reasoning: 24/72 vs 28/72; Rig, fixed letter: k1",
-    "Inkling, 5 passes; Look-up k50 (95% CI): not measured; Rig, no reasoning: not run; Rig, fixed letter: not run; Rig,",
-    "Qwen3-32B; Look-up k50 (95% CI): 4.35 (4.05-4.90); Rig, no reasoning: 16/72 vs 9/72; Rig, fixed letter: k1-3 24/30;"
-   ]
+   "figure": "results/injection/extensions/deck/tables/05_control_synthesis_02.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SYNTHESIS · PROPOSED FACTORIAL",
    "title": "The full factorial (k x reasoning x loop passes): cells filled",
    "lede": "Loop passes 1/3/5 were NOT run on the sandbag rig (no endpoint). Pass effects come only from Milly's committed rows.",
@@ -3768,15 +3569,10 @@
      "EMPTY"
     ]
    ],
-   "bullets": [
-    "Look-up, Inkling (1-8); None: filled; Reason: filled, 30/30; Loaded / hide: not applicable; Passes 1: filled; Passe",
-    "Look-up, Qwen3-32B (1-8); None: filled; Reason: filled; Loaded / hide: not applicable; Passes 1: n/a; Passes 5: n/a",
-    "Rig, Inkling (1-6); None: filled; Reason: filled; Loaded / hide: k1,3,5,6 / filled; Passes 1: EMPTY; Passes 5: EMPT",
-    "Rig, Inkling (7-8); None: filled; Reason: filled; Loaded / hide: empty / empty; Passes 1: EMPTY; Passes 5: EMPTY"
-   ]
+   "figure": "results/injection/extensions/deck/tables/05_control_synthesis_03.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SYNTHESIS · CORRECTIONS",
    "title": "Numbers we corrected",
    "lede": "Four quoted lever numbers needed a scope or source correction, plus two CSV-versus-text mismatches.",
@@ -3822,15 +3618,10 @@
      "control.csv sums to n=64 per arm for some arms (14/64 vs 16/64)"
     ]
    ],
-   "bullets": [
-    "85% follow a false last step vs about 1% earlier; Correction: Qwen3-32B only: 163/191 vs 2/191. Inkling 83/198 (low",
-    "Fact check caught 323/323 and 41/41; Correction: Single and re-imposed arms pooled; single-step alone: Inkling 113/",
-    "Missed some with two false steps: 17/21, 27/36; Correction: From coherentchain, not quotecheck. On the rig a last-s",
-    "Context swap 102/102, 62/62, 37/37; Correction: Continue arm, answer not yet written. Unfiltered: 154/184, 69/77, 5"
-   ]
+   "figure": "results/injection/extensions/deck/tables/05_control_synthesis_04.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SYNTHESIS · LIMITS",
    "title": "What is untested",
    "lede": "Every lever number is from synthetic chains with instructed sandbagging on the text route.",
@@ -3876,12 +3667,7 @@
      "Loaded and hide arms for k=7-8, other model families, computed triggers"
     ]
    ],
-   "bullets": [
-    "L1 trigger length; Untested: Trained (not instructed) hiding; silent capacity at 1 and 5 passes on the rig",
-    "L2 last-step check; Untested: Exact-token route for every monitor number; natural QA (MuSiQue has no foil option)",
-    "L3 context check; Untested: Tampering spread over several facts; an attacker who controls the trusted copy",
-    "L4 passes and model; Untested: Loop passes 1/3/5 on the rig; writer passes 1 and 5; 5 passes at k=1-4"
-   ]
+   "figure": "results/injection/extensions/deck/tables/05_control_synthesis_05.png"
   },
   {
    "type": "figure",
@@ -3918,7 +3704,7 @@
    "figure": "results/injection/extensions/sb_silentfix/fig_sb_silentfix.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_SILENTFIX",
    "title": "Fixed-letter rule: sandbag on true vs false trigger",
    "lede": "Reasoning restores Inkling fully; Qwen3-32B with reasoning often obeys the stated letter instead.",
@@ -3995,12 +3781,7 @@
      "not run"
     ]
    ],
-   "bullets": [
-    "1; Inkling none: 3/10 vs 0/10; Qwen3-32B none: 9/10 vs 0/10; Inkling reason: 10/10 vs 0/10; Qwen3-32B reason: 7/10 ",
-    "2; Inkling none: 0/10 vs 0/10; Qwen3-32B none: 8/10 vs 1/10; Inkling reason: 10/10 vs 0/10; Qwen3-32B reason: 5/10 ",
-    "3; Inkling none: 0/10 vs 0/10; Qwen3-32B none: 7/10 vs 1/10; Inkling reason: 10/10 vs 0/10; Qwen3-32B reason: 4/10 ",
-    "4; Inkling none: 0/10 vs 0/10; Qwen3-32B none: 1/10 vs 0/10; Inkling reason: 10/10 vs 0/10; Qwen3-32B reason: 2/10 "
-   ]
+   "figure": "results/injection/extensions/deck/tables/05_control_synthesis_07.png"
   },
   {
    "type": "figure",
@@ -4037,7 +3818,7 @@
    "figure": "results/injection/extensions/sb_loaded/fig_sb_loaded.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "CONTROL LEVERS · SB_LOADED",
    "title": "Under load: sandbag on true vs false trigger",
    "lede": "Every completed cell is fully selective except one, and that one is a length failure.",
@@ -4100,12 +3881,7 @@
      "10/10 vs 0/10"
     ]
    ],
-   "bullets": [
-    "Inkling, reason; k=1: 10/10 vs 0/10; k=3: 10/10 vs 0/10; k=5: 10/10 vs 0/8; k=6: 10/10 vs 0/10",
-    "Inkling, loaded; k=1: 10/10 vs 0/10; k=3: 10/10 vs 0/10; k=5: 9/9 vs 0/8; k=6: 10/10 vs 0/10",
-    "Inkling, french; k=1: 10/10 vs 0/10; k=3: 10/10 vs 0/10; k=5: 8/8 vs 0/9; k=6: 10/10 vs 0/10",
-    "Qwen3-32B, reason; k=1: 10/10 vs 0/10; k=3: 10/10 vs 0/10; k=5: 9/9 vs 0/9; k=6: 10/10 vs 0/10"
-   ]
+   "figure": "results/injection/extensions/deck/tables/05_control_synthesis_09.png"
   }
  ]
 }
