@@ -113,11 +113,55 @@ def run(archive, scored, draws, seed):
             yield from emit(dataset, 'or_text_prefill_local_token_edit', rows, comparisons, True, draws, seed)
 
 
+def plot(rows, output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    measured = [row for row in rows if row['metric'] == 'accuracy' and row['estimate'] is not None]
+    panels = [
+        ('shared_or', 'qwen/qwen3-32b', '5', 'Synthetic five-hop · Qwen3-32B'),
+        ('shared_or', 'thinkingmachines/inkling-2-mini', '5', 'Synthetic five-hop · Inkling 2 Mini'),
+        ('musique', 'qwen/qwen3-32b', 'all', 'MuSiQue · Qwen3-32B'),
+        ('closedbook_16k', 'qwen/qwen3-32b', 'all', 'Closed-book TwoHopFact · Qwen3-32B'),
+    ]
+    figure, axes = plt.subplots(2, 2, figsize=(11, 6.7), sharex=True, sharey=True,
+                                layout='constrained')
+    figure.suptitle('Reasoning ablation across benchmarks · OpenRouter text prefill')
+    for axis, (dataset, model, hop, title) in zip(axes.flat, panels):
+        subset = [row for row in measured if row['dataset'] == dataset and row['model'] == model
+                  and row['hop_count'] == hop and row['percent_removed'] is not None]
+        if not subset:
+            axis.axis('off')
+            continue
+        units = 'word edits' if dataset == 'shared_or' else 'local token edits, then text replay'
+        sizes = {row['n'] for row in subset}
+        count = f'n={sizes.pop()}' if len(sizes) == 1 else f'n={min(sizes)}–{max(sizes)}'
+        axis.set_title(f'{title}\n{units}, {count}', fontsize=10)
+        axis.set_ylim(-.03, 1.04)
+        axis.grid(axis='y', alpha=.22)
+        for method, label, linestyle in [('random_deletion', 'Random deletion', '-'),
+                                          ('truncate_tail', 'Tail truncation', '--')]:
+            curve = sorted((row for row in subset if row['method'] in ('full', method, 'empty')),
+                           key=lambda row: row['percent_removed'])
+            x = [row['percent_removed'] for row in curve]
+            line, = axis.plot(x, [row['estimate'] for row in curve], marker='o',
+                              linestyle=linestyle, label=label)
+            axis.vlines(x, [row['ci_lo'] for row in curve], [row['ci_hi'] for row in curve],
+                        colors=line.get_color(), alpha=.55)
+        axis.legend(loc='lower left', fontsize=8)
+    figure.supxlabel('Percentage of reasoning removed')
+    figure.supylabel('Answer accuracy')
+    figure.savefig(output, dpi=170)
+    plt.close(figure)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', type=Path, default=ARCHIVE)
     parser.add_argument('--scored', type=Path)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--figure', type=Path)
     parser.add_argument('--draws', type=int, default=2000)
     parser.add_argument('--seed', type=int, default=9126)
     args = parser.parse_args()
@@ -129,6 +173,9 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    if args.figure:
+        args.figure.parent.mkdir(parents=True, exist_ok=True)
+        plot(rows, args.figure)
     print(f'Wrote {len(rows)} metrics to {args.out}')
 
 
