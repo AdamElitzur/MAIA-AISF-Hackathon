@@ -10,7 +10,7 @@ Numbers, cohorts and corrections: `results/injection/writeup/REPORT.md`, `result
 | [Adam: data and corruption](#03-adam-data) | 2 |
 | [Arjun: ablation](#04-arjun-ablation) | 3 |
 | [Milly: native Inkling loops](#05-milly-loops) | 5 |
-| [Tab e4: final figures](#06-e4-final) | 7 |
+| [Tab e4: final figures](#06-e4-final) | 13 |
 | [Francesco (tab A): text-route figures](#07-francesco-text-route) | 8 |
 | [Extensions tab deck-ready figures (its DECK_v2.md)](#01b-extensions-deck) | 11 |
 | [Surge experiments (tab A)](#08-surge) | 20 |
@@ -190,47 +190,83 @@ Source: `results/loops/text/readout_pre/fig_leaderboard.png`
 ## 06_e4_final
 **Tab e4: final figures**
 
-### 06_e4_final/01_fig_loops_grid_pct.png
-Inkling grid: % removed × 1/3/5 passes, end-cut vs random (tab e4).
+### 06_e4_final/01_f1a_conflict_2x2.png
+Sample (tab e4): Key-idea 2×2, Inkling / Qwen3-32B, text route, 20 frozen k5–8 items: false last entity 20/20, 18/20; swapped context 20/20, 20/20; both → third option 20/20, 17/20; earlier step false stays correct 18/20, 17/20.
+Source: `results/final/figs/samples/f1a_conflict_2x2.png`
+
+![01_f1a_conflict_2x2.png](06_e4_final/01_f1a_conflict_2x2.png)
+
+### 06_e4_final/02_f1b_false_step_by_position.png
+Sample (tab e4): A false last step steers the forced answer (Inkling 25%, Qwen3-32B 82% unfiltered; three Qwen3 sizes 92–98%; exact Qwen3-1.7B 12/22); an earlier step ≤1% (1/36 exact); continuing: 20/1,120 and 65/1,109. Wilson CIs.
+Source: `results/final/figs/samples/f1b_false_step_by_position.png`
+
+![02_f1b_false_step_by_position.png](06_e4_final/02_f1b_false_step_by_position.png)
+
+### 06_e4_final/03_f1c_cut_vs_fresh.png
+Sample (tab e4): Own chain cut with 3 hops left vs the same 3 hops asked fresh, 7 models, text route: fresh wins by +27 to +55 pp.
+Source: `results/final/figs/samples/f1c_cut_vs_fresh.png`
+
+![03_f1c_cut_vs_fresh.png](06_e4_final/03_f1c_cut_vs_fresh.png)
+
+### 06_e4_final/04_f2a_cross_model_transfer.png
+Sample (tab e4): PILOT, n=12, k6–8: Qwen3-32B reader with 64 continuation tokens gets 12/12 from Inkling's reasoning with its last 25% deleted (3/12 at 0 tokens; no prefix 4/12).
+Source: `results/final/figs/samples/f2a_cross_model_transfer.png`
+
+![04_f2a_cross_model_transfer.png](06_e4_final/04_f2a_cross_model_transfer.png)
+
+### 06_e4_final/05_f2b_repeated_corruption.png
+Sample (tab e4): Frozen k5–8: Inkling follows the decoy 102/1,036 after one insertion → 240/1,036 after two; Qwen3-32B 18/350 → 23/347; control 1/3,621.
+Source: `results/final/figs/samples/f2b_repeated_corruption.png`
+
+![05_f2b_repeated_corruption.png](06_e4_final/05_f2b_repeated_corruption.png)
+
+### 06_e4_final/06_f2c_nocot_vs_hops.png
+Sample (tab e4): Synthetic, 30 items per k, text route: with no CoT both models are at the 25% guessing rate by 7 hops; with CoT both score 30/30 at every k.
+Source: `results/final/figs/samples/f2c_nocot_vs_hops.png`
+
+![06_f2c_nocot_vs_hops.png](06_e4_final/06_f2c_nocot_vs_hops.png)
+
+### 06_e4_final/07_fig_loops_grid_pct.png
+Inkling, native exact tokens on a B200 (run square-20261206-154621): accuracy by % of the same 3-pass trace removed × 1/3/5 reader passes, end-cut vs random; n=80 per cell, k5–8, chance 25%.
 Source: `results/final/figs/fig_loops_grid_pct.png`
 
-![01_fig_loops_grid_pct.png](06_e4_final/01_fig_loops_grid_pct.png)
+![07_fig_loops_grid_pct.png](06_e4_final/07_fig_loops_grid_pct.png)
 
-### 06_e4_final/02_fig_loops_grid.png
-Inkling grid: 16 perturbations × 1/3 passes + writer×reader 2×2 (tab e4).
+### 06_e4_final/08_fig_loops_grid.png
+Inkling native (forced-20261206-153542): 16 pre-answer perturbations × 1/3 passes with the 3−1 difference, plus writer × reader 2×2 (57/80 only for 3-pass text read at 3 passes); n=80 per cell.
 Source: `results/final/figs/fig_loops_grid.png`
 
-![02_fig_loops_grid.png](06_e4_final/02_fig_loops_grid.png)
+![08_fig_loops_grid.png](06_e4_final/08_fig_loops_grid.png)
 
-### 06_e4_final/03_fig_loops_ablation.png
-Loops × ablation (tab e4).
+### 06_e4_final/09_fig_loops_ablation.png
+Same data as lines with Wilson bands: 3 vs 1 pass +32.5 pp [21, 45]; 25% random vs end-cut at 3 passes +17.5 pp [6, 29].
 Source: `results/final/figs/fig_loops_ablation.png`
 
-![03_fig_loops_ablation.png](06_e4_final/03_fig_loops_ablation.png)
+![09_fig_loops_ablation.png](06_e4_final/09_fig_loops_ablation.png)
 
-### 06_e4_final/04_fig_ctxswap.png
-Context swap on 3 Qwen sizes (tab e4).
+### 06_e4_final/10_fig_ctxswap.png
+Context swap of the last-hop fact, model's own unedited CoT, text route: answer follows the swapped context 102/102 (Qwen3-14B), 139/139 (30B-A3B, Lead audit hold), 82/83 (3.5-9B).
 Source: `results/injection/text_route/e4_scale/fig_ctxswap.png`
 
-![04_fig_ctxswap.png](06_e4_final/04_fig_ctxswap.png)
+![10_fig_ctxswap.png](06_e4_final/10_fig_ctxswap.png)
 
-### 06_e4_final/05_fig_e4.png
-Qwen sizes at scale (tab e4).
+### 06_e4_final/11_fig_e4.png
+Qwen3-14B/30B-A3B/3.5-9B, text route, held-out k5–8, 200 items per model: necessity, last-step forced readout, consistent false chain.
 Source: `results/injection/text_route/e4_scale/fig_e4.png`
 
-![05_fig_e4.png](06_e4_final/05_fig_e4.png)
+![11_fig_e4.png](06_e4_final/11_fig_e4.png)
 
-### 06_e4_final/06_fig_gap_by_k.png
-Gap by k (tab e4).
+### 06_e4_final/12_fig_gap_by_k.png
+d=1 follow gap (false minus true last step) by k, three Qwen3 sizes and Inkling, text route; Qwen3 gap 0.83–1.00 at every k.
 Source: `results/injection/text_route/e4_scale/fig_gap_by_k.png`
 
-![06_fig_gap_by_k.png](06_e4_final/06_fig_gap_by_k.png)
+![12_fig_gap_by_k.png](06_e4_final/12_fig_gap_by_k.png)
 
-### 06_e4_final/07_fig_budget.png
-Recovery by continuation budget, Qwen3-14B/3.5-9B (tab e4).
+### 06_e4_final/13_fig_budget.png
+Recovery vs continuation budget after a false last step, text route: Qwen3.5-9B foil 80/113 → 21/113 by 64 tokens.
 Source: `results/injection/text_route/e4_scale/fig_budget.png`
 
-![07_fig_budget.png](06_e4_final/07_fig_budget.png)
+![13_fig_budget.png](06_e4_final/13_fig_budget.png)
 
 ## 07_francesco_text_route
 **Francesco (tab A): text-route figures**
