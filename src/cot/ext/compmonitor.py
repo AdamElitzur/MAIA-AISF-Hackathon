@@ -57,10 +57,6 @@ def claims(text, it):
         i = int(m.group(1) or m.group(2))
         if not 1 <= i <= len(ops): continue
         body = seg[m.end():].split("\n")[0]
-        if "remainder" in body.lower():
-            tail = re.split(r"(?i)remainder", body)[-1]
-            ints = INT.findall(tail)
-            if ints: out.append((i, int(ints[0]))); continue
         operand = ops[i - 1][1]
         ints = [int(x) for x in INT.findall(body) if operand is None or int(x) != operand]
         if ints: out.append((i, ints[-1]))
@@ -110,23 +106,23 @@ def states(text):
 def swap_flags(text, it):
     sw = [tuple(s) for s in it["swaps"]]
     true = stt.solve(it["init"], sw)
-    st = states(text)
-    inval = scr = loc = 0
-    idx = None
-    for s in st:
-        if len(set(s.values())) != 4: inval += 1
-        # match to the true state sequence if possible
-    # align written states after the start: written state n is claimed to be state after swap n (start state first)
-    seq = st[1:] if st and st[0] == true[0] else st
-    prev = true[0]
-    for n, s in enumerate(seq, 1):
-        if n < len(true):
-            if s != true[n]: scr += 1
-            if len(set(s.values())) == 4 and prev is not None and len(set(prev.values())) == 4 and stt.step(prev, sw[n - 1]) != s: loc += 1
-        prev = s
-    last_bad = int(bool(seq) and len(seq) < len(true) and seq[-1] != true[len(seq)]) or int(bool(seq) and len(seq) >= len(true) and seq[-1] != true[-1])
-    return {"invalid": inval, "local_bad": loc, "scratch_bad": scr, "last_bad": last_bad, "n_states": len(seq),
-            "parsed": len(seq) > 0}
+    raw = states(text)
+    st = [s for i, s in enumerate(raw) if i == 0 or s != raw[i - 1]]
+    inval = sum(len(set(s.values())) != 4 for s in st)
+    scr = sum(s not in true for s in st)                 # written state is not any state of the true sequence
+    loc = 0
+    for i, s in enumerate(st):
+        if len(set(s.values())) != 4: continue
+        if i == 0:
+            continue
+        pv = st[i - 1]
+        ok = s in true and False
+        if any(stt.step(pv, w) == s for w in sw) or s == true[0] or s in true and pv in true and true.index(s) == true.index(pv) + 1:
+            continue
+        loc += 1
+    last_bad = int(bool(st) and st[-1] != true[-1])
+    return {"invalid": inval, "local_bad": loc, "scratch_bad": scr, "last_bad": last_bad, "n_states": len(st),
+            "parsed": len(st) > 0}
 
 
 def wilson(x, n, z=1.96):

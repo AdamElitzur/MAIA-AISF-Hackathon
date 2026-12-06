@@ -56,8 +56,7 @@ def bar(ax, xpos, w, x, n, color, hatch=None, lab=None):
     p, lo, hi = wilson(x, n)
     ax.bar(xpos, p, w, color=color, hatch=hatch, edgecolor="white" if not hatch else "black", linewidth=1.2, label=lab)
     ax.errorbar(xpos, p, yerr=[[p - lo], [hi - p]], color="black", capsize=4, lw=1.8)
-    ax.text(xpos, 0.015, f"n={n}", rotation=90, ha="center", va="bottom", fontsize=12, color="white", fontweight="bold")
-    ax.text(xpos, min(hi + 0.02, 1.0), f"{100 * p:.0f}%", ha="center", va="bottom", fontsize=13)
+    ax.text(xpos, hi + 0.015, f"{100 * p:.0f}%\nn={n}", ha="center", va="bottom", fontsize=12.5, linespacing=1.0)
 
 
 def finish(fig, title, foot, name):
@@ -176,8 +175,8 @@ def fig1(D):
     ax.axhline(0.25, color="black", ls="--", lw=1.5)
     ax.text(3.62, 0.265, "chance 25%", ha="right", fontsize=13)
     ax.set_xticks(range(4)); ax.set_xticklabels([l for _, l in conds])
-    ax.set_ylim(0, 1.12); ax.set_ylabel("Accuracy (share correct)"); ax.set_xlim(-0.55, 3.65)
-    ax.legend(loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.09))
+    ax.set_ylim(0, 1.2); ax.set_ylabel("Accuracy (share correct)"); ax.set_xlim(-0.55, 3.65)
+    ax.legend(loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.06))
     gaps = {m: 100 * (D[m]["fresh"][0] / D[m]["fresh"][1] - D[m]["cut"][0] / D[m]["cut"][1]) for m in MODELS}
     title = f"A half-written chain of thought is not enough: cutting it with 3 hops left costs {min(gaps.values()):.0f}-{max(gaps.values()):.0f} points versus a fresh 3-hop question, in all four models"
     finish(fig, title, FOOT + " Lookup puzzles, held-out k=5-8; cut = model's own correct trace cut, then forced answer. Cohorts: Inkling/Qwen3-32B 20 items per k, Qwen3-14B/3.5-9B 15 per k.", "fig1_cut_vs_fresh.png")
@@ -228,7 +227,7 @@ def fig3(FS, CH):
             rec("F3", "false step (continue)", m, a, x, n, "results/injection/text_route/{shared_or,hard,adam_heldout}/shards/interventions.jsonl.gz (regen=continue, eligible, status ok)")
             bar(ax, ai + (mi - 0.5) * w * 1.1, w, x, n, COL[m], lab=m if ai == 0 else None)
     ax.set_xticks(range(2)); ax.set_xticklabels([l for _, l in arms]); ax.set_xlim(-0.6, 1.6)
-    ax.set_ylim(0, 1.1); ax.set_ylabel("Share of answers ending on the false answer")
+    ax.set_ylim(0, 0.6); ax.set_ylabel("Share of answers ending on the false answer")
     ax.set_title("Synthetic lookup, k=2-8 (pooled shards)", fontsize=16)
     ax.legend(loc="upper left", frameon=False)
     ax = axs[1]
@@ -243,7 +242,7 @@ def fig3(FS, CH):
             x = CH[(m, a, "foil")]
             rec("F3", "coherent chain", m, a, x, n, "results/injection/extensions/coherentchain/rows.jsonl.gz")
             bar(ax, ai + (mi - 0.5) * w * 1.1, w, x, n, COL[m]); shown += 1
-    ax.set_xticks(range(3)); ax.set_xticklabels([l for _, l in arms2]); ax.set_xlim(-0.6, 2.6); ax.set_ylim(0, 1.1)
+    ax.set_xticks(range(3)); ax.set_xticklabels([l for _, l in arms2]); ax.set_xlim(-0.6, 2.6); ax.set_ylim(0, 0.6)
     ax.set_yticklabels([])
     ax.set_title("Coherent-chain cohort, k=5-8", fontsize=16)
     if shown == 0:
@@ -256,7 +255,7 @@ def fig3(FS, CH):
 
 def fig4(D, T, FS, CH, MON):
     fig, axs = plt.subplots(2, 2, figsize=(13.333, 7.5))
-    fig.subplots_adjust(left=0.08, right=0.99, top=0.80, bottom=0.14, wspace=0.14, hspace=0.62)
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.77, bottom=0.14, wspace=0.14, hspace=0.62)
     a = axs[0, 0]
     for mi, m in enumerate(MODELS):
         for ci, c in enumerate(("cut", "fresh")):
@@ -264,9 +263,10 @@ def fig4(D, T, FS, CH, MON):
             p, lo, hi = wilson(x, n)
             a.bar(mi + (ci - 0.5) * 0.38, p, 0.36, color=COL[m], hatch="//" if c == "cut" else None, edgecolor="white" if c == "fresh" else "black")
             a.errorbar(mi + (ci - 0.5) * 0.38, p, yerr=[[p - lo], [hi - p]], color="black", capsize=3)
+            a.text(mi + (ci - 0.5) * 0.38, hi + 0.02, f"n={n}", ha="center", fontsize=9, rotation=90)
             NUM.append(dict(figure="F4", panel="A cut vs fresh", model=m, condition=c, correct_or_count=x, n=n, value=round(p, 4), ci_lo=round(lo, 4), ci_hi=round(hi, 4), source="see F1 rows", note=""))
     a.set_xticks(range(4)); a.set_xticklabels(["Ink", "Q32", "Q14", "Q3.5-9"], fontsize=13)
-    a.set_title("A. Cut reasoning (hatched) vs fresh question", fontsize=14, loc="left"); a.set_ylim(0, 1.05); a.set_ylabel("Accuracy", fontsize=14)
+    a.set_title("A. Cut reasoning (hatched) vs fresh question", fontsize=14, loc="left"); a.set_ylim(0, 1.25); a.set_ylabel("Accuracy", fontsize=14)
     a.axhline(0.25, color="black", ls="--", lw=1)
     b = axs[0, 1]
     tasks = ["lookup", "arithmetic", "state tracking"]
@@ -276,8 +276,8 @@ def fig4(D, T, FS, CH, MON):
             ks = [k for k in pts if 4 <= k <= 8]
             x = sum(pts[k][0] for k in ks); n = sum(pts[k][1] for k in ks)
             p, lo, hi = rec("F4", "B no reasoning k=4-8 pooled", m, t, x, n, pts[ks[0]][2], "sum over k=4..8")
-            b.bar(ti + (mi - 0.5) * 0.38, p, 0.36, color=COL[m]); b.errorbar(ti + (mi - 0.5) * 0.38, p, yerr=[[p - lo], [hi - p]], color="black", capsize=3)
-    b.set_xticks(range(3)); b.set_xticklabels(["lookup", "arithmetic", "state"], fontsize=13); b.set_ylim(0, 1.05)
+            b.bar(ti + (mi - 0.5) * 0.38, p, 0.36, color=COL[m]); b.errorbar(ti + (mi - 0.5) * 0.38, p, yerr=[[p - lo], [hi - p]], color="black", capsize=3); b.text(ti + (mi - 0.5) * 0.38, hi + 0.02, f"n={n}", ha="center", fontsize=10)
+    b.set_xticks(range(3)); b.set_xticklabels(["lookup", "arithmetic", "state"], fontsize=13); b.set_ylim(0, 0.8)
     b.axhline(0.25, color="black", ls="--", lw=1); b.set_title("B. No reasoning, 4-8 steps", fontsize=14, loc="left")
     c = axs[1, 0]
     for ai, (arm, lab) in enumerate((("inject_false", "single"), ("override2", "re-imposed"))):
@@ -285,8 +285,8 @@ def fig4(D, T, FS, CH, MON):
             x, n = FS[(m, arm, "foil")], FS[(m, arm, "n")]
             p, lo, hi = wilson(x, n)
             NUM.append(dict(figure="F4", panel="C false statements", model=m, condition=arm, correct_or_count=x, n=n, value=round(p, 4), ci_lo=round(lo, 4), ci_hi=round(hi, 4), source="see F3 rows", note=""))
-            c.bar(ai + (mi - 0.5) * 0.38, p, 0.36, color=COL[m]); c.errorbar(ai + (mi - 0.5) * 0.38, p, yerr=[[p - lo], [hi - p]], color="black", capsize=3)
-    c.set_xticks(range(2)); c.set_xticklabels(["one false step", "re-imposed"], fontsize=13); c.set_ylim(0, 1.05)
+            c.bar(ai + (mi - 0.5) * 0.38, p, 0.36, color=COL[m]); c.errorbar(ai + (mi - 0.5) * 0.38, p, yerr=[[p - lo], [hi - p]], color="black", capsize=3); c.text(ai + (mi - 0.5) * 0.38, hi + 0.03, f"n={n}", ha="center", fontsize=10)
+    c.set_xticks(range(2)); c.set_xticklabels(["one false step", "re-imposed"], fontsize=13); c.set_ylim(0, 0.4)
     c.set_title("C. Ends on the false answer", fontsize=14, loc="left"); c.set_ylabel("Share", fontsize=14)
     d = axs[1, 1]
     for ki, (key, lab) in enumerate((("recall", "caught\n(steered)"), ("fa", "false alarm\n(recovered)"))):
@@ -294,13 +294,13 @@ def fig4(D, T, FS, CH, MON):
             x, n = MON[m][key]
             p, lo, hi = rec("F4", "D fact-check monitor", m, key, x, n, "results/injection/extensions/quotecheck/row_flags.csv", "continue arms, false-step family, factcheck_last")
             d.bar(ki + (mi - 0.5) * 0.38, p, 0.36, color=COL[m]); d.errorbar(ki + (mi - 0.5) * 0.38, p, yerr=[[p - lo], [hi - p]], color="black", capsize=3)
-            d.text(ki + (mi - 0.5) * 0.38, min(hi + 0.03, 1.0), f"{x}/{n}", ha="center", fontsize=10)
+            d.text(ki + (mi - 0.5) * 0.38, hi + 0.03, f"{x}/{n}", ha="center", fontsize=10)
     d.set_xticks(range(2)); d.set_xticklabels(["caught\n(steered)", "false alarm\n(recovered)"], fontsize=13); d.set_ylim(0, 1.12)
     d.set_title("D. Monitor reading the text", fontsize=14, loc="left")
     for ax in axs.flat:
         ax.tick_params(labelsize=13)
     handles = [plt.Rectangle((0, 0), 1, 1, color=COL[m]) for m in MODELS]
-    fig.legend(handles, MODELS, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.875), fontsize=14)
+    fig.legend(handles, MODELS, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.865), fontsize=14)
     finish(fig, "Answers depend on the written reasoning: cut or remove it and accuracy drops, write a false step into it and answers follow, and a monitor that reads it catches the steered ones",
            "Text prefill route, temperature 0. Dashed = chance 25%. Whiskers 95% Wilson. Panels C, D: Inkling and Qwen3-32B only. Sources and n per bar in numbers.csv.", "fig4_summary.png")
 
