@@ -11,3 +11,5 @@ Build and lock the deck 5:00–5:30 p.m. EST. Present one research question and 
 | 5. What the result supports | Show one limitation or coverage chart. Explain necessity, faithfulness and monitorability in one line each. Give the reproduction command and repo link. |
 
 Use distinct colors and markers for loop counts, readable labels, and uncertainty plus the independent item count on each chart. Save PNG and vector versions when available. Keep a local PDF for the presentation device.
+
+Render the three-method schematic with `python writeup/method_figure.py --out .runs/presentation`. PNG and SVG are produced for slide use.
