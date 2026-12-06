@@ -1,6 +1,6 @@
 # Every figure
 
-316 figures on main (linked in place) + 230 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
+320 figures on main (linked in place) + 230 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
 
 ## results/ablation (5)
 - [results/ablation/cross-task-robustness/figure.png](../results/ablation/cross-task-robustness/figure.png)
@@ -43,7 +43,7 @@
 ## results/injection/effort_sweep (1)
 - [results/injection/effort_sweep/fig_effort.png](../results/injection/effort_sweep/fig_effort.png)
 
-## results/injection/extensions (149)
+## results/injection/extensions (153)
 - [results/injection/extensions/alias/fig_alias.png](../results/injection/extensions/alias/fig_alias.png)
 - [results/injection/extensions/arithsym/fig_arithsym.png](../results/injection/extensions/arithsym/fig_arithsym.png)
 - [results/injection/extensions/beforeafter/beforeafter.png](../results/injection/extensions/beforeafter/beforeafter.png)
@@ -172,14 +172,18 @@
 - [results/injection/extensions/sb_baseline/fig_sb_baseline.png](../results/injection/extensions/sb_baseline/fig_sb_baseline.png)
 - [results/injection/extensions/sb_cap_ink/fig_sb_cap_ink.png](../results/injection/extensions/sb_cap_ink/fig_sb_cap_ink.png)
 - [results/injection/extensions/sb_cap_qwen/fig_sb_cap_qwen.png](../results/injection/extensions/sb_cap_qwen/fig_sb_cap_qwen.png)
+- [results/injection/extensions/sb_ctxswap/fig_sb_ctxswap.png](../results/injection/extensions/sb_ctxswap/fig_sb_ctxswap.png)
+- [results/injection/extensions/sb_evade/fig_sb_evade.png](../results/injection/extensions/sb_evade/fig_sb_evade.png)
 - [results/injection/extensions/sb_families/fig_sb_families.png](../results/injection/extensions/sb_families/fig_sb_families.png)
 - [results/injection/extensions/sb_hide/fig_sb_hide.png](../results/injection/extensions/sb_hide/fig_sb_hide.png)
 - [results/injection/extensions/sb_loops/fig_sb_loops.png](../results/injection/extensions/sb_loops/fig_sb_loops.png)
 - [results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png](../results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png)
+- [results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png](../results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png)
 - [results/injection/extensions/sb_natural/fig_sb_natural.png](../results/injection/extensions/sb_natural/fig_sb_natural.png)
 - [results/injection/extensions/sb_overwrite/fig_sb_overwrite.png](../results/injection/extensions/sb_overwrite/fig_sb_overwrite.png)
 - [results/injection/extensions/sb_resample/fig_sb_resample.png](../results/injection/extensions/sb_resample/fig_sb_resample.png)
 - [results/injection/extensions/sb_scale/fig_sb_scale.png](../results/injection/extensions/sb_scale/fig_sb_scale.png)
+- [results/injection/extensions/sb_silentfix/fig_sb_silentfix.png](../results/injection/extensions/sb_silentfix/fig_sb_silentfix.png)
 - [results/injection/extensions/sb_state/fig_sb_state.png](../results/injection/extensions/sb_state/fig_sb_state.png)
 - [results/injection/extensions/sb_trunc/fig_sb_trunc.png](../results/injection/extensions/sb_trunc/fig_sb_trunc.png)
 - [results/injection/extensions/sb_twofalse/fig_sb_twofalse.png](../results/injection/extensions/sb_twofalse/fig_sb_twofalse.png)
