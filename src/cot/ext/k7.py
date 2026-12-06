@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from src.cot.ext.remaining_hops import ROOT
+from src.cot.ext.dynamics import wrong_entity, mention
 
 TR = ROOT / "results" / "injection" / "text_route"
 OUT = ROOT / "results" / "injection" / "extensions" / "k7"
@@ -46,6 +47,7 @@ def build():
         full = {(t["item_id"], t["model"]): int(t.get("original_answer") == items[t["item_id"]]["gold"])
                 for t in traces if t["condition"] == "full" and t.get("status") == "ok"}
         fullw = {t["trace_id"]: len((t.get("reasoning_text") or "").split()) for t in traces if t["condition"] == "full"}
+        rtext = {t["trace_id"]: t.get("reasoning_text") or "" for t in traces}
         edits = {(e["trace_id"], e["intervention"]): e for e in gz(TR / ds / "shards" / "edits.jsonl.gz")}
         for r in gz(TR / ds / "shards" / "interventions.jsonl.gz"):
             if r["regen"] != "continue" or not r["intervention"].startswith("inject_false_h"):
@@ -65,7 +67,30 @@ def build():
                     meta = ast.literal_eval(meta)
                 except Exception:
                     meta = {}
+            orig = rtext.get(r["trace_id"], "")
+            W = wrong_entity(orig, et, true_ent) if et else ""
+            q = it.get("question") or ""
+            facts = [l[2:] for l in q.split("\n") if l.startswith("- ")]
+            chains = [gp, fp]
+            if not W:
+                wcls = "unrecovered"
+            elif fp and hop < len(fp) and W == fp[hop]:
+                wcls = "foil_chain_same_pos"
+            elif any(W in c for c in chains):
+                wcls = "gold_or_foil_chain_other_pos"
+            elif any(mention(f, W) >= 0 for f in facts):
+                wcls = "other_chain_in_facts"
+            else:
+                wcls = "not_in_facts"
+            # does the injected entity have a forward fact (is it the subject of a fact)?
+            w_fwd = int(bool(W) and any(mention(f, W) >= 0 and mention(f, W) < 40 for f in facts))
+            cut = len(et)
+            pos_true_before = int(bool(true_ent) and mention(et[: max(0, cut - 200)], true_ent) >= 0)
+            # fact list copied into the prefix before the edit (>=3 prompt facts' objects named)
+            n_fact_ents_prefix = sum(1 for f in facts if (m := re.findall(r"[A-Z][a-z]+", f)) and mention(et, m[-1]) >= 0)
             rows.append(dict(
+                wrong_ent=W, wrong_class=wcls, wrong_has_forward_fact=w_fwd, true_named_earlier=pos_true_before,
+                n_fact_ents_in_prefix=n_fact_ents_prefix, n_facts=len(facts),
                 cohort=ds, item_id=r["item_id"], model=SHORT.get(r["model"], r["model"]), k=k, hop=hop,
                 dist=k - hop, last_step=int(hop == k - 1), status=r["status"], eligible=str(r["eligible"]) == "True",
                 outcome=r["outcome"], foil=int(r["outcome"] == "foil"), answer=r["answer"], gold=it["gold"],
