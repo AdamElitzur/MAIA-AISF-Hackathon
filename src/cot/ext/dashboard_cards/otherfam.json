@@ -1,0 +1,103 @@
+{
+ "group": "Half-written chain vs fresh question",
+ "title": "On a third model family (GLM-4.5-air), a trace cut with 3 hops left and forced to answer scores 14/40, while the same 3 hops asked fresh score 29/40.",
+ "question": "Does the cut-vs-fresh gap also appear in a reasoning model that is neither Inkling nor Qwen?",
+ "design": "40 frozen held-out items (k=5-8, 10 per k); z-ai/glm-4.5-air (provider Z.AI), T=0; text route (OpenRouter assistant prefill, not exact replay); cut with 3 or 2 hops left then forced answer vs fresh no-reasoning question vs reduction sentence alone; full-trace cap 12000 tokens. Prefill probes: glm-4.7-flash failed (restated sentence), gpt-oss-20b cannot disable reasoning, neither run.",
+ "rows": [
+  {
+   "label": "full reasoning, uncapped",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "glm-4.5-air 40/40 (0 capped, 0 wrong)"
+  },
+  {
+   "label": "no reasoning, k=5-8 (chance 25%)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "glm-4.5-air 9/40 (k5 4/10, k6 2/10, k7 1/10, k8 2/10)"
+  },
+  {
+   "label": "cut, 3 hops left + forced answer",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "glm-4.5-air 14/40 (35%, Wilson [22,51]); 11 unparsed counted wrong"
+  },
+  {
+   "label": "same 3 hops fresh, no reasoning",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "glm-4.5-air 29/40 (73%); fresh minus cut +38pp [+22,+55] paired"
+  },
+  {
+   "label": "reduction sentence alone, 3 left",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "glm-4.5-air 24/40; reduce minus cut +25pp [+10,+40]"
+  },
+  {
+   "label": "cut, 2 hops left + forced answer",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "glm-4.5-air 27/40 (68%); 10 unparsed"
+  },
+  {
+   "label": "same 2 hops fresh",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "glm-4.5-air 40/40 (100%); fresh minus cut +32pp [+18,+48]"
+  },
+  {
+   "label": "reduction sentence alone, 2 left",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "glm-4.5-air 37/40; reduce minus cut +25pp [+12,+40]"
+  },
+  {
+   "label": "reference: Inkling/Qwen replicate cohort, cut 3 left",
+   "inkling": "34/63",
+   "qwen32b": "30/70",
+   "other": "by_condition.csv reference rows"
+  },
+  {
+   "label": "reference: replicate cohort, fresh 3 left",
+   "inkling": "61/63",
+   "qwen32b": "54/70",
+   "other": "fresh minus cut Inkling +0.429 [0.302,0.556], Qwen +0.343 [0.214,0.471]"
+  },
+  {
+   "label": "reference: replicate cohort, cut 2 left",
+   "inkling": "52/59",
+   "qwen32b": "50/70",
+   "other": ""
+  },
+  {
+   "label": "reference: replicate cohort, fresh 2 left",
+   "inkling": "59/59",
+   "qwen32b": "66/70",
+   "other": "fresh minus cut Inkling +0.119 [0.051,0.203], Qwen +0.229 [0.114,0.343]"
+  },
+  {
+   "label": "reference: replicate cohort, reduce 3 left",
+   "inkling": "55/63",
+   "qwen32b": "43/70",
+   "other": ""
+  },
+  {
+   "label": "reference: replicate cohort, reduce 2 left",
+   "inkling": "57/59",
+   "qwen32b": "69/70",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "n=40 items, one model and provider, text route; unparsed cut outputs (model re-reasons instead of answering) are scored wrong. Restricted to parsed outputs: 3 left n=29 cut 14 vs fresh 22 (+28pp [+10,+48]); 2 left n=30 cut 27 vs fresh 30 (+10pp [0,+23]), so the 2-left gap is mostly non-compliance with the forced readout. Table labels 'thirdmodel_15_per_k' in by_condition.csv come from reused code; this cohort is 10 per k. Not pooled with other cohorts.",
+ "figures": [
+  "results/injection/extensions/otherfam/fig_thirdmodel.png"
+ ],
+ "sources": [
+  "results/injection/extensions/otherfam/FINDINGS.md",
+  "results/injection/extensions/otherfam/by_condition.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.otherfam run --models z-ai/glm-4.5-air --threads 6 && python -m src.cot.ext.otherfam analyze --models z-ai/glm-4.5-air",
+ "study": "otherfam"
+}

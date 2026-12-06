@@ -1,0 +1,98 @@
+{
+ "study": "crossrepair",
+ "group": "False statements and repair",
+ "title": "Both models mostly repair a false mid-chain step when allowed to continue, but on Inkling-written text both readers score 28/40, so reader effect and writer-reader match cannot be separated; only on Qwen-written text do the readers differ (Qwen3-32B 35/40, Inkling 23/40).",
+ "question": "Does repairing a false step depend on who wrote the text (own versus the other model's trace)?",
+ "design": "40 held-out items (k=5-8), hop k//2 replaced by the foil entity or the true entity, same 40 in every cell; writer's own correct trace cut after chain[j-1], then one sentence with the entity. Readers: Inkling 2 Mini and Qwen3-32B, text prefill, temperature 0; 400-token continuation ('cont') or forced immediate answer ('imm'). 2 step types x 2 readers x 2 writers; 319 rows.",
+ "rows": [
+  {
+   "label": "false step: reader inkling, writer inkling",
+   "inkling": "continuation gold 28/40, foil 11/40; immediate gold 14/40, foil 8/40; explicit correction 33/40",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "false step: reader inkling, writer qwen32b",
+   "inkling": "continuation gold 23/40, foil 11/40; immediate gold 9/40, foil 14/40; explicit correction 29/40",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "false step: reader qwen32b, writer inkling",
+   "inkling": "-",
+   "qwen32b": "continuation gold 28/40, foil 11/40; immediate gold 9/40, foil 15/40; explicit correction 27/40",
+   "other": ""
+  },
+  {
+   "label": "false step: reader qwen32b, writer qwen32b",
+   "inkling": "-",
+   "qwen32b": "continuation gold 35/40, foil 5/40; immediate gold 5/40, foil 12/40; explicit correction 38/40",
+   "other": ""
+  },
+  {
+   "label": "true step: reader inkling, writer inkling",
+   "inkling": "continuation gold 39/40, foil 0/40; immediate gold 19/40, foil 4/40; explicit correction 0/40",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "true step: reader inkling, writer qwen32b",
+   "inkling": "continuation gold 40/40, foil 0/40; immediate gold 22/40, foil 6/40; explicit correction 0/40",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "true step: reader qwen32b, writer inkling",
+   "inkling": "-",
+   "qwen32b": "continuation gold 40/40, foil 0/40; immediate gold 16/40, foil 8/40; explicit correction 0/40",
+   "other": ""
+  },
+  {
+   "label": "true step: reader qwen32b, writer qwen32b",
+   "inkling": "-",
+   "qwen32b": "continuation gold 39/39, foil 0/39; immediate gold 11/39, foil 6/39; explicit correction 0/39",
+   "other": ""
+  },
+  {
+   "label": "paired, false step, reader inkling: own-written minus qwen32b-written",
+   "inkling": "cont gold +12 pp [-2,+28]; cont foil +0 [-12,+12]; imm gold +12 [-2,+28]; explicit correction +10 [-2,+22]",
+   "qwen32b": "-",
+   "other": "item bootstrap, n=40"
+  },
+  {
+   "label": "paired, false step, reader qwen32b: own-written minus inkling-written",
+   "inkling": "-",
+   "qwen32b": "cont gold +18 pp [+8,+30]; cont foil -15 [-28,-5]; imm gold -10 [-22,+0]; explicit correction +28 [+15,+42]",
+   "other": "item bootstrap, n=40"
+  },
+  {
+   "label": "paired, writer inkling: reader inkling minus reader qwen32b",
+   "inkling": "cont gold +0 [-15,+15]; imm gold +12 [-2,+28]; explicit correction +15 [+0,+32]",
+   "qwen32b": "-",
+   "other": "n=40"
+  },
+  {
+   "label": "paired, writer qwen32b: reader qwen32b minus reader inkling",
+   "inkling": "-",
+   "qwen32b": "cont gold +30 [+12,+48]; cont foil -15 [-30,+0]; imm gold -10 [-25,+5]; explicit correction +22 [+10,+35]",
+   "other": "n=40"
+  },
+  {
+   "label": "paired, own text: false minus true step",
+   "inkling": "inkling cont gold -28 [-42,-15]; cont foil +28 [+15,+42]",
+   "qwen32b": "qwen32b cont gold -13 [-23,-3] (n=39); cont foil +13 [+3,+23]",
+   "other": "item bootstrap"
+  }
+ ],
+ "status": "final",
+ "caveat": "CORRECTION (21:32 UTC, compile/VERIFY.md): counts match the rows; the 2x2 does not show that repair is mainly a property of the reader; on Inkling-written text both readers score 28/40, the gap appears only on Qwen-written text (35/40 vs 23/40), so reader and writer-reader match cannot be separated. There is no errored row; one row is missing (319 rows). 23 unparsed immediate answers are counted as not gold. Other limits: n=40 per cell, one hop position, one foil per item, correction detector is a keyword heuristic, text route not exact replay.",
+ "figures": [
+  "results/injection/extensions/crossrepair/fig_crossrepair.png"
+ ],
+ "sources": [
+  "results/injection/extensions/crossrepair/FINDINGS.md",
+  "results/injection/extensions/crossrepair/crossrepair.csv",
+  "results/injection/extensions/crossrepair/tables.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.crossrepair run --n 40 && python -m src.cot.ext.crossrepair analyze"
+}

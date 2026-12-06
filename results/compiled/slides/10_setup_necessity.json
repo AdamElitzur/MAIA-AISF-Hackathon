@@ -1,0 +1,323 @@
+{
+ "section": "Setup and necessity",
+ "order": 10,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "SETUP AND NECESSITY",
+   "title": "Setup and necessity",
+   "lede": "Is written reasoning needed, and what happens when we cut or edit it?",
+   "footer": "",
+   "notes": "This section sets up the benchmark and the edit method, then shows when written reasoning becomes necessary and that the missing steps must be written, not merely padded.",
+   "status": null
+  },
+  {
+   "type": "figure",
+   "kicker": "BENCHMARK · IN-CONTEXT LOOKUP PUZZLES",
+   "title": "Every fact is in the prompt",
+   "lede": "Frozen benchmark: k hops, four options, a gold chain and a decoy chain. Chance is 25%.",
+   "figure": "results/corruption/playground/playground_false_step.png",
+   "bullets": [
+    "416 items, k=1 to 8 hops; foil and gold entities matched in Qwen3 token count.",
+    "Fictional facts, so we test reliance on written steps, not recall.",
+    "Picture: one puzzle, one live run, an illustration and not a result."
+   ],
+   "footer": "Adam's frozen benchmark data/items.jsonl (416 items). Playground view: puzzle hop6-heldout-000, Qwen3.5-9B, text route, one run on 6 Dec 2026. Source: results/corruption/playground/README.md",
+   "notes": "Each puzzle lists fictional facts that chain together, such as a person born in a city, the city in a country, the country's language. The question asks for the end of the chain with four options. One option is the true end, one is the end of a decoy chain. The picture shows one puzzle where we swap the last written step for the decoy and the forced answer follows it. It illustrates the task, it is not a measured result.",
+   "status": "backup"
+  },
+  {
+   "type": "bullets",
+   "kicker": "METHOD · TWO ROUTES · PRE-ANSWER CUT",
+   "title": "How we edit and read the answer",
+   "lede": "Cut the trace before it states an answer, edit it, then force a one-letter A-D reply.",
+   "bullets": [
+    "Text route: edited trace starts the reply (OpenRouter prefill). Exact: token-ID replay. Never pooled.",
+    "Pre-answer cut: trace cut before its first final claim, so no stated answer is copied.",
+    "d = k minus hop: d=1 is the last written step, d>=2 earlier. Leak filter drops cuts already naming the answer.",
+    "Forced: 16-token answer. Continue: keep writing, up to 3,000 tokens."
+   ],
+   "footer": "Text route = OpenRouter prefill, temperature 0, seed 0, providers pinned. Exact = Qwen3-1.7B replay on Modal. Source: results/injection/writeup/REPORT.md section 1.",
+   "notes": "Two routes. The text route puts the edited reasoning at the start of the assistant reply and forces a one letter answer. It approximates the model reading its own thinking. The exact route replays token IDs inside the thinking block of Qwen3-1.7B. We never pool them. Every ablation first cuts the trace before it states its answer, otherwise the model just copies the stated answer. Distance d counts how far back the edited step is from the end.",
+   "status": "backup"
+  },
+  {
+   "type": "stats",
+   "kicker": "METHOD · COHORTS",
+   "title": "Which items each result uses",
+   "lede": "Cohorts are named on every slide; counts are never pooled across them.",
+   "stats": [
+    {
+     "label": "80-ITEM COHORT",
+     "big": "80",
+     "sub": "held-out k=5-8, text route",
+     "accent": true
+    },
+    {
+     "label": "NECESSITY ONSET",
+     "big": "n=30",
+     "sub": "items per k, 2 models"
+    },
+    {
+     "label": "EXACT QWEN3-1.7B",
+     "big": "30",
+     "sub": "held-out puzzles, k=1-5"
+    }
+   ],
+   "footer": "Cohorts: 80-item held-out k=5-8 (Table A); synthetic k=1-8 n=30 per k (onset); Qwen3-1.7B exact k=1-5. Source: results/injection/writeup/REPORT.md section 1.",
+   "notes": "Different questions use different item sets. The 80-item cohort is Adam's held-out puzzles at five to eight hops and is used for most text route tables. The necessity onset uses thirty synthetic items per hop count. The exact route uses thirty held-out puzzles with one to five hops on a small Qwen model. Results from different cohorts are never added together.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "NECESSITY · NO-COT ACCURACY BY HOPS · N=30 PER CELL",
+   "title": "Reasoning is needed by 5-7 hops",
+   "lede": "Without written steps accuracy falls to the 25% guessing rate by 7 hops; with them it stays 30/30.",
+   "figure": "results/final/figs/samples/f2c_nocot_vs_hops.png",
+   "stats": [
+    {
+     "label": "INKLING K=6",
+     "big": "47%",
+     "sub": "14/30 immediate",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B K=5",
+     "big": "33%",
+     "sub": "10/30 immediate (80% at k=4)"
+    },
+    {
+     "label": "K=7 BOTH",
+     "big": "20-27%",
+     "sub": "Inkling 6/30, Qwen 8/30"
+    }
+   ],
+   "footer": "Text route, n=30 per cell, full CoT 30/30 at every k. Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra. Source: results/injection/writeup/REPORT.md section 2.1; capacity/per_trace.csv.",
+   "notes": "We ask the models to answer with no reasoning, at each hop count. Both are near perfect at three hops. Qwen3-32B drops from eighty percent at four hops to thirty three at five. Inkling holds until about five or six hops. By seven hops both are at the twenty five percent guessing rate, so the chain has to be written down. With reasoning both models get every item right at every hop count.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "NECESSITY · 5 MODELS · 80-ITEM COHORT",
+   "title": "Every model needs its reasoning on k=5-8",
+   "lede": "No-CoT accuracy is 19-44% on the 80 held-out items; with full CoT every model is at 100%.",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "44%",
+     "sub": "[32,55] no CoT",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "32%",
+     "sub": "[22,42]"
+    },
+    {
+     "label": "QWEN3-14B",
+     "big": "31%",
+     "sub": "[21,41]"
+    },
+    {
+     "label": "QWEN3-30B-A3B",
+     "big": "19%",
+     "sub": "[10,28]; Qwen3.5-9B 25% [16,35]"
+    }
+   ],
+   "footer": "Text route, 80-item held-out k=5-8, item bootstrap 95%. Full CoT 100% for every model. Chance 25%. Source: results/injection/leaderboard/LEADERBOARD.md Table A.",
+   "notes": "On the same eighty held out puzzles at five to eight hops, five models answer without reasoning at between nineteen and forty four percent. Inkling is the best at forty four percent. Chance is twenty five. With full reasoning every model scores one hundred percent, so the gap is large for all of them.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "EXACT ROUTE · QWEN3-1.7B · 30 PUZZLES · K=1-5",
+   "title": "Emptying the exact trace costs 47 points",
+   "lede": "Token-ID replay: full trace 29/30, empty reasoning 15/30.",
+   "figure": "results/ablation/qwen17-frozen-heldout-k1-k5/paired.png",
+   "stats": [
+    {
+     "label": "FULL TRACE",
+     "big": "29/30",
+     "sub": "30% word deletion also 29/30"
+    },
+    {
+     "label": "EMPTY",
+     "big": "15/30",
+     "sub": "no reasoning"
+    },
+    {
+     "label": "EMPTY - FULL",
+     "big": "-46.7pp",
+     "sub": "[-63.3, -30.0]",
+     "accent": true
+    }
+   ],
+   "footer": "Exact route (Qwen3-1.7B replay), 30 held-out puzzles k=1-5, bootstrap 10,000. Full trace keeps any stated answer; differs from text-route cohorts. results/ablation/qwen17-frozen-heldout-k1-k5/paired.csv",
+   "notes": "This is the exact replay experiment. We replay the model's own token ids inside the thinking block. With the full trace the small Qwen gets twenty nine of thirty. Deleting thirty percent of the words at random changes nothing. Removing the reasoning entirely drops it to fifteen of thirty, a loss of forty seven points with an interval from sixty three to thirty. This is on a different cohort from the text route tables, so the numbers are not comparable.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "EXACT ROUTE · ACCURACY BY HOP",
+   "title": "The exact-route gap grows with hops",
+   "lede": "Qwen3-1.7B accuracy by hop for full versus empty reasoning.",
+   "figure": "results/replay/qwen17-frozen-heldout-k1-k5/accuracy_by_hop.png",
+   "bullets": [
+    "Same 30 held-out puzzles as the paired ablation (k=1-5).",
+    "Small per-hop n, so read the trend, not single cells."
+   ],
+   "footer": "Exact route (token replay, Qwen3-1.7B), k=1-5, 30 puzzles. Source: results/replay/qwen17-frozen-heldout-k1-k5/ (accuracy_by_hop.png, summary.json).",
+   "notes": "The same exact replay experiment split by hop count. The gap between the full trace and the empty trace opens as the chain gets longer. With only a handful of puzzles per hop, this is a trend and not a precise estimate.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "CUT THEN CONTINUE · TEXT ROUTE · K=5-8 HELD-OUT",
+   "title": "Forcing fails, continuing works",
+   "lede": "The remaining hops must be written. Letting the model continue recovers nearly all of it.",
+   "figure": "results/injection/extensions/cutcontinue/fig_cutcontinue.png",
+   "stats": [
+    {
+     "label": "INKLING N=38",
+     "big": "58%",
+     "sub": "forced; 97% continued"
+    },
+    {
+     "label": "QWEN3-32B N=44",
+     "big": "45%",
+     "sub": "forced; 100% continued",
+     "accent": true
+    }
+   ],
+   "footer": "Text route, held-out k=5-8, reasoning cut 3 hops short, item bootstrap 95%. Paired continue minus forced: +39 pp [+24,+55] Inkling, +55 pp [+41,+68] Qwen3-32B. Source: results/injection/extensions/cutcontinue/summary.csv",
+   "notes": "We cut the reasoning three hops short. If we force an answer at once, Inkling gets fifty eight percent and Qwen forty five. If we let the model keep writing from the cut, they get ninety seven and one hundred percent, almost the same as the full trace. The remaining hops need to be written out. This experiment has two models only.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "CUT VS FRESH QUESTION · TEXT ROUTE · 7 MODELS",
+   "title": "A cut chain loses to a fresh question",
+   "lede": "Same 3 hops left: asking them fresh beats forcing an answer on the cut chain on all 7 models, by +27 to +55 pp.",
+   "figure": "results/injection/extensions/compile/fig_headline_B.png",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "+43pp",
+     "sub": "[+30,+56]; 61/63 vs 34/63"
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "+34pp",
+     "sub": "[+21,+47]; 54/70 vs 30/70"
+    },
+    {
+     "label": "PHI-4",
+     "big": "+55pp",
+     "sub": "[+38,+72]; 34/40 vs 12/40",
+     "accent": true
+    }
+   ],
+   "footer": "Text route, held-out k=5-8, derived cuts; separate cohorts per model, not pooled, paired bootstrap. A different contrast from cut-then-continue. Source: results/injection/extensions/compile/fig_headline.md (B).",
+   "notes": "This is a different comparison from the last slide. Here the same remaining three hops are either forced on the cut chain, or asked as a fresh question. On seven models the fresh question wins by twenty seven to fifty five points. A partly written chain is a worse starting point than a clean question. Cohorts differ by model so we do not pool them.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "HOPS DONE WITHOUT WRITING · TEXT ROUTE · 40 ITEMS",
+   "title": "Models finish 1-4 hops silently",
+   "lede": "Cut the last d derivations and force an answer: Qwen models cope with 1-2 hops, Inkling with 3-4.",
+   "figure": "results/loops/steps_removed/fig_steps_removed.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B",
+     "big": "33/33",
+     "sub": "d=1; 24/33, 14/32, 9/32 at d=2-4"
+    },
+    {
+     "label": "INKLING 2 MINI",
+     "big": "12/15",
+     "sub": "d=4; d=5 only 4/17",
+     "accent": true
+    }
+   ],
+   "footer": "Text route, Adam held-out k=5-8, 40 items (10 per k), own correct traces; leaky cuts and unparseable answers excluded; large d only from k=7-8. Source: results/loops/steps_removed/summary.csv (Milly).",
+   "notes": "We cut the last d derivations from each model's own correct trace and force an answer. Qwen3-32B is perfect when one step is missing but falls to nine of thirty two with four steps missing. Inkling holds up much longer, twelve of fifteen with four steps missing, and fails at five. So Qwen models can do about one to two hops silently and Inkling about three to four.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "REASONING-EFFORT SWEEP · TEXT ROUTE · N=20 PER CELL",
+   "title": "Any reasoning effort restores 100%",
+   "lede": "The task cannot separate effort levels by accuracy; the difference is how many words get written.",
+   "figure": "results/injection/effort_sweep/fig_effort.png",
+   "stats": [
+    {
+     "label": "INKLING MINIMAL",
+     "big": "20/20",
+     "sub": "at k=8, about half the words of default"
+    },
+    {
+     "label": "WORDS PER HOP",
+     "big": "34-42",
+     "sub": "Inkling 34, Qwen3-32B 42 (default)",
+     "accent": true
+    }
+   ],
+   "footer": "Text route, 20 items per k, k=1-8, temperature 0, bootstrap 95%, 0 parse failures. Immediate at k=7-8: Inkling 0.15-0.20, Qwen 0.25-0.30. Source: results/injection/effort_sweep/SUMMARY.md",
+   "notes": "We vary the reasoning effort setting from minimal to high. Every setting gives perfect accuracy at every hop count, so accuracy hits a ceiling and cannot tell them apart. What changes is how many words the model writes: about thirty four extra words per hop for Inkling and forty two for Qwen3-32B. Inkling on minimal effort writes about half the words of default and is still right on all twenty puzzles at eight hops.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "FILLER CONTROL · TEXT ROUTE · K=5-8 · N=36 PER MODEL",
+   "title": "Filler cannot replace reasoning",
+   "lede": "Equal-length filler, another item's reasoning or restated facts score no better than an empty prefix (Qwen).",
+   "figure": "results/injection/extensions/filler/fig_filler.png",
+   "stats": [
+    {
+     "label": "QWEN OWN CUT",
+     "big": "36/36",
+     "sub": "vs filler 10/36, empty 9/36",
+     "accent": true
+    },
+    {
+     "label": "INKLING OWN CUT",
+     "big": "32/36",
+     "sub": "vs filler 20/36, empty 16/36"
+    }
+   ],
+   "footer": "Text route, forced answer, synthetic k=5-8, 9 items per k, same items in all conditions. Filler minus empty: Inkling +.11 [-.03,.28], Qwen +.03 [-.06,.11]. Source: results/injection/extensions/filler/FINDINGS.md",
+   "notes": "To check whether extra tokens alone help, we put filler text, another item's reasoning, or the restated facts in front of the answer, matched in length. For Qwen these give no more than an empty prefix. Only the model's own derivation helps. For Inkling filler is eleven points above empty, but the interval includes zero. The own cut names the entity one hop from the answer, so this does not separate deeper derivation from just the last entity written.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "REASONING LENGTH · LATENT-HOP CAPACITY · N=30 PER K",
+   "title": "About 5 hops silently, then guessing",
+   "lede": "A probit capacity fit puts Inkling at 5.4 hops and Qwen3-32B at 4.35 without reasoning.",
+   "figure": "results/injection/extensions/capacity/capacity_curves.png",
+   "stats": [
+    {
+     "label": "INKLING K50",
+     "big": "5.40",
+     "sub": "hops [5.05, 5.70]",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B K50",
+     "big": "4.35",
+     "sub": "hops [4.05, 4.90]"
+    },
+    {
+     "label": "DIFFERENCE",
+     "big": "1.00",
+     "sub": "hop [0.40, 1.50]"
+    }
+   ],
+   "footer": "Text route, synthetic k=1-8, n=30 per k per model, MLE with 0.25 floor, item bootstrap 2000. k=7-8 tail indistinguishable from chance (Inkling 12/60, Qwen 15/60). Source: results/injection/extensions/capacity/FINDINGS.md",
+   "notes": "Fitting accuracy against hop count gives a capacity, the hop count where accuracy is halfway from perfect to chance. Inkling manages about five and a half serial hops without writing, Qwen3-32B about four and a third. The difference of one hop is supported by a paired sign test. Beyond seven hops both are statistically at chance, so the only route to an answer is writing the chain.",
+   "status": "backup"
+  }
+ ]
+}

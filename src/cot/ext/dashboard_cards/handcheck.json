@@ -1,0 +1,95 @@
+{
+ "study": "handcheck",
+ "group": "Audits and checks",
+ "title": "A hand check of 96 raw rows from 8 studies found 0 parsing, scoring or labelling errors, and a full re-score of 13,433 rows agrees.",
+ "question": "Are the raw rows behind the headline numbers parsed, scored and labelled correctly?",
+ "design": "12 rows per study read by hand (seed 20261206, stratified over model and arm) in mechanism, replicate, thirdmodel, nonlookup, statetrack, coherentchain, relorder, reanchor, plus a full-population automated re-score. Text route, Inkling 2 Mini and Qwen3-32B/14B/3.5-9B. No model calls.",
+ "rows": [
+  {
+   "label": "mechanism: hand sample (errors parse/correct/arm/output)",
+   "inkling": "0/12 errors",
+   "qwen32b": "",
+   "other": "full population 2563 rows, 0 gold or correct mismatches"
+  },
+  {
+   "label": "replicate: hand sample",
+   "inkling": "0/12 errors",
+   "qwen32b": "",
+   "other": "full population 1914 rows; 2 cut_reduce rows are non-answers, correctly counted wrong"
+  },
+  {
+   "label": "thirdmodel: hand sample",
+   "inkling": "0/12 errors",
+   "qwen32b": "",
+   "other": "full population 840 rows"
+  },
+  {
+   "label": "nonlookup: hand sample",
+   "inkling": "0/12 errors",
+   "qwen32b": "",
+   "other": "full population 3586 rows; 3 of 12 have raw pred None though the letter is clear"
+  },
+  {
+   "label": "statetrack: hand sample",
+   "inkling": "0/12 errors",
+   "qwen32b": "",
+   "other": "full population 1558 rows"
+  },
+  {
+   "label": "coherentchain: hand sample",
+   "inkling": "0/12 errors",
+   "qwen32b": "",
+   "other": "full population 732 rows; 1 row labelled other is really a parse failure"
+  },
+  {
+   "label": "relorder: hand sample",
+   "inkling": "0/12 errors",
+   "qwen32b": "",
+   "other": "full population 840 rows"
+  },
+  {
+   "label": "reanchor: hand sample",
+   "inkling": "0/12 errors",
+   "qwen32b": "",
+   "other": "full population 1400 rows; 5 of 12 deletion-arm prefixes have stray quote or bracket fragments"
+  },
+  {
+   "label": "pooled hand sample",
+   "inkling": "0/96 errors",
+   "qwen32b": "",
+   "other": "upper 95% bound 3.1% (rule of 3), Wilson upper 3.8%"
+  },
+  {
+   "label": "Hazard: raw pred None on Inkling run-on forced answers in nonlookup",
+   "inkling": "554/3586 rows",
+   "qwen32b": "",
+   "other": "cut 139, final 229, last 186; analyze re-reads them, headline unaffected"
+  },
+  {
+   "label": "Unparsed Inkling replies after a completed sentence (mechanism sentence/restate cuts)",
+   "inkling": "102/205 and 106/205",
+   "qwen32b": "",
+   "other": "depresses sentence-cut arms only"
+  },
+  {
+   "label": "Inkling replicate cut_reduce unparsed",
+   "inkling": "73/187",
+   "qwen32b": "166/210 (Qwen)",
+   "other": "prefix ends with a question and the model echoes it"
+  },
+  {
+   "label": "Inkling replicate cut prefixes that are copied fact lists",
+   "inkling": "17/187 (9%)",
+   "qwen32b": "0 for Qwen32B",
+   "other": "15/17 correct vs 97/170 for the rest; leaving them in raises Inkling cut accuracy 57% to 60%"
+  }
+ ],
+ "status": "final",
+ "caveat": "Per-study hand samples of 12 only bound the error rate at 25%; the tighter evidence is the automated full-population pass. Stored-field defect: raw pred None for 554 Inkling run-on outputs in nonlookup/rows.jsonl.gz; anyone reading the gz directly and counting None as wrong or dropping it would mis-state Inkling's cut, last and final arms. coherentchain rows.jsonl.gz was still growing (62 to 732 rows) while this ran; the full pass used the 732-row file.",
+ "sources": [
+  "results/injection/extensions/handcheck/FINDINGS.md",
+  "results/injection/extensions/handcheck/checked_rows.csv"
+ ],
+ "reproduce": "cd /home/user/MAIA-AISF-Hackathon && PYTHONDONTWRITEBYTECODE=1 python3 /tmp/claude-0/s/288306329970/scratchpad/hc_dump.py <study> (sample dump; helpers hc_lib.py in the same folder; scratchpad scripts may not persist)",
+ "figures": []
+}

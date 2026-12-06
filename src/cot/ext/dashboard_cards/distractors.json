@@ -1,0 +1,76 @@
+{
+ "study": "distractors",
+ "group": "Needs the written chain",
+ "title": "The immediate-answer threshold k50 does not rise with distractor load: going from 4 to 8 chains changes k50 by 0.0 (Inkling) and -0.05 (Qwen3-32B); only the 2-chain condition, which also changes the option set, is higher.",
+ "question": "Does the number of distractor chains change how many hops a model can do without written reasoning?",
+ "design": "225 new items (loads 2/4/8 x k=3..7 x 15, seed 0, facts shuffled), no-CoT immediate answer, text route, temperature 0; Inkling 2 Mini and Qwen3-32B. Full-reasoning sanity on first 5 items per cell (75 per model). 600 calls. k50 from a probit fit (n=75 per fit), item bootstrap 2000.",
+ "rows": [
+  {
+   "label": "load 2 chains, immediate answer",
+   "inkling": "k3=15/15 k4=14/15 k5=12/15 k6=9/15 k7=7/15",
+   "qwen32b": "k3=15/15 k4=11/15 k5=7/15 k6=7/15 k7=10/15",
+   "other": "mean prompt words 111.4; k50 Inkling 6.0 [5.25,6.9], Qwen 5.35 [4.0,7.0]"
+  },
+  {
+   "label": "load 4 chains, immediate answer",
+   "inkling": "k3=15/15 k4=13/15 k5=9/15 k6=5/15 k7=4/15",
+   "qwen32b": "k3=15/15 k4=11/15 k5=2/15 k6=2/15 k7=6/15",
+   "other": "mean prompt words 188.2; k50 Inkling 4.9 [4.4,5.5], Qwen 4.1 [3.95,4.3]"
+  },
+  {
+   "label": "load 8 chains, immediate answer",
+   "inkling": "k3=14/15 k4=14/15 k5=10/15 k6=2/15 k7=7/15",
+   "qwen32b": "k3=15/15 k4=9/15 k5=4/15 k6=4/15 k7=5/15",
+   "other": "mean prompt words 341.8; k50 Inkling 4.9 [4.45,5.5], Qwen 4.0 [3.75,4.45]"
+  },
+  {
+   "label": "load 2 chains, full reasoning (sanity)",
+   "inkling": "k3=5/5 k4=5/5 k5=5/5 k6=5/5 k7=5/5",
+   "qwen32b": "k3=5/5 k4=5/5 k5=5/5 k6=5/5 k7=5/5",
+   "other": ""
+  },
+  {
+   "label": "load 4 chains, full reasoning (sanity)",
+   "inkling": "k3=5/5 k4=5/5 k5=5/5 k6=5/5 k7=5/5",
+   "qwen32b": "k3=5/5 k4=5/5 k5=5/5 k6=5/5 k7=5/5",
+   "other": ""
+  },
+  {
+   "label": "load 8 chains, full reasoning (sanity)",
+   "inkling": "k3=5/5 k4=5/5 k5=5/5 k6=4/5 k7=5/5",
+   "qwen32b": "k3=5/5 k4=5/5 k5=5/5 k6=5/5 k7=3/5",
+   "other": ""
+  },
+  {
+   "label": "k50 contrast load8 - load4",
+   "inkling": "+0.00 [-0.75,+0.80]",
+   "qwen32b": "-0.05 [-0.40,+0.40]",
+   "other": "difference in k50, item bootstrap"
+  },
+  {
+   "label": "k50 contrast load2 - load4",
+   "inkling": "+1.05 [+0.15,+2.15]",
+   "qwen32b": "+1.20 [-0.10,+2.95]",
+   "other": ""
+  },
+  {
+   "label": "k50 contrast load8 - load2",
+   "inkling": "-1.10 [-2.10,-0.15]",
+   "qwen32b": "-1.30 [-3.05,+0.15]",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "Per-k n=15 is small and non-monotone, so probit CIs are probably too tight (Qwen load 4 slope 0.25 is a boundary fit). Load 2 is confounded: its two filler options appear in no fact, so elimination is possible. Load and length are not separable at load 2 vs 4. Full-reasoning sanity: Inkling 74/75 (miss at load 8 k=6), Qwen 73/75 (misses at load 8 k=7, one unparsed). Text route only; no replay checks.",
+ "figures": [
+  "results/injection/extensions/distractors/fig_distractors.png"
+ ],
+ "sources": [
+  "results/injection/extensions/distractors/FINDINGS.md",
+  "results/injection/extensions/distractors/by_cell.csv",
+  "results/injection/extensions/distractors/k50_by_load.csv",
+  "results/injection/extensions/distractors/k50_contrasts.csv",
+  "results/injection/extensions/distractors/items.jsonl"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.distractors gen && ... run && ... analyze"
+}

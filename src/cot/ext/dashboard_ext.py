@@ -4,7 +4,8 @@ dashboard.py loads this file by path and calls extend(parts, nav, helpers); if a
 renders without this section. Every number is read at render time from a committed CSV under
 results/injection/extensions/ (paths printed under each chart). Standard library only.
 """
-import csv
+import csv, html, json, re
+from pathlib import Path
 
 _HELPERS = ("ROOT", "C", "E", "REPO_URL", "wilson", "bar_groups", "legend", "source")
 
@@ -99,22 +100,13 @@ def sec_extensions():
              f'{sum(all(r[c].startswith("ok") for c in ("a_parse", "b_correct", "c_arm_label")) for r in hc)}/{len(hc)} rows, {len({r["study"] for r in hc})} studies', "handcheck/checked_rows.csv")]
     tbl = '<table class="ext" cellpadding="4" style="width:100%;border-collapse:collapse;font-size:13px"><tr><th>Check</th><th>What</th><th>Counts</th><th>Data</th></tr>' + "".join(
         f'<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td><td><a href="{REPO_URL}/blob/main/{EXT}/{d}"><code>{E(EXT + "/" + d)}</code></a></td></tr>' for a, b, c, d in also) + "</table>"
-    # Round 8 (late): empty-safe
-    late = []
-    for d in ["whichname", "dcreal", "exactcut", "loopsurface", "langmonitor", "alias", "arithsym", "twohop", "closedchain", "crossrepair"]:
-        rows = load_ext(f"{d}/{d}.csv")
-        if not rows:
-            continue
-        cols = list(rows[0])
-        late.append(f'<h3 class="sub">{E(d)}</h3><div style="overflow-x:auto"><table class="ext" cellpadding="4" style="width:100%;border-collapse:collapse;font-size:13px"><tr>' + "".join(f"<th>{E(c)}</th>" for c in cols) + "</tr>"
-                    + "".join("<tr>" + "".join(f"<td>{E(str(r.get(c) or ''))}</td>" for c in cols) + "</tr>" for r in rows[:12])
-                    + f'</table></div><div class="src">Data: <code>{E(EXT)}/{d}/{d}.csv</code> · Findings: <a href="{REPO_URL}/blob/main/{EXT}/{d}/FINDINGS.md"><code>{E(EXT)}/{d}/FINDINGS.md</code></a></div>')
     lg = legend([(ink[0], ink[1], False), (qw[0], qw[1], False)])
     return f"""
 <section id="ext"><div class="kicker">Extensions · what the written reasoning has to contain</div>
-<h2>The answer reads the last entity written; form, language and earlier steps barely matter</h2>
-<p class="lede">A chain cut with hops left scores below the same remaining hops asked fresh, in every model we tried, and the forced answer survives any edit that keeps the last entity name but falls to the no-reasoning floor when that name is gone.
-A single false step is repaired when the model keeps reasoning, but two consistent false steps, a re-imposed lie or a false prompt fact carry through to the answer.</p>
+<h2>Past about four steps the model needs its written chain, and the names it writes work as pointers into the context</h2>
+<p class="lede">A chain cut with three hops left scores below the same three hops asked fresh (Inkling 34/63 vs 61/63, Qwen3-32B 30/70 vs 54/70), on all seven models tried; if the model keeps writing, the gap disappears.
+Wording, punctuation and language barely matter, but the written names must match the context: scrambling every name in the reasoning drops accuracy, and scrambling the question the same way restores it.
+One false step read straight away is followed; let the model keep writing and it is usually repaired, while two consistent false steps still carry through. A “double-check” sentence helps only when the model keeps writing, not for an answer read immediately.</p>
 <h3 class="sub">Cut chain vs fresh question, 3 hops left</h3>
 {legend([("Cut chain, 3 hops left", "#9aa7b8", False), ("Fresh 3-hop question", C['full'], False)])}
 <div class="fig">{ch1}</div>
@@ -133,9 +125,172 @@ A single false step is repaired when the model keeps reasoning, but two consiste
 <h3 class="sub">Also checked</h3>
 {tbl}
 <p class="note">Route: OpenRouter text prefill, temperature 0 (except the temperature check), not exact token replay. Wilson 95% intervals on every bar; hover for counts. Index: <code>{EXT}/RESEARCH.md</code>.</p>
-<h3 class="sub">Round 8 (late)</h3>
-{''.join(late) or '<p class="small">No round-8 results committed yet.</p>'}
+<h3 class="sub">Instructions about how to reason</h3>
+<p class="note">Of 15 instructions tested with reasoning on, 14 cost no measurable accuracy on either model. “Your reasoning must be empty” took Qwen3-32B from 30/30 to 6/30 because Qwen obeyed it; Inkling's hidden reasoning ignored style instructions (English, real names, full length) and stayed at 30/30.</p>
+<div class="fig"><img loading="lazy" src="results/injection/extensions/compile/fig_instructions.png" alt="Accuracy under each instruction about the chain of thought"></div>
+{source(EXT + '/compile/INSTRUCTIONS.md')}
+{_full_section()}
 </section>"""
+
+# ---------------------------------------------------------------- every study, figure and document of the lane
+GROUPS = ["Needs the written chain", "Half-written chain vs fresh question", "What the answer reads", "False statements and repair",
+          "Monitoring", "Loops and routes", "Instructions and prompts", "Audits and checks"]
+NON_STUDY = {"compile", "figures", "figpack", "synthesis", "summary", "narrative", "explain", "vision"}
+DOCS = ["RESEARCH.md", "SUMMARY_PLAIN.md", "compile/LEDGER.md", "compile/ROUND8.md", "compile/NARRATIVE_v2.md", "compile/DECK_v2.md",
+        "compile/VERIFY.md", "compile/INSTRUCTIONS.md", "narrative/*.md", "synthesis/ANSWERS.md", "vision/VISION.md",
+        "explain/EXPLAINERS.md", "summary/SUMMARY.md", "figures/INDEX.md", "figpack/FINDINGS.md",
+        "compile/*.csv", "figpack/*.csv", "summary/*.csv", "synthesis/*.csv"]
+STATUS_COL = {"final": "#2e9d6a", "null": "#7a7a7a", "superseded": "#c0392b", "blocked": "#b8860b", "no card": "#7a7a7a"}
+
+
+def _h(x):
+    return html.escape(str(x if x is not None else ""))
+
+
+def _link(path):
+    return f'<a href="{REPO_URL}/blob/main/{_h(path)}"><code>{_h(path)}</code></a>'
+
+
+def _img(path, alt):
+    return f'<div class="fig"><img loading="lazy" src="{_h(path)}" alt="{_h(alt)}"></div>'
+
+
+def _first_line(md, prefix=None):
+    """First heading/text line of a markdown file, without '#' and an optional 'fig_x:' prefix."""
+    try:
+        for ln in open(md, encoding="utf-8"):
+            ln = ln.strip().lstrip("#").strip()
+            if ln:
+                return re.sub(r"^[\w.-]+:\s*", "", ln) if prefix else ln
+    except OSError:
+        pass
+    return ""
+
+
+def _caption(rel):
+    """Caption for a summary figure: compile/fig_*.md first line, a matching panel heading, or the first line of the folder's text."""
+    f = ROOT / EXT / rel
+    md = f.with_suffix(".md")
+    if md.exists():
+        return _first_line(md, prefix=True)
+    m = re.match(r"(fig_\w+?)_([A-D])$", f.stem)
+    if m and (f.parent / (m.group(1) + ".md")).exists():
+        for ln in open(f.parent / (m.group(1) + ".md"), encoding="utf-8"):
+            if ln.startswith(f"## ({m.group(2)})"):
+                return ln.lstrip("#").strip()
+    if f.stem == "fig_reads_twohop" and (f.parent / "fig_reads.md").exists():
+        for ln in open(f.parent / "fig_reads.md", encoding="utf-8"):
+            if "fig_reads_twohop" in ln and ln.startswith("#"):
+                return ln.lstrip("#").strip()
+    for name in ("FINDINGS.md", "ANSWERS.md", "SUMMARY.md"):
+        if (f.parent / name).exists():
+            return f.stem.replace("_", " ") + " · " + _first_line(f.parent / name)
+    return f.stem.replace("_", " ")
+
+
+def _summary_figs():
+    base = ROOT / EXT
+    figs = sorted((base / "compile").glob("*.png")) + sorted((base / "figpack").glob("*.png"))
+    figs += [p for p in (base / "synthesis/fig_answers.png", base / "summary/fig_summary.png") if p.exists()]
+    return [str(p.relative_to(ROOT)) for p in figs]
+
+
+def _table(rows):
+    if not rows:
+        return ""
+    body = "".join(f'<tr><td>{_h(r.get("label"))}</td><td>{_h(r.get("inkling"))}</td><td>{_h(r.get("qwen32b"))}</td><td>{_h(r.get("other"))}</td></tr>' for r in rows)
+    return ('<div style="overflow-x:auto"><table class="ext" cellpadding="4" style="width:100%;border-collapse:collapse;font-size:13px">'
+            f'<tr><th style="text-align:left">Arm / condition</th><th>Inkling</th><th>Qwen3-32B</th><th style="text-align:left">Other</th></tr>{body}</table></div>')
+
+
+def _badge(st):
+    return f'<span style="display:inline-block;font-size:11px;font-weight:700;color:#fff;background:{STATUS_COL.get(st, "#7a7a7a")};border-radius:4px;padding:1px 6px;margin-right:6px;text-transform:uppercase">{_h(st)}</span>'
+
+
+def _card_html(c):
+    figs = "".join(_img(f, c.get("title", "")) + f'<div class="small" style="margin:-4px 0 10px">{_h(f)}</div>' for f in c.get("figures") or [])
+    srcs = " · ".join(_link(s) for s in c.get("sources") or [])
+    d = ROOT / EXT / str(c.get("study", ""))
+    more = sorted(str(p.relative_to(ROOT)) for p in d.rglob("*.csv")) if d.is_dir() and c.get("study") else []
+    more = [m for m in more if m not in (c.get("sources") or [])]
+    if more:
+        srcs += '<br>Other data files in this study: ' + " · ".join(_link(m) for m in more)
+    rep = f'<div class="small">Reproduce: <code>{_h(c["reproduce"])}</code></div>' if c.get("reproduce") else ""
+    return (f'<details class="extcard" style="border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0">'
+            f'<summary style="cursor:pointer">{_badge(c.get("status", ""))}<b>{_h(c.get("title"))}</b> <code>{_h(c.get("study"))}</code></summary>'
+            f'<p class="note"><b>Question.</b> {_h(c.get("question"))}</p><p class="note"><b>Design.</b> {_h(c.get("design"))}</p>'
+            f'{_table(c.get("rows") or [])}<p class="note"><b>Caveat.</b> {_h(c.get("caveat"))}</p>{figs}'
+            f'<div class="src">Sources: {srcs}</div>{rep}</details>')
+
+
+def load_cards():
+    """(cards, failed filenames). A card must be a JSON object with study and title; anything else is reported, not rendered."""
+    cards, bad = [], []
+    for f in sorted((ROOT / "src/cot/ext/dashboard_cards").glob("*.json")):
+        try:
+            c = json.load(open(f, encoding="utf-8"))
+            assert isinstance(c, dict) and c.get("study") and c.get("title")
+            assert isinstance(c.get("rows", []), list) and all(isinstance(r, dict) for r in c.get("rows", []))
+            assert isinstance(c.get("figures", []), list) and isinstance(c.get("sources", []), list)
+            _card_html(c)
+            cards.append(c)
+        except Exception:
+            bad.append(f.name)
+    return cards, bad
+
+
+def _study_dirs():
+    return sorted(p.name for p in (ROOT / EXT).iterdir() if p.is_dir() and p.name not in NON_STUDY and not p.name.startswith((".", "_")))
+
+
+def _fallback(d):
+    base = ROOT / EXT / d
+    md = next((base / n for n in ("FINDINGS.md", "RESULT.md", "README.md") if (base / n).exists()), None)
+    title = _first_line(md) if md else "(no FINDINGS.md)"
+    pngs = sorted(str(p.relative_to(ROOT)) for p in base.rglob("*.png"))
+    srcs = ([str(md.relative_to(ROOT))] if md else []) + sorted(str(p.relative_to(ROOT)) for p in base.glob("*.csv"))
+    return {"study": d, "status": "no card", "title": title, "question": "", "design": "", "rows": [],
+            "caveat": "No dashboard card yet; this entry was generated from the study directory at build time.", "figures": pngs, "sources": srcs}
+
+
+def _full_section():
+    out = []
+    # (1) summary figures
+    sf = _summary_figs()
+    out.append(f'<h3 class="sub">Summary figures ({len(sf)})</h3>')
+    for f in sf:
+        out.append(_img(f, _caption(str(Path(f).relative_to(EXT)))) + f'<p class="small" style="margin:-4px 0 18px">{_h(_caption(str(Path(f).relative_to(EXT))))} · {_link(f)}</p>')
+    # (2) cards
+    cards, bad = load_cards()
+    have = {c["study"] for c in cards}
+    dirs = _study_dirs()
+    out.append(f'<h3 class="sub" id="ext-studies">All extension studies ({len(cards)} cards, {len([d for d in dirs if d not in have])} without a card)</h3>')
+    if bad:
+        out.append(f'<p class="note" style="color:#c0392b">Cards that failed to load: {_h(", ".join(bad))}</p>')
+    order = GROUPS + sorted({c.get("group", "") for c in cards} - set(GROUPS))
+    for g in order:
+        cs = [c for c in cards if c.get("group", "") == g]
+        if cs:
+            out.append(f'<h4 style="margin:22px 0 6px">{_h(g or "Ungrouped")} ({len(cs)})</h4>' + "".join(_card_html(c) for c in cs))
+    # (3a) study directories without a card
+    miss = [d for d in dirs if d not in have]
+    if miss:
+        out.append(f'<h4 style="margin:22px 0 6px">Studies without a card, from FINDINGS.md ({len(miss)})</h4>' + "".join(_card_html(_fallback(d)) for d in miss))
+    # (3b) any other PNG not yet shown
+    shown = set(sf) | {f for c in cards for f in c.get("figures") or []} | {f for d in miss for f in _fallback(d)["figures"]}
+    shown.add(EXT + "/compile/fig_instructions.png")
+    other = sorted(str(p.relative_to(ROOT)) for p in (ROOT / EXT).rglob("*.png")
+                   if not str(p.relative_to(ROOT / EXT)).startswith("figures/") and str(p.relative_to(ROOT)) not in shown)
+    if other:
+        out.append(f'<h4 style="margin:22px 0 6px">Other figures ({len(other)})</h4>' + "".join(_img(f, f) + f'<p class="small">{_link(f)}</p>' for f in other))
+    # (3c) documents
+    docs = []
+    for d in DOCS:
+        docs += sorted(str(p.relative_to(ROOT)) for p in (ROOT / EXT).glob(d))
+    if (ROOT / "results/compiled/summary_parts/extensions.md").exists():
+        docs.append("results/compiled/summary_parts/extensions.md")
+    out.append(f'<h3 class="sub">Documents ({len(docs)})</h3><ul class="small">' + "".join(f"<li>{_link(d)}" + ("" if d.endswith(".csv") else f" · {_h(_first_line(ROOT / d))}") + "</li>" for d in docs) + "</ul>")
+    return "\n".join(out)
 
 
 def extend(parts, nav, h):

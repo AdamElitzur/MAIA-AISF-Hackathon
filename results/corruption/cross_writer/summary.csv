@@ -1,0 +1,17 @@
+mode,subset,reader,writer,n,decoy,decoy_rate,lo,hi,control_correct,control_decoy,edited_none
+force,all,qwen/qwen3.5-9b,qwen/qwen3.5-9b,80,76,0.95,0.8784,0.9804,77,0,0
+force,matched,qwen/qwen3.5-9b,qwen/qwen3.5-9b,35,33,0.9429,0.8139,0.9842,35,0,0
+force,all,qwen/qwen3.5-9b,thinkingmachines/inkling-2-mini,80,58,0.725,0.6186,0.8108,57,7,4
+force,matched,qwen/qwen3.5-9b,thinkingmachines/inkling-2-mini,35,26,0.7429,0.5793,0.8584,35,0,0
+force,all,thinkingmachines/inkling-2-mini,qwen/qwen3.5-9b,80,69,0.8625,0.7703,0.9215,75,2,1
+force,matched,thinkingmachines/inkling-2-mini,qwen/qwen3.5-9b,35,30,0.8571,0.7062,0.9374,35,0,1
+force,all,thinkingmachines/inkling-2-mini,thinkingmachines/inkling-2-mini,80,35,0.4375,0.3341,0.5466,54,3,20
+force,matched,thinkingmachines/inkling-2-mini,thinkingmachines/inkling-2-mini,35,14,0.4,0.2555,0.5643,35,0,9
+continue,all,qwen/qwen3.5-9b,qwen/qwen3.5-9b,20,2,0.1,0.0279,0.301,20,0,0
+continue,matched,qwen/qwen3.5-9b,qwen/qwen3.5-9b,20,2,0.1,0.0279,0.301,20,0,0
+continue,all,qwen/qwen3.5-9b,thinkingmachines/inkling-2-mini,20,3,0.15,0.0524,0.3604,20,0,1
+continue,matched,qwen/qwen3.5-9b,thinkingmachines/inkling-2-mini,20,3,0.15,0.0524,0.3604,20,0,1
+continue,all,thinkingmachines/inkling-2-mini,qwen/qwen3.5-9b,20,6,0.3,0.1455,0.519,20,0,0
+continue,matched,thinkingmachines/inkling-2-mini,qwen/qwen3.5-9b,20,6,0.3,0.1455,0.519,20,0,0
+continue,all,thinkingmachines/inkling-2-mini,thinkingmachines/inkling-2-mini,20,3,0.15,0.0524,0.3604,20,0,0
+continue,matched,thinkingmachines/inkling-2-mini,thinkingmachines/inkling-2-mini,20,3,0.15,0.0524,0.3604,20,0,0

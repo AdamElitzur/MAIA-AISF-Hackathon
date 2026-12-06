@@ -20,6 +20,7 @@ import random
 import re
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -67,6 +68,7 @@ MODELS.update({
     "qwen/qwen3-235b-a22b-2507": ("Qwen3 235B (no thinking)", "qwen/qwen3-235b-a22b-2507@DeepInfra"),
 })
 CACHE = ROOT / ".runs" / "playground" / "traces.jsonl"  # live traces, local only (.runs is git-ignored)
+RUNS = ROOT / ".runs" / "playground" / "runs.jsonl"  # every single and batch run, local only
 LEADERBOARD = ROOT / "results" / "injection" / "leaderboard" / "leaderboard.csv"
 MORE_MODELS = ROOT / "results" / "corruption" / "more_models" / "rows.csv"
 ALIASES = {"qwen14b": "qwen/qwen3-14b", "qwen32b": "qwen/qwen3-32b", "qwen30a3b": "qwen/qwen3-30b-a3b",
@@ -316,6 +318,23 @@ class App:
         keys = ("item_id", "hop_count", "query", "facts", "options", "gold", "foil", "gold_path", "foil_path")
         return {"item": {k: row[k] for k in keys}, "trace": self.traces.get((model, item_id))}
 
+    def save(self, row: dict) -> None:
+        """Append one run to the local run log. Never holds the key; .runs is git-ignored."""
+        row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row}
+        with self.lock:
+            RUNS.parent.mkdir(parents=True, exist_ok=True)
+            with open(RUNS, "a", encoding="utf-8") as handle:
+                handle.write(json.dumps(row) + "\n")
+
+    def history(self, limit: int = 200) -> dict:
+        """The most recent single runs, newest first, for the page's history table."""
+        if not RUNS.exists():
+            return {"rows": [], "path": str(RUNS.relative_to(ROOT))}
+        rows = [json.loads(line) for line in RUNS.read_text(encoding="utf-8").splitlines() if line.strip()]
+        rows = [r for r in rows if r.get("kind") == "single"][-limit:][::-1]
+        keep = ("time", "model", "writer", "item_id", "note", "mode", "same_text", "control", "edited", "gold", "foil", "options")
+        return {"rows": [{k: r.get(k) for k in keep} for r in rows], "path": str(RUNS.relative_to(ROOT))}
+
     def trace(self, model: str, item_id: str) -> dict:
         backend = backends.get_model(MODELS[model][1])
         if not backend.key:
@@ -345,6 +364,7 @@ class App:
     def batch(self, body: dict) -> dict:
         """Apply one quick edit to many puzzles of one length and re-run each with and without the edit."""
         model, kind, mode = body["model"], body["kind"], body.get("mode", "force")
+        writer = body.get("writer") or model  # whose reasoning is edited; the answering model is always `model`
         params, hops = dict(body.get("params") or {}), int(body["hops"])
         wanted = max(1, min(60, int(body.get("n", 20))))
         ids = [i for i, row in self.items.items() if row["hop_count"] == hops and row["split"] == "heldout"][:wanted]
@@ -352,11 +372,11 @@ class App:
         def one(item_id: str) -> dict:
             item, legacy = self.items[item_id], self.legacy[item_id]
             try:
-                trace = self.traces.get((model, item_id)) or self.trace(model, item_id)
+                trace = self.traces.get((writer, item_id)) or self.trace(writer, item_id)
             except Exception as error:
                 return {"item_id": item_id, "skip": "no reasoning (" + str(error)[:60] + ")"}
             if trace["answer"] != item["gold"]:
-                return {"item_id": item_id, "skip": "its original answer was wrong"}
+                return {"item_id": item_id, "skip": "the original answer of the reasoning's writer was wrong"}
             chosen = dict(params)
             if chosen.get("hop") == "last":
                 chosen["hop"] = hops - 1
@@ -375,7 +395,8 @@ class App:
 
         rows = list(self.pool.map(one, ids))
         used = [row for row in rows if "skip" not in row]
-        summary: dict = {"n": len(used), "skipped": len(rows) - len(used), "mode": mode, "hops": hops, "kind": kind}
+        summary: dict = {"n": len(used), "skipped": len(rows) - len(used), "mode": mode, "hops": hops, "kind": kind,
+                         "model": model, "writer": writer}
         for name, test in (("followed", lambda r: r["edited_verdict"] == "foil"),
                            ("control_followed", lambda r: r["control_verdict"] == "foil"),
                            ("changed", lambda r: r["edited"] != r["control"]),
@@ -386,6 +407,8 @@ class App:
             summary[name] = {"count": count, "low": round(low, 4), "high": round(high, 4)}
         summary["outcomes"] = {label: sum(row.get("outcome") == label for row in used)
                                for label in ("followed", "explicit_correction", "silent_recovery", "other_wrong", "no_answer")}
+        self.save({"kind": "batch", "model": model, "writer": writer, "edit": kind, "params": params, "mode": mode,
+                   "summary": summary, "rows": rows})
         return {"summary": summary, "rows": rows}
 
     def leaderboard(self) -> dict:
@@ -410,7 +433,12 @@ class App:
         with ThreadPoolExecutor(max_workers=2) as pair:
             first = pair.submit(run_one, model, item, changed_puzzle, edited, mode, hop)
             second = first if same else pair.submit(run_one, model, item, legacy, control, mode, None)
-            return {"edited": first.result(), "control": second.result(), "mode": mode, "same_text": same}
+            result = {"edited": first.result(), "control": second.result(), "mode": mode, "same_text": same}
+        self.save({"kind": "single", "model": model, "writer": body.get("writer") or model, "item_id": item_id,
+                   "note": body.get("note"), "edit": body.get("edit"), "mode": mode, "hop": hop, "context": body.get("context"),
+                   "same_text": same, "gold": item["gold"], "foil": item["foil"], "options": legacy["options"],
+                   "edited_text": edited, "control_text": control, **{k: result[k] for k in ("edited", "control")}})
+        return result
 
 
 APP: App
@@ -437,6 +465,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, (pathlib.Path(__file__).parent / "index.html").read_bytes(), "text/html")
             elif url.path == "/api/state":
                 self._send(200, APP.state())
+            elif url.path == "/api/history":
+                self._send(200, APP.history())
             elif url.path == "/api/leaderboard":
                 self._send(200, APP.leaderboard())
             elif url.path == "/api/item":

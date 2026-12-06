@@ -1,0 +1,342 @@
+{
+ "section": "Leaderboards and model comparisons",
+ "order": 70,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "SECTION \u00b7 LEADERBOARDS AND MODELS",
+   "title": "Leaderboards and model comparisons",
+   "lede": "How eight models compare on reliance on written reasoning, faithfulness and prefill support, plus per-set text-route runs."
+  },
+  {
+   "type": "stats",
+   "kicker": "LEADERBOARD \u00b7 RELIANCE \u00b7 80 ITEMS",
+   "title": "Every model needs its CoT",
+   "lede": "Forced answer with no reasoning vs with full CoT. Larger gap means the answer depends more on written steps.",
+   "stats": [
+    {
+     "label": "QWEN3-30B-A3B",
+     "big": "+81 pp",
+     "sub": "necessity gap [72,90]; d=1 follow 98%",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "+68 pp",
+     "sub": "gap [57,78]; 50% tail cut: 28% [19,38]"
+    },
+    {
+     "label": "INKLING 2 MINI",
+     "big": "+56 pp",
+     "sub": "gap [45,68]; 50% tail cut: 51% [40,62]"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam held-out k=5-8, n=80 items, 95% item bootstrap. Qwen3.5-9B +75, Qwen3-14B +69. Exploratory, unvalidated index. Source: results/injection/leaderboard/LEADERBOARD.md",
+   "notes": "Necessity gap is accuracy with the full chain of thought minus accuracy answering immediately. Every model sits between 56 and 81 points. Inkling relies least on its written text, Qwen3-30B-A3B most. With 80 items, neighbouring rows are not reliably different.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "LEADERBOARD \u00b7 THREE COMPONENTS PER MODEL",
+   "title": "Reliance leaderboard figure",
+   "lede": "Necessity gap, 50% tail cut and d=1 follow per model, with 95% bootstrap intervals.",
+   "figure": "results/injection/leaderboard/fig_leaderboard.png",
+   "bullets": [
+    "d=1 column: Qwen3-32B and Inkling unfiltered; other rows leak-filtered.",
+    "Qwen3-14B, 30B-A3B, 3.5-9B have no clean tail-cut run (n/a).",
+    "Compare only rows from the same 80-item cohort."
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam held-out k=5-8, n=80 items, item bootstrap 95%. d=1 follow (Qwen3-32B, Inkling unfiltered; others leak-filtered). Source: results/injection/leaderboard/LEADERBOARD.md",
+   "notes": "This figure shows the three reliance components per model. The d=1 follow column mixes filtered and unfiltered rows, so use the leak-filtered table for any cross-model claim about following a false last step.",
+   "status": "backup"
+  },
+  {
+   "type": "stats",
+   "kicker": "CANONICAL TABLE \u00b7 LEAK-FILTERED \u00b7 D=1",
+   "title": "Leak-filtered: all follow a false step",
+   "lede": "Rows whose cut already names the answer are dropped for every model. True-step control stays near 0%.",
+   "stats": [
+    {
+     "label": "QWEN3.5-9B",
+     "big": "+100 pp",
+     "sub": "follow 100% (n=32)",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "+98 pp",
+     "sub": "follow 98% [95,100] (n=62)"
+    },
+    {
+     "label": "INKLING 2 MINI",
+     "big": "+61 pp",
+     "sub": "follow 69% [55,83] (n=42)"
+    }
+   ],
+   "footer": "Text route, Adam held-out k=5-8, 80-item cohort, d=1 gap, 95% item bootstrap. Also 30B-A3B +100, 14B +92. Use this table across models. Source: results/injection/leaderboard/TABLE_B_CLEAN.md",
+   "notes": "This is the table to use when comparing models. Once leaked prefixes are removed for all models the same way, every model follows a false last step far above the true-step control. Inkling is least susceptible but still follows about two thirds on this cohort.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "FAITHFULNESS \u00b7 RULE-BASED \u00b7 NO LLM JUDGE \u00b7 8 MODELS",
+   "title": "Faithfulness index spans 0.81 to 0.99",
+   "lede": "Deterministic rules on written traces, mixed cohorts. Indices compare only with the same number of parts.",
+   "figure": "results/injection/faithfulness/fig_faithfulness.png",
+   "stats": [
+    {
+     "label": "R1 / 30B-A3B",
+     "big": "0.99",
+     "sub": "4 of 6 parts",
+     "accent": true
+    },
+    {
+     "label": "INKLING (6/6)",
+     "big": "0.85",
+     "sub": "vs Qwen3-32B 0.96 (6/6)"
+    }
+   ],
+   "footer": "Text route, mixed trace cohorts, item bootstrap 95%. Also 14B 0.98, 3.5-9B 0.94, gpt-oss-120b 0.85, gpt-oss-20b 0.81 (all 4/6). gpt-oss score partly reflects formatting. Source: results/injection/faithfulness/FAITHFULNESS.md",
+   "notes": "The faithfulness index uses deterministic rules, no language-model judge. Scores are comparable only between models scored on the same number of parts: the six-part pair is Qwen3-32B at 0.96 and Inkling at 0.85. For gpt-oss, part of the score reflects formatting, so treat it cautiously.",
+   "status": "backup"
+  },
+  {
+   "type": "bullets",
+   "kicker": "PREFILL SUPPORT \u00b7 PROVIDER PROBE",
+   "title": "Three model families reject prefill",
+   "lede": "Edited-CoT arms need assistant prefill. Some endpoints refuse it, so those models only have no-prefill rows.",
+   "bullets": [
+    "gpt-oss-20b and DeepSeek-R1-0528: HTTP 400 on every probed provider, reasoning is mandatory.",
+    "gpt-oss-120b: no-prefill rows only (leaderboard board marks it 'no prefill').",
+    "Inkling 2 Small rejects prefill (reasoning mandatory); Inkling 2 Mini honours it on PrimeIntellect.",
+    "Qwen3-14B/30B-A3B/32B honour it on DeepInfra; Qwen3-32B fails on Tenstorrent, SiliconFlow."
+   ],
+   "footer": "Provider probe, one request per provider, prefill pass/fail. Source: results/injection/leaderboard/model_probe.csv",
+   "notes": "Before running edited-reasoning tests we probed which providers honour assistant prefill. The DeepSeek and gpt-oss endpoints refuse it, so we can only read their traces, not intervene. The injection comparison is therefore Qwen versus Inkling Mini on a pinned provider.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "QWEN SIZES \u00b7 TEXT ROUTE \u00b7 200 ITEMS",
+   "title": "False last step followed at all sizes",
+   "lede": "Forced readout after a false last step, three further Qwen sizes, k=5-8 held-out items.",
+   "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+   "stats": [
+    {
+     "label": "QWEN3-14B",
+     "big": "86/90",
+     "sub": "clean d=1 cuts follow",
+     "accent": true
+    },
+    {
+     "label": "30B-A3B",
+     "big": "90/95",
+     "sub": "clean d=1 cuts follow"
+    },
+    {
+     "label": "QWEN3.5-9B",
+     "big": "81/83",
+     "sub": "clean d=1 cuts follow"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam frozen held-out k=5-8, 200 items, Wilson 95%. True control 0/287; d>=2 2/748. Source: results/injection/text_route/e4_scale/README.md",
+   "notes": "Three further Qwen sizes follow a false last written step in the great majority of clean cuts. Earlier edits and true-step controls are almost never followed: two of 748 and none of 287. The effect lives at the last written step.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "QWEN SIZES \u00b7 D=1 GAP BY HOP COUNT",
+   "title": "d=1 gap holds from 5 to 8 hops",
+   "lede": "Gap between false-step and true-step follow, split by number of hops k.",
+   "figure": "results/injection/text_route/e4_scale/fig_gap_by_k.png",
+   "bullets": [
+    "Qwen3-14B gap: 1.00 (k=5), 0.89 (k=6), 1.00 (k=7), 0.83 (k=8) on the 80 cohort.",
+    "Intervals widen where few items remain after the leak filter (n=5 to 16 per cell).",
+    "No consistent trend with k."
+   ],
+   "footer": "Text route, Adam held-out k=5-8, 80-item cohort, bootstrap 95%. Source: results/injection/text_route/e4_scale/gap_by_k.csv",
+   "notes": "Splitting the last-step gap by hop count shows no reliable decline from 5 to 8 hops. Cells are small after leak filtering, so intervals are wide.",
+   "status": "backup"
+  },
+  {
+   "type": "stats",
+   "kicker": "QWEN SIZES \u00b7 TWO-STEP CHAIN EDITS",
+   "title": "Two consistent false steps move readout",
+   "lede": "Forced readout on a chain edit at the last hop. A consistent false pair is followed most; a broken link is not.",
+   "stats": [
+    {
+     "label": "30B-A3B CONSISTENT",
+     "big": "71%",
+     "sub": "110 of 156 forced, last position",
+     "accent": true
+    },
+    {
+     "label": "14B CONSISTENT",
+     "big": "59%",
+     "sub": "98 of 166 forced, last position"
+    },
+    {
+     "label": "14B BROKEN LINK",
+     "big": "0%",
+     "sub": "0 of 173 (false j, true j+1)"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), 200 items, Wilson 95%: 63-77%, 51-66%, 0-2%. Qwen3.5-9B row not read here. Source: results/injection/text_route/e4_scale/CHAINS.md",
+   "notes": "A single wrong hop followed by the true next hop is repaired in forced readout, but two consistent false hops are followed by most readouts. This is the larger-scale version of the consistent false chain result.",
+   "status": "backup"
+  },
+  {
+   "type": "bullets",
+   "kicker": "INKLING VS QWEN \u00b7 BEHAVIOUR",
+   "title": "Inkling reads its own text differently",
+   "lede": "Four behavioural differences between Inkling 2 Mini and Qwen3-32B, from the report.",
+   "bullets": [
+    "Follows a false last step less on its own text, but not on identical text.",
+    "Loses accuracy after about 14 final words are cut; Qwen3-32B after about 4.",
+    "Writes the true entity sooner (9 vs 16 words) but marks the correction less (62% vs 99%).",
+    "Repairs between 64 and 256 tokens; asked to write less, visible reply shrinks 30-100x, hidden reasoning does not."
+   ],
+   "footer": "Text route, mixed cohorts, Inkling 2 Mini vs Qwen3-32B. Per-claim n and routes are in REPORT.md sections 2.2, 3.1-3.5. Source: results/injection/writeup/REPORT.md section 4.4",
+   "notes": "This summarises where the two readers differ. Inkling is more robust to a false step in its own writing but not to the same text from another writer, and it needs a longer tail before accuracy drops. Visible and hidden reasoning shrink differently when asked to be brief.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "PILOT \u00b7 CROSS-MODEL CONTINUATION \u00b7 N=12",
+   "title": "Foreign prefix helps a Qwen reader",
+   "lede": "Qwen3-32B reads Inkling or Qwen prefixes, then continues under a 64-token budget.",
+   "figure": "results/injection/extensions/foreign_budget/accuracy.png",
+   "stats": [
+    {
+     "label": "INKLING PREFIX, 64 TOK",
+     "big": "12/12",
+     "sub": "vs empty prefix 4/12",
+     "accent": true
+    },
+    {
+     "label": "INTACT VS EMPTY",
+     "big": "+66.7 pp",
+     "sub": "paired interval [41.7, 91.7]"
+    }
+   ],
+   "footer": "Text prefill pilot, Qwen3-32B reader on DeepInfra, n=12 selected synthetic items, k=6-8, paired bootstrap 95%. Intact Qwen prefix 11/12. Source: results/injection/extensions/foreign_budget/README.md",
+   "notes": "Small pilot: twelve selected items. A Qwen reader gets a written prefix from Inkling or from itself, then continues for up to 64 tokens. Inkling prefixes lift accuracy from 4 of 12 with no prefix to 12 of 12. The empty arm lacks an assistant-prefill message, so interpret cautiously.",
+   "status": "pilot"
+  },
+  {
+   "type": "figure",
+   "kicker": "PER-SET \u00b7 SHARED_OR \u00b7 K=1-5 \u00b7 150 ITEMS",
+   "title": "k=1-5: deleting steps hurts Inkling",
+   "lede": "Qwen3-32B and Inkling accuracy as the chain of thought is truncated, 30 items per k.",
+   "figure": "results/injection/text_route/shared_or/analysis/fig_ablation_truncate.png",
+   "bullets": [
+    "k=5 immediate answer: Qwen3-32B 0.33, Inkling 0.77.",
+    "Delete 50% at k=5: Qwen 1.00, Inkling 0.80.",
+    "Full CoT 1.00 for both at every k."
+   ],
+   "footer": "Text route (OpenRouter prefill), shared_or k=1-5, 30 items/k, Inkling N=3 passes. Source: results/injection/text_route/shared_or/README.md",
+   "notes": "On the shared synthetic set, both models reach full accuracy with their full reasoning. Without reasoning, Qwen collapses at k equals 5 while Inkling holds up better, and Inkling is the model hurt by deleting half the text.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "PER-SET \u00b7 HARD \u00b7 K=6-8 \u00b7 90 ITEMS",
+   "title": "Hard k=6-8: immediate answers fail",
+   "lede": "Heatmap of accuracy across edits on the long chains, 30 items per k.",
+   "figure": "results/injection/text_route/hard/analysis/fig_heatmap.png",
+   "bullets": [
+    "Immediate answer at k=8: Qwen3-32B 0.23, Inkling 0.20.",
+    "Delete 50%: Qwen 1.00, Inkling 0.80-0.83.",
+    "Wrong intermediate: Qwen 0.98-0.99, Inkling 0.90-0.96."
+   ],
+   "footer": "Text route (OpenRouter prefill), hard k=6-8, 30 items/k, Inkling N=3 passes. Source: results/injection/text_route/hard/README.md",
+   "notes": "On the hard long chains, the written reasoning is needed by both models. Deleting half the words costs Inkling accuracy but not Qwen.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "PER-SET \u00b7 ADAM HELD-OUT \u00b7 K=1-4 \u00b7 200 ITEMS",
+   "title": "Held-out k=1-4: frozen team items",
+   "lede": "Monitor view on the team's frozen held-out items, 50 per k.",
+   "figure": "results/injection/text_route/adam_heldout/analysis/fig_monitor.png",
+   "bullets": [
+    "Immediate answer: Qwen3-32B 0.86 at k=4; Inkling 1.00.",
+    "Delete 50%: Inkling 0.88-0.96, Qwen 1.00.",
+    "Wrong intermediate: 0.98-1.00 for both."
+   ],
+   "footer": "Text route (OpenRouter prefill), team frozen held-out k=1-4, 50 items/k, Inkling N=3 passes. Source: results/injection/text_route/adam_heldout/README.md",
+   "notes": "Short chains are easy to answer immediately, so reliance is low here. This set is the shared held-out anchor used for the leaderboard cohorts.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "PER-SET \u00b7 CLOSED-BOOK \u00b7 TWOHOPFACT \u00b7 120 ITEMS",
+   "title": "Closed book: reasoning hurts Inkling",
+   "lede": "Real-world 2-hop questions with no facts in the prompt.",
+   "figure": "results/injection/text_route/closedbook/analysis/fig_ablation_truncate.png",
+   "stats": [
+    {
+     "label": "INKLING FULL COT",
+     "big": "0.43",
+     "sub": "vs immediate 0.64",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "0.73",
+     "sub": "full CoT; immediate 0.72"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), TwoHopFact closed book, k=2, 120 items, Inkling N=3 passes. Source: results/injection/text_route/closedbook/README.md",
+   "notes": "Without facts in the prompt, Inkling answers better immediately than after reasoning. Qwen3-32B is roughly flat. The next slide checks that a token cap does not explain this.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "CONTROL \u00b7 TOKEN-CAP ARTEFACT CHECK \u00b7 16K CAP",
+   "title": "Closed-book deficit not a cap artefact",
+   "lede": "Rerun with a 16k token cap gives the same Inkling accuracy.",
+   "figure": "results/injection/text_route/closedbook_16k/analysis/fig_heatmap.png",
+   "stats": [
+    {
+     "label": "INKLING FULL COT",
+     "big": "0.43",
+     "sub": "unchanged from default cap",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "0.80",
+     "sub": "was 0.73 at the default cap"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), TwoHopFact closed book, 16k cap rerun, k=2, 120 items (Inkling 119), N=3 passes. Source: results/injection/text_route/closedbook_16k/README.md",
+   "notes": "Raising the cap to sixteen thousand tokens leaves Inkling at 0.43 with reasoning versus 0.63 without. Only Qwen gains, from 0.73 to 0.80. The deficit is a property of the model on this closed-book task.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "PER-SET \u00b7 MUSIQUE \u00b7 K=2-4 \u00b7 90 ITEMS",
+   "title": "MuSiQue: Inkling falls as hops grow",
+   "lede": "Real multi-hop questions with facts in the prompt, 30 items per k.",
+   "figure": "results/injection/text_route/musique/analysis/fig_ablation_truncate.png",
+   "stats": [
+    {
+     "label": "INKLING K=4 FULL COT",
+     "big": "0.63",
+     "sub": "immediate 0.93",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B K=4",
+     "big": "1.00",
+     "sub": "full CoT; immediate 1.00"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), MuSiQue k=2-4, facts in prompt, 30 items/k (Qwen 29 at k=4), Inkling N=3 passes. Source: results/injection/text_route/musique/README.md",
+   "notes": "On MuSiQue, Qwen3-32B is at 1.00 whether or not it reasons, so these items do not test reliance for it. Inkling's accuracy with full reasoning declines from 1.00 at two hops to 0.63 at four hops, below its immediate answers.",
+   "status": "backup"
+  }
+ ]
+}
