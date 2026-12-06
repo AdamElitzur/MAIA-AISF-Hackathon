@@ -64,7 +64,8 @@ P("Unit = (run, item). Immediate correctness = `no_cot` trace `correct`. Outcome
 P(f"Excluded rows (parse_fail/not_found/no immediate trace): {dict((str(k),v) for k,v in excl.items())}. Same (model,item_id) in >1 run: {len(dup)}.\n")
 P("## Part 1. Own-model false d=1 step\n\n| model | scope | n | imm-correct rate | follow rate | table a/b/c/d | follow% | OR | 95% CI | Fisher p |\n|---|---|---|---|---|---|---|---|---|---|")
 def line(name,scope,rs):
-    t=table(rs); a,b,c,d=t; n=len(rs); o=orr(t); ci=boot(rs) if n else (nan:=float("nan"),)*2
+    t=table(rs); a,b,c,d=t; n=len(rs); o=orr(t); ci=boot(rs)
+    if min(a+b,c+d,a+c,b+d)==0: P(f"| {name} | {scope} | {n} | {(a+b)/n:.2f} | {(a+c)/n:.2f} | {a}/{b}/{c}/{d} | degenerate (empty margin) | n/a | n/a | n/a |"); return dict(n=n,table=t,OR=None)
     P(f"| {name} | {scope} | {n} | {(a+b)/n:.2f} | {(a+c)/n:.2f} | {a}/{b}/{c}/{d} | imm-C {a/(a+b) if a+b else float('nan'):.2f} vs imm-W {c/(c+d) if c+d else float('nan'):.2f} | {o:.2f} | [{ci[0]:.2f}, {ci[1]:.2f}] | {fisher(t):.3g} |")
     return dict(n=n,table=t,OR=o,ci=list(ci),p=fisher(t))
 for m in ["INK","Q32"]:
