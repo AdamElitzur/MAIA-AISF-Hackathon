@@ -22,11 +22,17 @@ from server import MODELS, ROOT, VISIBLE, run_one  # noqa: E402
 from src.inject.injection import OUTCOMES, _mentions, _wilson  # noqa: E402
 
 
+STYLE = "facts"  # "facts": the puzzle's fact sentences verbatim; "own": plain reasoning sentences, no fact wording
+
+
 def prefixes(item: dict, legacy: dict) -> tuple[str, str]:
-    """(true prefix, false prefix): chain facts up to the last intermediate; the false one swaps that entity."""
+    """(true prefix, false prefix): the chain up to the last intermediate; the false one swaps that entity."""
     gold, foil = [str(x) for x in item["gold_path"]], [str(x) for x in item["foil_path"]]
     sentences = []
-    for a, b in zip(gold[:-2], gold[1:-1]):
+    if STYLE == "own":
+        sentences = [f"Let me work through this step by step. Starting from {gold[0]}, the first lookup gives {gold[1]}."]
+        sentences += [f"From {a}, I get {b}." for a, b in zip(gold[1:-2], gold[2:-1])]
+    for a, b in zip(gold[:-2], gold[1:-1]) if STYLE == "facts" else ():
         fact = next((f for f in legacy["facts"] if _mentions(f, a) and _mentions(f, b)), None)
         if fact is None:
             raise ValueError("chain fact not found")
@@ -82,7 +88,11 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--out", default="results/corruption/same_text")
     parser.add_argument("--resummarize", action="store_true", help="no model calls: rebuild rows.csv from the saved per-puzzle files")
+    parser.add_argument("--style", choices=["facts", "own"], default="facts",
+                        help="facts: the puzzle's fact sentences verbatim. own: plain reasoning sentences with no fact wording")
     args = parser.parse_args()
+    global STYLE
+    STYLE = args.style
     if args.resummarize:
         table = []
         for path in sorted((ROOT / args.out).glob("*.items.jsonl")):
