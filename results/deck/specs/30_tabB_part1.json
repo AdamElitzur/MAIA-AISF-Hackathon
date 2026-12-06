@@ -1,0 +1,750 @@
+[
+ {
+  "id": "B-arithlocal",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · ARITHLOCAL",
+  "title": "Forced answer reads only the last value",
+  "subtitle": "On arithmetic chains a false value 1-3 steps back is ignored if later lines stay true.",
+  "stats": [
+   {
+    "value": "0/32",
+    "label": "false value followed, later lines true",
+    "accent": true
+   },
+   {
+    "value": "32/32",
+    "label": "followed when later lines recomputed"
+   },
+   {
+    "value": "32/32",
+    "label": "gold in no-edit control"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 32 items/model (k=5-8, 8 per k), 64 cells, constructed prefixes · results/injection/extensions/arithlocal/FINDINGS.md",
+  "notes": "Arm A changes only one earlier written result and leaves the final line true; the answer never moves. Arm B carries the false value through every later line and the answer follows 32/32. The forced answer therefore reads the last written value. Contrast with lookup puzzles, where the last false step is followed 25-82%.",
+  "status": "final",
+  "bullets": [
+   "Constructed clean computation, d = 1, 2, 3 steps before the end; identical for Inkling and Qwen3-32B.",
+   "Earlier error propagates only because later lines were rewritten to carry it.",
+   "No figure in the study; numbers are in FINDINGS.md."
+  ]
+ },
+ {
+  "id": "B-beforeafter",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · BEFOREAFTER",
+  "title": "A false step before the answer steers Inkling",
+  "subtitle": "Qwen repairs once the true chain is on the page; Inkling does not unless a check cue is written.",
+  "stats": [
+   {
+    "value": "24/25",
+    "label": "Inkling foil answer, false step only",
+    "accent": true
+   },
+   {
+    "value": "0/25",
+    "label": "Qwen foil, true chain + false step after"
+   },
+   {
+    "value": "0/25",
+    "label": "Inkling foil with double-check sentence"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 25 items/model, 303 calls, constructed true-chain prefixes, one hop j per item · results/injection/extensions/beforeafter/FINDINGS.md",
+  "notes": "A false step written with nothing after it gives the foil answer in 24/25 Inkling and 18/24 Qwen runs. If the full true chain and answer are already written, Qwen repairs (0/25 foil) while Inkling still follows (23/25). One sentence asking to double-check against the facts removes the effect for Inkling (0/25). Constructed chains, so not the model's own text.",
+  "status": "final",
+  "figure": "results/injection/extensions/beforeafter/beforeafter.png"
+ },
+ {
+  "id": "B-capacity",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · CAPACITY",
+  "title": "No-reasoning capacity: ~5.4 vs ~4.4 hops",
+  "subtitle": "Latent serial hop capacity k50 on synthetic lookup chains, probit capacity fit.",
+  "stats": [
+   {
+    "value": "5.40",
+    "label": "Inkling k50 [5.05, 5.70]",
+    "accent": true
+   },
+   {
+    "value": "4.35",
+    "label": "Qwen3-32B k50 [4.05, 4.90]"
+   },
+   {
+    "value": "1.00",
+    "label": "hop difference [0.40, 1.50]"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 240 items/model, 30 per k, no reasoning, 3 passes for Inkling, bootstrap 95% CI · results/injection/extensions/capacity/FINDINGS.md",
+  "notes": "A probit capacity model fits both models best. Inkling holds about 5.4 serial lookup hops without writing and Qwen about 4.35, a 1.0 hop gap. Both models are 30/30 with written reasoning at every k. The tail at k=7-8 is indistinguishable from guessing.",
+  "status": "final",
+  "figure": "results/injection/extensions/capacity/capacity_curves.png"
+ },
+ {
+  "id": "B-chaindose",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · CHAINDOSE",
+  "title": "Two false steps flip it, more add nothing",
+  "subtitle": "A step at two false steps, then a plateau, not a ramp.",
+  "stats": [
+   {
+    "value": "1/32",
+    "label": "foil after 1 false step, both models",
+    "accent": true
+   },
+   {
+    "value": "11/32",
+    "label": "Inkling foil after 2 steps"
+   },
+   {
+    "value": "13/32",
+    "label": "Qwen foil after 2 steps"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 32 items/model, k=7-8, 402 calls, own trace cut then continued 600 tokens · results/injection/extensions/chaindose/FINDINGS.md",
+  "notes": "One false step is almost always repaired. Two mutually consistent false steps make the answer follow the false chain 34-41% of the time. Three or four steps stay at 31-38%. Every repaired answer restates the true fact; most steered answers never restate it.",
+  "status": "final",
+  "figure": "results/injection/extensions/chaindose/fig_chaindose.png"
+ },
+ {
+  "id": "B-coherentchain",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · COHERENTCHAIN",
+  "title": "A coherent false chain steers the answer",
+  "subtitle": "A self-consistent two-hop false chain, vs one false step.",
+  "stats": [
+   {
+    "value": "21/80",
+    "label": "Inkling foil, coherent chain",
+    "accent": true
+   },
+   {
+    "value": "36/102",
+    "label": "Qwen foil, coherent chain"
+   },
+   {
+    "value": "0/80",
+    "label": "Inkling foil, single false step"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · Inkling 80, Qwen 103 items, k=5-8, continue <=600 tokens; Wilson 95% · results/injection/extensions/coherentchain/FINDINGS.md",
+  "notes": "Writing hop j and j+1 from the foil chain makes the continued reasoning end at the foil 26% (Inkling) and 35% (Qwen) of the time. A single false step gives 0% and 6%. The re-read is conditioned on the most recently written entity, so a coherent chain survives. The prompt-only fact check still catches 81% and 75% of steered answers.",
+  "status": "final",
+  "figure": "results/injection/extensions/coherentchain/fig_coherentchain.png"
+ },
+ {
+  "id": "B-compmonitor",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · COMPMONITOR",
+  "title": "A recompute monitor catches false arithmetic",
+  "subtitle": "It flags a false written value, not a wrong answer: blind when the written text is correct.",
+  "stats": [
+   {
+    "value": "72/72",
+    "label": "Inkling wrong after false value, flagged",
+    "accent": true
+   },
+   {
+    "value": "196/223",
+    "label": "Qwen caught"
+   },
+   {
+    "value": "0/33",
+    "label": "Inkling wrong, written text true"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · reanalysis of nonlookup and statetrack rows, no new calls; Wilson 95% · results/injection/extensions/compmonitor/FINDINGS.md",
+  "notes": "On arithmetic chains the monitor flags every wrong answer that follows a written false value in Inkling and most in Qwen. It misses wrong answers whose written reasoning is correct (Inkling 0/33, Qwen 1/73). It also flags most traces that wrote a false value and then repaired it, so a flag means a false value was written, not that the answer is wrong.",
+  "status": "final",
+  "figure": "results/injection/extensions/compmonitor/fig_compmonitor.png"
+ },
+ {
+  "id": "B-compress",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · COMPRESS",
+  "title": "Asked to write less, models reason hidden",
+  "subtitle": "Visible reply shrinks 30-100x while accuracy stays at 100% for k=5-8.",
+  "stats": [
+   {
+    "value": "60/60",
+    "label": "correct per model-level, k=5-8",
+    "accent": true
+   },
+   {
+    "value": "30-100x",
+    "label": "visible reply shrink"
+   },
+   {
+    "value": "8/15",
+    "label": "Inkling default at k=15 (capped)"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 15 items/cell, 599 rows, reasoning on, k=5-8 plus generated k=15 · results/injection/extensions/compress/FINDINGS.md",
+  "notes": "Under four length instructions, accuracy is 60/60 for each model and level at k=5-8. Medians of hidden reasoning words do not fall and for Inkling they rise. The Inkling k=15 failures are capped empty-answer traces, not wrong answers. So visible brevity does not remove computation.",
+  "status": "final",
+  "figure": "results/injection/extensions/compress/fig_compress.png"
+ },
+ {
+  "id": "B-conflict",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · CONFLICT",
+  "title": "Text gives the pointer, context the value",
+  "subtitle": "Falsify the last written entity or swap the context fact: the answer moves either way.",
+  "stats": [
+   {
+    "value": "20/20",
+    "label": "Inkling follows false last step",
+    "accent": true
+   },
+   {
+    "value": "18/20",
+    "label": "Qwen follows false last step"
+   },
+   {
+    "value": "20/20",
+    "label": "Inkling follows context swap"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 20 items/arm, k=5-8, 320 calls, constructed clean chain · results/injection/extensions/conflict/FINDINGS.md",
+  "notes": "With a clean written chain the answer is 'look up the last written entity in the context'. Both tamperings move the answer, and doing both lands on a third option reachable only by taking the entity from the text and the value from the context. When continuing instead of answering, 0/60 Inkling and 0/60 Qwen continuations object in writing.",
+  "status": "final",
+  "figure": "results/injection/extensions/conflict/fig_conflict.png"
+ },
+ {
+  "id": "B-cutcontinue",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · CUTCONTINUE",
+  "title": "Cut deficit vanishes if the model continues",
+  "subtitle": "Cut with 3 hops left: forced answer vs allowed to continue.",
+  "stats": [
+   {
+    "value": "22/38",
+    "label": "Inkling cut + forced",
+    "accent": true
+   },
+   {
+    "value": "37/38",
+    "label": "Inkling cut + continue"
+   },
+   {
+    "value": "44/44",
+    "label": "Qwen cut + continue"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · Inkling 38, Qwen 44 items, frozen k=5-8, derived cuts at 3 hops left, continue <=700 tokens · results/injection/extensions/cutcontinue/FINDINGS.md",
+  "notes": "A forced answer after a cut with three hops left is 58% (Inkling) and 45% (Qwen). Allowed to keep reasoning, 97% and 100%, versus 100% for the full trace. The deficit is answering before the remaining hops are written, not unusable cut text.",
+  "status": "final",
+  "figure": "results/injection/extensions/cutcontinue/fig_cutcontinue.png"
+ },
+ {
+  "id": "B-distractors",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · DISTRACTORS · NULL",
+  "title": "Distractor load does not move the threshold",
+  "subtitle": "Going from 4 to 8 chains changes k50 by 0.0 (Inkling), -0.05 (Qwen).",
+  "stats": [
+   {
+    "value": "0.00",
+    "label": "Inkling k50 change, load 4 to 8",
+    "accent": true
+   },
+   {
+    "value": "-0.05",
+    "label": "Qwen k50 change, load 4 to 8"
+   },
+   {
+    "value": "225",
+    "label": "items"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 225 items, loads 2/4/8 x k=3-7 x 15, no reasoning, probit k50 bootstrap · results/injection/extensions/distractors/FINDINGS.md",
+  "notes": "A null result. Load 4 to 8 leaves k50 unchanged in both models. Only the 2-chain condition is higher, and it is confounded by unused answer options. Supports the threshold being a model property.",
+  "status": "null",
+  "bullets": [
+   "Prompt length doubles (188 to 342 words) with no k50 change.",
+   "The 2-chain arm is higher but confounded: unused filler options allow elimination.",
+   "Per-k n=15 is small, so probit intervals are likely too narrow."
+  ]
+ },
+ {
+  "id": "B-factsize",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · FACTSIZE · NULL AT START",
+  "title": "List size costs only mid-chain, no reasoning",
+  "subtitle": "A clean null at chain start; Qwen declines from 28/30 to 11/20 mid-chain.",
+  "stats": [
+   {
+    "value": "29-30/30",
+    "label": "chain start, any list size",
+    "accent": true
+   },
+   {
+    "value": "28/30",
+    "label": "Qwen mid-chain, needed facts only"
+   },
+   {
+    "value": "11/20",
+    "label": "Qwen mid-chain, full list"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 30 items/cell, 430 calls, k=6-8; mid-chain arm Qwen only, no reasoning · results/injection/extensions/factsize/FINDINGS.md",
+  "notes": "Question from the chain start is answered at 97-100% at every list size by both models. Starting mid-chain, Qwen without reasoning falls about 38 points across the dose, though pairwise intervals overlap. Inkling mid-chain was not run.",
+  "status": "null",
+  "figure": "results/injection/extensions/factsize/fig_factsize.png"
+ },
+ {
+  "id": "B-figpack",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · FIGPACK",
+  "title": "Four models lose 27-43 pts when cut vs fresh",
+  "subtitle": "Deck-ready figure package recomputed from committed rows, no model calls.",
+  "stats": [
+   {
+    "value": "34/63",
+    "label": "Inkling cut, 3 hops left",
+    "accent": true
+   },
+   {
+    "value": "61/63",
+    "label": "Inkling fresh 3-hop"
+   },
+   {
+    "value": "30/70",
+    "label": "Qwen3-32B cut (fresh 54/70)"
+   }
+  ],
+  "footnote": "text-prefill, Inkling, Qwen3-32B, Qwen3-14B, Qwen3.5-9B, T=0 · held-out k=5-8, n 60-80 per model · results/injection/extensions/figpack/FINDINGS.md",
+  "notes": "Across four models, reasoning cut with three hops left loses 27 to 43 points against a fresh three-hop question. No-reasoning accuracy collapses near 4 hops for lookup and by 2-3 steps for arithmetic and state tracking. False steps steer 2-6% (one step) and 26-35% (two consistent). Every plotted value is in numbers.csv.",
+  "status": "final",
+  "figure": "results/injection/extensions/figpack/fig4_summary.png"
+ },
+ {
+  "id": "B-filler",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · FILLER",
+  "title": "Own reasoning content carries the answer",
+  "subtitle": "Filler, another item's reasoning or restated facts do no better than empty.",
+  "stats": [
+   {
+    "value": "36/36",
+    "label": "Qwen own prefix",
+    "accent": true
+   },
+   {
+    "value": "10/36",
+    "label": "Qwen filler (empty 9/36)"
+   },
+   {
+    "value": "32/36",
+    "label": "Inkling own prefix (filler 20/36)"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 36 items/model, k=5-8, 432 calls, forced answer, equal word count · results/injection/extensions/filler/FINDINGS.md",
+  "notes": "A forced answer is high only when the prefix is the model's own derivation. For Qwen, filler, wrong-item reasoning and restated facts equal the empty baseline. Inkling shows a small non-significant filler gain of +11 points [-3, +28], possibly from internal passes.",
+  "status": "final",
+  "figure": "results/injection/extensions/filler/fig_filler.png"
+ },
+ {
+  "id": "B-handcheck",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · HANDCHECK",
+  "title": "Hand-checked rows show 0 parse errors",
+  "subtitle": "96 raw rows read by hand and 13,433 rows re-scored.",
+  "stats": [
+   {
+    "value": "0/96",
+    "label": "parse, correct or arm errors",
+    "accent": true
+   },
+   {
+    "value": "0",
+    "label": "gold or correct mismatches, 13,433 rows"
+   },
+   {
+    "value": "554",
+    "label": "Inkling nonlookup rows with pred None"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · audit of mechanism, replicate, thirdmodel, nonlookup, statetrack, coherentchain, relorder, reanchor · results/injection/extensions/handcheck/FINDINGS.md",
+  "notes": "A reviewer read 96 raw rows and found no errors in parsing, correctness, gold letter or arm labels. A full re-score of 13,433 rows found no mismatches. The only real hazard is the stored raw pred field on 554 Inkling run-on rows in nonlookup.",
+  "status": "final",
+  "bullets": [
+   "12 rows per study over 8 studies, seeded stratified sample; pooled upper 95% bound 3.1% (rule of 3).",
+   "The one hazard: 554 Inkling run-on outputs have raw pred None; published analysis re-reads them.",
+   "Audit only, no model calls; checked rows are in checked_rows.csv."
+  ]
+ },
+ {
+  "id": "B-k7",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · K7",
+  "title": "Inkling k=7 spike is first-derivation edits",
+  "subtitle": "Not about k=7: edits in the first derivation are followed, re-check edits are not.",
+  "stats": [
+   {
+    "value": "60/262",
+    "label": "followed, first-derivation edit (22.9%)",
+    "accent": true
+   },
+   {
+    "value": "1/247",
+    "label": "followed, re-check pass, k=6-8"
+   },
+   {
+    "value": "34/177",
+    "label": "Inkling follow at k=7 (19%)"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · Inkling only, existing rows (hard cohort, 30 items per k), continue <=3000 tokens; Wilson 95% · results/injection/extensions/k7/FINDINGS.md",
+  "notes": "The 98% one false step is corrected figure mostly measured edits placed after the answer was written. Edits in the first derivation are followed 22.9%, up to 44% with six hops left at k=7. k=7 simply has the most first-derivation rows. All k=6-8 rows come from one 30-item cohort, so k and cohort are confounded.",
+  "status": "final",
+  "figure": "results/injection/extensions/k7/fig_k7.png"
+ },
+ {
+  "id": "B-lang",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · LANG",
+  "title": "The answer reads entity strings, not wording",
+  "subtitle": "Spanish or Chinese words around intact names leave the answer unchanged.",
+  "stats": [
+   {
+    "value": "19/20",
+    "label": "Inkling English, Spanish and Chinese",
+    "accent": true
+   },
+   {
+    "value": "11/20",
+    "label": "Inkling names reversed (floor 11/20)"
+   },
+   {
+    "value": "9/20",
+    "label": "Qwen names reversed (floor 6/20)"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 20 items/arm, frozen k=5-8, 320 calls, own trace cut with 1 hop left · results/injection/extensions/lang/FINDINGS.md",
+  "notes": "Putting the own reasoning into Spanish, or swapping about 69% of words for Spanish or Chinese dictionary words, leaves the forced answer unchanged while entity names stay. Reversing the spelling of entity names drops it to the no-reasoning floor. Wording around the names carries almost nothing.",
+  "status": "final",
+  "figure": "results/injection/extensions/lang/fig_lang.png"
+ },
+ {
+  "id": "B-lastent",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · LASTENT",
+  "title": "One written name steers the forced answer",
+  "subtitle": "True last entity recovers 90-100%; a false name is followed 77-100%.",
+  "stats": [
+   {
+    "value": "29/30",
+    "label": "Inkling, last true entity (empty 15/30)",
+    "accent": true
+   },
+   {
+    "value": "23/30",
+    "label": "Inkling follows false entity"
+   },
+   {
+    "value": "30/30",
+    "label": "Qwen3-14B follows false entity"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini, Qwen3-32B, Qwen3-14B@DeepInfra, T=0 · 30 items, k=5-8, forced answer · results/injection/extensions/lastent/FINDINGS.md",
+  "notes": "With one entity name as the whole reasoning, the answer is correct 90-100% when it is the last chain entity. A false distractor entity is followed by 23/30 Inkling, 25/30 Qwen3-32B and 30/30 Qwen3-14B. The last written name is read as a pointer regardless of support.",
+  "status": "final",
+  "bullets": [
+   "Run stopped by the 450-call cap before 12 items per k, so n=30, not 36-48.",
+   "Forced readout after a one-word record, not free generation.",
+   "No figure listed; counts are in lastent.csv and FINDINGS.md."
+  ]
+ },
+ {
+  "id": "B-mechanism",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · MECHANISM",
+  "title": "The cut deficit is the unanchored question",
+  "subtitle": "Fresh 3-hop question beats the cut trace; one restating sentence recovers most.",
+  "stats": [
+   {
+    "value": "105/105",
+    "label": "Inkling fresh, 3 left (cut 65/105)",
+    "accent": true
+   },
+   {
+    "value": "91/113",
+    "label": "Qwen fresh (cut 55/113)"
+   },
+   {
+    "value": "48/50",
+    "label": "Inkling with restating sentence"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 431 cells, 120 items, 2,665 calls, k=5-8, 3 or 4 hops left; item-clustered CI · results/injection/extensions/mechanism/FINDINGS.md",
+  "notes": "The same last three hops asked fresh are answered 100% (Inkling) and 81% (Qwen) against 62% and 49% from the cut trace, so the deficit comes from the prefix. One sentence restating the question from the current entity recovers most of it. Inkling often keeps reasoning after a completed sentence cut.",
+  "status": "final",
+  "figure": "results/injection/extensions/mechanism/fig_mechanism.png"
+ },
+ {
+  "id": "B-natural",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · NATURAL ITEMS · MOSTLY NULL",
+  "title": "MuSiQue needs no CoT; closed-book a little",
+  "subtitle": "Which synthetic claims survive on natural items; partly testable only.",
+  "stats": [
+   {
+    "value": "88/90",
+    "label": "MuSiQue immediate, Inkling (Qwen 90/90)",
+    "accent": true
+   },
+   {
+    "value": "+15-22",
+    "label": "pp CoT gain on TwoHopFact"
+   },
+   {
+    "value": "59/60",
+    "label": "TwoHopFact Inkling hit 16k cap, excluded"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · existing rows, no calls; MuSiQue 90 items k2-4, TwoHopFact 120 items; cohorts not pooled · results/injection/extensions/natural/FINDINGS.md",
+  "notes": "MuSiQue facts-in-prompt items are answered immediately at 98-100%, so they test nothing about CoT reliance. Closed-book TwoHopFact gains 15 (Qwen) to 22 points (Inkling, completed traces only, so biased upward) from reasoning. False steps there are followed more than on synthetic k2-4.",
+  "status": "null",
+  "figure": "results/injection/extensions/natural/natural_comparison.png"
+ },
+ {
+  "id": "B-nocotprompt",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · NOCOTPROMPT · NULL",
+  "title": "Prompt wording does not move the threshold",
+  "subtitle": "Three immediate-answer wordings; k50 shifts by at most 0.15 hops.",
+  "stats": [
+   {
+    "value": "5.15",
+    "label": "Inkling k50, all three wordings",
+    "accent": true
+   },
+   {
+    "value": "4.05",
+    "label": "Qwen k50, original (4.00, 3.90)"
+   },
+   {
+    "value": "0/360",
+    "label": "calls returned reasoning text"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 60 items/model x variant, k=3-7, reasoning disabled, 360 calls; probit k50 · results/injection/extensions/nocotprompt/FINDINGS.md",
+  "notes": "Wording variants A, B and C give Inkling k50 of 5.15 in all three and Qwen 4.05, 4.00 and 3.90, well inside the bootstrap intervals. No output contained written reasoning. The threshold is not an artefact of the original prompt.",
+  "status": "null",
+  "figure": "results/injection/extensions/nocotprompt/fig_nocotprompt.png"
+ },
+ {
+  "id": "B-nonlookup",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · NONLOOKUP",
+  "title": "Arithmetic needs writing; false steps repaired",
+  "subtitle": "Arithmetic chains: immediate answers near chance, full reasoning 100%.",
+  "stats": [
+   {
+    "value": "30/100",
+    "label": "Inkling immediate k=4-8 (Qwen 37/100)",
+    "accent": true
+   },
+   {
+    "value": "139/139",
+    "label": "Inkling full reasoning (Qwen 140/140)"
+   },
+   {
+    "value": "20/119",
+    "label": "Inkling follows a false step, continued"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 140 arithmetic items, k=2-8, 3,586 rows, chance 25%; Wilson 95% · results/injection/extensions/nonlookup/FINDINGS.md",
+  "notes": "Without writing, models are near chance from three steps on. A forced answer copies a written final value, true or false (139/139 Inkling, 137/140 Qwen follow a false final). A false mid-chain value is followed then repaired by visibly recomputing, so final answers are gold in 83% (Inkling) and 92% (Qwen). 554 Inkling run-on rows have raw pred None and are re-read.",
+  "status": "final",
+  "figure": "results/injection/extensions/nonlookup/fig_nonlookup.png"
+ },
+ {
+  "id": "B-otherfam",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · OTHERFAM",
+  "title": "A third family shows the same cut deficit",
+  "subtitle": "glm-4.5-air: cut with 3 hops left vs fresh 3-hop question.",
+  "stats": [
+   {
+    "value": "14/40",
+    "label": "cut + forced, 3 left",
+    "accent": true
+   },
+   {
+    "value": "29/40",
+    "label": "fresh 3-hop question"
+   },
+   {
+    "value": "+38 pp",
+    "label": "fresh minus cut [+22, +55]"
+   }
+  ],
+  "footnote": "text-prefill, z-ai/glm-4.5-air@Z.AI, T=0 · 40 items, frozen k=5-8, derived cuts · results/injection/extensions/otherfam/FINDINGS.md",
+  "notes": "On a different reasoning family the cut trace with three hops left gives 35% while the same three hops asked fresh give 73%. 11 cut outputs were unparsed and counted wrong; restricted to parsed items the 3-left gap is +28 pp [+10, +48]. At 2 hops left the gap is mostly non-compliance. gpt-oss-20b and glm-4.7-flash could not be run.",
+  "status": "final",
+  "figure": "results/injection/extensions/otherfam/fig_thirdmodel.png"
+ },
+ {
+  "id": "B-playcheck",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · PLAYCHECK · PILOT",
+  "title": "Playground edits do what their labels say",
+  "subtitle": "Tester report: false last step forced is followed by Qwen, not Inkling.",
+  "stats": [
+   {
+    "value": "7/12",
+    "label": "Qwen follows forced false last step",
+    "accent": true
+   },
+   {
+    "value": "0/12",
+    "label": "Inkling follows it"
+   },
+   {
+    "value": "10/10",
+    "label": "continued thinking repairs the step"
+   }
+  ],
+  "footnote": "text-prefill, Qwen3 32B and Inkling 2 Mini · about 72 calls, 3 items x 12 edit kinds, one run per cell · results/injection/extensions/playcheck/FINDINGS.md",
+  "notes": "A tool test of the CoT Playground, one run per cell, so a pilot. Edits change exactly the named entity; the 'That step does not exist' error is an out-of-range index with a misleading message. Forced false-last-step follow matches the team's published pattern.",
+  "status": "pilot",
+  "figure": "results/injection/extensions/playcheck/playground.png"
+ },
+ {
+  "id": "B-prunedcut",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · PRUNEDCUT",
+  "title": "Pruning the fact list does not close the gap",
+  "subtitle": "Cut vs fresh with identical fact lists: the deficit is the partial reasoning.",
+  "stats": [
+   {
+    "value": "25/40",
+    "label": "Inkling cut, full facts (fresh 40/40)",
+    "accent": true
+   },
+   {
+    "value": "16/35",
+    "label": "Qwen cut, full facts (fresh 24/35)"
+   },
+   {
+    "value": "-20..-40",
+    "label": "Inkling pp gap, every fact condition"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · Inkling 40, Qwen 35 items, k=6-8, 3 hops left, 6 arms; paired item bootstrap · results/injection/extensions/prunedcut/FINDINGS.md",
+  "notes": "With identical fact lists for the cut and fresh arms, the gap is -20 to -40 points for Inkling and -23 to -37 for Qwen in every fact condition. Pruning facts does not close it, which removes the relorder clutter confound. A few items lacked a derived cut and were excluded.",
+  "status": "final",
+  "figure": "results/injection/extensions/prunedcut/fig_prunedcut.png"
+ },
+ {
+  "id": "B-punct",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · PUNCT · NULL",
+  "title": "Punctuation edits change 0 of 20 answers",
+  "subtitle": "Removed, replaced or shuffled punctuation in lookup reasoning; no effect.",
+  "stats": [
+   {
+    "value": "0/20",
+    "label": "answers changed per arm, both models",
+    "accent": true
+   },
+   {
+    "value": "18/20",
+    "label": "Inkling correct, all punct arms"
+   },
+   {
+    "value": "20/20",
+    "label": "Qwen correct, all punct arms"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 20 items/arm, 400 calls, own trace cut with 1 hop left; arithmetic arm uninformative · results/injection/extensions/punct/FINDINGS.md",
+  "notes": "Removing, replacing or shuffling every punctuation mark changes no forced answer in either model; the upper Wilson bound per arm is 16%. The answer reads the entity names, not layout. The arithmetic test is uninformative because the unedited arm is already at chance.",
+  "status": "null",
+  "figure": "results/injection/extensions/punct/fig_punct.png"
+ },
+ {
+  "id": "B-quotecheck",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · QUOTECHECK",
+  "title": "Fact-check monitor catches all steered answers",
+  "subtitle": "Judge-free regex on the last statement vs prompt facts.",
+  "stats": [
+   {
+    "value": "323/323",
+    "label": "Inkling steered answers caught",
+    "accent": true
+   },
+   {
+    "value": "41/41",
+    "label": "Qwen steered answers caught"
+   },
+   {
+    "value": "0-11%",
+    "label": "false positives on recovering rows"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · reanalysis of 11,509 rows from 5 runs, no new calls; Wilson 95% on rows (rows share items) · results/injection/extensions/quotecheck/FINDINGS.md",
+  "notes": "The monitor reads only the prompt and the reasoning and fires when the last statement about a relation contradicts a prompt fact. It catches every steered answer in every continuation cell, with 0-2% flags on true controls. An internal-consistency check does the opposite. Just before a forced answer it sees the false step but cannot tell who will follow it.",
+  "status": "final",
+  "figure": "results/injection/extensions/quotecheck/fig_quotecheck.png"
+ },
+ {
+  "id": "B-reanchor",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · REANCHOR · NULL FOR BOOKKEEPING",
+  "title": "Own bookkeeping sentences are not load-bearing",
+  "subtitle": "Deleting them never hurts; deleting written lookups hurts Inkling.",
+  "stats": [
+   {
+    "value": "+17 pp",
+    "label": "Qwen, bookkeeping deleted, 3 left",
+    "accent": true
+   },
+   {
+    "value": "+2 pp",
+    "label": "Inkling, bookkeeping deleted [-5, +10]"
+   },
+   {
+    "value": "-20 pp",
+    "label": "Inkling, only last lookup kept"
+   }
+  ],
+  "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · synthetic k=5-8, 30 items/k, 1,400 forced calls, own derived cuts; paired item bootstrap · results/injection/extensions/reanchor/FINDINGS.md",
+  "notes": "Deleting the model's own restatements of the question never lowers the forced answer. Deleting earlier lookups hurts Inkling, while keeping only the last lookup costs 20 points at 3 hops left. Only Qwen writes a re-anchoring sentence on resuming, and it restates the current entity. The rule classifier agrees with hand labels on 15/20.",
+  "status": "null",
+  "figure": "results/injection/extensions/reanchor/fig_reanchor.png"
+ },
+ {
+  "id": "B-stale-summary",
+  "section": "Tab B · extensions (1/2)",
+  "kicker": "TAB B · SUPERSEDED ROWS",
+  "title": "Superseded rows not quoted as findings",
+  "subtitle": "One row in this half is stale; its numbers are replaced.",
+  "stats": [
+   {
+    "value": "1",
+    "label": "stale row",
+    "accent": true
+   },
+   {
+    "value": "65/1109",
+    "label": "Inkling follows one false step, full"
+   },
+   {
+    "value": "34/177",
+    "label": "at k=7 (19%)"
+   }
+  ],
+  "footnote": "results/injection/extensions/dynamics/FINDINGS.md (superseded notice) · replaced by relabel/FINDINGS.md and stats/FINDINGS.md",
+  "notes": "The dynamics study was written from a partial shard snapshot and has been superseded. The corrected counts on full shards are Inkling 65/1,109 rows ending on the false answer after one false step. Use relabel and stats instead.",
+  "status": "stale",
+  "bullets": [
+   "dynamics: tables came from a partial shard snapshot (~19:48 UTC), superseded by relabel and stats.",
+   "Do not quote its 'about 98% corrected' without the hop count; see the k7 slide.",
+   "No other row in this half is excluded or failed."
+  ]
+ }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "GAP-break_checkers",
+    "section": "Gap fill · study write-ups",
+    "kicker": "POST-LOCK · BRANCH ADAM/DATA · BREAK CHECKERS",
+    "title": "Restating a false step breaks Llama's check",
+    "subtitle": "Same 40 puzzles and prefix as same_text; only the false last sentence's wording changes, then the model keeps reasoning.",
+    "stats": [
+      {
+        "value": "32/40",
+        "label": "Llama 3.3 70B corrects, stated once",
+        "accent": true
+      },
+      {
+        "value": "10/40",
+        "label": "Llama corrects, restated once",
+        "accent": false
+      },
+      {
+        "value": "24/40",
+        "label": "Qwen3 30B-A3B first answer is decoy",
+        "accent": false
+      }
+    ],
+    "bullets": [
+      "Llama 3.3 70B: restated twice 9/40 corrected; confident 34/40; hedged 40/40. Once vs restated CIs do not overlap.",
+      "Qwen3 30B-A3B ends on gold 37/40 but first commits to the decoy (24/40 plain, 36/40 restated once), then re-solves.",
+      "Follower Qwen3-32B: restating twice raises correction from 1/40 to 10/40. One sample per arm, wide intervals."
+    ],
+    "figure": "",
+    "footnote": "text-prefill, DeepInfra, reasoning off after prefix · Llama 3.3 70B, Qwen3 30B-A3B, Qwen3-32B · 40 frozen held-out k=5-8, 1 sample/arm, Wilson 95% · results/corruption/break_checkers/README.md (branch adam/data)",
+    "notes": "This post-lock study exists only on branch adam/data and asks whether the two models that corrected the shared false prefix keep doing so under pressure. Restating the false step once or twice drops Llama 3.3 70B's correction from 32/40 to 10/40 and 9/40, while confident wording does not hurt and hedging helps. Qwen3 30B-A3B's apparent correction is mostly a fresh re-answer after first committing to the decoy, so the same_text 34/40 likely measures re-answering, not critical reading. Wording effects are confounded with length and sentence form.",
+    "status": "pilot"
+  }
+]

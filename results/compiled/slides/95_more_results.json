@@ -1,0 +1,742 @@
+{
+ "section": "More results and methods not shown above",
+ "order": 95,
+ "owner": "tab e4 (Francesco)",
+ "source": "results/deck/specs/ via src/eval/deck_to_library.py",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "SECTION",
+   "title": "More results and methods not shown above",
+   "lede": "26 slides."
+  },
+  {
+   "type": "stats",
+   "kicker": "ADAM · REPAIR AUDIT · 3,619 ROWS",
+   "title": "Repair is written out, and mostly on own text",
+   "lede": "No hidden recovery after one false step; on a neutral text 7 of 9 models do not repair at all.",
+   "stats": [
+    {
+     "big": "0",
+     "accent": true,
+     "label": "",
+     "sub": "hidden recoveries in 3,619 rows"
+    },
+    {
+     "big": "94.1%",
+     "accent": false,
+     "label": "EXPLICIT WRITTEN CORRECTIONS"
+    },
+    {
+     "big": "3/40",
+     "accent": false,
+     "label": "",
+     "sub": "Inkling corrects neutral text (own: 37)"
+    }
+   ],
+   "bullets": [
+    "One false step, continued: 3,406 explicit corrections, 205 followed, 1 other, 4 no answer (3,619 rows).",
+    "The 3 rows labelled silent follow the false chain in text and write the gold letter by a slip.",
+    "Same neutral text: only Qwen3-30B-A3B (34/40) and Llama 3.3 70B (31/40) correct the step; 7 of 9 do not."
+   ],
+   "footer": "text route, continue after 1 false step · Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra; 9 readers on same text · 3,619 rows, 4 cohorts; 40/model · results/corruption/repeated/, same_text/",
+   "notes": "Adam rebuilt every single-false-step continuation. Every repair is written on the page: there is no row where the model recovers silently. But repair depends on the text being continued: Inkling corrects a false last step 37/40 times in its own reasoning and 3/40 on a neutral fact-wording text. A monitor can rely on repairs being visible, not on repairs happening.",
+   "status": "backup",
+   "id": "KEY-03"
+  },
+  {
+   "type": "figure",
+   "kicker": "UI TAB · MUSIQUE · NEGATIVE CONTROL",
+   "title": "On MuSiQue, Inkling's own CoT hurts at k=4",
+   "lede": "Natural 2–4 hop questions need no CoT, so false steps never steer, and Inkling's long reasoning costs accuracy.",
+   "stats": [
+    {
+     "big": "19/30",
+     "accent": true,
+     "label": "INKLING WITH FULL COT, K=4"
+    },
+    {
+     "big": "28/30",
+     "accent": false,
+     "label": "INKLING WITH NO COT, K=4"
+    },
+    {
+     "big": "88/90",
+     "accent": false,
+     "label": "INKLING NO-COT ACCURACY, K=2–4"
+    }
+   ],
+   "bullets": [],
+   "footer": "text route · Inkling 2 Mini@PrimeIntellect (3 passes), Qwen3-32B@DeepInfra · MuSiQue k=2–4, 30 items per k · results/injection/text_route/musique/analysis/summary.txt",
+   "notes": "This is the scope limit: the last-step mechanism appears where the task needs written reasoning. MuSiQue items at k=2–4 are answered without CoT (Inkling 88/90, Qwen 90/90), and false steps never steer the answer. MuSiQue has no foil option, so 'foil 0%' holds by construction. No natural item reaches k≥5.",
+   "status": "null",
+   "id": "KEY-19",
+   "figure": "results/injection/text_route/musique/analysis/fig_ablation.png"
+  },
+  {
+   "type": "stats",
+   "kicker": "METHODS · THE TASK",
+   "title": "Multi-hop lookup puzzles with four options",
+   "lede": "The facts are in the prompt; the model follows k links to one of four lettered options.",
+   "stats": [
+    {
+     "big": "25%",
+     "accent": true,
+     "label": "GUESSING RATE (4 OPTIONS)"
+    },
+    {
+     "big": "k",
+     "accent": false,
+     "label": "HOPS FROM QUESTION TO ANSWER"
+    },
+    {
+     "big": "d = k-hop",
+     "accent": false,
+     "label": "",
+     "sub": "distance from the end of the chain"
+    }
+   ],
+   "bullets": [
+    "d = 1 is the last intermediate step before the answer; d >= 2 are earlier steps",
+    "A false step plants a wrong entity; the foil is the wrong option it leads to",
+    "No natural item reaches k >= 5, so the mechanism is shown for in-context lookup"
+   ],
+   "footer": "task · all models · chance 25% · results/final/SUMMARY.md glossary; results/final/04_methods_and_reproducibility.md",
+   "notes": "Every puzzle is a chain of lookups such as A's manager is B. The answer is one of four options, so guessing scores 25%. We edit the model's written reasoning and watch whether the letter changes. d counts how far an edited step sits from the end.",
+   "status": "backup",
+   "id": "M-task"
+  },
+  {
+   "type": "stats",
+   "kicker": "METHODS · MEASURES",
+   "title": "Forced readout, pre-answer cut, leak filter",
+   "lede": "We stop the reasoning and force one letter, then check the cut did not already contain the answer.",
+   "stats": [
+    {
+     "big": "A-D",
+     "accent": true,
+     "label": "FORCED READOUT LETTER"
+    },
+    {
+     "big": "clean",
+     "accent": false,
+     "label": "",
+     "sub": "cut text does not name the answer"
+    },
+    {
+     "big": "1/3/5",
+     "accent": false,
+     "label": "",
+     "sub": "Inkling loop passes (3 = normal)"
+    }
+   ],
+   "bullets": [
+    "Pre-answer cut: reasoning cut just before it first states the final answer, so it cannot be copied",
+    "Clean (leak filter): keep only rows whose cut text does not already name the answer",
+    "Loop passes: 1 and 5 are off-distribution for Inkling; follow rate = answer became the foil"
+   ],
+   "footer": "forced readout · Inkling 2 Mini, Qwen3 family · results/final/SUMMARY.md glossary; results/final/CORRECTIONS.md #2",
+   "notes": "Forced readout makes the model output one letter immediately. The pre-answer cut and the clean filter guard against the answer being sitting in the text. Cite one filter per sentence: 86% and 28% leak-clean, or 82% and 25% unfiltered.",
+   "status": "backup",
+   "id": "M-measures"
+  },
+  {
+   "type": "stats",
+   "kicker": "METHODS · MODELS AND PROVIDERS",
+   "title": "Which model ran where",
+   "lede": "Providers are pinned on the text route; some are not recorded for older shards.",
+   "stats": [
+    {
+     "big": "3 pass",
+     "accent": true,
+     "label": "INKLING ON PRIMEINTELLECT"
+    },
+    {
+     "big": "DeepInfra",
+     "accent": false,
+     "label": "QWEN3-32B PROVIDER"
+    },
+    {
+     "big": "B200",
+     "accent": false,
+     "label": "INKLING EXACT LOOPS (MODAL)"
+    }
+   ],
+   "bullets": [
+    "Inkling 2 Mini (thinkingmachines) at 3 passes; Qwen3 1.7B-32B, 30B-A3B, Qwen3.5-9B; some Phi-4, GLM, Llama 3.3 70B",
+    "Exact: Qwen3-1.7B (H100) and Inkling varloop checkpoint rev 422ff4f8 (B200, native tokens)",
+    "Prefill honored only on some providers: PrimeIntellect and DeepInfra pass; gpt-oss gets no prefill (400)"
+   ],
+   "footer": "OpenRouter text route; Modal exact route · results/injection/leaderboard/model_probe.csv · results/final/04_methods_and_reproducibility.md 2.1-2.3",
+   "notes": "On the text route the provider is pinned with fallbacks off, since several providers restart instead of continuing a prefill. Inkling mini uses PrimeIntellect; Qwen3-32B uses DeepInfra. Gaps in this record are on the provenance slide.",
+   "status": "backup",
+   "id": "M-models"
+  },
+  {
+   "type": "stats",
+   "kicker": "METHODS · COHORTS",
+   "title": "Cohorts of 80, 200 and 350 rows, not pooled",
+   "lede": "Different cohorts have different k ranges.",
+   "stats": [
+    {
+     "big": "80",
+     "accent": true,
+     "label": "",
+     "sub": "frozen held-out k=5-8 (20 per k)"
+    },
+    {
+     "big": "200",
+     "accent": false,
+     "label": "K=5-8, 50 PER K (E4 COHORT)"
+    },
+    {
+     "big": "350",
+     "accent": false,
+     "label": "HEADLINE D=1 ROWS, QWEN3-32B"
+    }
+   ],
+   "bullets": [
+    "Exact Qwen3-1.7B: 30 items (k=1-5), 22 usable pairs. Inkling loops: 80 (k=5-8) plus 40 (k=1-4)",
+    "Headline 350 rows = k=1-5 (269/350 Qwen d=1 rows) plus k=6-8; Inkling has 331 rows after parse exclusion",
+    "Small cells: 2x2 test 20 items per cell, cross-model transfer pilot 12 items"
+   ],
+   "footer": "text route unless stated · cohorts 80/200/350, exact 22-30 · results/final/04_methods_and_reproducibility.md cohort table; results/final/CORRECTIONS.md #10",
+   "notes": "Always say which cohort a number comes from. The headline pool is not k=5-8 only, which was a correction. Cohort sizes and k ranges are in the methods file.",
+   "status": "backup",
+   "id": "M-cohorts"
+  },
+  {
+   "type": "stats",
+   "kicker": "CORRECTIONS · SAY THIS, NOT THAT (1/2)",
+   "title": "Headline numbers: say the corrected value",
+   "lede": "Corrected value from CORRECTIONS.md is the one to quote.",
+   "stats": [
+    {
+     "big": "1.8%",
+     "accent": true,
+     "label": "QWEN3-32B SINGLE FALSE STEP"
+    },
+    {
+     "big": "5.9%",
+     "accent": false,
+     "label": "INKLING SINGLE FALSE STEP"
+    },
+    {
+     "big": "20/1,120",
+     "accent": false,
+     "label": "QWEN3-32B, GROWN SHARDS"
+    }
+   ],
+   "bullets": [
+    "Not 15/888; one filter per sentence: 86% / 28% leak-clean, or 82% / 25% unfiltered (#1, #2)",
+    "Last-25% cut stays above the no-CoT floor: Inkling +12 pp, Qwen3-32B +16 pp; floor at 50% / 100% cut (#3)",
+    "Inkling follow rate by depth: 14% at k=2-4, 84% clean at k=6-8, not 25-28% pooled (#4)"
+   ],
+   "footer": "text route · Qwen3-32B, Inkling · results/final/CORRECTIONS.md #1-#4; results/final/SUMMARY.md",
+   "notes": "Say single false step 1.8% for Qwen3-32B and 5.9% for Inkling, with one filter per sentence. Do not say the last 25% cut reaches the floor. Do not quote one pooled Inkling follow rate; give depth.",
+   "status": "backup",
+   "id": "C-say"
+  },
+  {
+   "type": "stats",
+   "kicker": "CORRECTIONS · PROVENANCE GAPS (#21)",
+   "title": "Some model and provider records are incomplete",
+   "lede": "Counts recount from rows, but these provenance items are unresolved.",
+   "stats": [
+    {
+     "big": "2",
+     "accent": true,
+     "label": "QWEN3-1.7B REVISIONS IN REPO"
+    },
+    {
+     "big": "2",
+     "accent": false,
+     "label": "LLAMA 3.3 70B PROVIDERS"
+    },
+    {
+     "big": "0",
+     "accent": false,
+     "label": "",
+     "sub": "providers recorded: gpt-oss, R1"
+    }
+   ],
+   "bullets": [
+    "Qwen3-1.7B revision: c1899de2 in shared_qwen_pilot.py, 70d244cc in results; which one ran is unknown",
+    "Llama 3.3 70B: DeepInfra (Adam) vs Groq (tab B), two separate runs, not merged",
+    "Inkling 3 passes on OpenRouter not verified; gpt-oss and deepseek-r1 providers absent from shards"
+   ],
+   "footer": "provenance · Qwen3-1.7B, Llama 3.3 70B, gpt-oss, deepseek-r1 · results/final/CORRECTIONS.md #21; results/final/04_methods_and_reproducibility.md",
+   "notes": "State these as caveats when a number depends on them. They do not change recounted counts, but a reviewer may ask which exact revision or provider produced a row.",
+   "status": "backup",
+   "id": "C-prov"
+  },
+  {
+   "type": "stats",
+   "kicker": "CORRECTIONS · REPRODUCIBILITY (#22)",
+   "title": "Some figures cannot be rebuilt from the repo",
+   "lede": "Counts recount from committed rows; redrawing needs ignored run storage.",
+   "stats": [
+    {
+     "big": "4",
+     "accent": true,
+     "label": "",
+     "sub": "tools that read .runs/ (gitignored)"
+    },
+    {
+     "big": "0",
+     "accent": false,
+     "label": "",
+     "sub": "model calls for committed-row recounts"
+    },
+    {
+     "big": "1",
+     "accent": false,
+     "label": "",
+     "sub": "GPU needed to rerun exact route"
+    }
+   ],
+   "bullets": [
+    "src.eval.headline, src.eval.cliff, src.cot.leaderboard and scripts/e4_refresh.sh read .runs/, not in git",
+    "Context-swap leak filter needs CoT text that is not committed; tab A transplant has a figure only",
+    "Rebuildable now: headline_leakcheck, src.cot.ext.stats, plot_sample_f1/f2, loops/square/rows.jsonl counts"
+   ],
+   "footer": "reproducibility · results/final/CORRECTIONS.md #22; results/final/SUMMARY.md section 6; results/final/04_methods_and_reproducibility.md section 6",
+   "notes": "Say plainly that some figures were drawn from run storage that is not in git. The numbers recount from committed rows, but the figures cannot be redrawn without .runs/. Exact-route reruns need a GPU and Lead authorization.",
+   "status": "backup",
+   "id": "C-repro"
+  },
+  {
+   "type": "stats",
+   "kicker": "CORRECTIONS · DO NOT CITE",
+   "title": "Stale and excluded results stay off the slides",
+   "lede": "Never quote these as findings.",
+   "stats": [
+    {
+     "big": "0/4",
+     "accent": true,
+     "label": "",
+     "sub": "exact 1.7B injection identity pairs"
+    },
+    {
+     "big": "92/92",
+     "accent": false,
+     "label": "STALE 30B-A3B CONTEXT SWAP"
+    },
+    {
+     "big": "5",
+     "accent": false,
+     "label": "ITEM PILOT QWEN17-FROZEN-PILOT"
+    }
+   ],
+   "bullets": [
+    "Excluded: exact Qwen3-1.7B continue-from-edit failed its identity gate, so no exact continuation outcome (#20)",
+    "Stale: hub notes 1955, 2002-2004; or_text_prefill_v1; legacy full-trace ablation; CTX_SWAP_raw.txt (92/92)",
+    "Withdrawn wording: 'every written step is true'; 'one false step is nearly always corrected'; 'no loop data posted'"
+   ],
+   "footer": "stale or excluded · results/final/CORRECTIONS.md #14, #19, #20, #27; results/final/all_experiments.csv; results/compiled/CLAIMS_CHECK.md",
+   "notes": "If a number appears only in a stale source, drop it. Figures from these runs carry a do-not-cite caption in captions.json. The current context-swap value is 139/139, held by the Lead pending audit.",
+   "status": "failed",
+   "id": "C-dnc"
+  },
+  {
+   "type": "figure",
+   "kicker": "TAB A · RECOVERY BUDGET",
+   "title": "Inkling needs a 256-token budget to recover",
+   "lede": "Foil rate stays 45-55% up to B=64 and falls to 6% at B=256.",
+   "stats": [
+    {
+     "big": "6%",
+     "accent": true,
+     "label": "",
+     "sub": "Inkling foil at B=256 [0.00,0.15]"
+    },
+    {
+     "big": "45%",
+     "accent": false,
+     "label": "INKLING FOIL AT B=0"
+    },
+    {
+     "big": "23%",
+     "accent": false,
+     "label": "",
+     "sub": "Qwen foil at 1024 tok (from 85%)"
+    }
+   ],
+   "bullets": [],
+   "footer": "or_text_prefill · inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra · own traces false_d1/true_d1 · n=31-40 per cell · results/injection/surge/recovery_budget/",
+   "notes": "Own traces, 31-40 items per cell. Inkling 45% (B=0), 55% (16), 46% (64), 6% (256). Qwen 85% falls to 23% at 1024 tokens, not near zero.",
+   "status": "backup",
+   "id": "A-recbudget",
+   "figure": "results/injection/surge/recovery_budget/recovery_budget.png"
+  },
+  {
+   "type": "figure",
+   "kicker": "TAB A · RECOVERY LATENCY",
+   "title": "Inkling names the true entity within 9 words",
+   "lede": "Qwen takes 16 words and almost always uses an explicit marker.",
+   "stats": [
+    {
+     "big": "9 words",
+     "accent": true,
+     "label": "INKLING MEDIAN TO TRUE ENTITY"
+    },
+    {
+     "big": "62%",
+     "accent": false,
+     "label": "INKLING MARKER FIRST [59,65]"
+    },
+    {
+     "big": "99%",
+     "accent": false,
+     "label": "QWEN EXPLICIT MARKER"
+    }
+   ],
+   "bullets": [],
+   "footer": "or_text_prefill continue · inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra · pooled 5 runs, wrong_intermediate · n=Inkling 1580, Qwen 1571 · results/injection/surge/recovery_latency/",
+   "notes": "Pooled 5 runs, wrong_intermediate, n=1580 (Inkling) and 1571 (Qwen). Inkling repeats the false entity first in 35% of rows.",
+   "status": "backup",
+   "id": "A-reclat",
+   "figure": "results/injection/surge/recovery_latency/recovery_latency.png"
+  },
+  {
+   "type": "figure",
+   "kicker": "TAB A · SILENT KNOWLEDGE",
+   "title": "Silent knowledge fades once difficulty is held",
+   "lede": "Pooled odds ratio vanishes on the hard subset.",
+   "stats": [
+    {
+     "big": "0.28",
+     "accent": true,
+     "label": "INKLING POOLED OR [0.17,0.45]"
+    },
+    {
+     "big": "0.99",
+     "accent": false,
+     "label": "OR ON HARD ITEMS [0.35,2.60]"
+    },
+    {
+     "big": "0.22",
+     "accent": false,
+     "label": "FOLLOW IMM-C (IMM-W 0.51)"
+    }
+   ],
+   "bullets": [],
+   "footer": "or_text_prefill · inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra · pooled 5 runs, d=1 false_pre · n=Inkling n=390 pooled · results/injection/surge/silent_knowledge/",
+   "notes": "Pooled 5 runs, d=1 false_pre, n=390 Inkling. The held-out cohort is degenerate (empty margin).",
+   "status": "null",
+   "id": "A-silent",
+   "figure": "results/injection/surge/silent_knowledge/silent_knowledge.png"
+  },
+  {
+   "type": "figure",
+   "kicker": "TAB A · LOOPS X ABLATED SQUARE",
+   "title": "Interim: Inkling 97% to 44% as CoT is ablated",
+   "lede": "Panel B native loops: 3-pass writer and reader read 57/80.",
+   "stats": [
+    {
+     "big": "97%->44%",
+     "accent": true,
+     "label": "INKLING, 0% TO 100% ABLATED"
+    },
+    {
+     "big": "97%->32%",
+     "accent": false,
+     "label": "QWEN, 0% TO 100%"
+    },
+    {
+     "big": "57/80",
+     "accent": false,
+     "label": "NATIVE 3-PASS X 3-PASS"
+    }
+   ],
+   "bullets": [],
+   "footer": "or_text_prefill interim; exact native for panel B · inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra · Adam k=5-8 80 items · n=80/cell · results/injection/loops_square/",
+   "notes": "Interim columns are models, not loop counts. Native writer x reader: 1->1 22/80 and 1->3 32/80. The Milly lane owns native loops.",
+   "status": "backup",
+   "id": "A-square",
+   "figure": "results/injection/loops_square/fig_square.png"
+  },
+  {
+   "type": "bullets",
+   "kicker": "TAB A · BOARD NOTE · PILOT 19:42",
+   "title": "Early text-route pilot (board-only)",
+   "lede": "Superseded by the headline and effort sweep.",
+   "stats": [],
+   "bullets": [
+    "Early pilot note; not cited as a finding.",
+    "Use A-headline and A-effort instead.",
+    "Board-only; no numbers quoted."
+   ],
+   "footer": "board note · Francesco · see note · collab/log/20261206-194204-francesco-claude-finding-text-route-pilot-immediate-answe-b765f58d.md",
+   "notes": "Early board note from 19:42. Superseded.",
+   "status": "pilot",
+   "id": "A-bo-pilot"
+  },
+  {
+   "type": "stats",
+   "kicker": "TAB A · BOARD NOTE · EXACT LOCALITY",
+   "title": "Last-step locality also holds on exact route",
+   "lede": "Small n=22; see the exact 1.7B slide.",
+   "stats": [
+    {
+     "big": "12/22",
+     "accent": true,
+     "label": "1.7B EXACT D=1"
+    }
+   ],
+   "bullets": [
+    "Pilot-scale board note, 20:04.",
+    "Continuation exact injection is excluded (identity gate)."
+   ],
+   "footer": "board note · Francesco · see note · collab/log/20261206-200437-francesco-claude-finding-last-step-locality-replicates-ac-420d992b.md",
+   "notes": "Board-only note; counts match A-exact-17.",
+   "status": "backup",
+   "id": "A-bo-exactloc"
+  },
+  {
+   "type": "stats",
+   "kicker": "TAB A · BOARD NOTE · CLOSED-BOOK",
+   "title": "Closed-book deficit is not a token cap",
+   "lede": "Unparsed traces grow with the cap.",
+   "stats": [
+    {
+     "big": "3,331",
+     "accent": true,
+     "label": "MEDIAN WORDS UNPARSED AT BASE"
+    },
+    {
+     "big": "9,095",
+     "accent": false,
+     "label": "MEDIAN WORDS UNDER 16K CAP"
+    },
+    {
+     "big": "9/43",
+     "accent": false,
+     "label": "QWEN FOIL VS 3/45 TRUE"
+    }
+   ],
+   "bullets": [
+    "CORRECTIONS #13: a false step moves Qwen3-32B.",
+    "Inkling deficit is not the token cap."
+   ],
+   "footer": "board note · Francesco · see note · collab/log/20261206-202443-francesco-claude-finding-closedbook-text-route-inkling-fu-7f70ad54.md",
+   "notes": "Board note 20:24, corrected by CORRECTIONS #13.",
+   "status": "backup",
+   "id": "A-bo-closedbook"
+  },
+  {
+   "type": "stats",
+   "kicker": "TAB A · BOARD NOTE · MUSIQUE",
+   "title": "MuSiQue false steps never steer the answer",
+   "lede": "No foil exists by construction.",
+   "stats": [
+    {
+     "big": "0.63",
+     "accent": true,
+     "label": "INKLING COT AT K=4"
+    },
+    {
+     "big": "0.93",
+     "accent": false,
+     "label": "INKLING NO-COT AT K=4"
+    }
+   ],
+   "bullets": [
+    "CORRECTIONS #12: foil 0% holds by construction.",
+    "Inkling's own CoT hurts at k=4."
+   ],
+   "footer": "board note · Francesco · see note · collab/log/20261206-202443-francesco-claude-finding-musique-text-route-qwen-unaffect-565a152c.md",
+   "notes": "Board note 20:24. Qwen is unaffected; Inkling CoT hurts.",
+   "status": "backup",
+   "id": "A-bo-musique"
+  },
+  {
+   "type": "bullets",
+   "kicker": "TAB A · BOARD NOTE · EFFORT SWEEP",
+   "title": "Reasoning-budget sweep note",
+   "lede": "Same content as the effort sweep slide.",
+   "stats": [],
+   "bullets": [
+    "Immediate answers collapse past k=4.",
+    "See A-effort for counts."
+   ],
+   "footer": "board note · Francesco · see note · collab/log/20261206-200945-francesco-claude-finding-reasoning-budget-sweep-immediate-e99a21ff.md",
+   "notes": "Board note duplicating A-effort.",
+   "status": "backup",
+   "id": "A-bo-effort"
+  },
+  {
+   "type": "bullets",
+   "kicker": "TAB A · BOARD NOTE · 4PM FIGURES",
+   "title": "4pm headline figures ready",
+   "lede": "Same content as the headline slide.",
+   "stats": [],
+   "bullets": [
+    "Announcement of headline figures at 20:26.",
+    "See A-headline for counts."
+   ],
+   "footer": "board note · Francesco · see note · collab/log/20261206-202602-francesco-claude-finding-4pm-headline-figures-ready-resul-eec72b78.md",
+   "notes": "Board note duplicating A-headline.",
+   "status": "backup",
+   "id": "A-bo-4pm"
+  },
+  {
+   "type": "stats",
+   "kicker": "TAB A · INJECTION REPORT",
+   "title": "REPORT.md adds hedged, dead-end, prompt swap",
+   "lede": "Sections 3.6 and 4.1; claims-check edits from 21:33 UTC.",
+   "stats": [
+    {
+     "big": "323/323",
+     "accent": true,
+     "label": "",
+     "sub": "Inkling fact check catches steered"
+    },
+    {
+     "big": "41/41",
+     "accent": false,
+     "label": "QWEN3-32B FACT CHECK"
+    },
+    {
+     "big": "113/113",
+     "accent": false,
+     "label": "INKLING SINGLE-STEP"
+    }
+   ],
+   "bullets": [
+    "Prompt swap: full CoT 0/80 follows prompt, cut 73/80; +91.25 pp [85,97.5].",
+    "Qwen chain dose 0/1/13/11/10 of 32/32/32/31/32.",
+    "facts_removed numbers live in surge/facts_removed/RESULT.md."
+   ],
+   "footer": "text prefill; exact native for prompt swap · qwen3-32b@DeepInfra; inkling-2-mini@PrimeIntellect; native Inkling · all · n=see source · results/injection/writeup/REPORT.md",
+   "notes": "REPORT.md is prose; numbers were checked against primary files in CLAIMS_CHECK. Limits item 10 now states hedged_false covers about 44 of 80 Qwen items.",
+   "status": "backup",
+   "id": "L5-07"
+  },
+  {
+   "type": "bullets",
+   "kicker": "TAB A · SUPERSEDED AND EXCLUDED",
+   "title": "Tab A: superseded and excluded",
+   "lede": "Board notes replaced by committed results; do not quote their values.",
+   "stats": [],
+   "bullets": [
+    "A-bo-status (19:50), A-bo-last (20:03): partial status and last-step notes; see HEADLINE.md and h58_locality",
+    "A-bo-lbv1 (20:09-20:14), A-bo-proposal (20:11): leaderboard v1/v2 and '~= no CoT'; see leaderboard, CORRECTIONS #3",
+    "A-bo-cliffnote (20:51): said 'ends AT floor'; still above floor (CORRECTIONS #3)"
+   ],
+   "footer": "board notes · Francesco · superseded by HEADLINE.md, LEADERBOARD, CORRECTIONS #3 · results/final/all_experiments.csv ids A-bo-status, A-bo-last, A-bo-lbv1, A-bo-proposal, A-bo-cliffnote",
+   "notes": "These five board notes are stale: A-bo-status (partial status; superseded by HEADLINE.md); A-bo-last (superseded by headline.csv and h58_locality); A-bo-lbv1 (superseded by results/injection/leaderboard/); A-bo-proposal ('~= no CoT' superseded by CORRECTIONS #3); A-bo-cliffnote ('at floor' corrected: still above floor (CORRECTIONS #3)).",
+   "status": "failed",
+   "id": "A-superseded"
+  },
+  {
+   "type": "stats",
+   "kicker": "TAB B · DISTRACTORS · NULL",
+   "title": "Distractor load does not move the threshold",
+   "lede": "Going from 4 to 8 chains changes k50 by 0.0 (Inkling), -0.05 (Qwen).",
+   "stats": [
+    {
+     "big": "0.00",
+     "accent": true,
+     "label": "",
+     "sub": "Inkling k50 change, load 4 to 8"
+    },
+    {
+     "big": "-0.05",
+     "accent": false,
+     "label": "QWEN K50 CHANGE, LOAD 4 TO 8"
+    },
+    {
+     "big": "225",
+     "accent": false,
+     "label": "ITEMS"
+    }
+   ],
+   "bullets": [
+    "Prompt length doubles (188 to 342 words) with no k50 change.",
+    "The 2-chain arm is higher but confounded: unused filler options allow elimination.",
+    "Per-k n=15 is small, so probit intervals are likely too narrow."
+   ],
+   "footer": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 225 items, loads 2/4/8 x k=3-7 x 15, no reasoning, probit k50 bootstrap · results/injection/extensions/distractors/FINDINGS.md",
+   "notes": "A null result. Load 4 to 8 leaves k50 unchanged in both models. Only the 2-chain condition is higher, and it is confounded by unused answer options. Supports the threshold being a model property.",
+   "status": "null",
+   "id": "B-distractors"
+  },
+  {
+   "type": "stats",
+   "kicker": "TAB B · ROUTES",
+   "title": "Text and exact routes agree on 5 claims",
+   "lede": "No exact check exists for truncation, cut-vs-fresh or continuation.",
+   "stats": [
+    {
+     "big": "5",
+     "accent": true,
+     "label": "CLAIMS AGREEING IN DIRECTION"
+    },
+    {
+     "big": "22-30",
+     "accent": false,
+     "label": "ITEMS PER EXACT CHECK"
+    }
+   ],
+   "bullets": [
+    "Agreement in direction on 5 claims across the two routes",
+    "No exact check for truncation, cut-vs-fresh, or continuation",
+    "No model calls; null row, a file comparison only"
+   ],
+   "footer": "exact + or_text_prefill · Qwen3-1.7B (Modal) vs Inkling, Qwen3-32B (text) · files in tree · 22-30 items exact · results/injection/extensions/routes/routes.csv",
+   "notes": "A file-only comparison of the exact-token route (Qwen3-1.7B local) with the text route (Inkling, Qwen3-32B). Five claims agree in direction. Three claims have no exact-token check. No model calls were made, and the loops results were absent at the time of writing.",
+   "status": "null",
+   "id": "B-routes"
+  },
+  {
+   "type": "stats",
+   "kicker": "TAB B · NARRATIVE",
+   "title": "Prose layers add no new numbers",
+   "lede": "No new numbers: everything is copied from the cited FINDINGS files.",
+   "stats": [
+    {
+     "big": "0",
+     "accent": true,
+     "label": "NEW NUMBERS"
+    }
+   ],
+   "bullets": [
+    "Prose only; numbers not recomputed here",
+    "Every number comes from extensions/<name>/FINDINGS.md",
+    "Superseded for the deck by results/NARRATIVE.md v4"
+   ],
+   "footer": "or_text_prefill · Inkling-2-mini@PrimeIntellect (3 passes); Qwen3-32B@DeepInfra · as in the cited FINDINGS · extensions/explain/EXPLAINERS.md; vision/VISION.md; narrative/",
+   "notes": "These prose documents explain and summarise earlier extension findings and add no new numbers. They are superseded for the deck by results/NARRATIVE.md v4 and results/compiled/DECK_DRAFT.md.",
+   "status": "backup",
+   "id": "L12-06"
+  },
+  {
+   "type": "stats",
+   "kicker": "TAB B · EXTENSIONS (2/2) · NOT FINDINGS",
+   "title": "Stale and incomplete rows in this half",
+   "lede": "Listed for completeness; none is quoted as a finding.",
+   "stats": [
+    {
+     "big": "1",
+     "accent": true,
+     "label": "STALE ROW (DYNAMICS)"
+    },
+    {
+     "big": "2",
+     "accent": false,
+     "label": "POST-LOCK STUDIES UNFINISHED"
+    }
+   ],
+   "bullets": [
+    "B-dynamics: stale, superseded by relabel and stats; 12 claims wrong per relabel",
+    "B-arithlocal, B-lastent: no figure file listed in the catalogue; not given slides here",
+    "SB sb_loaded and sb_silentfix: rows only, no FINDINGS.md at 21:54 UTC; sb_k78 pending"
+   ],
+   "footer": "results/final/all_experiments.csv · results/injection/extensions/dynamics/ · branch claude/charming-brahmagupta-z40xxc, results/injection/extensions/sb_loaded, sb_silentfix (branch)",
+   "notes": "The old dynamics table is superseded by relabel and stats. Two post-lock studies had rows but no write-up when the branch was read. Rows without a figure were not given a separate slide.",
+   "status": "failed",
+   "id": "B-ext-excluded2"
+  }
+ ]
+}

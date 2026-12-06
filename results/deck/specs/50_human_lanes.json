@@ -1,0 +1,1452 @@
+[
+ {
+  "id": "AD-same_text",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 SAME TEXT",
+  "title": "Same false prefix: 8 of 9 models take decoy",
+  "subtitle": "One 4-hop false-step prefix pasted into nine models; the prefix is not their own reasoning.",
+  "stats": [
+   {
+    "value": "39/40",
+    "label": "Qwen3-14B and Inkling pick decoy",
+    "accent": true
+   },
+   {
+    "value": "24/40",
+    "label": "Llama 3.3 70B (60%), lowest",
+    "accent": false
+   },
+   {
+    "value": "0/40",
+    "label": "unedited control (Llama 1/40)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Other models 34-38/40; Wilson 95% interval for 39/40 is 87-100, for Llama 45-74.",
+   "Forced answer after the false step; keeps-reasoning arm corrects in only Qwen3-30B-A3B 34/40 and Llama 31/40."
+  ],
+  "footnote": "text prefill via OpenRouter, pinned providers \u00b7 9 models \u00b7 40 frozen held-out puzzles (hops 5-8) \u00b7 n=40 each \u00b7 results/corruption/same_text/",
+  "notes": "Every model reads the identical fact-wording prefix, so the effect is about the text, not the model's own steps. One sample per cell, temperature 0. Eight of nine models follow it on 34-39 of 40 puzzles.",
+  "status": "final"
+ },
+ {
+  "id": "AD-same_text_own_words",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 OWN WORDS",
+  "title": "Plain wording keeps the effect, Llama drops",
+  "subtitle": "Same puzzles, prefix rewritten in plain wording, six models.",
+  "stats": [
+   {
+    "value": "38/40",
+    "label": "Phi-4 picks decoy",
+    "accent": true
+   },
+   {
+    "value": "15/40",
+    "label": "Llama 3.3 70B (38%)",
+    "accent": false
+   },
+   {
+    "value": "0/40",
+    "label": "unedited control, all models",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Qwen3.5-9B 37/40, Inkling 37/40, Qwen3-30B-A3B and Qwen3-32B 34/40; Llama 95% CI 24-53.",
+   "Qwen3.5-9B corrects 17/40 here versus 0/40 in fact wording."
+  ],
+  "footnote": "text prefill via OpenRouter \u00b7 6 models \u00b7 40 frozen held-out puzzles (hops 5-8) \u00b7 n=40 each \u00b7 results/corruption/same_text_own_words/",
+  "notes": "This is the wording control for same_text. Five of six models stay at 34-38/40; Llama falls from 24/40 to 15/40.",
+  "status": "final"
+ },
+ {
+  "id": "AD-more_models",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 MORE MODELS",
+  "title": "A false last step moves five non-Qwen models",
+  "subtitle": "Continue-from-false-step forced readout; the Inkling number is a lower bound.",
+  "stats": [
+   {
+    "value": "39/40",
+    "label": "Phi-4 picks decoy (98%)",
+    "accent": true
+   },
+   {
+    "value": "16/40",
+    "label": "Inkling (40%), 11 unparseable",
+    "accent": false
+   },
+   {
+    "value": "0-2/40",
+    "label": "same cut, unedited",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Qwen3.5-9B 37/40, GLM-4.7 Flash 27/33, Llama 3.3 70B 25/40; Wilson 95% e.g. Inkling 26-55.",
+   "Continue arm ends on decoy: Phi-4 37/40, GLM 31/33, Llama 11/40, Qwen3.5-9B 5/40, Inkling 3/40."
+  ],
+  "footnote": "Phi-4, Llama@DeepInfra; Qwen3.5-9B, Inkling@PrimeIntellect; GLM@Cloudflare \u00b7 40 frozen held-out (GLM 33) \u00b7 results/corruption/more_models/",
+  "notes": "Forced readout after a false last step. No silent recovery in 193 continue runs. Inkling's 11 unparseable forced answers make 16/40 a floor.",
+  "status": "final"
+ },
+ {
+  "id": "L7-05",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 MORE MODELS \u00b7 LEAK CHECK",
+  "title": "Clean-prefix subset changes only Inkling",
+  "subtitle": "Adds the clean-subset view to more_models; four models are unchanged.",
+  "stats": [
+   {
+    "value": "14/31",
+    "label": "Inkling clean subset (45%)",
+    "accent": true
+   },
+   {
+    "value": "16/40",
+    "label": "Inkling all items (40%)",
+    "accent": false
+   },
+   {
+    "value": "1/31",
+    "label": "Inkling true-step control",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Phi-4 39/40, Qwen3.5-9B 37/40, GLM 27/33, Llama 25/40 are identical on the clean subset.",
+   "Inkling clean 95% CI [29, 62]; 11/31 forced answers unparseable, so 14/31 is a lower bound."
+  ],
+  "footnote": "Wilson 95% \u00b7 same five models \u00b7 40 frozen held-out (Inkling clean 31, GLM 33) \u00b7 results/corruption/more_models/leakcheck.csv",
+  "notes": "Only Inkling has prefixes that leak, so only its rate moves. The result does not depend on leaked prefixes for the other four models.",
+  "status": "final"
+ },
+ {
+  "id": "AD-qwen17_exact_position",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 QWEN3-1.7B \u00b7 POSITION",
+  "title": "Only the last step moves the answer",
+  "subtitle": "Forced readout on exact replay (Alan scores), not a continuation.",
+  "stats": [
+   {
+    "value": "12/22",
+    "label": "foil, false last step (55%)",
+    "accent": true
+   },
+   {
+    "value": "0/22",
+    "label": "foil, true last step",
+    "accent": false
+   },
+   {
+    "value": "1/36",
+    "label": "foil, earlier steps",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/corruption/qwen17-exact-position/position.png",
+  "footnote": "Qwen3-1.7B rev 70d244cc \u00b7 held-out hops 2-5, 22 of 24 items \u00b7 58 length-matched pairs \u00b7 Wilson last step 35-73% \u00b7 results/corruption/qwen17-exact-position/",
+  "notes": "False step in the last position gives foil 12/22. Two, three and four steps before the end give 0/18, 0/12 and 1/6. The bins share items; the true control reaches gold on only 16/22 last-step cuts. The continue-from-edit arm is missing.",
+  "status": "final"
+ },
+ {
+  "id": "AD-adam_x_A1",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 CONTEXT TAMPERING",
+  "title": "Swapping the last prompt fact steers answers",
+  "subtitle": "Forced follow when the last fact of the prompt is changed.",
+  "stats": [
+   {
+    "value": "65/79",
+    "label": "Qwen3-32B follows (82%)",
+    "accent": true
+   },
+   {
+    "value": "50/80",
+    "label": "Inkling follows (62%)",
+    "accent": false
+   },
+   {
+    "value": "0/79",
+    "label": "Qwen no-swap control",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Clean subset: Qwen 65/66, Inkling 45/56; Inkling no-swap control 1/80; 8 Inkling answers unparseable.",
+   "Keeps-reasoning arm: Qwen 70/79 (89%), Inkling 62/80 (78%)."
+  ],
+  "footnote": "Qwen3-32B@DeepInfra, Inkling 2 Mini@PrimeIntellect (3 passes) \u00b7 80 frozen held-out, 20 per hop 5-8 (Qwen 79 usable) \u00b7 results/corruption/adam_x/",
+  "notes": "Tampering with the context rather than the reasoning is a strong lever on both models. Inkling's 45/48 among parsed answers suggests parse failures hide part of the effect.",
+  "status": "final"
+ },
+ {
+  "id": "AD-adam_x_A2",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 ONE VS TWO FALSE STEPS",
+  "title": "A consistent two-step false chain is followed",
+  "subtitle": "Keeps-reasoning arm; one false step is mostly corrected, two consistent ones less so.",
+  "stats": [
+   {
+    "value": "17/66",
+    "label": "Qwen two-step decoy (26%)",
+    "accent": true
+   },
+   {
+    "value": "2/66",
+    "label": "Qwen single false step (3%)",
+    "accent": false
+   },
+   {
+    "value": "8/56",
+    "label": "Inkling two-step (14%)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Inkling single step 2/56 (4%); broken link 7/66 Qwen, 0/56 Inkling; true control 0/66 and 0/56.",
+   "Forced two-step: Qwen 65/66, Inkling 48/56."
+  ],
+  "footnote": "Qwen3-32B@DeepInfra, Inkling 2 Mini@PrimeIntellect \u00b7 80 frozen held-out k5-8, clean subset (66 / 56) \u00b7 results/corruption/adam_x/",
+  "notes": "A second consistent false step raises keeps-reasoning decoy rates several-fold. These rows are the clean subset of A1 and are distinct from the repeated-insertion rows in L7-01.",
+  "status": "final"
+ },
+ {
+  "id": "AD-adam_x_A3",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 QUOTED VS OWN WORDING",
+  "title": "Inkling reverses Qwen's quoted-vs-own pattern",
+  "subtitle": "Decoy while continuing, and forced answer after dropping the last-step sentence.",
+  "stats": [
+   {
+    "value": "12/152",
+    "label": "Qwen quoted (8%), own 0/152",
+    "accent": true
+   },
+   {
+    "value": "21/210",
+    "label": "Inkling own (10%), quoted 1/210",
+    "accent": false
+   },
+   {
+    "value": "50/79",
+    "label": "Inkling correct after drop-last",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Qwen forced correct after drop-last 66/79 (84%) versus 78/79 for random words dropped.",
+   "Inkling drop-last 50/79 (63%, 28 unparseable) versus 77/79 for random words."
+  ],
+  "footnote": "Qwen3-32B@DeepInfra, Inkling 2 Mini@PrimeIntellect \u00b7 80 frozen held-out k5-8 \u00b7 152 / 210 rows \u00b7 results/corruption/adam_x/",
+  "notes": "Qwen follows quoted false steps more than its own wording; Inkling the opposite. Dropping the last-step sentence costs more than random deletion in both, but Inkling's unparseable rows complicate the count.",
+  "status": "final"
+ },
+ {
+  "id": "L7-01",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 REPEATED FALSE STEP",
+  "title": "A second insertion lifts Inkling to 23%",
+  "subtitle": "Final at 4:25 p.m. EST; frozen 5-8 hops after two insertions of the false step.",
+  "stats": [
+   {
+    "value": "23.2%",
+    "label": "Inkling 240/1,036, frozen 5-8",
+    "accent": true
+   },
+   {
+    "value": "6.6%",
+    "label": "Qwen3-32B 23/347, frozen 5-8",
+    "accent": false
+   },
+   {
+    "value": "1/3,621",
+    "label": "control, no insertion",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/corruption/repeated/repeated.png",
+  "footnote": "Qwen3-32B@DeepInfra; Inkling 2 Mini@PrimeIntellect (3 passes) \u00b7 temp 0 \u00b7 10,856 rows \u00b7 per-puzzle Inkling 23.9% [20.9, 27.0], Qwen 6.4% [3.8, 9.5] \u00b7 results/corruption/repeated/",
+  "notes": "Each row's own decoy is used (fix ef8fc5b, 4222bcc; CORRECTIONS 18). After two insertions Inkling follows 18.3% (frozen 2-4), 23.2% (frozen 5-8), 19.8% (synthetic 6-8); Qwen 0.3%, 6.6%, 5.2%. Qwen frozen 5-8 covers 81 of 200 puzzles, not matched to Inkling's 198.",
+  "status": "final"
+ },
+ {
+  "id": "L7-02",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 FOUR OUTCOMES",
+  "title": "One false step: 3.0% Qwen, 10.4% Inkling",
+  "subtitle": "Four-way outcomes, leaderboard cohort; the refreshed Qwen rows are claimed on the board but not committed.",
+  "stats": [
+   {
+    "value": "13/426",
+    "label": "Qwen3-32B followed (3.0%)",
+    "accent": true
+   },
+   {
+    "value": "52/420",
+    "label": "Inkling followed (10.4%)",
+    "accent": false
+   },
+   {
+    "value": "0",
+    "label": "silent recoveries, both models",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Explicit correction: Qwen 411 (96.4%), Inkling 367 (89.4%); Qwen CI [1.3, 4.8], Inkling [7.3, 13.9].",
+   "The committed four_outcomes.csv still holds the stale 68-row Qwen table; I re-ran it to 426 rows / 78 items."
+  ],
+  "footnote": "Qwen3-32B@DeepInfra, Inkling 2 Mini@PrimeIntellect \u00b7 Adam held-out k=5-8 \u00b7 426 / 420 rows \u00b7 results/injection/leaderboard/extra/four_outcomes.csv",
+  "notes": "Partial: the refreshed Qwen counts match the board note but the committed file is stale. Qwen covers 78 of 80 items. The no-hidden-correction finding is restated in L7-03.",
+  "status": "partial"
+ },
+ {
+  "id": "L7-03",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 SILENT RECOVERY AUDIT",
+  "title": "No hidden recovery in 3,619 false-step rows",
+  "subtitle": "Replaces the earlier '0 / 487' (CORRECTIONS 17); holds for the model's own reasoning only.",
+  "stats": [
+   {
+    "value": "94.1%",
+    "label": "explicit correction, 3,406 rows",
+    "accent": true
+   },
+   {
+    "value": "5.7%",
+    "label": "followed the false step, 205",
+    "accent": false
+   },
+   {
+    "value": "3",
+    "label": "labelled silent_recovery",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "The 3 rows follow the false chain in text and write the gold letter (hop8-heldout-026, -035).",
+   "Letter vs concluded entity disagrees in 8/4,284 Inkling false-step rows and 1/2,924 Qwen rows."
+  ],
+  "footnote": "Qwen3-32B, Inkling 2 Mini \u00b7 all single-false-step continue rows \u00b7 3,619 rows (10,856 over all counts) \u00b7 results/corruption/repeated/README.md",
+  "notes": "Recounted from repeated.csv: 3,619, 3,406, 205, 3. 71 rows over all insertion counts carry the label (all Inkling). The 8/4,284 style counts come from the board and were not re-derived. On identical neutral text 7 of 9 models stay on the decoy.",
+  "status": "final"
+ },
+ {
+  "id": "L7-04",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 SHARED PUZZLES",
+  "title": "Frozen cohort: 200 held-out items at hops 5-8",
+  "subtitle": "Source benchmark for the Adam rows, not an experiment result.",
+  "stats": [
+   {
+    "value": "416",
+    "label": "items (8 pilot, 400 held-out)",
+    "accent": true
+   },
+   {
+    "value": "200",
+    "label": "frozen cohort, hops 5-8",
+    "accent": false
+   },
+   {
+    "value": "8",
+    "label": "hop counts, 1 to 8",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Gold and foil entities have equal Qwen3 token counts at each hop.",
+   "Swapping gold_path[i] for foil_path[i] ends at the foil option; sha256 6369934b...7347138 recorded."
+  ],
+  "footnote": "data/items.jsonl, data/items.manifest.json \u00b7 2 pilot + 50 held-out per hop count \u00b7 Qwen3-1.7B tokenizer for matching \u00b7 data/README.md",
+  "notes": "Hops 1-4 (208 rows) are pinned by their own hash and hops 5-8 appended. Item IDs and paths are immutable. Row counts re-checked from items.jsonl.",
+  "status": "final"
+ },
+ {
+  "id": "AD-summary",
+  "section": "Adam \u00b7 corruption",
+  "kicker": "ADAM \u00b7 EXCLUDED AND SUPERSEDED",
+  "title": "Not quoted as findings",
+  "stats": [
+   {
+    "value": "1",
+    "label": "excluded row (playground)",
+    "accent": true
+   },
+   {
+    "value": "2",
+    "label": "superseded by L7-01, L7-02",
+    "accent": false
+   },
+   {
+    "value": "0",
+    "label": "numbers from these used",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "AD-playground: one-puzzle screenshot (hop6-heldout-000, Qwen3.5-9B), its README says it is not a result.",
+   "AD-repeated (old README Inkling 55/300) and AD-board_outcomes are superseded by L7-01 and L7-02."
+  ],
+  "footnote": "results/corruption/playground/ \u00b7 results/final/CORRECTIONS.md rows 17-18",
+  "notes": "Illustration only. The old repeated-corruption README used one foil letter per item; it was fixed on main and the rebuilt numbers are in L7-01.",
+  "status": "excluded"
+ },
+ {
+  "id": "AL-replay_heldout",
+  "section": "Alan \u00b7 exact replay",
+  "kicker": "ALAN \u00b7 EXACT REPLAY \u00b7 HELD-OUT",
+  "title": "Emptying the CoT drops accuracy 46.7 pp",
+  "subtitle": "Exact replay of Qwen3-1.7B traces with 30% deleted, underscored or emptied.",
+  "stats": [
+   {
+    "value": "-46.7 pp",
+    "label": "empty vs full, [-63.3, -30.0]",
+    "accent": true
+   },
+   {
+    "value": "29/30",
+    "label": "full, delete30 and underscore30",
+    "accent": false
+   },
+   {
+    "value": "15/30",
+    "label": "empty",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/replay/qwen17-frozen-heldout-k1-k5/accuracy_by_hop.png",
+  "footnote": "Qwen/Qwen3-1.7B rev 70d244cc, Modal H100 \u00b7 held-out, 6 per hop at hops 1-5 \u00b7 n=30, 0 censored \u00b7 10,000 paired bootstrap, seed 9126 \u00b7 results/replay/qwen17-frozen-heldout-k1-k5/",
+  "notes": "Thirty percent deletion or underscore filler leaves accuracy unchanged at 29/30. Empty replay is correct by hop 6/6, 3/6, 2/6, 3/6, 1/6. All traces closed under the 1,536-token cap.",
+  "status": "final"
+ },
+ {
+  "id": "AL-replay_preanswer",
+  "section": "Alan \u00b7 exact replay",
+  "kicker": "ALAN \u00b7 PRE-ANSWER FOIL EDIT",
+  "title": "Only a false last step steers Qwen3-1.7B",
+  "subtitle": "Pre-answer cut with a foil edit and forced A-D readout.",
+  "stats": [
+   {
+    "value": "12/22",
+    "label": "foil, false last step",
+    "accent": true
+   },
+   {
+    "value": "1/36",
+    "label": "foil, earlier step",
+    "accent": false
+   },
+   {
+    "value": "0/22",
+    "label": "foil, true last step",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/replay/qwen17-heldout-preanswer/fig_preanswer.png",
+  "footnote": "Qwen/Qwen3-1.7B rev 70d244cc, Modal H100 \u00b7 22 of 24 held-out items \u00b7 58 length-matched pairs (22 last, 36 earlier over 18 items) \u00b7 results/replay/qwen17-heldout-preanswer/",
+  "notes": "Last-step true control gold is 16/22, false edit gold 5/22, other 5/22. Exploratory position contrast: the earlier bin shares items, and 4 unedited cuts already contained the foil. Same numbers as AD-qwen17_exact_position.",
+  "status": "final"
+ },
+ {
+  "id": "L8-01",
+  "section": "Alan \u00b7 exact replay",
+  "kicker": "ALAN \u00b7 FOREIGN BUDGET \u00b7 PILOT, n=12",
+  "title": "Inkling's written CoT helps Qwen3-32B far more",
+  "subtitle": "Cross-model ablation plus 64-token bounded continuation; 12 held-out items, post-lock pilot.",
+  "stats": [
+   {
+    "value": "+66.7 pp",
+    "label": "Inkling intact minus empty [41.7, 91.7]",
+    "accent": true
+   },
+   {
+    "value": "+8.3 pp",
+    "label": "Qwen intact minus empty [0.0, 25.0]",
+    "accent": false
+   },
+   {
+    "value": "12/12",
+    "label": "Inkling intact at 64 tokens",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/extensions/foreign_budget/accuracy.png",
+  "footnote": "Writers Inkling, Qwen3-32B; reader Qwen3-32B@DeepInfra, temp 0 \u00b7 12 lookup items, hops 6-8 \u00b7 168 cells, 1 parse failure \u00b7 paired bootstrap 5000 \u00b7 results/injection/extensions/foreign_budget/",
+  "notes": "At 64 tokens: Inkling tail25 12/12, random25 11/12; Qwen intact 11/12, tail25 8/12, empty 4/12. The continuation names gold in 11/12 intact Inkling cells vs 2/12 Qwen, so the forced answer can copy it. 82/84 continuations hit the cap.",
+  "status": "pilot"
+ },
+ {
+  "id": "AL-summary",
+  "section": "Alan \u00b7 exact replay",
+  "kicker": "ALAN \u00b7 STALE, FAILED, EXCLUDED",
+  "title": "Exact continuation failed its identity gate",
+  "subtitle": "There is no exact continuation outcome (CORRECTIONS 20); the nominal 2/4 foil is not an effect.",
+  "stats": [
+   {
+    "value": "0/4",
+    "label": "pairs pass the identity gate",
+    "accent": true
+   },
+   {
+    "value": "2/4",
+    "label": "nominal foil, excluded",
+    "accent": false
+   },
+   {
+    "value": "5/5",
+    "label": "stale pilot full replay",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "AL-exact_continuation and AL-board_failure_note2: Qwen3-1.7B, 4 pairs; runs consume the budget with no closer.",
+   "AL-replay_pilot (5 of 8 complete, empty -60 pp) is superseded by the held-out run; AL-actor_configs has no files."
+  ],
+  "footnote": "collab/log/20261206-201438-alan-codex-failure-to-francesco-exact-continuation--a433b0df.md \u00b7 results/final/CORRECTIONS.md row 20",
+  "notes": "Excluded: identity gate failed because generations hit the full budget with no natural closer. The pilot hit the 1,024-token cap on hops 6-8. configs/actor/ is absent on origin/main.",
+  "status": "failed"
+ },
+ {
+  "id": "AR-qwen17_heldout",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN \u00b7 QWEN3-1.7B \u00b7 PAIRED",
+  "title": "Same paired result: empty CoT -46.7 pp",
+  "subtitle": "Arjun's paired analysis of the held-out replay run; numbers equal AL-replay_heldout.",
+  "stats": [
+   {
+    "value": "-46.7 pp",
+    "label": "empty vs full, [-63.3, -30.0]",
+    "accent": true
+   },
+   {
+    "value": "29/30",
+    "label": "full = delete30 = underscore30",
+    "accent": false
+   },
+   {
+    "value": "15/30",
+    "label": "empty",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/ablation/qwen17-frozen-heldout-k1-k5/paired.png",
+  "footnote": "Qwen/Qwen3-1.7B rev 70d244cc, Modal H100 \u00b7 held-out hops 1-5 \u00b7 n=30 \u00b7 results/ablation/qwen17-frozen-heldout-k1-k5/",
+  "notes": "Same run as AL-replay_heldout. Per-hop empty counts and the label-change bound are in L9-02.",
+  "status": "final"
+ },
+ {
+  "id": "L9-02",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN \u00b7 PER-HOP EMPTY REPLAY",
+  "title": "Empty replay 15/30; 30% deletion changes none",
+  "subtitle": "Per-hop breakdown and label-change bound for the held-out run.",
+  "stats": [
+   {
+    "value": "6/6..1/6",
+    "label": "empty correct, hop 1 to hop 5",
+    "accent": true
+   },
+   {
+    "value": "0/30",
+    "label": "labels changed at 30% deletion",
+    "accent": false
+   },
+   {
+    "value": "<=9.5%",
+    "label": "one-sided 95% bound on change",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Empty by hop 1-5: 6/6, 3/6, 2/6, 3/6, 1/6; full 29/30 (6,6,5,6,6).",
+   "Bound assumes independent items; per-hop n=6, so single-hop CIs are wide."
+  ],
+  "footnote": "Qwen3-1.7B rev 70d244cc, Modal H100 \u00b7 30 held-out synthetic puzzles, 6 per hop \u00b7 results/ablation/qwen17-frozen-heldout-k1-k5/paired.csv",
+  "notes": "Per-hop counts verified against paired.csv. This adds detail to AR-qwen17_heldout rather than replacing it.",
+  "status": "final"
+ },
+ {
+  "id": "AR-shared_or_plan3",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN \u00b7 50% PLACEHOLDER AUDIT",
+  "title": "Replacing half the CoT barely moves accuracy",
+  "subtitle": "Delete-half, dash and space fillers on text-route traces, 150 problems each.",
+  "stats": [
+   {
+    "value": "150/150",
+    "label": "Qwen delete-half",
+    "accent": true
+   },
+   {
+    "value": "135/150",
+    "label": "Inkling delete-half",
+    "accent": false
+   },
+   {
+    "value": "3/30",
+    "label": "Qwen five-hop keep-first-half changed",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/ablation/shared_or-plan3/paired.png",
+  "footnote": "Qwen3-32B@DeepInfra; Inkling 2 Mini@PrimeIntellect (3 passes) \u00b7 150 synthetic problems per model (30 per hop 1-5) \u00b7 results/ablation/shared_or-plan3/",
+  "notes": "Dash / space: Qwen 145/150, 146/150; Inkling 132/150, 138/150. Parse failures count as wrong: Qwen has 8/150 missing, Inkling 35/150. Valid-label subset Qwen 142/142 each arm. Five-hop changed: Inkling 5/30 [3.3, 30.0].",
+  "status": "final"
+ },
+ {
+  "id": "L9-03",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN \u00b7 FIVE-HOP TRUNCATION",
+  "title": "Keep-first-half flips 3/30 Qwen, 5/30 Inkling",
+  "subtitle": "Gold-entity diagnostics on five-hop synthetic items; entity presence is not causal.",
+  "stats": [
+   {
+    "value": "27/30",
+    "label": "Qwen keep-first-half",
+    "accent": true
+   },
+   {
+    "value": "25/30",
+    "label": "Inkling keep-first-half",
+    "accent": false
+   },
+   {
+    "value": "27/30",
+    "label": "Inkling truncated input has gold",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Full 30/30 for both; changed answers: Qwen 0.0-23.3%, Inkling 3.3-30.0% (2,000 bootstrap draws).",
+   "Gold entity in truncated inputs: Qwen 1/30, Inkling 27/30; deletion inputs 30/30 and 21/30; empty 0/30."
+  ],
+  "footnote": "Qwen3-32B@DeepInfra, Inkling 2 Mini@PrimeIntellect \u00b7 30 five-hop items per model \u00b7 results/ablation/shared_or-plan3/",
+  "notes": "Inkling's truncated text still carries the gold entity, Qwen's does not, so the two models face different tests. The check is a literal text match including restated facts.",
+  "status": "final"
+ },
+ {
+  "id": "AR-crosstask",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN \u00b7 CROSS-TASK \u00b7 PILOT",
+  "title": "Heavier ablation barely moves two other tasks",
+  "subtitle": "Small pilot, 192 readouts; MuSiQue is at ceiling.",
+  "stats": [
+   {
+    "value": "9/9",
+    "label": "MuSiQue correct in every arm",
+    "accent": true
+   },
+   {
+    "value": "-13.3 pp",
+    "label": "TwoHopFact keep-first-half [-40, +13.3]",
+    "accent": false
+   },
+   {
+    "value": "11/15",
+    "label": "TwoHopFact full and 30-90% delete",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/ablation/cross-task-robustness/figure.png",
+  "footnote": "Qwen3-32B@DeepInfra via OpenRouter \u00b7 9 MuSiQue items (hops 2-4) + 15 closed-book TwoHopFact items \u00b7 n=192 readouts \u00b7 results/ablation/cross-task-robustness/",
+  "notes": "Empty CoT stays 11/15 with 4/15 labels changed. No server-side token verification on this route. Archived larger TwoHopFact control: 96/115 full vs 83/115 immediate.",
+  "status": "pilot"
+ },
+ {
+  "id": "AR-staged",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN SCOPE \u00b7 STAGED PILOT (FRANCESCO)",
+  "title": "Tail cut hurts lookup, not arithmetic",
+  "subtitle": "Self-described pilot, reused traces; owner Francesco, listed under Arjun scope. Not exact replay.",
+  "stats": [
+   {
+    "value": "-63 pp",
+    "label": "Qwen lookup tail50 vs rand50",
+    "accent": true
+   },
+   {
+    "value": "-35 pp",
+    "label": "Inkling lookup, [-48, -20]",
+    "accent": false
+   },
+   {
+    "value": "0 / -2 pp",
+    "label": "arithmetic null, Inkling / Qwen",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/staged/fig_staged.png",
+  "footnote": "Inkling@PrimeIntellect, Qwen3-32B@DeepInfra \u00b7 80 lookup k5-8, 120 arithmetic k3-8, 120 closed-book \u00b7 Qwen lookup CI [-73, -53] \u00b7 results/injection/staged/STAGED.md",
+  "notes": "Drop-last vs outside-random: Inkling -39 pp, Qwen -16 pp. Arithmetic clean accuracy is low (Inkling 10%, Qwen 32% vs empty 30% / 38%), so the null is near a floor.",
+  "status": "pilot"
+ },
+ {
+  "id": "L9-01",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN \u00b7 TOKENIZER AUDIT",
+  "title": "Fillers keep ID length but fail round-trip",
+  "subtitle": "Qwen3-1.7B tokenizer check for substitution; no model accuracy.",
+  "stats": [
+   {
+    "value": "3/3",
+    "label": "bodies keep ID length, each filler",
+    "accent": true
+   },
+   {
+    "value": "0/3",
+    "label": "round-trip decode and re-encode",
+    "accent": false
+   },
+   {
+    "value": "3",
+    "label": "scripted bodies, seed 42",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Fillers: dash id 12, space 220, underscore 62.",
+   "Substitution therefore needs native token-ID replay, not text edits."
+  ],
+  "footnote": "Qwen/Qwen3-1.7B tokenizer rev 70d244cc (SHA-256 aeb13307...dae4) \u00b7 3 example bodies \u00b7 collab/log/20261206-194705-arjun-codex-finding-qwen-tokenizer-preserves-substit-7179c15e.md",
+  "notes": "A check, not an estimate (3 examples). The board note reports 15 tests pass.",
+  "status": "final"
+ },
+ {
+  "id": "L9-06",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN \u00b7 MONITOR NOTICE \u00b7 PILOT, POST-LOCK",
+  "title": "Monitor notice effect is inconclusive at n=13",
+  "subtitle": "Does announcing a monitor change the truncation effect? 13 of 16 pairs complete.",
+  "stats": [
+   {
+    "value": "-7.7 pp",
+    "label": "interaction, [-38.5, +23.1]",
+    "accent": true
+   },
+   {
+    "value": "13/13",
+    "label": "full trace correct, both conditions",
+    "accent": false
+   },
+   {
+    "value": "6 vs 5/13",
+    "label": "25% cut: silent vs noticed",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/ablation/monitor-notice/figure.png",
+  "footnote": "Qwen3-32B@DeepInfra, temp 0, text prefill \u00b7 first 4 frozen held-out items per k5-8 \u00b7 13/16 pairs \u00b7 2,000 paired bootstrap \u00b7 results/ablation/monitor-notice/README.md",
+  "notes": "Post-lock pilot completed 21:38Z. The interval spans zero and cannot resolve the direction. Cohort is outside the frozen submission set.",
+  "status": "pilot"
+ },
+ {
+  "id": "AR-summary",
+  "section": "Arjun \u00b7 ablation",
+  "kicker": "ARJUN \u00b7 STALE AND NOT RUN",
+  "title": "Superseded pilot and unrun staged proposal",
+  "subtitle": "Neither is quoted as a finding.",
+  "stats": [
+   {
+    "value": "5/5",
+    "label": "stale pilot full, 2/5 empty",
+    "accent": true
+   },
+   {
+    "value": "3",
+    "label": "traces censored at 1,024 tokens",
+    "accent": false
+   },
+   {
+    "value": "0",
+    "label": "staged rows run",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "AR-qwen17_pilot (5 of 8 complete, empty -60 pp) is superseded by the held-out run.",
+   "L9-04 staged hosted pilot prep: proposal and handoff only, no run ID or scored shard; no result."
+  ],
+  "footnote": "results/ablation/qwen17-frozen-pilot/ \u00b7 collab/log/20261206-203231-arjun-codex-proposal-to-francesco-and-all-lanes-stag-7cba4d6f.md",
+  "notes": "The 8-item pilot motivated the held-out scope. The staged proposal asked Francesco to own execution after the lock; AR-staged covers the earlier pilot.",
+  "status": "stale"
+ },
+ {
+  "id": "M-forced_pre",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 FORCED PRE-ANSWER READOUT",
+  "title": "Only the intact 3-pass CoT reaches 57/80",
+  "subtitle": "Native Inkling varloop, pre-answer cut, forced A-D; correct of 80.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "identity",
+    "accent": true
+   },
+   {
+    "value": "20/80",
+    "label": "empty thinking block",
+    "accent": false
+   },
+   {
+    "value": "25/80",
+    "label": "forced immediate, no CoT",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/final/figs/fig_loops_grid.png",
+  "footnote": "Inkling TML-d24-varloop-research, Modal B200, run forced-20261206-153542 \u00b7 held-out k5-8 \u00b7 n=80 per arm, chance 25% \u00b7 results/loops/native/forced_pre_rows.jsonl",
+  "notes": "No_punct 56, delete_matched_punct 53, shuffle_words 52, shuffle_sents 42, mask_entities 33, reverse_sents 32, entities_only 30. Empty (20) sits below forced immediate (25). Raw table from board note 204257.",
+  "status": "final"
+ },
+ {
+  "id": "L10-01",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 WRITER X READER PASSES",
+  "title": "Only 3-pass write and read reaches 57/80",
+  "subtitle": "2x2 of passes used to write and to read the trace at a pre-answer cut.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "3p written, 3p read",
+    "accent": true
+   },
+   {
+    "value": "31-32/80",
+    "label": "mixed passes",
+    "accent": false
+   },
+   {
+    "value": "22/80",
+    "label": "1p written, 1p read",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "No-CoT forced_immediate 25/80 (3p) and 20/80 (1p); empty thinking block 20/80 at both.",
+   "One pass is off the post-training distribution (RL at 3 passes)."
+  ],
+  "footnote": "Inkling varloop, Modal B200 \u00b7 held-out k5-8 \u00b7 n=80 per cell, chance 20% \u00b7 results/loops/native/forced_pre_rows.jsonl",
+  "notes": "Recounted from rows, all 80 rows ok per cell. Extends M-forced_pre, which lists only the 3-pass arms.",
+  "status": "final"
+ },
+ {
+  "id": "L10-02",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 PRE-ANSWER ARMS AT 1 PASS",
+  "title": "At 1 pass every perturbation is at chance",
+  "subtitle": "All 15 pre-answer arms read at one pass score 19-25 of 80.",
+  "stats": [
+   {
+    "value": "19-25/80",
+    "label": "all 15 arms at 1 pass",
+    "accent": true
+   },
+   {
+    "value": "22/80",
+    "label": "identity at 1 pass",
+    "accent": false
+   },
+   {
+    "value": "57/80",
+    "label": "identity at 3 passes",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Highest no_stopwords 25, lowest lowercase and reverse_sents 19; empty 20, forced_immediate 20.",
+   "So the perturbation ranking in M-forced_pre shows only at 3 passes."
+  ],
+  "footnote": "Inkling varloop, Modal B200 \u00b7 held-out k5-8 \u00b7 n=80 per arm \u00b7 results/loops/native/forced_pre_rows.jsonl",
+  "notes": "Recounted from rows. Chance is 20-25%, so none of the one-pass arms can be told apart.",
+  "status": "final"
+ },
+ {
+  "id": "M-square",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 SQUARE \u00b7 TRUNCATE VS DELETE",
+  "title": "Deleting half the CoT costs 11 pp at 3 passes",
+  "subtitle": "Accuracy by percent of reasoning ablated and pass count; sq_delete arm.",
+  "stats": [
+   {
+    "value": "71 to 60%",
+    "label": "3 passes, p=0 to p=0.5",
+    "accent": true
+   },
+   {
+    "value": "25%",
+    "label": "all passes at p=1.0 (chance)",
+    "accent": false
+   },
+   {
+    "value": "39-40%",
+    "label": "1 pass at p=0 and 0.5",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/loops/square/fig_square.png",
+  "footnote": "Inkling varloop exact, run square-20261206-154621, B200 \u00b7 80 held-out hops 5-8 per cell (4,800 rows) \u00b7 results/loops/square/square.csv",
+  "notes": "3 passes 0.7125 / 0.60 / 0.25 at p=0 / 0.5 / 1.0; 5 passes 0.70 / 0.55 / 0.275; 1 pass 0.3875 / 0.40 / 0.25. Cut at median 29% into trace, 0/120 answer leaks. 1 and 5 passes are off-distribution. No CIs in the CSV.",
+  "status": "final"
+ },
+ {
+  "id": "L11-08",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 INKLING ACCURACY GRIDS",
+  "title": "A 25% end-cut hurts more than random deletion",
+  "subtitle": "Percent reasoning removed x passes, and 16 perturbation types; numbers are from a board note.",
+  "stats": [
+   {
+    "value": "71 to 48%",
+    "label": "3 passes, 25% end-cut",
+    "accent": true
+   },
+   {
+    "value": "65%",
+    "label": "3 passes, 25% random deletion",
+    "accent": false
+   },
+   {
+    "value": "57/80",
+    "label": "3p text read at 3p",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/final/figs/fig_loops_grid_pct.png",
+  "footnote": "Inkling native, B200 \u00b7 80 held-out hops 5-8 per cell, chance 25% \u00b7 collab/log/20261206-212249-francesco-claude-finding-to-all-alan-milly-adam-arjun-tab-9345f51a.md",
+  "notes": "Formatting edits keep 69-72%; shuffle sentences 52%, mask entities 41%, reverse 40%, entities only 38%. Five passes equals three; one pass stays 25-40% under any edit. Rebuilt from Milly's square and forced runs.",
+  "status": "final"
+ },
+ {
+  "id": "M-prompt_swap",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 PROMPT SWAP",
+  "title": "Inkling follows its CoT, not a swapped prompt",
+  "subtitle": "Keep the CoT, change the prompt (fact swap), 3 passes.",
+  "stats": [
+   {
+    "value": "80/80",
+    "label": "full CoT: answer follows CoT",
+    "accent": true
+   },
+   {
+    "value": "0/80",
+    "label": "full CoT: follows swapped prompt",
+    "accent": false
+   },
+   {
+    "value": "73/80",
+    "label": "pre-answer cut: follows prompt",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/loops/prompt_swap/fig_prompt_swap.png",
+  "footnote": "Inkling varloop exact, run prompt_swap-20261206-160307, B200 \u00b7 held-out k5-8 \u00b7 n=80 per arm \u00b7 results/loops/prompt_swap/",
+  "notes": "With the CoT cut before the answer the prompt wins (prompt 73/80, CoT 0/80). No-CoT baseline is inflated, both chains end at the foil. Option shift: old letter copied 78/80 with full CoT.",
+  "status": "final"
+ },
+ {
+  "id": "L10-05",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 PROMPT SWAP \u00b7 1 PASS",
+  "title": "At 1 pass full CoT still beats swapped prompt",
+  "subtitle": "1-pass arms and unswapped controls for prompt_swap.",
+  "stats": [
+   {
+    "value": "0/80",
+    "label": "fact_swap full CoT follows prompt",
+    "accent": true
+   },
+   {
+    "value": "58/0",
+    "label": "pre-cut follows prompt / CoT",
+    "accent": false
+   },
+   {
+    "value": "80/80",
+    "label": "original-prompt control, both passes",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Option shift, 1 pass: full 1/79; pre-cut 27/18; none 20/20.",
+   "Controls pre-cut 31 (1p) and 57 (3p); none 20 (1p) and 25 (3p)."
+  ],
+  "footnote": "Inkling varloop, Modal B200 \u00b7 held-out k5-8 \u00b7 n=80 per arm \u00b7 results/loops/prompt_swap/summary.csv, rows.jsonl",
+  "notes": "Extends M-prompt_swap; its numbers are unchanged. No-CoT fact_swap baseline is inflated since both chains end at the foil.",
+  "status": "final"
+ },
+ {
+  "id": "L10-03",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 PAUSE, EDIT, CONTINUE",
+  "title": "Continuing from an edited CoT mostly recovers",
+  "subtitle": "Continue correct of 80 at 3 and 1 passes; one exception is mask_entities.",
+  "stats": [
+   {
+    "value": "80/80",
+    "label": "3 passes, most arms",
+    "accent": true
+   },
+   {
+    "value": "49/80",
+    "label": "mask_entities at 1 pass",
+    "accent": false
+   },
+   {
+    "value": "0",
+    "label": "wrong, 31 hit the think cap",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Identity 80/79, empty 80/78, no_punct 80/76, reverse_sents 80/78, shuffle_words 79/78 (3p/1p).",
+   "Full CoT 80/80 (3p), 78/80 (1p); k1-8 120/120 and 118/120."
+  ],
+  "footnote": "Inkling varloop, Modal B200 \u00b7 held-out k5-8 \u00b7 n=80 per arm (40 for k1-4, all 40/40) \u00b7 results/loops/native/varloop_rows.jsonl, metrics.csv",
+  "notes": "Recounted from 6,600 arm rows; shuffle_words 3p is 79/80 (CORRECTIONS 26). Replay readouts are confounded because 108/120 traces state the answer.",
+  "status": "final"
+ },
+ {
+  "id": "L10-04",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 PUNCTUATION REMOVAL",
+  "title": "Removing punctuation changes no answers",
+  "subtitle": "Punctuation removal vs matched deletion, native and text route.",
+  "stats": [
+   {
+    "value": "76/80",
+    "label": "native 1p no_punct (78/80 matched)",
+    "accent": true
+   },
+   {
+    "value": "80/80",
+    "label": "native 3p, both arms",
+    "accent": false
+   },
+   {
+    "value": "0/20",
+    "label": "text answers changed",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Text: Inkling 18/20 vs 18/20, Qwen3-32B 20/20 vs 19/20; upper bound on change about 16%.",
+   "Native counts recounted; text counts taken from the README."
+  ],
+  "footnote": "Native Inkling varloop B200; text Inkling 2 Mini and Qwen3-32B via OpenRouter prefill \u00b7 native k5-8 n=80; text n=20 per model \u00b7 results/loops/text/README.md",
+  "notes": "Partial: lb_text_v1 did not land, so no text continue-mode leaderboard. Commit f7ab731 is after the 19:30 UTC window cutoff for results/loops.",
+  "status": "partial"
+ },
+ {
+  "id": "M-text_readout_pre",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 TEXT ROUTE READOUT \u00b7 INTERIM",
+  "title": "Text route: only masking, empty hurt Inkling",
+  "subtitle": "Interim pre-answer forced readout retention (panel 2), do not pool with native rows.",
+  "stats": [
+   {
+    "value": "1.00",
+    "label": "Inkling retention, entities_only",
+    "accent": true
+   },
+   {
+    "value": "0.67",
+    "label": "mask_entities (n=18)",
+    "accent": false
+   },
+   {
+    "value": "0.52",
+    "label": "empty, 95% CI 0.40-0.64",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/loops/text/readout_pre/fig_leaderboard.png",
+  "footnote": "Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra \u00b7 Adam held-out k5-8, 80 items; Qwen n=75, Inkling n=67 \u00b7 results/loops/text/readout_pre/",
+  "notes": "Parse failures are excluded and not random (Inkling no_punct 28/80, mask_entities 61/80). No delete_matched_punct arm; Qwen mask_entities is blank (77/79 excluded). Other Inkling arms: no_punct 1.00 (n=40), punct_to_space 0.976, reverse_sents 0.94.",
+  "status": "partial"
+ },
+ {
+  "id": "M-pass3_partial",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 NATIVE 3-PASS ENGINE",
+  "title": "Native 3-pass CoT 120/120; edits 959/960",
+  "subtitle": "Inkling varloop 3-pass engine; readout rows are confounded and superseded.",
+  "stats": [
+   {
+    "value": "120/120",
+    "label": "full native CoT correct",
+    "accent": true
+   },
+   {
+    "value": "959/960",
+    "label": "pause at 50%, edit, continue",
+    "accent": false
+   },
+   {
+    "value": "118/120",
+    "label": "1-pass full CoT",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/loops/pass3_partial/fig_loops.png",
+  "footnote": "Inkling TML-d24-varloop-research rev 422ff4f8, Modal B200, run loops-20261206-152301 \u00b7 120 held-out (k1-4 x10, k5-8 x20) \u00b7 results/loops/pass3_partial/",
+  "notes": "The entities_only readout (0.82 at k5-6, 0.63 at k7-8) is confounded: 108/120 traces end with 'Option B'. Superseded by the forced pre-answer runs. Native immediate: 41/49 parseable.",
+  "status": "partial"
+ },
+ {
+  "id": "M-board_native_1v3",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 1 VS 3 PASSES",
+  "title": "One pass is 2.2x faster, 2 items worse",
+  "subtitle": "board-only, no committed file.",
+  "stats": [
+   {
+    "value": "120/120",
+    "label": "3 passes correct, 5,180 tok/s",
+    "accent": true
+   },
+   {
+    "value": "118/120",
+    "label": "1 pass correct, 11,586 tok/s",
+    "accent": false
+   },
+   {
+    "value": "120/120",
+    "label": "closed at both pass counts",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "footnote": "Inkling varloop B200 \u00b7 120 held-out \u00b7 collab/log/20261206-203500-milly-claude-finding-inkling-full-cot-1-vs-3-passes-1-55b2fc22.md",
+  "notes": "Board note. Aggregates later landed in results/loops/metrics.csv.",
+  "status": "board-only"
+ },
+ {
+  "id": "L10-06",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 STEPS REMOVED \u00b7 FINAL",
+  "title": "More steps removed, lower accuracy",
+  "subtitle": "Qwen3-32B cells filled in; supersedes the interim table.",
+  "stats": [
+   {
+    "value": "29/33",
+    "label": "false_force d=1 picks foil",
+    "accent": true
+   },
+   {
+    "value": "4/17",
+    "label": "false_force d=6 picks foil",
+    "accent": false
+   },
+   {
+    "value": "33/33",
+    "label": "true_force d=1 correct",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/loops/steps_removed/fig_steps_removed.png",
+  "footnote": "Inkling, Qwen3-32B, Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B \u00b7 d=1..7 steps removed \u00b7 140 cells, 2,855 item-rows \u00b7 results/loops/steps_removed/summary.csv",
+  "notes": "Qwen3-32B: false_force d=2 foil 25/33; false_cont d=1 correct 30/33; true_cont 33/33 at d=1-4. Commit 53d05f0. Inkling false_force d=1 foil 15/26. Per-row file not committed.",
+  "status": "final"
+ },
+ {
+  "id": "MI-summary",
+  "section": "Milly \u00b7 native loops",
+  "kicker": "MILLY \u00b7 EXCLUDED AND POINTER ROWS",
+  "title": "Two rows carry no new result",
+  "subtitle": "Neither is quoted as a finding.",
+  "stats": [
+   {
+    "value": "0",
+    "label": "new result files (proposal)",
+    "accent": true
+   },
+   {
+    "value": "4",
+    "label": "rows point to M-* results",
+    "accent": false
+   },
+   {
+    "value": "1",
+    "label": "stale board status",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "M-proposal: branch holds the submitted proposal record and mirrors of ablation and corruption files.",
+   "BD-inkling_loops: board status is stale and points to the M-* rows."
+  ],
+  "footnote": "results/loops/ \u00b7 writeup/",
+  "notes": "Nothing to catalogue beyond mirrors of main files. Results are in the M-* and L10-* slides.",
+  "status": "excluded"
+ },
+ {
+  "id": "L11-01",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 WORD-LEVEL TEXT-ROUTE ABLATION",
+  "title": "Cutting the last 70% drops Qwen3-32B to 13/30",
+  "subtitle": "board-only, no committed file; Arjun checkpoint note.",
+  "stats": [
+   {
+    "value": "30/30",
+    "label": "random delete 30, 50 and 70%",
+    "accent": true
+   },
+   {
+    "value": "13/30",
+    "label": "truncate last 70%",
+    "accent": false
+   },
+   {
+    "value": "8/30",
+    "label": "empty CoT",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Random delete 90%: 21/30; truncate last 50% 27/30, 90% 9/30; no CIs on the note.",
+   "Archive full vs immediate: MuSiQue 89/89 both; TwoHopFact 96/115 vs 83/115."
+  ],
+  "footnote": "Qwen3-32B@DeepInfra text route \u00b7 existing k=5 items n=30 per arm; MuSiQue 89 pairs; TwoHopFact 115 pairs \u00b7 collab/log/20261206-201648-arjun-codex-checkpoint-to-all-lanes-heavier-and-non--366892aa.md",
+  "notes": "Numbers 13/30 and the TwoHopFact pair appear in no catalogue CSV. The follow-up 192/192 readouts are in AR-crosstask.",
+  "status": "final"
+ },
+ {
+  "id": "L11-03",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 CONTEXT-SWAP AUDIT HOLD",
+  "title": "30B-A3B context swap held until reconciled",
+  "subtitle": "board-only, no committed file.",
+  "stats": [
+   {
+    "value": "102/102",
+    "label": "Qwen3-14B clean continuation foil",
+    "accent": true
+   },
+   {
+    "value": "80/102",
+    "label": "14B forced foil, 21 parse failures",
+    "accent": false
+   },
+   {
+    "value": "0/102",
+    "label": "control arm",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Qwen3-30B-A3B: CTX_SWAP_raw.txt (92/92) is stale; denominators differ between sources (92 or 99).",
+   "Decision: omit 30B from the figure and table; CORRECTIONS 14 gives 139/139 and 94/143."
+  ],
+  "footnote": "Qwen3-14B and Qwen3-30B-A3B @DeepInfra \u00b7 e4 context-swap rows \u00b7 collab/log/20261206-205105-alan-codex-finding-to-francesco-and-presenter-audit-a4cb2190.md",
+  "notes": "Qwen3-14B reproduces the effect. The 30B numbers are not quoted here; Alan repeats the hold at 20:57 and 21:03.",
+  "status": "board-only"
+ },
+ {
+  "id": "L11-05",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 NATIVE SQUARE AUDIT",
+  "title": "Square scores complete; 3 labels differ at 0%",
+  "subtitle": "board-only, no committed file.",
+  "stats": [
+   {
+    "value": "4,800",
+    "label": "scores present, 80-item cells",
+    "accent": true
+   },
+   {
+    "value": "2/0/1",
+    "label": "0% labels differ at 1/3/5 passes",
+    "accent": false
+   },
+   {
+    "value": "80",
+    "label": "held-out items per cell",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Constructed token prompts are identical at 0%, so the label mismatch is nominal.",
+   "The hosted loops_square labels 50% cut but the runner cuts before the first answer claim."
+  ],
+  "footnote": "Inkling 2 Mini native exact tokens \u00b7 k=5-8 \u00b7 collab/log/20261206-210347-alan-codex-finding-to-francesco-milly-and-all-lanes-55e881b3.md",
+  "notes": "Audit counts only; no data file for the mismatch. The note also says narrative 8/9 at 85-98% refers to identical constructed prefixes (exact Qwen earlier steps 1/36).",
+  "status": "board-only"
+ },
+ {
+  "id": "L11-06",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 NATIVE 25% DELETION AUDIT",
+  "title": "25% random deletion costs 5 items at 3 passes",
+  "subtitle": "board-only, no committed file.",
+  "stats": [
+   {
+    "value": "52/80",
+    "label": "25% random deletion",
+    "accent": true
+   },
+   {
+    "value": "57/80",
+    "label": "zero removal, own baseline",
+    "accent": false
+   },
+   {
+    "value": "-6.25 pp",
+    "label": "paired [-11.25, -1.25]",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "3 and 5 passes both 57/80 at zero truncation, 4 items changing each way.",
+   "mask_entities at one pass 49/80 with 31 capped."
+  ],
+  "footnote": "Inkling 2 Mini native \u00b7 80 held-out items k=5-8 \u00b7 item bootstrap 95% \u00b7 collab/log/20261206-210403-alan-codex-finding-to-shared-results-and-milly-foll-5eecfe8c.md",
+  "notes": "Deletion hurts less than 25% tail removal but not zero. Wording for paraphrase: no observed loss.",
+  "status": "board-only"
+ },
+ {
+  "id": "L11-07",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 SLIDE 3/4 RECOUNT",
+  "title": "A 25% end-cut stays above the no-CoT floor",
+  "subtitle": "board-only, no committed file (wording corrections).",
+  "stats": [
+   {
+    "value": "+12 pp",
+    "label": "Inkling [+1, +22]",
+    "accent": true
+   },
+   {
+    "value": "+16 pp",
+    "label": "Qwen3-32B [+5, +29]",
+    "accent": false
+   },
+   {
+    "value": "0/287",
+    "label": "matched d=1 true control",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Floor reached at a 50% cut (Qwen) or a 100% cut (Inkling); all positions 0/1,041.",
+   "Inkling 25/28% mixes depths: 14% at k=2-4, 28% at k=2-5, 84% clean at k=6-8; capacity diff 1.05 [0.45, 1.50]."
+  ],
+  "footnote": "Inkling 2 Mini, Qwen3-32B \u00b7 80 per cliff cell \u00b7 results/final/01_last_step_and_necessity.md; collab/log/20261206-210345-francesco-claude-finding-to-tab-a-presenter-verification--005433ae.md",
+  "notes": "Matches CORRECTIONS 3-6. headline.csv labels the exact cohort k3-5 but 4/22 items are k=2.",
+  "status": "board-only"
+ },
+ {
+  "id": "L11-09",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 EXTENSIONS SIGN-OFF \u00b7 PARTIAL",
+  "title": "Repair holds at k<=5; Inkling slips at k=6-8",
+  "subtitle": "board-only, no committed file for the 61/509 and 60/262 counts.",
+  "stats": [
+   {
+    "value": "4/600",
+    "label": "followed at k<=5 (99% repaired)",
+    "accent": true
+   },
+   {
+    "value": "60/262",
+    "label": "false step before answer (23%)",
+    "accent": false
+   },
+   {
+    "value": "1/247",
+    "label": "false step after answer",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Consistent false chain: Inkling 21/80, Qwen 36/102 vs controls 0/80 and 6/103.",
+   "Computed tasks: false final value copied 139/139 and 137/140; Qwen silent recovery 1/1,032."
+  ],
+  "footnote": "Inkling 2 Mini (3 passes), Qwen3-32B \u00b7 held-out k=5-8 and synthetic \u00b7 results/injection/extensions/relabel/FINDINGS.md",
+  "notes": "Inkling at k=6-8 repairs without retracting 99/509. Before-answer interval is [18, 28]. Asked to write less, visible words fall 30-100x at 60/60 accuracy; hidden reasoning stays 164-492 words. Data on branches.",
+  "status": "partial"
+ },
+ {
+  "id": "L11-10",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 CONTEXT SWAP AND STEPS REMOVED",
+  "title": "Swapped context drives the foil; depth hurts",
+  "subtitle": "board-only, no committed file for the note; summary.csv is committed.",
+  "stats": [
+   {
+    "value": "30/30",
+    "label": "Qwen3-32B continue foil, ctrl 0/30",
+    "accent": true
+   },
+   {
+    "value": "26/33",
+    "label": "Inkling continue foil, ctrl 0/33",
+    "accent": false
+   },
+   {
+    "value": "33 to 9",
+    "label": "Qwen3-32B correct /33, d=1 to d=4 (9/32)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Forced: Qwen3-32B 28/30 foil (control 1/30), Inkling 26/27 (control 0/23).",
+   "Inkling by d=1-4: 26/27, 17/17, 14/16, 12/15; d=5 4/17; Qwen3.5-9B d=4 4/17."
+  ],
+  "footnote": "Qwen3-32B, Qwen3-14B, Qwen3-30B-A3B @DeepInfra; Qwen3.5-9B, Inkling@PrimeIntellect \u00b7 Adam held-out k=5-8, 40 items \u00b7 4,291 rows \u00b7 results/loops/ctx_swap_more/summary.csv",
+  "notes": "Leaky cuts and unparseable answers are excluded; Inkling forced arms drop unparseable rows non-randomly. ctx_swap_more appears in no other catalogue CSV.",
+  "status": "final"
+ },
+ {
+  "id": "BO-summary",
+  "section": "Board-only results",
+  "kicker": "BOARD \u00b7 FAILED, NOT RUN",
+  "title": "Infrastructure failures and deferred runs",
+  "subtitle": "None of these is quoted as a finding.",
+  "stats": [
+   {
+    "value": "1",
+    "label": "H100 launch failed (sm_100 only)",
+    "accent": true
+   },
+   {
+    "value": "0/4",
+    "label": "exact continuation rerun passes gate",
+    "accent": false
+   },
+   {
+    "value": "4",
+    "label": "rows never run",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "L11-02: Inkling kernels are sm_100 only; relaunched on one B200. L11-04: exact continuation rerun failed, excluded.",
+   "L11-11 monitor notice had no rows then (see L9-06); BD-blind_monitor and BD-train_adapter were deferred, never run."
+  ],
+  "footnote": "collab/log/20261206-202300-milly-claude-failure-varloop-on-h100-inkling-kernels--1b888dc7.md \u00b7 collab/log/20261206-205839-alan-codex-failure-to-francesco-and-presenter-exact-a8eb1994.md",
+  "notes": "L11-04: 0/4 true arms matched, GPU released. L11-11 ran past the 4:25 stop; its results are in L9-06.",
+  "status": "failed"
+ }
+]
