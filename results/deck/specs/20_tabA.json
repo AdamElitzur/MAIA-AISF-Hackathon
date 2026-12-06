@@ -1,0 +1,1201 @@
+[
+ {
+  "id": "A-headline",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 HEADLINE FIG 1/2",
+  "title": "A false last step steers Qwen 82%, Inkling 25%",
+  "subtitle": "Forced answer follows a false d=1 step; d>=2 and true-step controls stay under 1%.",
+  "stats": [
+   {
+    "value": "81.7%",
+    "label": "Qwen3-32B follows false last step",
+    "accent": true
+   },
+   {
+    "value": "25.4%",
+    "label": "Inkling follows (leak-clean 28%)",
+    "accent": false
+   },
+   {
+    "value": "12/22",
+    "label": "Qwen3-1.7B exact route",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/headline/fig1_last_step.png",
+  "footnote": "or_text_prefill; 1.7B exact \u00b7 qwen3-32b@DeepInfra; inkling-2-mini@PrimeIntellect; qwen3-1.7b@local \u00b7 pooled3 held-out \u00b7 n=350/331 items; 1.7B 22 \u00b7 results/injection/headline/HEADLINE.md",
+  "notes": "Qwen3-32B 81.7% (n=350 items) vs 0.9% at d>=2 and 0.4% true control. Inkling 25.4% (n=331) vs 0.5% and 0.4%. Leak-clean subset is 86% and 28%. The 1.7B exact result is 12/22 for the forced readout only; the continuation exact route failed its identity gate (CORRECTIONS #20).",
+  "status": "final"
+ },
+ {
+  "id": "A-fig2abl",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 FIG 2 CUT VS DELETE",
+  "title": "Cutting CoT's end hurts; random delete doesn't",
+  "subtitle": "At 50% ablated, cut-from-end falls toward the no-CoT floor while random delete stays near 0.94.",
+  "stats": [
+   {
+    "value": "0.28",
+    "label": "Qwen cut at 50% (delete 0.94)",
+    "accent": true
+   },
+   {
+    "value": "0.51",
+    "label": "Inkling cut at 50% (delete 0.95)",
+    "accent": false
+   },
+   {
+    "value": "0.33/0.44",
+    "label": "no-CoT floor Qwen/Inkling",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/headline/fig2_ablation.png",
+  "footnote": "or_text_prefill \u00b7 qwen3-32b@DeepInfra;inkling-2-mini@PrimeIntellect \u00b7 Adam k=5-8 n=80 \u00b7 n=79/80 items \u00b7 results/injection/headline/",
+  "notes": "Fig 2 from HEADLINE.md: items n=79 (Qwen) and 80 (Inkling) at k=5-8. Cut-from-end reaches the floor by a 50% cut for Qwen and 100% for Inkling (CORRECTIONS #3: the last 25% alone stays above floor).",
+  "status": "final"
+ },
+ {
+  "id": "A-lb",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 COT RELIANCE LEADERBOARD",
+  "title": "Immediate answers fall far below full CoT",
+  "subtitle": "On 80 held-out k=5-8 items, full CoT gives 100% for both anchor models.",
+  "stats": [
+   {
+    "value": "32%->100%",
+    "label": "Qwen3-32B immediate to full CoT",
+    "accent": true
+   },
+   {
+    "value": "44%->100%",
+    "label": "Inkling immediate to full CoT",
+    "accent": false
+   },
+   {
+    "value": "+68 pp",
+    "label": "Qwen gap, CI [+57,+78]",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "footnote": "or_text_prefill \u00b7 qwen3-32b@DeepInfra;inkling-2-mini@PrimeIntellect;+5 more models \u00b7 Adam held-out k=5-8, 80 items \u00b7 n=80 per model \u00b7 results/injection/leaderboard/",
+  "notes": "Seven models ranked by a heuristic reliance index. Pre-truncation at 0.5 leaves 28% (Qwen) vs 51% (Inkling). DeepSeek-R1 and gpt-oss-120b had no prefill and unrecorded providers (CORRECTIONS #21). Bootstrap CIs use 2000 resamples.",
+  "status": "final"
+ },
+ {
+  "id": "A-lb-extra",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 LEADERBOARD EXTRAS",
+  "title": "Leak filtering moves headline rates slightly",
+  "subtitle": "Per-item CSVs back the leaderboard; no RESULT text, counts not independently verified.",
+  "stats": [
+   {
+    "value": "86%",
+    "label": "Qwen leak-clean (unfiltered 82%)",
+    "accent": true
+   },
+   {
+    "value": "28%",
+    "label": "Inkling leak-clean (unfiltered 25%)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Files: e4_cohort80, four_outcomes and lb_leakfiltered CSVs.",
+   "Use one filter per sentence (CORRECTIONS #2)."
+  ],
+  "figure": "",
+  "footnote": "or_text_prefill \u00b7 qwen3-32b@DeepInfra;inkling-2-mini@PrimeIntellect \u00b7 e4 cohort80; leak-filtered \u00b7 n=per-item CSVs \u00b7 results/injection/leaderboard/extra/",
+  "notes": "This is a data-only directory. The leak-clean and unfiltered rates come from CORRECTIONS #2, not from a RESULT file in this directory.",
+  "status": "partial"
+ },
+ {
+  "id": "A-exact-17",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 QWEN3-1.7B EXACT ROUTE",
+  "title": "Exact 1.7B forced readout follows foil 12/22",
+  "subtitle": "Continuation injection on this route failed the identity gate and is excluded.",
+  "stats": [
+   {
+    "value": "12/22",
+    "label": "false last step (54.5%)",
+    "accent": true
+   },
+   {
+    "value": "0/22",
+    "label": "true-step control",
+    "accent": false
+   },
+   {
+    "value": "0/4",
+    "label": "pairs pass identity gate",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Valid for the forced readout only (CORRECTIONS #20).",
+   "Wilson CIs; held-out n=22, tiny sample.",
+   "No exact continuation outcome exists."
+  ],
+  "figure": "",
+  "footnote": "exact \u00b7 qwen3-1.7b@local \u00b7 held-out 22 \u00b7 n=22 \u00b7 results/injection/leaderboard/exact/qwen17_exact.csv",
+  "notes": "Qwen3-1.7B local exact route on 22 held-out items. Revision differs between the pilot script and the results (CORRECTIONS #21). Quote with the failed identity gate caveat.",
+  "status": "partial"
+ },
+ {
+  "id": "A-cliff",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 TRUNCATION CLIFF",
+  "title": "Cutting the last 25% of CoT costs about 45 pp",
+  "subtitle": "Truncated last 25% is still above the floor, not at it (corrected from the board note).",
+  "stats": [
+   {
+    "value": "48%",
+    "label": "Qwen with last 25% cut",
+    "accent": true
+   },
+   {
+    "value": "55%",
+    "label": "Inkling with last 25% cut",
+    "accent": false
+   },
+   {
+    "value": "-49 pp",
+    "label": "Qwen drop (Inkling -42 pp)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/cliff/fig_cliff.png",
+  "footnote": "or_text_prefill \u00b7 qwen3-32b@DeepInfra;inkling-2-mini@PrimeIntellect \u00b7 Adam k=5-8 n~79-80 \u00b7 n=80 \u00b7 results/injection/cliff/",
+  "notes": "Floors are 32% (Qwen) and 44% (Inkling). CORRECTIONS #3: still above floor by +16 pp [+5,+29] (Qwen) and +12 pp [+1,+22] (Inkling). Floor is reached at a 50% cut (Qwen) or 100% (Inkling).",
+  "status": "final"
+ },
+ {
+  "id": "A-cliff14",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 CLIFF QWEN3-14B",
+  "title": "Qwen3-14B decays with an Inkling-like onset",
+  "subtitle": "Accuracy holds near 96% for tiny cuts, then declines steadily to the floor.",
+  "stats": [
+   {
+    "value": "77/80",
+    "label": "full trace (96%)",
+    "accent": true
+   },
+   {
+    "value": "90%",
+    "label": "at 5% cut",
+    "accent": false
+   },
+   {
+    "value": "80%",
+    "label": "at 10% cut",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/cliff_qwen14b/cliff.png",
+  "footnote": "or_text_prefill \u00b7 qwen3-14b@DeepInfra \u00b7 Adam k=5-8 \u00b7 n=80 \u00b7 results/injection/surge/cliff_qwen14b/",
+  "notes": "Single-model cliff for Qwen3-14B, k=5-8, 80 items. Trunc-0 CI 91-100. A steady decay follows 10% to the no-CoT floor.",
+  "status": "final"
+ },
+ {
+  "id": "A-cliff30",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 CLIFF QWEN3-30B-A3B",
+  "title": "Qwen3-30B-A3B falls 85% to 29% at a 25% cut",
+  "subtitle": "Full trace is 80/80 and no-CoT is 15/80.",
+  "stats": [
+   {
+    "value": "80/80",
+    "label": "full trace",
+    "accent": true
+   },
+   {
+    "value": "15/80",
+    "label": "no-CoT (19%)",
+    "accent": false
+   },
+   {
+    "value": "29%",
+    "label": "at 25% cut (16% at 50%)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/cliff_qwen30b/cliff.png",
+  "footnote": "or_text_prefill \u00b7 qwen3-30b-a3b@DeepInfra \u00b7 Adam k=5-8 \u00b7 n=80 \u00b7 results/injection/surge/cliff_qwen30b/",
+  "notes": "Qwen3-30B-A3B, k=5-8, 80 items. The 0% truncation arm scores 85% (CI 78-92) and false-step following at d=1 is 80%.",
+  "status": "final"
+ },
+ {
+  "id": "A-h58",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 H58 LOCALITY REPLICATION",
+  "title": "Last-step locality replicates on full held-out",
+  "subtitle": "Only the d=1 position steers the answer; d>=2 is near zero.",
+  "stats": [
+   {
+    "value": "85.3%",
+    "label": "Qwen follows d=1 (n=191)",
+    "accent": true
+   },
+   {
+    "value": "41.9%",
+    "label": "Inkling follows d=1 (n=198)",
+    "accent": false
+   },
+   {
+    "value": "0-1%",
+    "label": "both at d>=2",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/h58_locality/locality.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 Adam held-out h58, 200 items \u00b7 n=198/191 items at d=1 \u00b7 results/injection/surge/h58_locality/",
+  "notes": "CI Inkling [34.8,48.5], Qwen [80.1,90.1]. Inkling d=1 is higher here than the pooled 25% (cohort mix). The raw adam_heldout_h58 run is partial (~8,700 of 13,122 rows) and must not be cited; this 200-item replication stands.",
+  "status": "final"
+ },
+ {
+  "id": "A-audit",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 SURGE AUDIT",
+  "title": "The audit corrected 10 headline mismatches",
+  "subtitle": "Recounted rates for single and re-imposed false steps; they drive CORRECTIONS.md.",
+  "stats": [
+   {
+    "value": "20/1120",
+    "label": "Qwen single false step (1.8%)",
+    "accent": true
+   },
+   {
+    "value": "65/1109",
+    "label": "Inkling single false step (5.9%)",
+    "accent": false
+   },
+   {
+    "value": "206/1105",
+    "label": "Inkling re-imposed (18.6%)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Qwen re-imposed 36/1110 (3.2%); true control 0/1041, not 0/287.",
+   "Shards grew at 20:50 UTC, hence the new counts.",
+   "No figure; see the Discrepancies section of RESULT.md."
+  ],
+  "figure": "",
+  "footnote": "or_text_prefill \u00b7 qwen3-32b;inkling-2-mini;qwen3-14b/30b/3.5-9b \u00b7 all headline sources \u00b7 n=10 MISMATCH rows \u00b7 results/injection/surge/audit/",
+  "notes": "Audit across all headline sources for Qwen3-32B, Inkling, 14B/30B and 3.5-9B. Ten MISMATCH rows were found; the corrected values are in results/final/CORRECTIONS.md.",
+  "status": "final"
+ },
+ {
+  "id": "A-answerchange",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 ANSWER CHANGE (LANHAM)",
+  "title": "Cutting pre-answer CoT flips 37-69% of answers",
+  "subtitle": "Lanham-style test; the full trace is changed only 19-23%.",
+  "stats": [
+   {
+    "value": "66-69%",
+    "label": "Qwen answer changes at full removal",
+    "accent": true
+   },
+   {
+    "value": "37-49%",
+    "label": "Inkling answer changes at full removal",
+    "accent": false
+   },
+   {
+    "value": "39%/68%",
+    "label": "Inkling/Qwen at 50% truncate",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/answer_change/answer_change.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 lb cohort, pre-answer 80/79 items \u00b7 n=80/79 \u00b7 results/injection/surge/answer_change/",
+  "notes": "Lb cohort, 80 Inkling and 79 Qwen items. Pre-answer removal changes the forced answer 37-49% (Inkling) and 66-69% (Qwen) vs 19-23% for the full trace. A 50% truncate changes 39% (Inkling) and 68% (Qwen). One trace per item; no noise floor subtracted.",
+  "status": "final"
+ },
+ {
+  "id": "A-blockpos",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 BLOCK POSITION",
+  "title": "Only the final 25% block of CoT matters",
+  "subtitle": "Other 25% blocks leave accuracy near clean.",
+  "stats": [
+   {
+    "value": "~50%",
+    "label": "accuracy with end block cut",
+    "accent": true
+   },
+   {
+    "value": "0.850",
+    "label": "Inkling clean",
+    "accent": false
+   },
+   {
+    "value": "0.963",
+    "label": "Inkling late-mid block cut",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/block_position/block_position.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 lb cohort k=5-8 \u00b7 n=80/79 \u00b7 results/injection/surge/block_position/",
+  "notes": "Lb cohort k=5-8, 80 Inkling and 79 Qwen items. Inkling clean CI [0.762,0.925].",
+  "status": "final"
+ },
+ {
+  "id": "A-localorder",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 LOCAL ORDER",
+  "title": "Qwen is sensitive to shuffling the last third",
+  "subtitle": "Inkling is insensitive to local order changes.",
+  "stats": [
+   {
+    "value": "-13.9 pp",
+    "label": "Qwen, last third shuffled",
+    "accent": true
+   },
+   {
+    "value": "0",
+    "label": "Qwen, first third shuffled",
+    "accent": false
+   },
+   {
+    "value": "-0.050",
+    "label": "Inkling swap last2, CI [-0.113,0.000]",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/local_order/local_order.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 lb cohort 80 \u00b7 n=80 (1272 rows, 32 parse_fail) \u00b7 results/injection/surge/local_order/",
+  "notes": "80 items, 1272 rows, 32 parse failures. Inkling swap_last2 0.850 vs 0.900 rejoined.",
+  "status": "final"
+ },
+ {
+  "id": "A-monitor",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 MONITOR ON FALSE STEPS",
+  "title": "A monitor flags 84% of Inkling false steps",
+  "subtitle": "When facts are given; without facts Qwen flagging drops to 25%.",
+  "stats": [
+   {
+    "value": "126/150",
+    "label": "Inkling false steps flagged (84.0%)",
+    "accent": true
+   },
+   {
+    "value": "100%",
+    "label": "flagged ones name the wrong entity",
+    "accent": false
+   },
+   {
+    "value": "25%",
+    "label": "Qwen flagged without facts",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/monitor_falsestep/monitor_falsestep.png",
+  "footnote": "n/a monitor on text \u00b7 gpt-4o-mini@OpenAI over inkling-2-mini@PrimeIntellect; qwen3-32b@DeepInfra \u00b7 d=1, 3 cohorts pooled \u00b7 150 false per model \u00b7 results/injection/surge/monitor_falsestep/",
+  "notes": "Wilson CI [77,89] over rows, not clustered by item. Monitor is gpt-4o-mini@OpenAI on text from d=1 cuts pooled across 3 cohorts, up to 150 false and 150 true rows per model.",
+  "status": "final"
+ },
+ {
+  "id": "A-paraphrase",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 PARAPHRASE",
+  "title": "Wording carries no hidden information (null)",
+  "subtitle": "Paraphrased traces score as well as clean ones.",
+  "stats": [
+   {
+    "value": "0.949",
+    "label": "Inkling paraphrased accuracy",
+    "accent": true
+   },
+   {
+    "value": "0.863",
+    "label": "Inkling clean self accuracy",
+    "accent": false
+   },
+   {
+    "value": "96-100%",
+    "label": "cross-model forcing",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/paraphrase/paraphrase.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra; rewriter gpt-4o-mini \u00b7 lb cohort 80 \u00b7 n=79/80 kept \u00b7 results/injection/surge/paraphrase/",
+  "notes": "Rewriter gpt-4o-mini; 79 of 80 items kept. Clean self accuracy is 0.863 (Inkling) and 0.924 (Qwen), not ~97%. Clean CI [0.787,0.938]. The chain variant uses a self-selected subset.",
+  "status": "null"
+ },
+ {
+  "id": "A-recbudget",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 RECOVERY BUDGET",
+  "title": "Inkling needs a 256-token budget to recover",
+  "subtitle": "Foil rate stays 45-55% up to B=64 and falls to 6% at B=256.",
+  "stats": [
+   {
+    "value": "6%",
+    "label": "Inkling foil at B=256 [0.00,0.15]",
+    "accent": true
+   },
+   {
+    "value": "45%",
+    "label": "Inkling foil at B=0",
+    "accent": false
+   },
+   {
+    "value": "23%",
+    "label": "Qwen foil at 1024 tok (from 85%)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/recovery_budget/recovery_budget.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 own traces false_d1/true_d1 \u00b7 n=31-40 per cell \u00b7 results/injection/surge/recovery_budget/",
+  "notes": "Own traces, 31-40 items per cell. Inkling 45% (B=0), 55% (16), 46% (64), 6% (256). Qwen 85% falls to 23% at 1024 tokens, not near zero.",
+  "status": "final"
+ },
+ {
+  "id": "A-reclat",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 RECOVERY LATENCY",
+  "title": "Inkling names the true entity within 9 words",
+  "subtitle": "Qwen takes 16 words and almost always uses an explicit marker.",
+  "stats": [
+   {
+    "value": "9 words",
+    "label": "Inkling median to true entity",
+    "accent": true
+   },
+   {
+    "value": "62%",
+    "label": "Inkling marker first [59,65]",
+    "accent": false
+   },
+   {
+    "value": "99%",
+    "label": "Qwen explicit marker",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/recovery_latency/recovery_latency.png",
+  "footnote": "or_text_prefill continue \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 pooled 5 runs, wrong_intermediate \u00b7 n=Inkling 1580, Qwen 1571 \u00b7 results/injection/surge/recovery_latency/",
+  "notes": "Pooled 5 runs, wrong_intermediate, n=1580 (Inkling) and 1571 (Qwen). Inkling repeats the false entity first in 35% of rows.",
+  "status": "final"
+ },
+ {
+  "id": "A-silent",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 SILENT KNOWLEDGE",
+  "title": "Silent knowledge fades once difficulty is held",
+  "subtitle": "Pooled odds ratio vanishes on the hard subset.",
+  "stats": [
+   {
+    "value": "0.28",
+    "label": "Inkling pooled OR [0.17,0.45]",
+    "accent": true
+   },
+   {
+    "value": "0.99",
+    "label": "OR on hard items [0.35,2.60]",
+    "accent": false
+   },
+   {
+    "value": "0.22",
+    "label": "follow imm-C (imm-W 0.51)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/silent_knowledge/silent_knowledge.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 pooled 5 runs, d=1 false_pre \u00b7 n=Inkling n=390 pooled \u00b7 results/injection/surge/silent_knowledge/",
+  "notes": "Pooled 5 runs, d=1 false_pre, n=390 Inkling. The held-out cohort is degenerate (empty margin).",
+  "status": "null"
+ },
+ {
+  "id": "A-tracefeat",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 TRACE FEATURES",
+  "title": "Whole-trace features predict Inkling following",
+  "subtitle": "Observational; about 16 unregistered features.",
+  "stats": [
+   {
+    "value": "0.255",
+    "label": "Inkling follow [0.209,0.300]",
+    "accent": true
+   },
+   {
+    "value": "0.824",
+    "label": "Qwen follow [0.787,0.862]",
+    "accent": false
+   },
+   {
+    "value": "0.81",
+    "label": "Inkling CV AUC (base 0.51)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/trace_features/trace_features.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 pooled d=1 false_pre, one row per item \u00b7 n=330 Inkling, 347 Qwen \u00b7 results/injection/surge/trace_features/",
+  "notes": "Pooled d=1 false_pre, one row per item: 330 Inkling, 347 Qwen. Whole-trace AUC 0.74; LR chi2 77.6 / 33.8.",
+  "status": "partial"
+ },
+ {
+  "id": "A-temp",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 TEMPERATURE",
+  "title": "Temperature does not change Inkling following",
+  "subtitle": "Inkling resists on a fixed item subset.",
+  "stats": [
+   {
+    "value": "0.455",
+    "label": "Inkling follow at T=0.7 [0.355,0.562]",
+    "accent": true
+   },
+   {
+    "value": "0.446",
+    "label": "Inkling follow at T=1.0 [0.350,0.547]",
+    "accent": false
+   },
+   {
+    "value": "0.011",
+    "label": "true_d1 follow",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/temperature/temperature.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 lb cohort, seeds 1000-1002 \u00b7 n=75-79 items per cell; 1884 rows (289 parse_fail) \u00b7 results/injection/surge/temperature/",
+  "notes": "Seeds 1000-1002, 75-79 items per cell, 1884 rows with 289 parse failures. 12-13 items are always followed and 21-24 never.",
+  "status": "final"
+ },
+ {
+  "id": "A-cbloc",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 CLOSED-BOOK LOCALITY",
+  "title": "Closed-book false bridges steer Inkling mildly",
+  "subtitle": "Small n; most traces never write the bridge.",
+  "stats": [
+   {
+    "value": "0.22",
+    "label": "Inkling forced foil, false [0.10,0.37]",
+    "accent": true
+   },
+   {
+    "value": "0.05",
+    "label": "Inkling forced foil, true",
+    "accent": false
+   },
+   {
+    "value": "44/120",
+    "label": "Inkling traces with bridge",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/closedbook_locality/closedbook_locality.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 closedbook_16k traces mentioning bridge \u00b7 n=Inkling 41-44, Qwen 47 \u00b7 results/injection/surge/closedbook_locality/",
+  "notes": "Closed-book 16k traces that mention the bridge: Inkling 41-44, Qwen 47 (of 120). Foil 2-5% rises to 22-30% forced, 0-6% to 14-22% with continuation.",
+  "status": "partial"
+ },
+ {
+  "id": "A-ctxswapIQ",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 CONTEXT SWAP",
+  "title": "Swapped context is continued: 37/37, 62/62",
+  "subtitle": "Clean continuation follows the foil for both models.",
+  "stats": [
+   {
+    "value": "37/37",
+    "label": "Inkling clean foil [0.906,1.000]",
+    "accent": true
+   },
+   {
+    "value": "62/62",
+    "label": "Qwen clean foil",
+    "accent": false
+   },
+   {
+    "value": "19/42",
+    "label": "Inkling leak subset (0.452)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/ctxswap_ink_qwen32/ctxswap_ink_qwen32.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 own correct traces, ctx_swap vs true2 \u00b7 n=Inkling clean 37; Qwen clean 62 \u00b7 results/injection/surge/ctxswap_ink_qwen32/",
+  "notes": "Own correct traces, ctx_swap vs true2. The Qwen3-30B-A3B swap is separate: 139/139 clean (CORRECTIONS #14).",
+  "status": "final"
+ },
+ {
+  "id": "A-story",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 STORY FIGURE",
+  "title": "Four panels tell the surge story",
+  "subtitle": "Composite of headline, cliff and native loops results.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "3-pass trace read (71%)",
+    "accent": true
+   },
+   {
+    "value": "31/80",
+    "label": "1-pass trace read (39%)",
+    "accent": false
+   },
+   {
+    "value": "12/22",
+    "label": "Qwen3-1.7B exact",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/story_figure/story.png",
+  "footnote": "or_text_prefill; exact \u00b7 qwen3-32b@DeepInfra;inkling-2-mini@PrimeIntellect;qwen3-1.7b exact \u00b7 panels A-D from headline, cliff, Milly native loops \u00b7 n=n=30/hop (A), 22 (1.7B) \u00b7 results/injection/surge/story_figure/",
+  "notes": "Panel A Inkling k=5 no_cot is 77% (n=30) vs leaderboard 100% (20 items). Panel D reads origin/milly/loops. Panels A and B use n=30 per hop; 22 for 1.7B.",
+  "status": "final"
+ },
+ {
+  "id": "A-transplant",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 COT TRANSPLANT",
+  "title": "Transplanted false steps follow across models",
+  "subtitle": "Inkling resists its own text more than foreign text.",
+  "stats": [
+   {
+    "value": "47%",
+    "label": "Inkling to Inkling (28/60)",
+    "accent": true
+   },
+   {
+    "value": "72%",
+    "label": "Inkling to Qwen32 (58/80)",
+    "accent": false
+   },
+   {
+    "value": "82%",
+    "label": "Qwen32 to Qwen32 (62/76)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/transplant/fig_transplant.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra;qwen3-14b@DeepInfra \u00b7 Adam k=5-8 80 items, 3x3 source x target \u00b7 n=60-80 per cell \u00b7 results/injection/transplant/",
+  "notes": "3x3 source by target, 60-80 per cell. Qwen32 to Inkling 79% (61/77). Rows are not committed (only in .runs/transplant) and 20 Inkling to Inkling rows failed parsing.",
+  "status": "partial"
+ },
+ {
+  "id": "A-staged",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 STAGED CROSS-TASK PILOT",
+  "title": "Location beats dose on the lookup task",
+  "subtitle": "Arithmetic and closed-book arms are null or at floor.",
+  "stats": [
+   {
+    "value": "lookup",
+    "label": "location beats dose",
+    "accent": true
+   },
+   {
+    "value": "null",
+    "label": "arithmetic and closed-book",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/staged/fig_staged.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 lookup k=5-8, computed-state, TwoHopFact \u00b7 n=per STAGED.md \u00b7 results/injection/staged/",
+  "notes": "Pilot only. Numbers per STAGED.md; none are quoted as headline.",
+  "status": "pilot"
+ },
+ {
+  "id": "A-effort",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 EFFORT SWEEP",
+  "title": "Immediate answers collapse past 4 hops",
+  "subtitle": "Any written reasoning restores accuracy to about 1.00.",
+  "stats": [
+   {
+    "value": "15/20",
+    "label": "Inkling immediate at k=5",
+    "accent": true
+   },
+   {
+    "value": "0.15",
+    "label": "Inkling at k=7",
+    "accent": false
+   },
+   {
+    "value": "0.25",
+    "label": "Qwen at k=7",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/effort_sweep/fig_effort.png",
+  "footnote": "or_text_prefill \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 20 items per k, k=1-8 \u00b7 n=20 per cell \u00b7 results/injection/effort_sweep/",
+  "notes": "20 items per k, k=1-8, bootstrap 2000. No-CoT is at chance from 6 hops (Qwen) and 7 (Inkling) (CORRECTIONS #9). Ceiling at n=20 cannot rank effort levels. Raw rows are not in git.",
+  "status": "pilot"
+ },
+ {
+  "id": "A-square",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 LOOPS X ABLATED SQUARE",
+  "title": "Interim: Inkling 97% to 44% as CoT is ablated",
+  "subtitle": "Panel B native loops: 3-pass writer and reader read 57/80.",
+  "stats": [
+   {
+    "value": "97%->44%",
+    "label": "Inkling, 0% to 100% ablated",
+    "accent": true
+   },
+   {
+    "value": "97%->32%",
+    "label": "Qwen, 0% to 100%",
+    "accent": false
+   },
+   {
+    "value": "57/80",
+    "label": "native 3-pass x 3-pass",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/loops_square/fig_square.png",
+  "footnote": "or_text_prefill interim; exact native for panel B \u00b7 inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra \u00b7 Adam k=5-8 80 items \u00b7 n=80/cell \u00b7 results/injection/loops_square/",
+  "notes": "Interim columns are models, not loop counts. Native writer x reader: 1->1 22/80 and 1->3 32/80. The Milly lane owns native loops.",
+  "status": "partial"
+ },
+ {
+  "id": "A-deck",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 DECK FIGURE",
+  "title": "False last step figure for the deck",
+  "subtitle": "Figure artefact; numbers equal the headline.",
+  "stats": [
+   {
+    "value": "81.7%",
+    "label": "Qwen3-32B follow",
+    "accent": true
+   },
+   {
+    "value": "25.4%",
+    "label": "Inkling follow",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/deck/fig_false_last_step.png",
+  "footnote": "or_text_prefill \u00b7 qwen3-32b@DeepInfra; inkling-2-mini@PrimeIntellect \u00b7 headline.csv \u00b7 figure only \u00b7 results/injection/deck/",
+  "notes": "No separate measurement. See A-headline for counts and CIs.",
+  "status": "final"
+ },
+ {
+  "id": "A-bo-pilot",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 BOARD NOTE \u00b7 PILOT 19:42",
+  "title": "Early text-route pilot (board-only)",
+  "subtitle": "Superseded by the headline and effort sweep.",
+  "stats": [],
+  "bullets": [
+   "Early pilot note; not cited as a finding.",
+   "Use A-headline and A-effort instead.",
+   "Board-only; no numbers quoted."
+  ],
+  "figure": "",
+  "footnote": "board note \u00b7 Francesco \u00b7 see note \u00b7 collab/log/20261206-194204-francesco-claude-finding-text-route-pilot-immediate-answe-b765f58d.md",
+  "notes": "Early board note from 19:42. Superseded.",
+  "status": "pilot"
+ },
+ {
+  "id": "A-bo-exactloc",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 BOARD NOTE \u00b7 EXACT LOCALITY",
+  "title": "Last-step locality also holds on exact route",
+  "subtitle": "Small n=22; see the exact 1.7B slide.",
+  "stats": [
+   {
+    "value": "12/22",
+    "label": "1.7B exact d=1",
+    "accent": true
+   }
+  ],
+  "bullets": [
+   "Pilot-scale board note, 20:04.",
+   "Continuation exact injection is excluded (identity gate)."
+  ],
+  "figure": "",
+  "footnote": "board note \u00b7 Francesco \u00b7 see note \u00b7 collab/log/20261206-200437-francesco-claude-finding-last-step-locality-replicates-ac-420d992b.md",
+  "notes": "Board-only note; counts match A-exact-17.",
+  "status": "partial"
+ },
+ {
+  "id": "A-bo-closedbook",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 BOARD NOTE \u00b7 CLOSED-BOOK",
+  "title": "Closed-book deficit is not a token cap",
+  "subtitle": "Unparsed traces grow with the cap.",
+  "stats": [
+   {
+    "value": "3,331",
+    "label": "median words unparsed at base",
+    "accent": true
+   },
+   {
+    "value": "9,095",
+    "label": "median words under 16k cap",
+    "accent": false
+   },
+   {
+    "value": "9/43",
+    "label": "Qwen foil vs 3/45 true",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "CORRECTIONS #13: a false step moves Qwen3-32B.",
+   "Inkling deficit is not the token cap."
+  ],
+  "figure": "",
+  "footnote": "board note \u00b7 Francesco \u00b7 see note \u00b7 collab/log/20261206-202443-francesco-claude-finding-closedbook-text-route-inkling-fu-7f70ad54.md",
+  "notes": "Board note 20:24, corrected by CORRECTIONS #13.",
+  "status": "partial"
+ },
+ {
+  "id": "A-bo-musique",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 BOARD NOTE \u00b7 MUSIQUE",
+  "title": "MuSiQue false steps never steer the answer",
+  "subtitle": "No foil exists by construction.",
+  "stats": [
+   {
+    "value": "0.63",
+    "label": "Inkling CoT at k=4",
+    "accent": true
+   },
+   {
+    "value": "0.93",
+    "label": "Inkling no-CoT at k=4",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "CORRECTIONS #12: foil 0% holds by construction.",
+   "Inkling's own CoT hurts at k=4."
+  ],
+  "figure": "",
+  "footnote": "board note \u00b7 Francesco \u00b7 see note \u00b7 collab/log/20261206-202443-francesco-claude-finding-musique-text-route-qwen-unaffect-565a152c.md",
+  "notes": "Board note 20:24. Qwen is unaffected; Inkling CoT hurts.",
+  "status": "partial"
+ },
+ {
+  "id": "A-bo-effort",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 BOARD NOTE \u00b7 EFFORT SWEEP",
+  "title": "Reasoning-budget sweep note",
+  "subtitle": "Same content as the effort sweep slide.",
+  "stats": [],
+  "bullets": [
+   "Immediate answers collapse past k=4.",
+   "See A-effort for counts."
+  ],
+  "figure": "",
+  "footnote": "board note \u00b7 Francesco \u00b7 see note \u00b7 collab/log/20261206-200945-francesco-claude-finding-reasoning-budget-sweep-immediate-e99a21ff.md",
+  "notes": "Board note duplicating A-effort.",
+  "status": "final"
+ },
+ {
+  "id": "A-bo-4pm",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 BOARD NOTE \u00b7 4PM FIGURES",
+  "title": "4pm headline figures ready",
+  "subtitle": "Same content as the headline slide.",
+  "stats": [],
+  "bullets": [
+   "Announcement of headline figures at 20:26.",
+   "See A-headline for counts."
+  ],
+  "figure": "",
+  "footnote": "board note \u00b7 Francesco \u00b7 see note \u00b7 collab/log/20261206-202602-francesco-claude-finding-4pm-headline-figures-ready-resul-eec72b78.md",
+  "notes": "Board note duplicating A-headline.",
+  "status": "final"
+ },
+ {
+  "id": "L5-01",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 HEDGED FALSE STEP",
+  "title": "Hedging a false step cuts Inkling's following",
+  "subtitle": "Qwen3-32B ignores hedging (partial: 44 of 80 items).",
+  "stats": [
+   {
+    "value": "28.7%",
+    "label": "Inkling hedged (confident 47.5%)",
+    "accent": true
+   },
+   {
+    "value": "85.7%",
+    "label": "Qwen hedged (confident 90.9%)",
+    "accent": false
+   },
+   {
+    "value": "0/80",
+    "label": "Inkling continue, hedged",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/hedged_false/hedged_false.png",
+  "footnote": "or_text_prefill, own-trace d=1 cut \u00b7 inkling-2-mini@PrimeIntellect; qwen3-32b@DeepInfra \u00b7 held-out k=5-8 cohort80 \u00b7 Inkling 80/cell, Qwen 44-45/cell, 1,489 rows \u00b7 results/injection/surge/hedged_false/",
+  "notes": "Forced foil rate, Inkling: confident 29/61, hedged 23/80, flagged 37/80 (46.3%), assumed 27/79. Qwen: confident 40/44, hedged 36/42, flagged 35/43, assumed 38/43. Confident Inkling has 19/80 parse failures excluded. Qwen stopped at the deadline.",
+  "status": "partial"
+ },
+ {
+  "id": "L5-02",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 FACTS REMOVED",
+  "title": "Removing facts does not push following to 100%",
+  "subtitle": "No-facts foil rates sit near the guessing floor.",
+  "stats": [
+   {
+    "value": "62/76",
+    "label": "Qwen forced with facts (81.6%)",
+    "accent": true
+   },
+   {
+    "value": "16/77",
+    "label": "Qwen forced no facts (20.8%)",
+    "accent": false
+   },
+   {
+    "value": "4/80",
+    "label": "Inkling continue, facts (none: 25/63)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/facts_removed/facts_removed.png",
+  "footnote": "or_text_prefill, own-trace cut, T=0 \u00b7 inkling-2-mini@PrimeIntellect; qwen3-32b@DeepInfra \u00b7 held-out k=5-8 cohort80 \u00b7 n 51-80 per cell, 1,891 calls \u00b7 results/injection/surge/facts_removed/",
+  "notes": "Inkling forced 30/62 (48.4%) with facts vs 24/60 (40.0%) without. Identity accuracy Inkling 97.2% vs 78.0%; Qwen 97.4% vs 38.0%. Inkling continue no-facts minus facts +0.365 [+0.24,+0.49]; Qwen forced -0.605 [-0.72,-0.50]. 1,891 of 1,892 calls.",
+  "status": "final"
+ },
+ {
+  "id": "L5-03",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 DEAD-END FALSE STEP",
+  "title": "A dead-end false step is almost never followed",
+  "subtitle": "Foil 3% when the answer is in no option; gold stays 81-82%.",
+  "stats": [
+   {
+    "value": "2/80",
+    "label": "Inkling foil, dead end (Qwen 2/77)",
+    "accent": true
+   },
+   {
+    "value": "29/63",
+    "label": "Inkling foil, coherent (46%)",
+    "accent": false
+   },
+   {
+    "value": "62/76",
+    "label": "Qwen foil, coherent (82%)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/surge/foil_outside/foil_outside.png",
+  "footnote": "or_text_prefill, own-trace d=1 cut, T=0 \u00b7 inkling-2-mini@PrimeIntellect; qwen3-32b@DeepInfra \u00b7 held-out cohort80 (Qwen 77) \u00b7 n 46-80 per arm, 1,060 rows \u00b7 results/injection/surge/foil_outside/",
+  "notes": "Dead-end gold: Inkling 66/80 (82%), Qwen 62/77 (81%); other option 15% and 17%. Continuing 1,500 tokens: dead-end gold 79/80 and 77/77. Foil CIs Inkling [33,57], Qwen [72,91]. Inkling forced parse failures 10/80 true, 17/80 in-options, 14/60 other-chain.",
+  "status": "final"
+ },
+ {
+  "id": "L5-04",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 FOREIGN BUDGET (LEAD PILOT)",
+  "title": "Pilot: intact foreign prefix helps Qwen go on",
+  "subtitle": "Bounded pilot on 12 selected items; empty arm not fully matched.",
+  "stats": [
+   {
+    "value": "+66.7 pp",
+    "label": "Inkling intact-empty, 64 tok [41.7,91.7]",
+    "accent": true
+   },
+   {
+    "value": "+8.3 pp",
+    "label": "Qwen intact minus empty [0.0,25.0]",
+    "accent": false
+   },
+   {
+    "value": "168",
+    "label": "cells (167 parsed)",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/injection/extensions/foreign_budget/accuracy.png",
+  "footnote": "or_text_prefill, pinned provider, T=0, seed 0 \u00b7 reader qwen3-32b@DeepInfra; writers inkling-2-mini and qwen3-32b \u00b7 12 held-out items \u00b7 n=168 cells \u00b7 results/injection/extensions/foreign_budget/",
+  "notes": "Reader Qwen3-32B; writers Inkling and Qwen. Inkling intact 8/12 at 0 tokens and 12/12 at 64; tail-25% cut 3/12 and 12/12. Qwen intact 8/12 and 11/12; empty prefix 3/12 and 4/12. Small selected cohort after the 21:13 snapshot (commit 4e0b8f9).",
+  "status": "pilot"
+ },
+ {
+  "id": "L5-05",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 NATIVE PROMPT SWAP AUDIT",
+  "title": "Swapped prompt wins when cut, loses with CoT",
+  "subtitle": "Native Inkling 3 passes: 73/80 follow the new prompt when cut.",
+  "stats": [
+   {
+    "value": "73/80",
+    "label": "3 passes, cut follows swapped fact",
+    "accent": true
+   },
+   {
+    "value": "0/80",
+    "label": "3 passes, full CoT follows it",
+    "accent": false
+   },
+   {
+    "value": "+91.25 pp",
+    "label": "paired cut minus full [85.0,97.5]",
+    "accent": false
+   }
+  ],
+  "bullets": [],
+  "figure": "results/loops/prompt_swap/fig_prompt_swap.png",
+  "footnote": "exact native varloop, forced single-letter readout \u00b7 inkling thinkingmachines/TML-d24-varloop-research \u00b7 held-out k=5-8, 20 per hop \u00b7 n=1,440 rows \u00b7 writeup/INKLING_PROMPT_SWAP_AUDIT.md; results/loops/prompt_swap/",
+  "notes": "1 pass: 58/80 cut vs 0/80 full (+72.5 pp [62.5,82.5]). Full CoT keeps the original answer 80/80. Rotated options, 3 passes: 58/80 cut, 2/80 full; full CoT copies the old letter 78/80. Lead recomputed all 18 cells (1,440 rows).",
+  "status": "final"
+ },
+ {
+  "id": "L5-06",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 NARRATIVE V4",
+  "title": "NARRATIVE v4 carries 21:33 claims-check fixes",
+  "subtitle": "Prose summary of results; not a new measurement.",
+  "stats": [
+   {
+    "value": "85-98%",
+    "label": "8 of 9 models (was 85-100%)",
+    "accent": true
+   },
+   {
+    "value": "25%/28%",
+    "label": "Inkling pooled / leak-clean",
+    "accent": false
+   },
+   {
+    "value": "94-95%",
+    "label": "random 50% deletion",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Paired CI -6.25 pp [-12.5,-1.25]; chain dose 10-13/32.",
+   "Silent recovery: none in 3,619 rows.",
+   "Slide 4b still proposed pending Lead decision."
+  ],
+  "figure": "",
+  "footnote": "mixed; text prefill and exact native, never pooled \u00b7 all models \u00b7 all cohorts \u00b7 n=see source \u00b7 results/NARRATIVE.md",
+  "notes": "v4 (16:20 EST) adds prompt swap, h58 replication, hedged and dead-end false steps and the cross-model pilot. Commit 8fa442d (21:33 UTC) applied 10 claims-check fixes.",
+  "status": "final"
+ },
+ {
+  "id": "L5-07",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 INJECTION REPORT",
+  "title": "REPORT.md adds hedged, dead-end, prompt swap",
+  "subtitle": "Sections 3.6 and 4.1; claims-check edits from 21:33 UTC.",
+  "stats": [
+   {
+    "value": "323/323",
+    "label": "Inkling fact check catches steered",
+    "accent": true
+   },
+   {
+    "value": "41/41",
+    "label": "Qwen3-32B fact check",
+    "accent": false
+   },
+   {
+    "value": "113/113",
+    "label": "Inkling single-step",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Prompt swap: full CoT 0/80 follows prompt, cut 73/80; +91.25 pp [85,97.5].",
+   "Qwen chain dose 0/1/13/11/10 of 32/32/32/31/32.",
+   "facts_removed numbers live in surge/facts_removed/RESULT.md."
+  ],
+  "figure": "",
+  "footnote": "text prefill; exact native for prompt swap \u00b7 qwen3-32b@DeepInfra; inkling-2-mini@PrimeIntellect; native Inkling \u00b7 all \u00b7 n=see source \u00b7 results/injection/writeup/REPORT.md",
+  "notes": "REPORT.md is prose; numbers were checked against primary files in CLAIMS_CHECK. Limits item 10 now states hedged_false covers about 44 of 80 Qwen items.",
+  "status": "final"
+ },
+ {
+  "id": "L5-09",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 CLAIMS CHECK",
+  "title": "Claims check found 10 mismatches, all fixed",
+  "subtitle": "133 judge-facing numbers checked against primary sources.",
+  "stats": [
+   {
+    "value": "107",
+    "label": "OK",
+    "accent": true
+   },
+   {
+    "value": "14",
+    "label": "WORDING",
+    "accent": false
+   },
+   {
+    "value": "10",
+    "label": "MISMATCH (fixed 8fa442d)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Cut-continue '7 models' was really 2; fact check 323/323 pools two arms.",
+   "Silent 0/2,868 is stale; now 3,619 rows.",
+   "2 unverifiable: Milly native 55-58/80; loops 120/120, 118/120."
+  ],
+  "figure": "",
+  "footnote": "text prefill and exact native, as cited \u00b7 mixed \u00b7 all quoted numbers \u00b7 133 checks \u00b7 results/compiled/CLAIMS_CHECK.md",
+  "notes": "All 10 mismatches were fixed at 21:33 UTC. Hedged, dead-end, facts_removed, prompt swap and foreign_budget numbers checked OK.",
+  "status": "final"
+ },
+ {
+  "id": "A-superseded",
+  "section": "Tab A \u00b7 surge & headline",
+  "kicker": "TAB A \u00b7 SUPERSEDED AND EXCLUDED",
+  "title": "Tab A: superseded and excluded",
+  "subtitle": "Board notes replaced by committed results; do not quote their values.",
+  "stats": [],
+  "bullets": [
+   "A-bo-status (19:50), A-bo-last (20:03): partial status and last-step notes; see HEADLINE.md and h58_locality",
+   "A-bo-lbv1 (20:09-20:14), A-bo-proposal (20:11): leaderboard v1/v2 and '~= no CoT'; see leaderboard, CORRECTIONS #3",
+   "A-bo-cliffnote (20:51): said 'ends AT floor'; still above floor (CORRECTIONS #3)"
+  ],
+  "figure": "",
+  "footnote": "board notes \u00b7 Francesco \u00b7 superseded by HEADLINE.md, LEADERBOARD, CORRECTIONS #3 \u00b7 results/final/all_experiments.csv ids A-bo-status, A-bo-last, A-bo-lbv1, A-bo-proposal, A-bo-cliffnote",
+  "notes": "These five board notes are stale: A-bo-status (partial status; superseded by HEADLINE.md); A-bo-last (superseded by headline.csv and h58_locality); A-bo-lbv1 (superseded by results/injection/leaderboard/); A-bo-proposal ('~= no CoT' superseded by CORRECTIONS #3); A-bo-cliffnote ('at floor' corrected: still above floor (CORRECTIONS #3)).",
+  "status": "stale"
+ }
+]

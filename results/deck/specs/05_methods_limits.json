@@ -1,0 +1,382 @@
+[
+ {
+  "id": "M-task",
+  "section": "Methods",
+  "kicker": "METHODS · THE TASK",
+  "title": "Multi-hop lookup puzzles with four options",
+  "subtitle": "The facts are in the prompt; the model follows k links to one of four lettered options.",
+  "stats": [
+   {
+    "value": "25%",
+    "label": "guessing rate (4 options)",
+    "accent": true
+   },
+   {
+    "value": "k",
+    "label": "hops from question to answer",
+    "accent": false
+   },
+   {
+    "value": "d = k-hop",
+    "label": "distance from the end of the chain",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "d = 1 is the last intermediate step before the answer; d >= 2 are earlier steps",
+   "A false step plants a wrong entity; the foil is the wrong option it leads to",
+   "No natural item reaches k >= 5, so the mechanism is shown for in-context lookup"
+  ],
+  "footnote": "task · all models · chance 25% · results/final/SUMMARY.md glossary; results/final/04_methods_and_reproducibility.md",
+  "notes": "Every puzzle is a chain of lookups such as A's manager is B. The answer is one of four options, so guessing scores 25%. We edit the model's written reasoning and watch whether the letter changes. d counts how far an edited step sits from the end.",
+  "status": "final"
+ },
+ {
+  "id": "M-routes",
+  "section": "Methods",
+  "kicker": "METHODS · TWO ROUTES, NEVER POOLED",
+  "title": "Two routes answer different questions",
+  "subtitle": "Results from the two routes are reported side by side and never combined.",
+  "stats": [
+   {
+    "value": "text",
+    "label": "OpenRouter assistant prefill",
+    "accent": true
+   },
+   {
+    "value": "exact",
+    "label": "native token replay",
+    "accent": false
+   },
+   {
+    "value": "0",
+    "label": "pooled numbers across routes",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Text: the edited reasoning is the start of the reply, reasoning off; it conditions on text, not exact tokens",
+   "Exact: Qwen3-1.7B on Modal H100 and Inkling varloop on a Modal B200 replay the model's own token IDs",
+   "Text-route retention figures do not carry over: entities_only is 97-100% on text, 30/80 vs 57/80 exact (#25)"
+  ],
+  "footnote": "text = or_text_prefill, temp 0, seed 0, provider pinned · exact = Modal · results/final/04_methods_and_reproducibility.md 2.1; results/final/CORRECTIONS.md #25",
+  "notes": "The text route is cheap and covers many models, but it is text-conditioned. The exact route replays tokens, but only for Qwen3-1.7B and Inkling loops. Never quote a text-route number as if it were exact, or the reverse.",
+  "status": "final"
+ },
+ {
+  "id": "M-measures",
+  "section": "Methods",
+  "kicker": "METHODS · MEASURES",
+  "title": "Forced readout, pre-answer cut, leak filter",
+  "subtitle": "We stop the reasoning and force one letter, then check the cut did not already contain the answer.",
+  "stats": [
+   {
+    "value": "A-D",
+    "label": "forced readout letter",
+    "accent": true
+   },
+   {
+    "value": "clean",
+    "label": "cut text does not name the answer",
+    "accent": false
+   },
+   {
+    "value": "1/3/5",
+    "label": "Inkling loop passes (3 = normal)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Pre-answer cut: reasoning cut just before it first states the final answer, so it cannot be copied",
+   "Clean (leak filter): keep only rows whose cut text does not already name the answer",
+   "Loop passes: 1 and 5 are off-distribution for Inkling; follow rate = answer became the foil"
+  ],
+  "footnote": "forced readout · Inkling 2 Mini, Qwen3 family · results/final/SUMMARY.md glossary; results/final/CORRECTIONS.md #2",
+  "notes": "Forced readout makes the model output one letter immediately. The pre-answer cut and the clean filter guard against the answer being sitting in the text. Cite one filter per sentence: 86% and 28% leak-clean, or 82% and 25% unfiltered.",
+  "status": "final"
+ },
+ {
+  "id": "M-models",
+  "section": "Methods",
+  "kicker": "METHODS · MODELS AND PROVIDERS",
+  "title": "Which model ran where",
+  "subtitle": "Providers are pinned on the text route; some are not recorded for older shards.",
+  "stats": [
+   {
+    "value": "3 pass",
+    "label": "Inkling on PrimeIntellect",
+    "accent": true
+   },
+   {
+    "value": "DeepInfra",
+    "label": "Qwen3-32B provider",
+    "accent": false
+   },
+   {
+    "value": "B200",
+    "label": "Inkling exact loops (Modal)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Inkling 2 Mini (thinkingmachines) at 3 passes; Qwen3 1.7B-32B, 30B-A3B, Qwen3.5-9B; some Phi-4, GLM, Llama 3.3 70B",
+   "Exact: Qwen3-1.7B (H100) and Inkling varloop checkpoint rev 422ff4f8 (B200, native tokens)",
+   "Prefill honored only on some providers: PrimeIntellect and DeepInfra pass; gpt-oss gets no prefill (400)"
+  ],
+  "footnote": "OpenRouter text route; Modal exact route · results/injection/leaderboard/model_probe.csv · results/final/04_methods_and_reproducibility.md 2.1-2.3",
+  "notes": "On the text route the provider is pinned with fallbacks off, since several providers restart instead of continuing a prefill. Inkling mini uses PrimeIntellect; Qwen3-32B uses DeepInfra. Gaps in this record are on the provenance slide.",
+  "status": "final"
+ },
+ {
+  "id": "M-cohorts",
+  "section": "Methods",
+  "kicker": "METHODS · COHORTS",
+  "title": "Cohorts of 80, 200 and 350 rows, not pooled",
+  "subtitle": "Different cohorts have different k ranges.",
+  "stats": [
+   {
+    "value": "80",
+    "label": "frozen held-out k=5-8 (20 per k)",
+    "accent": true
+   },
+   {
+    "value": "200",
+    "label": "k=5-8, 50 per k (e4 cohort)",
+    "accent": false
+   },
+   {
+    "value": "350",
+    "label": "headline d=1 rows, Qwen3-32B",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Exact Qwen3-1.7B: 30 items (k=1-5), 22 usable pairs. Inkling loops: 80 (k=5-8) plus 40 (k=1-4)",
+   "Headline 350 rows = k=1-5 (269/350 Qwen d=1 rows) plus k=6-8; Inkling has 331 rows after parse exclusion",
+   "Small cells: 2x2 test 20 items per cell, cross-model transfer pilot 12 items"
+  ],
+  "footnote": "text route unless stated · cohorts 80/200/350, exact 22-30 · results/final/04_methods_and_reproducibility.md cohort table; results/final/CORRECTIONS.md #10",
+  "notes": "Always say which cohort a number comes from. The headline pool is not k=5-8 only, which was a correction. Cohort sizes and k ranges are in the methods file.",
+  "status": "final"
+ },
+ {
+  "id": "M-stats",
+  "section": "Methods",
+  "kicker": "METHODS · STATISTICS",
+  "title": "Wilson, paired item bootstrap and Holm",
+  "subtitle": "Intervals are 95%; shared items make row-level Wilson too narrow.",
+  "stats": [
+   {
+    "value": "21/23",
+    "label": "claims survive Holm",
+    "accent": true
+   },
+   {
+    "value": "2,000",
+    "label": "bootstrap draws, seed 0",
+    "accent": false
+   },
+   {
+    "value": "10,000",
+    "label": "paired draws, exact ablation",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Wilson 95% on single proportions; bootstrap resamples items, not rows, and recomputes the pooled ratio",
+   "Paired contrasts: exact sign test over items; Holm correction applied only to the 23-test tab B ledger",
+   "No multiple-comparison correction elsewhere; bootstrap [0,0] or [100,100] is degenerate, not certainty"
+  ],
+  "footnote": "stats · all cohorts · results/final/04_methods_and_reproducibility.md 3 (conventions); python -m src.cot.ext.stats; exact ablation seed 9126",
+  "notes": "Wilson intervals on multi-row cells ignore that rows share items, so item bootstrap is the main interval. Only the tab B ledger is Holm corrected. Model calls run at temperature 0 with API seed 0.",
+  "status": "final"
+ },
+ {
+  "id": "C-say",
+  "section": "Corrections & limits",
+  "kicker": "CORRECTIONS · SAY THIS, NOT THAT (1/2)",
+  "title": "Headline numbers: say the corrected value",
+  "subtitle": "Corrected value from CORRECTIONS.md is the one to quote.",
+  "stats": [
+   {
+    "value": "1.8%",
+    "label": "Qwen3-32B single false step",
+    "accent": true
+   },
+   {
+    "value": "5.9%",
+    "label": "Inkling single false step",
+    "accent": false
+   },
+   {
+    "value": "20/1,120",
+    "label": "Qwen3-32B, grown shards",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Not 15/888; one filter per sentence: 86% / 28% leak-clean, or 82% / 25% unfiltered (#1, #2)",
+   "Last-25% cut stays above the no-CoT floor: Inkling +12 pp, Qwen3-32B +16 pp; floor at 50% / 100% cut (#3)",
+   "Inkling follow rate by depth: 14% at k=2-4, 84% clean at k=6-8, not 25-28% pooled (#4)"
+  ],
+  "footnote": "text route · Qwen3-32B, Inkling · results/final/CORRECTIONS.md #1-#4; results/final/SUMMARY.md",
+  "notes": "Say single false step 1.8% for Qwen3-32B and 5.9% for Inkling, with one filter per sentence. Do not say the last 25% cut reaches the floor. Do not quote one pooled Inkling follow rate; give depth.",
+  "status": "final"
+ },
+ {
+  "id": "C-say2",
+  "section": "Corrections & limits",
+  "kicker": "CORRECTIONS · SAY THIS, NOT THAT (2/2)",
+  "title": "Repair, silence and capacity claims",
+  "subtitle": "Several earlier claims hold only in a narrower setting.",
+  "stats": [
+   {
+    "value": "4/600",
+    "label": "follow at k<=5 only",
+    "accent": true
+   },
+   {
+    "value": "34/177",
+    "label": "Inkling follows at k=7",
+    "accent": false
+   },
+   {
+    "value": "3,619",
+    "label": "rows, no hidden recovery",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Not 'one false step is nearly always corrected': k<=5 only; repair mostly follows an answer already written (#16)",
+   "Not 'silent 0/487': none hidden in 3,619 rows; explicit correction 3,406 (94.1%), followed 205 (5.7%) (#17)",
+   "No-CoT is at chance by 7 hops (not ~4-5); capacity gap 1.05 [0.45, 1.50], not 1.00 (#9, #6)"
+  ],
+  "footnote": "text route · Inkling, Qwen3-32B · results/final/CORRECTIONS.md #6, #9, #16, #17; results/compiled/CLAIMS_CHECK.md W1",
+  "notes": "Do not say every false step is corrected. It is true at k up to 5; at k=7 Inkling follows 34 of 177. Do not say the written steps are all true; that wording is banned. Say the steps are the model's own, unedited.",
+  "status": "final"
+ },
+ {
+  "id": "C-prov",
+  "section": "Corrections & limits",
+  "kicker": "CORRECTIONS · PROVENANCE GAPS (#21)",
+  "title": "Some model and provider records are incomplete",
+  "subtitle": "Counts recount from rows, but these provenance items are unresolved.",
+  "stats": [
+   {
+    "value": "2",
+    "label": "Qwen3-1.7B revisions in repo",
+    "accent": true
+   },
+   {
+    "value": "2",
+    "label": "Llama 3.3 70B providers",
+    "accent": false
+   },
+   {
+    "value": "0",
+    "label": "providers recorded: gpt-oss, R1",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Qwen3-1.7B revision: c1899de2 in shared_qwen_pilot.py, 70d244cc in results; which one ran is unknown",
+   "Llama 3.3 70B: DeepInfra (Adam) vs Groq (tab B), two separate runs, not merged",
+   "Inkling 3 passes on OpenRouter not verified; gpt-oss and deepseek-r1 providers absent from shards"
+  ],
+  "footnote": "provenance · Qwen3-1.7B, Llama 3.3 70B, gpt-oss, deepseek-r1 · results/final/CORRECTIONS.md #21; results/final/04_methods_and_reproducibility.md",
+  "notes": "State these as caveats when a number depends on them. They do not change recounted counts, but a reviewer may ask which exact revision or provider produced a row.",
+  "status": "partial"
+ },
+ {
+  "id": "C-repro",
+  "section": "Corrections & limits",
+  "kicker": "CORRECTIONS · REPRODUCIBILITY (#22)",
+  "title": "Some figures cannot be rebuilt from the repo",
+  "subtitle": "Counts recount from committed rows; redrawing needs ignored run storage.",
+  "stats": [
+   {
+    "value": "4",
+    "label": "tools that read .runs/ (gitignored)",
+    "accent": true
+   },
+   {
+    "value": "0",
+    "label": "model calls for committed-row recounts",
+    "accent": false
+   },
+   {
+    "value": "1",
+    "label": "GPU needed to rerun exact route",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "src.eval.headline, src.eval.cliff, src.cot.leaderboard and scripts/e4_refresh.sh read .runs/, not in git",
+   "Context-swap leak filter needs CoT text that is not committed; tab A transplant has a figure only",
+   "Rebuildable now: headline_leakcheck, src.cot.ext.stats, plot_sample_f1/f2, loops/square/rows.jsonl counts"
+  ],
+  "footnote": "reproducibility · results/final/CORRECTIONS.md #22; results/final/SUMMARY.md section 6; results/final/04_methods_and_reproducibility.md section 6",
+  "notes": "Say plainly that some figures were drawn from run storage that is not in git. The numbers recount from committed rows, but the figures cannot be redrawn without .runs/. Exact-route reruns need a GPU and Lead authorization.",
+  "status": "partial"
+ },
+ {
+  "id": "C-dnc",
+  "section": "Corrections & limits",
+  "kicker": "CORRECTIONS · DO NOT CITE",
+  "title": "Stale and excluded results stay off the slides",
+  "subtitle": "Never quote these as findings.",
+  "stats": [
+   {
+    "value": "0/4",
+    "label": "exact 1.7B injection identity pairs",
+    "accent": true
+   },
+   {
+    "value": "92/92",
+    "label": "stale 30B-A3B context swap",
+    "accent": false
+   },
+   {
+    "value": "5",
+    "label": "item pilot qwen17-frozen-pilot",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "Excluded: exact Qwen3-1.7B continue-from-edit failed its identity gate, so no exact continuation outcome (#20)",
+   "Stale: hub notes 1955, 2002-2004; or_text_prefill_v1; legacy full-trace ablation; CTX_SWAP_raw.txt (92/92)",
+   "Withdrawn wording: 'every written step is true'; 'one false step is nearly always corrected'; 'no loop data posted'"
+  ],
+  "footnote": "stale or excluded · results/final/CORRECTIONS.md #14, #19, #20, #27; results/final/all_experiments.csv; results/compiled/CLAIMS_CHECK.md",
+  "notes": "If a number appears only in a stale source, drop it. Figures from these runs carry a do-not-cite caption in captions.json. The current context-swap value is 139/139, held by the Lead pending audit.",
+  "status": "excluded"
+ },
+ {
+  "id": "C-scope",
+  "section": "Corrections & limits",
+  "kicker": "CORRECTIONS · SCOPE LIMITS",
+  "title": "The mechanism is shown for in-context lookup",
+  "subtitle": "Constructed puzzles, arithmetic and state tracking, not open-ended reasoning.",
+  "stats": [
+   {
+    "value": "k<5",
+    "label": "no natural item reaches k>=5",
+    "accent": true
+   },
+   {
+    "value": "20",
+    "label": "items per cell in the 2x2 test",
+    "accent": false
+   },
+   {
+    "value": "56%",
+    "label": "Inkling parse failures, worst arm",
+    "accent": false
+   }
+  ],
+  "figure": "results/compiled/figs/fig06_scope.png",
+  "footnote": "scope · text route and exact route · results/final/SUMMARY.md section 5; results/SHARED_RESULTS.md Caveats and F",
+  "notes": "Scope is the main limit. The evidence is lookup puzzles plus constructed arithmetic and ball-swap tracking. Cut-vs-fresh has no exact-route check. Unparseable forced answers are excluded and are not random.",
+  "status": "final"
+ }
+]

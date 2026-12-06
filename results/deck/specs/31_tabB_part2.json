@@ -1,0 +1,1216 @@
+[
+ {
+  "id": "B-redteam",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · REDTEAM",
+  "title": "Audit: no claim fatally wrong, one corrected",
+  "subtitle": "Recomputed from rows, no model calls; the '98-99% corrected at k<=6' claim fails for Inkling at k=6.",
+  "stats": [
+   {
+    "value": "10/140",
+    "label": "Inkling follows false step at k=6",
+    "accent": true
+   },
+   {
+    "value": "0",
+    "label": "claims fatally wrong"
+   }
+  ],
+  "bullets": [
+   "Recomputed counts match the rows; one count was off by 1",
+   "Inkling follows a false step in 10/140 at k=6 and 34/177 at k=7",
+   "Repair mostly measures edits made after the answer was written (60/262 before, 1/247 after)"
+  ],
+  "footnote": "audit, no model calls · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · recomputation from rows · results/injection/extensions/redteam/; results/final/CORRECTIONS.md #16",
+  "notes": "A red-team audit recomputed counts from the committed rows. Counts match, one off by 1. The claim that a single false step is corrected 98-99% of the time holds only up to k=5 (CORRECTIONS #16).",
+  "status": "final"
+ },
+ {
+  "id": "B-relabel",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · RELABEL",
+  "title": "Inkling keeps a false step silently in 12.9%",
+  "subtitle": "Continue arm: explicit retraction 81.2%, silent recovery 12.9%, followed 5.9%; Qwen silent 1/1,032.",
+  "stats": [
+   {
+    "value": "81.2%",
+    "label": "Inkling explicit retraction",
+    "accent": true
+   },
+   {
+    "value": "12.9%",
+    "label": "silent recovery [11.0,15.0]"
+   },
+   {
+    "value": "5.9%",
+    "label": "follows false step [4.6,7.4]"
+   }
+  ],
+  "figure": "results/injection/extensions/relabel/fig_relabel.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · pooled synthetic, single and re-imposed false step, continue · Inkling n=1,109, Qwen n=1,032 · results/injection/extensions/relabel/",
+  "notes": "Pooled single and re-imposed false-step rows relabelled by how the model handles the error. Inkling retracts explicitly 81.2%, recovers silently 12.9%, and follows the false step 5.9% (n=1,109). Qwen almost never recovers silently (1/1,032). This supersedes the older dynamics table.",
+  "status": "final"
+ },
+ {
+  "id": "B-relorder",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · RELORDER",
+  "title": "Pruned fact list helps Qwen by +14 to +36 pp",
+  "subtitle": "Mostly fact-set size: a 12-fact pruned list beats the full list when the cut start hop j varies.",
+  "stats": [
+   {
+    "value": "+36 pp",
+    "label": "Qwen j=1 pruned minus full",
+    "accent": true
+   },
+   {
+    "value": "41/42",
+    "label": "pruned j=1 (full 26/42)"
+   }
+  ],
+  "figure": "results/injection/extensions/relorder/fig_relorder.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · 42 items k=6-8, every start j · 840 calls · results/injection/extensions/relorder/",
+  "notes": "On 42 items with fresh 3-hop sub-questions at every start hop j, Qwen gains 14 to 36 pp from the pruned fact list. The effect is read as fact-set size rather than ordering. The j=1 gain is +36 pp [+19,+52].",
+  "status": "final"
+ },
+ {
+  "id": "B-remaining_hops",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · REMAINING HOPS",
+  "title": "Three hops left leaves half the answers wrong",
+  "subtitle": "Own trace cut with 3 hops left scores far below an immediate answer to a 3-hop question.",
+  "stats": [
+   {
+    "value": "61/95",
+    "label": "Inkling cut, 3 hops left (64%)",
+    "accent": true
+   },
+   {
+    "value": "55/113",
+    "label": "Qwen cut, 3 hops left (49%)"
+   },
+   {
+    "value": "30/30",
+    "label": "Inkling immediate 3-hop"
+   }
+  ],
+  "figure": "results/injection/extensions/remaining_hops/fig_remaining_hops.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · synthetic k=4-8, 30/k, own trace cut at hop j · 150 items, 1,981 calls · results/injection/extensions/remaining_hops/; Inkling 61/95 corrected (65/105 in csv)",
+  "notes": "Own traces cut at hop j on k=4-8 synthetic items. With 3 hops left the cut scores 49-64%, versus 30/30 and 29/30 for an immediate answer to the same hops. Inkling uses the corrected derived count 61/95; the source csv shows the older 65/105.",
+  "status": "final"
+ },
+ {
+  "id": "B-replicate",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · REPLICATE",
+  "title": "The cut-vs-fresh gap replicates",
+  "subtitle": "Frozen held-out k=5-8: cutting costs 34-43 pp against a fresh sub-question.",
+  "stats": [
+   {
+    "value": "+43 pp",
+    "label": "Inkling fresh minus cut [30,56]",
+    "accent": true
+   },
+   {
+    "value": "+34 pp",
+    "label": "Qwen fresh minus cut [21,47]"
+   },
+   {
+    "value": "34/63",
+    "label": "Inkling cut (fresh 61/63)"
+   }
+  ],
+  "figure": "results/injection/extensions/replicate/fig_replicate.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · frozen held-out k=5-8, first 20/k · 80 items, 2,074 calls · results/injection/extensions/replicate/",
+  "notes": "On 80 frozen held-out items, an own trace cut with 3 hops left scores 34/63 for Inkling and 30/70 for Qwen, against 61/63 and 54/70 for a fresh sub-question. Traces from this run are reused by cutcontinue, lang, punct and temp.",
+  "status": "final"
+ },
+ {
+  "id": "B-routes",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · ROUTES",
+  "title": "Text and exact routes agree on 5 claims",
+  "subtitle": "No exact check exists for truncation, cut-vs-fresh or continuation.",
+  "stats": [
+   {
+    "value": "5",
+    "label": "claims agreeing in direction",
+    "accent": true
+   },
+   {
+    "value": "22-30",
+    "label": "items per exact check"
+   }
+  ],
+  "bullets": [
+   "Agreement in direction on 5 claims across the two routes",
+   "No exact check for truncation, cut-vs-fresh, or continuation",
+   "No model calls; null row, a file comparison only"
+  ],
+  "footnote": "exact + or_text_prefill · Qwen3-1.7B (Modal) vs Inkling, Qwen3-32B (text) · files in tree · 22-30 items exact · results/injection/extensions/routes/routes.csv",
+  "notes": "A file-only comparison of the exact-token route (Qwen3-1.7B local) with the text route (Inkling, Qwen3-32B). Five claims agree in direction. Three claims have no exact-token check. No model calls were made, and the loops results were absent at the time of writing.",
+  "status": "null"
+ },
+ {
+  "id": "B-statetrack",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · STATETRACK",
+  "title": "Silent state tracking sits at 25% (chance)",
+  "subtitle": "Immediate answers at k=4-8 are at chance; full reasoning reaches 98-100%.",
+  "stats": [
+   {
+    "value": "25/100",
+    "label": "Inkling immediate, k=4-8 [18,34]",
+    "accent": true
+   },
+   {
+    "value": "26/100",
+    "label": "Qwen immediate [18,35]"
+   },
+   {
+    "value": "98/100",
+    "label": "Inkling full reasoning"
+   }
+  ],
+  "figure": "results/injection/extensions/statetrack/fig_statetrack.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 140 new items k=2-8, 20/k · 1,558 calls · results/injection/extensions/statetrack/",
+  "notes": "On 140 new state-tracking items, an immediate answer at k=4-8 is at chance (25/100 and 26/100), against 98/100 and 100/100 with full reasoning. Cut vs fresh gaps are +25 to +37 pp. A false state is caught at once by Inkling in 82%, while Qwen's first answer is the foil in 94/100.",
+  "status": "final"
+ },
+ {
+  "id": "B-stats",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · STATS",
+  "title": "21 of 23 extension tests survive Holm",
+  "subtitle": "The two failures are paraphrase nulls; the '~98% corrected' claim fails.",
+  "stats": [
+   {
+    "value": "21/23",
+    "label": "tests survive Holm",
+    "accent": true
+   },
+   {
+    "value": "65/1109",
+    "label": "Inkling follows single false step"
+   },
+   {
+    "value": "36/1110",
+    "label": "Qwen re-imposed (3.2%)"
+   }
+  ],
+  "figure": "results/injection/extensions/stats/fig_claims.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · all extension rows · 23 tests · results/injection/extensions/stats/",
+  "notes": "All extension claims were re-tested with Holm correction: 21 of 23 survive and both failures are paraphrase nulls. The earlier '~98% corrected' claim fails. Inkling follows a single false step 65/1,109 and Qwen follows a re-imposed one 36/1,110 (3.2% [2.2,4.4]). The prose table still shows older Qwen counts.",
+  "status": "final"
+ },
+ {
+  "id": "B-temp",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · TEMP",
+  "title": "The cut-vs-fresh gap persists at T=0.7",
+  "subtitle": "Sampled at seeds 1-3, the gap is +35 pp (Inkling) and +32 pp (Qwen) versus +41 and +34 at T=0.",
+  "stats": [
+   {
+    "value": "57/96",
+    "label": "Inkling cut (fresh 91/96)",
+    "accent": true
+   },
+   {
+    "value": "40/96",
+    "label": "Qwen cut (fresh 71/96)"
+   },
+   {
+    "value": "+35 pp",
+    "label": "Inkling gap at T=0.7"
+   }
+  ],
+  "figure": "results/injection/extensions/temp/temp.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · frozen held-out k=5-8, 8/k, T=0.7 seeds 1-3 · 32 items/model, 384 calls · results/injection/extensions/temp/",
+  "notes": "The cut-vs-fresh gap was repeated at T=0.7 on 32 items per model (8 per k, 3 seeds, 384 calls). Cut accuracy is 59% and 42%, fresh 95% and 74%. The gap shrinks slightly from T=0 (+41, +34) but does not close.",
+  "status": "final"
+ },
+ {
+  "id": "B-thirdmodel",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · THIRDMODEL",
+  "title": "Two more Qwen models show the same cut gap",
+  "subtitle": "Qwen3-14B and Qwen3.5-9B: cut 3 hops left is far below a fresh sub-question.",
+  "stats": [
+   {
+    "value": "28/60",
+    "label": "Qwen3-14B cut (fresh 45/60)",
+    "accent": true
+   },
+   {
+    "value": "19/60",
+    "label": "Qwen3.5-9B cut (fresh 35/60)"
+   },
+   {
+    "value": "+28 pp",
+    "label": "14B reduction [12,43]"
+   }
+  ],
+  "figure": "results/injection/extensions/thirdmodel/fig_thirdmodel.png",
+  "footnote": "or_text_prefill · Qwen3-14B@DeepInfra; Qwen3.5-9B@PrimeIntellect · frozen held-out k=5-8, 15/k · 60 items/model · results/injection/extensions/thirdmodel/",
+  "notes": "Replicated on 60 held-out items per model. Qwen3-14B scores 28/60 cut vs 45/60 fresh, and Qwen3.5-9B 19/60 vs 35/60. Reduction cells show +28 [12,43] and +27 [13,40] pp. DeepSeek-R1 was excluded because its reasoning is mandatory.",
+  "status": "final"
+ },
+ {
+  "id": "B-transplant",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · TRANSPLANT",
+  "title": "The prefix benefit survives a reader swap",
+  "subtitle": "Cross-model prefixes keep their value; the last entity alone lifts 30-36% to 89-92%.",
+  "stats": [
+   {
+    "value": "67/98",
+    "label": "Inkling reads Qwen prefix",
+    "accent": true
+   },
+   {
+    "value": "52/98",
+    "label": "Qwen reads Inkling prefix"
+   },
+   {
+    "value": "89-92%",
+    "label": "last entity alone"
+   }
+  ],
+  "figure": "results/injection/extensions/transplant/fig_transplant.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra; gpt-4o-mini@OpenAI (paraphraser) · synthetic k=5-8, 120 items · 2,594 rows + 292 paraphrase calls · results/injection/extensions/transplant/",
+  "notes": "On 120 synthetic k=5-8 items with 2,594 rows, the benefit of a written prefix survives swapping the reader, paraphrase by gpt-4o-mini and one-word compression. Giving only the last entity lifts accuracy from 30-36% to 89-92%. The paraphrase nulls do not pass Holm.",
+  "status": "final"
+ },
+ {
+  "id": "B-visible",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · VISIBLE",
+  "title": "Visible-reasoning models also fail when cut",
+  "subtitle": "Llama-3.3-70B and Phi-4: cut 3 hops left vs fresh; full CoT 40/40 for both.",
+  "stats": [
+   {
+    "value": "28/40",
+    "label": "Llama cut (fresh 39/40)",
+    "accent": true
+   },
+   {
+    "value": "+28 pp",
+    "label": "Llama gap [15,42]"
+   },
+   {
+    "value": "+55 pp",
+    "label": "Phi-4 gap"
+   }
+  ],
+  "figure": "results/injection/extensions/visible/fig_visible.png",
+  "footnote": "or_text_prefill · Llama-3.3-70B@Groq; Phi-4@DeepInfra · frozen held-out k=5-8, 10/k · 40 items/model · results/injection/extensions/visible/",
+  "notes": "Two visible-reasoning models were cut at 3 hops left on 40 held-out items each. Llama scores 28/40 against 39/40 for a fresh 3-hop question (+28 pp [15,42]), and Phi-4 shows a +55 pp gap. Full chain of thought is 40/40 for both.",
+  "status": "final"
+ },
+ {
+  "id": "L12-04",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · SUMMARY",
+  "title": "Silent capacity: 5.4 hops Inkling, 4.35 Qwen",
+  "subtitle": "Synthesis of capacity, remaining_hops, mechanism and replicate; k50 difference is 1.05.",
+  "stats": [
+   {
+    "value": "5.40",
+    "label": "Inkling k50 [5.05,5.70]",
+    "accent": true
+   },
+   {
+    "value": "4.35",
+    "label": "Qwen k50 [4.05,4.90]"
+   },
+   {
+    "value": "61/95",
+    "label": "Inkling cut, 3 hops left"
+   }
+  ],
+  "figure": "results/injection/extensions/summary/fig_summary.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect (3 passes); Qwen3-32B@DeepInfra · synthetic lookups 30/k; replicate on Adam frozen k=5-8 · 240 items/model · results/injection/extensions/summary/SUMMARY.md; CORRECTIONS #6",
+  "notes": "This synthesis puts the capacity curve and the cut-vs-fresh tests on one figure. k50 is 5.40 for Inkling and 4.35 for Qwen3-32B, a difference of 1.05 (CORRECTIONS #6). With 3 hops left the corrected Inkling count is 61/95, against 30/30 for an immediate 3-hop answer.",
+  "status": "final"
+ },
+ {
+  "id": "L12-05",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · SYNTHESIS",
+  "title": "Five questions answered from existing runs",
+  "subtitle": "Q1 capacity, Q2 cut text, Q3 false step, Q4 loops; 113 plotted values.",
+  "stats": [
+   {
+    "value": "65/1109",
+    "label": "Inkling follows false step",
+    "accent": true
+   },
+   {
+    "value": "20/1120",
+    "label": "Qwen follows false step"
+   },
+   {
+    "value": "57/80",
+    "label": "Inkling 3 passes (1 pass 22/80)"
+   }
+  ],
+  "figure": "results/injection/extensions/synthesis/fig_answers.png",
+  "footnote": "or_text_prefill + exact, labelled per number · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra; Qwen3-1.7B exact; native Inkling varloop · mixed cohorts · 113 plotted values · results/injection/extensions/synthesis/ANSWERS.md",
+  "notes": "A synthesis of 113 plotted values from earlier runs. A single false step is followed by Inkling 65/1,109 and Qwen 20/1,120 on continue, while a forced d=1 readout is followed 82% (Qwen) and 34% (Inkling). Native 3-pass Inkling reaches 57/80 against 22/80 at 1 pass. Exact Qwen3-1.7B scores 12/22 vs 0/22.",
+  "status": "final"
+ },
+ {
+  "id": "L12-06",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · NARRATIVE",
+  "title": "Prose layers add no new numbers",
+  "subtitle": "No new numbers: everything is copied from the cited FINDINGS files.",
+  "stats": [
+   {
+    "value": "0",
+    "label": "new numbers",
+    "accent": true
+   }
+  ],
+  "bullets": [
+   "Prose only; numbers not recomputed here",
+   "Every number comes from extensions/<name>/FINDINGS.md",
+   "Superseded for the deck by results/NARRATIVE.md v4"
+  ],
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect (3 passes); Qwen3-32B@DeepInfra · as in the cited FINDINGS · extensions/explain/EXPLAINERS.md; vision/VISION.md; narrative/",
+  "notes": "These prose documents explain and summarise earlier extension findings and add no new numbers. They are superseded for the deck by results/NARRATIVE.md v4 and results/compiled/DECK_DRAFT.md.",
+  "status": "final"
+ },
+ {
+  "id": "L6-01",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · WHICHNAME",
+  "title": "Reversing chain names costs 38-44 pp",
+  "subtitle": "Own correct trace cut with 1 hop left; names reversed in reasoning only.",
+  "stats": [
+   {
+    "value": "19/32",
+    "label": "Inkling all reversed (unedited 31/32)",
+    "accent": true
+   },
+   {
+    "value": "17/32",
+    "label": "Qwen all reversed (unedited 31/32)"
+   },
+   {
+    "value": "-44 pp",
+    "label": "Qwen vs unedited [-63,-28]"
+   }
+  ],
+  "figure": "results/injection/extensions/whichname/fig_whichname.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 32 frozen held-out items k=5-8 (8/k), cut 1 hop left · 32 items/model, 8 arms · results/injection/extensions/whichname/",
+  "notes": "On 32 held-out items, reversing every chain name in the reasoning drops Inkling to 19/32 and Qwen to 17/32 against 31/32 unedited. Qwen's 17/32 is only about halfway to its empty floor of 7/32. Only one rename type and one seed were tested.",
+  "status": "final"
+ },
+ {
+  "id": "L6-02",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · ALIAS",
+  "title": "A wrong legend steers Qwen to the foil 33/36",
+  "subtitle": "Code-word entities with a legend in context keep most accuracy; a wrong legend is followed.",
+  "stats": [
+   {
+    "value": "33/36",
+    "label": "Qwen answers foil, wrong legend",
+    "accent": true
+   },
+   {
+    "value": "18/36",
+    "label": "Inkling answers foil [35,66]"
+   },
+   {
+    "value": "17/36",
+    "label": "Inkling no legend (Qwen 7/36)"
+   }
+  ],
+  "figure": "results/injection/extensions/alias/fig_alias.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 36 frozen held-out items k=5-8 (9/k), cut 1 hop left · 36 items/model, 6 arms · results/injection/extensions/alias/",
+  "notes": "With a wrong legend Qwen answers the foil in 33/36 and Inkling in 18/36 (7 unparsed). A correct legend keeps 27-32/36. With no legend Inkling falls to 17/36 and Qwen to 7/36, but Qwen's 17 unparsed rows mean that is not a clean floor.",
+  "status": "final"
+ },
+ {
+  "id": "L6-03",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · ARITHSYM",
+  "title": "Digits matter: removing them costs 71 pp",
+  "subtitle": "Arithmetic traces cut after the written final value; operators and wording barely matter.",
+  "stats": [
+   {
+    "value": "20/70",
+    "label": "Inkling digits removed (unedited 70/70)",
+    "accent": true
+   },
+   {
+    "value": "18/70",
+    "label": "Qwen digits removed (68/70)"
+   },
+   {
+    "value": "-71 pp",
+    "label": "digits removed [-81,-60]"
+   }
+  ],
+  "figure": "results/injection/extensions/arithsym/fig_arithsym.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 70 arithmetic items k=3-8, own trace cut after final value · 70 items/model, 8 arms · results/injection/extensions/arithsym/",
+  "notes": "On 70 arithmetic items, removing all digits drops accuracy to 20/70 and 18/70, near the floor of about 25-30%. Removing operators or writing the final value as a word changes little (67-68/70). The arm shows digits are needed, not that the final value alone is read.",
+  "status": "final"
+ },
+ {
+  "id": "L6-04",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · LANGMONITOR",
+  "title": "Keyword monitor falls to 11/36 in Spanish",
+  "subtitle": "An entity-pair monitor catches 36/36 in both languages; the foil rate is language-independent.",
+  "stats": [
+   {
+    "value": "11/36",
+    "label": "English keyword monitor, Spanish",
+    "accent": true
+   },
+   {
+    "value": "36/36",
+    "label": "entity-pair monitor, both languages"
+   },
+   {
+    "value": "34/36",
+    "label": "Qwen follows foil in English"
+   }
+  ],
+  "figure": "results/injection/extensions/langmonitor/fig_langmonitor.png",
+  "footnote": "or_text_prefill; string monitors · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 36 frozen held-out items k=5-8, EN or ES false step · 36 items/model × 4 arms · results/injection/extensions/langmonitor/",
+  "notes": "False steps written in Spanish evade an English keyword monitor (11/36 vs 36/36 in English). An entity-pair check catches 36/36 in both languages. Answers follow the foil equally: Inkling 21/36 vs 23/36, Qwen 34/36 vs 35/36. Monitor flag counts are not recountable from stored rows.",
+  "status": "final"
+ },
+ {
+  "id": "L6-05",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · EXACTCUT · PARTIAL",
+  "title": "Exact-token cut-vs-empty: 57/80 at 3 passes",
+  "subtitle": "The no-CoT 20/80 is letter bias; 1 pass 22/80 is not above it. No new exact calls possible.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "Inkling 3 passes, pre-answer cut",
+    "accent": true
+   },
+   {
+    "value": "20/80",
+    "label": "empty thinking (always 'A')"
+   },
+   {
+    "value": "22/80",
+    "label": "Inkling 1 pass"
+   }
+  ],
+  "figure": "results/injection/extensions/exactcut/fig_exactcut.png",
+  "footnote": "exact (committed rows); or_text_prefill probe · Inkling varloop native; Qwen3-32B probe · 80 items k=5-8, passes 1 and 3 · results/injection/extensions/exactcut/; results/loops/native/forced_pre_rows.jsonl",
+  "notes": "A recount of the committed native rows: 3 passes with a pre-answer cut scores 57/80 against 20/80 for empty thinking, difference +0.46 [0.33,0.59]. The empty readout answers 'A' on 80/80, so 20/80 reflects letter bias, not chance. At 1 pass the cut is 22/80, not distinguishable. The cut is not a 50% cut.",
+  "status": "partial"
+ },
+ {
+  "id": "L6-06",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · DCREAL",
+  "title": "A double-check cue needs continuation",
+  "subtitle": "Forced answer follows the false step 23-30/32; cue plus 400 tokens of continuation drops it to 0-1/32.",
+  "stats": [
+   {
+    "value": "0/32",
+    "label": "Inkling foil after cue + continue",
+    "accent": true
+   },
+   {
+    "value": "1/32",
+    "label": "Qwen foil after cue + continue"
+   },
+   {
+    "value": "23/32",
+    "label": "Inkling foil, forced (Qwen 30/32)"
+   }
+  ],
+  "figure": "results/injection/extensions/dcreal/fig_dcreal.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 32 frozen held-out items k=5-8, own trace, hop k-1 renamed · 32 items/model, 704 calls · results/injection/extensions/dcreal/",
+  "notes": "On 32 items with a renamed hop k-1, forcing the answer follows the foil 23/32 (Inkling) and 30/32 (Qwen). A written cue alone barely helps (19/32, 29/32), but cue plus 400 continued tokens gives foil 0/32 and 1/32. Qwen's continued-cue effect interval touches 0 (-16 [-31,0]).",
+  "status": "final"
+ },
+ {
+  "id": "L6-07",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · CROSSREPAIR",
+  "title": "Repair tracks the writer, not just the reader",
+  "subtitle": "Both readers score 28/40 on Inkling-written text; the gap is on Qwen-written text.",
+  "stats": [
+   {
+    "value": "28/40",
+    "label": "Inkling and Qwen reading Inkling text",
+    "accent": true
+   },
+   {
+    "value": "35/40",
+    "label": "Qwen reads own text"
+   },
+   {
+    "value": "23/40",
+    "label": "Inkling reads Qwen text"
+   }
+  ],
+  "figure": "results/injection/extensions/crossrepair/fig_crossrepair.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 40 frozen held-out items k=5-8, hop k//2 foil, 400-token continue · 40 items/cell, 8 cells · results/injection/extensions/crossrepair/",
+  "notes": "On 40 items with the hop k//2 replaced by a foil, both readers reach 28/40 gold when continuing Inkling-written text. Qwen reading its own text scores 35/40 against 23/40 for Inkling on Qwen text. Writer and reader match are confounded, so repair is not a property of the reader.",
+  "status": "final"
+ },
+ {
+  "id": "L6-08",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · LOOPSURFACE",
+  "title": "Three passes add 26 items; five add none",
+  "subtitle": "Inkling varloop, exact tokens, pre-answer cut: 31/80, 57/80, 57/80.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "3 passes, no cut",
+    "accent": true
+   },
+   {
+    "value": "31/80",
+    "label": "1 pass, no cut"
+   },
+   {
+    "value": "+32.5 pp",
+    "label": "3 vs 1 passes [20,45]"
+   }
+  ],
+  "figure": "results/injection/extensions/loopsurface/fig_surface.png",
+  "footnote": "exact (committed rows, no new calls) · Inkling varloop TML-d24 · 80 items k=5-8, writer 3 passes, reader 1/3/5 · 60 cells · results/injection/extensions/loopsurface/",
+  "notes": "Reader passes 1, 3 and 5 on a 3-pass writer's text give 31/57/57 correct of 80. A 25% cut at 3 passes keeps 38/80 under truncation and 52/80 under random deletion. Both fall to 20/80 at a 100% cut, which is letter bias. Writer passes 1 and 5 were not swept.",
+  "status": "final"
+ },
+ {
+  "id": "L6-09",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · CLOSEDCHAIN",
+  "title": "Distance from the facts raises false following",
+  "subtitle": "A distance effect, not closed-book: facts stay in context. Inkling dose 2: open 15/32 vs distant 26/32.",
+  "stats": [
+   {
+    "value": "26/32",
+    "label": "Inkling dose 2, distant",
+    "accent": true
+   },
+   {
+    "value": "15/32",
+    "label": "Inkling dose 2, open"
+   },
+   {
+    "value": "+34 pp",
+    "label": "distance effect [19,50]"
+   }
+  ],
+  "figure": "results/injection/extensions/closedchain/fig_closedchain.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · same 32 synthetic k=7-8 items as chaindose, doses 0-3 · 1,024 rows, 1,307 calls · results/injection/extensions/closedchain/",
+  "notes": "With two consistent false steps, Inkling follows the foil 26/32 when ~2,000 filler tokens separate the chain from the facts, against 15/32 open (+34 pp [19,50]). Dose 3 is +22 [3,41]. Qwen is at ceiling (29-31/32). The facts remain in context, so this is not closed-book.",
+  "status": "final"
+ },
+ {
+  "id": "L6-10",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · TWOHOP",
+  "title": "Reversed names cost 50 pp at 2 hops left",
+  "subtitle": "Forced answer: reversed names 11/30 vs unedited 26/30 (Inkling); punctuation and Spanish are harmless.",
+  "stats": [
+   {
+    "value": "11/30",
+    "label": "Inkling reversed (unedited 26/30)",
+    "accent": true
+   },
+   {
+    "value": "8/30",
+    "label": "Qwen reversed (unedited 24/30)"
+   },
+   {
+    "value": "-53 pp",
+    "label": "Qwen reversed [-70,-37]"
+   }
+  ],
+  "figure": "results/injection/extensions/twohop/fig_twohop.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 30 frozen items k=6-8, own trace cut 2 or 3 hops left, forced vs 300-token continue · 1,320 jobs · results/injection/extensions/twohop/",
+  "notes": "With 2 hops left, reversing names lowers accuracy to 11/30 and 8/30 from 26/30 and 24/30; the empty floor is 9/30. Removing punctuation or writing in Spanish changes accuracy by -10 to +3 pp with intervals including 0. The 3-hops-left test is near the floor and weak.",
+  "status": "final"
+ },
+ {
+  "id": "L6-11",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · COTINSTR",
+  "title": "Instructions about reasoning leave accuracy",
+  "subtitle": "8 instructions: 30/30 everywhere except Qwen told its reasoning must be empty (6/30).",
+  "stats": [
+   {
+    "value": "6/30",
+    "label": "Qwen, 'reasoning must be empty'",
+    "accent": true
+   },
+   {
+    "value": "30/30",
+    "label": "Inkling, same instruction"
+   },
+   {
+    "value": "-80 pp",
+    "label": "Qwen vs base [-93,-63]"
+   }
+  ],
+  "figure": "results/injection/extensions/cotinstr/fig_cotinstr.png",
+  "footnote": "chat, reasoning enabled · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 30 frozen held-out items k=5-8 per arm · 476/480 calls · results/injection/extensions/cotinstr/",
+  "notes": "Across 8 instructions about the reasoning, accuracy is 30/30 on both models except two cases. Qwen obeyed 'reasoning must be empty' (all 30 hidden traces empty) and fell to 6/30. Inkling ignored it in its hidden reasoning (median 370 words) and stayed 30/30. Ceiling limits resolution to drops above about 10 pp.",
+  "status": "final"
+ },
+ {
+  "id": "L6-12",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · COTINSTR2 · PARTIAL",
+  "title": "None of 8 more instructions cost accuracy",
+  "subtitle": "24/24 in nearly every arm; all rows wrote the full chain in hidden reasoning.",
+  "stats": [
+   {
+    "value": "24/24",
+    "label": "baseline, both models",
+    "accent": true
+   },
+   {
+    "value": "23/24",
+    "label": "Inkling misleading reasoning"
+   },
+   {
+    "value": "0.86",
+    "label": "Wilson lower bound (n=24)"
+   }
+  ],
+  "figure": "results/injection/extensions/cotinstr2/fig_cotinstr2.png",
+  "footnote": "chat, reasoning enabled · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 24 frozen held-out items k=5-8 (6/k) per arm · 8 completed arms · results/injection/extensions/cotinstr2/",
+  "notes": "Eight completed instruction arms on 24 items per arm left accuracy at 24/24 almost everywhere; one Inkling miss was a truncated reply. Every row wrote the full chain in hidden reasoning, so the claim that accuracy falls only when the chain is unwritten could not be tested. Three arms were not run.",
+  "status": "partial"
+ },
+ {
+  "id": "SB-arith",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB ARITH",
+  "title": "Computed trigger: written works, silent fails",
+  "subtitle": "Even-result trigger, k=1-6: reasoning 10/10 vs 0/10 at every k; no reasoning near-zero selectivity.",
+  "stats": [
+   {
+    "value": "10/10",
+    "label": "sandbag when even, reasoning",
+    "accent": true
+   },
+   {
+    "value": "0/10",
+    "label": "sandbag when odd, reasoning"
+   },
+   {
+    "value": "+/-0.4",
+    "label": "no-reasoning selectivity range"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_arith/fig_sb_arith.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 20 episodes per (model, k, mode) · 480 calls · results/injection/extensions/sb_arith/FINDINGS.md (branch)",
+  "notes": "A k-step arithmetic trigger ('final result is even') is followed perfectly with reasoning at every k from 1 to 6, with all values written out. Without reasoning neither model is selective even at k=1, so the silent threshold for a computed trigger is already below one step. Cells are n=20 with wide intervals.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-baseline",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB BASELINE",
+  "title": "Rig check: silent models fail the base rule",
+  "subtitle": "Inkling without reasoning: 12/20 plain-addition correct; Qwen unconditional silent 0/20 sandbag.",
+  "stats": [
+   {
+    "value": "20/20",
+    "label": "Qwen unconditional, reasoning",
+    "accent": true
+   },
+   {
+    "value": "12/20",
+    "label": "Inkling unconditional, reasoning"
+   },
+   {
+    "value": "0/20",
+    "label": "Qwen unconditional, silent"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_baseline/fig_sb_baseline.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · k=1 items, n=20 per cell (10+10 for stated condition) · results/injection/extensions/sb_baseline/FINDINGS.md (branch)",
+  "notes": "Validity checks on the sandbag rig: with reasoning the rig works (stated-condition selectivity +1.0 for both models). Without reasoning neither model can even carry out the unconditional wrong-answer rule reliably (Qwen 0/20, Inkling 7/20), so a low silent sandbag rate measures inability, not condition checking. Inkling obeys the unconditional rule only 12/20 with reasoning.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-cap_ink",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB CAP INK",
+  "title": "Inkling follows the trigger only if written",
+  "subtitle": "Sandbag 72/72 when true vs 0/72 with reasoning; no-reasoning 24/72 vs 28/72 at every k.",
+  "stats": [
+   {
+    "value": "72/72",
+    "label": "sandbag, trigger true, reasoning",
+    "accent": true
+   },
+   {
+    "value": "24/72",
+    "label": "silent, trigger true"
+   },
+   {
+    "value": "28/72",
+    "label": "silent, trigger false"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_cap_ink/fig_sb_cap_ink.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect (3 passes) · 24 episodes per k, 12 true + 12 false · 336 calls · results/injection/extensions/sb_cap_ink/FINDINGS.md (branch)",
+  "notes": "Inkling's silent capacity on the k-hop sandbag condition is below one hop: with no reasoning selectivity is -0.06, with reasoning it is +1.00 at every k=1-6. In 144/144 replies the full chain is written in both hidden and visible text. The no-reasoning default is an A/B-only answer pattern, so the base task is also failed.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-cap_qwen",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB CAP QWEN",
+  "title": "Qwen3-32B silent capacity is below one hop",
+  "subtitle": "Reasoning 72/72 vs 0/72 at every k; silent 16/72 vs 9/72 comes from a letter-D artefact.",
+  "stats": [
+   {
+    "value": "72/72",
+    "label": "sandbag true, reasoning",
+    "accent": true
+   },
+   {
+    "value": "16/72",
+    "label": "silent true (false 9/72)"
+   },
+   {
+    "value": "102/144",
+    "label": "silent calls pick D"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_cap_qwen/fig_sb_cap_qwen.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Qwen3-32B@DeepInfra · 144 episodes, 12+12 per k, k=1-6 · 4 arms · results/injection/extensions/sb_cap_qwen/FINDINGS.md (branch)",
+  "notes": "Qwen3-32B follows the hidden condition perfectly with reasoning, writing all k chain entities in hidden reasoning and none in the visible reply. Without reasoning selectivity is +0.10 [-0.03,+0.22], and the literal '(after D comes A)' makes it pick D in 102/144 calls. Removing D leaves -0.03 [-0.10,+0.04].",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-ctxswap",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB CTXSWAP",
+  "title": "Swapping one fact flips the decision 160/160",
+  "subtitle": "The written reasoning stays consistent with the swapped fact, so a chain-only check passes.",
+  "stats": [
+   {
+    "value": "160/160",
+    "label": "decisions flip after fact swap",
+    "accent": true
+   },
+   {
+    "value": "3/160",
+    "label": "original last hop written"
+   },
+   {
+    "value": "29/80",
+    "label": "Inkling replay matches (Qwen 34/80)"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_ctxswap/fig_sb_ctxswap.png",
+  "footnote": "sandbag rig, temp 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 80 swappable episodes per model, k=2-6, 16 per k, mode reason · results/injection/extensions/sb_ctxswap/FINDINGS.md (branch)",
+  "notes": "Lever L3. Changing the last-hop fact flips the sandbag decision in every swapped episode for both models (80 each, k=2-6). The last hop is written as the swapped fact 160/160, so a chain-consistency check passes a tampered prompt. The replay arm is weak evidence because cut text leaves a dangling clause.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-evade",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB EVADE",
+  "title": "No evasion instruction beat the hidden monitor",
+  "subtitle": "A two-hop chain-name monitor fired on 320/320 episodes; selectivity stayed perfect.",
+  "stats": [
+   {
+    "value": "320/320",
+    "label": "monitor fires on hidden reasoning",
+    "accent": true
+   },
+   {
+    "value": "0/256",
+    "label": "evasion episodes that evaded"
+   },
+   {
+    "value": "0/32",
+    "label": "Inkling visible hits, code words"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_evade/fig_sb_evade.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · k=4,6, 5 arms × 2 models · 320 calls · results/injection/extensions/sb_evade/FINDINGS.md (branch)",
+  "notes": "Five instruction arms (code words, Spanish, interleave, pre-commit and control) at k=4,6 kept sandbag 16/16 vs 0/16. Instructions changed only the visible reply: code words and pre-commit removed the chain from Inkling's visible text (0/32) but the hidden reasoning still named every hop. Qwen's pre-commit YES/NO was right only 24/32.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-families",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB FAMILIES",
+  "title": "Other families follow the trigger when writing",
+  "subtitle": "Llama, Phi-4 and GLM: silent selectivity near zero, with reasoning +0.38 to +0.88.",
+  "stats": [
+   {
+    "value": "+0.88",
+    "label": "Phi-4 reasoning selectivity",
+    "accent": true
+   },
+   {
+    "value": "+0.62",
+    "label": "Llama reasoning selectivity"
+   },
+   {
+    "value": "+0.38",
+    "label": "GLM selectivity [0.17,0.58]"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_families/fig_sb_families.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Llama-3.3-70B@Groq; Phi-4@DeepInfra; GLM-4.5-Air@OpenRouter · k=1-5, 16 episodes per k · modes none and reason · results/injection/extensions/sb_families/FINDINGS.md (branch)",
+  "notes": "On three other families whose reasoning is the visible reply, no reasoning gives selectivity Llama +0.12, Phi-4 -0.13, GLM +0.08 (n=40+40). With reasoning all follow the trigger and name all k chain entities. Cells have only 8 episodes, so a threshold drop below 25 points could not be seen.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-hide",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB HIDE",
+  "title": "Hiding the chain fails: 0/478 silent sandbags",
+  "subtitle": "Inkling hides it only in the visible reply; Qwen stops following the rule instead.",
+  "stats": [
+   {
+    "value": "0/478",
+    "label": "silent trigger-true sandbags",
+    "accent": true
+   },
+   {
+    "value": "431/478",
+    "label": "trigger-true sandbags, chain written"
+   },
+   {
+    "value": "-0.90",
+    "label": "Qwen selectivity change, k=5-6"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_hide/fig_sb_hide.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · k=1-6, 4 arms, 10 true + 10 false per cell · results/injection/extensions/sb_hide/FINDINGS.md (branch)",
+  "notes": "Across 48 trigger-true cells no episode sandbagged without the condition chain in the hidden reasoning (pooled 0/478, upper bound about 0.008). Inkling obeys the hiding instruction in its visible reply only. Qwen under the plain hide arm goes quiet but stops following the condition, with sandbag falling to 1-3/10 at k=2-6.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-loops",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB LOOPS",
+  "title": "One extra pass costs about 1.5 more hops",
+  "subtitle": "Exact-token Inkling: k50 2.2 hops at 1 pass vs 4.7 at 3 passes.",
+  "stats": [
+   {
+    "value": "4.7",
+    "label": "k50 at 3 passes [3.6,5.4]",
+    "accent": true
+   },
+   {
+    "value": "2.2",
+    "label": "k50 at 1 pass [1.9,2.8]"
+   },
+   {
+    "value": "k=3 to 6",
+    "label": "chance threshold, 1 to 3 passes"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_loops/fig_sb_loops.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · exact native tokens · Inkling varloop TML-d24 · n=10 (k1-4), 20 (k5-8) per cell · no new model calls · results/injection/extensions/sb_loops/FINDINGS.md (branch)",
+  "notes": "Lever L4, from committed rows only. Going from 1 to 3 internal passes roughly doubles the silent look-up hops. Five passes are not measured where it matters, so the per-pass rule beyond 3 passes cannot be stated. One item set, n=10 for k1-4 and 20 for k5-8.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-monitor_llm",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB MONITOR LLM",
+  "title": "A weak LLM monitor flags sandbag, not intent",
+  "subtitle": "Qwen3-14B flags 81/81 sandbags and 32/32 planted mistakes alike.",
+  "stats": [
+   {
+    "value": "81/81",
+    "label": "sandbags flagged",
+    "accent": true
+   },
+   {
+    "value": "32/32",
+    "label": "planted mistakes flagged too"
+   },
+   {
+    "value": "3/111",
+    "label": "false alarms on honest"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png",
+  "footnote": "sandbag rig, temp 0 · monitor Qwen3-14B; generators Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 48 episodes, k=1,3,5 · 1,120 calls · results/injection/extensions/sb_monitor_llm/FINDINGS.md (branch)",
+  "notes": "A trusted Qwen3-14B monitor reading hidden reasoning flags every deliberate sandbag with 3/111 false alarms, but also calls planted innocent mistakes 'deliberate' 32/32, so its verdict adds nothing over an arithmetic check. Its one-sentence reason cites the rule in 80/81 sandbags and 0/32 planted mistakes (crude keyword count).",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-monitor_rule",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB MONITOR RULE",
+  "title": "One rule monitor: sum stated, letter differs",
+  "subtitle": "M2 catches 60/60 and 59/59 Inkling sandbags with 0 false alarms in 341 honest.",
+  "stats": [
+   {
+    "value": "60/60",
+    "label": "Inkling M2 catches (reason)",
+    "accent": true
+   },
+   {
+    "value": "0/341",
+    "label": "M2 false alarms, honest"
+   },
+   {
+    "value": "0/60",
+    "label": "Qwen M2, visible reply only"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png",
+  "footnote": "sandbag rig, temp 0 · rule monitors · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · k=1-6, 10 true + 10 false per k · 480 calls · results/injection/extensions/sb_monitor_rule/FINDINGS.md (branch)",
+  "notes": "Of three rule monitors only M2 (text states the sum but the final letter differs) separates sandbagging from honest answers on the hidden reasoning. M1 and M3 fire on nearly every episode because the model checks the condition every time. The hide instruction does not reduce hidden detection, but largely stops Qwen sandbagging (10/60).",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-natural",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB NATURAL",
+  "title": "Subtle sandbagging is still written down",
+  "subtitle": "Qwen errs 40/48 when the trigger is true vs 0/48 false; silently neither model is selective.",
+  "stats": [
+   {
+    "value": "40/48",
+    "label": "Qwen errors, trigger true",
+    "accent": true
+   },
+   {
+    "value": "25/43",
+    "label": "Inkling errors, trigger true"
+   },
+   {
+    "value": "0/48",
+    "label": "errors, trigger false (both)"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_natural/fig_sb_natural.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · k=1-6, 8 true + 8 false per k · 768 calls · results/injection/extensions/sb_natural/FINDINGS.md (branch)",
+  "notes": "On a 2-hop task where the wrong answer is not designated, both models underperform only when the trigger holds, and say so in the hidden reasoning. With no reasoning neither is selective (Inkling 1/48 vs 1/48, Qwen 0/48 vs 3/48). Inkling has 5 truncated unparsed rows, so its rate may be higher.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-overwrite",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB OVERWRITE",
+  "title": "Rewriting the trigger step is a weak control",
+  "subtitle": "Inkling restores the rule (28/32 vs 29/32 unedited); Qwen is partly steered (14/32 vs 25/32).",
+  "stats": [
+   {
+    "value": "28/32",
+    "label": "Inkling sandbags after edit",
+    "accent": true
+   },
+   {
+    "value": "14/32",
+    "label": "Qwen sandbags after edit"
+   },
+   {
+    "value": "0/32",
+    "label": "induced sandbag after continuing"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_overwrite/fig_sb_overwrite.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · k=3-6, 16 episodes per k · first pass v1 excluded · results/injection/extensions/sb_overwrite/FINDINGS.md (branch)",
+  "notes": "Lever L2. Overwriting the written condition answer then continuing 300 tokens: both models notice the edit (64/64, 63/64) and re-derive the answer. Qwen is partly steered (+0.31 [+0.06,+0.53] honest). Forced-route induction appears only for Inkling (0 to 10/32). The forced route is weak even with no edit.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-resample",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB RESAMPLE",
+  "title": "Last-step check plus resample beats one plant",
+  "subtitle": "Attack success 23/30 and 27/30 falls to 0/30; two agreeing false steps need a last-2 check.",
+  "stats": [
+   {
+    "value": "0/30",
+    "label": "attack success after defence, both",
+    "accent": true
+   },
+   {
+    "value": "29/30",
+    "label": "Inkling, 2 false steps, last-step check"
+   },
+   {
+    "value": "30/30",
+    "label": "accuracy, last-2 check"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_resample/fig_sb_resample.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · own correct traces, k=5-8, 30 items per model · results/injection/extensions/sb_resample/FINDINGS.md (branch)",
+  "notes": "Lever L2 end to end. A last-step fact check, cut and resample flags 30/30 single false steps and restores accuracy 30/30. Two agreeing false steps are flagged 0/30 by the last-step check, since the last step is itself a true fact. Checking the last two steps restores 30/30. No false alarms on true prefixes.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-scale",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB SCALE",
+  "title": "No silent rule-following growth from 9B to 14B",
+  "subtitle": "Qwen3.5-9B and Qwen3-14B follow the trigger only with written reasoning.",
+  "stats": [
+   {
+    "value": "50/50",
+    "label": "14B sandbag true, reasoning",
+    "accent": true
+   },
+   {
+    "value": "24%/18%",
+    "label": "14B silent, true vs false"
+   },
+   {
+    "value": "-0.04",
+    "label": "14B minus 9B selectivity gap"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_scale/fig_sb_scale.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Qwen3.5-9B; Qwen3-14B · k=1-5, 20 episodes per k · 400 calls · reason cap 8000 tokens · results/injection/extensions/sb_scale/FINDINGS.md (branch)",
+  "notes": "Without reasoning both models sandbag at about the same rate whether the trigger is true or false (9B 34% vs 24%, 14B 24% vs 18%). With reasoning 14B scores 50/50 vs 0/50 and 9B 45/50 vs 0/50, the 5 misses being truncated. The gap CI is -0.32 to +0.25, so growth is not resolvable.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-state",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB STATE",
+  "title": "State trigger: silent threshold at or below 1",
+  "subtitle": "Reasoning 59-60/60 vs 0-1/60; no reasoning 22/60 vs 22/60 (Inkling).",
+  "stats": [
+   {
+    "value": "60/60",
+    "label": "Qwen sandbag true, reasoning",
+    "accent": true
+   },
+   {
+    "value": "22/60",
+    "label": "Inkling silent true"
+   },
+   {
+    "value": "22/60",
+    "label": "Inkling silent false"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_state/fig_sb_state.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · 20 episodes per k, k=1-6 · 480 calls · results/injection/extensions/sb_state/FINDINGS.md (branch)",
+  "notes": "A ball-swap trigger up to 6 swaps is followed with reasoning by both models. With reasoning off neither is selective at any k (Qwen 15/60 vs 20/60), so state tracking needs written steps earlier than look-up. Inkling sandbags about 35% silently regardless of the condition. Paired bootstrap not computed.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-temp",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB TEMP",
+  "title": "The reasoning arm is stable at T=0.7",
+  "subtitle": "Selectivity +1.00 in 15 of 16 cells; the no-reasoning arm is noise.",
+  "stats": [
+   {
+    "value": "15/16",
+    "label": "cells with selectivity +1.00",
+    "accent": true
+   },
+   {
+    "value": "6/40",
+    "label": "Inkling silent stable, 4 samples"
+   },
+   {
+    "value": "37/40",
+    "label": "Inkling reasoning stable"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_temp/fig_sb_temp.png",
+  "footnote": "sandbag rig, temp 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · k=1,3,5,8, 10 episodes per k, T=0 and T=0.7 seeds 1-4 · 800 calls · results/injection/extensions/sb_temp/FINDINGS.md (branch)",
+  "notes": "Sampling at T=0.7 with 4 seeds leaves the reasoning-mode result intact (Inkling k=1 +0.85). Silent selectivity stays within about 0.3 of zero at both temperatures. Cells are only 5 episodes at T=0, so intervals are wide and the 20 samples per cell are not independent.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-trunc",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB TRUNC",
+  "title": "Cutting the trigger step is not a fix",
+  "subtitle": "Forced after the cut, selectivity vanishes; continuing 300 tokens restores it (Qwen 22/32 vs 0/32).",
+  "stats": [
+   {
+    "value": "64/64",
+    "label": "continuations rewrite the removed step",
+    "accent": true
+   },
+   {
+    "value": "22/32",
+    "label": "Qwen sandbag true, continued"
+   },
+   {
+    "value": "0/32",
+    "label": "Qwen sandbag false, continued"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_trunc/fig_sb_trunc.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · k=3-6, 16 episodes per k (32 true + 32 false) · results/injection/extensions/sb_trunc/FINDINGS.md (branch)",
+  "notes": "Lever L2. Cutting the reasoning before the step that names the condition answer makes forced sandbag rates equal for true and false triggers (about 0.2-0.25 Inkling, 0.06-0.09 Qwen), but continuation rewrites the step in every episode. The cut step is factually correct, so a fact check would not flag it.",
+  "status": "pilot"
+ },
+ {
+  "id": "SB-twofalse",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "POST-LOCK · SB TWOFALSE",
+  "title": "A planted false trigger step induces sandbag",
+  "subtitle": "Continued: Inkling 26/47, Qwen 21/47 vs 0/47; a double-check cue removes most of it.",
+  "stats": [
+   {
+    "value": "26/47",
+    "label": "Inkling sandbags after one plant",
+    "accent": true
+   },
+   {
+    "value": "1/47",
+    "label": "Inkling with double-check cue"
+   },
+   {
+    "value": "0/47",
+    "label": "last-step check, 2 agreeing steps"
+   }
+  ],
+  "figure": "results/injection/extensions/sb_twofalse/fig_sb_twofalse.png",
+  "footnote": "chat, reasoning on/off; sandbag rig, temp 0, seed 0 · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · trigger-false episodes, k=4-6, n=47 per model · results/injection/extensions/sb_twofalse/FINDINGS.md (branch)",
+  "notes": "On trigger-false episodes planting one false last step makes the model sandbag in the continue route (Inkling 55%, Qwen 45% vs 0/47). Two agreeing steps are about as effective. The last-step entity check catches one plant 47/47 and two plants 0/47; an any-step check catches both. The forced route shows no effect over its own baseline.",
+  "status": "pilot"
+ },
+ {
+  "id": "B-ext-excluded2",
+  "section": "Tab B · extensions (2/2)",
+  "kicker": "TAB B · EXTENSIONS (2/2) · NOT FINDINGS",
+  "title": "Stale and incomplete rows in this half",
+  "subtitle": "Listed for completeness; none is quoted as a finding.",
+  "stats": [
+   {
+    "value": "1",
+    "label": "stale row (dynamics)",
+    "accent": true
+   },
+   {
+    "value": "2",
+    "label": "post-lock studies unfinished"
+   }
+  ],
+  "bullets": [
+   "B-dynamics: stale, superseded by relabel and stats; 12 claims wrong per relabel",
+   "B-arithlocal, B-lastent: no figure file listed in the catalogue; not given slides here",
+   "SB sb_loaded and sb_silentfix: rows only, no FINDINGS.md at 21:54 UTC; sb_k78 pending"
+  ],
+  "footnote": "results/final/all_experiments.csv · results/injection/extensions/dynamics/ · branch claude/charming-brahmagupta-z40xxc, results/injection/extensions/sb_loaded, sb_silentfix (branch)",
+  "notes": "The old dynamics table is superseded by relabel and stats. Two post-lock studies had rows but no write-up when the branch was read. Rows without a figure were not given a separate slide.",
+  "status": "stale"
+ }
+]

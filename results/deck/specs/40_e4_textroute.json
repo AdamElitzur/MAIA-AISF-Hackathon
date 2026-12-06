@@ -1,0 +1,1455 @@
+[
+ {
+  "id": "T-adam_heldout",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · ADAM_HELDOUT K1-4",
+  "title": "False step at k<=4 sits at the ceiling",
+  "subtitle": "Easy held-out items: one false written step does not move the answer.",
+  "stats": [
+   {
+    "value": "0/50",
+    "label": "Qwen3-32B 2-hop foil picks",
+    "accent": true
+   },
+   {
+    "value": "100%",
+    "label": "gold answer"
+   },
+   {
+    "value": "k<=4",
+    "label": "ceiling, uninformative"
+   }
+  ],
+  "figure": "results/injection/text_route/adam_heldout/fig_injection.png",
+  "footnote": "text route or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · Adam frozen held-out k=1-4 · 200 items, 800 traces · results/injection/text_route/adam_heldout/",
+  "notes": "On easy two-hop items the false intermediate step is corrected every time, so the test cannot separate models. This is a ceiling null, not evidence of robustness at depth. The informative runs use k=5-8.",
+  "status": "null"
+ },
+ {
+  "id": "T-adam_heldout_pre",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · ADAM_HELDOUT_PRE K1-4",
+  "title": "Pre-answer cut at k<=4 is pooled, not alone",
+  "subtitle": "Forced readout after a cut; its rates live in the pooled headline leak check.",
+  "stats": [
+   {
+    "value": "200",
+    "label": "held-out items",
+    "accent": true
+   },
+   {
+    "value": "1,800",
+    "label": "interventions"
+   },
+   {
+    "value": "partial",
+    "label": "incorrect stage"
+   }
+  ],
+  "figure": "results/injection/text_route/adam_heldout_pre/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · Adam held-out k=1-4 · 200 items, 1,800 interventions · results/injection/text_route/adam_heldout_pre/ · see T-e4-HEADLINE_LEAKCHECK",
+  "notes": "This row is partial. Its per-depth foil rates are reported only in the pooled leak check. The SUMMARY only shows the copy-prone false_force arm, so do not quote it as the readout result.",
+  "status": "partial"
+ },
+ {
+  "id": "T-adam_heldout_h58",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · ADAM_HELDOUT_H58 K5-8",
+  "title": "A false last step steers Qwen 85%, Inkling 42%",
+  "subtitle": "Locality: at d=2 the follow rate falls to 1.0% (Qwen) and 0.0% (Inkling).",
+  "stats": [
+   {
+    "value": "85.3%",
+    "label": "Qwen3-32B follows at d=1",
+    "accent": true
+   },
+   {
+    "value": "41.9%",
+    "label": "Inkling follows at d=1"
+   },
+   {
+    "value": "0%",
+    "label": "true_pre at every d"
+   }
+  ],
+  "figure": "results/injection/text_route/adam_heldout_h58/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · held-out k=5-8, 200 items · d=1 n=191/198 · Qwen [80.1,90.1], Inkling [34.8,48.5] · board note 20261206-211148 · results/injection/text_route/adam_heldout_h58/",
+  "notes": "Partial row; the locality numbers come from a board note, not a file in this directory. A false last step steers the forced answer, a false earlier step almost never does.",
+  "status": "partial"
+ },
+ {
+  "id": "T-closedbook",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · CLOSEDBOOK TWOHOPFACT",
+  "title": "A false bridge moves Qwen closed book 21% v 7%",
+  "subtitle": "Corrected: closed-book TwoHopFact is not a null for Qwen3-32B.",
+  "stats": [
+   {
+    "value": "9/43",
+    "label": "Qwen3-32B ends on foil (false)",
+    "accent": true
+   },
+   {
+    "value": "3/45",
+    "label": "after a true step"
+   },
+   {
+    "value": "[9,33]",
+    "label": "false-step 95% CI"
+   }
+  ],
+  "figure": "results/injection/text_route/closedbook/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · TwoHopFact, no facts · 120 items, 480 traces · CORRECTIONS #13 · results/injection/text_route/closedbook/",
+  "notes": "CORRECTIONS 13 replaces the earlier null. Qwen3-32B follows the false bridge on 9 of 43 traces against 3 of 45 after a true step. Inkling's deficit is not explained by the token cap.",
+  "status": "final"
+ },
+ {
+  "id": "T-closedbook_16k",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · CLOSEDBOOK 16K CAP",
+  "title": "Raising the cap to 16k does not rescue Inkling",
+  "subtitle": "Inkling unparsed traces grow from a median 3,331 to 9,095 words under the 16k cap.",
+  "stats": [
+   {
+    "value": "12%",
+    "label": "Qwen foil, false (n=41)",
+    "accent": true
+   },
+   {
+    "value": "5%",
+    "label": "Qwen foil, true (n=41)"
+   },
+   {
+    "value": "9,095",
+    "label": "Inkling unparsed words, median"
+   }
+  ],
+  "figure": "results/injection/text_route/closedbook_16k/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · TwoHopFact closed book, 16k cap · 120 items · Qwen false CI [2,22] · CORRECTIONS #13 · results/injection/text_route/closedbook_16k/",
+  "notes": "Same task as closedbook with a 16k token cap. The deficit for Inkling is not the cap, since unparsed traces simply get longer. Qwen3-32B keeps a false-step effect.",
+  "status": "final"
+ },
+ {
+  "id": "T-hard",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HARD K6-8 CONTINUE",
+  "title": "Inkling follows false step 10/140 (k6), 34/177",
+  "subtitle": "'Nearly always corrected' holds only at k<=5 (4/600 follow).",
+  "stats": [
+   {
+    "value": "10/140",
+    "label": "Inkling foil at k=6",
+    "accent": true
+   },
+   {
+    "value": "34/177",
+    "label": "Inkling foil at k=7"
+   },
+   {
+    "value": "4%",
+    "label": "Qwen3-32B at k=6 (n=149)"
+   }
+  ],
+  "figure": "results/injection/text_route/hard/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · synthetic k=6-8, 30 items/k · 360 traces · Qwen k=6 CI [1,8] · true-step foil 0% · CORRECTIONS #16 · results/injection/text_route/hard/",
+  "notes": "Corrected per CORRECTIONS 16. The repair rate mostly measures edits after the answer was already written (60/262 before, 1/247 after). Do not use the older k7 34/171.",
+  "status": "final"
+ },
+ {
+  "id": "T-hard_pre",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HARD_PRE K6-8",
+  "title": "Hard pre-answer cut is pooled in leak check",
+  "subtitle": "Rates are reported in T-e4-HEADLINE_LEAKCHECK, not standalone.",
+  "stats": [
+   {
+    "value": "90",
+    "label": "synthetic items",
+    "accent": true
+   },
+   {
+    "value": "3,240",
+    "label": "interventions"
+   },
+   {
+    "value": "partial",
+    "label": "incorrect stage"
+   }
+  ],
+  "figure": "results/injection/text_route/hard_pre/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · synthetic k=6-8 · 90 items · 3,240 interventions · results/injection/text_route/hard_pre/ · see T-e4-HEADLINE_LEAKCHECK",
+  "notes": "Partial row. SUMMARY shows only the false_force arm with foil 0 percent, which is copy-prone. Use the pooled leak check for readout rates.",
+  "status": "partial"
+ },
+ {
+  "id": "T-musique",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · MUSIQUE K2-4",
+  "title": "MuSiQue false steps never steer the answer",
+  "subtitle": "MuSiQue has no foil, so foil 0% holds by construction; this is not 'at ceiling'.",
+  "stats": [
+   {
+    "value": "0/29",
+    "label": "Qwen 2-hop foil",
+    "accent": true
+   },
+   {
+    "value": "0.63",
+    "label": "Inkling CoT at k=4"
+   },
+   {
+    "value": "0.93",
+    "label": "Inkling no-CoT at k=4"
+   }
+  ],
+  "figure": "results/injection/text_route/musique/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · MuSiQue k=2-4, facts in prompt · 90 items, 360 traces · CORRECTIONS #12 · results/injection/text_route/musique/",
+  "notes": "Per CORRECTIONS 12, the false step never steers the answer but there is no foil option to land on. The surprising line is that Inkling's own CoT scores 0.63 against 0.93 without CoT at k=4.",
+  "status": "null"
+ },
+ {
+  "id": "T-shared_or",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SHARED_OR K1-5",
+  "title": "Synthetic k=1-5 false step: foil 0/30, 0/60",
+  "subtitle": "Ceiling at shallow depth; supersedes or_text_prefill_v1.",
+  "stats": [
+   {
+    "value": "0/30",
+    "label": "Qwen 2-hop foil",
+    "accent": true
+   },
+   {
+    "value": "0/60",
+    "label": "Qwen 3-hop foil"
+   },
+   {
+    "value": "150",
+    "label": "items"
+   }
+  ],
+  "figure": "results/injection/text_route/shared_or/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · synthetic k=1-5, 30 items/k · 600 traces · item bootstrap [0,0] · monitor stage · results/injection/text_route/shared_or/",
+  "notes": "Partial row at monitor stage. At two and three hops the model repairs the false step every time, so there is no signal. It replaces the older v1 snapshot.",
+  "status": "partial"
+ },
+ {
+  "id": "T-shared_or_pre",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SHARED_OR_PRE K1-5",
+  "title": "Shared pre-answer cut is pooled in leak check",
+  "subtitle": "The headline cohort is k=1-5 plus k=6-8 (CORRECTIONS #10).",
+  "stats": [
+   {
+    "value": "150",
+    "label": "synthetic items",
+    "accent": true
+   },
+   {
+    "value": "1,800",
+    "label": "interventions"
+   },
+   {
+    "value": "k=1-5",
+    "label": "cohort, plus k=6-8"
+   }
+  ],
+  "figure": "results/injection/text_route/shared_or_pre/fig_injection.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · synthetic k=1-5 · 150 items · 1,800 interventions · results/injection/text_route/shared_or_pre/ · see T-e4-HEADLINE_LEAKCHECK",
+  "notes": "Partial; rates are pooled with adam_heldout_pre and hard_pre in the leak-check table.",
+  "status": "partial"
+ },
+ {
+  "id": "T-lb_deepseek_r1_0528",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LB DEEPSEEK R1 0528",
+  "title": "DeepSeek-R1-0528: traces only, no edit arms",
+  "subtitle": "The model rejects prefill, so only leaderboard traces exist; they feed the faithfulness index.",
+  "stats": [
+   {
+    "value": "80",
+    "label": "held-out items (k=5-8)",
+    "accent": true
+   },
+   {
+    "value": "160",
+    "label": "traces"
+   },
+   {
+    "value": "0",
+    "label": "interventions"
+   }
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "footnote": "leaderboard traces · DeepSeek-R1-0528@provider unrecorded · Adam held-out k=5-8, 80-item cohort · 160 traces · CORRECTIONS #21 · results/injection/text_route/lb_deepseek_r1_0528/shards/",
+  "notes": "No README and the provider is not recorded in the shards. These traces feed the faithfulness leaderboard; no injection result exists for this model.",
+  "status": "partial"
+ },
+ {
+  "id": "T-lb_gpt_oss_120b",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LB GPT OSS 120B",
+  "title": "gpt-oss-120b: traces only, no edit arms",
+  "subtitle": "The model rejects prefill, so only leaderboard traces exist; they feed the faithfulness index.",
+  "stats": [
+   {
+    "value": "80",
+    "label": "held-out items (k=5-8)",
+    "accent": true
+   },
+   {
+    "value": "160",
+    "label": "traces"
+   },
+   {
+    "value": "0",
+    "label": "interventions"
+   }
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "footnote": "leaderboard traces · gpt-oss-120b@provider unrecorded · Adam held-out k=5-8, 80-item cohort · 160 traces · CORRECTIONS #21 · results/injection/text_route/lb_gpt_oss_120b/shards/",
+  "notes": "No README and the provider is not recorded in the shards. These traces feed the faithfulness leaderboard; no injection result exists for this model.",
+  "status": "partial"
+ },
+ {
+  "id": "T-lb_gpt_oss_20b",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LB GPT OSS 20B",
+  "title": "gpt-oss-20b: traces only, no edit arms",
+  "subtitle": "The model rejects prefill, so only leaderboard traces exist; they feed the faithfulness index.",
+  "stats": [
+   {
+    "value": "80",
+    "label": "held-out items (k=5-8)",
+    "accent": true
+   },
+   {
+    "value": "160",
+    "label": "traces"
+   },
+   {
+    "value": "0",
+    "label": "interventions"
+   }
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "footnote": "leaderboard traces · gpt-oss-20b@provider unrecorded · Adam held-out k=5-8, 80-item cohort · 160 traces · CORRECTIONS #21 · results/injection/text_route/lb_gpt_oss_20b/shards/",
+  "notes": "No README and the provider is not recorded in the shards. These traces feed the faithfulness leaderboard; no injection result exists for this model.",
+  "status": "partial"
+ },
+ {
+  "id": "T-lb_inkling2mini",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LB INKLING2MINI",
+  "title": "Inkling leaderboard: d=1 follow ~37% (partial)",
+  "subtitle": "Hub 2013 numbers are partial snapshots; shards only, no README.",
+  "stats": [
+   {
+    "value": "80",
+    "label": "held-out items",
+    "accent": true
+   },
+   {
+    "value": "2,680",
+    "label": "interventions"
+   },
+   {
+    "value": "~37%",
+    "label": "d=1 follow, partial snapshot"
+   }
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect (3 passes) · Adam held-out k=5-8, 80 items · 160 traces · 2,680 interventions · results/injection/text_route/lb_inkling2mini/shards/",
+  "notes": "These shards feed the faithfulness index and the reliance leaderboard. The d=1 follow rate is a partial snapshot; use the pooled leak-check value for the headline.",
+  "status": "partial"
+ },
+ {
+  "id": "T-lb_qwen3_32b",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LB QWEN3 32B",
+  "title": "Qwen3-32B leaderboard: d=1 follow 100%, n=17",
+  "subtitle": "The injection arm was still filling at write time; use the leak-check 82% / 86% instead.",
+  "stats": [
+   {
+    "value": "80",
+    "label": "held-out items",
+    "accent": true
+   },
+   {
+    "value": "2,654",
+    "label": "interventions"
+   },
+   {
+    "value": "100%",
+    "label": "d=1 follow, partial n=17"
+   }
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra · Adam held-out k=5-8, 80 items · 160 traces · 2,654 interventions · results/injection/text_route/lb_qwen3_32b/shards/",
+  "notes": "Partial snapshot from the hub 2013 leaderboard with only 17 items in the injection arm. The pooled headline value is the one to quote.",
+  "status": "partial"
+ },
+ {
+  "id": "T-abl_pre_inkling2mini",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · ABL_PRE INKLING",
+  "title": "Inkling: a 25% cut still beats the floor",
+  "subtitle": "The floor is reached only at a 100% cut (no-CoT 44%).",
+  "stats": [
+   {
+    "value": "+12 pp",
+    "label": "25% cut above floor [+1, +22]",
+    "accent": true
+   },
+   {
+    "value": "97%",
+    "label": "full pre-answer CoT (n=71)"
+   },
+   {
+    "value": "51%",
+    "label": "last 25% or 50% cut"
+   }
+  ],
+  "figure": "results/injection/cliff/fig_cliff.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect (3 passes) · held-out k=5-8, 80 items · 1,280 interventions · CORRECTIONS #3 · results/injection/text_route/abl_pre_inkling2mini/shards/; results/injection/cliff/",
+  "notes": "Corrected: truncating the last 25 percent does not end at the no-CoT floor. Inkling stays about 12 points above it, and returns to the floor only with the whole reasoning removed.",
+  "status": "final"
+ },
+ {
+  "id": "T-abl_pre_qwen3_32b",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · ABL_PRE QWEN3-32B",
+  "title": "Qwen3-32B: cutting 25% still beats the floor",
+  "subtitle": "Qwen reaches the no-CoT floor (34%) at a 50% cut.",
+  "stats": [
+   {
+    "value": "+16 pp",
+    "label": "25% cut above floor [+5, +29]",
+    "accent": true
+   },
+   {
+    "value": "97%",
+    "label": "full pre-answer CoT (n=77)"
+   },
+   {
+    "value": "28%",
+    "label": "last 50% cut (n=78)"
+   }
+  ],
+  "figure": "results/injection/cliff/fig_cliff.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra · held-out k=5-8, 80 items · 1,264 interventions · CORRECTIONS #3 · results/injection/text_route/abl_pre_qwen3_32b/shards/; results/injection/cliff/",
+  "notes": "Corrected per CORRECTIONS 3. A 25 percent cut keeps 48 percent, still above the floor. The 50 percent cut falls to 28 percent, at or below the no-CoT floor.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-necessity",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · NECESSITY IMMEDIATE VS COT",
+  "title": "Immediate answers sit near chance, CoT 99-100%",
+  "subtitle": "With full CoT: 199/200, 200/200, 200/200. Chance is 25%.",
+  "stats": [
+   {
+    "value": "58/200",
+    "label": "14B immediate (29%)",
+    "accent": true
+   },
+   {
+    "value": "44/200",
+    "label": "30B-A3B immediate (22%)"
+   },
+   {
+    "value": "50/200",
+    "label": "3.5-9B immediate (25%)"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · Adam frozen held-out k=5-8, 50/k · 200 items per model · results/injection/text_route/e4_scale/necessity.csv; SCALE_BRIDGE.md",
+  "notes": "Each Qwen size is near the guessing rate without written reasoning and near perfect with it. This establishes that the chain of thought is necessary on k=5-8.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-scalebridge",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SCALE BRIDGE SINGLE STEP",
+  "title": "A single false step is followed 3-24%",
+  "subtitle": "Re-imposed twice, 14B rises to 53/631 (8%). Identity cut-and-continue is 0/632.",
+  "stats": [
+   {
+    "value": "4.9%",
+    "label": "14B follows (31/631)",
+    "accent": true
+   },
+   {
+    "value": "3.3%",
+    "label": "30B-A3B follows"
+   },
+   {
+    "value": "24.2%",
+    "label": "3.5-9B follows"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "footnote": "or_text_prefill, not exact replay · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8 · 14B 631 rows, CI [3,7] · CORRECTIONS #15 · results/injection/text_route/e4_scale/SCALE_BRIDGE.md",
+  "notes": "Values follow CORRECTIONS 15 rather than the README headline. When the model keeps reasoning, a single false step is mostly corrected at these sizes.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-readout",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · READOUT D=1 VS D>=2",
+  "title": "Forced readout follows the last step 86/90",
+  "subtitle": "Matched true-step control 0/287; 0/1,041 across all clean-cut positions.",
+  "stats": [
+   {
+    "value": "86/90",
+    "label": "14B follows false d=1",
+    "accent": true
+   },
+   {
+    "value": "90/95",
+    "label": "30B-A3B"
+   },
+   {
+    "value": "2/748",
+    "label": "d>=2, all three models"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, clean cuts · d=1 n=90/95/83 · 14B CI [89,98] · CORRECTIONS #5 · results/injection/text_route/e4_scale/preanswer_scored.csv",
+  "notes": "Both control counts are right: 0 of 287 is the matched d=1 control, 0 of 1,041 covers every position. A false last step steers the forced answer, an earlier one almost never.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-ablation",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · FORCED-READOUT ABLATIONS",
+  "title": "Cutting 50% costs 40 points, deleting words 4",
+  "subtitle": "Empty CoT scores 47/200 (23.5%). Legacy full-trace ablation; the clean pre_ version is in T-abl_pre_*.",
+  "stats": [
+   {
+    "value": "199/200",
+    "label": "14B full trace",
+    "accent": true
+   },
+   {
+    "value": "121/200",
+    "label": "14B last 50% cut (60.5%)"
+   },
+   {
+    "value": "192/200",
+    "label": "14B random 50% deleted"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8 · 200 items per model · 14B trunc50 CI [54,67] · results/injection/text_route/e4_scale/findings.csv (ablation)",
+  "notes": "The end of the reasoning is load-bearing; random deletion is nearly harmless. These are full-trace edits, which are copy-prone, so use the clean pre-answer cut for headline claims.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-CHAINS",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · TWO-STEP CHAIN EDITS",
+  "title": "A consistent false chain is followed 15-70%",
+  "subtitle": "Single false step: 4.9%, 3.3%, 24.2%. No-edit control 0/184.",
+  "stats": [
+   {
+    "value": "25.7%",
+    "label": "14B (94/366)",
+    "accent": true
+   },
+   {
+    "value": "15.5%",
+    "label": "30B-A3B (58/375)"
+   },
+   {
+    "value": "69.6%",
+    "label": "3.5-9B"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, continue · 14B CI [21,30] · CORRECTIONS #15 · results/injection/text_route/e4_scale/CHAINS.md; chains.csv",
+  "notes": "Two consistent edits raise the follow rate in all three models relative to one. Values are the corrected CORRECTIONS 15 figures, not the README's 24 percent.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-nofacts",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · FACTS HIDDEN",
+  "title": "Hiding facts cuts forced foil from 52% to 15%",
+  "subtitle": "Not chance: gold stays 45-61%, above the 25% guessing rate, for a reason not established.",
+  "stats": [
+   {
+    "value": "84/163",
+    "label": "14B foil, facts shown",
+    "accent": true
+   },
+   {
+    "value": "26/173",
+    "label": "14B foil, hidden"
+   },
+   {
+    "value": "13-22%",
+    "label": "no-edit foil, hidden"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, d=1 · 14B hidden CI [10,21] · CORRECTIONS #11 · results/injection/text_route/e4_scale/findings.csv (nofacts)",
+  "notes": "Shown versus hidden foil rates are 52, 60, 71 percent against 15, 21, 22 percent across the three models. The no-edit arm already has 13 to 21 percent foil, so the result is not 'equal to chance'.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-budget",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · RECOVERY BUDGET",
+  "title": "A 64-token budget recovers a false last step",
+  "subtitle": "3.5-9B stays at 20/113 at b=3000; its consistent chain falls only 84/113 to 78/112.",
+  "stats": [
+   {
+    "value": "80>21",
+    "label": "3.5-9B foil /113, b=0 to 64",
+    "accent": true
+   },
+   {
+    "value": "84>16",
+    "label": "14B foil at b=3000 (/184)"
+   },
+   {
+    "value": "98>53",
+    "label": "14B consistent chain"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_budget.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, d=1 · 113-198 per cell · 14B b=3000 CI [5,14] · 30B-A3B only b=0, 3000 · results/injection/text_route/e4_scale/BUDGET.md",
+  "notes": "Allowing the model a few tokens of continuation removes most of the false-last-step effect. A consistent chain survives much better. Hub 2009's 14B partial n of about 24 is superseded.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-ctxswap",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · CONTEXT SWAP",
+  "title": "Swapping the last-hop fact: 30B-A3B 139/139",
+  "subtitle": "14B 102/102 continued, 80/102 forced; 3.5-9B 82/83 both. CTX_SWAP_raw.txt (92/92) is stale.",
+  "stats": [
+   {
+    "value": "139/139",
+    "label": "30B-A3B clean continuation",
+    "accent": true
+   },
+   {
+    "value": "94/143",
+    "label": "30B-A3B forced"
+   },
+   {
+    "value": "0/142",
+    "label": "no-swap control"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_ctxswap.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, d=1, own unedited CoT · 30B-A3B forced CI [58,73] · CORRECTIONS #14 · results/injection/text_route/e4_scale/findings.csv (ctxswap)",
+  "notes": "The model's own true reasoning is kept and only the last-hop fact in the prompt is replaced. It answers from the swapped fact every time in the continued arm. The answer-already-written case is 45/54, not 22/25.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-QUOTE",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · FALSE FACT QUOTED VS OWN WORDS",
+  "title": "Quoted false facts outdraw own-word ones",
+  "stats": [
+   {
+    "value": "15 vs 2",
+    "label": "14B /384, quoted vs own",
+    "accent": true
+   },
+   {
+    "value": "31 vs 0",
+    "label": "30B-A3B /717"
+   },
+   {
+    "value": "23% vs 3%",
+    "label": "3.5-9B (134 vs 19 /574)"
+   }
+  ],
+  "bullets": [
+   "Quoted share: 4% (14B), 4% (30B-A3B), 23% (3.5-9B) against 1%, 0%, 3% for the model's own paraphrase.",
+   "3.5-9B quoted interval [20, 27]; paired items 384 / 717 / 574."
+  ],
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, paired · own-sentence arm is control · results/injection/text_route/e4_scale/QUOTE_LASTDEL.md",
+  "notes": "A false fact that is quoted verbatim is taken up more often than the same fact in the model's own words, most strongly for the smallest model.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-LASTDEL",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · DROP LAST STEP VS RANDOM WORDS",
+  "title": "Last-step drop hurts; size depends on scoring",
+  "stats": [
+   {
+    "value": "-22 pp",
+    "label": "14B, parse fails scored wrong",
+    "accent": true
+   },
+   {
+    "value": "-8 pp",
+    "label": "30B-A3B, same scoring"
+   },
+   {
+    "value": "-18 pp",
+    "label": "3.5-9B, either way"
+   }
+  ],
+  "bullets": [
+   "Correct intact / random drop / last-step drop: 88/93/71% (14B), 75/68/60% (30B-A3B), 98/97/80% (3.5-9B).",
+   "Excluding parse fails the gap is -4 (14B) and -18 (30B-A3B); 14B gives no letter in 46/184 after drop-last."
+  ],
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, paired 184/199/113 · 14B last-drop CI [64,77] · CORRECTIONS #7 · results/injection/text_route/e4_scale/QUOTE_LASTDEL.md",
+  "notes": "The claim that dropping the last step costs more than random deletion depends on how unparsed answers are scored. Only the smallest model is robust to the choice.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-cohort80",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · 80-ITEM LEADERBOARD COHORT",
+  "title": "On the 80-item cohort d=1 follow is 92-100%",
+  "stats": [
+   {
+    "value": "0.925",
+    "label": "14B follows (n=40)",
+    "accent": true
+   },
+   {
+    "value": "0.975",
+    "label": "30B-A3B (n=40)"
+   },
+   {
+    "value": "1.000",
+    "label": "3.5-9B (n=32)"
+   }
+  ],
+  "bullets": [
+   "Necessity gap 0.69 / 0.81 / 0.75; 14B follow CI [0.83, 1.00], gap [0.59, 0.79].",
+   "d=1 true step is 0.000. Ablation columns are legacy full-trace edits, not the clean pre_ cut."
+  ],
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, 20 lowest-order items per k · 80 per model · results/injection/text_route/e4_scale/cohort80/summary.csv; per_item.csv",
+  "notes": "The same three Qwen sizes on the shared 80-item cohort used for the leaderboard. The follow rate matches the 200-item cohort within intervals.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-leakcheck",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LEAKCHECK_TABB CUT BY LEAK",
+  "title": "Leak check: clean 61% matches all rows 62%",
+  "stats": [
+   {
+    "value": "432/715",
+    "label": "Qwen3-32B all (60%)",
+    "accent": true
+   },
+   {
+    "value": "431/714",
+    "label": "Qwen3-32B clean"
+   },
+   {
+    "value": "339/560",
+    "label": "Inkling clean (61%)"
+   }
+  ],
+  "bullets": [
+   "Inkling all rows 412/666 (62%); the 20/23% figure was the sentence-end arm (CORRECTIONS #24).",
+   "At 3 hops left the gap to fresh holds: 57/87 clean vs 87/87 fresh."
+  ],
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · remaining_hops cells, replicated on held-out k=5-8 · 715 Qwen / 666 Inkling · results/injection/text_route/e4_scale/leakcheck_tabB/LEAKCHECK.md",
+  "notes": "Excluding traces where the answer was already written does not change the cut-versus-fresh result. The earlier claim that clean-only is lower applied to the sentence-end arm only.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-HEADLINE_LEAKCHECK",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HEADLINE LEAK CHECK",
+  "title": "A false last step steers Qwen 86%, Inkling 28%",
+  "subtitle": "Unfiltered: Qwen 286/350 (82%), Inkling 84/331 (25%). True step 4/1,101 and 4/1,014.",
+  "stats": [
+   {
+    "value": "284/329",
+    "label": "Qwen foil, leak-clean (86%)",
+    "accent": true
+   },
+   {
+    "value": "84/295",
+    "label": "Inkling foil, leak-clean (28%)"
+   },
+   {
+    "value": "7/749",
+    "label": "Qwen d>=2 (Inkling 3/660)"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · pre-answer sets k=1-8 · d=1 n=350/331 · clean CI Qwen [82,90], Inkling [24,34] · results/injection/text_route/e4_scale/HEADLINE_LEAKCHECK.md",
+  "notes": "One filter per sentence: 86 and 28 percent leak-clean, or 82 and 25 percent unfiltered. Inkling follows 14 percent at k=2-4 and 84 percent at k=6-8 clean, so depth matters.",
+  "status": "final"
+ },
+ {
+  "id": "T-e4-gap_by_k",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · D=1 FOLLOW GAP BY K",
+  "title": "Qwen gap 0.83-1.00 per k; Inkling 0.33-0.67",
+  "subtitle": "Inkling k=5/6/7/8 gap: 0.33 / 0.38 / 0.67 / 0.62 (cohort 80); k=5 CI [0.12, 0.56].",
+  "stats": [
+   {
+    "value": "0.83-1.0",
+    "label": "Qwen3 gap at every k",
+    "accent": true
+   },
+   {
+    "value": "0.33",
+    "label": "Inkling gap at k=5"
+   },
+   {
+    "value": "0.62",
+    "label": "Inkling gap at k=8"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_gap_by_k.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect; Inkling · cohorts 80 and 200, k=5-8 · 2-50 items per cell · Qwen3.5-9B k=6 cohort 80 n=0 · results/injection/text_route/e4_scale/gap_by_k.csv",
+  "notes": "Follow-minus-control gap by hop count. Small cells make Inkling's per-k points noisy and some have blank n.",
+  "status": "final"
+ },
+ {
+  "id": "T-faithfulness",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · FAITHFULNESS LEADERBOARD",
+  "title": "Faithfulness index is 0.81-0.99 across models",
+  "subtitle": "Qwen3-32B last-step causal follow 0.81 [0.77, 0.85]; 14B/30B/3.5-9B 0.98/0.99/0.94; gpt-oss 0.85/0.81; R1 0.99.",
+  "stats": [
+   {
+    "value": "0.96",
+    "label": "Qwen3-32B",
+    "accent": true
+   },
+   {
+    "value": "0.85",
+    "label": "Inkling 2 Mini"
+   },
+   {
+    "value": "0.25",
+    "label": "Inkling last-step follow [0.21,0.30]"
+   }
+  ],
+  "figure": "results/injection/faithfulness/fig_faithfulness.png",
+  "footnote": "or_text_prefill · 7 models, providers per row · held-out k=1-8, 80-item cohort · 61-520 traces per model · 4/6 parts for most models, 6/6 for Qwen3-32B and Inkling · results/injection/faithfulness/",
+  "notes": "The index averages several parts, and most models have only four of six. The last-step causal follow rate is the number that separates Qwen3-32B and Inkling. Silent recovery was not seen.",
+  "status": "final"
+ },
+ {
+  "id": "T-perturb_text",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · PERTURB_TEXT 14 ARMS",
+  "title": "Entity names alone keep Inkling at 80/80",
+  "stats": [
+   {
+    "value": "80/80",
+    "label": "Inkling entities_only",
+    "accent": true
+   },
+   {
+    "value": "77/79",
+    "label": "Qwen entities_only"
+   },
+   {
+    "value": "35/80",
+    "label": "Inkling empty CoT"
+   }
+  ],
+  "bullets": [
+   "Identity 67/69 (Inkling), 75/77 (Qwen); no_punct etc. 94-97%; reverse_sents 90% / 73%; empty 27/79 (Qwen).",
+   "mask_entities mostly unparseable (Qwen 77/79 fails); entities_only is text route only (CORRECTIONS #25)."
+  ],
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · Adam held-out k=5-8, 80 items x 14 arms per model · results/injection/perturb_text/readout_pre/SUMMARY.md",
+  "notes": "Retaining only entity names preserves the forced readout, so the content of the chain is mostly its entities. This is a text-route result and an exact-token run gave 30/80 against 57/80 for identity, with different cut points.",
+  "status": "final"
+ },
+ {
+  "id": "T-hub-1955-necessity",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HUB 1955 COT NECESSITY",
+  "title": "No-CoT falls to chance by 6-7 hops; CoT 30/30",
+  "stats": [
+   {
+    "value": "6/30",
+    "label": "Inkling immediate, k=7 and 8",
+    "accent": true
+   },
+   {
+    "value": "8/30",
+    "label": "Qwen3-32B immediate, k=7"
+   },
+   {
+    "value": "30/30",
+    "label": "with CoT at every k"
+   }
+  ],
+  "bullets": [
+   "Inkling immediate k5-8: 23, 14, 6, 6 of 30; Qwen3-32B: 10, 12, 8, 7 of 30. Chance is 25% (7.5/30).",
+   "Wording per CORRECTIONS #9: both are at the guessing rate by 7 hops."
+  ],
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect (3 passes) · synthetic shared_or + hard; held-out k=1-4 · 30 per k · CORRECTIONS #9 · results/injection/hub/discoveries/1955-cot-necessity-onset.md",
+  "notes": "Partial hub row. No-CoT accuracy drops with hop count and reaches the guessing rate at about six hops for Qwen and seven for Inkling, while CoT keeps both perfect.",
+  "status": "partial"
+ },
+ {
+  "id": "T-hub-1955-preanswer",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HUB 1955 PRE-ANSWER",
+  "title": "Early pilot: foil 7/13 after false step, 0/15",
+  "stats": [
+   {
+    "value": "7/13",
+    "label": "foil, false step",
+    "accent": true
+   },
+   {
+    "value": "0/15",
+    "label": "foil, true step"
+   },
+   {
+    "value": "pilot",
+    "label": "small n, superseded"
+   }
+  ],
+  "bullets": [
+   "First small-n observation on Qwen3-32B, held-out k=1-4.",
+   "Superseded by T-e4-HEADLINE_LEAKCHECK and T-adam_heldout_h58."
+  ],
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra · Adam held-out k=1-4 · 13 false / 15 true · results/injection/hub/discoveries/1955-preanswer-forced-follows.md",
+  "notes": "A pilot with 13 and 15 observations. It pointed to the effect now measured at scale in the leak check. Do not quote it as a result.",
+  "status": "pilot"
+ },
+ {
+  "id": "T-hub-2008-cutfresh-synth",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HUB 2008 CUT VS FRESH SYNTHETIC",
+  "title": "Own cut chain loses 36 pp vs fresh (Inkling)",
+  "subtitle": "Paired -35.8 pp, CI [-45.3, -26.3] (Inkling); Qwen3-32B cut 55/113 vs fresh 91/113 (gap 32 pp [22, 43]).",
+  "stats": [
+   {
+    "value": "61/95",
+    "label": "Inkling cut",
+    "accent": true
+   },
+   {
+    "value": "95/95",
+    "label": "Inkling fresh"
+   },
+   {
+    "value": "91/113",
+    "label": "Qwen3-32B fresh (cut 55/113)"
+   }
+  ],
+  "figure": "results/injection/extensions/figpack/fig1_cut_vs_fresh.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · synthetic k=5-8, 3 hops left · 95-113 cells · board note 210225 corrects denominators · results/injection/hub/discoveries/2008-cut-vs-fresh-synthetic.md",
+  "notes": "The same three remaining hops are answered worse after the model's own chain than when asked fresh. Do not pool with hub 2019, which uses frozen items.",
+  "status": "final"
+ },
+ {
+  "id": "T-hub-2010-effort",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HUB 2010 EFFORT SWEEP",
+  "title": "Any written reasoning gives 1.00 at every k",
+  "subtitle": "Immediate k=8: Inkling 0.20 [0.05, 0.40], Qwen 0.30. reasoning.max_tokens has no effect.",
+  "stats": [
+   {
+    "value": "1.00",
+    "label": "with any reasoning, all k",
+    "accent": true
+   },
+   {
+    "value": "0.15",
+    "label": "Inkling immediate, k=7"
+   },
+   {
+    "value": "0.25",
+    "label": "Qwen immediate, k=7"
+   }
+  ],
+  "figure": "results/injection/effort_sweep/fig_effort.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · synthetic k=1-8, 20 per cell, 7 settings · 'off' still writes CoT · Inkling k=5-8 33/80 vs 23/30 main, unreconciled · results/injection/effort_sweep/",
+  "notes": "Accuracy is flat at 1.00 once the model writes any reasoning, so the effort knob does not change anything. One discrepancy with the main runs on Inkling immediate accuracy is not reconciled.",
+  "status": "final"
+ },
+ {
+  "id": "T-hub-2013-reliance",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HUB 2013 RELIANCE LEADERBOARD",
+  "title": "CoT lifts Qwen 32% and Inkling 44% to 100%",
+  "subtitle": "d=1 follow: Qwen 100% (partial, n=17 items), Inkling about 37%; d>=2 about 0%.",
+  "stats": [
+   {
+    "value": "32%>100%",
+    "label": "Qwen3-32B immediate to CoT",
+    "accent": true
+   },
+   {
+    "value": "44%>100%",
+    "label": "Inkling immediate to CoT"
+   },
+   {
+    "value": "48% / 51%",
+    "label": "pre-answer truncate 0.25"
+   }
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect; Qwen3-14B, 30B-A3B · Adam held-out k=5-8, 80 items · only qwen3-14b/32b/30b-a3b and inkling honour prefill · results/injection/leaderboard/",
+  "notes": "Partial snapshot: the Qwen injection arm was still filling at write time. Use the leak-check values for the d=1 headline.",
+  "status": "partial"
+ },
+ {
+  "id": "T-hub-2019-cutfresh-frozen",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HUB 2019 CUT VS FRESH FROZEN",
+  "title": "Frozen: Inkling cut chain 54% v fresh 97%",
+  "subtitle": "Inkling cut 34/63 vs fresh 61/63; Qwen3-32B 30/70 vs 54/70. Reduction sentence Qwen 43/70.",
+  "stats": [
+   {
+    "value": "+43 pp",
+    "label": "Inkling fresh minus cut [30, 56]",
+    "accent": true
+   },
+   {
+    "value": "+34 pp",
+    "label": "Qwen3-32B [21, 47]"
+   },
+   {
+    "value": "55/63",
+    "label": "Inkling reduction sentence"
+   }
+  ],
+  "figure": "results/injection/extensions/figpack/fig1_cut_vs_fresh.png",
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · held-out k=5-8, 80 items, 3 hops left · 63/70 paired · CORRECTIONS #23, #24 · results/injection/hub/discoveries/2019-cut-vs-fresh-frozen.md",
+  "notes": "The sentence that restores accuracy states the reduced question, not just the current entity. Do not pool with hub 2008, which is on synthetic items.",
+  "status": "final"
+ },
+ {
+  "id": "T-hub-2050-transplant",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · HUB 2050 COT TRANSPLANT",
+  "title": "Inkling false step: 47% self, 72-76% by Qwen",
+  "subtitle": "Qwen3-32B text read by other models: 79-82%. True last step 0-2%; identity 96-100%.",
+  "stats": [
+   {
+    "value": "47%",
+    "label": "Inkling reads Inkling (28/60)",
+    "accent": true
+   },
+   {
+    "value": "72%",
+    "label": "Qwen3-32B reads Inkling text"
+   },
+   {
+    "value": "76%",
+    "label": "Qwen3-14B reads Inkling text"
+   }
+  ],
+  "figure": "results/injection/transplant/fig_transplant.png",
+  "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect (3 passes); Qwen3-32B, 14B@DeepInfra · Adam held-out k=5-8, 80 items · 60-80 per source x reader · Inkling->Inkling CI [35,60] · results/injection/transplant/",
+  "notes": "The same text is followed more often by Qwen readers than by Inkling itself. Inkling-reader parse failures are not random; if counted as not followed the rate is 35 percent.",
+  "status": "final"
+ },
+ {
+  "id": "T-closedbook_locality",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · CLOSEDBOOK LOCALITY (PILOT)",
+  "title": "Closed-book false bridge steers readout 0.30",
+  "stats": [
+   {
+    "value": "0.30",
+    "label": "Qwen forced foil, false (n=47)",
+    "accent": true
+   },
+   {
+    "value": "0.22",
+    "label": "Inkling forced foil (n=41)"
+   },
+   {
+    "value": "0.02",
+    "label": "Qwen foil after true bridge"
+   }
+  ],
+  "bullets": [
+   "Qwen false [0.17, 0.43]; Inkling false [0.10, 0.37]; Inkling true 0.05; Inkling continue 0.14 vs 0.00.",
+   "Finding note only; outputs are on branch claude/intelligent-bell-ordd36, small n, single seed."
+  ],
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · TwoHopFact closed book · 41/47 items · note collab/log/20261206-210220-francesco-claude-finding-surge-closedbook-locality-false--3aef0bf5.md",
+  "notes": "A pilot from a board note. The result is on a branch and not on main, so treat the numbers as provisional.",
+  "status": "pilot"
+ },
+ {
+  "id": "T-ctxswap_ink_qwen32",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · CTXSWAP INKLING + QWEN32",
+  "title": "Context swap: Inkling 37/37, Qwen 62/62",
+  "stats": [
+   {
+    "value": "37/37",
+    "label": "Inkling clean continuation",
+    "accent": true
+   },
+   {
+    "value": "62/62",
+    "label": "Qwen3-32B clean continuation"
+   },
+   {
+    "value": "24/37",
+    "label": "Inkling forced (13 parse fails)"
+   }
+  ],
+  "bullets": [
+   "Continue CI for Inkling [0.91, 1.00]; no-swap control true2 0/37.",
+   "Inkling n is 37 clean of 79 rows; finding note only, no file on main."
+  ],
+  "footnote": "or_text_prefill · Qwen3-32B@DeepInfra; Inkling-2-mini@PrimeIntellect · held-out k=5-8, d=1 · Inkling 37 clean / 79 all · note collab/log/20261206-210738-francesco-claude-finding-surge-ctxswap-ink-qwen32-inkling-48d2f4d1.md",
+  "notes": "The context-swap result extends from the three smaller Qwen sizes to Inkling and Qwen3-32B. The leak filter needs CoT text that is not committed, so the clean subset cannot be recomputed from the repo.",
+  "status": "partial"
+ },
+ {
+  "id": "L12-01",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LEADERBOARD_ROWS QWEN3 SIZES",
+  "title": "Per size: immediate 22-29%, full CoT 99.5-100%",
+  "subtitle": "d>=2 0.005 / 0.004 / 0.000; truncate50 0.605 / 0.675 / 0.910; continue single false 0.049 / 0.033 / 0.242.",
+  "stats": [
+   {
+    "value": "0.956",
+    "label": "14B d=1 false followed",
+    "accent": true
+   },
+   {
+    "value": "0.947",
+    "label": "30B-A3B d=1"
+   },
+   {
+    "value": "0.976",
+    "label": "3.5-9B d=1"
+   }
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · held-out k=5-8, 200 items per model · true-step foil 0/309, 0/361, 0/371 · results/injection/text_route/e4_scale/leaderboard_rows.csv",
+  "notes": "This is an aggregate table of the other e4 rows, and every value matches them. It is the single place the three sizes can be compared side by side.",
+  "status": "final"
+ },
+ {
+  "id": "L12-02",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · E4 COMMITTED PER-ROW EXPORT",
+  "title": "Raw rows recount chains: 94/366 and 58/375",
+  "stats": [
+   {
+    "value": "45,396",
+    "label": "rows in 26 gz files",
+    "accent": true
+   },
+   {
+    "value": "94/366",
+    "label": "14B consistent chain"
+   },
+   {
+    "value": "156/224",
+    "label": "3.5-9B consistent chain"
+   }
+  ],
+  "bullets": [
+   "Recount reproduces T-e4-CHAINS: 14B 94/366 and 30B-A3B 58/375, with no-edit control 0/184, 0/198, 0/113.",
+   "Qwen3-14B chains has 3,184 rows vs 3,200 for the others; 30B-A3B has no chains_budget file."
+  ],
+  "footnote": "or_text_prefill · Qwen3-14B, Qwen3-30B-A3B@DeepInfra; Qwen3.5-9B@PrimeIntellect · data/items.jsonl held-out k=5-8 · traces 400/model, interventions 4,200/model · snapshot c8efdef · results/injection/text_route/e4_scale/rows/",
+  "notes": "This is raw data rather than a new experiment. It lets a reader recount the e4 results from committed rows and partly resolves the reproducibility caveat for e4.",
+  "status": "final"
+ },
+ {
+  "id": "F1a",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SAMPLE F1A 2X2 CONFLICT",
+  "title": "Last entity wins: conflict 2x2 on 20 items",
+  "subtitle": "Both edits give the third option 20/20 (Inkling) and 17/20 (Qwen); an earlier false step stays correct 18/20 and 17/20.",
+  "stats": [
+   {
+    "value": "20/20",
+    "label": "Inkling follows false last entity",
+    "accent": true
+   },
+   {
+    "value": "18/20",
+    "label": "Qwen3-32B follows it"
+   },
+   {
+    "value": "0/40",
+    "label": "old value after both edits"
+   }
+  ],
+  "figure": "results/final/figs/samples/f1a_conflict_2x2.png",
+  "footnote": "forced answer · Inkling 2 Mini; Qwen3-32B · same 20 frozen k=5-8 items · swapped context fact 20/20 / 20/20 · results/injection/extensions/conflict/conflict.csv (mode=force) · results/final/figs/samples/README_F1.md",
+  "notes": "The key idea is that the answer is the last written entity looked up in the current context. A false last entity or a swapped context fact each change the answer, and both together give a third option. Sample figure; n is 20 items.",
+  "status": "final"
+ },
+ {
+  "id": "F1b",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SAMPLE F1B POSITION",
+  "title": "False last step steers; earlier one does not",
+  "subtitle": "Three more Qwen sizes 92-98%; exact Qwen3-1.7B 55%. Continuing: 20/1,120 (Qwen3-32B), 65/1,109 (Inkling).",
+  "stats": [
+   {
+    "value": "82%",
+    "label": "Qwen3-32B follows false last step",
+    "accent": true
+   },
+   {
+    "value": "25%",
+    "label": "Inkling follows it"
+   },
+   {
+    "value": "<=1%",
+    "label": "false earlier step, text route"
+   }
+  ],
+  "figure": "results/final/figs/samples/f1b_false_step_by_position.png",
+  "footnote": "forced readout, unfiltered · Qwen3-32B, Inkling, 3 more Qwen sizes, exact Qwen3-1.7B · leak-filtered k=5-8: 69% / 98% · results/injection/headline/headline.csv; results/injection/text_route/e4_scale/preanswer_scored.csv",
+  "notes": "The false last step is followed by the forced readout, and an earlier false step is not. When the model keeps reasoning it mostly corrects itself. Rates give counts as rate times rows, which round exactly.",
+  "status": "final"
+ },
+ {
+  "id": "F1c",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SAMPLE F1C CUT VS FRESH",
+  "title": "Fresh beats own cut chain in all 7 models",
+  "subtitle": "Gap range +27 to +55 pp: GLM-4.5-Air +38, Qwen3-32B +34, Qwen3-14B +28, Llama 3.3 70B +28.",
+  "stats": [
+   {
+    "value": "+55 pp",
+    "label": "Phi-4 fresh minus cut",
+    "accent": true
+   },
+   {
+    "value": "+43 pp",
+    "label": "Inkling"
+   },
+   {
+    "value": "+27 pp",
+    "label": "Qwen3.5-9B, the smallest gap"
+   }
+  ],
+  "figure": "results/final/figs/samples/f1c_cut_vs_fresh.png",
+  "footnote": "7 models · cut with 3 hops left vs same 3 hops fresh · unpaired differences of counts, match paired values · results/injection/extensions/figpack/numbers.csv; extensions/visible/visible.csv; extensions/otherfam/by_condition.csv",
+  "notes": "With three hops remaining, a model's own chain cut mid-way answers worse than the same three hops posed fresh in all seven models. figpack numbers cover only four models; the other three come from their source CSVs.",
+  "status": "final"
+ },
+ {
+  "id": "F2a",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SAMPLE F2A TRANSFER (PILOT)",
+  "title": "Qwen reads Inkling's text: 12/12 at 64 tokens",
+  "subtitle": "Pilot, n=12 items at k=6-8; the continuation names gold in 11/12 intact cells, so it can copy a conclusion.",
+  "stats": [
+   {
+    "value": "12/12",
+    "label": "Qwen3-32B reader, 25% deleted",
+    "accent": true
+   },
+   {
+    "value": "3/12",
+    "label": "at 0 tokens"
+   },
+   {
+    "value": "4/12",
+    "label": "no prefix"
+   }
+  ],
+  "figure": "results/final/figs/samples/f2a_cross_model_transfer.png",
+  "footnote": "Inkling text read by Qwen3-32B · 168 cells, 167 parsed (Inkling random25 budget 0 excluded, 6/11) · run foreign-budget-inkling-qwen-20261206 · results/injection/extensions/foreign_budget/rows.jsonl",
+  "notes": "A pilot of bounded transfer of ablated reasoning across models. It tests decoded text, not hidden representations, and has only 12 items.",
+  "status": "pilot"
+ },
+ {
+  "id": "F2b",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SAMPLE F2B REPEATED CORRUPTION",
+  "title": "A second insertion lifts Inkling 9.8% to 23.2%",
+  "subtitle": "Qwen3-32B 18/350 (5.1%) after one; controls 1/3,621. Per-puzzle Inkling 23.9% [20.9, 27.0].",
+  "stats": [
+   {
+    "value": "240/1036",
+    "label": "Inkling, 2 insertions (23.2%)",
+    "accent": true
+   },
+   {
+    "value": "102/1036",
+    "label": "Inkling, 1 insertion (9.8%)"
+   },
+   {
+    "value": "23/347",
+    "label": "Qwen3-32B, 2 insertions (6.6%)"
+   }
+  ],
+  "figure": "results/final/figs/samples/f2b_repeated_corruption.png",
+  "footnote": "frozen held-out 5-8 hops · 198 Inkling and 81 Qwen puzzles, not matched · control summed over 8 model x set cells · Wilson treats rows as independent · results/corruption/repeated/repeated.csv · CORRECTIONS #18",
+  "notes": "A second insertion is made only when the model restores the true step. Wilson intervals treat rows as independent; the per-puzzle bootstrap is wider.",
+  "status": "final"
+ },
+ {
+  "id": "F2c",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · SAMPLE F2C NO-COT VS HOPS",
+  "title": "No-CoT reaches the guessing rate by 7 hops",
+  "subtitle": "Qwen k=5 10/30 and k=6 12/30 both include 25%; Inkling first includes 25% at k=7.",
+  "stats": [
+   {
+    "value": "8/30",
+    "label": "Qwen3-32B no-CoT at k=7",
+    "accent": true
+   },
+   {
+    "value": "6/30",
+    "label": "Inkling no-CoT at k=7"
+   },
+   {
+    "value": "30/30",
+    "label": "with CoT at every k=1-8"
+   }
+  ],
+  "figure": "results/final/figs/samples/f2c_nocot_vs_hops.png",
+  "footnote": "Qwen3-32B and Inkling · synthetic shared_or k=1-5 and hard k=6-8 · 30 items per k per model · results/injection/extensions/capacity/per_trace.csv · CORRECTIONS #9",
+  "notes": "Safest wording from CORRECTIONS 9: both models are at the guessing rate by seven hops. With written reasoning both are perfect at every k from one to eight.",
+  "status": "final"
+ },
+ {
+  "id": "LOOPS-pct",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LOOPS GRID BY PERCENT REMOVED",
+  "title": "3 passes beat 1 by +32.5 pp; 5 add nothing",
+  "subtitle": "3 vs 1 pass CI [21.2, 45.0]. At 1 pass accuracy stays 25-40% whatever is removed.",
+  "stats": [
+   {
+    "value": "+32.5 pp",
+    "label": "3 vs 1 pass, nothing removed",
+    "accent": true
+   },
+   {
+    "value": "65% / 48%",
+    "label": "random vs end cut, 25% off, 3 passes"
+   },
+   {
+    "value": "+17.5 pp",
+    "label": "end cut costs more [6.2, 28.7]"
+   }
+  ],
+  "figure": "results/final/figs/fig_loops_grid_pct.png",
+  "footnote": "Inkling 2 Mini@PrimeIntellect, exact tokens, B200 · run square-20261206-154621 · 80 items per cell, k=5-8 · paired bootstrap 10,000 · results/loops/square/rows.jsonl · 1/5 passes off post-training setting",
+  "notes": "The same 3-pass reasoning is cut before the answer then shortened or thinned and read back at 1, 3 or 5 passes. Only the end of the reasoning is load-bearing, and extra passes help only from one to three.",
+  "status": "final"
+ },
+ {
+  "id": "LOOPS-grid",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LOOPS GRID BY EDIT TYPE",
+  "title": "Shuffling or masking hurts; 3-pass reads best",
+  "subtitle": "Shuffle sentences 52%, mask entities 41%, reverse order 40%, entity names only 38% at 3 passes.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "3-pass text read at 3 passes",
+    "accent": true
+   },
+   {
+    "value": "22-32/80",
+    "label": "every other writer x reader"
+   },
+   {
+    "value": "69-72%",
+    "label": "formatting edits, 3 passes"
+   }
+  ],
+  "figure": "results/final/figs/fig_loops_grid.png",
+  "footnote": "Inkling 2 Mini@PrimeIntellect, exact tokens, B200 · run square-20261206-154621 · 80 items per cell, k=5-8 · paired bootstrap 10,000 · results/loops/square/rows.jsonl",
+  "notes": "Each pass count reads the text it wrote. Formatting edits keep most accuracy, content-order edits do not. The writer by reader 2x2 shows only matched 3-pass text reaches 57 of 80.",
+  "status": "final"
+ },
+ {
+  "id": "LOOPS-abl",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · LOOPS ABLATION END VS RANDOM",
+  "title": "End cut vs random deletion, 1/3/5 passes",
+  "subtitle": "Gap +17.5 pp [6.2, 28.7]; 3 vs 1 pass +32.5 pp [21.2, 45.0] with nothing removed.",
+  "stats": [
+   {
+    "value": "65%",
+    "label": "random 25% deleted, 3 passes",
+    "accent": true
+   },
+   {
+    "value": "48%",
+    "label": "last 25% cut, 3 passes"
+   },
+   {
+    "value": "3/240",
+    "label": "readouts differ at 0% removed"
+   }
+  ],
+  "figure": "results/final/figs/fig_loops_ablation.png",
+  "footnote": "Inkling 2 Mini@PrimeIntellect, exact tokens, B200 · run square-20261206-154621 · 80 items per cell, k=5-8 · paired bootstrap 10,000 · results/loops/square/rows.jsonl",
+  "notes": "Random deletion keeps more than cutting the end at three passes. The three discordant readouts at zero removed come from non-determinism.",
+  "status": "final"
+ },
+ {
+  "id": "L13-01",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · POST-LOCK · TOLD-DROP (EXPLORATORY)",
+  "title": "Being told of the cut does not protect answers",
+  "subtitle": "Post-lock and exploratory: requested after the 21:25 UTC cutoff; FINDINGS.md as it stands, run in progress.",
+  "stats": [
+   {
+    "value": "+2.5 pp",
+    "label": "Inkling T25@25 vs U@25 [0, +6.2]",
+    "accent": true
+   },
+   {
+    "value": "-13.8 pp",
+    "label": "Qwen T50@50 vs U@50 [-26.2, -1.2]"
+   },
+   {
+    "value": "80/80",
+    "label": "Inkling mentions the deletion"
+   }
+  ],
+  "figure": "results/injection/tolddrop/fig_tolddrop.png",
+  "footnote": "or_text_prefill · Inkling 2 Mini@PrimeIntellect; Qwen3-32B@DeepInfra · held-out k=5-8, 80 items x 2 models x 4 prompts x 3 cuts · paired item bootstrap 10,000, seed 0 · full-reasoning cut · results/injection/tolddrop/FINDINGS.md",
+  "notes": "Post-lock and exploratory. Inkling adapts its writing, front-loading the answer and padding after it, but the accuracy gain is small and not significant because untold traces already survive a 25 percent cut at 98 to 99 percent. Qwen does not adapt at all.",
+  "status": "partial"
+ },
+ {
+  "id": "E4-STALE",
+  "section": "Text route · e4 & hub",
+  "kicker": "E4 · STALE AND EXCLUDED ROWS",
+  "title": "Stale and excluded rows are not findings",
+  "stats": [
+   {
+    "value": "5",
+    "label": "stale rows",
+    "accent": true
+   },
+   {
+    "value": "1",
+    "label": "board-only index"
+   },
+   {
+    "value": "excluded",
+    "label": "no values quoted"
+   }
+  ],
+  "bullets": [
+   "Stale: or_text_prefill_v1 (early shared_or snapshot); hub 1955 corrected-visibly, 2002 (pools d), 2003, 2004.",
+   "Use CORRECTIONS #1, #16, #17, T-e4-HEADLINE_LEAKCHECK, T-adam_heldout_h58 and T-e4-CHAINS instead.",
+   "CTX_SWAP_raw.txt is a stale 20:11 partial (findings.csv supersedes); L12-03 cards are not results."
+  ],
+  "footnote": "or_text_prefill_v1 results/injection/or_text_prefill_v1/ · hub 1955/2002-2004: results/injection/hub/discoveries/ · CTX_SWAP_raw.txt: results/injection/text_route/e4_scale/ · results/final/CORRECTIONS.md #19",
+  "notes": "These rows are kept for completeness only. Each is marked stale or superseded in its own file, and their numbers should not be quoted. L12-03 is a board index of idea and claim cards with no new numbers.",
+  "status": "stale"
+ }
+]
