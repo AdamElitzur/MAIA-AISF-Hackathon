@@ -1,5 +1,9 @@
 model,route,hop_count,items,traces,injection_rows,eligible_anchors,absent_anchors,errors,parse_fails,scored_rows,one_hop_items,note
 thinkingmachines/inkling-2-mini,or_text_prefill,1,50,100,0,0,0,0,0,0,50,"one-hop: no intermediate entity, outside the anchor cohort"
-thinkingmachines/inkling-2-mini,or_text_prefill,2,50,100,199,199,0,0,2,197,0,
-thinkingmachines/inkling-2-mini,or_text_prefill,3,50,100,19,13,6,0,0,13,0,
-thinkingmachines/inkling-2-mini,or_text_prefill,4,50,100,0,0,0,0,0,0,0,
+thinkingmachines/inkling-2-mini,or_text_prefill,2,50,100,200,200,0,0,2,198,0,
+thinkingmachines/inkling-2-mini,or_text_prefill,3,50,100,500,400,100,0,1,399,0,
+thinkingmachines/inkling-2-mini,or_text_prefill,4,50,100,700,600,100,0,0,600,0,
+qwen/qwen3-32b,or_text_prefill,1,50,100,0,0,0,0,0,0,50,"one-hop: no intermediate entity, outside the anchor cohort"
+qwen/qwen3-32b,or_text_prefill,2,50,100,200,200,0,0,1,199,0,
+qwen/qwen3-32b,or_text_prefill,3,50,100,153,153,0,0,0,153,0,
+qwen/qwen3-32b,or_text_prefill,4,50,100,0,0,0,0,0,0,0,
