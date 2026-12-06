@@ -59,6 +59,7 @@ Copies of every figure, so they can be browsed in one place. Originals and the s
 | [`dynamics__fig_latency_and_monitor.png`](3_studies/dynamics__fig_latency_and_monitor.png) | `dynamics/` | > **Superseded (20:58 UTC).** The corrected repair taxonomy on full shards is in `../relabel/FINDINGS.md`, which lists 12 claims below that are now wrong. Inkling, single false step, explicit / silent / follow: shared_or |
 | [`factsize__fig_factsize.png`](3_studies/factsize__fig_factsize.png) | `factsize/` | FACTSIZE: fact-list size costs accuracy only when the question starts mid-chain, and only without written reasoning (Qwen3-32B) |
 | [`filler__fig_filler.png`](3_studies/filler__fig_filler.png) | `filler/` | filler: extra tokens vs content of reasoning (Q1/Q2) |
+| [`foreign_budget__accuracy.png`](3_studies/foreign_budget__accuracy.png) | `foreign_budget/` |  |
 | [`k7__fig_k7.png`](3_studies/k7__fig_k7.png) | `k7/` | k7: why Inkling ends on the false answer 34/177 (19%) at k=7 after one false step + continued reasoning |
 | [`lang__fig_lang.png`](3_studies/lang__fig_lang.png) | `lang/` | Other languages in the reasoning: the answer reads the entity strings, not the wording |
 | [`mechanism__fig_mechanism.png`](3_studies/mechanism__fig_mechanism.png) | `mechanism/` | Mechanism of the mid-chain deficit: the model has not re-anchored the question |
