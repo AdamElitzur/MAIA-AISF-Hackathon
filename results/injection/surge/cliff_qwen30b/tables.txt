@@ -1,0 +1,23 @@
+| condition | n | accuracy | 95% CI (item bootstrap) |
+|---|---|---|---|
+| trunc_0 | 80 | 85% | [78, 92] |
+| trunc_0.02 | 80 | 86% | [79, 94] |
+| trunc_0.05 | 80 | 72% | [62, 82] |
+| trunc_0.1 | 80 | 59% | [48, 69] |
+| trunc_0.15 | 80 | 45% | [35, 56] |
+| trunc_0.2 | 80 | 36% | [26, 48] |
+| trunc_0.25 | 80 | 29% | [19, 39] |
+| trunc_0.5 | 80 | 16% | [9, 24] |
+| trunc_1.0 | 80 | 20% | [12, 29] |
+| drop_last | 80 | 55% | [44, 65] |
+| ctrl_words | 80 | 82% | [74, 91] |
+| delete_0.5 | 80 | 90% | [84, 96] |
+| drop_last (n_removed>0 only) | 78 | 56% | [46, 68] |
+| ctrl_words (n_removed>0 only) | 78 | 85% | [77, 92] |
+
+| d=1 | n | follow rate (pred = foil) | CI | accuracy |
+|---|---|---|---|---|
+| d1_false | 40 | 80% | [68, 90] | 5% |
+| d1_true | 40 | 0% | [0, 0] | 95% |
+
+full trace acc 100%, no_cot 19%, cut found 100%, median cut words 237.5, errors 0, parse_fail 92, n d1 40
