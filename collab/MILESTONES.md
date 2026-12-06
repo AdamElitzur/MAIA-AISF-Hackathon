@@ -12,7 +12,7 @@ All times are **EST**. The Lead reconciled the 4:00 checkpoint against the lates
 | Text-route figures and extensions | `results/injection/headline/`, `results/injection/extensions/`, and `results/injection/text_route/e4_scale/` include broader models, frozen-benchmark replication, context swap and quote tests. | Supporting/exploratory; label text-prefill, cohort and parsing limits. |
 | Inkling loop and edit controls | Same 120 native exact items: full CoT 118/120 at 1 pass and 120/120 at 3. On 80 k=5–8 items, entity masking after the pause is 49/80 at 1 pass versus 80/80 at 3; the 31 misses at 1 pass hit the reasoning cap, with no wrong answers. Effective passes are verified. | Valid alternate panel on repair budget; one pass is off-distribution and must be labeled. Native pre-answer rows and the 1/3/5-pass square are now on main. The square has 4,800 valid rows and no missing cells. |
 | Clean text-prefill perturbations and repeated corruption | Answer-copy-free perturb rows and the h=5–8 Inkling override summary are published. At 5 hops, foil follow is 2% for one false step vs 32% for two-step override; at 6 hops, 4% vs 21%. | Optional text-route extension; show sample sizes and parsing/anchor coverage. |
-| Exact continuation runner fix | Commit `1293840` fixes closer stopping, capped-row scoring, true-arm identity gating and false-arm-only outcome4. | Code fix is in; behavioral rerun is not yet verified. |
+| Exact continuation runner fix | Commit `1293840` fixes closer stopping, capped-row scoring, true-arm identity gating and false-arm-only outcome4. | Rerun failed: 0/4 true-arm identity, 3/8 arms closed, zero valid pairs. Exclude continuation. |
 
 ## Remaining checkpoints
 
@@ -28,7 +28,7 @@ All times are **EST**. The Lead reconciled the 4:00 checkpoint against the lates
 
 ## Queue and stop rules
 
-- Milly released the single GPU after the Inkling runs. Alan started the bounded four-pair continuation smoke before 4:00. Keep the continuation out of the presentation unless the gate passes and the reporting cutoff is met.
+- Milly released the single GPU after the Inkling runs. Alan’s four-pair continuation smoke finished and released the GPU. No expansion was launched.
 - The Inkling square scores the same 80 items in all 60 cells. One and five passes are outside the post-training setting. The zero-removal arms differ in two labels at one pass and one label at five passes. Use the truncation arm for the cross-pass baseline.
 - The continuation pilot is eligible only after the true-arm identity smoke passes 4/4 and all eligible continuations close naturally. Missing-close/capped rows stay unscored; outcome4 is reported only for false arms.
 - Do not spend the final presentation window on further leaderboard rebuilding, fresh punctuation or non-lookup runs. The updated leaderboard can be an optional exploratory appendix, but its heuristic index does not establish a model ranking. Carry new analyses forward as follow-up work.
