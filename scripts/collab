@@ -1,72 +1,192 @@
-#!/usr/bin/env bash
-# Tiny coordination CLI. One file per task/note => no merge conflicts.
-set -euo pipefail
-ROOT="$(git rev-parse --show-toplevel)"; T="$ROOT/collab/tasks"; L="$ROOT/collab/log"
-WHO="${COLLAB_WHO:-$(git config user.name 2>/dev/null || echo unknown)}"
-WHO="${WHO// /-}"
-slug() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40; }
-now()  { date -u +%Y-%m-%dT%H:%MZ; }
-find_task() {
-  local m; m=$(ls "$T" | grep -F -- "$1" | grep '\.md$' || true)
-  [ -n "$m" ] || { echo "no task matching '$1'" >&2; exit 1; }
-  [ "$(printf '%s\n' "$m" | wc -l)" -eq 1 ] || { echo "ambiguous '$1':" >&2; echo "$m" >&2; exit 1; }
-  echo "$T/$m"
-}
-setf() { # file key value  (frontmatter only)
-  local v; v=$(printf '%s' "$3" | sed 's/[&|\\]/\\&/g')
-  if sed -n '2,/^---$/p' "$1" | grep -q "^$2:"; then sed -i "2,/^---\$/ s|^$2:.*|$2: $v|" "$1"
-  else sed -i "0,/^---\$/! {0,/^---\$/ s|^---\$|$2: $v\n---|}" "$1"; fi
-}
-fm() { awk -v k="$1" 'NR>1 && /^---$/ {exit} index($0,k": ")==1 {print substr($0,length(k)+3)}'; }
-row() { # reads a task file on stdin; args: id branch
-  local c; c=$(cat)
-  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(fm status <<<"$c")" "$1" "$(fm lane <<<"$c")" \
-    "$(fm owner <<<"$c")" "$(fm title <<<"$c")" "$2"
-}
-cmd="${1:-status}"; shift || true
-case "$cmd" in
-  new)
-    [ $# -ge 1 ] || { echo 'usage: collab new "title" [lane]' >&2; exit 1; }
-    id="$(date -u +%H%M)-$(slug "$1")"; f="$T/$id.md"
-    [ -e "$f" ] && { echo "exists: $id" >&2; exit 1; }
-    printf -- '---\ntitle: %s\nstatus: open\nlane: %s\nowner: -\nbranch: -\ncreated: %s by %s\nresult: -\n---\n\n## Done when\n\n- \n' \
-      "$1" "${2:--}" "$(now)" "$WHO" > "$f"
-    echo "$id" ;;
-  claim)
-    f=$(find_task "$1"); st=$(fm status < "$f"); ow=$(fm owner < "$f")
-    if [ "$st" != open ] && [ "$ow" != "$WHO" ]; then echo "already $st by $ow" >&2; exit 1; fi
-    setf "$f" status claimed; setf "$f" owner "$WHO"; setf "$f" branch "$(git branch --show-current)"
-    echo "claimed $(basename "$f" .md) as $WHO — commit and PUSH now" ;;
-  done)
-    f=$(find_task "$1"); setf "$f" status done; [ -n "${2:-}" ] && setf "$f" result "$2"
-    echo "done $(basename "$f" .md)" ;;
-  block)
-    f=$(find_task "$1"); setf "$f" status BLOCKED; setf "$f" result "BLOCKED: ${2:?reason required}"
-    echo "blocked $(basename "$f" .md) — tell the team" ;;
-  note)
-    [ $# -ge 1 ] || { echo 'usage: collab note "title"  (body from stdin)' >&2; exit 1; }
-    f="$L/$(date -u +%H%M%S)-$WHO-$(slug "$1").md"
-    { printf '# %s\n\n_%s · %s · branch `%s`_\n\n' "$1" "$(now)" "$WHO" "$(git branch --show-current)"
-      if [ -t 0 ]; then printf '**Finding:** \n**n / variance:** \n**Command:** \n**Raw output (S3/path):** \n**Next:** \n'; else cat; fi; } > "$f"
-    echo "${f#$ROOT/}" ;;
-  status)
-    {
-      if [ "${1:-}" = "--all" ]; then
-        git fetch -q --all 2>/dev/null || true
-        for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes | grep -v '/HEAD$'); do
-          git ls-tree --name-only "$ref" collab/tasks/ 2>/dev/null | grep '\.md$' | while read -r p; do
-            git show "$ref:$p" | row "$(basename "$p" .md)" "${ref#origin/}"
-          done
-        done
-      fi
-      for f in "$T"/*.md; do [ -e "$f" ] && row "$(basename "$f" .md)" "(local)" < "$f"; done
-    } | awk -F'\t' '
-        function rank(s){return s=="done"?4:s=="BLOCKED"?3:s=="claimed"?2:1}
-        { if (!($2 in best) || rank($1) > rank(st[$2])) { best[$2]=$0; st[$2]=$1 } }
-        END { for (k in best) print best[k] }' \
-      | sort -t$'\t' -k1,1 -k2,2 \
-      | awk -F'\t' 'BEGIN{printf "%-8s %-36s %-11s %-16s %s\n","STATUS","ID","LANE","OWNER","TITLE"}
-                    {printf "%-8s %-36s %-11s %-16s %s  [%s]\n",$1,$2,$3,$4,$5,$6; n++}
-                    END{if(!n) print "(no tasks yet — scripts/collab new \"title\" lane)"}' ;;
-  *) echo "usage: collab {new|claim|done|block|note|status [--all]}" >&2; exit 1 ;;
-esac
+#!/usr/bin/env python3
+"""Coordinate one visible task or note per file using the team's Git branches."""
+
+import argparse
+from datetime import datetime, timezone
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from uuid import uuid4
+
+
+def git(*args, check=True, timeout=None):
+    return subprocess.run(
+        ["git", *args], check=check, text=True, capture_output=True, timeout=timeout
+    )
+
+
+def fields(content):
+    metadata, _, _ = content.removeprefix("---\n").partition("\n---")
+    return dict(line.split(": ", 1) for line in metadata.splitlines() if ": " in line)
+
+
+def edit_task(path, **changes):
+    content = path.read_text()
+    _, separator, body = content.removeprefix("---\n").partition("\n---\n")
+    if not separator:
+        raise SystemExit(f"Invalid task frontmatter in {path.name}")
+    data = fields(content)
+    data.update(changes)
+    metadata = "\n".join(f"{key}: {value}" for key, value in data.items())
+    path.write_text(f"---\n{metadata}\n---\n{body}")
+
+
+def slug(title):
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "item"
+
+
+def show_board(tasks, current_branch, across_branches):
+    snapshots = []
+    if across_branches:
+        try:
+            remote = git("fetch", "--prune", "origin", check=False, timeout=12)
+            fresh = remote.returncode == 0
+        except subprocess.TimeoutExpired:
+            fresh = False
+        if not fresh:
+            print("Fetch failed. Showing cached remote branches.", file=sys.stderr)
+        refs = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin").stdout
+        for ref in refs.splitlines():
+            branch = ref.removeprefix("origin/")
+            if branch == "HEAD":
+                continue
+            names = git("ls-tree", "-r", "--name-only", ref, "collab/tasks").stdout
+            for name in names.splitlines():
+                if name.endswith(".md"):
+                    data = fields(git("show", f"{ref}:{name}").stdout)
+                    snapshots.append((Path(name).stem, branch, False, data))
+
+    for path in tasks.glob("*.md"):
+        snapshots.append((path.stem, current_branch, True, fields(path.read_text())))
+
+    copies = {}
+    for task_id, branch, local, data in snapshots:
+        versions = copies.setdefault(task_id, {})
+        _, previous = versions.get(branch, (False, None))
+        versions[branch] = (local and previous != data, data)
+
+    print(f"{'STATUS':10} {'ID':37} {'LANE':13} {'OWNER':20} TITLE [BRANCH]")
+    if not copies:
+        print('(no tasks yet, use scripts/collab new "title" lane)')
+    for task_id, versions in sorted(copies.items()):
+        writers = {
+            branch: (local, data)
+            for branch, (local, data) in versions.items()
+            if data.get("branch") == branch
+            and data.get("status") in ("claimed", "BLOCKED", "done")
+        }
+        if writers:
+            display = writers.items()
+        else:
+            # A main copy is the integrated state. Prefer an open local copy
+            # next, then any usable cached copy from a work branch.
+            branch, version = max(
+                versions.items(),
+                key=lambda entry: (
+                    entry[0] == "main",
+                    entry[1][0],
+                    entry[1][1].get("status") in ("open", "released"),
+                ),
+            )
+            display = [(branch, version)]
+        for branch, (local, data) in display:
+            status = "CONFLICT" if len(writers) > 1 else data.get("status", "?")
+            location = f"{branch or 'detached'} (local)" if local else branch
+            print(
+                f"{status:10} {task_id:37} {data.get('lane', '-'):13} "
+                f"{data.get('owner', '-'):20} {data.get('title', '-')} [{location}]"
+            )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command")
+    status = commands.add_parser("status")
+    status.add_argument("--all", action="store_true")
+    new = commands.add_parser("new")
+    new.add_argument("title")
+    new.add_argument("lane", nargs="?", default="-")
+    note = commands.add_parser("note")
+    note.add_argument("title")
+    for command in ("claim", "done", "block", "release"):
+        action = commands.add_parser(command)
+        action.add_argument("id")
+        if command == "done":
+            action.add_argument("result", nargs="?", default="-")
+        if command in ("block", "release"):
+            action.add_argument("result")
+    args = parser.parse_args()
+    if any(
+        isinstance(value, str) and (not value.strip() or "\n" in value or "\r" in value)
+        for value in vars(args).values()
+    ):
+        parser.error("Arguments must be single nonempty lines")
+
+    root = Path(git("rev-parse", "--show-toplevel").stdout.strip())
+    tasks = root / "collab" / "tasks"
+    branch = git("branch", "--show-current").stdout.strip()
+    if args.command in (None, "status"):
+        show_board(tasks, branch, getattr(args, "all", False))
+        return
+
+    who = os.environ.get("COLLAB_WHO") or git("config", "user.name", check=False).stdout.strip()
+    who = re.sub(r"[^a-zA-Z0-9_-]+", "-", who).strip("-") or "unknown"
+    now = datetime.now(timezone.utc)
+    timestamp = now.strftime("%Y-%m-%dT%H:%MZ")
+    suffix = uuid4().hex[:8]
+
+    if args.command == "note":
+        log = root / "collab" / "log"
+        log.mkdir(parents=True, exist_ok=True)
+        path = log / f"{now:%Y%m%d-%H%M%S}-{who}-{slug(args.title)}-{suffix}.md"
+        revision = git("rev-parse", "--short", "HEAD").stdout.strip()
+        body = sys.stdin.read() if not sys.stdin.isatty() else (
+            "**Command / run ID**\n\n**Evidence / artifact**\n\n**Next**\n"
+        )
+        with path.open("x") as file:
+            file.write(f"# {args.title}\n\n_{timestamp} · {who} · {branch or 'detached'} @ {revision}_\n\n{body}")
+        print(path.relative_to(root))
+        return
+
+    if args.command == "new":
+        tasks.mkdir(parents=True, exist_ok=True)
+        task_id = f"{now:%H%M}-{slug(args.title)}-{suffix}"
+        path = tasks / f"{task_id}.md"
+        with path.open("x") as file:
+            file.write(
+                f"---\ntitle: {args.title}\nstatus: open\nlane: {args.lane}\n"
+                f"owner: -\nbranch: -\ncreated: {timestamp} by {who}\nresult: -\n---\n"
+                "\n## Done when\n\n- \n"
+            )
+        print(task_id)
+        return
+
+    if not branch:
+        raise SystemExit("Check out your assigned branch before updating a task")
+    path = tasks / f"{Path(args.id).name}.md"
+    if not path.is_file():
+        matches = [candidate for candidate in tasks.glob("*.md") if args.id in candidate.stem]
+        if len(matches) != 1:
+            detail = ", ".join(sorted(match.stem for match in matches)) or "no matches"
+            raise SystemExit(f"{args.id}: {detail}")
+        path = matches[0]
+    data = fields(path.read_text())
+    owns_task = data.get("owner") == who and data.get("branch") == branch
+    if args.command == "claim":
+        if data.get("status") not in ("open", "released") and not (
+            owns_task and data.get("status") in ("claimed", "BLOCKED")
+        ):
+            raise SystemExit(f"{path.stem} is {data.get('status')} by {data.get('owner')}")
+        edit_task(path, status="claimed", owner=who, branch=branch, result="-")
+    else:
+        if not owns_task:
+            raise SystemExit(f"Only {data.get('owner')} on {data.get('branch')} can update {path.stem}")
+        next_status = {"done": "done", "block": "BLOCKED", "release": "released"}
+        edit_task(path, status=next_status[args.command], result=args.result)
+    print(f"{args.command}: {path.stem}. Commit and push {path.relative_to(root)}.")
+
+
+if __name__ == "__main__":
+    main()
