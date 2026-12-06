@@ -2,7 +2,7 @@
 
 import unittest
 
-from src.inject.injection import (build_edits, classify_outcome, find_text_anchors, outcome_table,
+from src.inject.injection import (build_edits, build_preanswer_edits, classify_outcome, find_text_anchors, outcome_table,
                                   run_injection, token_offsets)
 
 
@@ -235,6 +235,33 @@ class OutcomeTests(unittest.TestCase):
         self.assertEqual(len(table), 1)
         self.assertEqual((table[0]["n"], table[0]["followed"], table[0]["explicit_correction"],
                           table[0]["explicit_correction_acknowledged"]), (2, 1, 1, 1))
+
+
+class PreanswerEditTests(unittest.TestCase):
+    def test_every_mention_is_replaced_and_the_cut_precedes_the_answer(self):
+        tokenizer, _, traces, data, _ = fixture()
+        words = "BridgeGold first then BridgeGoldN2 since BridgeGold maps there so AnswerGold final answer A"
+        traces[0]["reasoning_ids"] = tokenizer.encode(words)
+        rows, summary = build_preanswer_edits(traces, data, tokenizer)
+        by = {(row["hop_index"], row["intervention"]): row for row in rows}
+        self.assertEqual(sorted(by), [(1, "false_preanswer"), (1, "true_preanswer"), (2, "false_preanswer"), (2, "true_preanswer")])
+        self.assertEqual(tokenizer.decode(by[(1, "true_preanswer")]["reasoning_ids"]),
+                         "BridgeGold first then BridgeGoldN2 since BridgeGold maps there so")
+        self.assertEqual(tokenizer.decode(by[(1, "false_preanswer")]["reasoning_ids"]),
+                         "BridgeFoil first then BridgeGoldN2 since BridgeFoil maps there so")
+        self.assertEqual(tokenizer.decode(by[(2, "false_preanswer")]["reasoning_ids"]),
+                         "BridgeGold first then BridgeFoilN2 since BridgeGold maps there so")
+        self.assertEqual((by[(1, "false_preanswer")]["steps_remaining"], by[(2, "false_preanswer")]["steps_remaining"]), (2, 1))
+        self.assertEqual(by[(1, "false_preanswer")]["mentions_replaced"], 2)
+        for row in rows:
+            self.assertTrue(row["checks"]["true_entity_removed"] and row["checks"]["gold_answer_absent"]
+                            and row["checks"]["length_matched"])
+        self.assertEqual(summary["counts"]["pairs_steps_remaining_1"], 1)
+
+    def test_one_hop_and_capped_traces_are_counted(self):
+        tokenizer, _, traces, data, _ = fixture()
+        rows, summary = build_preanswer_edits([dict(traces[0], status="cap_hit")], data, tokenizer)
+        self.assertEqual([(row["status"], row["eligible"]) for row in rows], [("ineligible_trace", False)])
 
 
 if __name__ == "__main__":

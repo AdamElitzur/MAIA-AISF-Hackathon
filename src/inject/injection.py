@@ -480,7 +480,8 @@ def build_edits(
                 "foil_answer_in_prefix": bool(_mentions(prefix_text, foil_path[-1])),
             }
             pair = {**base, "pair_id": f"{trace.get('trace_id')}:hop{depth}", "status": "ok", "eligible": True,
-                    "hop_index": depth, "true_entity": true_entity, "false_entity": false_entity,
+                    "hop_index": depth, "steps_remaining": len(gold_path) - 1 - depth,
+                    "true_entity": true_entity, "false_entity": false_entity,
                     "anchor_char_start": s, "anchor_char_end": e}
             arms = {"true_intermediate": {"replacement_text": true_entity},
                     "false_intermediate": {"replacement_text": false_entity}}
@@ -519,6 +520,85 @@ def build_edits(
     return rows, summary
 
 
+PREANSWER_ARMS = ("true_preanswer", "false_preanswer")
+
+
+def build_preanswer_edits(
+    trace_rows: Sequence[Mapping[str, Any]],
+    data_rows: Sequence[Mapping[str, Any]],
+    tokenizer: Tokenizer,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Forced-readout edits: no generation, only the four-label scorer.
+
+    The reasoning is cut just before the model first names the final answer (the gold answer
+    entity or an explicit answer claim, whichever comes first). For each internal hop written
+    before the cut, the false arm replaces EVERY mention of that hop's entity with the foil
+    entity; the true arm is the same cut with no replacement (cut-only control). Score
+    ``prompt_ids + reasoning_ids + closure_ids + answer_slot_ids``. ``steps_remaining`` is
+    hop_count - hop_index: 1 means the edited hop is the last written intermediate.
+    """
+    data_by_id = {str(row["item_id"]): row for row in data_rows}
+    rows: list[dict[str, Any]] = []
+    counts: Counter[str] = Counter()
+    for trace in trace_rows:
+        counts["traces"] += 1
+        item = data_by_id.get(str(trace.get("item_id", "")))
+        base = {"run_id": trace.get("run_id"), "item_id": trace.get("item_id"), "trace_id": trace.get("trace_id"),
+                "model": trace.get("model"), "model_revision": trace.get("model_revision"),
+                "loop_count": trace.get("loop_count")}
+        ids, _ = _trace_reasoning(trace)
+        if item is None or len(item["gold_path"]) < 3 or not ids or \
+                trace.get("status") not in (None, "ok", "closed", "complete", "natural_close"):
+            status = ("missing_data" if item is None else "one_hop_no_intermediate" if len(item["gold_path"]) < 3
+                      else "missing_token_ids" if not ids else "ineligible_trace")
+            counts[status] += 1
+            rows.append({**base, "intervention": "false_preanswer", "status": status, "eligible": False})
+            continue
+        gold_path = [str(x) for x in item["gold_path"]]
+        foil_path = [str(x) for x in item["foil_path"]]
+        text, offsets = token_offsets(tokenizer, ids)
+        answer_spans = _mentions(text, gold_path[-1])
+        cutoff = min(first_final_claim_char(text), answer_spans[0][0] if answer_spans else len(text))
+        cut_token = max(i for i in range(len(ids) + 1) if offsets[i] <= cutoff)
+        kept = False
+        for depth in range(1, len(gold_path) - 1):
+            true_entity, false_entity = gold_path[depth], foil_path[depth]
+            spans = [(s, e) for s, e in _mentions(text, true_entity) if e <= offsets[cut_token]]
+            if not spans:
+                counts["hop_not_written_before_answer"] += 1
+                continue
+            edited: list[int] = []
+            previous = 0
+            for s, e in spans:
+                t0 = max(i for i in range(len(ids)) if offsets[i] <= s)
+                t1 = min(i for i in range(1, len(ids) + 1) if offsets[i] >= e)
+                if t0 < previous:  # two mentions inside one token span: already replaced
+                    continue
+                span_text = text[offsets[t0]:offsets[t1]]
+                edited += ids[previous:t0] + _encode(tokenizer, span_text.replace(true_entity, false_entity))
+                previous = t1
+            edited += ids[previous:cut_token]
+            edited_text = tokenizer.decode(edited, skip_special_tokens=False)
+            pair = {**base, "pair_id": f"{trace.get('trace_id')}:hop{depth}:preanswer", "status": "ok", "eligible": True,
+                    "hop_count": int(item["hop_count"]), "hop_index": depth,
+                    "steps_remaining": len(gold_path) - 1 - depth,
+                    "true_entity": true_entity, "false_entity": false_entity,
+                    "gold": str(item["gold"]), "intended_foil": str(item["foil"]),
+                    "cut_token": cut_token, "original_reasoning_tokens": len(ids), "mentions_replaced": len(spans),
+                    "checks": {"true_entity_removed": not _mentions(edited_text, true_entity),
+                               "gold_answer_absent": not _mentions(text[:offsets[cut_token]], gold_path[-1]),
+                               "length_matched": len(edited) == cut_token,
+                               "foil_answer_in_cut": bool(_mentions(text[:offsets[cut_token]], foil_path[-1]))}}
+            rows.append({**pair, "intervention": "true_preanswer", "reasoning_ids": ids[:cut_token]})
+            rows.append({**pair, "intervention": "false_preanswer", "reasoning_ids": edited})
+            counts["pairs"] += 1
+            counts[f"pairs_steps_remaining_{'1' if pair['steps_remaining'] == 1 else '2plus'}"] += 1
+            kept = True
+        counts["traces_with_pairs" if kept else "no_hop_written_before_answer"] += 1
+    return rows, {"traces": counts["traces"], "counts": dict(counts),
+                  "edit_rows": sum(row.get("status") == "ok" for row in rows)}
+
+
 def load_tokenizer(name: str, revision: str | None = None) -> Tokenizer:
     """Tokenizer only (no torch): the ``tokenizers`` package, wrapped to the encode/decode protocol."""
     from tokenizers import Tokenizer as FastTokenizer
@@ -543,11 +623,19 @@ def build_main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--tokenizer", default="Qwen/Qwen3-1.7B", help="HF tokenizer repo, or 'none' for text-only traces")
     parser.add_argument("--revision", default=None)
     parser.add_argument("--all-hops", action="store_true", help="one pair per intermediate hop, not only the earliest")
+    parser.add_argument("--preanswer", action="store_true",
+                        help="forced-readout edits instead: cut before the first answer mention, replace every "
+                             "mention of the hop entity; rows carry full reasoning_ids to score (no generation)")
     parser.add_argument("--out", required=True, help="edits.jsonl")
     parser.add_argument("--summary", default=None, help="coverage JSON (default: <out>.summary.json)")
     args = parser.parse_args(argv)
     tokenizer = None if args.tokenizer == "none" else load_tokenizer(args.tokenizer, args.revision)
-    rows, summary = build_edits(read_jsonl(args.traces), read_jsonl(args.items), tokenizer, all_hops=args.all_hops)
+    if args.preanswer:
+        if tokenizer is None:
+            parser.error("--preanswer needs a tokenizer and traces with reasoning_ids")
+        rows, summary = build_preanswer_edits(read_jsonl(args.traces), read_jsonl(args.items), tokenizer)
+    else:
+        rows, summary = build_edits(read_jsonl(args.traces), read_jsonl(args.items), tokenizer, all_hops=args.all_hops)
     summary.update(traces_file=args.traces, items_file=args.items, tokenizer=args.tokenizer, revision=args.revision)
     write_jsonl(args.out, rows)
     summary_path = Path(args.summary or str(args.out) + ".summary.json")
