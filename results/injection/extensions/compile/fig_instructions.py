@@ -166,7 +166,7 @@ def main():
     if sum(nrow) <= 2:
         print("no data yet"); return
     fig, axs = plt.subplots(2, 1, figsize=(13.5, 0.62 * sum(nrow) + 3.3), gridspec_kw={"height_ratios": [max(2, n) for n in nrow]})
-    ttl = {"cotinstr": "Experiment 1 (cotinstr): 30 items, 7 instructions (n per arm 26-30)", "cotinstr2": "Experiment 2 (cotinstr2): 24 items, 8 instructions run (qwen forest arm n=14; arms e, h, j not run)"}
+    ttl = {"cotinstr": "Experiment 1 (cotinstr): 30 items, 7 instructions (n per arm 26-30)", "cotinstr2": "Experiment 2 (cotinstr2): 24 items, 8 instructions (e, h, j not run)"}
     for ax, (exp, arms), in zip(axs, panels):
         recs = data[exp]; order = [BASE[exp]] + arms
         ax.set_xlim(-0.02, 1.02); ax.set_ylim(len(order) - 0.4, -0.7)
