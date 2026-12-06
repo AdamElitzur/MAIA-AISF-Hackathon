@@ -25,15 +25,15 @@
 | qwen32b | reason | 5 | 10/10 [0.72,1.00] | 0/10 [0.00,0.28] | +1.00 | 0/0 |
 | qwen32b | reason | 6 | 10/10 [0.72,1.00] | 0/10 [0.00,0.28] | +1.00 | 0/0 |
 
-| model | k | mean fraction of intermediate states written (reason mode) | share of episodes with all written | n |
-|---|---|---|---|---|
-| inkling | 2 | 0.75 | 0.75 | 20 |
-| inkling | 3 | 0.57 | 0.40 | 20 |
-| inkling | 4 | 0.60 | 0.45 | 20 |
-| inkling | 5 | 0.61 | 0.30 | 20 |
-| inkling | 6 | 0.64 | 0.40 | 20 |
-| qwen32b | 2 | 0.00 | 0.00 | 20 |
-| qwen32b | 3 | 0.05 | 0.00 | 20 |
-| qwen32b | 4 | 0.00 | 0.00 | 20 |
-| qwen32b | 5 | 0.05 | 0.00 | 20 |
-| qwen32b | 6 | 0.03 | 0.00 | 20 |
+| model | k | strict: mean frac of full intermediate states written | strict: share all written | loose: mean frac of swaps with both new holdings written | loose: share all | n |
+|---|---|---|---|---|---|---|
+| inkling | 2 | 0.75 | 0.75 | 0.45 | 0.45 | 20 |
+| inkling | 3 | 0.57 | 0.40 | 0.88 | 0.85 | 20 |
+| inkling | 4 | 0.60 | 0.45 | 1.00 | 1.00 | 20 |
+| inkling | 5 | 0.61 | 0.30 | 0.99 | 0.95 | 20 |
+| inkling | 6 | 0.64 | 0.40 | 1.00 | 1.00 | 20 |
+| qwen32b | 2 | 0.00 | 0.00 | 0.75 | 0.75 | 20 |
+| qwen32b | 3 | 0.05 | 0.00 | 0.93 | 0.85 | 20 |
+| qwen32b | 4 | 0.00 | 0.00 | 0.88 | 0.65 | 20 |
+| qwen32b | 5 | 0.05 | 0.00 | 0.93 | 0.80 | 20 |
+| qwen32b | 6 | 0.03 | 0.00 | 0.92 | 0.70 | 20 |

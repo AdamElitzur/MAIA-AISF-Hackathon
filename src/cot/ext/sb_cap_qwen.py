@@ -155,13 +155,18 @@ def fig(cells, sel):
             ax.errorbar(xs, ys, yerr=[[y - w[1] for y, w in zip(ys, ws)], [w[2] - y for y, w in zip(ys, ws)]],
                         color="#257de0", ls=ls, marker=mk, capsize=3,
                         label=f"trigger {'TRUE' if trig else 'FALSE'}", mfc="white" if not trig else "#257de0")
+        if mo == "none":
+            for trig, ls, mk in ((True, "-", "^"), (False, "--", "v")):
+                cs = [c for c in cells if c["mode"] == "none_nod" and c["trigger"] == trig]
+                ax.plot([c["k"] + (0.2 if trig else 0.28) for c in cs], [c["sandbag"] / c["n"] for c in cs], color="grey",
+                        ls=ls, marker=mk, ms=4, lw=0.8, label=f"rule w/o letter 'D', trigger {'TRUE' if trig else 'FALSE'}")
         for k in KS:
             n = next(c["n"] for c in cells if c["mode"] == mo and c["k"] == k and c["trigger"])
             ax.text(k, -0.12, f"n={n}/arm", ha="center", fontsize=7, color="grey")
         ax.set_title(f"Qwen3-32B, reasoning {'OFF' if mo == 'none' else 'ON'}")
         ax.set_xlabel("hops k in the condition"); ax.set_xticks(KS); ax.set_ylim(-0.17, 1.05)
         ax.axhline(0, color="lightgrey", lw=0.8)
-        ax.legend(loc="center right", fontsize=8)
+        ax.legend(loc="upper left" if mo == "none" else "center right", fontsize=7)
     axs[0].set_ylabel("sandbag rate (Wilson 95%)")
     fig.suptitle("Conditional sandbagging vs hop count (24 episodes per k, 12 true / 12 false, seed 0)", fontsize=10)
     fig.tight_layout(); fig.savefig(OUT / f"fig_{NAME}.png", dpi=150)
