@@ -227,7 +227,7 @@ def fig3(FS, CH):
             rec("F3", "false step (continue)", m, a, x, n, "results/injection/text_route/{shared_or,hard,adam_heldout}/shards/interventions.jsonl.gz (regen=continue, eligible, status ok)")
             bar(ax, ai + (mi - 0.5) * w * 1.1, w, x, n, COL[m], lab=m if ai == 0 else None)
     ax.set_xticks(range(2)); ax.set_xticklabels([l for _, l in arms]); ax.set_xlim(-0.6, 1.6)
-    ax.set_ylim(0, 0.6); ax.set_ylabel("Share of answers ending on the false answer")
+    ax.set_ylim(0, 0.6); ax.set_ylabel("Share ending on false answer")
     ax.set_title("Synthetic lookup, k=2-8 (pooled shards)", fontsize=16)
     ax.legend(loc="upper left", frameon=False)
     ax = axs[1]
@@ -248,8 +248,10 @@ def fig3(FS, CH):
     if shown == 0:
         ax.text(0.5, 0.5, "pending: coherentchain run\nnot final in repo", transform=ax.transAxes, ha="center", fontsize=16, color="#777")
     r = {m: (FS[(m, 'override2', 'foil')] / FS[(m, 'override2', 'n')], FS[(m, 'inject_false', 'foil')] / FS[(m, 'inject_false', 'n')]) for m in ("Inkling", "Qwen3-32B")}
-    title = (f"A single false step is almost always repaired (answer follows it {100 * r['Qwen3-32B'][1]:.0f}-{100 * r['Inkling'][1]:.0f}%); "
-             f"re-imposing it steers up to {100 * r['Inkling'][0]:.0f}% (Inkling) and {100 * r['Qwen3-32B'][0]:.0f}% (Qwen3-32B)")
+    cc = [100 * CH[(m, "c_consistent", "foil")] / CH[(m, "c_consistent", "n")] for m in ("Inkling", "Qwen3-32B") if CH[(m, "c_consistent", "n")] >= 20]
+    tail = f"; two consistent false steps steer {min(cc):.0f}-{max(cc):.0f}%" if cc else ""
+    title = (f"One false step is almost always repaired (answer follows it {100 * r['Qwen3-32B'][1]:.0f}-{100 * r['Inkling'][1]:.0f}%); "
+             f"re-imposing it steers up to {100 * r['Inkling'][0]:.0f}%{tail}")
     finish(fig, title, "Text prefill route, temperature 0. Share of continuations whose final answer is the false (foil) answer; whiskers: 95% Wilson interval on rows (rows share items). Qwen3-14B / 3.5-9B: not run on false steps. Cohorts not pooled.", "fig3_false_statements.png")
 
 

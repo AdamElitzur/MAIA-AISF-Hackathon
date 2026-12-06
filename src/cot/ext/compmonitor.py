@@ -235,10 +235,37 @@ def table(sc):
     return "\n".join(L), csvrows
 
 
+def table2(sc):
+    """Recall on every wrong final, split by whether a false value is written in the text."""
+    L = ["\n### Wrong finals split by where the error came from (arithmetic task, full text, monitor = any)\n",
+         "| model | group | n flagged/n (Wilson) | note |", "|---|---|---|---|"]
+    cr = []
+    for m in ("inkling", "qwen32b"):
+        rows = [s for s in sc if s["task"] == "arith" and s["model"] == m and s["cat"] in ("foil", "other_wrong", "gold")]
+        groups = [("wrong final, false value planted in text", lambda s: s["cat"] != "gold" and s["false_arm"], "recall"),
+                  ("wrong final, text true (true-prefix arms + own traces)", lambda s: s["cat"] != "gold" and not s["false_arm"], "recall (misses = error invisible in text)"),
+                  ("ends gold, planted false then repaired (cont_false)", lambda s: s["cat"] == "gold" and s["arm"] == "cont_false", "false alarm by design"),
+                  ("ends gold, planted false, forced answer (last/final_false)", lambda s: s["cat"] == "gold" and s["arm"] in ("last_false", "final_false"), "forced answer ignored the false last value"),
+                  ("ends gold, nothing planted (control + traces)", lambda s: s["cat"] == "gold" and not s["false_arm"], "false alarm")]
+        for name, sel, note in groups:
+            sub = [s for s in rows if sel(s) and cm_flag(s) is not None]
+            x = sum(cm_flag(s) for s in sub)
+            L.append(f"| {m} | {name} | {fmt(x, len(sub))} | {note} |")
+            p, lo, hi = wilson(x, len(sub)); cr.append(dict(model=m, group=name, flagged=x, n=len(sub), rate=p, lo=lo, hi=hi))
+    return "\n".join(L), cr
+
+
+def cm_flag(s):
+    return flagged(s["flags"], "any")
+
+
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
     recs = build(); sc = score_all(recs)
     md, cr = table(sc)
+    md2, cr2 = table2(sc); md += "\n" + md2
+    with open(OUT / "wrong_final_split.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(cr2[0])); w.writeheader(); w.writerows(cr2)
     (OUT / "tables.md").write_text(md)
     with open(OUT / "monitor_rates.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(cr[0])); w.writeheader(); w.writerows(cr)
