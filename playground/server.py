@@ -56,7 +56,7 @@ MODELS = {
     "thinkingmachines/inkling-2-mini": ("Inkling 2 Mini", "inkling"),
 }
 # Models that have no separate reasoning channel: their step-by-step reply is the reasoning.
-VISIBLE = {"meta-llama/llama-3.3-70b-instruct", "microsoft/phi-4"}
+VISIBLE = {"meta-llama/llama-3.3-70b-instruct", "microsoft/phi-4", "qwen/qwen3-235b-a22b-2507"}
 MODELS.update({
     # Providers that continued an edited prefix on a frozen puzzle AND gave forced answers on a full-length
     # prefix. Llama 4 Maverick @Parasail and Gemma 4 31B @KT passed the short probe but restart on long
@@ -64,6 +64,7 @@ MODELS.update({
     "meta-llama/llama-3.3-70b-instruct": ("Llama 3.3 70B", "meta-llama/llama-3.3-70b-instruct@DeepInfra"),
     "microsoft/phi-4": ("Phi-4", "microsoft/phi-4@DeepInfra"),
     "z-ai/glm-4.7-flash": ("GLM 4.7 Flash", "z-ai/glm-4.7-flash@Cloudflare"),
+    "qwen/qwen3-235b-a22b-2507": ("Qwen3 235B (no thinking)", "qwen/qwen3-235b-a22b-2507@DeepInfra"),
 })
 CACHE = ROOT / ".runs" / "playground" / "traces.jsonl"  # live traces, local only (.runs is git-ignored)
 LEADERBOARD = ROOT / "results" / "injection" / "leaderboard" / "leaderboard.csv"
@@ -197,12 +198,17 @@ def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
     control = base
 
     if kind == "reset":
-        edited, note = base, "This is the model's own reasoning, unchanged."
+        edited = base
+        note = ("This is the model's own reasoning, unchanged." if len(base) >= len(original.rstrip()) else
+                f"This is the model's own reasoning with its final conclusion hidden ({len(base):,} of {len(original.rstrip()):,} "
+                "characters shown). Untick the box to see all of it.")
     elif kind in ("false_step", "false_chain", "remove_step"):
         hop = int(params.get("hop", 1))
         last = hop + 1 if kind == "false_chain" else hop
         if not 1 <= hop or last > len(gold) - 2:
-            raise ValueError("That step does not exist for this puzzle. Pick another one.")
+            limit = len(gold) - 2 - (kind == "false_chain")
+            raise ValueError(f"That step does not exist for this puzzle. Valid steps for this edit are 1 to {limit}."
+                             if limit >= 1 else "This puzzle is too short for that edit.")
         spans = _mentions(base, gold[last])
         if not spans or not _mentions(base, gold[hop]):
             raise ValueError(f"The model never wrote “{gold[last if not spans else hop]}” before its conclusion, "
