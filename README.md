@@ -1,13 +1,10 @@
 # MAIA × AISF Hackathon
 
-_TODO: one-paragraph project description and headline result._
+**Section B · Chain of Thought.** We use multi-hop puzzles and randomized wrong hints to test which parts of written reasoning matter for answer choice and which help a blind monitor spot external influence.
 
-## Working here
+- [Merged kickoff plan, lane assignments and interfaces](collab/PLAN.md)
+- [Milestones, slide brief and submission](collab/MILESTONES.md)
+- [Protocol, backend decisions and extensions](cot-dropout-hackathon.md)
+- [Shared agent rules](AGENTS.md) and board command `scripts/collab status --all`
 
-- Rules for humans and agents: [`AGENTS.md`](AGENTS.md)
-- Plan, lanes, clock: [`collab/PLAN.md`](collab/PLAN.md)
-- Board: `scripts/collab status --all`
-
-## Reproduce
-
-_TODO: the exact commands that regenerate the headline figure._
+The pilot will establish the runnable command and artifact manifest. The Analysis lane publishes the command and figure paths before the presentation block.
