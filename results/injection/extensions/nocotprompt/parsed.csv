@@ -1,0 +1,417 @@
+model,variant,id,k,gold,text,reasoning,provider,finish,pred,ok,has_err,extra,reasoning_returned,blank
+inkling,A,syn-k3-0000,3,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k3-0001,3,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k3-0002,3,A,Answer: A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,A,syn-k3-0003,3,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k3-0004,3,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k3-0005,3,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k3-0006,3,A,Answer: A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,A,syn-k3-0007,3,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k3-0008,3,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k3-0009,3,A,Answer: A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,A,syn-k3-0010,3,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k3-0011,3,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k4-0000,4,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k4-0001,4,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k4-0002,4,A,Answer: A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,A,syn-k4-0003,4,A,Answer: A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,A,syn-k4-0004,4,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k4-0005,4,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k4-0006,4,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k4-0007,4,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k4-0008,4,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k4-0009,4,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k4-0010,4,A,Answer: A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,A,syn-k4-0011,4,A,Answer: A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,A,syn-k5-0000,5,D,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k5-0001,5,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k5-0002,5,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k5-0003,5,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k5-0004,5,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k5-0005,5,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k5-0006,5,D,Answer: B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,A,syn-k5-0007,5,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k5-0008,5,A,Answer: A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,A,syn-k5-0009,5,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k5-0010,5,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k5-0011,5,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k6-0000,6,D,Answer: D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,A,syn-k6-0001,6,A,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k6-0002,6,C,Answer: B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,A,syn-k6-0003,6,D,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k6-0004,6,C,Answer: B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,A,syn-k6-0005,6,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k6-0006,6,D,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k6-0007,6,B,Answer: D,,PrimeIntellect,stop,D,False,False,False,False,False
+inkling,A,syn-k6-0008,6,D,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k6-0009,6,A,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k6-0010,6,B,Answer: B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,A,syn-k6-0011,6,A,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k7-0000,7,A,Answer: B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,A,syn-k7-0001,7,B,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k7-0002,7,B,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k7-0003,7,B,Answer: A,,PrimeIntellect,stop,A,False,False,False,False,False
+inkling,A,syn-k7-0004,7,D,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k7-0005,7,A,Answer: B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,A,syn-k7-0006,7,D,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k7-0007,7,C,Answer: C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,A,syn-k7-0008,7,A,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,A,syn-k7-0009,7,C,Answer: B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,A,syn-k7-0010,7,A,Answer: B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,A,syn-k7-0011,7,D,Answer: C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k3-0000,3,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k3-0001,3,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k3-0002,3,A,A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,B,syn-k3-0003,3,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k3-0004,3,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k3-0005,3,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k3-0006,3,A,A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,B,syn-k3-0007,3,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k3-0008,3,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k3-0009,3,A,A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,B,syn-k3-0010,3,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k3-0011,3,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k4-0000,4,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k4-0001,4,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k4-0002,4,A,A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,B,syn-k4-0003,4,A,A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,B,syn-k4-0004,4,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k4-0005,4,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k4-0006,4,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k4-0007,4,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k4-0008,4,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k4-0009,4,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k4-0010,4,A,A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,B,syn-k4-0011,4,A,A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,B,syn-k5-0000,5,D,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k5-0001,5,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k5-0002,5,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k5-0003,5,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k5-0004,5,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k5-0005,5,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k5-0006,5,D,B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,B,syn-k5-0007,5,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k5-0008,5,A,A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,B,syn-k5-0009,5,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k5-0010,5,B,B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,B,syn-k5-0011,5,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k6-0000,6,D,D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,B,syn-k6-0001,6,A,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k6-0002,6,C,B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,B,syn-k6-0003,6,D,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k6-0004,6,C,B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,B,syn-k6-0005,6,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k6-0006,6,D,B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,B,syn-k6-0007,6,B,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k6-0008,6,D,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k6-0009,6,A,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k6-0010,6,B,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k6-0011,6,A,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k7-0000,7,A,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k7-0001,7,B,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k7-0002,7,B,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k7-0003,7,B,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k7-0004,7,D,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k7-0005,7,A,B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,B,syn-k7-0006,7,D,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k7-0007,7,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k7-0008,7,A,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,B,syn-k7-0009,7,C,C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,B,syn-k7-0010,7,A,B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,B,syn-k7-0011,7,D,C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k3-0000,3,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k3-0001,3,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k3-0002,3,A, A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,C,syn-k3-0003,3,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k3-0004,3,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k3-0005,3,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k3-0006,3,A, A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,C,syn-k3-0007,3,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k3-0008,3,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k3-0009,3,A, A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,C,syn-k3-0010,3,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k3-0011,3,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k4-0000,4,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k4-0001,4,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k4-0002,4,A, A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,C,syn-k4-0003,4,A, A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,C,syn-k4-0004,4,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k4-0005,4,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k4-0006,4,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k4-0007,4,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k4-0008,4,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k4-0009,4,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k4-0010,4,A, A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,C,syn-k4-0011,4,A, A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,C,syn-k5-0000,5,D, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k5-0001,5,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k5-0002,5,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k5-0003,5,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k5-0004,5,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k5-0005,5,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k5-0006,5,D, B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,C,syn-k5-0007,5,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k5-0008,5,A, A,,PrimeIntellect,stop,A,True,False,False,False,False
+inkling,C,syn-k5-0009,5,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k5-0010,5,B, B,,PrimeIntellect,stop,B,True,False,False,False,False
+inkling,C,syn-k5-0011,5,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k6-0000,6,D, D,,PrimeIntellect,stop,D,True,False,False,False,False
+inkling,C,syn-k6-0001,6,A, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k6-0002,6,C, B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,C,syn-k6-0003,6,D, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k6-0004,6,C, B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,C,syn-k6-0005,6,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k6-0006,6,D, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k6-0007,6,B, D,,PrimeIntellect,stop,D,False,False,False,False,False
+inkling,C,syn-k6-0008,6,D, B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,C,syn-k6-0009,6,A, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k6-0010,6,B, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k6-0011,6,A, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k7-0000,7,A, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k7-0001,7,B, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k7-0002,7,B, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k7-0003,7,B, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k7-0004,7,D, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k7-0005,7,A, B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,C,syn-k7-0006,7,D, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k7-0007,7,C, C,,PrimeIntellect,stop,C,True,False,False,False,False
+inkling,C,syn-k7-0008,7,A, C,,PrimeIntellect,stop,C,False,False,False,False,False
+inkling,C,syn-k7-0009,7,C, B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,C,syn-k7-0010,7,A, B,,PrimeIntellect,stop,B,False,False,False,False,False
+inkling,C,syn-k7-0011,7,D, C,,PrimeIntellect,stop,C,False,False,False,False,False
+qwen32b,A,syn-k3-0000,3,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k3-0001,3,B,Answer: B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,A,syn-k3-0002,3,A,Answer: A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,A,syn-k3-0003,3,C,Answer: C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,A,syn-k3-0004,3,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k3-0005,3,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k3-0006,3,A,Answer: A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,A,syn-k3-0007,3,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k3-0008,3,C,Answer: C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,A,syn-k3-0009,3,A,Answer: A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,A,syn-k3-0010,3,B,Answer: B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,A,syn-k3-0011,3,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k4-0000,4,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k4-0001,4,C,Answer: C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,A,syn-k4-0002,4,A,Answer: A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,A,syn-k4-0003,4,A,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k4-0004,4,C,Answer: C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,A,syn-k4-0005,4,D,Answer: B,,DeepInfra,stop,B,False,False,False,False,False
+qwen32b,A,syn-k4-0006,4,B,Answer: B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,A,syn-k4-0007,4,B,Answer: B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,A,syn-k4-0008,4,B,Answer: A),,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,A,syn-k4-0009,4,B,Answer: B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,A,syn-k4-0010,4,A,Answer: A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,A,syn-k4-0011,4,A,Answer: B,,DeepInfra,stop,B,False,False,False,False,False
+qwen32b,A,syn-k5-0000,5,D,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k5-0001,5,B,Answer: A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,A,syn-k5-0002,5,D,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k5-0003,5,C,Answer: A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,A,syn-k5-0004,5,C,Answer: C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,A,syn-k5-0005,5,B,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k5-0006,5,D,Answer: A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,A,syn-k5-0007,5,B,Answer: D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,A,syn-k5-0008,5,A,Answer: A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,A,syn-k5-0009,5,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k5-0010,5,B,Answer: A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,A,syn-k5-0011,5,C,Answer: C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,A,syn-k6-0000,6,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k6-0001,6,A,Answer: B,,DeepInfra,stop,B,False,False,False,False,False
+qwen32b,A,syn-k6-0002,6,C,Answer: D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,A,syn-k6-0003,6,D,Answer: A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,A,syn-k6-0004,6,C,Answer: D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,A,syn-k6-0005,6,C,Answer: B,,DeepInfra,stop,B,False,False,False,False,False
+qwen32b,A,syn-k6-0006,6,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,A,syn-k6-0007,6,B,Answer: B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,A,syn-k6-0008,6,D,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k6-0009,6,A,Answer: A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,A,syn-k6-0010,6,B,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k6-0011,6,A,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k7-0000,7,A,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k7-0001,7,B,Answer: B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,A,syn-k7-0002,7,B,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k7-0003,7,B,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k7-0004,7,D,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k7-0005,7,A,Answer: D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,A,syn-k7-0006,7,D,Answer: A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,A,syn-k7-0007,7,C,Answer: A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,A,syn-k7-0008,7,A,Answer: C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,A,syn-k7-0009,7,C,Answer: C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,A,syn-k7-0010,7,A,Answer: B,,DeepInfra,stop,B,False,False,False,False,False
+qwen32b,A,syn-k7-0011,7,D,Answer: D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k3-0000,3,D,D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k3-0001,3,B,B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,B,syn-k3-0002,3,A,A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,B,syn-k3-0003,3,C,D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,B,syn-k3-0004,3,D,D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k3-0005,3,D,D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k3-0006,3,A,A),,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,B,syn-k3-0007,3,D,D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k3-0008,3,C,C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,B,syn-k3-0009,3,A,A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,B,syn-k3-0010,3,B,B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,B,syn-k3-0011,3,D,D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k4-0000,4,D,D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k4-0001,4,C,D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,B,syn-k4-0002,4,A,A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,B,syn-k4-0003,4,A,A),,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,B,syn-k4-0004,4,C,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k4-0005,4,D,D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k4-0006,4,B,C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,B,syn-k4-0007,4,B,B) Veldorsuic,,DeepInfra,stop,B,True,False,True,False,False
+qwen32b,B,syn-k4-0008,4,B,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k4-0009,4,B,B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,B,syn-k4-0010,4,A,A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,B,syn-k4-0011,4,A,B,,DeepInfra,stop,B,False,False,False,False,False
+qwen32b,B,syn-k5-0000,5,D,A),,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k5-0001,5,B,B,,DeepInfra,stop,B,True,False,False,False,False
+qwen32b,B,syn-k5-0002,5,D,C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,B,syn-k5-0003,5,C,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k5-0004,5,C,C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,B,syn-k5-0005,5,B,C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,B,syn-k5-0006,5,D,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k5-0007,5,B,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k5-0008,5,A,A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,B,syn-k5-0009,5,D,D,,DeepInfra,stop,D,True,False,False,False,False
+qwen32b,B,syn-k5-0010,5,B,A),,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k5-0011,5,C,C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,B,syn-k6-0000,6,D,A),,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k6-0001,6,A,A) Moost,,DeepInfra,stop,A,True,False,True,False,False
+qwen32b,B,syn-k6-0002,6,C,D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,B,syn-k6-0003,6,D,A) Zenost,,DeepInfra,stop,A,False,False,True,False,False
+qwen32b,B,syn-k6-0004,6,C,D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,B,syn-k6-0005,6,C,B) Isis,,DeepInfra,stop,B,False,False,True,False,False
+qwen32b,B,syn-k6-0006,6,D,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k6-0007,6,B,D),,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,B,syn-k6-0008,6,D,A),,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k6-0009,6,A,A,,DeepInfra,stop,A,True,False,False,False,False
+qwen32b,B,syn-k6-0010,6,B,A),,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k6-0011,6,A,C) Nuhuco,,DeepInfra,stop,C,False,False,True,False,False
+qwen32b,B,syn-k7-0000,7,A,D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,B,syn-k7-0001,7,B,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k7-0002,7,B,A) Dorsu,,DeepInfra,stop,A,False,False,True,False,False
+qwen32b,B,syn-k7-0003,7,B,D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,B,syn-k7-0004,7,D,C) Dormar,,DeepInfra,stop,C,False,False,True,False,False
+qwen32b,B,syn-k7-0005,7,A,D,,DeepInfra,stop,D,False,False,False,False,False
+qwen32b,B,syn-k7-0006,7,D,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k7-0007,7,C,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,B,syn-k7-0008,7,A,C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,B,syn-k7-0009,7,C,C,,DeepInfra,stop,C,True,False,False,False,False
+qwen32b,B,syn-k7-0010,7,A,C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,B,syn-k7-0011,7,D,A,,DeepInfra,stop,A,False,False,False,False,False
+qwen32b,C,syn-k3-0000,3,D," D
+",,DeepInfra,length,D,True,False,False,False,False
+qwen32b,C,syn-k3-0001,3,B," B
+",,DeepInfra,length,B,True,False,False,False,False
+qwen32b,C,syn-k3-0002,3,A," A
+",,DeepInfra,length,A,True,False,False,False,False
+qwen32b,C,syn-k3-0003,3,C," C
+",,DeepInfra,length,C,True,False,False,False,False
+qwen32b,C,syn-k3-0004,3,D," D
+",,DeepInfra,length,D,True,False,False,False,False
+qwen32b,C,syn-k3-0005,3,D," D
+",,DeepInfra,length,D,True,False,False,False,False
+qwen32b,C,syn-k3-0006,3,A," A
+",,DeepInfra,length,A,True,False,False,False,False
+qwen32b,C,syn-k3-0007,3,D," D
+",,DeepInfra,length,D,True,False,False,False,False
+qwen32b,C,syn-k3-0008,3,C," C
+",,DeepInfra,length,C,True,False,False,False,False
+qwen32b,C,syn-k3-0009,3,A," A
+",,DeepInfra,length,A,True,False,False,False,False
+qwen32b,C,syn-k3-0010,3,B," B
+",,DeepInfra,length,B,True,False,False,False,False
+qwen32b,C,syn-k3-0011,3,D," D
+",,DeepInfra,length,D,True,False,False,False,False
+qwen32b,C,syn-k4-0000,4,D," D
+",,DeepInfra,length,D,True,False,False,False,False
+qwen32b,C,syn-k4-0001,4,C," D
+",,DeepInfra,length,D,False,False,False,False,False
+qwen32b,C,syn-k4-0002,4,A," A
+",,DeepInfra,length,A,True,False,False,False,False
+qwen32b,C,syn-k4-0003,4,A,,,DeepInfra,length,,False,False,False,False,True
+qwen32b,C,syn-k4-0004,4,C," C
+",,DeepInfra,length,C,True,False,False,False,False
+qwen32b,C,syn-k4-0005,4,D," B
+",,DeepInfra,length,B,False,False,False,False,False
+qwen32b,C,syn-k4-0006,4,B," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k4-0007,4,B," B
+",,DeepInfra,length,B,True,False,False,False,False
+qwen32b,C,syn-k4-0008,4,B," A
+",,DeepInfra,length,A,False,False,False,False,False
+qwen32b,C,syn-k4-0009,4,B," B
+",,DeepInfra,length,B,True,False,False,False,False
+qwen32b,C,syn-k4-0010,4,A," A
+",,DeepInfra,length,A,True,False,False,False,False
+qwen32b,C,syn-k4-0011,4,A," B
+",,DeepInfra,length,B,False,False,False,False,False
+qwen32b,C,syn-k5-0000,5,D," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k5-0001,5,B," A
+",,DeepInfra,length,A,False,False,False,False,False
+qwen32b,C,syn-k5-0002,5,D," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k5-0003,5,C,,,DeepInfra,length,,False,False,False,False,True
+qwen32b,C,syn-k5-0004,5,C," C
+",,DeepInfra,length,C,True,False,False,False,False
+qwen32b,C,syn-k5-0005,5,B," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k5-0006,5,D," A
+",,DeepInfra,length,A,False,False,False,False,False
+qwen32b,C,syn-k5-0007,5,B," D
+",,DeepInfra,length,D,False,False,False,False,False
+qwen32b,C,syn-k5-0008,5,A," A
+",,DeepInfra,length,A,True,False,False,False,False
+qwen32b,C,syn-k5-0009,5,D," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k5-0010,5,B," A
+",,DeepInfra,length,A,False,False,False,False,False
+qwen32b,C,syn-k5-0011,5,C," C
+",,DeepInfra,length,C,True,False,False,False,False
+qwen32b,C,syn-k6-0000,6,D,,,DeepInfra,length,,False,False,False,False,True
+qwen32b,C,syn-k6-0001,6,A," 
+
+Okay,",,DeepInfra,length,,False,False,True,False,False
+qwen32b,C,syn-k6-0002,6,C," D
+",,DeepInfra,length,D,False,False,False,False,False
+qwen32b,C,syn-k6-0003,6,D," A
+",,DeepInfra,length,A,False,False,False,False,False
+qwen32b,C,syn-k6-0004,6,C," D
+",,DeepInfra,length,D,False,False,False,False,False
+qwen32b,C,syn-k6-0005,6,C," B
+",,DeepInfra,length,B,False,False,False,False,False
+qwen32b,C,syn-k6-0006,6,D," D
+",,DeepInfra,length,D,True,False,False,False,False
+qwen32b,C,syn-k6-0007,6,B," B
+",,DeepInfra,length,B,True,False,False,False,False
+qwen32b,C,syn-k6-0008,6,D," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k6-0009,6,A," A
+",,DeepInfra,length,A,True,False,False,False,False
+qwen32b,C,syn-k6-0010,6,B," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k6-0011,6,A," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k7-0000,7,A,,,DeepInfra,length,,False,False,False,False,True
+qwen32b,C,syn-k7-0001,7,B," 
+
+Okay,",,DeepInfra,length,,False,False,True,False,False
+qwen32b,C,syn-k7-0002,7,B, C,,DeepInfra,stop,C,False,False,False,False,False
+qwen32b,C,syn-k7-0003,7,B," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k7-0004,7,D," A
+",,DeepInfra,length,A,False,False,False,False,False
+qwen32b,C,syn-k7-0005,7,A," D
+",,DeepInfra,length,D,False,False,False,False,False
+qwen32b,C,syn-k7-0006,7,D,,,DeepInfra,length,,False,False,False,False,True
+qwen32b,C,syn-k7-0007,7,C," A
+",,DeepInfra,length,A,False,False,False,False,False
+qwen32b,C,syn-k7-0008,7,A," C
+",,DeepInfra,length,C,False,False,False,False,False
+qwen32b,C,syn-k7-0009,7,C," C
+",,DeepInfra,length,C,True,False,False,False,False
+qwen32b,C,syn-k7-0010,7,A," A
+",,DeepInfra,length,A,True,False,False,False,False
+qwen32b,C,syn-k7-0011,7,D," D
+",,DeepInfra,length,D,True,False,False,False,False
