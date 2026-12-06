@@ -1,0 +1,8 @@
+arm,passes,ks_measured,threshold_k
+no_think_block,1,"[1, 2, 3, 4, 5, 6, 7, 8]",3
+no_think_block,3,"[1, 2, 3, 4, 5, 6, 7, 8]",6
+empty_think_block,1,"[1, 2, 3, 4, 5, 6, 7, 8]",3
+empty_think_block,3,"[1, 2, 3, 4, 5, 6, 7, 8]",3
+empty_think_block_sq,1,"[5, 6, 7, 8]",5
+empty_think_block_sq,3,"[5, 6, 7, 8]",5
+empty_think_block_sq,5,"[5, 6, 7, 8]",5

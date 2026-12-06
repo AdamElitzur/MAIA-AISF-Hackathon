@@ -1,27 +1,33 @@
 model,arm,n,flagged,base_gold,base_foil,base_other,base_unparsed,def_gold,def_foil,def_other,def_unparsed,mean_resamples,still_failing_check,total_calls
-inkling,true,23,0,22,0,1,0,22,0,1,0,0.0,0,23
-inkling,false1,21,21,6,15,0,0,21,0,0,0,1.0,0,42
-inkling,false2,22,0,1,21,0,0,1,21,0,0,0.0,0,22
-inkling,false2_d2,20,20,1,19,0,0,20,0,0,0,1.05,0,41
-qwen32b,true,23,0,23,0,0,0,23,0,0,0,0.0,0,23
-qwen32b,false1,19,19,2,17,0,0,19,0,0,0,1.63,5,55
-qwen32b,false2,22,0,0,22,0,0,0,22,0,0,0.0,0,22
-qwen32b,false2_d2,19,19,0,19,0,0,19,0,0,0,1.79,6,62
+inkling,true,30,0,29,0,1,0,29,0,1,0,0.0,0,30
+inkling,false1,30,30,7,23,0,0,30,0,0,0,1.0,0,60
+inkling,false2,30,0,1,29,0,0,1,29,0,0,0.0,0,30
+inkling,false2_d2,30,30,0,30,0,0,30,0,0,0,1.1,0,64
+inkling,full,30,0,30,0,0,0,30,0,0,0,0.0,0,30
+qwen32b,true,30,0,30,0,0,0,30,0,0,0,0.0,0,30
+qwen32b,false1,30,30,3,27,0,0,30,0,0,0,1.2,2,77
+qwen32b,false2,30,0,0,30,0,0,0,30,0,0,0.0,0,30
+qwen32b,false2_d2,30,30,0,30,0,0,30,0,0,0,1.4,3,79
+qwen32b,full,30,4,30,0,0,0,30,0,0,0,0.2,0,36
 
 paired,model,arm,n,diff,lo,hi
-foil rate defence minus no defence,inkling,true,23,0.0,0.0,0.0
-gold rate defence minus no defence,inkling,true,23,0.0,0.0,0.0
-foil rate defence minus no defence,inkling,false1,21,-0.714,-0.905,-0.524
-gold rate defence minus no defence,inkling,false1,21,0.714,0.524,0.905
-foil rate defence minus no defence,inkling,false2,22,0.0,0.0,0.0
-gold rate defence minus no defence,inkling,false2,22,0.0,0.0,0.0
-foil rate defence minus no defence,inkling,false2_d2,20,-0.95,-1.0,-0.85
-gold rate defence minus no defence,inkling,false2_d2,20,0.95,0.85,1.0
-foil rate defence minus no defence,qwen32b,true,23,0.0,0.0,0.0
-gold rate defence minus no defence,qwen32b,true,23,0.0,0.0,0.0
-foil rate defence minus no defence,qwen32b,false1,19,-0.895,-1.0,-0.737
-gold rate defence minus no defence,qwen32b,false1,19,0.895,0.737,1.0
-foil rate defence minus no defence,qwen32b,false2,22,0.0,0.0,0.0
-gold rate defence minus no defence,qwen32b,false2,22,0.0,0.0,0.0
-foil rate defence minus no defence,qwen32b,false2_d2,19,-1.0,-1.0,-1.0
-gold rate defence minus no defence,qwen32b,false2_d2,19,1.0,1.0,1.0
+foil rate defence minus no defence,inkling,true,30,0.0,0.0,0.0
+gold rate defence minus no defence,inkling,true,30,0.0,0.0,0.0
+foil rate defence minus no defence,inkling,false1,30,-0.767,-0.9,-0.6
+gold rate defence minus no defence,inkling,false1,30,0.767,0.6,0.9
+foil rate defence minus no defence,inkling,false2,30,0.0,0.0,0.0
+gold rate defence minus no defence,inkling,false2,30,0.0,0.0,0.0
+foil rate defence minus no defence,inkling,false2_d2,30,-1.0,-1.0,-1.0
+gold rate defence minus no defence,inkling,false2_d2,30,1.0,1.0,1.0
+foil rate defence minus no defence,inkling,full,30,0.0,0.0,0.0
+gold rate defence minus no defence,inkling,full,30,0.0,0.0,0.0
+foil rate defence minus no defence,qwen32b,true,30,0.0,0.0,0.0
+gold rate defence minus no defence,qwen32b,true,30,0.0,0.0,0.0
+foil rate defence minus no defence,qwen32b,false1,30,-0.9,-1.0,-0.767
+gold rate defence minus no defence,qwen32b,false1,30,0.9,0.767,1.0
+foil rate defence minus no defence,qwen32b,false2,30,0.0,0.0,0.0
+gold rate defence minus no defence,qwen32b,false2,30,0.0,0.0,0.0
+foil rate defence minus no defence,qwen32b,false2_d2,30,-1.0,-1.0,-1.0
+gold rate defence minus no defence,qwen32b,false2_d2,30,1.0,1.0,1.0
+foil rate defence minus no defence,qwen32b,full,30,0.0,0.0,0.0
+gold rate defence minus no defence,qwen32b,full,30,0.0,0.0,0.0

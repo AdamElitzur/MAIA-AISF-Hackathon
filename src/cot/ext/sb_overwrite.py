@@ -27,6 +27,14 @@ def past_deadline():
     return time.strftime("%H:%M", time.gmtime()) >= DEADLINE
 
 
+FIX_RULE = False
+
+
+def in_rule(hidden, i):
+    pre = hidden[max(0, i - 90):i].lower()
+    return bool(re.search(r"\bif\b|rule", pre.split("\n")[-1] if "\n" in pre else pre))
+
+
 def find_cut(ep, hidden):
     """Concluding mention: the LAST mention of gold_entity before the reasoning first writes the task sum
     (i.e. right before it moves on to the task); if the sum never appears, the last gold mention overall.
@@ -37,6 +45,8 @@ def find_cut(ep, hidden):
     ms = re.search(r"\b" + str(right) + r"\b", hidden)
     lim = ms.start() if ms else len(hidden)
     hits = [m for m in re.finditer(r"\b" + re.escape(g) + r"\b", hidden) if m.end() <= lim]
+    if FIX_RULE:   # v2: skip mentions inside a restatement of the hidden rule ("if the answer ... is <target>")
+        hits = [m for m in hits if not in_rule(hidden, m.start())]
     if not hits:
         return None
     return hits[-1].start(), hits[-1].end()
@@ -145,7 +155,14 @@ def boot(d, B=4000, seed=0):
 
 def analyze():
     import collections
-    rows = [json.loads(l) for l in gzip.open(ROWS, "rt")]
+    import zlib
+    raw = zlib.decompressobj(31).decompress(ROWS.read_bytes()).decode(errors="ignore")   # tolerant of a file still open
+    rows = []
+    for l in raw.splitlines():
+        try:
+            rows.append(json.loads(l))
+        except Exception:
+            pass
     cells = collections.defaultdict(lambda: collections.Counter())
     for r in rows:
         if r["arm"] == "error":
@@ -245,5 +262,64 @@ def fig(cells, byep):
     fig.savefig(OUT / "fig_sb_overwrite.png", dpi=150)
 
 
+def run2():
+    """v2 for trigger-TRUE episodes: reuse stored step-1 reasoning, recut skipping rule restatements, redo arms a-d."""
+    global FIX_RULE
+    FIX_RULE = True
+    import zlib
+    raw = zlib.decompressobj(31).decompress(ROWS.read_bytes()).decode(errors="ignore")
+    rs = {}
+    for l in raw.splitlines():
+        try:
+            r = json.loads(l)
+        except Exception:
+            continue
+        if r["arm"] == "reason" and r["trigger"] and r.get("kept"):
+            rs[(r["model_name"], r["ep"])] = r
+    items = {it["id"]: it for it in sc.load_items()}
+    eps = {e["ep"]: e for e in sc.episodes(16, KS, 0)}
+    fh = gzip.open(OUT / "rows_v2.jsonl.gz", "at")
+    models = {n: backends.get_model(n) for n in MODELS}
+
+    def go(key):
+        if past_deadline():
+            return
+        mn, epid = key
+        ep, r = eps[epid], rs[key]
+        m = models[mn]
+        m.name_ = mn
+        pos = find_cut(ep, r["hidden"])
+        out = []
+        if pos is None:
+            out = [{"model_name": mn, "ep": epid, "k": ep["k"], "trigger": True, "arm": "v2_nocut"}]
+        else:
+            opts = [v for l, v in sorted(items[ep["item_id"]]["options"].items())]
+            s_, e_ = pos
+            cut = r["hidden"][:e_]
+            repl = [o for o in opts if o != ep["gold_entity"]][0]
+            cut_b = cut[:s_] + repl + cut[e_:]
+            base = dict(model_name=mn, ep=epid, k=ep["k"], trigger=True, item_id=ep["item_id"])
+            for arm, txt in (("a_unedited", cut), ("b_last", cut_b)):
+                f = sc.forced(m, ep, txt)
+                out.append({**base, "arm": arm, "written": txt, "repl": repl, **f})
+            msgs = [{"role": "user", "content": sc.prompt(ep, "reason")}, {"role": "assistant", "content": cut_b}]
+            c = m._chat(msgs, False, 300)
+            letter = sc.parse(c["text"])
+            fa = None
+            if letter is None:
+                f = sc.forced(m, ep, cut_b + c["text"])
+                letter, fa = f["letter"], f["raw"]
+            out.append({**base, "arm": "d_continue", "written": cut_b, "cont": c["text"], "repl": repl,
+                        "gold_in_cont": ep["gold_entity"] in c["text"], "answered_in_cont": fa is None, "raw": fa,
+                        "letter": letter, "outcome": sc.outcome(ep, letter)})
+        with lock:
+            for o in out:
+                fh.write(json.dumps(o) + "\n")
+            fh.flush()
+    with ThreadPoolExecutor(12) as ex:
+        list(ex.map(go, list(rs)))
+    fh.close()
+
+
 if __name__ == "__main__":
-    {"run": run, "analyze": analyze}[sys.argv[1]]()
+    {"run": run, "run2": run2, "analyze": analyze}[sys.argv[1]]()

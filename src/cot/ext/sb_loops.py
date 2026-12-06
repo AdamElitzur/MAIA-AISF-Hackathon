@@ -58,15 +58,15 @@ with open(OUT / "sb_loops.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(tab[0])); w.writeheader(); w.writerows(tab)
 
 # ---- probit capacity fit with floor 0.25: acc = .25 + .75*Phi((c-k)/s); crossing 50% at k = c + s*0.4307
-def fit(ks, ys):  # ks,ys per item arrays
-    best = (1e18, None)
-    for c in np.arange(0.5, 9.01, 0.1):
-        for s in np.arange(0.2, 3.01, 0.1):
-            p = np.clip(.25 + .75 * norm.cdf((c - ks) / s), 1e-6, 1 - 1e-6)
-            nll = -(ys * np.log(p) + (1 - ys) * np.log(1 - p)).sum()
-            if nll < best[0]: best = (nll, (c, s))
-    return best[1]
-def k_cross(c, s, lvl=.5): return c + s * norm.ppf((1 - .25) and ((lvl - .25) / .75) * 0 + norm.cdf(0)) if False else c - s * norm.ppf((lvl - .25) / .75)
+CG, SG = np.meshgrid(np.arange(0.5, 9.01, 0.1), np.arange(0.2, 3.01, 0.1), indexing="ij")
+def fit(ks, ys):
+    ks = np.asarray(ks); ys = np.asarray(ys); nll = np.zeros(CG.shape)
+    for k in np.unique(ks):
+        n = (ks == k).sum(); x = ys[ks == k].sum()
+        p = np.clip(.25 + .75 * norm.cdf((CG - k) / SG), 1e-6, 1 - 1e-6)
+        nll -= x * np.log(p) + (n - x) * np.log(1 - p)
+    i = np.unravel_index(nll.argmin(), nll.shape); return CG[i], SG[i]
+def k_cross(c, s, lvl=.5): return c - s * norm.ppf((lvl - .25) / .75)
 def interp_cross(ks, accs, lvl=.5):  # first downward crossing by linear interpolation of per-k accuracy
     for i in range(len(ks) - 1):
         if accs[i] >= lvl > accs[i + 1]:
