@@ -256,7 +256,7 @@ def flush_batch(backend, batch, write):
     batch.clear()
 
 
-def run(args):
+def run(args, *, backend=None):
     traces = load_inputs(args)
     manifest = json.loads(args.manifest.read_text(encoding='utf-8-sig')) if args.manifest else {}
     variants = conditions(args)
@@ -266,6 +266,8 @@ def run(args):
         return 0
     if not args.mock and (not args.manifest or (not args.backend and not args.prepare_only)):
         raise ValueError('model replay requires --manifest and --backend (or --prepare-only)')
+    if backend is not None and (args.mock or not args.backend):
+        raise ValueError('a warm scorer requires a stable --backend identifier and real mode')
     tokenizer_sha = None
     local_tokenizer = None
     if args.tokenizer_json:
@@ -300,9 +302,8 @@ def run(args):
                     saved.write(b'\n')
     stream = path.open('a' if args.resume else 'x', encoding='utf-8', newline='\n')
     submitted = written = 0
-    backend = None
     try:
-        if args.backend:
+        if backend is None and args.backend:
             module, name = args.backend.split(':')
             backend = getattr(importlib.import_module(module), name)(manifest=manifest)
         elif args.mock:
@@ -364,7 +365,7 @@ def run(args):
     return written
 
 
-def main(argv=None):
+def main(argv=None, *, backend=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--traces', type=Path, required=True)
     parser.add_argument('--items', type=Path)
@@ -402,7 +403,7 @@ def main(argv=None):
         parser.error('invalid limit, batch size, retry or backend configuration')
     args.seed = list(dict.fromkeys(args.seed))
     try:
-        return run(args)
+        return run(args, backend=backend)
     except (ImportError, ValueError, OSError) as error:
         parser.exit(2, f'{error}\n')
 
