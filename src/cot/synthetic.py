@@ -12,16 +12,20 @@ import argparse, json, random
 # level -> (noun for the entity at this level, fact template linking level-1 entity to it,
 #           phrase describing this level given the description of the previous level)
 LEVELS = [
-    ("person",   None,                                         None),
-    ("city",     "{a} was born in the city of {b}.",           "the city where {d} was born"),
-    ("country",  "The city of {a} is located in {b}.",         "the country in which {d} is located"),
-    ("language", "The official language of {a} is {b}.",       "the official language of {d}"),
-    ("script",   "The {a} language is written in the {b} script.", "the script used to write {d}"),
-    ("inventor", "The {a} script was invented by {b}.",        "the person who invented {d}"),
+    ("person",   None,                                              None),
+    ("city",     "{a} was born in the city of {b}.",                "the city where {d} was born"),
+    ("country",  "The city of {a} is located in {b}.",              "the country in which {d} is located"),
+    ("language", "The official language of {a} is {b}.",            "the official language of {d}"),
+    ("script",   "The {a} language is written in the {b} script.",  "the script used to write {d}"),
+    ("inventor", "The {a} script was invented by {b}.",             "the person who invented {d}"),
+    ("academy",  "{a} studied at the {b} academy.",                 "the academy where {d} studied"),
+    ("river",    "The {a} academy stands beside the {b} river.",    "the river beside {d}"),
+    ("mountain", "The {a} river rises on Mount {b}.",               "the mountain on which {d} rises"),
 ]
 SYL = ["ka", "lo", "mi", "ren", "su", "ta", "vel", "dor", "an", "is", "or", "pa", "ri", "zen", "mo",
        "lu", "ne", "sa", "tor", "vi", "bra", "co", "fi", "gal", "hu", "jo", "kel", "mar", "nu", "ost"]
-SUFFIX = {"person": "", "city": "", "country": "ia", "language": "ish", "script": "ic", "inventor": ""}
+SUFFIX = {"person": "", "city": "", "country": "ia", "language": "ish", "script": "ic", "inventor": "",
+          "academy": "", "river": "", "mountain": ""}
 
 
 def name(rng, used, kind):
