@@ -4,24 +4,21 @@
 
 **Decision.** Run three tracks in parallel and consolidate at 4:00 p.m. EST. Share one synthetic multi-hop benchmark and use frozen open-weight models. Aim for the combined Inkling figure. Qwen gives the ablation and injection tracks an independent, faster path to measured results. The mentor feedback and uploaded [PLAN3.md](../PLAN3.md) inform the [merged protocol](../cot-dropout-hackathon.md). Earlier training and audit work remains useful as a labeled pilot and follow-up.
 
-## Five-person assignments
+## Work and handoffs
 
-| Person | Work and first proof | File ownership |
-| --- | --- | --- |
-| **Alan** | **01-actor-replay**. Capture the first real Qwen trace, verify full identity and empty, then publish the same pilot shard for Arjun, Adam and Francesco. Own the callable exact-replay backend and warm Qwen slot. | `src/exp/capture.py`, `src/exp/replay.py`, `configs/actor/` |
-| **Arjun** | **09-ablation-masks**. Use Alan’s traces to generate one shared index set per item and compare deletion and substitution. Publish paired accuracy by hop and the first ablation figure. | `src/exp/ablation.py`, `src/eval/ablation.py`, `results/ablation/` |
-| **Adam** | **02-data-pairs**, **07-false-intermediate**. Freeze the shared pilot/held-out item order and verify gold/foil paths. Build a known-good true/false anchor and publish edit records for Francesco. The initial data and anchor utilities are handoffs to Adam. | `src/data/`, `data/`, `src/inject/injection.py` and its tests |
-| **Francesco** | **10-injection-run**. Consume Adam’s verified edit records and Alan’s inference configuration. Run equal-budget continuations and score gold, foil and other, then hand off a contrast figure and missing-anchor counts. | `src/inject/runner.py`, `src/eval/injection.py`, `results/injection/` |
-| **Millie** | **08-inkling-loops**. Use the prepared variable-loop runner, publish CPU-preflight status, then verify 1/3 passes and immediate/full on the same items. Attempt exact edits once the native token-prefix gate passes. | `src/loops/`, `results/loops/` |
+[AGENTS.md](../AGENTS.md) is the file-ownership reference. The Lead owns integration tasks `00-kickoff`, `04-analysis-fixture` and `05-presentation`. Each person advances their lane on fixtures until the first real input is available.
 
-This Codex thread owns **00-kickoff**, **04-analysis-fixture** integration and the **05-presentation** handoff. Each owner delivers their result rows, small figure and one-command reproduction. The Lead combines them and schedules one active Modal GPU slot at a time. Agents coordinate through this table and the shared interfaces. Keep the five agents’ code in one checkout history and use one writer per file.
+| Person | Task | Needs | Publishes first |
+| --- | --- | --- | --- |
+| **Adam** | `02-data-pairs`, `07-false-intermediate` | Dataset fixture now, then Alan’s Qwen traces for natural anchors | Give the frozen item IDs to Alan and Millie. Give Francesco one verified true/false anchor tied to a source trace. |
+| **Alan** | `01-actor-replay` | Adam’s pilot IDs | Give Arjun, Adam and Francesco one real prompt/trace shard, the manifest, full/empty check and scorer invocation. Then extend the shard while consumers connect. |
+| **Arjun** | `09-ablation-masks` | Alan’s trace and closure manifest | Provide one mask record with shared indices for deletion and substitution. Send the batch through Alan’s warm runner and publish paired accuracy by hop. |
+| **Francesco** | `10-injection-run` | Adam’s paired edit records and Alan’s pinned model config | Run one equal-budget true/false pair and validate the foil label. Publish gold, foil and other rates, plus missing anchors. |
+| **Millie** | `08-inkling-loops` | Adam’s pilot IDs and the Lead’s GPU handoff | Report CPU staging, then publish an immediate/full contrast on the same items at verified 1 and 3 passes. Add exact edits after the token-prefix check. |
 
-## First actions
+**One shared pipeline.** Adam publishes item IDs, Alan captures Qwen once, and both edits reuse those traces. Francesco regenerates from the edited prefix, while Arjun scores a constrained answer. Millie uses the same item IDs and coordinates any backend-specific format with Alan. Use the fixed split for comparisons and a distinct run ID for every backend or route.
 
-1. Pull before resuming, read the newest commit messages and [milestones](MILESTONES.md), then claim your assigned task. Check the relevant two-person handoff before editing a dependency.
-2. Adam publishes the first shared item shard and validates one anchored false step. Alan publishes the corresponding Qwen trace manifest and convenient access to the scorer. Arjun prepares masks and Francesco prepares continuation inputs against the fixture. Millie handles variable-loop staging independently.
-3. Share an immutable seed order and paired contrasts. Use one capture, one Qwen warm session and the same item IDs on Inkling where possible. CPU plans proceed in parallel while GPU calls go through the queue.
-4. At **4:00 p.m.** consolidate around one verified result and declare any support or backup panels. Bring a figure, a limitation or failure and the command.
+At **4:00 p.m. EST**, bring one figure, a limitation or failed gate, and a runnable command. The Lead picks a reproducible headline and decides which additional panel earns its place. Check the [GPU queue and cutoffs](MILESTONES.md) before changing scope.
 
 ## Interface contract v3
 
@@ -30,8 +27,9 @@ Use JSONL and a manifest scoped by run and backend under gitignored `.runs/<run_
 | File | Required keys or contents |
 | --- | --- |
 | `items.jsonl` | `item_id, split, seed, hop_count, question, options, gold, gold_path, foil, foil_path`. The paths are ordered from start entity through intermediate entities to different answer options. The question carries the public facts and options. |
-| `traces.jsonl` | `run_id, item_id, trace_id, model, model_revision, loop_count, status, original_answer`, plus prompt and reasoning IDs for exact replay and derived text as needed. Store delimiters, answer-slot IDs and template revision in the manifest. |
-| `interventions.jsonl` | `run_id, item_id, trace_id, intervention, status, answer`. Where available, add candidate probabilities, `selected_indices, source_count, retained_count`. For injection Adam supplies the original prefix IDs, paired true/false replacement IDs and intended foil. Francesco adds the budget, anchor eligibility and outcome `gold`, `foil` or `other`. |
+| `traces.jsonl` | `run_id, item_id, trace_id, model, model_revision, loop_count, status, original_answer`, plus prompt and reasoning IDs for exact replay and derived text as needed. The manifest records `closure_ids`, `answer_slot_ids`, `label_token_ids` (A–D), template revision, model revision and cap. |
+| `edits.jsonl` | `run_id, item_id, trace_id, intervention` and the edit payload. Arjun supplies selected indices and the mode. Adam supplies the shared prefix IDs, true/false replacement IDs and intended foil for a valid anchor. |
+| `interventions.jsonl` | `run_id, item_id, trace_id, intervention, status, answer`. Where available, add candidate probabilities, `selected_indices, source_count, retained_count`. For injection, record the budget, eligibility and outcome `gold`, `foil` or `other`. Count absent anchors and one-hop items outside the natural-anchor cohort. |
 | `loop_results.jsonl` or JSON manifest | Same item IDs, explicit effective loop count, actual written trace token count, answer status, readout mode, runtime revision, cache settings and speculation setting. Label a text-conditioned replay explicitly. |
 | Analysis export | `model, hop_count, loop_count, intervention, metric, estimate, ci_lo, ci_hi, n`, completion and exclusion counts, route provenance and command. |
 
