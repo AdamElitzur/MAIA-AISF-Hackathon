@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard · CoT Dropout</title>
+<style>
+:root{
+  --paper:#f5f4ef; --card:#fffefb; --ink:#17171a; --ink2:#4a4a52; --mute:#86868f; --rule:#e3e1d9; --rule2:#cfccc2;
+  --code:#17171a; --lines:#8a8a93; --notes:#c9c6bb; --tasks:#e7e4da;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 36px 56px}
+.n{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum"}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+section{margin-top:40px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.sh h2{font-size:13px;font-weight:650;letter-spacing:-.005em}
+.sh .aside{font-size:12px;color:var(--mute)}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--rule2)}
+.live{display:flex;gap:18px;align-items:center;font-size:12px;color:var(--ink2)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#24855b;margin-right:6px;vertical-align:1px;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.clock{font-weight:600;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-top:28px}
+h1{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.035em}
+.hero p{margin-top:10px;color:var(--ink2);max-width:640px}
+.next{text-align:right}
+.next .lbl{font-size:12px;color:var(--mute)}
+.next .what{font-size:15px;font-weight:600;margin-top:2px}
+.next .cd{font-size:32px;font-weight:650;letter-spacing:-.02em;margin-top:2px}
+
+.cards{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule2)}
+.card{padding:18px 18px 20px;border-left:1px solid var(--rule)}
+.card:first-child{border-left:0;padding-left:0}
+.card .rk{font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+.card .rk b{color:var(--ink);font-weight:600}
+.card .who{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.sw{width:10px;height:10px;border-radius:2px;background:var(--c);flex:none}
+.card .lane{font-size:12px;color:var(--mute);margin-top:2px;min-height:18px}
+.card .pts{font-size:46px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:16px}
+.card.lead .pts{color:var(--c)}
+.card .gap{font-size:12px;color:var(--mute);margin-top:6px}
+.stack{display:flex;height:6px;margin-top:14px;background:#efede6}
+.stack i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.card .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--rule2);padding:1px 6px;border-radius:3px;font-weight:600}
+.tag.hot{color:#b4361b;border-color:#e8b3a6;background:#fbefe9}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:6px;margin-right:6px;background:var(--k);vertical-align:1px}
+
+.chart{background:var(--card);border:1px solid var(--rule);padding:20px 16px 8px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ax text{fill:var(--mute);font-size:11px;font-family:inherit}
+.ax line{stroke:var(--rule)}
+.ax .base{stroke:var(--rule2)}
+
+.cols{display:grid;grid-template-columns:1.45fr 1fr;gap:40px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;font-weight:600;color:var(--mute);text-align:right;padding:0 0 8px;letter-spacing:.02em}
+th:first-child,td:first-child{text-align:left}
+td{padding:11px 0;border-top:1px solid var(--rule);text-align:right}
+td.nm{display:flex;align-items:center;gap:8px;font-weight:600}
+td .sub{color:var(--mute);font-weight:400}
+tr.tot td{border-top:1px solid var(--ink);font-weight:650}
+
+.feed{max-height:560px;overflow:auto}
+.ev{display:grid;grid-template-columns:54px 1fr 34px;gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:13px}
+.ev:first-child{border-top:0;padding-top:0}
+.ev .t{color:var(--mute)}
+.ev .who{font-weight:600;color:var(--c)}
+.ev .tx{color:var(--ink2);overflow-wrap:anywhere}
+.ev .p{text-align:right;color:var(--ink);font-weight:600}
+.ev .k{color:var(--mute)}
+
+.hm{display:grid;gap:2px;align-items:center}
+.hm .lb{font-size:12px;color:var(--ink2);padding-right:10px}
+.hm .cell{height:22px;background:#ebe9e2}
+.hm .tick{font-size:10.5px;color:var(--mute);padding-top:4px;white-space:nowrap}
+
+.tk{display:grid;grid-template-columns:78px 1fr 90px;gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:13px;align-items:baseline}
+.tk:first-child{border-top:0;padding-top:0}
+.st{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:650;color:var(--mute)}
+.st.done{color:#24855b}.st.claimed{color:var(--ink)}.st.blocked{color:#b4361b}
+.tk .ow{text-align:right;font-weight:600;color:var(--c,var(--mute))}
+
+.tabs{display:flex;border:1px solid var(--rule2);width:max-content;max-width:100%;flex-wrap:wrap;margin-bottom:16px;background:var(--card)}
+.tab{cursor:pointer;background:none;border:0;border-left:1px solid var(--rule2);padding:7px 14px;font:inherit;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.tab:first-child{border-left:0}
+.tab .c{color:var(--mute);font-size:12px}
+.tab.on{background:var(--ink);color:var(--paper)}.tab.on .c{color:#aaa9a3}
+.mlist{columns:3 320px;column-gap:16px}
+.msg{break-inside:avoid;background:var(--card);border:1px solid var(--rule);border-top:2px solid var(--c);padding:12px 14px;margin-bottom:16px}
+.msg .mh{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+.msg .mh b{color:var(--c);font-weight:600}
+.msg .mt{font-weight:600;font-size:13.5px;margin:6px 0;line-height:1.35;letter-spacing:-.005em}
+.msg .mb{font-size:12.5px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.msg .mb.open{-webkit-line-clamp:unset}
+
+.mr{display:grid;grid-template-columns:130px 1fr 260px;gap:20px;padding:10px 0;border-top:1px solid var(--rule);font-size:13px}
+.mr:first-child{border-top:0;padding-top:0}
+.mr span:nth-child(2){color:var(--ink2)}
+.mr span:last-child{text-align:right;color:var(--ink);font-weight:600}
+.yb{margin-top:56px;border-top:3px double var(--ink);padding-top:28px}
+.yb-head{text-align:center;margin-bottom:26px}
+.yb-head h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:44px;font-weight:600;font-style:italic;letter-spacing:-.01em;margin-top:6px}
+.yb-head p{color:var(--mute);font-size:13px;margin-top:4px}
+.yb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.yc{background:var(--card);border:1px solid var(--rule2);padding:22px 18px 20px;text-align:center;position:relative}
+.yc::after{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
+.yc .mono{width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:30px;color:var(--c);border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.yc .nm{font-weight:650;font-size:16px;margin-top:12px}
+.yc .ln{font-size:11.5px;color:var(--mute)}
+.yc .title{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-size:20px;line-height:1.2;margin:14px 0 8px;color:var(--ink)}
+.yc .why{font-size:12px;color:var(--ink2)}
+.yc .quote{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-style:italic;font-size:12.5px;color:var(--mute);margin-top:10px;overflow-wrap:anywhere}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule2);color:var(--mute);font-size:12px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer code{font-family:ui-monospace,Menlo,monospace;color:var(--ink2)}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.card{border-left:0;padding-left:0}.cols{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.next{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="eyebrow">MAIA × AISF Hackathon · CoT Dropout</div>
+    <div class="live"><span id="live"></span><span class="clock n" id="clock"></span></div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>Leaderboard</h1>
+      <p id="sub"></p>
+    </div>
+    <div class="next"><div class="lbl">Next milestone</div><div class="what" id="nextWhat"></div><div class="cd n" id="nextCd"></div></div>
+  </div>
+
+  <section>
+    <div class="cards" id="cards"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Cumulative points</h2><span class="aside">Each step is surviving code, a result, a note or a finished task · EST</span></div>
+    <div class="chart"><svg id="race" viewBox="0 0 1000 320"></svg></div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <div class="sh"><h2>Breakdown</h2><span class="aside">Code is src, scripts, configs and tests</span></div>
+      <table id="tbl"></table>
+
+      <div class="sh" style="margin-top:40px"><h2>Activity by 15 minutes</h2><span class="aside">Darker is more points</span></div>
+      <div class="hm" id="heat"></div>
+
+      <div class="sh" style="margin-top:40px"><h2>Tasks</h2><span class="aside" id="tsum"></span></div>
+      <div id="tasks"></div>
+    </div>
+    <div>
+      <div class="sh"><h2>Latest activity</h2><span class="aside">Newest first</span></div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>What counts</h2><span class="aside">Scored on work that is still standing, not on activity</span></div>
+    <div id="method"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Message board</h2><span class="aside">collab/log by author · click a note to expand</span></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="mlist" id="mlist"></div>
+  </section>
+
+  <section class="yb">
+    <div class="yb-head"><div class="eyebrow">Class of 2026 · CoT Dropout</div><h2>Senior Superlatives</h2><p>One per person, each earned from the record above.</p></div>
+    <div class="yb-grid" id="yearbook"></div>
+  </section>
+
+  <footer>
+    <div id="rules"></div>
+    <div>Live: <code>python3 dashboard/build.py --serve 8000</code></div>
+  </footer>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const TZ = "America/New_York";
+const P = D.people, NAMES = Object.keys(P), X = D.points;
+const fmtT = t => new Date(t*1000).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+
+const CAT = {code:{k:"var(--code)",l:"Live code"}, results:{k:"var(--lines)",l:"Results & data"}, notes:{k:"var(--notes)",l:"Board notes"}, tasks:{k:"var(--tasks)",l:"Tasks done"}};
+const S = Object.fromEntries(NAMES.map(n => [n,{code:0,results:0,notes:0,tasks:0,commits:0,live:0,nres:0,ndata:0,nnotes:0,subst:0,done:0,claimed:0,events:[],first:Infinity,last:0}]));
+const events = [];
+for (const c of D.commits){ const s=S[c.who]; if(!s) continue; s.code+=c.pts; s.live+=c.live; s.commits++;
+  events.push({t:c.t,who:c.who,pts:c.pts,type:"commit",txt:c.s,extra:`${c.live} live lines`}); }
+for (const a of D.artifacts){ const s=S[a.who]; if(!s) continue; s.results+=a.pts; a.kind==="result"?(a.variant||s.nres++):s.ndata++;
+  events.push({t:a.t,who:a.who,pts:a.pts,type:a.kind,txt:a.s,extra:a.kind==="result"?`${a.figs} figure${a.figs>1?"s":""}${a.variant?", variant":""}${a.doc?", documented":""}`:""}); }
+for (const m of D.notes){ const s=S[m.who]; if(!s) continue; s.notes+=m.pts; s.nnotes++; s.subst+=m.substantive?1:0;
+  if(m.pts) events.push({t:m.t,who:m.who,pts:m.pts,type:"note",txt:m.s,extra:m.kind}); }
+for (const t of D.tasks){ if(!t.who||!S[t.who]) continue; S[t.who].tasks+=t.pts; if(t.pts)S[t.who].done++; else if(t.status==="claimed")S[t.who].claimed++; }
+events.sort((a,b)=>a.t-b.t);
+for (const e of events){ const s=S[e.who]; s.events.push(e); s.first=Math.min(s.first,e.t); s.last=Math.max(s.last,e.t); }
+const total = n => S[n].code+S[n].results+S[n].notes+S[n].tasks;
+const ranked = [...NAMES].sort((a,b)=>total(b)-total(a));
+const lastT = Math.max(...events.map(e=>e.t)), t0 = Math.min(...events.map(e=>e.t));
+const recent = n => S[n].events.filter(e=>e.t>lastT-1800).length;
+
+const tags = Object.fromEntries(NAMES.map(n=>[n,[]]));
+const best = (f,label,min=1) => { const n=NAMES.reduce((a,b)=>f(b)>f(a)?b:a); if(f(n)>=min) tags[n].push(label); };
+best(n=>S[n].live,"Most live code"); best(n=>S[n].nres,"Most results"); best(n=>S[n].ndata,"Datasets");
+best(n=>S[n].subst,"Most findings"); best(n=>S[n].done,"Most tasks done");
+
+const nres=D.artifacts.filter(a=>a.kind==="result"&&!a.variant).length;
+$("sub").textContent = `${ranked[0]} leads with ${total(ranked[0])} points. Counted: ${D.raw.live.toLocaleString()} lines of code still standing, ${nres} distinct results with figures, ${D.notes.filter(m=>m.substantive).length} substantive board notes and ${D.tasks.filter(t=>t.pts).length} finished tasks, across ${D.branches} branches.`;
+const MS=[["15:05","Score first batches"],["15:20","Milly takes the H100"],["15:40","Finish figures"],["16:00","Consolidate"],["16:25","Stop new runs"],["16:35","Close reporting"],["17:00","Build the deck"],["17:30","Rehearse and submit"],["18:00","Present"]];
+function tick(){
+  const d=new Date(), et=new Date(d.toLocaleString("en-US",{timeZone:TZ}));
+  $("clock").textContent=d.toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit",second:"2-digit"})+" EST";
+  const mins=et.getHours()*60+et.getMinutes()+et.getSeconds()/60;
+  const nx=MS.find(([h])=>{const[a,b]=h.split(":");return +a*60+ +b>mins});
+  if(!nx){$("nextWhat").textContent="Presentations";$("nextCd").textContent="Now";return}
+  const[a,b]=nx[0].split(":"),left=Math.max(0,(+a*60+ +b)-mins),h=Math.floor(left/60),m=Math.floor(left%60),s=Math.floor(left*60%60);
+  $("nextWhat").textContent=`${nx[1]} · ${(+a%12)||12}:${b}`;
+  $("nextCd").textContent=(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0");
+}
+tick(); setInterval(tick,1000);
+
+const maxT=Math.max(...NAMES.map(total),1);
+$("cards").innerHTML=ranked.map((n,i)=>{const s=S[n];
+  const gap=i===0?(ranked[1]?`${total(n)-total(ranked[1])} ahead of ${ranked[1]}`:""):`${total(ranked[0])-total(n)} behind`;
+  const hot=recent(n)>=3?`<span class="tag hot">Active · ${recent(n)} in 30 min</span>`:"";
+  return `<div class="card${i===0?" lead":""}" style="--c:${P[n].color}">
+    <div class="rk"><b class="n">${String(i+1).padStart(2,"0")}</b><span>${s.last?"last "+fmtT(s.last):"no activity"}</span></div>
+    <div class="who"><span class="sw"></span>${n}</div><div class="lane">${P[n].lane}</div>
+    <div class="pts n" data-count="${total(n)}">0</div><div class="gap n">${gap}</div>
+    <div class="stack">${Object.keys(CAT).map(k=>`<i data-w="${s[k]/maxT*100}" style="background:${CAT[k].k}" title="${CAT[k].l}: ${s[k]}"></i>`).join("")}</div>
+    <div class="tags">${hot}${tags[n].map(t=>`<span class="tag">${t}</span>`).join("")}</div></div>`}).join("");
+$("legend").innerHTML=Object.values(CAT).map(c=>`<span style="--k:${c.k}">${c.l}</span>`).join("");
+
+(function(){
+  const svg=$("race"),W=1000,H=320,L=36,R=120,T=8,B=28;
+  const ta=t0-240,tb=lastT+240,sx=t=>L+(t-ta)/(tb-ta)*(W-L-R);
+  const series=NAMES.map(n=>{let c=0;const p=[[ta,0]];for(const e of S[n].events){p.push([e.t,c]);c+=e.pts;p.push([e.t,c])}
+    if(S[n].tasks){p.push([lastT,c]);c+=S[n].tasks;p.push([lastT,c])}p.push([tb,c]);return{n,p,c}});
+  const raw=Math.max(...series.map(s=>s.c),10), mag=Math.pow(10,Math.floor(Math.log10(raw/4)));
+  const stepY=mag*[1,2,2.5,5,10].find(m=>raw/4<=mag*m), ymax=Math.ceil(raw/stepY)*stepY, sy=v=>H-B-v/ymax*(H-T-B);
+  let g='<g class="ax">';
+  for(let v=0;v<=ymax;v+=stepY) g+=`<line class="${v?"":"base"}" x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${L-8}" y="${sy(v)+4}" text-anchor="end">${v}</text>`;
+  const st=1800; for(let t=Math.ceil(ta/st)*st;t<tb;t+=st) g+=`<text x="${sx(t)}" y="${H-8}" text-anchor="middle">${fmtT(t)}</text>`;
+  g+="</g>";
+  const labs=series.map(s=>({n:s.n,y:sy(s.c),c:s.c})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<labs.length;i++) if(labs[i].y-labs[i-1].y<15) labs[i].y=labs[i-1].y+15;
+  for(const s of [...series].sort((a,b)=>a.c-b.c)){
+    const d=s.p.map((q,i)=>`${i?"L":"M"}${sx(q[0]).toFixed(1)},${sy(q[1]).toFixed(1)}`).join("");
+    const lead=s.n===ranked[0];
+    g+=`<path class="ln" d="${d}" fill="none" stroke="${P[s.n].color}" stroke-width="${lead?2.25:1.5}" stroke-linejoin="round"/>`;
+  }
+  for(const l of labs) g+=`<line x1="${sx(tb)}" x2="${sx(tb)+6}" y1="${sy(l.c)}" y2="${l.y}" stroke="${P[l.n].color}"/><text x="${sx(tb)+10}" y="${l.y+4}" font-size="12"><tspan fill="${P[l.n].color}" font-weight="600">${l.n}</tspan><tspan fill="#86868f" dx="6">${l.c}</tspan></text>`;
+  svg.innerHTML=g;
+  svg.querySelectorAll("path.ln").forEach(p=>{const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)";p.style.strokeDashoffset=0});
+})();
+
+const sum=f=>NAMES.reduce((a,n)=>a+f(n),0);
+$("tbl").innerHTML=`<tr><th>Person</th><th>Live code lines</th><th>Commits</th><th>Results</th><th>Datasets</th><th>Findings / notes</th><th>Tasks done</th><th>Points</th></tr>`+
+  ranked.map(n=>{const s=S[n];return `<tr><td class="nm"><span class="sw" style="--c:${P[n].color}"></span>${n}</td><td class="n">${s.live.toLocaleString()}</td><td class="n">${s.commits}</td><td class="n">${s.nres}</td><td class="n">${s.ndata}</td><td class="n">${s.subst} <span class="sub">/ ${s.nnotes}</span></td><td class="n">${s.done}${s.claimed?` <span class="sub">+${s.claimed} claimed</span>`:""}</td><td class="n"><b>${total(n)}</b></td></tr>`}).join("")+
+  `<tr class="tot"><td>Team</td><td class="n">${sum(n=>S[n].live).toLocaleString()}</td><td class="n">${sum(n=>S[n].commits)}</td><td class="n">${sum(n=>S[n].nres)}</td><td class="n">${sum(n=>S[n].ndata)}</td><td class="n">${sum(n=>S[n].subst)} <span class="sub">/ ${sum(n=>S[n].nnotes)}</span></td><td class="n">${sum(n=>S[n].done)}</td><td class="n">${sum(total)}</td></tr>`;
+
+// What counts, and what was thrown out.
+(function(){const r=D.raw,a=r.added||{},zero=D.notes.filter(m=>!m.pts).length,low=D.notes.filter(m=>m.pts===X.note_other).length,
+  claims=D.tasks.filter(t=>t.status==="claimed").length,vars=D.artifacts.filter(a=>a.variant).length;
+  const rows=[
+    ["Code","Lines still standing at a branch tip, by git blame across all branches. Each origin line and each distinct line of text counts once per person; blanks and comments do not.",`${(a.code||0).toLocaleString()} lines written → ${r.live.toLocaleString()} still standing`],
+    ["Results","A run directory with a figure, credited to whoever first added the figure. A written summary adds a bonus. Variants of one experiment (_pre, _16k, _v2) earn only the bonus.",`${vars} variant${vars===1?"":"s"} not credited again`],
+    ["Generated rows","Result CSV/JSONL rows and raw shards are outputs of a run, not effort. They score nothing on their own.",`${(a.generated||0).toLocaleString()} lines excluded`],
+    ["Board notes","Findings and handoffs count. Checkpoints, decisions and failures count less. Messages, replies and notes under 25 words count 1. Only 3 notes per person per 15 min score.",`${low} counted as chatter · ${zero} over the rate limit`],
+    ["Tasks","Only tasks marked done with a result. Claiming earns nothing.",`${claims} claimed task${claims===1?"":"s"} not scored`],
+    ["Commits","Count only through the code they left standing. Merges, cherry-picks, snapshots and note syncs add nothing.",`${D.commits.length} of ${r.commits} commits contribute`],
+  ];
+  $("method").innerHTML=rows.map(([h,d,v])=>`<div class="mr"><b>${h}</b><span>${d}</span><span class="n">${v}</span></div>`).join("");})();
+
+(function(){
+  const bin=900,b0=Math.floor(t0/bin)*bin,nb=Math.floor(lastT/bin)-b0/bin+1;
+  const grid=Object.fromEntries(NAMES.map(n=>[n,Array(nb).fill(0)]));
+  for(const e of events) grid[e.who][Math.floor((e.t-b0)/bin)]+=e.pts;
+  const mx=Math.max(...Object.values(grid).flat(),1),el=$("heat");
+  el.style.gridTemplateColumns=`76px repeat(${nb},1fr)`;
+  let h="";
+  for(const n of ranked) h+=`<div class="lb">${n}</div>`+grid[n].map((v,i)=>`<div class="cell" title="${n}, ${fmtT(b0+i*bin)}: ${v} pts" style="${v?`background:${P[n].color};opacity:${(.15+.85*Math.sqrt(v/mx)).toFixed(2)}`:""}"></div>`).join("");
+  h+="<div></div>"+Array.from({length:nb},(_,i)=>`<div class="tick">${i%4===0?fmtT(b0+i*bin):""}</div>`).join("");
+  el.innerHTML=h;
+})();
+
+const tord={blocked:0,claimed:1,done:2,open:3,deferred:4};
+const cnt=st=>D.tasks.filter(t=>t.status===st).length;
+$("tsum").textContent=`${cnt("done")} done · ${cnt("claimed")} claimed · ${cnt("open")} open`;
+$("tasks").innerHTML=[...D.tasks].sort((a,b)=>tord[a.status]-tord[b.status]).map(t=>
+  `<div class="tk"><span class="st ${t.status}">${t.status}</span><span>${esc(t.title.replace(/^\w+:\s*/,""))}</span><span class="ow" ${t.who?`style="--c:${P[t.who].color}"`:""}>${t.who||"Unclaimed"}</span></div>`).join("");
+
+const verb={commit:"code",note:"note",result:"result",dataset:"dataset"};
+$("feed").innerHTML=[...events].reverse().slice(0,50).map(e=>
+  `<div class="ev" style="--c:${P[e.who].color}"><span class="t n">${fmtT(e.t)}</span>
+   <span><span class="who">${e.who}</span> <span class="k">${verb[e.type]}${e.extra?" · "+esc(e.extra):""}</span><br><span class="tx">${esc(e.txt)}</span></span>
+   <span class="p n">+${e.pts}</span></div>`).join("");
+
+(function(){
+  const by=n=>D.notes.filter(m=>n==="All"||m.who===n);
+  const tabs=["All",...[...NAMES].sort((a,b)=>S[b].nnotes-S[a].nnotes)];
+  let cur="All";
+  const draw=()=>{
+    $("tabs").innerHTML=tabs.map(n=>`<button class="tab${n===cur?" on":""}" data-n="${n}">${n}<span class="c n">${by(n).length}</span></button>`).join("");
+    $("mlist").innerHTML=[...by(cur)].reverse().map(m=>`<div class="msg" style="--c:${P[m.who].color}">
+      <div class="mh"><span><b>${m.who}</b> · ${m.kind}${m.agent?` · ${m.agent}`:""}</span><span class="n">${fmtT(m.t)} · +${m.pts}</span></div>
+      <div class="mt">${esc(m.s)}</div><div class="mb">${esc(m.body||"")}</div></div>`).join("")||'<p style="color:var(--mute)">No messages yet.</p>';
+  };
+  $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.n;draw()}});
+  $("mlist").addEventListener("click",e=>{const b=e.target.closest(".mb");if(b)b.classList.toggle("open")});
+  draw();
+})();
+
+// ---------- yearbook: one superlative per person, each backed by a stat ----------
+(function(){
+  const bin=900, buckets=n=>new Set(S[n].events.map(e=>Math.floor(e.t/bin))).size;
+  const notesOf=n=>D.notes.filter(m=>m.who===n);
+  const avgWords=n=>{const ns=notesOf(n);return ns.length?Math.round(ns.reduce((a,m)=>a+m.words,0)/ns.length):0};
+  const chatter=n=>notesOf(n).filter(m=>["message","reply","action"].includes(m.kind)).length;
+  const fails=n=>notesOf(n).filter(m=>m.kind==="failure").length;
+  const hour=n=>S[n].events.filter(e=>e.t>lastT-3600).reduce((a,e)=>a+e.pts,0);
+  const firstT=n=>isFinite(S[n].first)?S[n].first:Infinity;
+  const SUP=[
+    ["Most Likely to Ship to Production", n=>S[n].live, n=>`${S[n].live.toLocaleString()} lines of code still standing`],
+    ["Most Likely to Win a Nobel", n=>S[n].nres, n=>`${S[n].nres} distinct result${S[n].nres>1?"s":""} with figures`],
+    ["Class Valedictorian", n=>S[n].subst, n=>`${S[n].subst} substantive findings and handoffs`],
+    ["Most Likely to Actually Finish", n=>S[n].done, n=>`${S[n].done} task${S[n].done>1?"s":""} closed with a result`],
+    ["Keeper of the Sacred Dataset", n=>S[n].ndata, n=>`${S[n].ndata} frozen dataset${S[n].ndata>1?"s":""} the team builds on`],
+    ["Most Likely to Reply-All", n=>chatter(n), n=>`${chatter(n)} messages, replies and actions on the board`],
+    ["Best Penmanship", n=>avgWords(n)>=40?avgWords(n):0, n=>`${avgWords(n)} words per board note on average`],
+    ["Biggest Glow-Up", n=>hour(n), n=>`${hour(n)} points in the last hour alone`],
+    ["Never Missed a Period", n=>buckets(n), n=>`active in ${buckets(n)} different 15-minute windows`],
+    ["First One to Homeroom", n=>isFinite(firstT(n))?lastT+1-firstT(n):0, n=>`first on the record at ${fmtT(S[n].first)}`],
+    ["Most Likely to Break Prod and Own It", n=>fails(n), n=>`${fails(n)} honest failure report${fails(n)>1?"s":""} posted`],
+    ["Most Points per Keystroke", n=>S[n].events.length?total(n)/S[n].events.length:0, n=>`${(total(n)/Math.max(1,S[n].events.length)).toFixed(1)} points per scored action`],
+  ];
+  // Greedy matching: strongest relative claims first; everyone gets exactly one.
+  // Candidates ranked by place (winners first), then by margin over the next person.
+  const cands=[];
+  for(const [title,f,why] of SUP){const vals=NAMES.map(f),order=NAMES.map((n,i)=>[n,vals[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+    order.forEach(([n,v],r)=>{const nx=order[r+1]?order[r+1][1]:0;cands.push({title,why,n,rank:r,margin:nx>0?v/nx:2})});}
+  cands.sort((a,b)=>a.rank-b.rank||b.margin-a.margin);
+  const got={},used=new Set();
+  for(const c of cands){if(got[c.n]||used.has(c.title))continue;got[c.n]=c;used.add(c.title)}
+  for(const n of NAMES) if(!got[n]) got[n]={title:"Most Likely to Peak at the Demo",why:()=>"saving it for the presentation",n};
+  const quote=n=>{const m=[...notesOf(n)].sort((a,b)=>(b.substantive-a.substantive)||(b.words-a.words))[0];return m?`“${esc(m.s.replace(/^\w+:\s*/,"").slice(0,90))}${m.s.length>90?"…":""}”`:""};
+  $("yearbook").innerHTML=ranked.map(n=>{const g=got[n];return `<div class="yc" style="--c:${P[n].color}">
+    <div class="mono">${n[0]}</div><div class="nm">${n}</div><div class="ln">${P[n].lane}</div>
+    <div class="title">${g.title}</div><div class="why">${g.why(n)}</div><div class="quote">${quote(n)}</div></div>`}).join("");
+})();
+
+// Live: poll data.json every 30 s; reload only when the board changed.
+(function(){
+  const SIG=/*__SIG__*/"",EVERY=30;let left=EVERY;
+  const show=()=>{const ago=Math.max(0,Math.round((Date.now()-new Date(D.generated))/1000));
+    $("live").innerHTML=`<span class="dot"></span>Live · updated ${ago<90?ago+" s":Math.round(ago/60)+" min"} ago · next check ${left} s`;};
+  setInterval(async()=>{if(--left>0)return show();left=EVERY;
+    if(location.protocol==="file:")return location.reload();
+    try{const j=await (await fetch("data.json?"+Date.now(),{cache:"no-store"})).json();
+      if(j.sig!==SIG)location.reload();else D.generated=j.generated;}catch(e){}
+    show();},1000);
+  show();
+})();
+
+$("rules").textContent=`Points: ${X.code_commit} per commit with surviving code + 1 per ${X.lines_per_pt} surviving lines · result ${X.result} (+${X.result_doc} documented) · dataset ${X.dataset} · finding/handoff ${X.note.finding}, checkpoint/decision ${X.note.checkpoint}, failure ${X.note.failure}, other ${X.note_other} · task done ${X.task_done}`;
+requestAnimationFrame(()=>{
+  document.querySelectorAll(".stack i").forEach(i=>i.style.width=i.dataset.w+"%");
+  document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,t1=performance.now();
+    (function f(now){const k=Math.min(1,(now-t1)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t1)});
+});
+</script>
+</body>
+</html>
