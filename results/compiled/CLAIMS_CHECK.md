@@ -3,7 +3,7 @@
 Scope: `results/NARRATIVE.md` (v4 at 10d193d, incl. the foreign_budget line), `results/injection/writeup/REPORT.md`, `TAB_A` in `src/loops/dashboard.py` (section 8d, lines 528-566, plus two banned phrases elsewhere in the same file), `writeup/PRESENTATION_CHECKPOINT.md`.
 Method: each number traced to its primary file (rows / CSV / RESULT.md / FINDINGS.md). Recomputed from rows with Python where rows are committed: `surge/h58_locality/raw_rows.jsonl.gz` (d=1/d=2 rates + item bootstrap 2000, seed 0), `results/loops/square/rows.jsonl` (all counts, paired bootstraps 10,000, seed 0), `results/corruption/repeated/repeated.csv` (silent totals). Otherwise read off the source table. Items already verified in `surge/audit/RESULT.md`, `presenter_pack/AUDIT.md`, `final/CORRECTIONS.md` and unchanged since are counted OK without re-derivation.
 
-Counts: **MISMATCH 10, WORDING 14, UNVERIFIABLE 3, OK 96.**
+Counts: **MISMATCH 10, WORDING 14, UNVERIFIABLE 2, OK 107** (OK counted per number or number group as listed below).
 
 ## MISMATCH (fix before showing)
 
@@ -45,9 +45,10 @@ Counts: **MISMATCH 10, WORDING 14, UNVERIFIABLE 3, OK 96.**
 |---|---|---|---|
 | U1 | NARRATIVE.md:16 (d); REPORT.md:110 | "Milly native perturbation 55-58/80 vs identity 57/80" | Not re-derived (`results/loops/native/forced_pre_rows.jsonl` present; not opened in time) |
 | U2 | REPORT.md:305, :315 | loops full CoT 120/120 vs 118/120; repair 80/80 vs 49/80 | Not re-derived (CORRECTIONS #26: one 3-pass arm is 79/80) |
-| U3 | NARRATIVE.md:13; REPORT.md:44-49 | no-CoT by k: Qwen3-32B 80%→33% (k=4→5), Inkling ~20% by k=8, n=30 | Matches `surge/story_figure/RESULT.md` and `hub/discoveries/1955-cot-necessity-onset.md`; rows in `.runs/` (not in git) |
 
-## OK (96)
+## OK (107)
+
+- **No-CoT by k** (NARRATIVE:13, REPORT:44-49; recomputed from `extensions/capacity/per_trace.csv`, shared_or/hard, n=30/cell): Qwen3-32B k=4 24/30 = 80%, k=5 10/30 = 33%; Inkling k=7 and k=8 6/30 = 20%; full CoT 30/30 at every k; MuSiQue Inkling k=4 full 19/30 = 0.63 vs immediate 28/30 = 0.93 (1).
 
 - **h58 locality** (NARRATIVE:15, TAB_A:534, REPORT 3.1; recomputed from raw rows): Qwen3-32B d=1 163/191 = 85.3% [80.1, 90.1], d=2 1.0%; Inkling 83/198 = 41.9% [34.8, 48.5], d=2 0.0%; true control 0/191, 0/198 at d=1 and d=2; 200 items k=5-8 (8).
 - **TABLE_B_CLEAN** (NARRATIVE:15, TAB_A:530, REPORT 3.1): 100/98/98/92/69%, n=32/40/62/40/42, control 0-2%, Inkling gap +61 (8).
@@ -56,7 +57,7 @@ Counts: **MISMATCH 10, WORDING 14, UNVERIFIABLE 3, OK 96.**
 - **Temperature, recovery budget, facts removed, closed book, context swap** (surge RESULT files): 75/71/46/45%, controls 0.5-1.9%, agreement 0.84; Inkling 0.45/0.55/0.46/0.06/0.03, Qwen 0.85/0.65/0.57/0.40/0.23; 5% vs 40%, +37 pp [24, 49], 13% floor; 2→30%, 5→22%, 6→22%, 0→14%, n=37-47; 37/37, 62/62, controls 0-1, forced 24/37, 60/62, 14B 102/102 (154/184), control 0/327 (22).
 - **Transplant, hedged, dead-end, paraphrase cross-model** : 47%, 72-76%, 79%, 54% vs 19%; 0.48→0.29, 0.91→0.86; gold 82/81%, foil 3%, coherent 46%/82%, continue 99-100%; cross-model 0.96-1.00 (REPORT 2.3) (13).
 - **Loops square and prompt swap** (recomputed from `results/loops/square/rows.jsonl`; `INKLING_PROMPT_SWAP_AUDIT.md`): 57/80, 31/80, 5 passes 57/80 = 71%, 38/80, 52/80, +32.5 [21.25, 43.75], +17.5 [6.25, 28.75], 4,800/4,800, zero-removal arms disagree on 2 / 0 / 1 labels at 1/3/5 passes, 1-pass row 28%/39%, 5-pass 49%/65%; prompt swap 80/80, 73/80, +91.25 [85, 97.5], 78/80, 58/80, 27/80 (19).
-- **Extensions** : cutcontinue 97/100, 58/45, +39/+55 pp; nonlookup 139/139, 137/140; statetrack 88-97%, 58-69%; arithlocal 32/32 vs 0/32; k7 60/262 vs 1/247; compmonitor 0/33, 1/73; conflict 20/20, 17/20 (forced), 0/120 objections; relabel hand check 59/60; foreign_budget 8/12, 12/12, 3/12→4/12, 3/12→12/12, +66.7 [41.7, 91.7] (17 counted as 9 groups).
-- **Prior-audited, unchanged** : exact Qwen3-1.7B 29/30, 15/30, −46.7 [−63.3, −30.0], "14 correct answers"; 12/22 vs 0/22, 1/36 over 18 items, 58 pairs; d≥2 ≤2% (2/748, 7/749); 0/1041; single step 20/1120, 65/1109; re-imposed 36/1110, 206/1105; chains 25.7/15.5/69.6%; headline 81.7%/25.4% and leak-clean 86%/28%; MuSiQue 0.63 vs 0.93 (n=30); ~56% parse failures (8 groups counted individually in the total).
+- **Extensions** : cutcontinue 97/100, 58/45, +39/+55 pp; nonlookup 139/139, 137/140; statetrack 88-97%, 58-69%; arithlocal 32/32 vs 0/32; k7 60/262 vs 1/247; compmonitor 0/33, 1/73; conflict 20/20, 17/20 (forced), 0/120 objections; relabel hand check 59/60; foreign_budget 8/12, 12/12, 3/12→4/12, 3/12→12/12, +66.7 [41.7, 91.7] (9).
+- **Prior-audited, unchanged** : exact Qwen3-1.7B 29/30, 15/30, −46.7 [−63.3, −30.0], "14 correct answers"; 12/22 vs 0/22, 1/36 over 18 items, 58 pairs; d≥2 ≤2% (2/748, 7/749); 0/1041; single step 20/1120, 65/1109; re-imposed 36/1110, 206/1105; chains 25.7/15.5/69.6%; headline 81.7%/25.4% and leak-clean 86%/28%; MuSiQue 0.63 vs 0.93 (n=30); ~56% parse failures (8).
 
 Banned wordings: "every written step stays true" absent from the four targets except as a do-not-use entry, but **present in dashboard.py:356 and :511 (W1)**; "arithmetic is null", "MuSiQue at ceiling" and Qwen "at the floor" at a 25% cut appear only in do-not-use / correction lists. Routes: no text and exact numbers pooled in any checked claim. CI methods are stated where quoted except NARRATIVE:28 (temperature: item-cluster bootstrap, 15% parse failures dropped, unstated).
