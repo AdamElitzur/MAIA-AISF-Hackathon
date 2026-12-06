@@ -11,7 +11,7 @@ Every chart is drawn from a committed result file (paths are printed under each 
   results/loops/native/forced_pre_rows.jsonl               Inkling 1 vs 3 passes, forced pre-answer readout
 Read-only, standard library only. Run from any directory.
 """
-import argparse, csv, html, json, math, subprocess
+import argparse, csv, html, json, math, re, subprocess
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -639,6 +639,157 @@ def sec_cross_model():
 </section>"""
 
 
+# ---------------------------------------------------------------- 11 · every result (catalogue, generated)
+# Nothing here is hand-picked: it lists every experiment row in results/final/all_experiments.csv, every
+# tracked figure under results/, writeup/ and FIGURES/ (deduplicated by content), and every result folder
+# with no figure. Captions come from FIGURES/README.md, then all_experiments.csv, then the folder's README.
+FIG_EXT = (".png", ".svg")
+OWNER = [("replay", "Alan"), ("ablation", "Arjun"), ("corruption", "Adam"), ("data", "Adam"), ("loops", "Milly"),
+         ("injection", "Francesco"), ("compiled", "Francesco"), ("final", "Francesco"), ("presenter_pack", "Francesco")]
+
+
+def tracked():
+    try:
+        out = subprocess.run(["git", "ls-files", "-s"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        return {l.split("\t", 1)[1]: l.split()[1] for l in out.splitlines() if "\t" in l}
+    except Exception:
+        return {str(f.relative_to(ROOT)): str(f.stat().st_size) for d in ("results", "writeup", "FIGURES") for f in (ROOT / d).rglob("*") if f.is_file()}
+
+
+def folder_blurb(folder):
+    for name in ("RESULT.md", "README.md", "SUMMARY.md", "RESULTS.md", "REPORT.md"):
+        f = ROOT / folder / name
+        if f.is_file():
+            for line in f.read_text(errors="ignore").splitlines():
+                t = line.strip().lstrip("#").strip()
+                if len(t) > 25 and not t.startswith(("|", "```", "![", "<!--")):
+                    return t[:400], f"{folder}/{name}"
+    return "", ""
+
+
+def owner_of(path):
+    parts = path.split("/")
+    for key, who in OWNER:
+        if key in parts[:3]:
+            return who
+    return "Team"
+
+
+def sec_everything():
+    files = tracked()
+    rows = list(csv.DictReader(open(ROOT / "results/final/all_experiments.csv"))) if (ROOT / "results/final/all_experiments.csv").is_file() else []
+    # captions keyed by source path
+    cap = {}
+    readme = ROOT / "FIGURES/README.md"
+    if readme.is_file():
+        last = None
+        for line in readme.read_text(errors="ignore").splitlines():
+            if line.startswith("### "):
+                last = line[4:].strip()
+                cap["FIGURES/" + last] = ""
+            elif last and line.startswith("Source:"):
+                src = line.split("`")[1] if "`" in line else ""
+                cap[src] = cap.get("FIGURES/" + last, "")
+                last = None
+            elif last and line.strip() and not line.startswith("!["):
+                cap["FIGURES/" + last] = (cap["FIGURES/" + last] + " " + line.strip()).strip()
+    for r in rows:
+        for f in (r.get("figure") or "").replace(";", " ").split():
+            cap.setdefault(f.strip(), f"{r['experiment']}: {r['result']}"[:400])
+    # every figure, deduplicated by blob (FIGURES/ copies collapse onto their source)
+    figs, seen = {}, {}
+    for path in sorted(files, key=lambda p: (p.startswith("FIGURES/"), p)):
+        if not path.endswith(FIG_EXT) or not path.startswith(("results/", "writeup/", "FIGURES/")):
+            continue
+        blob = files[path]
+        if blob in seen:
+            continue
+        seen[blob] = path
+        folder = path.rsplit("/", 1)[0]
+        figs.setdefault(re.sub(r"/(analysis|figs?|plots?)$", "", folder), []).append(path)
+    # result folders with data but no figure
+    data_dirs = {p.rsplit("/", 1)[0] for p in files if p.startswith("results/") and p.endswith((".csv", ".jsonl", ".json", ".md"))}
+    fig_dirs = {p.rsplit("/", 1)[0] for p in files if p.endswith(FIG_EXT)}
+    bare = sorted(d for d in data_dirs if d not in fig_dirs and not any(f.startswith(d + "/") for f in fig_dirs)
+                  and not d.startswith(("results/presenter_pack", "results/compiled/summary_parts")))
+
+    def status_chip(st):
+        col = {"final": "var(--gold)", "partial": "#c98a00", "pilot": "#c98a00", "stale": "var(--foil)", "failed": "var(--foil)",
+               "excluded": "var(--foil)", "not run": "var(--ink2)", "null": "var(--accent)", "board-only": "var(--ink2)"}.get(st, "var(--ink2)")
+        return f'<span style="font-size:11px;font-weight:600;color:{col}">{E(st or "?")}</span>'
+
+    def img(path):
+        return f'<a href="{path}" target="_blank"><img src="{path}" alt="{E(path)}" loading="lazy" style="width:100%;border-radius:6px;background:#fff;border:1px solid var(--line)"></a>'
+
+    by_owner = defaultdict(list)
+    for r in rows:
+        who = r["owner"].split(" (")[0].replace("francesco-claude", "Francesco").replace("tab A", "Francesco").replace("tab B", "Francesco")
+        by_owner[who].append(r)
+    exp_html = ""
+    for who in sorted(by_owner, key=lambda w: (w in ("Francesco", "Lead/board"), w)):
+        trs = "".join(
+            f"<tr><td><code>{E(r['id'])}</code></td><td>{status_chip(r['status'])}</td><td><b>{E(r['experiment'])}</b><br><span class='small'>{E(r['route'])} · {E(r['cohort'])} · n: {E(r['n'])}</span></td>"
+            f"<td>{E(r['result'])}<br><span class='small'>CI: {E(r['ci'])} · control: {E(r['control'])}</span></td>"
+            f"<td><a href='{REPO_URL}/tree/main/{E(r['path'])}'><code>{E(r['path'])}</code></a></td></tr>" for r in by_owner[who])
+        exp_html += (f"<details><summary><b>{E(who)}</b> · {len(by_owner[who])} experiments</summary><div style='overflow-x:auto'>"
+                     f"<table class='cat'><tr><th>id</th><th>status</th><th>experiment</th><th>result</th><th>path</th></tr>{trs}</table></div></details>")
+
+    cat_paths = {t.rstrip("/") for r in rows for t in ((r.get("path") or "") + " " + (r.get("figure") or "")).replace(";", " ").split() if t.startswith(("results/", "writeup/"))}
+    in_cat = lambda d: any(c == d or c.startswith(d + "/") or (d.startswith(c + "/") and c.count("/") >= 2) for c in cat_paths)
+    gal = ""
+    for folder in sorted(figs, key=lambda f: (owner_of(f), f)):
+        paths = figs[folder]
+        blurb = folder_blurb(folder)[0]
+        cards = "".join(f"<figure style='margin:0'>{img(p)}<figcaption class='small'><code>{E(p.rsplit('/', 1)[1])}</code> {E(cap.get(p, ''))}</figcaption></figure>" for p in paths)
+        tag = "" if in_cat(folder) or folder.startswith(("FIGURES", "writeup")) else " · <span style='color:#c98a00;font-size:11px;font-weight:600'>not in catalogue</span>"
+        gal += (f"<details><summary><b>{E(owner_of(folder))}</b> · <code>{E(folder)}/</code> · {len(paths)} figure{'s' * (len(paths) > 1)}{tag}</summary>"
+                f"{f'<p class=note>{E(blurb)}</p>' if blurb else ''}<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px'>{cards}</div>"
+                f"{source(folder + '/')}</details>")
+
+    notes = sorted(p for p in files if p.startswith("collab/log/") and "finding" in p)
+    def note_title(p):
+        for line in (ROOT / p).read_text(errors="ignore").splitlines():
+            if line.startswith("#"):
+                return line.lstrip("# ").replace("finding:", "").strip()[:200]
+        return p
+    notes_html = "".join(f"<li><span class='small'>{E(p.split('/')[-1][9:13])}Z · {E(p.split('/')[-1].split('-finding')[0][16:])}</span> <a href='{REPO_URL}/blob/main/{p}'>{E(note_title(p))}</a></li>" for p in notes)
+    bare_html = "".join(f"<li><code>{E(d)}/</code> <span class='small'>({owner_of(d)})</span> {E(folder_blurb(d)[0])}</li>" for d in bare)
+    nfig = sum(len(v) for v in figs.values())
+    counts = defaultdict(int)
+    for r in rows:
+        counts[r["status"]] += 1
+    tally = " · ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: -kv[1]))
+    docs = [("results/final/SUMMARY.md", "Plain-English summary"), ("results/final/FINAL_RESULTS.md", "Final results"),
+            ("results/final/ALL_EXPERIMENTS.md", "Every experiment, one row each"), ("results/final/CORRECTIONS.md", "Corrections"),
+            ("results/SHARED_RESULTS.md", "Shared results and deck plan"), ("results/NARRATIVE.md", "Narrative"),
+            ("results/injection/writeup/REPORT.md", "Text-route report"), ("results/compiled/HUMAN_SUMMARY.md", "Human summary"),
+            ("FIGURES/README.md", "All figures with captions"), ("results/presenter_pack/INDEX.md", "Presenter index (figure status per slide)"),
+            ("results/presenter_pack/AUDIT.md", "22-agent audit of the shared page"), ("summary.md", "Human summary (repo root)"),
+            ("results/compiled/LEDGER.md", "Ledger"), ("results/injection/extensions/compile/LEDGER.md", "Extensions ledger (52 studies)"),
+            ("results/injection/extensions/RESEARCH.md", "Extensions research log"), ("results/injection/extensions/summary/SUMMARY.md", "Extensions summary"),
+            ("results/injection/extensions/synthesis/ANSWERS.md", "Extensions synthesis"), ("results/injection/extensions/narrative/01_narrative.md", "Extensions narrative"),
+            ("results/injection/extensions/narrative/00_late_results.md", "Late results"), ("results/injection/extensions/explain/EXPLAINERS.md", "Mechanism explainers"),
+            ("results/injection/leaderboard/LEADERBOARD.md", "CoT reliance leaderboard"), ("results/injection/tolddrop/FINDINGS.md", "Told-of-truncation (post-lock, exploratory)"),
+            ("writeup/PITCH.md", "Pitch"), ("writeup/PRESENTATION_CHECKPOINT.md", "Presentation checkpoint"), ("writeup/INKLING_PROMPT_SWAP_AUDIT.md", "Inkling prompt-swap audit"),
+            ("writeup/HUMANS.md", "Humans"), ("playground/README.md", "Interactive playground (1,183 published traces)"), ("dashboard/build.py", "Team progress leaderboard (python3 dashboard/build.py --serve 8000)")]
+    doc_html = "".join(f"<li><a href='{REPO_URL}/blob/main/{p}'><code>{E(p)}</code></a> {E(t)}</li>" for p, t in docs if p in files)
+    return f"""
+<section id="everything"><div class="kicker">11 · Every result</div>
+<h2>Every experiment and every figure in the repository</h2>
+<p class="lede">Generated from the repo, not hand-picked: <b>{len(rows)}</b> catalogued experiments ({E(tally)}), <b>{nfig}</b> distinct figures in <b>{len(figs)}</b> folders
+(copies in <code>FIGURES/</code> collapsed onto their source), and <b>{len(bare)}</b> result folders with tables but no figure. Status comes from the catalogue: only <i>final</i> rows back a claim; <i>stale</i>, <i>excluded</i> and <i>failed</i> are listed so nothing is hidden.
+Text route and exact route are never pooled.</p>
+<h3 class="sub">Where to read more</h3><ul class="small">{doc_html}</ul>
+<h3 class="sub">Experiments, by person</h3>{exp_html}
+<h3 class="sub">Figures, by folder</h3>{gal}
+<h3 class="sub">Result folders with no figure</h3><ul class="small">{bare_html or '<li>none</li>'}</ul>
+<h3 class="sub">Findings posted on the team board ({len(notes)})</h3><details><summary>Every <code>finding</code> note in <code>collab/log/</code>, oldest first: some numbers here were later corrected, so check <code>results/final/CORRECTIONS.md</code></summary><ul class="small">{notes_html}</ul></details>
+<h3 class="sub">Raw rows not in git</h3><p class="note">Summaries and figures above are committed; these raw traces are not, so those figures cannot be rebuilt from a fresh clone:
+Alan's Qwen3-1.7B captures (<code>.runs/qwen17-*</code>, private Modal volume <code>maia-hackathon-runs</code>); the text-route runs behind the leaderboard, hub and e4 scale (<code>.runs/adam_heldout*</code>, <code>hard*</code>, <code>shared_or*</code>, <code>e4_scale_*</code>, <code>closedbook</code>, MuSiQue); <code>.runs/transplant/</code>; the surge runs (<code>surge_*</code>); Adam's corruption runs (<code>adam_x_*</code>, <code>adam-or-pilot</code>); Milly's <code>.runs/loops/varloop-v2.json</code>.</p>
+{source('results/final/all_experiments.csv', 'python3 src/loops/dashboard.py --once')}
+</section>"""
+
+
 def sec_takeaways():
     return """
 <section id="takeaways"><div class="kicker">9 · What it supports</div>
@@ -722,7 +873,7 @@ li.gold{background:var(--goldbg);color:var(--gold);font-weight:600}li.foil{backg
 .card.yes{border-top:3px solid var(--gold)}.card.no{border-top:3px solid var(--foil)}
 .people{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.person{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
 .person span{display:block;color:var(--accent);font-size:12px;margin:2px 0 6px}.person p{color:var(--ink2);margin:0 0 8px}.person code{font-size:10.5px;word-break:break-all}
-.repro{margin-top:20px}pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:12.5px;overflow-x:auto}
+.repro{margin-top:20px}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-size:14px}table.cat{border-collapse:collapse;font-size:12.5px;margin:8px 0}table.cat{width:100%;table-layout:fixed}table.cat tr>*:nth-child(1){width:110px;word-break:break-all}table.cat tr>*:nth-child(2){width:62px}table.cat tr>*:nth-child(5){width:170px;word-break:break-all;font-size:11px}table.cat td,table.cat th{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}figcaption{margin-top:4px}pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:12.5px;overflow-x:auto}
 footer{color:var(--ink2);font-size:12px;text-align:center}
 @media (max-width:820px){.puzzle,.cards,.two{grid-template-columns:1fr}.tiles,.heads{grid-template-columns:repeat(2,1fr)}.people{grid-template-columns:1fr 1fr}section{padding:24px}}
 @media print{nav{display:none}section{break-inside:avoid;border:none}}
@@ -730,9 +881,9 @@ footer{color:var(--ink2);font-size:12px;text-align:center}
 
 
 def build():
-    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_cross_model(), sec_takeaways(), sec_team()]
+    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_cross_model(), sec_takeaways(), sec_team(), sec_everything()]
     navl = [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
-                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("crossmodel", "Cross-model pilot"), ("takeaways", "Claims"), ("team", "Team")]
+                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("crossmodel", "Cross-model pilot"), ("takeaways", "Claims"), ("team", "Team"), ("everything", "Every result")]
     # --- tab e4 sections (owner: francesco / tab e4, src/eval/dashboard_e4.py); page renders without them on any error ---
     try:
         import importlib.util as _u
@@ -773,10 +924,10 @@ And a looped model with more internal passes can finish reasoning it never wrote
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0].lstrip("/")
-        if path.startswith("results/") and path.endswith(".png"):
+        if path.startswith(("results/", "writeup/", "FIGURES/")) and path.endswith((".png", ".svg")):
             f = (ROOT / path).resolve()
-            if f.is_relative_to(ROOT / "results") and f.is_file():
-                self.send_response(200); self.send_header("Content-Type", "image/png"); self.end_headers()
+            if any(f.is_relative_to(ROOT / d) for d in ("results", "writeup", "FIGURES")) and f.is_file():
+                self.send_response(200); self.send_header("Content-Type", "image/svg+xml" if path.endswith(".svg") else "image/png"); self.end_headers()
                 self.wfile.write(f.read_bytes()); return
             self.send_error(404); return
         try:
@@ -800,7 +951,10 @@ if __name__ == "__main__":
     if a.once:
         out = ROOT / ".runs/presentation/index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(build().replace('src="results/', 'src="../../results/'))
+        page = build()
+        for d in ("results/", "writeup/", "FIGURES/"):
+            page = page.replace(f'src="{d}', f'src="../../{d}').replace(f'href="{d}', f'href="../../{d}')
+        out.write_text(page)
         print(f"wrote {out}")
     else:
         print(f"http://localhost:{a.port}")
