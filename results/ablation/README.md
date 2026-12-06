@@ -1,4 +1,4 @@
-﻿# CoT ablation reproduction
+# CoT ablation reproduction
 
 The first team comparison is full replay, 30% deletion, 30% underscore substitution on the same indices, and empty replay. The wider PLAN3 sweep also supports A1 random deletion, A2 dash substitution, A3 space substitution, A4 truncation, and A5 step or sentence reversal. Default evaluation uses a single constrained readout over labels A through D.
 
