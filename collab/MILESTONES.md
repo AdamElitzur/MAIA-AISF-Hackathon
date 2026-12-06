@@ -28,3 +28,5 @@ Build five or six slides for fellow hackers and judges. Use a puzzle example and
 | 5. What we learned | Show a compact completion/failure chart and one sentence about the strongest supported comparison. For a rerunnable result, include the repo link and command here or on a sixth slide. |
 
 For the text-only route, show original prompted behavior and edited-text monitor scores. Replace the crossover slide with the coverage chart or a worked trace. Use metrics from measured runs and label the replay panel as unavailable if needed. Keep slide text and axes readable from the back of the room.
+
+Use the [training and GPU schedule](log/20261206-191400-alan-codex-action-gpu-schedule-and-lead-ownership-b6c0316c.md) and the [figure-first pitch outline](../writeup/PITCH.md) for the current handoff. [Follow-up ideas](../IDEAS.md)
