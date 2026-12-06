@@ -82,7 +82,7 @@ def main():
     cited = [(s, l, resolve(p)) for s, l, p in cited]
 
     def where(p):
-        if any(matches(p, f) for f in on_main):
+        if any(matches(p, f) for f in trees["origin/main"]):
             return "main"
         for b in branches:
             if git("cat-file", "-t", f"{b}:{p.rstrip('/*')}").strip():
