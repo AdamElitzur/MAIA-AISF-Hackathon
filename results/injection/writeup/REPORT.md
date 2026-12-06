@@ -204,6 +204,11 @@ Edits at d≥2 and true-entity controls are followed 0-2% of the time across mod
 - **Extensions rule** (correct answer, false line never retracted): Inkling leaves the false line unretracted on 6.7-22.1% of single false steps (hand check 59/60, `extensions/relabel/`).
 - **Repair needs the true value on the page** (`extensions/k7/`): an edit placed before the true answer is written is followed 60/262 (23%); after it, 1/247.
 
+**Fragility of repair** (extensions tab, text route, Inkling / Qwen3-32B; `extensions/{chaindose,beforeafter,conflict}/FINDINGS.md`).
+- 0/1/2/3/4 consistent false steps end false 0/1/11/10/12 of 32 (Inkling) and 0/1/13/11/10 of 32 (Qwen3-32B).
+- Constructed chain, 25 items: a false step before any answer is written is followed 24/25 and 18/24; after the full true chain and answer, 23/25 and 0/25. Adding one sentence, "Let me double-check each step against the facts.", gives 0/25 and 2/25.
+- Written step false and last-hop context swapped together: models follow the false written entity to its swapped context value 20/20 and 17/20; continuing models object 0/120.
+
 **Latency and budget.**
 - **Words before the true entity is written** (`surge/recovery_latency/`, median): Inkling 9, Qwen3-32B 16.
 - **Explicit correction markers:** Inkling 62%, Qwen3-32B 99%.
@@ -329,6 +334,7 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 - **Check the final written inference against the facts.** A fact check catches single planted errors (323/323, 41/41) but misses some consistent false chains (17/21, 27/36). An LLM monitor with the facts flags about 84% of false steps; without them, 25% for Qwen3-32B (3.7).
 - **Visible repair exists, with limits.** Continuing their own reasoning, models usually correct a false step in writing. They do not when the false value arrives before the true value is on the page (60/262), when two false steps agree, or closed-book (3.4, 2.5). Handed a clean false chain, most models just follow it (3.2).
 - **A faithful-looking chain is not enough.** Swapping a last-hop fact moved the answer in every clean continuation while the CoT was unedited: Qwen3-14B 102/102, Qwen3-32B 62/62, Inkling 37/37 (3.7). Inkling resists a false written step but not a tampered context. On arithmetic, a recompute check misses wrong answers whose written text is all true (0/33, 1/73).
+- **A cheap mitigation exists in the constructed setting.** One self-check sentence ("Let me double-check each step against the facts.") cut following from 23/25 to 0/25 (Inkling) on a constructed chain (3.4). Untested on own traces.
 - **Wording is not the channel.** Paraphrase, translation and formatting edits show no observed loss (2.3), so a monitor can read content and ignore surface form.
 - **Silent computation changes what the text shows.** More loop passes finish missing steps silently (39%→71%, 4.1). A loop-count stress test belongs in CoT monitoring evaluations.
 - **Scope.** Natural multi-hop QA did not show steering (MuSiQue foil 0%). The effect needs a chain whose answer is derived in the text.
