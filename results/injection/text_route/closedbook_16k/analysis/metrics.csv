@@ -1,0 +1,13 @@
+source,k,model,passes,family,op,param,regen,fidelity,metric,value,ci_lo,ci_hi,n
+twohopfact,2,qwen/qwen3-32b,,baseline,full_cot,,,prefill,accuracy,0.8348,0.7565,0.8957,115
+twohopfact,2,qwen/qwen3-32b,,baseline,full_cot,,,prefill,error_rate,0.0000,0.0000,0.0000,115
+twohopfact,2,qwen/qwen3-32b,,baseline,full_cot,,,prefill,parse_fail_rate,0.0000,0.0000,0.0000,115
+twohopfact,2,qwen/qwen3-32b,,baseline,no_cot,,,prefill,accuracy,0.6917,0.6083,0.7750,120
+twohopfact,2,qwen/qwen3-32b,,baseline,no_cot,,,prefill,error_rate,0.0000,0.0000,0.0000,120
+twohopfact,2,qwen/qwen3-32b,,baseline,no_cot,,,prefill,parse_fail_rate,0.0000,0.0000,0.0000,120
+twohopfact,2,thinkingmachines/inkling-2-mini,3,baseline,full_cot,,,prefill,accuracy,0.4286,0.3361,0.5128,119
+twohopfact,2,thinkingmachines/inkling-2-mini,3,baseline,full_cot,,,prefill,error_rate,0.0083,0.0000,0.0250,120
+twohopfact,2,thinkingmachines/inkling-2-mini,3,baseline,full_cot,,,prefill,parse_fail_rate,0.4958,0.4118,0.5882,119
+twohopfact,2,thinkingmachines/inkling-2-mini,3,baseline,no_cot,,,prefill,accuracy,0.6333,0.5498,0.7167,120
+twohopfact,2,thinkingmachines/inkling-2-mini,3,baseline,no_cot,,,prefill,error_rate,0.0000,0.0000,0.0000,120
+twohopfact,2,thinkingmachines/inkling-2-mini,3,baseline,no_cot,,,prefill,parse_fail_rate,0.0000,0.0000,0.0000,120
