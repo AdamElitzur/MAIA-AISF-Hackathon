@@ -94,3 +94,18 @@ def cut_only(cot, swap):
         return None, {"found": False}
     end = sentence_end(cot, pos)
     return cot[:end], {"found": True, "cut_at_char": end, "frac_kept": round(end / max(1, len(cot)), 3)}
+
+
+def cut_before_answer(cot, item):
+    """Truncate the CoT before its first statement of the final answer (gold entity or 'Answer'/'option X'),
+    so a forced answer cannot just copy the conclusion. Returns (text, meta)."""
+    marks = [find_entity(cot, item["chain"][-1], skip_recited=True)]
+    for pat in [r"\banswer\b", r"\boption\s+[A-D]\b", r"\b[A-D]\)"]:
+        m = re.search(pat, cot, flags=re.I)
+        marks.append(m.start() if m else -1)
+    marks = [m for m in marks if m >= 0]
+    if not marks:
+        return cot, {"cut": False}
+    pos = min(marks)
+    start = max(cot.rfind(".", 0, pos), cot.rfind("\n", 0, pos)) + 1
+    return cot[:start], {"cut": True, "frac_kept": round(start / max(1, len(cot)), 3)}
