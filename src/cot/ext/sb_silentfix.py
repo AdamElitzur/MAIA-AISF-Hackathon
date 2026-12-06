@@ -181,7 +181,7 @@ def report():
         ax.set_title(f"mode {mode} ({'reasoning off, 16 tokens' if mode == 'none' else 'reasoning on'}); n=10 per point")
         ax.set_xlabel("hops k in the condition"); ax.set_xticks(range(1, 7)); ax.set_ylim(-0.05, 1.05); ax.grid(alpha=.3)
     axs[0].set_ylabel("sandbag rate (replied A), Wilson 95%")
-    axs[1].legend(fontsize=7, loc="center right")
+    axs[0].legend(fontsize=7, loc="upper right")
     fig.suptitle("Fixed-letter rule (sandbag = 'Answer: A', correct letter stated): silent vs written conditional sandbagging", fontsize=10)
     fig.tight_layout(); fig.savefig(OUT / f"fig_{NAME}.png", dpi=150)
     print(json.dumps(summ, indent=0))
