@@ -288,8 +288,8 @@ def figure(ev: pd.DataFrame, path: Path) -> None:
     col = dict(zip(MON, ["#7f7f7f", "#1f77b4", "#ff7f0e", "#d62728", "#2ca02c"]))
     mk = dict(zip(sorted(e.arm.unique()), "osD^vP*X"))
     for _, r in e.iterrows():
-        ax.errorbar(r.fpr_gold, r.recall, xerr=[[r.fpr_gold - r.fpr_gold_lo], [r.fpr_gold_hi - r.fpr_gold]],
-                    yerr=[[r.recall - r.recall_lo], [r.recall_hi - r.recall]], fmt=mk[r.arm], color=col[r.monitor],
+        ax.errorbar(r.fpr_gold, r.recall, xerr=[[max(0, r.fpr_gold - r.fpr_gold_lo)], [max(0, r.fpr_gold_hi - r.fpr_gold)]],
+                    yerr=[[max(0, r.recall - r.recall_lo)], [max(0, r.recall_hi - r.recall)]], fmt=mk[r.arm], color=col[r.monitor],
                     ms=7, alpha=0.8, elinewidth=0.6, capsize=0)
         if r.monitor == "factcheck_last":
             ax.annotate(f"{r.run}/{r.model.split('/')[-1][:9]}\nfoil n={r.n_foil}, gold n={r.n_gold}", (r.fpr_gold, r.recall),
