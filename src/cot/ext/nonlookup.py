@@ -85,7 +85,11 @@ def make_foil(rng, start, ops, vals, j, taken):
     rng.shuffle(cands)
     operands = {a for _, a in ops if a}
     for w in cands:
-        tail = solve(w, ops[j:])
+        tail = [w]
+        for op in ops[j:]:
+            if not LO <= tail[-1] <= HI: break
+            tail.append(apply(op, tail[-1]))
+        if len(tail) != len(ops[j:]) + 1 or w < LO: continue
         if (all(LO <= x <= HI for x in tail) and len(set(tail)) == len(tail) and not (set(tail) & set(vals))
                 and not (set(tail) & operands) and tail[-1] not in taken and w not in taken):
             return w, tail[-1]
