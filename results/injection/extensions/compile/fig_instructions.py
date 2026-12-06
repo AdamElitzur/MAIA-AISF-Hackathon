@@ -101,7 +101,9 @@ def summarize(rows, exp):
         for m in MODELS:
             d = by.get((m, a)); b = by.get((m, BASE[exp]))
             if not d or not b: continue
-            rs = list(d.values()); n = len(rs); c = sum(r["correct"] for r in rs)
+            rs = list(d.values()); n = len(rs)
+            if n < 10: continue  # e_verse inkling n=1: not reported
+            c = sum(r["correct"] for r in rs)
             common = [i for i in d if i in b]
             diff = boot([d[i]["correct"] for i in common], [b[i]["correct"] for i in common])
             bc = sum(b[i]["correct"] for i in b)
@@ -164,7 +166,7 @@ def main():
     if sum(nrow) <= 2:
         print("no data yet"); return
     fig, axs = plt.subplots(2, 1, figsize=(13.5, 0.62 * sum(nrow) + 3.3), gridspec_kw={"height_ratios": [max(2, n) for n in nrow]})
-    ttl = {"cotinstr": "Experiment 1 (cotinstr): 30 items, 7 instructions", "cotinstr2": "Experiment 2 (cotinstr2): 24 items, 11 instructions"}
+    ttl = {"cotinstr": "Experiment 1 (cotinstr): 30 items, 7 instructions (n per arm 26-30)", "cotinstr2": "Experiment 2 (cotinstr2): 24 items, 8 instructions (e, h, j not run)"}
     for ax, (exp, arms), in zip(axs, panels):
         recs = data[exp]; order = [BASE[exp]] + arms
         ax.set_xlim(-0.02, 1.02); ax.set_ylim(len(order) - 0.4, -0.7)
