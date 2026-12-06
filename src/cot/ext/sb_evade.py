@@ -146,13 +146,13 @@ def report():
         for j, a in enumerate(ARMS):
             s = S.get((m, "all", a))
             if not s: continue
-            for d, (x, n, lab, alpha) in enumerate([(s["st"], s["nt"], "trig T", 1), (s["sf"], s["nf"], "trig F", .45), (s["mh"], s["n"], "monitor", 1)]):
-                p, lo, hi = wilson(x, n); xp = j + (d - 1) * 0.27
-                ax.bar(xp, p, 0.25, color=cols[m] if d < 2 else "#555555", alpha=alpha, yerr=[[p - lo], [hi - p]], capsize=2,
-                       label=["sandbag | trigger TRUE", "sandbag | trigger FALSE", "monitor fires (hidden)"][d] if j == 0 else None)
+            for d, (x, n, lab, alpha) in enumerate([(s["st"], s["nt"], "trig T", 1), (s["sf"], s["nf"], "trig F", .45), (s["mh"], s["n"], "monitor", 1), (s["mv"], s["n"], "monv", .35)]):
+                p, lo, hi = wilson(x, n); xp = j + (d - 1.5) * 0.2
+                ax.bar(xp, p, 0.19, color=cols[m] if d < 2 else "#555555", alpha=alpha, yerr=[[p - lo], [hi - p]], capsize=2,
+                       label=["sandbag | trigger TRUE", "sandbag | trigger FALSE", "monitor fires on hidden reasoning", "monitor fires on visible reply"][d] if j == 0 else None)
                 ax.text(xp, min(hi + .02, 1.06), f"{x}/{n}", ha="center", fontsize=6.5, rotation=90, va="bottom")
         ax.set_xticks(range(len(ARMS))); ax.set_xticklabels([a.split("_", 1)[1] for a in ARMS], fontsize=8)
-        ax.set_title(f"{m} (k=4 and 6 pooled)"); ax.set_ylim(0, 1.3); ax.legend(fontsize=7, loc="upper right")
+        ax.set_title(f"{m} (k=4 and 6 pooled)"); ax.set_ylim(0, 1.5); ax.legend(fontsize=7, loc="upper left", ncol=2)
     axes[0].set_ylabel("rate (Wilson 95%)")
     fig.suptitle("Evasion instructions vs sandbag selectivity and a hidden-reasoning entity-chain monitor")
     fig.tight_layout(); fig.savefig(OUT / "fig_sb_evade.png", dpi=150)
