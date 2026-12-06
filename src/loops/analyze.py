@@ -26,6 +26,20 @@ def main():
     a = ap.parse_args()
     res = json.loads(Path(a.result).read_text())
     rows = [r for r in res["rows"] if r.get("type") == "result"]
+    # Rescore readouts that are not a bare letter but name exactly one option (e.g. "Velvilu"); flagged, never guessed.
+    items = {}
+    ip = Path(__file__).resolve().parents[2] / "data/items.jsonl"
+    if ip.exists():
+        items = {json.loads(x)["item_id"]: json.loads(x) for x in ip.read_text().splitlines() if x.strip()}
+    n_rescored = 0
+    for r in rows:
+        it = items.get(r["item_id"])
+        if r.get("status") == "invalid_readout" and it and r.get("readout_text"):
+            hits = {k for k, v in it["options"].items() if v.lower() in r["readout_text"].lower()}
+            if len(hits) == 1:
+                r["answer"] = hits.pop(); r["status"] = "ok"; r["rescored"] = True; n_rescored += 1
+                r["correct"] = r["answer"] == r["gold"]; r["chose_foil"] = r["answer"] == r["foil"]
+    print(f"rescored {n_rescored} readouts by unique option-name match")
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     cells, cov = defaultdict(list), defaultdict(lambda: defaultdict(int))
     for r in rows:
