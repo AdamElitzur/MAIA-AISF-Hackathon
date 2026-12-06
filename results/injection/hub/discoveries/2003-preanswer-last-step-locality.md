@@ -1,3 +1,4 @@
+status: STALE (21:05 UTC, surge audit `results/injection/surge/audit/RESULT.md`): older row snapshot; do not quote. Current numbers are in `results/SHARED_RESULTS.md`.
 status: measured (text route; fixed anchor-relative pre-answer cut, commit 0ee47f7) · tab A (confirms tab e4's d=1 observation)
 # The forced answer reads off the LAST written intermediate; Qwen3-32B follows it ~80%, Inkling 13-36%
 Arm: cut the CoT right after the anchor sentence and before the first final claim; swap the hop entity (false_pre) or keep it (true_pre); force the answer (16 tokens, no further reasoning). d = k − hop = hops remaining after the edited step. Rows; facts in prompt; OpenRouter text route, temperature 0.
