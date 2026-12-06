@@ -38,9 +38,19 @@ def run(items, loop_order, run_id, engine_timeout=1100):
     res = work / 'results.jsonl'; res.unlink(missing_ok=True)
     keep = Path('/model/runs') / run_id; keep.mkdir(parents=True, exist_ok=True)
     statuses, prev = {}, None
+    py = None
+    for cand in ('/usr/bin/python3', '/usr/local/bin/python3', '/opt/venv/bin/python', '/opt/conda/bin/python', 'python3', sys.executable):
+        try:
+            if subprocess.run([cand, '-c', 'import vllm'], capture_output=True, timeout=120).returncode == 0:
+                py = cand; break
+        except Exception:
+            pass
+    print('INTERPRETER', py, flush=True)
+    if py is None:
+        return {'run_id': run_id, 'statuses': {'error': 'no interpreter with vllm'}, 'rows': []}
     for loops in loop_order:
         traces = work / f'traces_p{loops}.json'
-        cmd = [sys.executable, str(work / 'runner.py'), str(loops), str(work / 'items.json'), str(res), str(traces)]
+        cmd = [py, str(work / 'runner.py'), str(loops), str(work / 'items.json'), str(res), str(traces)]
         if prev is not None:
             cmd.append(str(work / f'traces_p{prev}.json'))
         t0 = time.monotonic()
