@@ -179,6 +179,11 @@ def boot(pairs, B=5000, seed=0):
 
 
 def analyze(args):
+    import gzip as _gz  # clean clone: rebuild .runs from the committed gzipped rows
+    if not RUN.exists():
+        RUN.mkdir(parents=True)
+        for p in OUT.glob("*.jsonl.gz"):
+            (RUN / p.name[:-3]).write_bytes(_gz.open(p).read())
     OUT.mkdir(parents=True, exist_ok=True)
     traces, rows = read("traces.jsonl"), read("rows.jsonl")
     for name in ("traces.jsonl", "rows.jsonl"):
