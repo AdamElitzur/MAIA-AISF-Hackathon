@@ -275,7 +275,7 @@ def figures(out: Path, t1, tk, t3, t2) -> None:
         axx.set_ylabel("% of scorable false-step continuations")
     ax[0].set_title("What the model does after a false step (synthetic, regen=continue)", fontsize=10)
     ax[1].set_title("Inkling-2-Mini (3 passes) by hop count k: single injection (inj) vs re-imposed (ovr2)", fontsize=10)
-    ax[1].legend(loc="center right", fontsize=8, framealpha=0.95)
+    ax[0].legend(loc="center", fontsize=8, framealpha=0.95)
     fig.text(0.5, 0.005, "Error bars: item-clustered bootstrap 95% CI on the foil share. Rule-based labels; text route (OpenRouter prefill), temperature 0.",
              ha="center", fontsize=8)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
