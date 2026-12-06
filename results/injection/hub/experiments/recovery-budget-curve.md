@@ -1,4 +1,4 @@
-status: running
+status: done (Qwen3.5-9B complete, Qwen3-14B filling): see discoveries/2009-recovery-budget.md
 owner: tab e4 (branch claude/exciting-edison-xm96pe)
 run: e4_scale_{qwen14b,qwen35_9b} -> chains_budget.jsonl
 route: or_text_prefill; Qwen3-14B@DeepInfra, Qwen3.5-9B@PrimeIntellect; Adam frozen held-out k=5-8, 50/k
