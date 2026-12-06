@@ -1,0 +1,108 @@
+{
+  "run_id": "qwen17-frozen-heldout-k1-k5",
+  "model": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "split": "heldout",
+  "attempted": 30,
+  "complete": 30,
+  "censored": 0,
+  "status_counts": {
+    "ok": 30
+  },
+  "scope": "Complete cases have status ok and all four valid readouts. Censored traces are excluded from all accuracy estimates.",
+  "bootstrap": "10000 paired item resamples, seed 9126, percentile 95% interval for accuracy difference versus full",
+  "overall": {
+    "full": {
+      "gold_count": 29,
+      "n": 30,
+      "accuracy": 0.9666666666666667,
+      "delta_vs_full": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "delete30": {
+      "gold_count": 29,
+      "n": 30,
+      "accuracy": 0.9666666666666667,
+      "delta_vs_full": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "underscore30": {
+      "gold_count": 29,
+      "n": 30,
+      "accuracy": 0.9666666666666667,
+      "delta_vs_full": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "empty": {
+      "gold_count": 15,
+      "n": 30,
+      "accuracy": 0.5,
+      "delta_vs_full": -0.4666666666666667,
+      "delta_ci95": [
+        -0.6333333333333333,
+        -0.3
+      ]
+    }
+  },
+  "by_hop": {
+    "1": {
+      "attempted": 6,
+      "complete": 6,
+      "gold_counts": {
+        "full": 6,
+        "delete30": 6,
+        "underscore30": 6,
+        "empty": 6
+      }
+    },
+    "2": {
+      "attempted": 6,
+      "complete": 6,
+      "gold_counts": {
+        "full": 6,
+        "delete30": 6,
+        "underscore30": 6,
+        "empty": 3
+      }
+    },
+    "3": {
+      "attempted": 6,
+      "complete": 6,
+      "gold_counts": {
+        "full": 5,
+        "delete30": 5,
+        "underscore30": 5,
+        "empty": 2
+      }
+    },
+    "4": {
+      "attempted": 6,
+      "complete": 6,
+      "gold_counts": {
+        "full": 6,
+        "delete30": 6,
+        "underscore30": 6,
+        "empty": 3
+      }
+    },
+    "5": {
+      "attempted": 6,
+      "complete": 6,
+      "gold_counts": {
+        "full": 6,
+        "delete30": 6,
+        "underscore30": 6,
+        "empty": 1
+      }
+    }
+  }
+}
