@@ -1,0 +1,3 @@
+model,n,gold,foil,other,unparsed,recompute_flag,recompute_and_gold,readout_forced
+inkling,17,16,1,0,0,16,16,0
+qwen32b,12,11,1,0,0,11,11,0
