@@ -6,9 +6,9 @@ Correct a number there, not here, via a `finding: to shared-results — …` boa
 
 **Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.
 
-Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `98cbbdb`).
+Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `00e6d7a`).
 
-**Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead).
+**Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead); see also [`FINAL_RESULTS.md`](../final/FINAL_RESULTS.md), [`CORRECTIONS.md`](../final/CORRECTIONS.md) and [`catalog/`](../final/catalog/).
 
 ## Deck plan v2: slide figures
 
@@ -158,4 +158,4 @@ These have **no stated n or route**. Do not put one on a slide until its owner a
 - `results/ablation/qwen17-frozen-pilot/`: 1 figure (paired)
 - `results/replay/qwen17-frozen-heldout-k1-k5/`: 1 figure (accuracy_by_hop)
 
-Covered by a cited folder but not cited by file: 124 figures (per-arm breakdowns).
+Covered by a cited folder but not cited by file: 125 figures (per-arm breakdowns).
