@@ -16,7 +16,7 @@ How much does answer quality depend on the written chain of thought, and when ca
 ## Work still gated
 
 - **Inkling loops:** the 1/3-pass full and continuation controls are complete; 3-pass full CoT is 120/120 vs 118/120 at 1 pass. The 3-pass partial-trace forced readout is available (n=80); continue with care about the one-pass distribution shift. The 1/3/5-pass square has 4,800 valid rows across 60 cells. At three passes, random 25% word deletion scores 52/80 and 25% tail truncation scores 38/80 (paired difference 17.5 points, 95% item bootstrap 6.25 to 28.75).
-- **Exact continuation:** Francesco’s runner fixes closure stopping, identity gating and unscored capped rows. The old pilot failed identity and is excluded. Alan started the corrected four-pair identity and closure smoke after Milly’s release.
+- **Exact continuation:** Francesco’s runner fixes closure stopping, identity gating and unscored capped rows. The old pilot failed identity and is excluded. The corrected rerun also failed the gate: 0/4 true arms reproduced the source, five of eight arms lacked a natural close, and zero pairs were valid. The GPU is released.
 - **Leaderboard:** the 80-item text-prefill tables now have common-cohort joins, but their index is heuristic and providers differ. Present component-specific rates, not a model ranking.
 
 ## Team and synchronization
