@@ -1,6 +1,6 @@
 # Every figure
 
-321 figures on main (linked in place) + 231 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
+322 figures on main (linked in place) + 230 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
 
 ## results/ablation (5)
 - [results/ablation/cross-task-robustness/figure.png](../results/ablation/cross-task-robustness/figure.png)
@@ -18,7 +18,8 @@
 - [results/compiled/figs/fig06_scope.png](../results/compiled/figs/fig06_scope.png)
 - [results/compiled/figs/fig07_writer_reader.png](../results/compiled/figs/fig07_writer_reader.png)
 
-## results/corruption (3)
+## results/corruption (4)
+- [results/corruption/cross_writer/fig_cross_writer.png](../results/corruption/cross_writer/fig_cross_writer.png)
 - [results/corruption/playground/playground_false_step.png](../results/corruption/playground/playground_false_step.png)
 - [results/corruption/qwen17-exact-position/position.png](../results/corruption/qwen17-exact-position/position.png)
 - [results/corruption/repeated/repeated.png](../results/corruption/repeated/repeated.png)
@@ -367,7 +368,7 @@
 - [writeup/pixel_deck/png/takeaway.png](../writeup/pixel_deck/png/takeaway.png)
 - [writeup/pixel_deck/png/thanks.png](../writeup/pixel_deck/png/thanks.png)
 
-## branch-only (231)
+## branch-only (230)
 - [origin/milly/loops:FIGURES/05_milly_loops/02_fig_steps_removed.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__02_fig_steps_removed.png)
 - [origin/milly/loops:FIGURES/05_milly_loops/03_fig_loops.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__03_fig_loops.png)
 - [origin/milly/loops:FIGURES/05_milly_loops/05_fig_leaderboard.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__05_fig_leaderboard.png)
@@ -422,7 +423,6 @@
 - [origin/milly/loops:FIGURES/09_extensions/61_twohop__fig_twohop.png](10_branch_only/milly_loops/FIGURES__09_extensions__61_twohop__fig_twohop.png)
 - [origin/milly/loops:FIGURES/09_extensions/62_visible__fig_visible.png](10_branch_only/milly_loops/FIGURES__09_extensions__62_visible__fig_visible.png)
 - [origin/milly/loops:FIGURES/09_extensions/63_whichname__fig_whichname.png](10_branch_only/milly_loops/FIGURES__09_extensions__63_whichname__fig_whichname.png)
-- [origin/adam/data:results/corruption/cross_writer/fig_cross_writer.png](10_branch_only/adam_data/results__corruption__cross_writer__fig_cross_writer.png)
 - [origin/arjun/ablation:FIGURES/09_extensions/20_cotinstr__fig_cotinstr.png](10_branch_only/arjun_ablation/FIGURES__09_extensions__20_cotinstr__fig_cotinstr.png)
 - [origin/arjun/ablation:FIGURES/09_extensions/21_cotinstr2__fig_cotinstr2.png](10_branch_only/arjun_ablation/FIGURES__09_extensions__21_cotinstr2__fig_cotinstr2.png)
 - [origin/arjun/ablation:FIGURES/09_extensions/22_crossrepair__fig_crossrepair.png](10_branch_only/arjun_ablation/FIGURES__09_extensions__22_crossrepair__fig_crossrepair.png)
