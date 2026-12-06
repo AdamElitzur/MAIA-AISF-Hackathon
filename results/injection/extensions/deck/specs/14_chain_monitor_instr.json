@@ -45,7 +45,7 @@
    {
     "label": "Inkling words per hop",
     "value": "27.2",
-    "note": "95% CI 23.6 to 31.2; 85 -> 308 words, k=1 to 8",
+    "note": "CI 23.6 to 31.2; 85 -> 308 words",
     "tone": "dark"
    },
    {
@@ -250,7 +250,7 @@
     "tone": "red"
    },
    {
-    "label": "Chain start, full list, no reasoning",
+    "label": "Chain start, full list, no CoT",
     "value": "29/30",
     "note": "both models; trend not significant",
     "tone": "dark"
@@ -818,7 +818,7 @@
   "image": "results/injection/extensions/cotinstr/fig_cotinstr.png",
   "stats": [
    {
-    "label": "Qwen3-32B, reasoning must be empty",
+    "label": "Qwen3-32B, empty reasoning",
     "value": "6/30",
     "note": "from 30/30; diff -0.8, CI -0.93 to -0.63",
     "tone": "red"
@@ -904,7 +904,7 @@
    {
     "label": "Completed arms at 24/24",
     "value": "7 of 8",
-    "note": "Inkling; the miss was 23/24, a truncated reply",
+    "note": "Inkling; one miss, truncated reply",
     "tone": "dark"
    },
    {
