@@ -1,5 +1,5 @@
 ---
-title: Prove exact replay on one real trace
+title: Prove same-index edits and common-flag replay
 status: open
 lane: actor
 owner: -
@@ -10,4 +10,4 @@ result: -
 
 ## Done when
 
-- Run the GPU smoke, capture reasoning IDs, verify four label tokens and compare original with fresh full replay. Log failure and ETA for the fallback decision.
+- Smoke-test four candidate IDs and full replay. Verify matched edit indices, underscore length and shared-prompt empty logits. Publish a command and ETA.

@@ -1,5 +1,5 @@
 ---
-title: Prepare the figure-first pitch plan
+title: Prepare the figure-first sandbagging pitch
 status: open
 lane: presentation
 owner: -
@@ -10,4 +10,4 @@ result: -
 
 ## Done when
 
-- Confirm deliverables and slot length with the Lead. Sketch the example, intervention and results visuals. Reserve the 5:00–5:30 deck build.
+- Confirm the speaking slot and deliverables. Sketch the flag rule, matched edits and common-flag charts. Reserve the 5:00–5:30 deck block.

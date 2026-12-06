@@ -1,5 +1,5 @@
 ---
-title: Exercise blind audit and the text-only route
+title: Exercise independent audit and the flag-task fallback
 status: open
 lane: monitor
 owner: -
@@ -10,4 +10,4 @@ result: -
 
 ## Done when
 
-- Validate a pinned monitor request, publish the sanitized adapter interface, and check one visible-work actor pair for fallback.
+- Verify sanitized inputs and the pinned provider. Run one prompted visible-text pair with same-word-index edits and record parse and request failures.

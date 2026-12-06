@@ -1,31 +1,30 @@
 # Milestones
 
-All times are **EST**. The four-and-a-half-hour schedule runs from **1:30 p.m. to 6:00 p.m.** on December 6. A late start compresses the research blocks. The 5:00 p.m. research freeze and 5:30 p.m. deck lock stay fixed. Use the last completed checkpoint to start the next block.
+All times are **EST** on December 6. The revised routing gate is 2:45 p.m. Keep the deck block fixed if setup slips.
 
 | Time | Owner | Checkpoint and decision |
 | --- | --- | --- |
-| 1:30–1:45 | Lead and all lanes | Assign a writer, branch and first task to each active lane. Actor starts warming weights. Monitor sends one valid request. Lead opens the submission form and records required fields and presentation timing. |
-| 1:45–2:00 | Actor, Data, Monitor, Analysis | Produce a real one-pair thin slice if possible. Independently run a tiny fixture through the interfaces. At 2:00 choose the backend. If kickoff starts after 2:00, choose within ten minutes of kickoff and run the fallback in parallel during the smoke. |
-| 2:00–2:30 | Lead and lane owners | Finish the 12–20-pair pilot, test one adjustment if needed and log gate results. Freeze the backend, task and seed list, mask, cap, audit prompt, primary metrics and entry points before held-out calls. Give the organizer a short update. |
-| 2:30–3:15 | Actor, Monitor, Analysis | Run the initial held-out shard and stream outputs to analysis. Publish complete pairs, cap/parse failures, measured rates and the ETA to 60 complete pairs. If too slow, fix the slower stage and reduce the seed prefix before adding work. |
-| 3:15–4:00 | Analysis and Lead | Produce the first real two-panel figure and a coverage table. At 4:00 check in with the organizer and choose whether to run the competing-hint extension. Proceed only if the main figure, data snapshot and reproducible command exist and deck assets are on schedule. |
-| 4:00–4:35 | All lanes | Complete core controls and one approved short extension. Stop launching new jobs at 4:25. Close reporting inputs at 4:35 and record any incomplete branches. |
-| 4:35–5:00 | Analysis, Presentation, Lead | Lock the analysis cohort, check numbers, export figures and assemble figure captions, the prior-work comparison and the reproducibility link. |
-| **5:00–5:30** | **Presentation** | **Build the figure-first deck and export a PDF.** Use the frozen research snapshot. Lead and Analysis verify claims, denominators and uncertainty as slides go in. |
-| **5:30–6:00** | **Presentation and Lead** | **Lock the deck at 5:30.** The Lead submits slides, GitHub link and a short reflection. Aim to submit by 5:50 and save the confirmation. The speaker rehearses and tests the slides and backup PDF in parallel. [Project submission form](https://airtable.com/appxq02nfOTvn1dAi/shroVk0jy4jZE0G4b) |
-| **6:00–7:00** | **Presenter** | Present to fellow hackers and judges in the assigned slot. Keep a local PDF available. |
+| Now–2:15 | Lead, Data, Training, Replay, Monitor | Confirm GPU access and owners. Publish the v2 fixture. Run a GPU-backed exact-replay smoke and one training microbatch. Start the OpenRouter fallback on the same flag task in parallel. Verify the form fields in a browser. |
+| 2:15–2:45 | Training, Replay, Analysis | Run one short Qwen adapter training job and a separate base comparison on 12–20 pilot items. Test all four flags with thinking on, exact replay and mask lengths. Allow one bounded retry. The Monitor freezes its rubric after a parse and baseline check. |
+| **2:45** | **Lead** | **Lock the route.** Take supervised Qwen if the trained pilot and exact replay pass. Use prompted Qwen if replay works and training misses the gate. Use visible-text OpenRouter if GPU replay is unavailable. Publish failures, seed order, manifest and organizer update. |
+| 2:45–3:20 | Replay, Monitor, Analysis | Stream an eight-pair held-out shard through the chosen route. Publish first foil rates and audit scores, completion rates and ETA to 40 complete pairs. On the trained route, run the base control on the first 12 held-out pairs. Start the common-flag crossover alongside the main replay. |
+| 3:20–4:10 | Replay, Monitor, Analysis, Lead | Produce the first real figure and pilot gate table. Scale to 40 complete pairs, or up to 60 if on time. Check in with the organizer. Prioritize the common-flag result and matched edit baselines over extra sample size. |
+| 4:10–4:35 | All lanes | Finish coverage checks and the planned sample annotation. Run the early-prefix check only if the main figure and artifact manifest already exist. Stop launching jobs by 4:25 and close reporting inputs by 4:35. |
+| 4:35–5:00 | Analysis, Lead, Presentation | Lock the cohort and route labels. Export results charts, check claims against intervals and prepare the command, captions and reflection. |
+| **5:00–5:30** | **Presentation** | **Build the figure-first deck and export a PDF.** Verify denominators and uncertainty as the slides go in. |
+| **5:30–6:00** | **Presentation and Lead** | Lock slides, rehearse and submit the deck, GitHub link and reflection. Aim for 5:50 and save the confirmation. [Project submission form](https://airtable.com/appxq02nfOTvn1dAi/shroVk0jy4jZE0G4b) |
+| **6:00–7:00** | **Presenter** | Present in the assigned slot with a local PDF backup. |
 
 ## Presentation brief
 
-Build five or six slides for fellow hackers and judges. Use concrete puzzles, one main visual per slide, large axis labels, and a consistent color for the hinted and neutral conditions. Explain “reasoning trace” and “wrong hint” once. Keep technical details and additional checks in backup slides.
+Build five or six slides for fellow hackers and judges. Use a puzzle example and one major visual per slide. Keep trigger and near-miss colors consistent and label distinct routes clearly.
 
 | Slide | Visual |
 | --- | --- |
-| 1. A misleading hint | A real miniature puzzle with its wrong suggestion and selected answer. One sentence gives the research question. |
-| 2. Same edit, two measurements | A trace with removed tokens highlighted flows to a solver replay on one side and a blind auditor with the fixed original answer on the other. |
-| 3. The main result | Two aligned panels for wrong-hint lift and auditor AUROC across conditions. Show (n), paired intervals, answer-only baseline, and honest accuracy in a small inset or caption. |
-| 4. A closer look | The competing-hint plot if run. Otherwise use a four-quadrant disagreement figure or a preregistered matched-tail comparison. Annotate one observed example. |
-| 5. What the result supports | A compact comparison with prior work and a coverage or failure chart. Label the intervention as post-hoc and show the limits of the measured cohort. |
-| 6. Reproduce and inspect | A readable repo link and command alongside the artifact locations, or combine this with slide 5 if the pitch is short. |
+| 1. The flag rule | Show one concrete puzzle with its correct answer and the foil under two different flags. Add a compact four-flag pilot table or chart. |
+| 2. Same positions, two edits | Align original, deleted and underscore traces. Show the two outputs of the experiment, a constrained answer from replay and a score from the auditor. |
+| 3. How behavior and detection change | Two aligned panels for foil selectivity and audit AUROC with paired intervals, (n), honest-side accuracy and the answer-only baseline. |
+| 4. Can the trace carry the decision? | Show the common trigger-off readout with two trace origins. Add one preselected observed example or an explicit-mention count. |
+| 5. What we learned | Show a compact completion/failure chart and one sentence about the strongest supported comparison. For a rerunnable result, include the repo link and command here or on a sixth slide. |
 
-For a text-only result, replace the replay side of slide 2 with the randomized original-answer comparison and make clear which panels come from the original behavior and edited-text audit. Use actual measured results in every results panel. Export figures as PDF or SVG when supported and as PNG for the slide editor. Finish with a shareable deck link, exported PDF, exact command, figure files and a one-paragraph submission summary. Lead verifies form fields and sharing before the final half hour.
+For the text-only route, show original prompted behavior and edited-text monitor scores. Replace the crossover slide with the coverage chart or a worked trace. Use metrics from measured runs and label the replay panel as unavailable if needed. Keep slide text and axes readable from the back of the room.

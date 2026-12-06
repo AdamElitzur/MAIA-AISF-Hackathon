@@ -1,5 +1,5 @@
 ---
-title: Assign lanes and publish the kickoff record
+title: Record owners, GPU status and the route decision
 status: open
 lane: lead
 owner: -
@@ -10,4 +10,4 @@ result: -
 
 ## Done when
 
-- Publish the handles and branches, compute access status, artifact location, and required submission fields.
+- Publish handles and branches, artifact location, form fields and the 2:45 route decision. Include failed gates and the pilot seed/config.
