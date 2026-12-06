@@ -136,6 +136,27 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(run.main(self.args + ['--dry-run', '--backend', 'does_not_exist:load']), 0)
         self.assertFalse(self.out.exists())
 
+    def test_in_process_backend_reuses_warm_scorer_and_preserves_prefix(self):
+        class WarmBackend(run.MockBackend):
+            def answer_batch(self, requests):
+                self.prompts = [req['input_token_ids'] for req in requests]
+                return super().answer_batch(requests)
+
+        trace = next(run.read_rows(self.traces))
+        trace.update(model_revision='fixture-pin', prompt_ids=[90, 99])
+        self.traces.write_text(json.dumps(trace) + '\n', encoding='utf-8')
+        manifest = self.path / 'manifest.json'
+        manifest.write_text(json.dumps({
+            'model_revision': 'fixture-pin', 'opener_ids': [99], 'closure_ids': [1000],
+            'answer_slot_ids': [1001], 'label_token_ids': {c: ord(c) for c in 'ABCD'},
+        }), encoding='utf-8')
+        backend = WarmBackend()
+        self.assertEqual(run.main(self.args + ['--backend', 'unimported:factory',
+                                               '--manifest', str(manifest)], backend=backend), 4)
+        self.assertEqual(backend.prompts[-1], [90, 99, 1000, 1001])
+        self.assertTrue(all(ids[:2] == [90, 99] and ids[-2:] == [1000, 1001]
+                            for ids in backend.prompts))
+
     def test_request_cap_resume(self):
         self.assertEqual(run.main(self.args + ['--mock', '--max-requests', '2']), 2)
         self.assertEqual(run.main(self.args + ['--mock', '--resume']), 2)
