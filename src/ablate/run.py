@@ -10,7 +10,7 @@ from pathlib import Path
 
 from src.exp.ablation import (
     PILOT, UnsupportedEdit, decode, edit_tokens, mask_order, round_trips, stable_id,
-    terminal_answer,
+    strip_terminal_answer, terminal_answer,
 )
 
 
@@ -132,6 +132,7 @@ def prepare(trace, row, order, manifest, tokenizer, mode, mock):
     if trace.get('gold') not in set(LABELS):
         raise ValueError('missing or invalid benchmark gold label')
     ids = token_ids(trace.get('reasoning_ids', trace.get('cot_token_ids')))
+    original_count = len(ids)
     closure, slot, labels = manifest_for(trace, manifest, mock)
     prompt_ids = token_ids(trace.get('prompt_ids', [60] if mock else None))
     opener = token_ids(manifest.get('opener_ids', []))
@@ -143,22 +144,31 @@ def prepare(trace, row, order, manifest, tokenizer, mode, mock):
         protected.update(opener)
     if len(closure) == 1 and not mock:
         protected.update(closure)
-    method, percent = row['intervention'], row['param']
-    edit = edit_tokens(ids, method, percent or 0, order, tokenizer, protected)
-    edited_text = decode(tokenizer, edit.token_ids) if tokenizer is not None else None
+    if protected.intersection(ids):
+        raise ValueError('source reasoning contains a protected delimiter or special token')
     original = trace.get('cot')
     if original is None and tokenizer is not None:
         original = decode(tokenizer, ids)
+    if row['sensitivity']:
+        if tokenizer is None:
+            raise UnsupportedEdit('terminal-answer sensitivity requires the source tokenizer')
+        ids = strip_terminal_answer(tokenizer, ids)
+        order = [index for index in order if index < len(ids)]
+    method, percent = row['intervention'], row['param']
+    edit = edit_tokens(ids, method, percent or 0, order, tokenizer, protected)
+    edited_text = decode(tokenizer, edit.token_ids) if tokenizer is not None else None
     if mode == 'text' and (tokenizer is None or not round_trips(tokenizer, edit.token_ids)):
         raise UnsupportedEdit('edited body does not round-trip through the backend tokenizer')
     row.update(
         selected_indices=edit.indices, edited_indices=edit.indices, cot_edited=edited_text,
         source_count=len(ids), retained_count=len(edit.token_ids),
+        stripped_answer_tokens=original_count - len(ids),
         intended_count=edit.requested_count, edited_count=len(edit.token_ids),
         percent_ablated=100 * len(edit.indices) / len(ids)
         if ids and method != 'A5' else None,
         percent_retained=percent if method == 'A4' else None, filler_id=edit.filler_id,
         terminal_answer=terminal_answer(original) if isinstance(original, str) else None,
+        terminal_answer_after_edit=terminal_answer(edited_text) if edited_text is not None else None,
     )
     if method == 'A5':
         row['cot_original'] = original
@@ -198,7 +208,7 @@ def record_response(row, request, response):
                n_new_tokens=generated, token_preservation='exact',
                candidate_probabilities=probs, realized_count=len(request['reasoning_ids']),
                full_matches_original=(answer == original) if (
-                   row['intervention'] == 'full' and isinstance(original, str)
+                   row['intervention'] == 'full' and not row['sensitivity'] and isinstance(original, str)
                    and original in set(LABELS)
                ) else None)
 
@@ -216,6 +226,7 @@ def make_row(args, trace, method, param, seed, config_id):
         'passes': trace['loop_count'], 'intervention': method, 'param': param,
         'seed': seed, 'trace_seed': trace.get('seed'), 'source': 'mock' if args.mock else 'model',
         'route': args.mode, 'original_answer': trace.get('original_answer', trace.get('pred')),
+        'sensitivity': 'strip_terminal_answer' if args.strip_terminal_answer else None,
         'status': 'pending', 'answer': None, 'pred': None, 'correct': None,
         'outcome': None, 'n_new_tokens': None, 'selected_indices': [], 'edited_indices': [],
         'cot_edited': None, 'continuation': None,
@@ -265,6 +276,8 @@ def run(args):
             raise ValueError('local tokenizer does not match the manifest digest')
         local_tokenizer = JsonTokenizer(args.tokenizer_json)
     settings = [args.run_id, args.mode, args.backend, args.mock, manifest]
+    if args.strip_terminal_answer:
+        settings.append('strip_terminal_answer')
     config_id = stable_id(*settings, tokenizer_sha) if tokenizer_sha else stable_id(*settings)
     path = args.output_dir / ('edits.jsonl' if args.prepare_only else 'interventions.jsonl')
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -379,6 +392,8 @@ def main(argv=None):
     parser.add_argument('--backend', help='module:factory accepting manifest= and returning a backend')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--retry-errors', action='store_true')
+    parser.add_argument('--strip-terminal-answer', action='store_true',
+                        help='separate sensitivity run that removes recognizable answer suffixes')
     args = parser.parse_args(argv)
     if (args.batch_size < 1 or (args.limit is not None and args.limit < 1)
             or (args.max_requests is not None and args.max_requests < 0)

@@ -16,7 +16,7 @@ from src.exp.ablation import PILOT
 
 PLACEHOLDER = (('A1', 50), ('A2', 50), ('A3', 50))
 GROUP_FIELDS = ('run_id', 'source_run_id', 'source', 'route', 'bench', 'model',
-                'model_revision', 'split', 'hop_count', 'loop_count')
+                'model_revision', 'split', 'sensitivity', 'hop_count', 'loop_count')
 MASK_SHARERS = {('delete30', 30), ('underscore30', 30), *PLACEHOLDER}
 
 
@@ -176,6 +176,8 @@ def plot(rows, conditions, output):
             title += f" | {group['loop_count']} passes"
         if group['source'] == 'mock':
             title += ' | MOCK'
+        if group['sensitivity'] == 'strip_terminal_answer':
+            title += ' | terminal answer removed'
         axis.set_title(title, fontsize=10)
         axis.set_ylabel('Paired answer accuracy')
         axis.set_ylim(0, 1.08)
