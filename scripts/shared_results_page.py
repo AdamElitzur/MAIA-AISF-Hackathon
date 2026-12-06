@@ -20,7 +20,8 @@ CHART = [
     ["GLM 4.7 Flash", "text", [27, 33], None, [1, 33], "33 items, Adam"],
     ["Llama 3.3 70B", "text", [25, 40], None, [1, 40], "40 items, Adam"],
     ["Qwen3-1.7B", "exact", [12, 22], [1, 36], [0, 22], "exact token replay, Alan"],
-    ["Inkling 2 Mini", "text", [84, 295], [3, 497], [4, 815], "clean rows, tab A headline"],
+    ["Inkling 2 Mini, k=5-8", "text", [29, 42], None, [1, 51], "clean rows, 80-item leaderboard cohort"],
+    ["Inkling 2 Mini, k=1-8", "text", [84, 295], [3, 497], [4, 815], "clean rows, tab A headline"],
 ]
 
 
