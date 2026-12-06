@@ -1,5 +1,5 @@
 ---
-title: Millie: stage Inkling and verify 1/3-pass controls
+title: Milly: stage Inkling and verify 1/3-pass controls
 status: open
 lane: loops
 owner: -
