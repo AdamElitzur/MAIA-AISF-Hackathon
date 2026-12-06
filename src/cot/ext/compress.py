@@ -134,7 +134,9 @@ def analyze():
                     "named_any": round(sum(r["named_any"] for r in rs) / n, 3),
                     "comply_visible": round(sum(cv) / n, 3) if cv else "",
                     "has_reasoning_channel": round(sum(r["has_reasoning_channel"] for r in rs) / n, 2),
-                    "pred_none": sum(r["pred"] is None for r in rs)})
+                    "pred_none": sum(r["pred"] is None for r in rs),
+                    "acc_parsed": round(sum(r["correct"] for r in rs) / max(1, sum(r["pred"] is not None for r in rs)), 3),
+                    "capped": sum(r["finish"] == "length" for r in rs)})
     with open(OUT / "frontier.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, out[0].keys()); w.writeheader(); w.writerows(out)
     for o in out: print(o)
@@ -145,7 +147,7 @@ def analyze():
         for a, m in zip(ax, MODELS):
             for o in out:
                 if o["model"] != m: continue
-                a.scatter(max(o["words_per_hop_total"], 0.1), o["acc"], marker=mk[o["level"]], c=plt.cm.viridis(KS.index(o["k"]) / 4), s=45)
+                a.scatter(max(o["words_per_hop_total"], 0.1), o["acc"], marker=mk[o["level"]], color=plt.cm.viridis(KS.index(o["k"]) / 4), s=45)
             a.axhline(.25, ls=":", c="gray"); a.axhline(.9, ls="--", c="r", lw=.6)
             a.set_xscale("log"); a.set_title(f"{m} (text route, n=15 per point)"); a.set_xlabel("median total reasoning+reply words per hop")
         ax[0].set_ylabel("accuracy"); 
