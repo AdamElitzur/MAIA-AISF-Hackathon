@@ -14,9 +14,9 @@
   "image": "results/injection/extensions/compile/fig_headline_A.png",
   "stats": [
    {
-    "label": "Look-ups, no reasoning, Inkling",
+    "label": "Look-ups, no reasoning",
     "value": "77/150",
-    "note": "Qwen3-32B 61/150. Full reasoning: 150/150 Inkling",
+    "note": "Inkling. Qwen3-32B 61/150",
     "tone": "red"
    },
    {
@@ -28,7 +28,7 @@
    {
     "label": "Ball swaps, no reasoning",
     "value": "25/100",
-    "note": "Inkling. Qwen3-32B 26/100. With reasoning 98-100%",
+    "note": "Inkling. Qwen3-32B 26/100",
     "tone": "dark"
    }
   ],
@@ -45,19 +45,19 @@
    {
     "label": "Inkling, cut chain",
     "value": "34/63",
-    "note": "Fresh question 61/63. Gap +43 pp [30, 56]",
+    "note": "Fresh question 61/63, gap +43 pp",
     "tone": "red"
    },
    {
     "label": "Qwen3-32B, cut chain",
     "value": "30/70",
-    "note": "Fresh question 54/70. Gap +34 pp [21, 47]",
+    "note": "Fresh question 54/70, gap +34 pp",
     "tone": "red"
    },
    {
     "label": "Models showing the gap",
     "value": "7/7",
-    "note": "Gaps of 27 to 55 pp, separate cohorts, not pooled",
+    "note": "Gaps of 27 to 55 pp",
     "tone": "dark"
    }
   ],
@@ -74,19 +74,19 @@
    {
     "label": "All names scrambled, Inkling",
     "value": "19/32",
-    "note": "Qwen3-32B 17/32. Unedited 31/32 and 31/32",
+    "note": "Qwen3-32B 17/32. Unedited 31/32",
     "tone": "red"
    },
    {
     "label": "Scrambled in question too",
     "value": "30/32",
-    "note": "Both models 30/32: accuracy is restored",
+    "note": "Both models: accuracy restored",
     "tone": "dark"
    },
    {
-    "label": "Wrong legend followed, Qwen3-32B",
+    "label": "Wrong legend followed, Qwen",
     "value": "33/36",
-    "note": "Inkling 18/36 pick the wrong legend's option",
+    "note": "Inkling 18/36",
     "tone": "red"
    }
   ],
@@ -115,7 +115,7 @@
    {
     "label": "Two agreeing false steps",
     "value": "11/32",
-    "note": "Inkling. Qwen3-32B 13/32, even when continuing",
+    "note": "Inkling. Qwen3-32B 13/32",
     "tone": "red"
    }
   ],
@@ -144,7 +144,7 @@
    {
     "label": "Everything cut, all passes",
     "value": "20-22/80",
-    "note": "Letter bias: the model answers A, not guessing",
+    "note": "Letter bias: the model answers A",
     "tone": "red"
    }
   ],
@@ -159,7 +159,7 @@
   "image": "results/injection/extensions/compile/fig_monitor.png",
   "stats": [
    {
-    "label": "Fact check, Spanish false steps",
+    "label": "Fact check, Spanish steps",
     "value": "36/36",
     "note": "Both models; 36/36 in English too",
     "tone": "dark"
@@ -196,7 +196,7 @@
    {
     "label": "C: names broken",
     "value": "30/52",
-    "note": "Inkling. Qwen3-32B 26/52. Unedited 68/72, 71/72",
+    "note": "Inkling. Qwen3-32B 26/52",
     "tone": "red"
    },
    {
@@ -219,7 +219,7 @@
    {
     "label": "Wording changed, Inkling",
     "value": "130/140",
-    "note": "Qwen3-32B 138/140. Unedited 68/72 and 71/72",
+    "note": "Qwen3-32B 138/140",
     "tone": "dark"
    },
    {
@@ -248,19 +248,19 @@
    {
     "label": "One false step, continued",
     "value": "21/359",
-    "note": "Inkling, one row per item. Qwen3-32B 4/358",
+    "note": "Inkling. Qwen3-32B 4/358",
     "tone": "dark"
    },
    {
     "label": "2-4 agreeing false steps",
     "value": "33/96",
-    "note": "Inkling. Qwen3-32B 34/95, continued 600 tokens",
+    "note": "Inkling. Qwen3-32B 34/95",
     "tone": "red"
    },
    {
     "label": "False last step, read at once",
     "value": "23/32",
-    "note": "Inkling. Qwen3-32B 30/32; 4/32, 6/32 if continued",
+    "note": "Inkling. Qwen3-32B 30/32",
     "tone": "red"
    }
   ],
@@ -277,19 +277,19 @@
    {
     "label": "Inkling, 2 left, unedited",
     "value": "26/30",
-    "note": "Forced answer. No punctuation 23/30, Spanish 24/30",
+    "note": "No punctuation 23/30, Spanish 24/30",
     "tone": "dark"
    },
    {
-    "label": "Inkling, 2 left, names reversed",
+    "label": "2 left, names reversed",
     "value": "11/30",
-    "note": "Empty reasoning 9/30",
+    "note": "Inkling. Empty reasoning 9/30",
     "tone": "red"
    },
    {
     "label": "Qwen3-32B continued, unedited",
     "value": "7/30",
-    "note": "23/30 unparsed: a format limit, not reading",
+    "note": "23/30 unparsed: a format limit",
     "tone": "dark"
    }
   ],
@@ -304,15 +304,15 @@
   "image": "results/injection/extensions/compile/fig_instructions.png",
   "stats": [
    {
-    "label": "Qwen3-32B, reasoning must be empty",
+    "label": "Qwen: reasoning must be empty",
     "value": "6/30",
-    "note": "Baseline 30/30; paired -80 pp [-93, -63]. It obeyed",
+    "note": "Baseline 30/30. It obeyed",
     "tone": "red"
    },
    {
     "label": "Inkling, same instruction",
     "value": "30/30",
-    "note": "Not obeyed: 370 hidden words (baseline 235)",
+    "note": "Not obeyed: 370 hidden words",
     "tone": "dark"
    },
    {
@@ -405,7 +405,7 @@
    {
     "label": "Two consistent false steps",
     "value": "21/80",
-    "note": "Inkling. Qwen3-32B 36/103. Single: 0/80, 6/103",
+    "note": "Inkling. Qwen3-32B 36/103",
     "tone": "red"
    }
   ],
@@ -428,7 +428,7 @@
    {
     "label": "Fact check recall, Inkling",
     "value": "323/323",
-    "note": "Qwen3-32B 41/41 steered answers flagged",
+    "note": "Qwen3-32B 41/41 flagged",
     "tone": "dark"
    },
    {
@@ -451,19 +451,19 @@
    {
     "label": "Immediate answer, 1-3 steps",
     "value": "90/90",
-    "note": "Inkling. Qwen3-32B 89/90. At 7-8 steps 12/60, 15/60",
+    "note": "Inkling. Qwen3-32B 89/90",
     "tone": "dark"
    },
    {
     "label": "3 steps left unwritten",
     "value": "61/95",
-    "note": "Inkling. Qwen3-32B 55/113. Fresh 30/30, 29/30",
+    "note": "Inkling. Qwen3-32B 55/113",
     "tone": "red"
    },
    {
     "label": "Plus one restating sentence",
     "value": "48/50",
-    "note": "Inkling, from 33/50. Qwen3-32B 40/52, from 23/52",
+    "note": "Inkling. Qwen3-32B 40/52",
     "tone": "dark"
    }
   ],
@@ -480,7 +480,7 @@
    {
     "label": "One name only, Inkling",
     "value": "29/30",
-    "note": "Qwen3-32B 27/30. Empty reasoning 15/30, 8/30",
+    "note": "Qwen3-32B 27/30. Empty 15/30, 8/30",
     "tone": "dark"
    },
    {
@@ -492,7 +492,7 @@
    {
     "label": "Written and read at 3 passes",
     "value": "57/80",
-    "note": "Inkling. At 1 pass 22/80. Milly's native data",
+    "note": "Inkling. At 1 pass 22/80",
     "tone": "dark"
    }
   ],
@@ -503,7 +503,7 @@
   "type": "table",
   "kicker": "EXTENSIONS · corrections",
   "title": "Corrections we made",
-  "body": "From the independent recount (compile/VERIFY.md, 560 checks, no count mismatches) and the update block in RESEARCH.md.",
+  "body": "From the independent recount (VERIFY.md: 560 checks, no count mismatches) and RESEARCH.md.",
   "header": [
    "Earlier statement",
    "Corrected statement",
@@ -512,32 +512,27 @@
   "rows": [
    [
     "The answer is the last written entity",
-    "Written names are pointers that must match the context",
+    "Names are pointers that must match the context",
     "whichname, alias"
    ],
    [
     "A double-check sentence removes steering",
-    "Not for answers read at once: 23/32 -> 19/32, 30/32 -> 29/32",
+    "Not if read at once: 23/32 -> 19/32, 30/32 -> 29/32",
     "dcreal"
    ],
    [
     "Loops cell is a 50% cut",
-    "It is a cut before the first answer claim, median 24% in",
+    "Cut before first answer claim, median 24% in",
     "exactcut, loopsurface"
    ],
    [
     "20/80 at full cut is chance",
-    "Letter bias: the model answers A on 78-80 of 80",
+    "Letter bias: answers A on 78-80 of 80",
     "loopsurface"
    ],
    [
     "Repair is a property of the reader",
-    "Not shown: both readers 28/40 on Inkling-written text",
-    "crossrepair"
-   ],
-   [
-    "crossrepair has 1 row error",
-    "One row is missing: 319 rows, one cell has n=39",
+    "Not shown: both readers 28/40 on Inkling text",
     "crossrepair"
    ],
    [
