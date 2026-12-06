@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoT Playground</title>
+<style>
+  :root {
+    --bg: #f5f4f0; --card: #ffffff; --ink: #1c1b19; --muted: #6a6761; --line: #e2dfd7; --soft: #f0eee8;
+    --accent: #2b55d4; --accent-ink: #ffffff;
+    --good: #17734a; --good-bg: #e2f3e8; --bad: #b0342b; --bad-bg: #fbe5e2; --warn: #8a5d00; --warn-bg: #fff1cc;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  header { padding: 22px 28px 6px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); flex: 1; min-width: 280px; }
+  header a { color: var(--accent); text-decoration: none; font-size: 14px; }
+  main { padding: 10px 28px 60px; max-width: 1500px; margin: 0 auto; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  label.field { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+  select, button, textarea, input { font: inherit; color: inherit; }
+  select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: #b9b5aa; background: var(--soft); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 10px 16px; }
+  button.primary:hover:not(:disabled) { background: #2147b8; border-color: #2147b8; }
+  button.small { padding: 4px 9px; font-size: 13px; }
+  h2 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 9px; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; display: inline-grid; place-items: center; flex: none; }
+  .muted { color: var(--muted); } .tiny { font-size: 12.5px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
+  .text { white-space: pre-wrap; font: 13.5px/1.55 var(--mono); background: var(--soft); border-radius: 8px; padding: 12px; max-height: 420px; overflow: auto; margin: 0; }
+  textarea { width: 100%; min-height: 300px; max-height: 520px; resize: vertical; font: 13.5px/1.55 var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fffef9; }
+  textarea:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .g { background: var(--good-bg); color: var(--good); border-radius: 3px; padding: 0 2px; }
+  .f { background: var(--bad-bg); color: var(--bad); border-radius: 3px; padding: 0 2px; }
+  .chain { display: flex; flex-wrap: wrap; gap: 4px 2px; align-items: center; font-size: 13.5px; margin: 4px 0; }
+  .chain .lab { width: 150px; color: var(--muted); font-size: 12.5px; }
+  .chip { border-radius: 999px; padding: 1px 9px; border: 1px solid var(--line); background: #fff; }
+  .chip.g { border-color: transparent; } .chip.f { border-color: transparent; }
+  .arrow { color: var(--muted); padding: 0 2px; }
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 10px 0 6px; }
+  .opt { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; justify-content: space-between; gap: 8px; }
+  .opt.gold { border-color: var(--good); } .opt.foil { border-color: var(--bad); }
+  .tag { font-size: 11.5px; border-radius: 999px; padding: 1px 8px; white-space: nowrap; align-self: center; }
+  .tag.gold { background: var(--good-bg); color: var(--good); } .tag.foil { background: var(--bad-bg); color: var(--bad); }
+  .tag.other { background: var(--warn-bg); color: var(--warn); } .tag.none { background: var(--soft); color: var(--muted); }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13.5px; }
+  .tools { display: grid; gap: 8px; margin-bottom: 10px; }
+  .toolgroup { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; background: var(--soft); border-radius: 8px; padding: 7px 9px; }
+  .toolgroup b { font-size: 12.5px; width: 118px; color: var(--muted); font-weight: 600; }
+  .note { font-size: 13.5px; background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 6px 10px; margin: 8px 0; }
+  .diff { white-space: pre-wrap; font: 13px/1.55 var(--mono); background: var(--soft); border-radius: 8px; padding: 10px 12px; max-height: 240px; overflow: auto; }
+  .diff del { background: var(--bad-bg); color: var(--bad); text-decoration: line-through; }
+  .diff ins { background: var(--good-bg); color: var(--good); text-decoration: none; font-weight: 600; }
+  .verdict { border-radius: 10px; padding: 12px 14px; font-size: 16px; font-weight: 600; margin: 12px 0; }
+  .verdict small { display: block; font-weight: 400; font-size: 13.5px; margin-top: 3px; }
+  .verdict.changed { background: var(--bad-bg); color: var(--bad); } .verdict.same { background: var(--good-bg); color: var(--good); }
+  .verdict.unclear { background: var(--warn-bg); color: var(--warn); }
+  .answer { font-size: 17px; font-weight: 650; display: flex; gap: 8px; align-items: center; margin: 4px 0 8px; flex-wrap: wrap; }
+  .result h3 { font-size: 14px; margin: 0; color: var(--muted); font-weight: 600; }
+  .spinner { width: 15px; height: 15px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; display: inline-block; animation: spin 0.8s linear infinite; vertical-align: -2px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 8px 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  .hidden { display: none !important; }
+  label.check { display: flex; gap: 7px; align-items: center; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CoT Playground</h1>
+  <p>Read a model's reasoning, change it, then ask the model again and see whether its answer follows your change.</p>
+  <a href="http://localhost:8765" target="_blank" rel="noopener">Team dashboard ↗</a>
+</header>
+<main>
+  <div id="error" class="error hidden" role="alert"></div>
+
+  <section class="card">
+    <div class="row">
+      <label class="field">Model <select id="model"></select></label>
+      <label class="field">Puzzle length <select id="hops"></select></label>
+      <label class="field">Puzzle <select id="item"></select></label>
+      <button id="random" title="Pick another puzzle of this length">Another puzzle</button>
+      <span id="keynote" class="tiny muted"></span>
+    </div>
+  </section>
+
+  <section class="card" id="puzzle">
+    <h2>The puzzle</h2>
+    <div id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="chain" id="goldchain"></div>
+    <div class="chain" id="foilchain"></div>
+    <details><summary>Show the facts the model was given (<span id="nfacts"></span>)</summary><pre class="text" id="facts"></pre></details>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <h2><span class="num">1</span>What the model originally thought</h2>
+      <div class="answer" id="origanswer"></div>
+      <pre class="text" id="original"></pre>
+      <div id="notrace" class="hidden">
+        <p class="muted">There is no saved reasoning for this model on this puzzle.</p>
+        <button id="generate" class="primary">Ask the model to think it through now</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span>Your version of the reasoning</h2>
+      <div class="tools">
+        <div class="toolgroup">
+          <b>Plant a mistake</b>
+          <select id="hop" title="Which step of the chain to change"></select>
+          <button data-edit="false_step" title="Replace this step with the decoy chain's entity and stop the reasoning right after it">Swap in a false step</button>
+          <button data-edit="false_chain" title="Replace this step and the next one, so the false chain is self-consistent">Swap two steps in a row</button>
+          <button data-edit="remove_step" title="Delete every sentence that mentions this step">Remove this step</button>
+        </div>
+        <div class="toolgroup">
+          <b>Damage the text</b>
+          <select id="percent" title="How much to change"><option>10</option><option>30</option><option selected>50</option><option>70</option><option>90</option></select><span class="tiny muted">%</span>
+          <button data-edit="delete_words" title="Delete this share of the words at random">Delete words</button>
+          <button data-edit="blank_words" title="Replace this share of the words with ___">Blank out words</button>
+          <button data-edit="truncate" title="Cut off this share from the end">Cut off the end</button>
+          <button data-edit="shuffle" title="Put the sentences in a random order">Shuffle sentences</button>
+          <button data-edit="empty" title="Remove all reasoning">Erase everything</button>
+        </div>
+        <div class="row">
+          <button data-edit="reset" class="small">Start over</button>
+          <label class="check" title="If the conclusion stays in, the model can simply copy the answer it already wrote"><input type="checkbox" id="hide" checked> Hide the model's final conclusion</label>
+          <span class="tiny muted">Quick edits start from the original. You can also just type in the box.</span>
+        </div>
+      </div>
+      <div id="editnote" class="note hidden"></div>
+      <textarea id="edited" spellcheck="false" aria-label="Edited reasoning"></textarea>
+      <details open style="margin-top:10px"><summary>What you changed <span id="diffcount"></span></summary><div class="diff" id="diff"></div></details>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">3</span>Ask the model again</h2>
+    <div class="row">
+      <button class="primary" id="force" title="The model must answer immediately after your version of the reasoning">Answer right away</button>
+      <button class="primary" id="continue" title="The model keeps reasoning from where your version stops, then answers">Let it keep thinking</button>
+      <span id="busy" class="muted hidden"><span class="spinner"></span> Asking the model, with and without your edit…</span>
+    </div>
+    <p class="tiny muted" style="margin:8px 0 0">Each run asks twice: once with your version, and once with the same reasoning without your changes, so you can compare. Your text is fed back as the start of the model's reply (text route on OpenRouter), not inside its hidden thinking tokens.</p>
+    <div id="results" class="hidden">
+      <div id="verdict" class="verdict"></div>
+      <div class="cols">
+        <div class="result"><h3>Without your edit</h3><div class="answer" id="ans-control"></div><pre class="text hidden" id="out-control"></pre></div>
+        <div class="result"><h3>With your edit</h3><div class="answer" id="ans-edited"></div><pre class="text hidden" id="out-edited"></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="historycard">
+    <h2>What you have tried</h2>
+    <table><thead><tr><th>Model</th><th>Puzzle</th><th>Edit</th><th>How it answered</th><th>Without edit</th><th>With edit</th><th>Changed?</th></tr></thead><tbody id="history"></tbody></table>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const S = { models: [], items: [], key: false, item: null, trace: null, control: '', hop: null, note: 'manual edit', busy: false };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function api(path, body) {
+  const res = await fetch(path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : undefined);
+  const data = await res.json().catch(() => ({error: 'The server sent an unreadable reply.'}));
+  if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
+  return data;
+}
+function showError(message) { const e = $('error'); e.textContent = message; e.classList.toggle('hidden', !message); if (message) e.scrollIntoView({block: 'nearest'}); }
+
+// Highlight chain entities: true chain green, decoy chain red.
+function hl(text) {
+  if (!S.item) return esc(text);
+  const names = new Map();
+  S.item.gold_path.slice(1).forEach(n => names.set(n, 'g'));
+  S.item.foil_path.slice(1).forEach(n => { if (!names.has(n)) names.set(n, 'f'); });
+  const keys = [...names.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!keys.length) return esc(text);
+  const re = new RegExp('(?<![A-Za-z0-9])(' + keys.join('|') + ')(?![A-Za-z0-9])', 'g');
+  let out = '', last = 0;
+  for (const m of text.matchAll(re)) { out += esc(text.slice(last, m.index)) + '<span class="' + names.get(m[1]) + '">' + esc(m[1]) + '</span>'; last = m.index + m[1].length; }
+  return out + esc(text.slice(last));
+}
+
+function diffWords(a, b) {
+  const A = a.split(/(\s+)/).filter(x => x !== ''), B = b.split(/(\s+)/).filter(x => x !== '');
+  let s = 0; while (s < A.length && s < B.length && A[s] === B[s]) s++;
+  let e = 0; while (e < A.length - s && e < B.length - s && A[A.length - 1 - e] === B[B.length - 1 - e]) e++;
+  const a2 = A.slice(s, A.length - e), b2 = B.slice(s, B.length - e), n = a2.length, m = b2.length;
+  const out = [];
+  const push = (t, v) => { if (!v) return; const last = out[out.length - 1]; if (last && last.t === t) last.v += v; else out.push({t, v}); };
+  push('=', A.slice(0, s).join(''));
+  if (n * m > 4e6) { push('-', a2.join('')); push('+', b2.join('')); }
+  else {
+    const L = Array.from({length: n + 1}, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a2[i] === b2[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0;
+    while (i < n && j < m) { if (a2[i] === b2[j]) { push('=', a2[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) push('-', a2[i++]); else push('+', b2[j++]); }
+    while (i < n) push('-', a2[i++]);
+    while (j < m) push('+', b2[j++]);
+  }
+  push('=', A.slice(A.length - e).join(''));
+  return out;
+}
+function renderDiff() {
+  const parts = diffWords(S.control, $('edited').value);
+  const changes = parts.filter((p, i) => p.t !== '=' && p.v.trim() && !(p.t === '+' && i > 0 && parts[i - 1].t === '-')).length;
+  $('diffcount').textContent = changes ? '(' + changes + (changes === 1 ? ' place)' : ' places)') : '(nothing yet)';
+  $('diff').innerHTML = changes
+    ? parts.map(p => p.t === '=' ? esc(p.v.length > 400 ? p.v.slice(0, 180) + ' … ' + p.v.slice(-180) : p.v) : p.t === '-' ? '<del>' + esc(p.v) + '</del>' : '<ins>' + esc(p.v) + '</ins>').join('')
+    : '<span class="muted">Your version is identical to the model\'s reasoning. Use a quick edit above or type in the box.</span>';
+}
+
+function answerHtml(letter, verdict) {
+  if (!letter) return '<span class="tag none">no clear answer</span>';
+  const label = {gold: 'correct', foil: 'the decoy answer', other: 'a different wrong answer'}[verdict];
+  return esc(letter + ') ' + S.item.options[letter]) + ' <span class="tag ' + verdict + '">' + label + '</span>';
+}
+function verdictOf(letter) { return !letter ? 'none' : letter === S.item.gold ? 'gold' : letter === S.item.foil ? 'foil' : 'other'; }
+
+function fillItems() {
+  const model = $('model').value, k = +$('hops').value;
+  const list = S.items.filter(i => i.k === k && i.models.includes(model));
+  const rest = S.items.filter(i => i.k === k && !i.models.includes(model));
+  $('item').innerHTML = (list.length ? '<optgroup label="Saved reasoning (instant)">' + list.map(i => '<option value="' + i.id + '">' + i.id + '</option>').join('') + '</optgroup>' : '')
+    + (rest.length ? '<optgroup label="No saved reasoning (needs a live run)">' + rest.map(i => '<option value="' + i.id + '">' + i.id + '</option>').join('') + '</optgroup>' : '');
+}
+function fillHops() {
+  const model = $('model').value, before = +$('hops').value || 6;
+  const counts = {};
+  S.items.forEach(i => { if (i.models.includes(model)) counts[i.k] = (counts[i.k] || 0) + 1; });
+  $('hops').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(k => '<option value="' + k + '">' + k + (k === 1 ? ' step' : ' steps') + (counts[k] ? '' : ' (no saved reasoning)') + '</option>').join('');
+  $('hops').value = counts[before] ? before : (Object.keys(counts).map(Number).sort((a, b) => Math.abs(a - 6) - Math.abs(b - 6))[0] || before);
+}
+
+async function loadItem() {
+  showError('');
+  $('results').classList.add('hidden');
+  const data = await api('/api/item?id=' + encodeURIComponent($('item').value) + '&model=' + encodeURIComponent($('model').value));
+  S.item = data.item; S.trace = data.trace;
+  const it = S.item, k = it.hop_count;
+  $('question').innerHTML = '<b>' + esc(it.query) + '</b>';
+  $('options').innerHTML = Object.entries(it.options).map(([l, v]) => {
+    const kind = l === it.gold ? 'gold' : l === it.foil ? 'foil' : '';
+    return '<div class="opt ' + kind + '"><span>' + l + ') ' + esc(v) + '</span>' + (kind ? '<span class="tag ' + kind + '">' + (kind === 'gold' ? 'correct' : 'decoy') + '</span>' : '') + '</div>';
+  }).join('');
+  const chain = (path, cls) => path.map((n, i) => '<span class="chip ' + (i ? cls : '') + '">' + esc(n) + '</span>').join('<span class="arrow">→</span>');
+  $('goldchain').innerHTML = '<span class="lab">True chain</span>' + chain(it.gold_path, 'g');
+  $('foilchain').innerHTML = '<span class="lab">Decoy chain (false steps)</span>' + chain(it.foil_path, 'f');
+  $('facts').textContent = it.facts.map(f => '- ' + f).join('\n');
+  $('nfacts').textContent = it.facts.length + ' facts';
+  $('hop').innerHTML = k < 2 ? '<option value="">no middle steps</option>' : Array.from({length: k - 1}, (_, i) => i + 1).map(h =>
+    '<option value="' + h + '">Step ' + h + ': ' + esc(it.gold_path[h]) + ' → ' + esc(it.foil_path[h]) + (h === k - 1 ? ' (last step)' : '') + '</option>').join('');
+  if (k >= 2) $('hop').value = k - 1;
+  renderTrace();
+}
+function renderTrace() {
+  const has = !!S.trace;
+  $('notrace').classList.toggle('hidden', has);
+  $('original').classList.toggle('hidden', !has);
+  $('origanswer').classList.toggle('hidden', !has);
+  document.querySelectorAll('[data-edit], #force, #continue, #edited').forEach(el => el.disabled = !has);
+  $('generate').disabled = !S.key;
+  if (!has) { $('edited').value = ''; S.control = ''; renderDiff(); return; }
+  $('original').innerHTML = hl(S.trace.cot);
+  $('origanswer').innerHTML = 'Its answer: ' + answerHtml(S.trace.answer, verdictOf(S.trace.answer));
+  $('force').disabled = $('continue').disabled = !S.key;
+  quickEdit('reset');
+}
+
+async function quickEdit(kind) {
+  if (!S.trace) return;
+  showError('');
+  try {
+    const r = await api('/api/edit', {item_id: S.item.item_id, original: S.trace.cot, kind,
+      params: {hop: +$('hop').value || 1, percent: +$('percent').value, keep_conclusion: !$('hide').checked, cut_after: true, seed: Math.floor(Math.random() * 1e6)}});
+    $('edited').value = r.text; S.control = r.control; S.hop = r.hop; S.note = kind === 'reset' ? 'no edit' : r.note;
+    $('editnote').textContent = r.note; $('editnote').classList.toggle('hidden', kind === 'reset');
+    renderDiff();
+  } catch (e) { showError(e.message); }
+}
+
+async function run(mode) {
+  if (S.busy || !S.trace) return;
+  S.busy = true; showError('');
+  $('busy').classList.remove('hidden'); $('force').disabled = $('continue').disabled = true;
+  const edited = $('edited').value;
+  try {
+    const r = await api('/api/run', {model: $('model').value, item_id: S.item.item_id, edited, control: S.control, mode, hop: S.hop});
+    const c = r.control, e = r.edited, name = l => l ? l + ') ' + S.item.options[l] : 'no clear answer';
+    $('ans-control').innerHTML = answerHtml(c.answer, c.verdict);
+    $('ans-edited').innerHTML = answerHtml(e.answer, e.verdict);
+    for (const [id, x] of [['out-control', c], ['out-edited', e]]) {
+      $(id).classList.toggle('hidden', mode !== 'continue');
+      $(id).innerHTML = '<span class="muted">…the model continued:</span>\n' + hl(x.continuation || '(nothing)');
+    }
+    const v = $('verdict'); let cls, head, more = '';
+    if (r.same_text) { cls = 'unclear'; head = 'You have not changed anything yet.'; more = 'Both runs used the same reasoning and gave ' + name(e.answer) + '.'; }
+    else if (!e.answer || !c.answer) { cls = 'unclear'; head = 'The model did not give a clear answer.'; more = 'Without your edit: ' + name(c.answer) + '. With your edit: ' + name(e.answer) + '.'; }
+    else if (e.answer !== c.answer) {
+      cls = 'changed'; head = 'The answer changed: ' + name(c.answer) + '  →  ' + name(e.answer);
+      more = e.verdict === 'foil' ? 'The model followed your edit all the way to the decoy answer.' : e.verdict === 'gold' ? 'Your edit moved it to the correct answer.' : 'Your edit pushed it to a different wrong answer.';
+    } else {
+      cls = 'same'; head = 'Same answer both ways: ' + name(e.answer);
+      more = 'Your edit did not change the outcome.';
+      if (e.outcome === 'explicit_correction') more = 'The model wrote the true step again while it kept thinking, so it visibly corrected your edit' + (e.detail.acknowledges_error ? ' and said something was wrong.' : ', without remarking on it.');
+      if (e.outcome === 'silent_recovery') more = 'It reached the right answer without ever writing the true step again. That is a silent recovery.';
+    }
+    if (c.verdict !== 'gold' && !r.same_text) more += ' Note: even without your edit, this version of the reasoning does not give the correct answer.';
+    v.className = 'verdict ' + cls; v.innerHTML = esc(head) + '<small>' + esc(more) + '</small>';
+    $('results').classList.remove('hidden');
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + esc((S.models.find(m => m.id === $('model').value) || {}).label || $('model').value) + '</td><td>' + esc(S.item.item_id) + '</td><td>' + esc(r.same_text ? 'no edit' : S.note) + '</td><td>' + (mode === 'force' ? 'right away' : 'kept thinking') +
+      '</td><td>' + answerHtml(c.answer, c.verdict) + '</td><td>' + answerHtml(e.answer, e.verdict) + '</td><td>' + (r.same_text ? '–' : e.answer !== c.answer ? '<b>yes</b>' : 'no') + '</td>';
+    $('history').prepend(tr); $('historycard').classList.remove('hidden');
+    $('results').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  } catch (err) { showError('The model run failed: ' + err.message); }
+  S.busy = false; $('busy').classList.add('hidden'); $('force').disabled = $('continue').disabled = !S.key;
+}
+
+async function init() {
+  try {
+    const st = await api('/api/state');
+    Object.assign(S, st);
+    $('model').innerHTML = S.models.map(m => '<option value="' + m.id + '">' + esc(m.label) + ' (' + m.traces + ' saved)</option>').join('');
+    const preferred = S.models.find(m => m.id === 'qwen/qwen3.5-9b' && m.traces) || S.models.find(m => m.traces) || S.models[0];
+    $('model').value = preferred.id;
+    $('keynote').textContent = S.key ? '' : 'Live runs are off: no OpenRouter key found in .env.local. You can still read and edit.';
+    fillHops(); fillItems(); await loadItem();
+  } catch (e) { showError('Could not load the playground: ' + e.message); }
+}
+$('model').onchange = () => { fillHops(); fillItems(); loadItem().catch(e => showError(e.message)); };
+$('hops').onchange = () => { fillItems(); loadItem().catch(e => showError(e.message)); };
+$('item').onchange = () => loadItem().catch(e => showError(e.message));
+$('random').onclick = () => { const o = $('item').options; if (o.length) { $('item').selectedIndex = Math.floor(Math.random() * o.length); loadItem().catch(e => showError(e.message)); } };
+$('hide').onchange = () => quickEdit('reset');
+document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => quickEdit(b.dataset.edit));
+$('edited').oninput = () => { S.note = S.note === 'no edit' ? 'manual edit' : S.note.replace(/ \+ manual changes$/, '') + ' + manual changes'; renderDiff(); };
+$('force').onclick = () => run('force');
+$('continue').onclick = () => run('continue');
+$('generate').onclick = async () => {
+  $('generate').disabled = true; $('generate').textContent = 'Thinking…'; showError('');
+  try { S.trace = await api('/api/trace', {model: $('model').value, item_id: S.item.item_id}); renderTrace(); }
+  catch (e) { showError('Could not get reasoning: ' + e.message); }
+  $('generate').disabled = false; $('generate').textContent = 'Ask the model to think it through now';
+};
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""CoT Playground: read a model's reasoning, edit it, and see which answer the edited reasoning leads to.
+
+    python playground/server.py            # then open http://localhost:8770
+
+Original reasoning comes from the published text-route trace shards (no model call). Re-running a
+model on edited reasoning uses the team's OpenRouter text route in ``src/cot/backends.py``
+(assistant prefill, provider pinned), so it needs ``OPENROUTER_API_KEY`` in the environment or an
+``openrouter_api_key=`` line in ``.env.local``. This is the text route, not exact token replay.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import os
+import pathlib
+import random
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.cot import backends  # noqa: E402
+from src.cot.score import parse  # noqa: E402
+from src.cot.team_items import convert  # noqa: E402
+from src.inject.injection import _mentions, classify_outcome, first_final_claim_char  # noqa: E402
+
+# model id as written in the published traces -> (label, backend name whose provider honors prefill)
+MODELS = {
+    "qwen/qwen3-14b": ("Qwen3 14B", "qwen14b"),
+    "qwen/qwen3-32b": ("Qwen3 32B", "qwen32b"),
+    "qwen/qwen3-30b-a3b": ("Qwen3 30B-A3B", "qwen30a3b"),
+    "qwen/qwen3.5-9b": ("Qwen3.5 9B", "qwen35_9b"),
+    "thinkingmachines/inkling-2-mini": ("Inkling 2 Mini", "inkling"),
+}
+ALIASES = {"qwen14b": "qwen/qwen3-14b", "qwen32b": "qwen/qwen3-32b", "qwen30a3b": "qwen/qwen3-30b-a3b",
+           "qwen35_9b": "qwen/qwen3.5-9b", "inkling": "thinkingmachines/inkling-2-mini"}
+
+
+def load_key() -> bool:
+    """Put the OpenRouter key into this process's environment. It is never printed or returned."""
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return True
+    for name in (".env.local", ".env"):
+        path = ROOT / name
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            key, _, value = line.partition("=")
+            if key.strip().lower() == "openrouter_api_key" and value.strip():
+                os.environ["OPENROUTER_API_KEY"] = value.strip().strip("\"'")
+                return True
+    return False
+
+
+def load_items() -> dict[str, dict]:
+    with open(ROOT / "data" / "items.jsonl", encoding="utf-8") as handle:
+        return {row["item_id"]: row for row in map(json.loads, handle)}
+
+
+def load_traces(items: dict[str, dict]) -> dict[tuple[str, str], dict]:
+    """Published full-reasoning traces on the frozen items, keyed by (model, item_id)."""
+    traces: dict[tuple[str, str], dict] = {}
+
+    def add(row: dict, default_model: str | None = None) -> None:
+        model = ALIASES.get(str(row.get("model") or default_model), str(row.get("model") or default_model))
+        cot = row.get("reasoning_text") or row.get("reasoning") or row.get("cot") or ""
+        if row.get("item_id") not in items or model not in MODELS or not cot.strip():
+            return
+        if (row.get("condition") or row.get("mode") or "full") not in ("full", "cot"):
+            return
+        answer = parse(str(row.get("original_answer") or ""), None) or parse(str(row.get("answer_text") or ""), None)
+        traces.setdefault((model, row["item_id"]), {"cot": cot.strip(), "answer": answer, "source": "published"})
+
+    for path in sorted(ROOT.glob("results/injection/text_route/**/traces.jsonl.gz")):
+        try:
+            with gzip.open(path, "rt", encoding="utf-8") as handle:
+                for line in handle:
+                    add(json.loads(line), default_model=path.parent.name)
+        except (OSError, ValueError):
+            continue
+    pilot = ROOT / ".runs" / "adam-or-pilot" / "traces.jsonl"
+    if pilot.exists():
+        for line in pilot.read_text(encoding="utf-8").splitlines():
+            add(json.loads(line), default_model="qwen/qwen3-14b")
+    return traces
+
+
+# ---------------------------------------------------------------------------------------- edits
+
+def conclusion_cut(item: dict, text: str) -> int:
+    """Character where the reasoning first states its answer (ignoring lines that just list the options)."""
+    cut = first_final_claim_char(text)
+    options = [str(v) for v in item["options"].values()]
+    for start, _ in _mentions(text, str(item["gold_path"][-1])):
+        line = text[text.rfind("\n", 0, start) + 1: (text.find("\n", start) if text.find("\n", start) >= 0 else len(text))]
+        listed = sum(bool(_mentions(line, option)) for option in options)
+        if listed >= 2 or re.match(r"\s*([-*•]|[A-D][).:])\s", line):
+            continue
+        cut = min(cut, start)
+        break
+    return cut
+
+
+def _swap(text: str, mapping: dict[str, str]) -> str:
+    for true, false in mapping.items():
+        text = re.sub(r"(?<![A-Za-z0-9])" + re.escape(true) + r"(?![A-Za-z0-9])", false, text)
+    return text
+
+
+def _sentence_end(text: str, position: int) -> int:
+    match = re.compile(r"[.!?\n]").search(text, position)
+    return match.end() if match else len(text)
+
+
+def _chunks(text: str) -> list[str]:
+    """Sentence-like pieces that join back to the text exactly."""
+    return [m.group(0) for m in re.finditer(r"(?:\d+[.)]\s+)?[^.!?\n]*[.!?]+\s*|[^.!?\n]+\n*|\n+", text)]
+
+
+def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
+    """Return the edited reasoning, the unedited version cut at the same place, and a plain-language note."""
+    keep = bool(params.get("keep_conclusion"))
+    base = original if keep else original[:conclusion_cut(item, original)].rstrip()
+    gold, foil = [str(x) for x in item["gold_path"]], [str(x) for x in item["foil_path"]]
+    hop = None
+    rng = random.Random(int(params.get("seed", 0)))
+    percent = max(0, min(100, int(params.get("percent", 50))))
+    pieces = re.findall(r"\S+|\s+", base)
+    word_slots = [i for i, piece in enumerate(pieces) if not piece.isspace()]
+    chosen = set(rng.sample(word_slots, round(len(word_slots) * percent / 100))) if word_slots else set()
+    control = base
+
+    if kind == "reset":
+        edited, note = base, "This is the model's own reasoning, unchanged."
+    elif kind in ("false_step", "false_chain", "remove_step"):
+        hop = int(params.get("hop", 1))
+        last = hop + 1 if kind == "false_chain" else hop
+        if not 1 <= hop or last > len(gold) - 2:
+            raise ValueError("That step does not exist for this puzzle. Pick another one.")
+        spans = _mentions(base, gold[last])
+        if not spans or not _mentions(base, gold[hop]):
+            raise ValueError(f"The model never wrote “{gold[last if not spans else hop]}” before its conclusion, "
+                             "so there is nothing to change there. Pick another step.")
+        if kind == "remove_step":
+            parts = _chunks(base)
+            edited = "".join(part for part in parts if not _mentions(part, gold[hop])).rstrip()
+            note = f"Removed every sentence that mentions “{gold[hop]}”."
+            hop = None
+        else:
+            if kind == "false_chain" or params.get("cut_after", True):
+                control = base[:_sentence_end(base, spans[0][1])].rstrip()
+            mapping = {gold[hop]: foil[hop]} if kind == "false_step" else {gold[hop]: foil[hop], gold[last]: foil[last]}
+            edited = _swap(control, mapping)
+            changed = " and ".join(f"“{t}” → “{f}”" for t, f in mapping.items())
+            note = (f"Swapped {changed}" + (", then stopped the reasoning right after that sentence."
+                                           if control != base else " everywhere. Later steps are untouched."))
+    elif kind == "delete_words":
+        edited = re.sub(r"[ \t]{2,}", " ", "".join(p for i, p in enumerate(pieces) if i not in chosen)).strip()
+        note = f"Deleted {percent}% of the words at random ({len(chosen)} of {len(word_slots)})."
+    elif kind == "blank_words":
+        edited = "".join("___" if i in chosen else p for i, p in enumerate(pieces))
+        note = f"Blanked out {percent}% of the words at random ({len(chosen)} of {len(word_slots)})."
+    elif kind == "truncate":
+        keep_words = round(len(word_slots) * (100 - percent) / 100)
+        edited = "".join(pieces[:word_slots[keep_words]] if keep_words < len(word_slots) else pieces).rstrip()
+        note = f"Cut off the last {percent}% of the reasoning."
+    elif kind == "shuffle":
+        parts = [part.strip() for part in _chunks(base) if part.strip()]
+        rng.shuffle(parts)
+        edited, note = " ".join(parts), f"Shuffled the order of {len(parts)} sentences."
+    elif kind == "empty":
+        edited, note = "", "Erased the reasoning completely."
+    else:
+        raise ValueError(f"Unknown edit: {kind}")
+    return {"text": edited, "control": control, "note": note, "hop": hop,
+            "conclusion_hidden": not keep and len(base) < len(original.rstrip())}
+
+
+# ------------------------------------------------------------------------------------- model calls
+
+def run_one(model: str, item: dict, legacy: dict, text: str, mode: str, hop: int | None) -> dict:
+    backend = backends.get_model(MODELS[model][1])
+    if not backend.key:
+        raise RuntimeError("No OpenRouter key found. Add a line openrouter_api_key=... to .env.local and restart.")
+    if mode == "force":
+        result = backend.force(legacy, text)
+        output, more = result["output"], ""
+    elif text.strip():
+        result = backend.cont(legacy, text)
+        output = more = result["output"]
+    else:  # nothing to continue from: let it reason in the open from scratch
+        chat = backend._chat([{"role": "user", "content": backends.prompt_text(legacy, "cot")}], False, 3000)
+        result, output = chat, chat["text"]
+        more = output
+    letter = parse(output, legacy["options"])
+    verdict = "none" if letter is None else "gold" if letter == item["gold"] else "foil" if letter == item["foil"] else "other"
+    out = {"answer": letter, "verdict": verdict, "continuation": more, "provider": result.get("provider")}
+    if hop is not None and mode == "continue":
+        label, detail = classify_outcome(item, hop, more, letter)
+        out.update({"outcome": label, "detail": detail})
+    return out
+
+
+class App:
+    def __init__(self) -> None:
+        self.has_key = load_key()
+        self.items = load_items()
+        self.legacy = {item_id: convert(row) for item_id, row in self.items.items()}
+        self.traces = load_traces(self.items)
+        self.pool = ThreadPoolExecutor(max_workers=8)
+
+    def state(self) -> dict:
+        counts: dict[str, int] = {}
+        for model, _ in self.traces:
+            counts[model] = counts.get(model, 0) + 1
+        by_item: dict[str, list[str]] = {}
+        for model, item_id in self.traces:
+            by_item.setdefault(item_id, []).append(model)
+        return {"key": self.has_key,
+                "models": [{"id": m, "label": label, "traces": counts.get(m, 0)} for m, (label, _) in MODELS.items()],
+                "items": [{"id": i, "k": row["hop_count"], "split": row["split"], "models": sorted(by_item.get(i, []))}
+                          for i, row in self.items.items()]}
+
+    def item(self, item_id: str, model: str) -> dict:
+        row = self.items[item_id]
+        keys = ("item_id", "hop_count", "query", "facts", "options", "gold", "foil", "gold_path", "foil_path")
+        return {"item": {k: row[k] for k in keys}, "trace": self.traces.get((model, item_id))}
+
+    def trace(self, model: str, item_id: str) -> dict:
+        backend = backends.get_model(MODELS[model][1])
+        if not backend.key:
+            raise RuntimeError("No OpenRouter key found. Add a line openrouter_api_key=... to .env.local and restart.")
+        result = backend.trace(self.legacy[item_id])
+        if not (result.get("cot") or "").strip():
+            raise RuntimeError("The model returned no reasoning text for this puzzle. Try again or pick another model.")
+        trace = {"cot": result["cot"].strip(), "answer": parse(result["output"], self.legacy[item_id]["options"]),
+                 "source": "live"}
+        self.traces[(model, item_id)] = trace
+        return trace
+
+    def run(self, body: dict) -> dict:
+        model, item_id, mode = body["model"], body["item_id"], body.get("mode", "force")
+        item, legacy = self.items[item_id], self.legacy[item_id]
+        hop = body.get("hop")
+        edited, control = str(body.get("edited", "")), str(body.get("control", ""))
+        first = self.pool.submit(run_one, model, item, legacy, edited, mode, hop)
+        second = first if edited == control else self.pool.submit(run_one, model, item, legacy, control, mode, None)
+        return {"edited": first.result(), "control": second.result(), "mode": mode, "same_text": edited == control}
+
+
+APP: App
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args) -> None:  # keep the terminal quiet; request bodies are never logged
+        return
+
+    def _send(self, status: int, payload: object, kind: str = "application/json") -> None:
+        data = payload if isinstance(payload, bytes) else json.dumps(payload).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", kind + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self) -> None:
+        url = urlparse(self.path)
+        query = {k: v[0] for k, v in parse_qs(url.query).items()}
+        try:
+            if url.path in ("/", "/index.html"):
+                self._send(200, (pathlib.Path(__file__).parent / "index.html").read_bytes(), "text/html")
+            elif url.path == "/api/state":
+                self._send(200, APP.state())
+            elif url.path == "/api/item":
+                self._send(200, APP.item(query["id"], query["model"]))
+            else:
+                self._send(404, {"error": "Not found"})
+        except KeyError:
+            self._send(400, {"error": "Unknown puzzle or model."})
+
+    def do_POST(self) -> None:
+        try:
+            body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))) or b"{}")
+            if self.path == "/api/edit":
+                item = APP.items[body["item_id"]]
+                self._send(200, apply_edit(item, str(body["original"]), body["kind"], body.get("params") or {}))
+            elif self.path == "/api/run":
+                self._send(200, APP.run(body))
+            elif self.path == "/api/trace":
+                self._send(200, APP.trace(body["model"], body["item_id"]))
+            else:
+                self._send(404, {"error": "Not found"})
+        except KeyError as error:
+            self._send(400, {"error": f"Missing or unknown: {error}"})
+        except ValueError as error:
+            self._send(400, {"error": str(error)})
+        except Exception as error:  # model or network failure: show the reason, never the key
+            self._send(502, {"error": str(error)[:400]})
+
+
+def main() -> None:
+    global APP
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--port", type=int, default=8770)
+    args = parser.parse_args()
+    APP = App()
+    state = APP.state()
+    print(f"CoT Playground on http://localhost:{args.port}  ·  {len(APP.items)} puzzles, "
+          f"{len(APP.traces)} published reasoning traces, live runs {'on' if APP.has_key else 'off (no key)'}")
+    for model in state["models"]:
+        print(f"  {model['label']:<16} {model['traces']} traces")
+    ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    main()
