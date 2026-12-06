@@ -1,25 +1,29 @@
-# Hackathon plan · five-person audit
+# AISF Hackathon · human audit summary
 
-**Question.** On the same multi-hop puzzles, how much does written reasoning help when we remove tokens, inject a wrong intermediate, or give Inkling more internal passes?
+## Question and claim
 
-**What we’ll ship.** One reproducible figure with paired results. Start with Qwen accuracy across full, 30% deletion, matched substitution and empty reasoning. Add the incorrect-step and Inkling comparisons where their controls pass.
+On verifiable multi-hop puzzles, how does answer accuracy change when we alter written reasoning, inject a wrong intermediate, or change Inkling’s internal passes? Keep necessity, faithfulness and monitorability distinct. Current results support claims about specific readout conditions, not a general claim that reasoning text faithfully exposes internal computation.
 
-| Owner | Deliverable and handoff |
+## Verified results
+
+- **Main exact ablation:** Qwen3-1.7B, 30 held-out items, hops 1–5. Full reasoning, 30% deletion and 30% matched underscore replacement each scored 29/30; their answer labels matched on all 30 items. Empty reasoning scored 15/30. Empty-minus-full was −46.7 percentage points (95% item-bootstrap interval −63.3 to −30.0). [Figure and reproduction](results/replay/README.md)
+- **False-step readout:** on exact tokens with puzzle facts still visible, replacing the last written intermediate with a length-matched foil led to the foil label in 12/22 forced readouts, versus 0/22 unmodified-cut controls. Earlier edits yielded 1/36 across 18 items that overlap the last-step cohort. This is a forced next-label readout, not generated continuation. Four unedited cuts already mentioned the foil answer; none of those four false-edit readouts chose it. [Audit, figure and command](results/replay/qwen17-heldout-preanswer/README.md)
+- **Continuation pilot failed its gate:** all four true-arm exact continuations failed source identity, and the runner did not stop at the reasoning closer. Do not use its false-arm outcomes as evidence until the runner is fixed and the identity control passes.
+- **Cross-model leaderboard is draft-only:** its current table mixes cohorts and interval methods and mislabels a pooled control as d=1-specific. Do not present its ranking until corrected and reviewed.
+- **Inkling loops:** Milly owns the 1/3-pass controls and must verify the actual pass count before any comparison is included.
+
+## Team and handoffs
+
+| Owner | Deliverable |
 | --- | --- |
-| **Adam** | Freeze puzzle IDs and gold/foil paths for Alan and Milly. Give Francesco verified true/false edits. |
-| **Alan** | Capture Qwen once, verify exact replay, and share the first trace and scorer with Arjun, Adam and Francesco. |
-| **Arjun** | Apply matched masks and plot accuracy by hop count. |
-| **Francesco** | Regenerate from true and false steps with equal budgets. Report correct, foil and other outcomes. |
-| **Milly** | Run Inkling at one and three passes, with full reasoning and immediate answers, on the same items. |
+| **Adam** | Shared puzzle IDs, gold/foil paths and verified edit records. |
+| **Alan** | Exact Qwen capture, replay and H100 queue. |
+| **Arjun** | Matched ablations, paired analysis and figures. |
+| **Francesco** | Corrected exact continuation runner and audited text-route injection results. |
+| **Milly** | Inkling pass-count controls and perturbation comparisons. |
 
-**Compute and timing.** Qwen3-1.7B passed a one-item exact-replay smoke on the Modal H100. One GPU serves three slots: **2:40–3:05** Qwen capture, **3:05–3:20** both edits in the warm session, **3:20–3:40** Inkling. All times EST. Consolidate **4:00**. Lock reporting inputs **4:35**. Build slides **5:00–5:30**. Submit slides, GitHub link and reflection by **6:00**.
+Read [live messages](collab/README.md) and [milestones](collab/MILESTONES.md) before changing a shared interface. Keep text-prefill and exact-token results labeled separately. One H100 job at a time; Alan releases the slot to Milly and records the handoff.
 
-Check team updates with `scripts/collab messages --all`.
+## Deadline
 
-## Audit at 4:00
-
-- Can another person open the first shard and reproduce the figure from the recorded command? Confirm the model, item IDs, comparison and number of complete and missing items.
-- Did the relevant control pass? Check full/empty replay and matched mask indices, equal continuation budgets and a verified foil, or actual loop counts and an immediate-answer check.
-- Does the headline describe the measured behavior? Accuracy after an edit measures reliance in that replay setup. Faithfulness and monitorability require distinct evidence.
-
-[File ownership](AGENTS.md) · [Handoffs and schema](collab/PLAN.md) · [Milestones](collab/MILESTONES.md) · [Protocol](cot-dropout-hackathon.md)
+Consolidate at **4:00 p.m. EST**. Stop new runs at **4:25** and close reporting inputs at **4:35**. Build and lock the figure-first deck **5:00–5:30**. Submit slides, repository link and reflection by **6:00**. See the [pitch outline](writeup/PITCH.md).
