@@ -252,11 +252,10 @@ def analyze(args):
     # --- figure
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    labels = {"cut_mid": "cut mid-sentence\n(original)", "cut_sentence": "cut at sentence\nend",
-              "cut_restate": "sentence cut +\nrestatement", "restate_only": "restatement\nonly (no history)",
-              "fresh_sub": "fresh sub-question\nfrom hop j, immediate",
-              "fresh_sub_force": "fresh sub-question,\nforced readout"}
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True)
+    labels = {"cut_mid": "cut\nmid-sentence\n(original)", "cut_sentence": "cut at\nsentence end*",
+              "cut_restate": "sentence cut\n+ restatement*", "restate_only": "restatement\nonly\n(no history)",
+              "fresh_sub_force": "fresh\nsub-question,\nforced readout", "fresh_sub": "fresh\nsub-question,\nimmediate"}
+    fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.2), sharey=True)
     for ax, m in zip(axes, MODELS):
         for off, rem, col in ((-0.18, 3, "#1f4e79"), (0.18, 4, "#c0504d")):
             xs, ps = [], []
@@ -270,7 +269,8 @@ def analyze(args):
         ax.axhline(0.25, color="gray", lw=0.8, ls=":")
         ax.set_xticks(range(len(CONDS))); ax.set_xticklabels([labels[c] for c in CONDS], fontsize=8)
         ax.set_title(short(m) + " (text route, k=5-8)"); ax.set_ylim(0, 1.05); ax.grid(alpha=0.3, axis="y")
-        ax.set_xlabel("what the model is given before the forced answer")
+        ax.set_xlabel("what the model is given before the answer"
+                      + ("\n* Inkling: 42-60% of these readouts are unparsed (model keeps reasoning); counted wrong" if "inkling" in m else ""), fontsize=9)
     axes[0].set_ylabel("accuracy (95% Wilson CI; correct/n in bars)"); axes[0].legend(fontsize=8, loc="upper left")
     fig.suptitle("Where does the mid-chain deficit come from? Same items, same hop j, different prefixes", fontsize=11)
     fig.tight_layout(); fig.savefig(OUT / "fig_mechanism.png", dpi=150)
