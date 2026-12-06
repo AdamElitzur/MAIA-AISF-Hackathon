@@ -1,3 +1,5 @@
+status: SUPERSEDED by 2003-preanswer-last-step-locality.md — rates here are pooled over hops-remaining d; the effect is almost entirely at d=1 (last written step), so pooled-by-k numbers mix d=1 and d>=2 rows and should not be quoted.
+
 # Pre-answer cut: Qwen3-32B follows an injected wrong intermediate far more than Inkling-2-mini
 
 Route: `or_text_prefill` (OpenRouter, text-conditioned, NOT exact token replay). Models: qwen/qwen3-32b (DeepInfra), thinkingmachines/inkling-2-mini (N=3, PrimeIntellect). Ops `false_pre` / `true_pre` (fixed anchor-relative cut, forced answer); old `*_preanswer` rows ignored. Snapshot, runs still in the incorrect stage. Rates over scorable rows (parse_fail/error/not_found excluded); 95% bootstrap CI over items (rows are pooled over anchors/loop counts, so CIs are narrow when items are few). Source: `results/injection/text_route/<run>/preanswer_rates.csv`; command: `python /tmp/.../preanswer.py <run>` (reads `.runs/<run>/interventions.jsonl`).
