@@ -163,7 +163,7 @@ def boot(d, rng):
 def analyze():
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    rows = [json.loads(l) for l in open(ROWS)]
+    rows = [json.loads(l) for l in (open(ROWS) if ROWS.exists() else gzip.open(OUT / "rows.jsonl.gz", "rt"))]
     with gzip.open(OUT / "rows.jsonl.gz", "wt") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
