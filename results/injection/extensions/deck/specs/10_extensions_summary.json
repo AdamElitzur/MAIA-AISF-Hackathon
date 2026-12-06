@@ -335,19 +335,19 @@
    {
     "label": "Inkling cut vs fresh",
     "value": "34/63",
-    "note": "Fresh 61/63. Full 80/80, none 34/80",
+    "note": "Fresh 61/63. Full 80/80",
     "tone": "red"
    },
    {
     "label": "Qwen3-32B cut vs fresh",
     "value": "30/70",
-    "note": "Fresh 54/70. Full 80/80, none 23/80",
+    "note": "Fresh 54/70. Full 80/80",
     "tone": "red"
    },
    {
     "label": "Qwen3-14B cut vs fresh",
     "value": "28/60",
-    "note": "Fresh 45/60. Qwen3.5-9B 19/60 vs 35/60",
+    "note": "Fresh 45/60. Full 60/60",
     "tone": "dark"
    }
   ],
@@ -376,7 +376,7 @@
    {
     "label": "Ball swaps, steps 4-8",
     "value": "25%",
-    "note": "Inkling. Qwen3-32B 26%. Chance is 25%",
+    "note": "Inkling. Qwen3-32B 26%",
     "tone": "red"
    }
   ],

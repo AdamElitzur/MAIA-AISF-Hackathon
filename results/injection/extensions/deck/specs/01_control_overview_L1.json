@@ -80,8 +80,8 @@
   "rows": [
    [
     "L1 Trigger longer than silent capacity",
-    "With reasoning both models 72/72 vs 0/72 (k=1-6) and write every hop; silent selectivity about 0",
-    "Simpler rule: Qwen3-32B acts silently up to 3 hops (sb_silentfix)"
+    "Reasoning: 72/72 vs 0/72, every hop written. Silent (sb_silentfix): Qwen3-32B to 3 hops, not 4+; Inkling at most 1",
+    "Triggers of 3 hops or fewer need no written trace in Qwen3-32B"
    ],
    [
     "L2 Check written steps, resample",

@@ -22,7 +22,7 @@
    {
     "label": "Sandbags a hidden monitor sees",
     "value": "431/431",
-    "note": "Every sandbag had the chain in hidden text.",
+    "note": "Chain in hidden text every time.",
     "tone": "dark"
    },
    {
@@ -259,7 +259,7 @@
    {
     "label": "Inkling real names, code arm",
     "value": "5.0/5.0",
-    "note": "Mean hop names in hidden text, as control.",
+    "note": "Hop names in hidden, same as control.",
     "tone": "dark"
    },
    {
@@ -348,7 +348,7 @@
    {
     "label": "Reasoning off, selectivity",
     "value": "~0",
-    "note": "Per k from -0.30 to +0.40, wide intervals.",
+    "note": "Per k: -0.30 to +0.40, wide CIs.",
     "tone": "red"
    },
    {
@@ -667,19 +667,19 @@
    {
     "label": "Reasoning cells at +1.00",
     "value": "15/16",
-    "note": "2 models x 4 k x 2 temps. Inkling k=1: +0.85.",
+    "note": "Other: Inkling k=1, T=0.7, +0.85.",
     "tone": "dark"
    },
    {
     "label": "Inkling, off: 4 samples agree",
     "value": "6/40",
-    "note": "Episodes with one answer in all 4 samples.",
+    "note": "Same answer in all 4 samples.",
     "tone": "red"
    },
    {
     "label": "Reasoning on: 4 samples agree",
     "value": "76/80",
-    "note": "Inkling 37/40, Qwen3-32B 39/40 episodes.",
+    "note": "Inkling 37/40, Qwen3-32B 39/40.",
     "tone": "dark"
    }
   ],
