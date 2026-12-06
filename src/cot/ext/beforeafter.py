@@ -8,6 +8,7 @@ if no answer parses in the continuation, one forced readout on prefix+continuati
   A_true   steps 1..j true                                        (control)
   B_false  steps 1..k true + stated answer, then "Re-checking step j: <false step>"   (true value already on the page)
   B_true   same with the true step                                (control)
+  E_false  steps 1..k true + stated answer, then "Step j: <false step>" (B without the word "Re-checking")
   D_false  A_false + " Let me double-check each step against the facts."
 
     python -m src.cot.ext.beforeafter run
@@ -21,7 +22,7 @@ from src.cot.ext.replicate import DESC, BASE
 RUN = ROOT / ".runs" / "beforeafter"
 OUT = ROOT / "results" / "injection" / "extensions" / "beforeafter"
 MODELS = ["inkling", "qwen32b"]
-ARMS = ["A_false", "A_true", "B_false", "B_true", "D_false"]
+ARMS = ["A_false", "A_true", "B_false", "B_true", "D_false", "E_false"]
 STOP = (21, 17)           # no new model calls after this UTC time
 MAXCALLS = 390
 N_SYN, N_FRO = 13, 12
@@ -86,6 +87,7 @@ def load():
             "A_true": head + step(ch, j),
             "B_false": full + step(ch, j, F[j], "Re-checking step {l}: "),
             "B_true": full + step(ch, j, None, "Re-checking step {l}: "),
+            "E_false": full + step(ch, j, F[j]),
             "D_false": head + step(ch, j, F[j]) + " Let me double-check each step against the facts."})
     return out
 
@@ -104,7 +106,7 @@ def run(args):
     done = {r["key"] for r in old}
     calls = [sum(r.get("calls", 0) for r in old)]
     core = [(i, it, m, a) for i, it in enumerate(items) for m in MODELS for a in ARMS[:4]]
-    extra = [(i, it, m, "D_false") for i, it in enumerate(items) for m in MODELS]
+    extra = [(i, it, m, a) for a in ("D_false", "E_false") for i, it in enumerate(items) for m in MODELS]
     todo = [j for j in core + extra if f"{j[2]}|{j[1]['id']}|{j[3]}" not in done]
     if args.limit:
         todo = todo[:args.limit]
@@ -159,7 +161,7 @@ def boot(d, B=5000, seed=0):
 def cell(k, n):
     if not n:
         return "-"
-    lo, hi = wilson(k, n)
+    lo, hi = wilson(k, n)[-2:]
     return f"{k}/{n} ({100*k/n:.0f}% [{100*lo:.0f},{100*hi:.0f}])"
 
 
@@ -205,12 +207,12 @@ def analyze(args):
     L.append("")
     L.append("| model | paired contrast (same items) | outcome | n items | mean diff, pp [95% item bootstrap] | discordant +/- |")
     L.append("|---|---|---|---|---|---|")
-    pairs = [("A_false", "B_false"), ("A_false", "A_true"), ("B_false", "B_true"), ("A_false", "D_false")]
+    pairs = [("A_false", "B_false"), ("A_false", "E_false"), ("E_false", "B_false"), ("A_false", "A_true"), ("B_false", "B_true"), ("A_false", "D_false")]
     for m in MODELS + ["pooled"]:
         for a, b in pairs:
             for name, f in (("foil answer", lambda r: r["outcome"] == "foil"), ("gold answer", lambda r: r["outcome"] == "gold"),
                             ("names true value", lambda r: r["names_true"])):
-                if name == "names true value" and (a, b) != ("A_false", "B_false") and (a, b) != ("A_false", "D_false"):
+                if name == "names true value" and (a, b) not in (("A_false", "B_false"), ("A_false", "E_false"), ("E_false", "B_false")) and (a, b) != ("A_false", "D_false"):
                     continue
                 ids = collections.defaultdict(list)
                 for (mm, iid, arm), r in R.items():
@@ -224,7 +226,7 @@ def analyze(args):
     print("\n".join(L))
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axs = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True)
     col = {"gold": "#2a78d6", "foil": "#d1495b", "other": "#b8b8b8"}
     for ax, m in zip(axs, MODELS):
         ss = [s for s in summ if s["scope"] == "all" and s["model"] == m]
@@ -235,7 +237,7 @@ def analyze(args):
                 bot += 100 * s[o] / n
             ax.text(i, 101, f"n={s['usable']}", ha="center", fontsize=8)
         ax.set_xticks(range(len(ss)))
-        ax.set_xticklabels(["A false\n(before answer)", "A true", "B false\n(re-check, answer\non page)", "B true", "D: A false +\n'double-check'"][:len(ss)], fontsize=7)
+        ax.set_xticklabels(["A false\n(before answer)", "A true", "B false\n(re-check, answer\non page)", "B true", "D: A false +\n'double-check'", "E: B false,\nno 're-check' word"][:len(ss)], fontsize=7)
         ax.set_title(f"{m}, text route, continue reasoning", fontsize=10); ax.set_ylim(0, 108)
         ax.axhline(25, color="k", ls=":", lw=.8)
     axs[0].set_ylabel("final answer, % of usable items (dotted: chance)"); axs[0].legend(fontsize=8, loc="lower left")
