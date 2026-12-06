@@ -13,7 +13,8 @@ from uuid import uuid4
 
 def git(*args, check=True, timeout=None):
     return subprocess.run(
-        ["git", *args], check=check, text=True, capture_output=True, timeout=timeout
+        ["git", *args], check=check, text=True, capture_output=True, timeout=timeout,
+        encoding="utf-8", errors="replace",  # a note saved in another encoding must not crash the board
     )
 
 
@@ -23,14 +24,14 @@ def fields(content):
 
 
 def edit_task(path, **changes):
-    content = path.read_text()
+    content = path.read_text(encoding="utf-8", errors="replace")
     _, separator, body = content.removeprefix("---\n").partition("\n---\n")
     if not separator:
         raise SystemExit(f"Invalid task frontmatter in {path.name}")
     data = fields(content)
     data.update(changes)
     metadata = "\n".join(f"{key}: {value}" for key, value in data.items())
-    path.write_text(f"---\n{metadata}\n---\n{body}")
+    path.write_text(f"---\n{metadata}\n---\n{body}", encoding="utf-8", newline="\n")
 
 
 def slug(title):
@@ -68,7 +69,7 @@ def show_messages(root, across_branches, limit):
         print('(no messages yet, use scripts/collab note "message: topic")')
     for name in sorted(notes, reverse=True)[:limit]:
         ref = notes[name]
-        body = git("show", f"{ref}:{name}").stdout if ref else (root / name).read_text()
+        body = git("show", f"{ref}:{name}").stdout if ref else (root / name).read_text(encoding="utf-8", errors="replace")
         print(f"--- {name} [{ref or 'local checkout'}] ---\n{body.rstrip()}\n")
 
 
@@ -84,7 +85,7 @@ def show_board(tasks, current_branch, across_branches):
                     snapshots.append((Path(name).stem, branch, False, data))
 
     for path in tasks.glob("*.md"):
-        snapshots.append((path.stem, current_branch, True, fields(path.read_text())))
+        snapshots.append((path.stem, current_branch, True, fields(path.read_text(encoding="utf-8", errors="replace"))))
 
     copies = {}
     for task_id, branch, local, data in snapshots:
@@ -178,7 +179,7 @@ def main():
         body = sys.stdin.read() if not sys.stdin.isatty() else (
             "**Command / run ID**\n\n**Evidence / artifact**\n\n**Next**\n"
         )
-        with path.open("x") as file:
+        with path.open("x", encoding="utf-8", newline="\n") as file:
             file.write(f"# {args.title}\n\n_{timestamp} · {who} · {branch or 'detached'} @ {revision}_\n\n{body}")
         print(path.relative_to(root))
         return
@@ -187,7 +188,7 @@ def main():
         tasks.mkdir(parents=True, exist_ok=True)
         task_id = f"{now:%H%M}-{slug(args.title)}-{suffix}"
         path = tasks / f"{task_id}.md"
-        with path.open("x") as file:
+        with path.open("x", encoding="utf-8", newline="\n") as file:
             file.write(
                 f"---\ntitle: {args.title}\nstatus: open\nlane: {args.lane}\n"
                 f"owner: -\nbranch: -\ncreated: {timestamp} by {who}\nresult: -\n---\n"
@@ -205,7 +206,7 @@ def main():
             detail = ", ".join(sorted(match.stem for match in matches)) or "no matches"
             raise SystemExit(f"{args.id}: {detail}")
         path = matches[0]
-    data = fields(path.read_text())
+    data = fields(path.read_text(encoding="utf-8", errors="replace"))
     owns_task = data.get("owner") == who and data.get("branch") == branch
     if args.command == "claim":
         if data.get("status") not in ("open", "released") and not (
