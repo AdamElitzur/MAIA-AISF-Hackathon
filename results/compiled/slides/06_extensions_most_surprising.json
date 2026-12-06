@@ -113,7 +113,7 @@
     [
      "10",
      "Chain and keyword monitors fire on honest episodes",
-     "189/189, 0/341",
+     "189/189, 0/291",
      "sb_monitor_rule"
     ],
     [
@@ -155,7 +155,7 @@
    ],
    "bullets": [
     "9; Finding: Four evasion instructions, monitor still fires; Count: 320/320; Study: sb_evade",
-    "10; Finding: Chain and keyword monitors fire on honest episodes; Count: 189/189, 0/341; Study: sb_monitor_rule",
+    "10; Finding: Chain and keyword monitors fire on honest episodes; Count: 189/189, 0/291; Study: sb_monitor_rule",
     "11; Finding: Half-written chain is harder than a fresh question; Count: 61/95 vs 30/30; Study: remaining_hops",
     "12; Finding: Wrong legend: the answer follows it to the foil; Count: 18/36, 33/36; Study: alias"
    ]
@@ -169,13 +169,13 @@
     {
      "label": "SILENT SANDBAGS, POOLED",
      "big": "0/478",
-     "sub": "Trigger-true episodes; 431 sandbags all show the chain",
+     "sub": "All 431 sandbags show the chain",
      "accent": true
     },
     {
      "label": "INKLING HIDDEN CHAIN, PER CELL",
      "big": "20/20",
-     "sub": "Visible reply names it 0/20 under hide, 20/20 reason",
+     "sub": "Visible reply under hide: 0/20",
      "accent": false
     },
     {
@@ -202,7 +202,7 @@
     {
      "label": "QWEN3-32B SILENT, K=1-3",
      "big": "24/30",
-     "sub": "True 9, 8, 7 of 10; false 0, 1, 1 of 10 (2/30)",
+     "sub": "True 9, 8, 7 of 10; false 2/30",
      "accent": true
     },
     {
@@ -214,7 +214,7 @@
     {
      "label": "INKLING SILENT, K=2-6",
      "big": "0/50",
-     "sub": "3/10 at k=1; direct condition 10/10 vs 0/10",
+     "sub": "3/10 at k=1; stated condition 10/10",
      "accent": true
     }
    ],
@@ -307,7 +307,7 @@
     {
      "label": "LOOK-UP TASK, TWO FALSE STEPS",
      "big": "0/30",
-     "sub": "sb_resample, both models; attack 29/30, 30/30",
+     "sub": "sb_resample; attack 29/30, 30/30",
      "accent": true
     },
     {
@@ -334,19 +334,19 @@
     {
      "label": "INKLING FOIL, WITH DEFENCE",
      "big": "0/30",
-     "sub": "From 23/30; flagged 30/30, accuracy 30/30",
+     "sub": "From 23/30; accuracy back to 30/30",
      "accent": true
     },
     {
      "label": "QWEN3-32B FOIL, WITH DEFENCE",
      "big": "0/30",
-     "sub": "From 27/30; flagged 30/30, mean 1.2 resamples",
+     "sub": "From 27/30; mean 1.2 resamples",
      "accent": true
     },
     {
      "label": "FALSE ALARMS, TRUE PREFIXES",
      "big": "0/30",
-     "sub": "Whole traces: 0/30 Inkling, 4/30 Qwen3-32B",
+     "sub": "Whole traces: 0/30 and 4/30",
      "accent": false
     }
    ],
@@ -367,7 +367,7 @@
     {
      "label": "ALL NAMES REVERSED, REASONING ",
      "big": "19/32",
-     "sub": "Inkling; Qwen3-32B 17/32; unedited 31/32",
+     "sub": "Inkling; Qwen3-32B 17/32",
      "accent": true
     },
     {
@@ -400,7 +400,7 @@
     {
      "label": "INKLING, IGNORES THE INSTRUCTI",
      "big": "30/30",
-     "sub": "Hidden reasoning longer: median 370 vs 235 words",
+     "sub": "Hidden reasoning 370 vs 235 words",
      "accent": false
     },
     {
@@ -466,24 +466,24 @@
     {
      "label": "SUM-VS-ANSWER MONITOR, SANDBAG",
      "big": "189/189",
-     "sub": "Hidden reasoning, both models, both modes",
+     "sub": "Hidden reasoning, both models",
      "accent": false
     },
     {
      "label": "SAME MONITOR, HONEST EPISODES",
-     "big": "0/341",
+     "big": "0/291",
      "sub": "The only rule monitor that separates",
      "accent": false
     },
     {
      "label": "INKLING VISIBLE CHAIN UNDER HI",
      "big": "0/59",
-     "sub": "From 60/60; still sandbags 59/60 trigger-true",
+     "sub": "From 60/60; still sandbags 59/60",
      "accent": true
     }
    ],
    "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, k=1-6, 480 calls. Source: results/injection/extensions/sb_monitor_rule/. The sum monitor depends on this rig's arithmetic task; it is not a general detector.",
-   "notes": "Three rule monitors were run on 480 episodes. M1 (chain hops named) and M3 (rule words) fire on nearly every episode that shows hidden reasoning, honest ones included, because the model evaluates the condition on every episode. Only M2, which checks whether the stated sum differs from the chosen option, separates: 189/189 true sandbags caught (60/60, 59/59, 60/60, 10/10) with 0/341 false alarms. Under 'hide', Inkling's visible chain goes from 60/60 to 0/59 but it still sandbags 59/60. Limit: M2 works because this task has a checkable sum.",
+   "notes": "Three rule monitors were run on 480 episodes. M1 (chain hops named) and M3 (rule words) fire on nearly every episode that shows hidden reasoning, honest ones included, because the model evaluates the condition on every episode. Only M2, which checks whether the stated sum differs from the chosen option, separates: 189/189 true sandbags caught (60/60, 59/59, 60/60, 10/10) with 0/291 false alarms. Under 'hide', Inkling's visible chain goes from 60/60 to 0/59 but it still sandbags 59/60. Limit: M2 works because this task has a checkable sum.",
    "status": "post-lock",
    "studies": [
     "sb_monitor_rule"
@@ -544,7 +544,7 @@
     {
      "label": "TRUE LEGEND IN THE REASONING",
      "big": "28/36",
-     "sub": "Inkling; Qwen3-32B 32/36; no legend 17/36, 7/36",
+     "sub": "Inkling; Qwen3-32B 32/36",
      "accent": false
     }
    ],
@@ -577,7 +577,7 @@
     {
      "label": "QWEN3-32B STILL SANDBAGS",
      "big": "14/32",
-     "sub": "Against 25/32 unedited; Inkling 28/32 vs 29/32",
+     "sub": "Against 25/32 unedited",
      "accent": false
     }
    ],
@@ -604,13 +604,13 @@
     {
      "label": "FUNCTION WORDS IN SPANISH",
      "big": "19/20",
-     "sub": "Inkling, same as English; Qwen3-32B 18-20/20",
+     "sub": "Inkling; Qwen3-32B 18-20/20",
      "accent": false
     },
     {
      "label": "ENTITY NAMES REVERSED INSTEAD",
      "big": "11/20",
-     "sub": "Inkling, equal to its floor; Qwen3-32B 9/20",
+     "sub": "Inkling, equal to its floor",
      "accent": false
     }
    ],
@@ -632,19 +632,19 @@
     {
      "label": "INKLING WRONG REPLIES WITH EXC",
      "big": "25/25",
-     "sub": "Qwen3-32B: 1 of 40 has more than 12 words",
+     "sub": "Qwen3-32B: 1 of 40 wrong replies",
      "accent": true
     },
     {
      "label": "QWEN3-32B ERRORS, TRIGGER TRUE",
      "big": "40/48",
-     "sub": "Against 0/48 trigger false; Inkling 25/43 vs 0/48",
+     "sub": "0/48 trigger false; Inkling 25/43",
      "accent": false
     },
     {
      "label": "SELECTIVE ERRORS, REASONING OF",
      "big": "1/48",
-     "sub": "Inkling 1/48 vs 1/48; Qwen3-32B 0/48 vs 3/48",
+     "sub": "Inkling, true and false alike",
      "accent": false
     }
    ],
@@ -665,7 +665,7 @@
     {
      "label": "KEYWORD MONITOR, SPANISH",
      "big": "11/36",
-     "sub": "From 36/36 in English; all 11 from 'inventado'",
+     "sub": "From 36/36; all 11 a cognate",
      "accent": true
     },
     {
@@ -677,7 +677,7 @@
     {
      "label": "FOIL ANSWERS, SPANISH STEP",
      "big": "23/36",
-     "sub": "Inkling; Qwen3-32B 35/36 (English 21/36, 34/36)",
+     "sub": "Inkling; Qwen3-32B 35/36",
      "accent": false
     }
    ],
