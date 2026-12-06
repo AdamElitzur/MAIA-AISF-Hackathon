@@ -105,6 +105,23 @@ def side_table():
     return [(k[0], k[1], *v) for k, v in sorted(agg.items())] + [(ref,)]
 
 
+def writer_reader():
+    """2x2 from Milly's native forced pre-answer rows (hops 5-8): writer passes x reader passes."""
+    txt = ""
+    for ref in ("origin/milly/loops", "origin/main"):
+        txt = git("show", f"{ref}:results/loops/native/forced_pre_rows.jsonl")
+        if txt:
+            break
+    M = {}
+    for l in txt.splitlines():
+        d = json.loads(l)
+        if d["hop_count"] < 5 or d["status"] != "ok" or d["arm"] not in ("pre_identity", "pre_cross_from1_identity", "pre_cross_from3_identity"):
+            continue
+        w = d["source_loop_count"] or d["loop_count"]
+        k = M.setdefault((w, d["loop_count"]), [0, 0]); k[0] += bool(d["correct"]); k[1] += 1
+    return M
+
+
 def heat(ax, M, N, xl, yl, cmap, vmin, vmax, fmt, title, ylabels):
     im = ax.imshow(M, cmap=cmap, vmin=vmin, vmax=vmax, aspect="auto")
     ax.set_xticks(range(len(xl)), xl, fontsize=14)
@@ -164,10 +181,11 @@ def main():
         w = csv.DictWriter(f, keys); w.writeheader(); w.writerows(csvrows)
 
     two = mode == "real"
-    fig, axs = plt.subplots(1, 2 if two else 1, figsize=(15 if two else 8.5, 9.5), squeeze=False)
+    wr = writer_reader() if not two else {}
+    fig, axs = plt.subplots(1, 2 if (two or wr) else 1, figsize=(15 if (two or wr) else 8.5, 9.5), squeeze=False)
     axs = axs[0]
     cm = "cividis"
-    im = heat(axs[0], A, N, xl, ylab, cm, 0, 1, lambda i, j: f"{A[i,j]*100:.0f}%\nn={N[i,j]}", "accuracy (cell: acc, n)", ylab)
+    im = heat(axs[0], A, N, xl, ylab, cm, 0, 1, lambda i, j: f"{A[i,j]*100:.0f}%\nn={N[i,j]}", "A: text route (no loops sweep)" if not two else "accuracy (cell: acc, n)", ylab)
     axs[0].set_ylabel("% of pre-answer reasoning ablated\n(truncating the END)", fontsize=14)
     axs[0].set_xlabel(xlabel, fontsize=14)
     plt.colorbar(im, ax=axs[0], label="accuracy", fraction=.046)
@@ -179,6 +197,13 @@ def main():
         axs[1].set_xlabel(xlabel, fontsize=14)
         plt.colorbar(im2, ax=axs[1], label="accuracy difference", fraction=.046)
         sup = "Loops x %-ablated square: Inkling, Adam cohort (k=5-8)"
+    elif wr:
+        B = np.array([[wr[(w, r)][0] / wr[(w, r)][1] if (w, r) in wr else np.nan for r in (1, 3)] for w in (1, 3)])
+        heat(axs[1], B, None, ["1", "3"], ["1", "3"], cm, 0, 1,
+             lambda i, j: f"{B[i,j]*100:.0f}%\n{wr[((1,3)[i],(1,3)[j])][0]}/{wr[((1,3)[i],(1,3)[j])][1]}", "B: native exact route (Inkling), 50% pre-answer cut\nwriter x reader passes (chance ~20%)", ["1", "3"])
+        axs[1].set_ylabel("passes that wrote the trace", fontsize=14)
+        axs[1].set_xlabel("passes that read it and answer", fontsize=14)
+        sup = "INTERIM - panel A is NOT the loops experiment; panel B is native (1/3 passes only; 1 pass off-distribution)"
     else:
         sup = "INTERIM - not the loops experiment (text route, Adam cohort k=5-8)"
     fig.suptitle(sup, fontsize=16, color="firebrick" if not two else "black")
@@ -199,6 +224,12 @@ def main():
         md += ["INTERIM: no `runner_forced` rows from the loops lane were available when this was built. Columns are two text-route "
                "models, NOT loop counts, and there is no rescue panel. Sources: `.runs/fine_trunc_*` (op pre_truncate, 0-25%) and "
                "`.runs/abl_pre_*` (50-100%). The real square replaces this when rerun after Milly's rows land.", ""]
+    if wr:
+        md += ["## Panel B: native writer x reader (forced pre-answer, 50% cut, hops 5-8, n=80/cell, chance 20-25%)", "",
+               "From `results/loops/native/forced_pre_rows.jsonl` (arms pre_identity, pre_cross_from1/3_identity), run forced-20261206-153542. Rows = passes that wrote the trace, columns = passes at readout.", "",
+               "| writer \\ reader | 1 | 3 |", "|---|---|---|"]
+        md += [f"| {w} | " + " | ".join(f"{wr[(w,r)][0]}/{wr[(w,r)][1]}" for r in (1, 3)) + " |" for w in (1, 3)]
+        md += ["", "1 pass is off the 3-pass post-training distribution."]
     if side:
         md += [f"## Side table: native loops, hops 5-8, 1 vs 3 passes (`results/loops/metrics.csv`, {side[-1][0]})", "",
                "Pooled over hop bands 5-6 and 7-8. correct / scored (attempted); may be partial and is not the pre-truncate square.", "",

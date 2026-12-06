@@ -151,6 +151,13 @@ def mech(a):
         for lab, msk in bins:
             if msk.sum():
                 md.append(f"| {k} | {lab} | {int(msk.sum())} | {y[msk].mean():.2f} |")
+    md += ["", "## false_d1 follow by source x whether the final-answer entity is already named in the cut", "",
+           "| source | final entity in cut | follow k/n | rate |", "|---|---|---|---|"]
+    for s_ in SRC:
+        for v in (0, 1):
+            sel = [r["followed"] for r, f in data if r["source"] == s_ and f["fin_in_cut"] == v]
+            if sel:
+                md.append(f"| {nm[s_]} | {'yes' if v else 'no'} | {int(sum(sel))}/{len(sel)} | {np.mean(sel):.2f} |")
     # regression: standardised features + source dummies + target dummies
     X = np.array([[f[k] for k in fnames] for _, f in data], float)
     Z = (X - X.mean(0)) / (X.std(0) + 1e-9)
