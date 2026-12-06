@@ -83,16 +83,13 @@ def sec_allrows(h):
              ("results/compiled/CLAIMS_CHECK.md", "claims check")]
     ls = "".join(f'<li><a href="{BASE}{p}"><code>{p}</code></a>: {d}</li>' for p, d in links)
     return f"""{CSS}
-<section id="e4-allrows"><div class="kicker">9c · Every result</div>
-<h2>Every result: {total} rows, one per experiment</h2>
-<input id="e4-filter" type="search" placeholder="Filter rows by text (id, model, status, result)...">
-{tables}
-<h3>Corrections</h3>
-<p><b>Numbers that changed on recount: quote the 'use' column</b></p>
+<section id="e4-allrows"><div class="kicker">9c · Corrections</div>
+<h2>Numbers that changed on recount</h2>
+<p class="lede">Every catalogued experiment ({total} rows) is listed in the UI tab's "Every result" section at the end of the page and in <a href="{BASE}results/final/ALL_EXPERIMENTS.md"><code>results/final/ALL_EXPERIMENTS.md</code></a>. These are the values that changed when the section writers recounted from committed rows.</p>
+<p><b>Quote the "use" column.</b></p>
 {corr}
 <div class="label">Read next</div><ul>{ls}</ul>
 {h["source"]("results/final/all_experiments.csv", "python3 scripts/merge_catalog.py")}
-{JS}
 </section>"""
 
 
@@ -103,4 +100,4 @@ def _safe(h):
         return f'<section id="e4-allrows"><h2>Every result</h2><p>Unavailable: {h["E"](str(e))}</p></section>'
 
 
-PARTS = [("e4-catalog", "e4-allrows", "Every result", _safe)]
+PARTS = [("e4-catalog", "e4-allrows", "Corrections", _safe)]
