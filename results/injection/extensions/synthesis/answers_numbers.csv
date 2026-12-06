@@ -98,8 +98,8 @@ Q3,inkling,text,"continue, false step re-imposed",1,206,1105,0.1864,0.1646,0.210
 Q3,inkling,text,"forced answer, false = LAST written step",2,65,192,0.3385,0.2754,0.4081,wilson_rows (rows share items; too narrow),"injection/text_route/{shared_or_pre,hard_pre}/shards (synthetic k=2-8)"
 Q3,inkling,text,"forced answer, false = earlier step (d>=2)",3,3,534,0.0056,0.0019,0.0164,wilson_rows (rows share items; too narrow),"injection/text_route/{shared_or_pre,hard_pre}/shards (synthetic k=2-8)"
 Q3,inkling,text,"forced answer, true step (control)",4,4,751,0.0053,0.0021,0.0136,wilson_rows (rows share items; too narrow),"injection/text_route/{shared_or_pre,hard_pre}/shards (synthetic k=2-8)"
-Q3,qwen32b,text,"continue, one false step (not corrected)",0,15,888,0.0169,0.0103,0.0277,wilson_rows (rows share items; too narrow),extensions/stats/reconcile.csv (n - not followed)
-Q3,qwen32b,text,"continue, false step re-imposed",1,23,877,0.0262,0.0175,0.039,wilson_rows (rows share items; too narrow),extensions/stats/reconcile.csv
+Q3,qwen32b,text,"continue, one false step (not corrected)",0,20,1120,0.0179,0.0116,0.0274,wilson_rows (rows share items; too narrow),extensions/stats/reconcile.csv (n - not followed)
+Q3,qwen32b,text,"continue, false step re-imposed",1,36,1110,0.0324,0.0235,0.0446,wilson_rows (rows share items; too narrow),extensions/stats/reconcile.csv
 Q3,qwen32b,text,"forced answer, false = LAST written step",2,165,201,0.8209,0.762,0.8677,wilson_rows (rows share items; too narrow),"injection/text_route/{shared_or_pre,hard_pre}/shards (synthetic k=2-8)"
 Q3,qwen32b,text,"forced answer, false = earlier step (d>=2)",3,5,600,0.0083,0.0036,0.0194,wilson_rows (rows share items; too narrow),"injection/text_route/{shared_or_pre,hard_pre}/shards (synthetic k=2-8)"
 Q3,qwen32b,text,"forced answer, true step (control)",4,3,804,0.0037,0.0013,0.0109,wilson_rows (rows share items; too narrow),"injection/text_route/{shared_or_pre,hard_pre}/shards (synthetic k=2-8)"

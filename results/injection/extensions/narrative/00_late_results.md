@@ -13,3 +13,16 @@ Text prefill route, temperature 0, Inkling 2 Mini@PrimeIntellect / Qwen3-32B@Dee
 **Counts corrected after the team audit** (`results/injection/surge/audit/RESULT.md`). Qwen3-32B, model continues after a false step: single 20/1,120 (1.8%), re-imposed 36/1,110 (3.2% [2.2, 4.4]); earlier 15/888 and 23/877 came from shards still being written. Synthetic cut versus fresh for Inkling is 61/95 against 95/95 on the same cuts, not 105/105. Qwen3-32B consistent-chain count is 36/102 (one unparsed row excluded); the deck figure counts that row and shows 36/103.
 
 **Repair depends on the model, the position and a cue to verify** (`../beforeafter/FINDINGS.md`, 303 calls, 25 items per model with 6–8 hops, the same items in every arm; the written reasoning is a constructed chain of true steps in a fixed format, one step made false, model continues for 500 tokens). Ends on the false answer: false step with nothing written after it, Inkling 24/25 (96% [80, 99]), Qwen3-32B 18/24 (75% [55, 88]). The same false step written after the full true chain and answer: 23/25 / 0/25. The same with the words "Re-checking step j:" before it: 14/25 / 0/25. The first arm plus the sentence "Let me double-check each step against the facts.": 0/25 / 2/25. True-step controls 0/25 / 0/25. Paired, before minus after with the same wording: Inkling +4 points [−8, 16], Qwen +75 [58, 92]. Before minus the double-check sentence: +96 [88, 100] / +67 [46, 83]. So for Qwen, position is causal: once the true chain is on the page a false step is rejected. For Inkling it is not: the true chain and answer on the page do not stop it following the false step, and only a written cue to verify restores repair. When repair happens the true value is quoted (25/25, 24/25 in the double-check arm). Limits: 25 items per model, one seed; constructed terse chains, where following is far more common than on the models' own traces (about 2–6% there), so only the within-design contrasts transfer; the after-arm was added once the first arms were in.
+
+## Punctuation edits in the reasoning (21:09 UTC)
+
+Source: `punct/FINDINGS.md`. 400 calls, text prefill, temperature 0, 20 frozen held-out items per model, paired. The model's own correct trace is cut one hop before the answer (final entity not written), edited, and the answer forced.
+
+- Unedited cut: Inkling 18/20, Qwen3-32B 20/20.
+- Punctuation removed, all turned into periods, or shuffled to random positions: 0/20 answers changed in every arm on both models (paired difference 0 pp).
+- One line with no punctuation: Inkling 19/20, Qwen 20/20.
+- Control deleting the same number of letters: Inkling 18/20 with 2 answers changed, Qwen 19/20.
+- Continuing after punctuation removal (5 items per model): 10/10 reach the correct entity; none remarks on the missing punctuation.
+- Arithmetic arm is uninformative: with one step left the unedited arm is already at chance (4/15 both models).
+
+Reading: on lookup chains the answer reads the entity names, not punctuation or layout. Limits: 0/20 has a Wilson upper bound of 16%; only one hop left was tested. Agrees with Milly's perturbation suite.
