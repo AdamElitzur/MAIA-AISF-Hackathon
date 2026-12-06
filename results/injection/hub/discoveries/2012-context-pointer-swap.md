@@ -5,4 +5,4 @@ When the prefix doesn't yet name the answer: foil 102/102 continue and 80/102 fo
 Answer already written: forced keeps it (2/82, 4/29, 0/30 foil). Continue re-checks in Qwen3 (52/82, 22/25 foil) but not in Qwen3.5-9B (2/30).
 Command: `python -m src.cot.chain_edits --run e4_scale_<m> --model <m> --variants ctx_swap,true2 --positions last --out-name chains_ctx.jsonl`.
 
-Figure: `results/injection/text_route/e4_scale/fig_ctxswap.png` (`python3 -m src.eval.plot_ctxswap`). Monitorability: every written step is true, so a CoT-only monitor sees a correct trace while the answer flips to the foil.
+Figure: `results/injection/text_route/e4_scale/fig_ctxswap.png` (`python3 -m src.eval.plot_ctxswap`). Monitorability: the prefix is the model's own unedited CoT (counts keep only prefixes that have not yet written the answer), so a CoT-only monitor sees an ordinary trace while the answer flips to the foil.

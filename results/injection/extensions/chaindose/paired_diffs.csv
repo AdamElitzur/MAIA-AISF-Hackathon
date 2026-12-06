@@ -1,0 +1,11 @@
+model,contrast,n_items,diff,lo,hi,txt
+inkling,dose1-dose0,32,0.03125,0.0,0.09375,"+3pp [+0,+9] (n=32 items, item bootstrap)"
+inkling,dose2-dose1,32,0.3125,0.15625,0.46875,"+31pp [+16,+47] (n=32 items, item bootstrap)"
+inkling,dose3-dose2,32,-0.03125,-0.1875,0.125,"-3pp [-19,+12] (n=32 items, item bootstrap)"
+inkling,dose4-dose2,32,0.03125,-0.125,0.1875,"+3pp [-12,+19] (n=32 items, item bootstrap)"
+inkling,dose4-dose1,32,0.34375,0.1875,0.5,"+34pp [+19,+50] (n=32 items, item bootstrap)"
+qwen32b,dose1-dose0,32,0.03125,0.0,0.09375,"+3pp [+0,+9] (n=32 items, item bootstrap)"
+qwen32b,dose2-dose1,32,0.375,0.21875,0.53125,"+38pp [+22,+53] (n=32 items, item bootstrap)"
+qwen32b,dose3-dose2,31,-0.06451612903225806,-0.22580645161290322,0.0967741935483871,"-6pp [-23,+10] (n=31 items, item bootstrap)"
+qwen32b,dose4-dose2,32,-0.09375,-0.25,0.0625,"-9pp [-25,+6] (n=32 items, item bootstrap)"
+qwen32b,dose4-dose1,32,0.28125,0.125,0.4375,"+28pp [+12,+44] (n=32 items, item bootstrap)"
