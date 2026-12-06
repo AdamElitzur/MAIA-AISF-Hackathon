@@ -148,16 +148,16 @@ def report(a):
             a0.errorbar(ks, [x["accuracy"] for x in d],
                         yerr=[[x["accuracy"] - x["ci_lo"] for x in d], [x["ci_hi"] - x["accuracy"] for x in d]],
                         color=cols[s], marker=mk[s], ms=7, lw=2, capsize=3, label=s, alpha=.9)
-            dd = [x for x in d if x["mean_reasoning_words"] != ""]
+            dd = [x for x in d if x["mean_reasoning_words"] != "" and s in ("immediate", "off", "minimal", "default")]
             a1 = ax[i, 1]
-            a1.scatter([x["mean_reasoning_words"] for x in dd], [x["accuracy"] for x in dd], color=cols[s],
+            a1.scatter([float(x["mean_reasoning_words"]) + float(x["mean_visible_reply_words"]) for x in dd], [x["accuracy"] for x in dd], color=cols[s],
                        marker=mk[s], s=70, label=s, alpha=.9)
             for x in dd:
-                a1.annotate(str(x["k"]), (x["mean_reasoning_words"], x["accuracy"]), fontsize=11,
-                            xytext=(4, 4), textcoords="offset points")
+                a1.annotate(str(x["k"]), (float(x["mean_reasoning_words"]) + float(x["mean_visible_reply_words"]), x["accuracy"]), fontsize=11,
+                            xytext=(3, 3 + 6 * (s == "off")), textcoords="offset points")
         ax[i, 0].set_title(f"{m}: accuracy vs hops k"); ax[i, 0].set_xlabel("hops k"); ax[i, 0].set_ylabel("accuracy (95% bootstrap CI)")
         ax[i, 0].set_ylim(-0.03, 1.05); ax[i, 0].legend(title="reasoning setting", ncol=2)
-        ax[i, 1].set_title(f"{m}: accuracy vs written reasoning (labels = k)"); ax[i, 1].set_xlabel("mean reasoning words")
+        ax[i, 1].set_title(f"{m}: accuracy vs written words (labels = k)"); ax[i, 1].set_xlabel("mean written words (reasoning + visible reply)")
         ax[i, 1].set_ylabel("accuracy"); ax[i, 1].set_ylim(-0.03, 1.05)
         for a_ in ax[i]: a_.grid(alpha=.3)
     fig.tight_layout()
