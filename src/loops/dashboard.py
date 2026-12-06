@@ -851,7 +851,7 @@ def sec_takeaways():
 <div class="two">
 <div class="card yes"><h3>Supported</h3><ul>
 <li><b>Necessity.</b> On these puzzles, models need some written reasoning: removing it costs Qwen3-1.7B 47 points.</li>
-<li><b>Locality.</b> What carries the answer is the <b>last written step</b>. Cutting the end hurts, and a false last step flips 82% of Qwen3-32B answers. Random word loss and earlier false steps cost far less.</li>
+<li><b>Locality.</b> What carries the answer is the <b>last written step</b>. Cutting the end hurts, and a false last step flips 82% of Qwen3-32B answers (unfiltered, pooled k=1–8; 86% leak-clean; held-out k=5–8: 85%, 163/191). Random word loss and earlier false steps cost far less.</li>
 <li><b>Repair.</b> Allowed to continue, models usually re-derive from the facts (Qwen3-32B ends on the lie 1.8% of the time, Inkling 5.9%; mostly because the answer was already written: before it, Inkling follows 60/262).</li>
 <li><b>The text can be all true and the answer still wrong.</b> Swapping one prompt fact flips 323/324 continuations while the written steps are the model's own, unedited.</li>
 <li><b>Content over form.</b> Entity names and step order carry the signal. Punctuation, case and stopwords don't.</li>
@@ -977,7 +977,7 @@ def build():
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
         ("r1", "−47 pp", "Qwen3-1.7B accuracy when the written reasoning is removed"),
         ("r2", "0.28 vs 0.94", "Qwen3-32B: cut half from the end vs delete half at random"),
-        ("r3", "82%", "Qwen3-32B answers follow a false last step (vs 0.9% for earlier steps)"),
+        ("r3", "82%", "Qwen3-32B answers follow a false last step (unfiltered, pooled k=1–8; held-out k=5–8: 85%, 163/191; earlier steps 0.9%)"),
         ("r4", "57 vs 31", "Inkling: same text, read with 3 vs 1 internal passes (/80)")])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How much reasoning must a model write down?</title><style>{CSS}{STYLE}</style></head><body>
