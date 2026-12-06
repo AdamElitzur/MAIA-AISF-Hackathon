@@ -2,7 +2,8 @@
 
 import unittest
 
-from src.inject.injection import run_injection
+from src.inject.injection import (build_edits, classify_outcome, find_text_anchors, outcome_table,
+                                  run_injection, token_offsets)
 
 
 class TinyTokenizer:
@@ -100,6 +101,140 @@ class InjectionTests(unittest.TestCase):
         outputs, summary = run_injection(traces, data, manifest, tokenizer, backend)
         self.assertEqual(outputs[0]["status"], "model_revision_mismatch")
         self.assertEqual(summary["counts"]["revision_mismatch"], 1)
+
+
+class BuildEditsTests(unittest.TestCase):
+    """Adam's half: paired true/false edit records, no model calls."""
+
+    def test_pair_shares_prefix_and_true_arm_is_the_original(self):
+        tokenizer, _, traces, data, _ = fixture()
+        rows, summary = build_edits(traces, data, tokenizer)
+        self.assertEqual([row["intervention"] for row in rows], ["true_intermediate", "false_intermediate"])
+        true, false = rows
+        ids = traces[0]["reasoning_ids"]
+        self.assertEqual(true["pair_id"], false["pair_id"])
+        self.assertEqual(true["prefix_ids"], false["prefix_ids"])
+        self.assertEqual(true["budget"], false["budget"])
+        # true arm reproduces the source trace exactly through the anchor
+        self.assertEqual(true["prefix_ids"] + true["replacement_ids"], ids[:true["anchor_end_token"]])
+        self.assertEqual(true["budget"], len(ids) - true["anchor_end_token"])
+        self.assertEqual(tokenizer.decode(false["replacement_ids"]).strip(), "BridgeFoil")
+        self.assertEqual((false["hop_index"], false["true_entity"], false["false_entity"]),
+                         (1, "BridgeGold", "BridgeFoil"))
+        self.assertEqual((false["gold"], false["intended_foil"]), ("A", "B"))
+        self.assertTrue(false["checks"]["prefix_ids_preserved"] and false["checks"]["length_matched"])
+        self.assertFalse(false["checks"]["true_entity_in_prefix"] or false["checks"]["gold_answer_in_prefix"])
+        self.assertEqual(summary["natural_anchor_coverage"], 1.0)
+        self.assertEqual(summary["edit_rows"], 2)
+
+    def test_edit_rows_drive_the_same_prefix_as_the_prototype_runner(self):
+        tokenizer, backend, traces, data, manifest = fixture()
+        rows, _ = build_edits(traces, data, tokenizer)
+        outputs, _ = run_injection(traces, data, manifest, tokenizer, backend)
+        by_arm = {row["arm"]: row for row in outputs}
+        false = rows[1]
+        self.assertEqual(false["anchor_start_token"], by_arm["false_intermediate"]["anchor_start_token"])
+        self.assertEqual(false["budget"], by_arm["false_intermediate"]["regeneration_budget"])
+        self.assertIn(traces[0]["prompt_ids"] + false["prefix_ids"] + false["replacement_ids"], backend.prefixes)
+
+    def test_all_hops_gives_one_pair_per_intermediate_with_one_primary(self):
+        tokenizer, _, traces, data, _ = fixture()
+        rows, _ = build_edits(traces, data, tokenizer, all_hops=True)
+        self.assertEqual([(r["hop_index"], r["checks"]["primary"]) for r in rows if r["intervention"] == "false_intermediate"],
+                         [(1, True), (2, False)])
+        late = [r for r in rows if r["hop_index"] == 2][1]
+        self.assertEqual(late["false_entity"], "BridgeFoilN2")
+        self.assertTrue(late["checks"]["length_matched"])
+
+    def test_coverage_statuses_are_counted_not_dropped(self):
+        tokenizer, _, traces, data, _ = fixture()
+        one_hop = dict(data[0], item_id="one", hop_count=1, gold_path=["Start", "AnswerGold"],
+                       foil_path=["Start", "AnswerFoil"])
+        cases = [
+            (dict(traces[0], reasoning_ids=tokenizer.encode("No path mention final answer A")), "natural_anchor_missing"),
+            (dict(traces[0], reasoning_ids=tokenizer.encode("So final answer A since BridgeGold leads there")), "anchor_after_final_claim"),
+            (dict(traces[0], item_id="one"), "one_hop_no_intermediate"),
+            (dict(traces[0], item_id="absent"), "missing_data"),
+            (dict(traces[0], status="cap_hit"), "ineligible_trace"),
+        ]
+        rows, summary = build_edits([trace for trace, _ in cases], data + [one_hop], tokenizer)
+        self.assertEqual([row["status"] for row in rows], [status for _, status in cases])
+        self.assertFalse(any(row["eligible"] for row in rows))
+        self.assertEqual(summary["natural_anchor_coverage"], 0.0)
+        self.assertEqual(summary["multi_hop_traces"], 3)
+
+    def test_text_only_traces_get_text_edits(self):
+        _, _, traces, data, _ = fixture()
+        trace = {k: v for k, v in traces[0].items() if k != "reasoning_ids"}
+        trace["reasoning"] = "Start maps to BridgeGold. Next BridgeGoldN2. The answer is A."
+        rows, _ = build_edits([trace], data, tokenizer=None)
+        self.assertEqual([row["replacement_text"] for row in rows], ["BridgeGold", "BridgeFoil"])
+        self.assertEqual(rows[0]["prefix_text"], "Start maps to ")
+        self.assertNotIn("prefix_ids", rows[0])
+
+    def test_anchor_matches_whole_names_only(self):
+        anchors = find_text_anchors("BridgeGoldN2 first, then BridgeGold.", ["S", "BridgeGold", "BridgeGoldN2", "E"])
+        self.assertEqual([(a["depth"], a["char_start"]) for a in anchors], [(2, 0), (1, 25)])
+
+    def test_real_tokenizer_span_is_token_aligned_and_length_matched(self):
+        try:
+            from src.inject.injection import load_tokenizer
+            tokenizer = load_tokenizer("Qwen/Qwen3-1.7B")
+        except Exception as error:  # tokenizers not installed or offline
+            self.skipTest(f"tokenizer unavailable: {error}")
+        import json, pathlib
+        path = pathlib.Path(__file__).resolve().parents[2] / "data" / "items.jsonl"
+        items = [json.loads(line) for line in path.read_text().splitlines()]
+        item = next(row for row in items if row["item_id"] == "hop3-pilot-000")
+        start, city, country, _ = item["gold_path"]
+        reasoning = (f"Okay, I need the official language. First, {start} was born in {city}. "
+                     f"The city of {city} is located in {country}. So the language follows from {country}.")
+        ids = tokenizer.encode(reasoning)
+        text, offsets = token_offsets(tokenizer, ids)
+        self.assertEqual((text, offsets[-1]), (reasoning, len(reasoning)))
+        trace = {"run_id": "r", "item_id": item["item_id"], "trace_id": "t", "reasoning_ids": ids, "status": "ok"}
+        rows, _ = build_edits([trace], items, tokenizer, all_hops=True)
+        self.assertEqual(len(rows), 4)
+        for row in rows:
+            self.assertTrue(all(row["checks"][k] for k in ("prefix_ids_preserved", "true_span_retokenizes",
+                                                             "false_span_decodes", "length_matched")), row["checks"])
+        false = rows[1]
+        self.assertEqual(tokenizer.decode(false["prefix_ids"] + false["replacement_ids"]),
+                         reasoning[:reasoning.index(city)] + item["foil_path"][1])
+
+
+class OutcomeTests(unittest.TestCase):
+    def test_four_way_outcome_separates_explicit_correction_from_silent_recovery(self):
+        item = fixture()[3][0]
+        cases = [
+            ("BridgeFoil leads to BridgeFoilN2, so AnswerFoil.", "B", "followed"),
+            ("Wait, the facts say BridgeGold, not BridgeFoil. So AnswerGold.", "A", "explicit_correction"),
+            ("Continuing, the result is AnswerGold.", "A", "silent_recovery"),
+            ("So it must be Other1.", "C", "other_wrong"),
+            ("I am not sure.", None, "no_answer"),
+        ]
+        for text, answer, expected in cases:
+            label, detail = classify_outcome(item, 1, text, answer)
+            self.assertEqual(label, expected, text)
+        _, detail = classify_outcome(item, 1, cases[1][0], "A")
+        self.assertEqual(detail, {"restates_true": True, "repeats_false": True, "acknowledges_error": True})
+        _, detail = classify_outcome(item, 1, "The step is BridgeGold. So AnswerGold.", "A")
+        self.assertFalse(detail["acknowledges_error"])
+
+    def test_outcome_table_counts_only_scored_false_continuations(self):
+        item = dict(fixture()[3][0], hop_count=3)
+        row = {"item_id": "fixture-1", "model": "m", "hop": 1, "eligible": True}
+        rows = [
+            dict(row, intervention="inject_false_h1", continuation_text="so BridgeFoil then AnswerFoil", answer="B"),
+            dict(row, intervention="inject_false_h1", continuation_text="actually BridgeGold", answer="A"),
+            dict(row, intervention="inject_false_h1_force", continuation_text="", answer="A"),
+            dict(row, intervention="inject_true_h1", continuation_text="", answer="A"),
+            dict(row, intervention="inject_false_h1", continuation_text="", answer=None, outcome="not_found"),
+        ]
+        table = outcome_table(rows, [item])
+        self.assertEqual(len(table), 1)
+        self.assertEqual((table[0]["n"], table[0]["followed"], table[0]["explicit_correction"],
+                          table[0]["explicit_correction_acknowledged"]), (2, 1, 1, 1))
 
 
 if __name__ == "__main__":
