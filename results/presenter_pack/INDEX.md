@@ -6,7 +6,7 @@ Correct a number there, not here, via a `finding: to shared-results — …` boa
 
 **Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.
 
-Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `d547393`).
+Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `98cbbdb`).
 
 **Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead).
 
@@ -24,7 +24,7 @@ Order and takeaways come from *Deck plan v2* on the shared page (Alan, as Lead a
 | 4 | **Falsify the last written step and the answer follows it; earlier steps do nothing.** Same text, 9 readers: 8 | `results/injection/headline/fig1_last_step.png` | yes |
 |  |  | `results/injection/deck/fig_false_last_step.png` | yes |
 | 5 | Monitorability: true written steps, tampered context, wrong answer. A fact-checking monitor catches 84% of fal | `results/injection/text_route/e4_scale/fig_ctxswap.png` | yes |
-| 6 | Given room, models repair their *own* false step out loud (no hidden recovery in 3,619 rows), mostly because t | `beforeafter/` | **missing** |
+| 6 | Given room, models repair their *own* false step out loud (no hidden recovery in 3,619 rows), mostly because t | `results/injection/extensions/beforeafter/` | yes |
 |  |  | `results/injection/extensions/figpack/fig3_false_statements.png` | yes |
 |  |  | `results/injection/extensions/coherentchain/fig_coherentchain.png` | yes |
 |  |  | `results/corruption/repeated/repeated.png` | yes |
@@ -38,8 +38,8 @@ Order and takeaways come from *Deck plan v2* on the shared page (Alan, as Lead a
 |  |  | `results/injection/leaderboard/fig_leaderboard.png` | yes |
 |  |  | `results/injection/extensions/figpack/fig4_summary.png` | yes |
 |  |  | `results/injection/extensions/stats/fig_claims.png` | yes |
-|  |  | `punct/` | **missing** |
-|  |  | `lang/` | **missing** |
+|  |  | `results/injection/extensions/punct/` | yes |
+|  |  | `results/injection/extensions/lang/` | yes |
 |  |  | `results/injection/extensions/RESEARCH.md` | yes |
 |  |  | `results/final/` | yes |
 |  |  | `results/injection/extensions/conflict/fig_conflict.png` | yes |
@@ -143,7 +143,7 @@ Run IDs `square-20261206-154621`, `forced-20261206-153542`; n=80 per cell, hops 
 | Lane write-ups | Tab B, all extensions in one file: `results/injection/extensions/RESEARCH.md`; answers to  | `results/injection/extensions/synthesis/ANSWERS.md` | yes |
 | Lane write-ups | Every section recounted from committed rows, with a 28-row corrections table: `results/fin | `results/final/FINAL_RESULTS.md` | yes |
 
-112 cited files; 3 not yet on main.
+112 cited files; 0 not yet on main.
 
 ## Flags
 
