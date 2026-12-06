@@ -226,7 +226,7 @@ def analyze(args):
                 if (m, rem, c) in tab:
                     xs.append(i + off); ps.append(tab[(m, rem, c)])
             ax.bar(xs, [p[2] for p in ps], 0.34, color=col, label=f"{rem} hops left",
-                   yerr=[[p[2] - p[3] for p in ps], [p[4] - p[2] for p in ps]], capsize=3)
+                   yerr=[[max(0, p[2] - p[3]) for p in ps], [max(0, p[4] - p[2]) for p in ps]], capsize=3)
             for x, p in zip(xs, ps):
                 ax.text(x, 0.02, f"{p[0]}/{p[1]}", ha="center", va="bottom", fontsize=7, color="white", rotation=90)
         ax.axhline(0.25, color="gray", lw=0.8, ls=":")
