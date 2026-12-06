@@ -1,0 +1,15 @@
+model,group,value,correct,n,acc,ci_lo,ci_hi,mean_new_words,mean_later_hops
+inkling,budget,cont_full,27,32,0.844,0.682,0.931,59.0,2.66
+inkling,budget,cont_w25,28,35,0.8,0.641,0.9,25.0,2.23
+inkling,budget,cont_w8,19,35,0.543,0.382,0.695,8.0,0.66
+inkling,later_hops_written,0,3,17,0.176,0.062,0.41,14.6,0.0
+inkling,later_hops_written,1,22,30,0.733,0.556,0.858,15.0,1.0
+inkling,later_hops_written,2,6,9,0.667,0.354,0.879,31.3,2.0
+inkling,later_hops_written,3,43,46,0.935,0.825,0.978,44.9,3.0
+qwen32b,budget,cont_full,13,13,1.0,0.772,1.0,69.2,2.23
+qwen32b,budget,cont_w25,9,13,0.692,0.424,0.873,25.0,0.15
+qwen32b,budget,cont_w8,7,13,0.538,0.291,0.768,8.0,0.0
+qwen32b,later_hops_written,0,15,24,0.625,0.427,0.788,15.8,0.0
+qwen32b,later_hops_written,1,2,3,0.667,0.208,0.939,37.3,1.0
+qwen32b,later_hops_written,2,8,8,1.0,0.676,1.0,71.0,2.0
+qwen32b,later_hops_written,3,4,4,1.0,0.51,1.0,67.5,3.0
