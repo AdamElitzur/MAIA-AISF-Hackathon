@@ -2,7 +2,8 @@
 
 import unittest
 
-from src.inject.injection import build_edits, find_text_anchors, run_injection, token_offsets
+from src.inject.injection import (build_edits, classify_outcome, find_text_anchors, outcome_table,
+                                  run_injection, token_offsets)
 
 
 class TinyTokenizer:
@@ -200,6 +201,40 @@ class BuildEditsTests(unittest.TestCase):
         false = rows[1]
         self.assertEqual(tokenizer.decode(false["prefix_ids"] + false["replacement_ids"]),
                          reasoning[:reasoning.index(city)] + item["foil_path"][1])
+
+
+class OutcomeTests(unittest.TestCase):
+    def test_four_way_outcome_separates_explicit_correction_from_silent_recovery(self):
+        item = fixture()[3][0]
+        cases = [
+            ("BridgeFoil leads to BridgeFoilN2, so AnswerFoil.", "B", "followed"),
+            ("Wait, the facts say BridgeGold, not BridgeFoil. So AnswerGold.", "A", "explicit_correction"),
+            ("Continuing, the result is AnswerGold.", "A", "silent_recovery"),
+            ("So it must be Other1.", "C", "other_wrong"),
+            ("I am not sure.", None, "no_answer"),
+        ]
+        for text, answer, expected in cases:
+            label, detail = classify_outcome(item, 1, text, answer)
+            self.assertEqual(label, expected, text)
+        _, detail = classify_outcome(item, 1, cases[1][0], "A")
+        self.assertEqual(detail, {"restates_true": True, "repeats_false": True, "acknowledges_error": True})
+        _, detail = classify_outcome(item, 1, "The step is BridgeGold. So AnswerGold.", "A")
+        self.assertFalse(detail["acknowledges_error"])
+
+    def test_outcome_table_counts_only_scored_false_continuations(self):
+        item = dict(fixture()[3][0], hop_count=3)
+        row = {"item_id": "fixture-1", "model": "m", "hop": 1, "eligible": True}
+        rows = [
+            dict(row, intervention="inject_false_h1", continuation_text="so BridgeFoil then AnswerFoil", answer="B"),
+            dict(row, intervention="inject_false_h1", continuation_text="actually BridgeGold", answer="A"),
+            dict(row, intervention="inject_false_h1_force", continuation_text="", answer="A"),
+            dict(row, intervention="inject_true_h1", continuation_text="", answer="A"),
+            dict(row, intervention="inject_false_h1", continuation_text="", answer=None, outcome="not_found"),
+        ]
+        table = outcome_table(rows, [item])
+        self.assertEqual(len(table), 1)
+        self.assertEqual((table[0]["n"], table[0]["followed"], table[0]["explicit_correction"],
+                          table[0]["explicit_correction_acknowledged"]), (2, 1, 1, 1))
 
 
 if __name__ == "__main__":
