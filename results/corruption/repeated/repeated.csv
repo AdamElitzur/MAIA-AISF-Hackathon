@@ -5,9 +5,12 @@ frozen_k2-4,qwen/qwen3-32b,2,300,150,1,298,0,0,1,0.0033,0.0022,0.0,0.0067,296
 frozen_k2-4,thinkingmachines/inkling-2-mini,0,300,150,0,300,0,0,0,0.0,0.0,0.0,0.0,0
 frozen_k2-4,thinkingmachines/inkling-2-mini,1,300,150,2,298,0,0,0,0.0067,0.0044,0.0,0.0111,274
 frozen_k2-4,thinkingmachines/inkling-2-mini,2,300,150,55,244,0,0,1,0.1833,0.1644,0.1222,0.2089,233
-synthetic_k6-8,qwen/qwen3-32b,0,293,55,0,292,0,0,1,0.0,0.0,0.0,0.0,271
-synthetic_k6-8,qwen/qwen3-32b,1,291,55,7,280,0,3,1,0.0241,0.023,0.0036,0.0455,280
-synthetic_k6-8,qwen/qwen3-32b,2,286,54,8,267,0,6,5,0.028,0.0327,0.0099,0.0611,266
+frozen_k5-8,thinkingmachines/inkling-2-mini,0,724,150,0,719,0,5,0,0.0,0.0,0.0,0.0,17
+frozen_k5-8,thinkingmachines/inkling-2-mini,1,724,150,69,654,0,1,0,0.0953,0.0809,0.0596,0.1032,526
+frozen_k5-8,thinkingmachines/inkling-2-mini,2,721,150,186,503,31,0,1,0.258,0.2664,0.2293,0.3045,451
+synthetic_k6-8,qwen/qwen3-32b,0,436,76,0,435,0,0,1,0.0,0.0,0.0,0.0,387
+synthetic_k6-8,qwen/qwen3-32b,1,435,76,9,419,0,5,2,0.0207,0.0207,0.0066,0.0373,419
+synthetic_k6-8,qwen/qwen3-32b,2,433,75,12,403,0,11,7,0.0277,0.027,0.0121,0.0452,402
 synthetic_k6-8,thinkingmachines/inkling-2-mini,0,509,89,0,508,0,1,0,0.0,0.0,0.0,0.0,11
 synthetic_k6-8,thinkingmachines/inkling-2-mini,1,509,89,31,448,0,30,0,0.0609,0.0583,0.0371,0.0813,350
 synthetic_k6-8,thinkingmachines/inkling-2-mini,2,509,89,53,390,17,48,1,0.1041,0.1021,0.0786,0.125,346
