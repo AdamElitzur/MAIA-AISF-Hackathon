@@ -100,5 +100,10 @@ All 44 forced and continuation counts in both tables match (e.g. Inkling 2 hops 
 9. **closedchain**: the "no effect" for forced-after-prefix rests on n=32 with Inkling dose 2 at -16 pp [-35,+3]. "No significant distance effect" is right. "No effect" in the LOG line is stronger than the data.
 10. **twohop**: "n_paired = 30 everywhere except es_full cells (all 30 completed)" contradicts itself; the rows have 30 in every cell. No overclaim in the counts.
 
+## Pending: cotinstr, cotinstr2 (rows only, no FINDINGS.md at 21:32 UTC)
+These are partial rows, reasoning on, temperature 0, recounted by hand. They match the LOG lines but are not final.
+- cotinstr (208 rows): base 30/30 Inkling, 30/30 Qwen. Under-30-words instruction: 30/30 both, with median hidden words 272.5 (Inkling, not obeyed) and 42.5 (Qwen). Empty-reasoning instruction: Inkling 30/30 with median hidden words 370 (not obeyed), Qwen 6/30 with median hidden words 0. The no-names arm is incomplete (20 and 8 rows). Unparsed: 0.
+- cotinstr2 (97 rows): baseline 24/24 both; answer-first Inkling 24/24, Qwen 17/17 (incomplete); codes arm 6 and 2 rows so far.
+
 ## Not checked
 Bootstrap intervals were not rerun, only the counts behind them. The langmonitor entity and keyword monitor flags are not stored in the rows. The alias 10-item continuation arm (names in continuation) and whichname's "22 of 32 cuts in derived steps" were not recounted. cotinstr and cotinstr2 are pending.
