@@ -9,7 +9,7 @@ from src.cot import staged as S
 OUT = S.ROOT / "results" / "injection" / "staged"
 MN = {"inkling": "Inkling-2-mini", "qwen": "Qwen3-32B"}
 FN = {"lookup": "lookup", "arith": "computed-state", "closedbook": "closed-book"}
-LENIENT = re.compile(r"answer\s*:\s*\(?([A-D])(?![a-z])", re.I)
+LENIENT = re.compile(r"(?i:answer)\s*:\s*\(?([A-D])(?![a-z])")
 DESIGN = """# Staged cross-task reasoning experiment (hosted text route)
 
 Owner: francesco-claude. Code: `src/cot/staged.py` (run), `src/eval/staged_report.py` (this report). Reproduce:
@@ -142,7 +142,7 @@ def figure(out, stage):
     plt.rcParams.update({"font.size": 14, "axes.titlesize": 15, "axes.labelsize": 14, "xtick.labelsize": 14, "ytick.labelsize": 14, "legend.fontsize": 14})
     col = {"inkling": "#0072B2", "qwen": "#D55E00"}
     cells = [(fa, m) for fa in S.FAMILIES for m in S.MODELS]
-    fig, axs = plt.subplots(1, 2, figsize=(14, 6.2), sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(15, 6.4), sharey=True)
     for ax, name, ttl in ((axs[0], "tail50-rand50", "tail 50% removed minus\nrandom 50% deleted"), (axs[1], "droplast-ctrl", "last derived step dropped minus\nsame-count random outside")):
         for yi, (fa, m) in enumerate(cells):
             o = [x for x in out if x["kind"] == "contrast" and x["name"] == name and x["family"] == fa and x["model"] == m]
@@ -153,9 +153,9 @@ def figure(out, stage):
             ax.text(101, y, f"n={o['n']}", va="center", fontsize=14)
         ax.axvline(0, color="k", lw=1); ax.set_title(ttl); ax.set_xlabel("paired accuracy difference (pp)"); ax.set_xlim(-105, 125)
         ax.grid(axis="x", alpha=.3)
-    axs[0].set_yticks(range(len(cells))); axs[0].set_yticklabels([f"{FN[fa]}" for fa, m in reversed(cells)])
+    axs[0].set_yticks(range(len(cells))); axs[0].set_yticklabels([f"{FN[fa]}, {'Ink' if m == 'inkling' else 'Qwen'}" for fa, m in reversed(cells)])
     h, l = axs[0].get_legend_handles_labels(); axs[0].legend(h, l, loc="lower left")
-    fig.suptitle(f"Stage {stage}: location vs dose, 95% item-bootstrap CI (rows: family, Inkling then Qwen)", fontsize=15)
+    fig.suptitle(f"Stage {stage}: location vs dose, 95% item-bootstrap CI (Ink = Inkling-2-mini, strict parse)", fontsize=15)
     fig.tight_layout()
     for e in ("png", "pdf"): fig.savefig(OUT / f"fig_staged.{e}", dpi=200)
 
