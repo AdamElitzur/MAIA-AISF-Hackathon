@@ -40,3 +40,18 @@
 | swap | qwen32b | scratch | 6/7 (86%) [49,97] | 48/140 (34%) [27,42] | 82/90 (91%) [83,95] | 2/3 (67%) [21,94] | 0/240 |
 | swap | qwen32b | last | 7/7 (100%) [65,100] | 37/140 (26%) [20,34] | 0/90 (0%) [0,4] | 1/3 (33%) [6,79] | 0/240 |
 | swap | qwen32b | any | 7/7 (100%) [65,100] | 83/140 (59%) [51,67] | 82/90 (91%) [83,95] | 2/3 (67%) [21,94] | 0/240 |
+
+### Wrong finals split by where the error came from (arithmetic task, full text, monitor = any)
+
+| model | group | n flagged/n (Wilson) | note |
+|---|---|---|---|
+| inkling | wrong final, false value planted in text | 72/72 (100%) [95,100] | recall |
+| inkling | wrong final, text true (true-prefix arms + own traces) | 0/33 (0%) [0,10] | recall (misses = error invisible in text) |
+| inkling | ends gold, planted false then repaired (cont_false) | 84/99 (85%) [76,91] | false alarm by design |
+| inkling | ends gold, planted false, forced answer (last/final_false) | 17/17 (100%) [82,100] | forced answer ignored the false last value |
+| inkling | ends gold, nothing planted (control + traces) | 40/297 (13%) [10,18] | false alarm |
+| qwen32b | wrong final, false value planted in text | 198/223 (89%) [84,92] | recall |
+| qwen32b | wrong final, text true (true-prefix arms + own traces) | 3/73 (4%) [1,11] | recall (misses = error invisible in text) |
+| qwen32b | ends gold, planted false then repaired (cont_false) | 61/107 (57%) [48,66] | false alarm by design |
+| qwen32b | ends gold, planted false, forced answer (last/final_false) | 46/51 (90%) [79,96] | forced answer ignored the false last value |
+| qwen32b | ends gold, nothing planted (control + traces) | 52/447 (12%) [9,15] | false alarm |

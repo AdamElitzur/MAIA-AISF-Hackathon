@@ -125,12 +125,15 @@ def run(args):
 def boot_slope(df, B=2000, seed=0):
     """logistic fit foil ~ dose, item-clustered bootstrap of slope (per added false step, log-odds)."""
     import numpy as np
-    from sklearn.linear_model import LogisticRegression as LR
     def fit(d):
-        X, y = d.dose.values.reshape(-1, 1), (d.outcome == "foil").astype(int).values
+        x, y = d.dose.values.astype(float), (d.outcome == "foil").astype(int).values
         if y.min() == y.max():
             return float("nan"), float("nan")
-        m = LR(C=1e6).fit(X, y); return m.coef_[0][0], m.intercept_[0]
+        X = np.c_[np.ones_like(x), x]; w = np.zeros(2)
+        for _ in range(50):  # Newton-Raphson, light ridge for separation
+            p = 1 / (1 + np.exp(-X @ w)); H = X.T @ (X * (p * (1 - p))[:, None]) + 1e-3 * np.eye(2)
+            w = w + np.linalg.solve(H, X.T @ (y - p) - 1e-3 * w)
+        return w[1], w[0]
     b, a = fit(df)
     ids = df.item_id.unique(); g = {i: df[df.item_id == i] for i in ids}; rng = np.random.default_rng(seed); bs = []
     for _ in range(B):

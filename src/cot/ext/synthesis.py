@@ -92,6 +92,21 @@ def q1(ax):
             pts.sort()
             ax.plot([a for a, _ in pts], [b for _, b in pts], color=COL[mk], ls="--", marker="^", mfc="white",
                     ms=4, lw=0.9, label=f"{LAB[mk].split('@')[0]}, no CoT, ARITHMETIC (text route, n=20/k)")
+    # late result: state tracking (STATETRACK), same schema
+    p_st = R / "injection/extensions/statetrack/necessity_by_k.csv"
+    if p_st.exists():
+        stv = defaultdict(list)
+        for r in csv.DictReader(open(p_st)):
+            if not r["k"].isdigit():
+                continue
+            mk = mkey(r["model"])
+            p, _, _ = rec("Q1", mk, "text", "immediate state tracking", int(r["k"]), int(r["imm_correct"]), int(r["imm_n"]),
+                          "extensions/statetrack/necessity_by_k.csv")
+            stv[mk].append((int(r["k"]), p))
+        for mk, pts in stv.items():
+            pts.sort()
+            ax.plot([a for a, _ in pts], [b for _, b in pts], color=COL[mk], ls=(0, (1, 1)), marker="x",
+                    ms=4, lw=0.8, label=f"{LAB[mk].split('@')[0]}, no CoT, STATE TRACKING (text route, n=20/k)")
     # exact Qwen3-1.7B
     src = "ablation/qwen17-frozen-heldout-k1-k5/paired.csv"
     ex = defaultdict(dict)
@@ -108,10 +123,10 @@ def q1(ax):
         ax.plot(xs, ys, color=COL["qwen17"], marker=mrk, mfc=mfc, ls="-" if cond == "empty" else ":", lw=1.2,
                 label=f"Qwen3-1.7B, {'empty' if cond == 'empty' else 'full'} reasoning (EXACT route, n=6/hop)")
     ax.axhline(0.25, color="grey", lw=0.8, ls="--")
-    ax.text(8.45, 0.26, "chance", color="grey", fontsize=7, ha="right", va="bottom")
+    ax.text(1.0, 0.22, "chance", color="grey", fontsize=7, ha="left", va="top")
     ax.set_xlabel("hops k in the question")
     ax.set_ylabel("accuracy")
-    ax.set_title("Q1  Written reasoning is needed past ~4 lookup hops\n(past ~1-2 computed steps)", fontsize=10)
+    ax.set_title("Q1  Written reasoning is needed past ~4 lookup hops\n(past ~1-2 computed steps or swaps)", fontsize=10)
     ax.set_ylim(0, 1.06); ax.set_xticks(range(1, 9))
     ax.legend(fontsize=6.6, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=1, frameon=False)
 
