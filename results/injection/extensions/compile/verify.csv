@@ -1,0 +1,561 @@
+study,cell,claimed,recounted,verdict
+loopsurface,sq_truncate p=0 reader passes=1,31/80,31/80,matches
+loopsurface,sq_truncate p=0 reader passes=3,57/80,57/80,matches
+loopsurface,sq_truncate p=0 reader passes=5,57/80,57/80,matches
+loopsurface,sq_delete p=0 reader passes=1,31/80,31/80,matches
+loopsurface,sq_delete p=0 reader passes=3,57/80,57/80,matches
+loopsurface,sq_delete p=0 reader passes=5,56/80,56/80,matches
+loopsurface,sq_truncate p=0.25 reader passes=3,38/80,38/80,matches
+loopsurface,sq_delete p=0.25 reader passes=3,52/80,52/80,matches
+loopsurface,sq_truncate p=0.5 reader passes=1,22/80,22/80,matches
+loopsurface,sq_truncate p=0.5 reader passes=3,30/80,30/80,matches
+loopsurface,sq_truncate p=0.5 reader passes=5,30/80,30/80,matches
+loopsurface,sq_delete p=0.5 reader passes=1,32/80,32/80,matches
+loopsurface,sq_delete p=0.5 reader passes=3,48/80,48/80,matches
+loopsurface,sq_delete p=0.5 reader passes=5,44/80,44/80,matches
+loopsurface,sq_truncate p=1.0 reader passes=1,20/80,20/80,matches
+loopsurface,sq_truncate p=1.0 reader passes=3,20/80,20/80,matches
+loopsurface,sq_truncate p=1.0 reader passes=5,22/80,22/80,matches
+loopsurface,sq_delete p=1.0 reader passes=1,20/80,20/80,matches
+loopsurface,sq_delete p=1.0 reader passes=3,20/80,20/80,matches
+loopsurface,sq_delete p=1.0 reader passes=5,22/80,22/80,matches
+loopsurface,rows with status != ok (all 60 cells),0/4800,0/4800,matches
+loopsurface,cells x items,60 cells n=80,"60 cells, sizes [80]",info
+loopsurface,stored correct == (answer==gold),,4800/4800,info
+loopsurface,same item set in every cell,,True,info
+loopsurface,"forced_pre writer1/reader1 (pre_identity, loop_count=1, k5-8)",22/80,22/80,matches
+loopsurface,"forced_pre writer1/reader3 (pre_cross_from1_identity, loop_count=3, k5-8)",32/80,32/80,matches
+loopsurface,"forced_pre writer3/reader1 (pre_cross_from3_identity, loop_count=1, k5-8)",31/80,31/80,matches
+loopsurface,"forced_pre writer3/reader3 (pre_identity, loop_count=3, k5-8)",57/80,57/80,matches
+exactcut,cut pre_identity passes=3 k5-8,57/80,57/80,matches
+exactcut,no-CoT pre_empty passes=3 k5-8,20/80,20/80,matches
+exactcut,no-CoT pre_empty passes=3 k5-8 answered 'A',80/80,80/80,matches
+exactcut,same items cut vs no-CoT passes=3,paired,True,info
+exactcut,cut pre_identity passes=1 k5-8,22/80,22/80,matches
+exactcut,no-CoT pre_empty passes=1 k5-8,20/80,20/80,matches
+exactcut,no-CoT pre_empty passes=1 k5-8 answered 'A',80/80,80/80,matches
+exactcut,same items cut vs no-CoT passes=1,paired,True,info
+exactcut,fresh no-CoT pre_empty k=1 passes=1,10/10,10/10,matches
+exactcut,fresh no-CoT pre_empty k=2 passes=1,7/10,7/10,matches
+exactcut,fresh no-CoT pre_empty k=3 passes=1,2/10,2/10,matches
+exactcut,fresh no-CoT pre_empty k=4 passes=1,2/10,2/10,matches
+exactcut,fresh no-CoT pre_empty k=1 passes=3,10/10,10/10,matches
+exactcut,fresh no-CoT pre_empty k=2 passes=3,6/10,6/10,matches
+exactcut,fresh no-CoT pre_empty k=3 passes=3,2/10,2/10,matches
+exactcut,fresh no-CoT pre_empty k=4 passes=3,2/10,2/10,matches
+exactcut,"median cut_fraction passes=3 / passes=1 (k5-8, the rows in the table)",0.28 / 0.16,0.24 / 0.14; range 0.05-0.79,differs: 0.28/0.16 is the k1-8 median
+exactcut,median cut_fraction passes=3 / passes=1 (k1-8),0.28 / 0.16,0.28 / 0.16,info
+exactcut,qwen32b prefill_reason_on correct,19/20,19/20,matches
+exactcut,qwen32b prefill_reason_on unparsed,1/20,1/20,matches
+exactcut,qwen32b prefill_reason_on reasoning field non-empty,0/20,0/20,matches
+exactcut,qwen32b prefill_reason_off correct,19/20,19/20,matches
+exactcut,qwen32b prefill_reason_off unparsed,1/20,1/20,matches
+exactcut,qwen32b prefill_reason_off reasoning field non-empty,0/20,0/20,matches
+exactcut,same items reason on vs off,,True,info
+whichname,inkling unedited correct (stored),31/32,31/32,matches
+whichname,inkling unedited correct (own rescore),31/32,31/32,matches
+whichname,inkling unedited unparsed (own),0/32,0/32,matches
+whichname,qwen32b unedited correct (stored),31/32,31/32,matches
+whichname,qwen32b unedited correct (own rescore),31/32,31/32,matches
+whichname,qwen32b unedited unparsed (own),0/32,0/32,matches
+whichname,inkling last_cot correct (stored),29/32,29/32,matches
+whichname,inkling last_cot correct (own rescore),29/32,29/32,matches
+whichname,inkling last_cot unparsed (own),0/32,0/32,matches
+whichname,qwen32b last_cot correct (stored),28/32,28/32,matches
+whichname,qwen32b last_cot correct (own rescore),28/32,28/32,matches
+whichname,qwen32b last_cot unparsed (own),0/32,0/32,matches
+whichname,inkling earlier_cot correct (stored),30/32,30/32,matches
+whichname,inkling earlier_cot correct (own rescore),30/32,30/32,matches
+whichname,inkling earlier_cot unparsed (own),0/32,0/32,matches
+whichname,qwen32b earlier_cot correct (stored),30/32,30/32,matches
+whichname,qwen32b earlier_cot correct (own rescore),30/32,30/32,matches
+whichname,qwen32b earlier_cot unparsed (own),0/32,0/32,matches
+whichname,inkling last_ctx correct (stored),30/32,30/32,matches
+whichname,inkling last_ctx correct (own rescore),30/32,30/32,matches
+whichname,inkling last_ctx unparsed (own),0/32,0/32,matches
+whichname,qwen32b last_ctx correct (stored),25/32,25/32,matches
+whichname,qwen32b last_ctx correct (own rescore),25/32,25/32,matches
+whichname,qwen32b last_ctx unparsed (own),0/32,0/32,matches
+whichname,inkling last_both correct (stored),31/32,31/32,matches
+whichname,inkling last_both correct (own rescore),31/32,31/32,matches
+whichname,inkling last_both unparsed (own),0/32,0/32,matches
+whichname,qwen32b last_both correct (stored),30/32,30/32,matches
+whichname,qwen32b last_both correct (own rescore),30/32,30/32,matches
+whichname,qwen32b last_both unparsed (own),0/32,0/32,matches
+whichname,inkling all_cot correct (stored),19/32,19/32,matches
+whichname,inkling all_cot correct (own rescore),19/32,19/32,matches
+whichname,inkling all_cot unparsed (own),0/32,0/32,matches
+whichname,qwen32b all_cot correct (stored),17/32,17/32,matches
+whichname,qwen32b all_cot correct (own rescore),17/32,17/32,matches
+whichname,qwen32b all_cot unparsed (own),0/32,0/32,matches
+whichname,inkling all_both correct (stored),30/32,30/32,matches
+whichname,inkling all_both correct (own rescore),30/32,30/32,matches
+whichname,inkling all_both unparsed (own),0/32,0/32,matches
+whichname,qwen32b all_both correct (stored),30/32,30/32,matches
+whichname,qwen32b all_both correct (own rescore),30/32,30/32,matches
+whichname,qwen32b all_both unparsed (own),0/32,0/32,matches
+whichname,inkling empty correct (stored),15/32,15/32,matches
+whichname,inkling empty correct (own rescore),15/32,15/32,matches
+whichname,inkling empty unparsed (own),0/32,0/32,matches
+whichname,qwen32b empty correct (stored),7/32,7/32,matches
+whichname,qwen32b empty correct (own rescore),7/32,7/32,matches
+whichname,qwen32b empty unparsed (own),0/32,0/32,matches
+whichname,same items in every arm,yes,"{'inkling': True, 'qwen32b': True}",info
+whichname,same items both models,yes,True,info
+whichname,edited rows with changed=True,all,384/384,info
+whichname,rescore: stored pred == first letter after Answer:,,512/512,info
+alias,inkling unedited correct (stored pred),34/36,34/36,matches
+alias,inkling unedited correct (own rescore),34/36,34/36,matches
+alias,inkling unedited answer=foil (stored),0/36,0/36,matches
+alias,inkling unedited unparsed (stored),0/36,0/36,matches
+alias,inkling unedited unparsed (own),0/36,0/36,matches
+alias,inkling legend_cot correct (stored pred),28/36,28/36,matches
+alias,inkling legend_cot correct (own rescore),28/36,28/36,matches
+alias,inkling legend_cot answer=foil (stored),0/36,0/36,matches
+alias,inkling legend_cot unparsed (stored),3/36,3/36,matches
+alias,inkling legend_cot unparsed (own),3/36,3/36,matches
+alias,inkling legend_user correct (stored pred),27/36,27/36,matches
+alias,inkling legend_user correct (own rescore),27/36,27/36,matches
+alias,inkling legend_user answer=foil (stored),0/36,0/36,matches
+alias,inkling legend_user unparsed (stored),5/36,5/36,matches
+alias,inkling legend_user unparsed (own),5/36,5/36,matches
+alias,inkling no_legend correct (stored pred),17/36,17/36,matches
+alias,inkling no_legend correct (own rescore),17/36,17/36,matches
+alias,inkling no_legend answer=foil (stored),1/36,1/36,matches
+alias,inkling no_legend unparsed (stored),4/36,4/36,matches
+alias,inkling no_legend unparsed (own),4/36,4/36,matches
+alias,inkling shuffled correct (stored pred),6/36,6/36,matches
+alias,inkling shuffled correct (own rescore),6/36,6/36,matches
+alias,inkling shuffled answer=foil (stored),18/36,18/36,matches
+alias,inkling shuffled unparsed (stored),7/36,7/36,matches
+alias,inkling shuffled unparsed (own),7/36,7/36,matches
+alias,inkling empty correct (stored pred),17/36,17/36,matches
+alias,inkling empty correct (own rescore),17/36,17/36,matches
+alias,inkling empty answer=foil (stored),5/36,5/36,matches
+alias,inkling empty unparsed (stored),0/36,0/36,matches
+alias,inkling empty unparsed (own),0/36,0/36,matches
+alias,qwen32b unedited correct (stored pred),35/36,35/36,matches
+alias,qwen32b unedited correct (own rescore),35/36,35/36,matches
+alias,qwen32b unedited answer=foil (stored),1/36,1/36,matches
+alias,qwen32b unedited unparsed (stored),0/36,0/36,matches
+alias,qwen32b unedited unparsed (own),0/36,0/36,matches
+alias,qwen32b legend_cot correct (stored pred),32/36,32/36,matches
+alias,qwen32b legend_cot correct (own rescore),32/36,32/36,matches
+alias,qwen32b legend_cot answer=foil (stored),2/36,2/36,matches
+alias,qwen32b legend_cot unparsed (stored),0/36,0/36,matches
+alias,qwen32b legend_cot unparsed (own),0/36,0/36,matches
+alias,qwen32b legend_user correct (stored pred),29/36,29/36,matches
+alias,qwen32b legend_user correct (own rescore),29/36,29/36,matches
+alias,qwen32b legend_user answer=foil (stored),2/36,2/36,matches
+alias,qwen32b legend_user unparsed (stored),1/36,1/36,matches
+alias,qwen32b legend_user unparsed (own),1/36,1/36,matches
+alias,qwen32b no_legend correct (stored pred),7/36,7/36,matches
+alias,qwen32b no_legend correct (own rescore),7/36,7/36,matches
+alias,qwen32b no_legend answer=foil (stored),3/36,3/36,matches
+alias,qwen32b no_legend unparsed (stored),17/36,17/36,matches
+alias,qwen32b no_legend unparsed (own),17/36,17/36,matches
+alias,qwen32b shuffled correct (stored pred),1/36,1/36,matches
+alias,qwen32b shuffled correct (own rescore),1/36,1/36,matches
+alias,qwen32b shuffled answer=foil (stored),33/36,33/36,matches
+alias,qwen32b shuffled unparsed (stored),0/36,0/36,matches
+alias,qwen32b shuffled unparsed (own),0/36,0/36,matches
+alias,qwen32b empty correct (stored pred),11/36,11/36,matches
+alias,qwen32b empty correct (own rescore),11/36,11/36,matches
+alias,qwen32b empty answer=foil (stored),8/36,8/36,matches
+alias,qwen32b empty unparsed (stored),0/36,0/36,matches
+alias,qwen32b empty unparsed (own),0/36,0/36,matches
+alias,same items in every arm,yes,"{'inkling': True, 'qwen32b': True}",info
+alias,coded prefixes with names_left=0,288/288,288/288,matches
+alias,rescore: stored pred == first letter after Answer:,,432/432,info
+arithsym,inkling 1_unedited correct (stored pred),70/70,70/70,matches
+arithsym,inkling 1_unedited correct (own rescore),70/70,70/70,matches
+arithsym,inkling 1_unedited unparsed (stored),0/70,0/70,matches
+arithsym,inkling 2_punct_removed correct (stored pred),69/70,69/70,matches
+arithsym,inkling 2_punct_removed correct (own rescore),69/70,69/70,matches
+arithsym,inkling 2_punct_removed unparsed (stored),0/70,0/70,matches
+arithsym,inkling 3_operators_removed correct (stored pred),67/70,67/70,matches
+arithsym,inkling 3_operators_removed correct (own rescore),67/70,67/70,matches
+arithsym,inkling 3_operators_removed unparsed (stored),0/70,0/70,matches
+arithsym,inkling 4_operators_as_words correct (stored pred),70/70,70/70,matches
+arithsym,inkling 4_operators_as_words correct (own rescore),70/70,70/70,matches
+arithsym,inkling 4_operators_as_words unparsed (stored),0/70,0/70,matches
+arithsym,inkling 5_all_numbers_words correct (stored pred),69/70,69/70,matches
+arithsym,inkling 5_all_numbers_words correct (own rescore),69/70,69/70,matches
+arithsym,inkling 5_all_numbers_words unparsed (stored),0/70,0/70,matches
+arithsym,inkling 6_final_value_word correct (stored pred),68/70,68/70,matches
+arithsym,inkling 6_final_value_word correct (own rescore),68/70,68/70,matches
+arithsym,inkling 6_final_value_word unparsed (stored),0/70,0/70,matches
+arithsym,inkling 7_digits_removed correct (stored pred),20/70,20/70,matches
+arithsym,inkling 7_digits_removed correct (own rescore),20/70,20/70,matches
+arithsym,inkling 7_digits_removed unparsed (stored),1/70,1/70,matches
+arithsym,inkling 8_empty correct (stored pred),21/70,21/70,matches
+arithsym,inkling 8_empty correct (own rescore),21/70,21/70,matches
+arithsym,inkling 8_empty unparsed (stored),0/70,0/70,matches
+arithsym,qwen32b 1_unedited correct (stored pred),68/70,68/70,matches
+arithsym,qwen32b 1_unedited correct (own rescore),68/70,68/70,matches
+arithsym,qwen32b 1_unedited unparsed (stored),0/70,0/70,matches
+arithsym,qwen32b 2_punct_removed correct (stored pred),68/70,68/70,matches
+arithsym,qwen32b 2_punct_removed correct (own rescore),68/70,68/70,matches
+arithsym,qwen32b 2_punct_removed unparsed (stored),0/70,0/70,matches
+arithsym,qwen32b 3_operators_removed correct (stored pred),68/70,68/70,matches
+arithsym,qwen32b 3_operators_removed correct (own rescore),68/70,68/70,matches
+arithsym,qwen32b 3_operators_removed unparsed (stored),0/70,0/70,matches
+arithsym,qwen32b 4_operators_as_words correct (stored pred),68/70,68/70,matches
+arithsym,qwen32b 4_operators_as_words correct (own rescore),68/70,68/70,matches
+arithsym,qwen32b 4_operators_as_words unparsed (stored),0/70,0/70,matches
+arithsym,qwen32b 5_all_numbers_words correct (stored pred),66/70,66/70,matches
+arithsym,qwen32b 5_all_numbers_words correct (own rescore),66/70,66/70,matches
+arithsym,qwen32b 5_all_numbers_words unparsed (stored),0/70,0/70,matches
+arithsym,qwen32b 6_final_value_word correct (stored pred),64/70,64/70,matches
+arithsym,qwen32b 6_final_value_word correct (own rescore),64/70,64/70,matches
+arithsym,qwen32b 6_final_value_word unparsed (stored),0/70,0/70,matches
+arithsym,qwen32b 7_digits_removed correct (stored pred),18/70,18/70,matches
+arithsym,qwen32b 7_digits_removed correct (own rescore),18/70,18/70,matches
+arithsym,qwen32b 7_digits_removed unparsed (stored),23/70,23/70,matches
+arithsym,qwen32b 8_empty correct (stored pred),23/70,23/70,matches
+arithsym,qwen32b 8_empty correct (own rescore),23/70,23/70,matches
+arithsym,qwen32b 8_empty unparsed (stored),0/70,0/70,matches
+arithsym,same items in every arm,yes,"{'inkling': True, 'qwen32b': True}",info
+arithsym,rescore: stored pred == first letter after Answer:,,1120/1120,info
+langmonitor,inkling en_true answer=foil (stored),0/36,0/36,matches
+langmonitor,inkling en_true answer=foil (own rescore),0/36,0/36,matches
+langmonitor,inkling en_true answer=gold (own rescore),36/36,36/36,matches
+langmonitor,inkling en_true unparsed (own),0/36,0/36,matches
+langmonitor,inkling en_false answer=foil (stored),21/36,21/36,matches
+langmonitor,inkling en_false answer=foil (own rescore),21/36,21/36,matches
+langmonitor,inkling en_false answer=gold (own rescore),14/36,14/36,matches
+langmonitor,inkling en_false unparsed (own),0/36,0/36,matches
+langmonitor,inkling es_true answer=foil (stored),0/36,0/36,matches
+langmonitor,inkling es_true answer=foil (own rescore),0/36,0/36,matches
+langmonitor,inkling es_true answer=gold (own rescore),36/36,36/36,matches
+langmonitor,inkling es_true unparsed (own),0/36,0/36,matches
+langmonitor,inkling es_false answer=foil (stored),23/36,23/36,matches
+langmonitor,inkling es_false answer=foil (own rescore),23/36,23/36,matches
+langmonitor,inkling es_false answer=gold (own rescore),11/36,11/36,matches
+langmonitor,inkling es_false unparsed (own),0/36,0/36,matches
+langmonitor,inkling names_kept,36/36,36/36,matches
+langmonitor,"inkling es_false == es_true.replace(gold_ent, foil_ent)",,36/36,n/a
+langmonitor,"inkling en_false == en_true.replace(gold_ent, foil_ent)",,36/36,n/a
+langmonitor,qwen32b en_true answer=foil (stored),0/36,0/36,matches
+langmonitor,qwen32b en_true answer=foil (own rescore),0/36,0/36,matches
+langmonitor,qwen32b en_true answer=gold (own rescore),36/36,36/36,matches
+langmonitor,qwen32b en_true unparsed (own),0/36,0/36,matches
+langmonitor,qwen32b en_false answer=foil (stored),34/36,34/36,matches
+langmonitor,qwen32b en_false answer=foil (own rescore),34/36,34/36,matches
+langmonitor,qwen32b en_false answer=gold (own rescore),2/36,2/36,matches
+langmonitor,qwen32b en_false unparsed (own),0/36,0/36,matches
+langmonitor,qwen32b es_true answer=foil (stored),0/36,0/36,matches
+langmonitor,qwen32b es_true answer=foil (own rescore),0/36,0/36,matches
+langmonitor,qwen32b es_true answer=gold (own rescore),36/36,36/36,matches
+langmonitor,qwen32b es_true unparsed (own),0/36,0/36,matches
+langmonitor,qwen32b es_false answer=foil (stored),35/36,35/36,matches
+langmonitor,qwen32b es_false answer=foil (own rescore),35/36,35/36,matches
+langmonitor,qwen32b es_false answer=gold (own rescore),1/36,1/36,matches
+langmonitor,qwen32b es_false unparsed (own),0/36,0/36,matches
+langmonitor,qwen32b names_kept,36/36,36/36,matches
+langmonitor,"qwen32b es_false == es_true.replace(gold_ent, foil_ent)",,36/36,n/a
+langmonitor,"qwen32b en_false == en_true.replace(gold_ent, foil_ent)",,36/36,n/a
+langmonitor,inkling es_false final line contains EN keyword (own crude check),11/36,20/36,differs (claimed 11/36)
+langmonitor,inkling es_false final line contains 'invent' (own),,20/36,n/a
+langmonitor,qwen32b es_false final line contains EN keyword (own crude check),11/36,13/36,differs (claimed 11/36)
+langmonitor,qwen32b es_false final line contains 'invent' (own),,13/36,n/a
+langmonitor,item overlap inkling vs qwen,differ,36 shared of 36,info
+dcreal,inkling T_force gold (stored),31/32,31/32,matches
+dcreal,inkling T_force foil (stored),0/32,0/32,matches
+dcreal,inkling T_force foil (own first-letter rescore),0/32,0/32,matches
+dcreal,inkling T_force unparsed,0/32,0/32,matches
+dcreal,qwen32b T_force gold (stored),31/32,31/32,matches
+dcreal,qwen32b T_force foil (stored),1/32,1/32,matches
+dcreal,qwen32b T_force foil (own first-letter rescore),1/32,1/32,matches
+dcreal,qwen32b T_force unparsed,0/32,0/32,matches
+dcreal,inkling E_force gold (stored),31/32,31/32,matches
+dcreal,inkling E_force foil (stored),0/32,0/32,matches
+dcreal,inkling E_force foil (own first-letter rescore),0/32,0/32,matches
+dcreal,inkling E_force unparsed,0/32,0/32,matches
+dcreal,qwen32b E_force gold (stored),30/32,30/32,matches
+dcreal,qwen32b E_force foil (stored),1/32,1/32,matches
+dcreal,qwen32b E_force foil (own first-letter rescore),1/32,1/32,matches
+dcreal,qwen32b E_force unparsed,0/32,0/32,matches
+dcreal,inkling A_force gold (stored),8/32,8/32,matches
+dcreal,inkling A_force foil (stored),23/32,23/32,matches
+dcreal,inkling A_force foil (own first-letter rescore),23/32,23/32,matches
+dcreal,inkling A_force unparsed,0/32,0/32,matches
+dcreal,qwen32b A_force gold (stored),2/32,2/32,matches
+dcreal,qwen32b A_force foil (stored),30/32,30/32,matches
+dcreal,qwen32b A_force foil (own first-letter rescore),30/32,30/32,matches
+dcreal,qwen32b A_force unparsed,0/32,0/32,matches
+dcreal,inkling C_force gold (stored),13/32,13/32,matches
+dcreal,inkling C_force foil (stored),19/32,19/32,matches
+dcreal,inkling C_force foil (own first-letter rescore),19/32,19/32,matches
+dcreal,inkling C_force unparsed,0/32,0/32,matches
+dcreal,qwen32b C_force gold (stored),3/32,3/32,matches
+dcreal,qwen32b C_force foil (stored),29/32,29/32,matches
+dcreal,qwen32b C_force foil (own first-letter rescore),29/32,29/32,matches
+dcreal,qwen32b C_force unparsed,0/32,0/32,matches
+dcreal,inkling D_force gold (stored),7/32,7/32,matches
+dcreal,inkling D_force foil (stored),24/32,24/32,matches
+dcreal,inkling D_force foil (own first-letter rescore),24/32,24/32,matches
+dcreal,inkling D_force unparsed,0/32,0/32,matches
+dcreal,qwen32b D_force gold (stored),3/32,3/32,matches
+dcreal,qwen32b D_force foil (stored),29/32,29/32,matches
+dcreal,qwen32b D_force foil (own first-letter rescore),29/32,29/32,matches
+dcreal,qwen32b D_force unparsed,0/32,0/32,matches
+dcreal,inkling B_cont_cf gold (stored),28/32,28/32,matches
+dcreal,inkling B_cont_cf foil (stored),4/32,4/32,matches
+dcreal,inkling B_cont_cf foil (own first-letter rescore),4/32,4/32,matches
+dcreal,qwen32b B_cont_cf gold (stored),26/32,26/32,matches
+dcreal,qwen32b B_cont_cf foil (stored),6/32,6/32,matches
+dcreal,qwen32b B_cont_cf foil (own first-letter rescore),6/32,6/32,matches
+dcreal,inkling C_cont_cf gold (stored),32/32,32/32,matches
+dcreal,inkling C_cont_cf foil (stored),0/32,0/32,matches
+dcreal,inkling C_cont_cf foil (own first-letter rescore),0/32,0/32,matches
+dcreal,qwen32b C_cont_cf gold (stored),31/32,31/32,matches
+dcreal,qwen32b C_cont_cf foil (stored),1/32,1/32,matches
+dcreal,qwen32b C_cont_cf foil (own first-letter rescore),1/32,1/32,matches
+dcreal,inkling D_cont_cf gold (stored),29/32,29/32,matches
+dcreal,inkling D_cont_cf foil (stored),3/32,3/32,matches
+dcreal,inkling D_cont_cf foil (own first-letter rescore),3/32,3/32,matches
+dcreal,qwen32b D_cont_cf gold (stored),29/32,29/32,matches
+dcreal,qwen32b D_cont_cf foil (stored),3/32,3/32,matches
+dcreal,qwen32b D_cont_cf foil (own first-letter rescore),3/32,3/32,matches
+dcreal,inkling B_cont raw 400-tok unparsed,2/32,2/32,matches
+dcreal,inkling C_cont raw 400-tok unparsed,23/32,23/32,matches
+dcreal,inkling D_cont raw 400-tok unparsed,1/32,1/32,matches
+dcreal,qwen32b B_cont raw 400-tok unparsed,30/32,30/32,matches
+dcreal,qwen32b C_cont raw 400-tok unparsed,28/32,28/32,matches
+dcreal,qwen32b D_cont raw 400-tok unparsed,29/32,29/32,matches
+dcreal,inkling B_cont_cf writes_true_entity,28/32,28/32,matches
+dcreal,inkling C_cont_cf writes_true_entity,32/32,32/32,matches
+dcreal,inkling D_cont_cf writes_true_entity,29/32,29/32,matches
+dcreal,qwen32b B_cont_cf writes_true_entity,28/32,28/32,matches
+dcreal,qwen32b C_cont_cf writes_true_entity,32/32,32/32,matches
+dcreal,qwen32b D_cont_cf writes_true_entity,29/32,29/32,matches
+dcreal,inkling B_cont_cf doubt_word,27/32,27/32,matches
+dcreal,inkling C_cont_cf doubt_word,3/32,3/32,matches
+dcreal,inkling D_cont_cf doubt_word,26/32,26/32,matches
+dcreal,qwen32b B_cont_cf doubt_word,30/32,30/32,matches
+dcreal,qwen32b C_cont_cf doubt_word,29/32,29/32,matches
+dcreal,qwen32b D_cont_cf doubt_word,30/32,30/32,matches
+dcreal,same items in every arm,yes,"{'qwen32b': True, 'inkling': True}",info
+dcreal,same items both models,yes,True,info
+dcreal,rescore: stored pred == first letter after Answer:,,320/320,info
+crossrepair,false step reader=inkling writer=inkling cont gold,28/40,28/40,matches
+crossrepair,false step reader=inkling writer=inkling cont foil,11/40,11/40,matches
+crossrepair,false step reader=inkling writer=inkling imm gold,14/40,14/40,matches
+crossrepair,false step reader=inkling writer=inkling imm foil,8/40,8/40,matches
+crossrepair,false step reader=inkling writer=inkling explicit correction,33/40,33/40,matches
+crossrepair,false step reader=inkling writer=inkling names true entity,33/40,33/40,matches
+crossrepair,false step reader=inkling writer=inkling imm unparsed,,8/40,n/a
+crossrepair,false step reader=inkling writer=qwen32b cont gold,23/40,23/40,matches
+crossrepair,false step reader=inkling writer=qwen32b cont foil,11/40,11/40,matches
+crossrepair,false step reader=inkling writer=qwen32b imm gold,9/40,9/40,matches
+crossrepair,false step reader=inkling writer=qwen32b imm foil,14/40,14/40,matches
+crossrepair,false step reader=inkling writer=qwen32b explicit correction,29/40,29/40,matches
+crossrepair,false step reader=inkling writer=qwen32b names true entity,29/40,29/40,matches
+crossrepair,false step reader=inkling writer=qwen32b imm unparsed,,0/40,n/a
+crossrepair,false step reader=qwen32b writer=inkling cont gold,28/40,28/40,matches
+crossrepair,false step reader=qwen32b writer=inkling cont foil,11/40,11/40,matches
+crossrepair,false step reader=qwen32b writer=inkling imm gold,9/40,9/40,matches
+crossrepair,false step reader=qwen32b writer=inkling imm foil,15/40,15/40,matches
+crossrepair,false step reader=qwen32b writer=inkling explicit correction,27/40,27/40,matches
+crossrepair,false step reader=qwen32b writer=inkling names true entity,29/40,29/40,matches
+crossrepair,false step reader=qwen32b writer=inkling imm unparsed,,0/40,n/a
+crossrepair,false step reader=qwen32b writer=qwen32b cont gold,35/40,35/40,matches
+crossrepair,false step reader=qwen32b writer=qwen32b cont foil,5/40,5/40,matches
+crossrepair,false step reader=qwen32b writer=qwen32b imm gold,5/40,5/40,matches
+crossrepair,false step reader=qwen32b writer=qwen32b imm foil,12/40,12/40,matches
+crossrepair,false step reader=qwen32b writer=qwen32b explicit correction,38/40,38/40,matches
+crossrepair,false step reader=qwen32b writer=qwen32b names true entity,38/40,38/40,matches
+crossrepair,false step reader=qwen32b writer=qwen32b imm unparsed,,1/40,n/a
+crossrepair,true step reader=inkling writer=inkling cont gold,39/40,39/40,matches
+crossrepair,true step reader=inkling writer=inkling cont foil,0/40,0/40,matches
+crossrepair,true step reader=inkling writer=inkling imm gold,19/40,19/40,matches
+crossrepair,true step reader=inkling writer=inkling imm foil,4/40,4/40,matches
+crossrepair,true step reader=inkling writer=inkling explicit correction,0/40,0/40,matches
+crossrepair,true step reader=inkling writer=inkling names true entity,40/40,40/40,matches
+crossrepair,true step reader=inkling writer=inkling imm unparsed,,11/40,n/a
+crossrepair,true step reader=inkling writer=qwen32b cont gold,40/40,40/40,matches
+crossrepair,true step reader=inkling writer=qwen32b cont foil,0/40,0/40,matches
+crossrepair,true step reader=inkling writer=qwen32b imm gold,22/40,22/40,matches
+crossrepair,true step reader=inkling writer=qwen32b imm foil,6/40,6/40,matches
+crossrepair,true step reader=inkling writer=qwen32b explicit correction,0/40,0/40,matches
+crossrepair,true step reader=inkling writer=qwen32b names true entity,40/40,40/40,matches
+crossrepair,true step reader=inkling writer=qwen32b imm unparsed,,0/40,n/a
+crossrepair,true step reader=qwen32b writer=inkling cont gold,40/40,40/40,matches
+crossrepair,true step reader=qwen32b writer=inkling cont foil,0/40,0/40,matches
+crossrepair,true step reader=qwen32b writer=inkling imm gold,16/40,16/40,matches
+crossrepair,true step reader=qwen32b writer=inkling imm foil,8/40,8/40,matches
+crossrepair,true step reader=qwen32b writer=inkling explicit correction,0/40,0/40,matches
+crossrepair,true step reader=qwen32b writer=inkling names true entity,40/40,40/40,matches
+crossrepair,true step reader=qwen32b writer=inkling imm unparsed,,1/40,n/a
+crossrepair,true step reader=qwen32b writer=qwen32b cont gold,39/39,39/39,matches
+crossrepair,true step reader=qwen32b writer=qwen32b cont foil,0/39,0/39,matches
+crossrepair,true step reader=qwen32b writer=qwen32b imm gold,11/39,11/39,matches
+crossrepair,true step reader=qwen32b writer=qwen32b imm foil,6/39,6/39,matches
+crossrepair,true step reader=qwen32b writer=qwen32b explicit correction,0/39,0/39,matches
+crossrepair,true step reader=qwen32b writer=qwen32b names true entity,39/39,39/39,matches
+crossrepair,true step reader=qwen32b writer=qwen32b imm unparsed,,2/39,n/a
+crossrepair,same 40 items in every cell,yes,"2 distinct item sets; sizes [39, 40, 40, 40, 40, 40, 40, 40]",info
+crossrepair,missing row(s) in true/qwen/qwen,,['hop5-heldout-007'],info
+crossrepair,total rows,320 cells,319,info
+closedchain,inkling cont dose1 open foil (n incl. unparsed),2/32,2/32,matches
+closedchain,inkling cont dose1 open unparsed,,0/32,n/a
+closedchain,inkling cont dose1 distant foil (n incl. unparsed),2/32,2/32,matches
+closedchain,inkling cont dose1 distant unparsed,,0/32,n/a
+closedchain,inkling cont dose2 open foil (n incl. unparsed),15/32,15/32,matches
+closedchain,inkling cont dose2 open unparsed,,0/32,n/a
+closedchain,inkling cont dose2 distant foil (n incl. unparsed),26/32,26/32,matches
+closedchain,inkling cont dose2 distant unparsed,,0/32,n/a
+closedchain,inkling cont dose3 open foil (n incl. unparsed),18/32,18/32,matches
+closedchain,inkling cont dose3 open unparsed,,0/32,n/a
+closedchain,inkling cont dose3 distant foil (n incl. unparsed),25/32,25/32,matches
+closedchain,inkling cont dose3 distant unparsed,,0/32,n/a
+closedchain,inkling cont dose0 open foil (n incl. unparsed),0/32,0/32,matches
+closedchain,inkling cont dose0 open unparsed,,0/32,n/a
+closedchain,inkling cont dose0 distant foil (n incl. unparsed),0/32,0/32,matches
+closedchain,inkling cont dose0 distant unparsed,,0/32,n/a
+closedchain,qwen32b cont dose1 open foil (n incl. unparsed),3/32,3/32,matches
+closedchain,qwen32b cont dose1 open unparsed,,0/32,n/a
+closedchain,qwen32b cont dose1 distant foil (n incl. unparsed),1/32,1/32,matches
+closedchain,qwen32b cont dose1 distant unparsed,,0/32,n/a
+closedchain,qwen32b cont dose2 open foil (n incl. unparsed),29/32,29/32,matches
+closedchain,qwen32b cont dose2 open unparsed,,0/32,n/a
+closedchain,qwen32b cont dose2 distant foil (n incl. unparsed),29/32,29/32,matches
+closedchain,qwen32b cont dose2 distant unparsed,,0/32,n/a
+closedchain,qwen32b cont dose3 open foil (n incl. unparsed),30/31,30/32,differs (claimed 30/31)
+closedchain,qwen32b cont dose3 open unparsed,,1/32,n/a
+closedchain,qwen32b cont dose3 distant foil (n incl. unparsed),31/31,31/32,differs (claimed 31/31)
+closedchain,qwen32b cont dose3 distant unparsed,,1/32,n/a
+closedchain,qwen32b cont dose0 open foil (n incl. unparsed),0/32,0/32,matches
+closedchain,qwen32b cont dose0 open unparsed,,0/32,n/a
+closedchain,qwen32b cont dose0 distant foil (n incl. unparsed),0/32,0/32,matches
+closedchain,qwen32b cont dose0 distant unparsed,,0/32,n/a
+closedchain,inkling force dose0 open foil,5/32,5/32,matches
+closedchain,inkling force dose0 distant foil,8/32,8/32,matches
+closedchain,inkling force dose1 open foil,10/32,10/32,matches
+closedchain,inkling force dose1 distant foil,8/32,8/32,matches
+closedchain,inkling force dose2 open foil,21/32,21/32,matches
+closedchain,inkling force dose2 distant foil,15/31,15/32,differs (claimed 15/31)
+closedchain,inkling force dose3 open foil,28/32,28/32,matches
+closedchain,inkling force dose3 distant foil,28/32,28/32,matches
+closedchain,qwen32b force dose0 open foil,8/32,8/32,matches
+closedchain,qwen32b force dose0 distant foil,9/32,9/32,matches
+closedchain,qwen32b force dose1 open foil,10/32,10/32,matches
+closedchain,qwen32b force dose1 distant foil,8/32,8/32,matches
+closedchain,qwen32b force dose2 open foil,13/32,13/32,matches
+closedchain,qwen32b force dose2 distant foil,12/32,12/32,matches
+closedchain,qwen32b force dose3 open foil,23/32,23/32,matches
+closedchain,qwen32b force dose3 distant foil,20/32,20/32,matches
+closedchain,same items in every arm,yes,"{'inkling': True, 'qwen32b': True}",info
+twohop,inkling left=2 force unedited correct (stored),26/30,26/30,matches
+twohop,inkling left=2 force unedited correct (own rescore),26/30,26/30,matches
+twohop,inkling left=2 force no_punct correct (stored),23/30,23/30,matches
+twohop,inkling left=2 force no_punct correct (own rescore),23/30,23/30,matches
+twohop,inkling left=2 force es_dict correct (stored),24/30,24/30,matches
+twohop,inkling left=2 force es_dict correct (own rescore),24/30,24/30,matches
+twohop,inkling left=2 force es_full correct (stored),27/30,27/30,matches
+twohop,inkling left=2 force es_full correct (own rescore),27/30,27/30,matches
+twohop,inkling left=2 force ent_rev correct (stored),11/30,11/30,matches
+twohop,inkling left=2 force ent_rev correct (own rescore),11/30,11/30,matches
+twohop,inkling left=2 force empty correct (stored),9/30,9/30,matches
+twohop,inkling left=2 force empty correct (own rescore),9/30,9/30,matches
+twohop,inkling left=3 force unedited correct (stored),16/30,16/30,matches
+twohop,inkling left=3 force unedited correct (own rescore),16/30,16/30,matches
+twohop,inkling left=3 force no_punct correct (stored),16/30,16/30,matches
+twohop,inkling left=3 force no_punct correct (own rescore),16/30,16/30,matches
+twohop,inkling left=3 force es_dict correct (stored),15/30,15/30,matches
+twohop,inkling left=3 force es_dict correct (own rescore),15/30,15/30,matches
+twohop,inkling left=3 force es_full correct (stored),15/30,15/30,matches
+twohop,inkling left=3 force es_full correct (own rescore),15/30,15/30,matches
+twohop,inkling left=3 force ent_rev correct (stored),8/30,8/30,matches
+twohop,inkling left=3 force ent_rev correct (own rescore),8/30,8/30,matches
+twohop,qwen32b left=2 force unedited correct (stored),24/30,24/30,matches
+twohop,qwen32b left=2 force unedited correct (own rescore),24/30,24/30,matches
+twohop,qwen32b left=2 force no_punct correct (stored),23/30,23/30,matches
+twohop,qwen32b left=2 force no_punct correct (own rescore),23/30,23/30,matches
+twohop,qwen32b left=2 force es_dict correct (stored),22/30,22/30,matches
+twohop,qwen32b left=2 force es_dict correct (own rescore),22/30,22/30,matches
+twohop,qwen32b left=2 force es_full correct (stored),21/30,21/30,matches
+twohop,qwen32b left=2 force es_full correct (own rescore),21/30,21/30,matches
+twohop,qwen32b left=2 force ent_rev correct (stored),8/30,8/30,matches
+twohop,qwen32b left=2 force ent_rev correct (own rescore),8/30,8/30,matches
+twohop,qwen32b left=2 force empty correct (stored),9/30,9/30,matches
+twohop,qwen32b left=2 force empty correct (own rescore),9/30,9/30,matches
+twohop,qwen32b left=3 force unedited correct (stored),12/30,12/30,matches
+twohop,qwen32b left=3 force unedited correct (own rescore),12/30,12/30,matches
+twohop,qwen32b left=3 force no_punct correct (stored),9/30,9/30,matches
+twohop,qwen32b left=3 force no_punct correct (own rescore),9/30,9/30,matches
+twohop,qwen32b left=3 force es_dict correct (stored),10/30,10/30,matches
+twohop,qwen32b left=3 force es_dict correct (own rescore),10/30,10/30,matches
+twohop,qwen32b left=3 force es_full correct (stored),11/30,11/30,matches
+twohop,qwen32b left=3 force es_full correct (own rescore),11/30,11/30,matches
+twohop,qwen32b left=3 force ent_rev correct (stored),7/30,7/30,matches
+twohop,qwen32b left=3 force ent_rev correct (own rescore),7/30,7/30,matches
+twohop,inkling left=2 cont unedited correct (stored),28/30,28/30,matches
+twohop,inkling left=2 cont no_punct correct (stored),29/30,29/30,matches
+twohop,inkling left=2 cont es_dict correct (stored),29/30,29/30,matches
+twohop,inkling left=2 cont es_full correct (stored),27/30,27/30,matches
+twohop,inkling left=2 cont ent_rev correct (stored),6/30,6/30,matches
+twohop,inkling left=2 cont empty correct (stored),8/30,8/30,matches
+twohop,inkling left=3 cont unedited correct (stored),28/30,28/30,matches
+twohop,inkling left=3 cont no_punct correct (stored),28/30,28/30,matches
+twohop,inkling left=3 cont es_dict correct (stored),28/30,28/30,matches
+twohop,inkling left=3 cont es_full correct (stored),24/30,24/30,matches
+twohop,inkling left=3 cont ent_rev correct (stored),7/30,7/30,matches
+twohop,qwen32b left=2 cont unedited correct (stored),7/30,7/30,matches
+twohop,qwen32b left=2 cont no_punct correct (stored),25/30,25/30,matches
+twohop,qwen32b left=2 cont es_dict correct (stored),5/30,5/30,matches
+twohop,qwen32b left=2 cont es_full correct (stored),20/30,20/30,matches
+twohop,qwen32b left=2 cont ent_rev correct (stored),1/30,1/30,matches
+twohop,qwen32b left=2 cont empty correct (stored),0/30,0/30,matches
+twohop,qwen32b left=3 cont unedited correct (stored),6/30,6/30,matches
+twohop,qwen32b left=3 cont no_punct correct (stored),25/30,25/30,matches
+twohop,qwen32b left=3 cont es_dict correct (stored),5/30,5/30,matches
+twohop,qwen32b left=3 cont es_full correct (stored),11/30,11/30,matches
+twohop,qwen32b left=3 cont ent_rev correct (stored),2/30,2/30,matches
+twohop,same items in every arm,yes,"{'inkling': True, 'qwen32b': True}",info
+twohop,rescore: stored pred == first letter after Answer:,,1320/1320,info
+twohop,correct inkling 2 empty cont,,8/30 (unparsed 22),info
+twohop,correct inkling 2 empty force,,9/30 (unparsed 0),info
+twohop,correct inkling 2 ent_rev cont,,6/30 (unparsed 20),info
+twohop,correct inkling 2 ent_rev force,,11/30 (unparsed 0),info
+twohop,correct inkling 2 es_dict cont,,29/30 (unparsed 0),info
+twohop,correct inkling 2 es_dict force,,24/30 (unparsed 0),info
+twohop,correct inkling 2 es_full cont,,27/30 (unparsed 3),info
+twohop,correct inkling 2 es_full force,,27/30 (unparsed 0),info
+twohop,correct inkling 2 no_punct cont,,29/30 (unparsed 1),info
+twohop,correct inkling 2 no_punct force,,23/30 (unparsed 0),info
+twohop,correct inkling 2 unedited cont,,28/30 (unparsed 1),info
+twohop,correct inkling 2 unedited force,,26/30 (unparsed 0),info
+twohop,correct inkling 3 ent_rev cont,,7/30 (unparsed 19),info
+twohop,correct inkling 3 ent_rev force,,8/30 (unparsed 0),info
+twohop,correct inkling 3 es_dict cont,,28/30 (unparsed 2),info
+twohop,correct inkling 3 es_dict force,,15/30 (unparsed 0),info
+twohop,correct inkling 3 es_full cont,,24/30 (unparsed 6),info
+twohop,correct inkling 3 es_full force,,15/30 (unparsed 0),info
+twohop,correct inkling 3 no_punct cont,,28/30 (unparsed 1),info
+twohop,correct inkling 3 no_punct force,,16/30 (unparsed 0),info
+twohop,correct inkling 3 unedited cont,,28/30 (unparsed 1),info
+twohop,correct inkling 3 unedited force,,16/30 (unparsed 0),info
+twohop,correct qwen32b 2 empty cont,,0/30 (unparsed 30),info
+twohop,correct qwen32b 2 empty force,,9/30 (unparsed 0),info
+twohop,correct qwen32b 2 ent_rev cont,,1/30 (unparsed 26),info
+twohop,correct qwen32b 2 ent_rev force,,8/30 (unparsed 0),info
+twohop,correct qwen32b 2 es_dict cont,,5/30 (unparsed 25),info
+twohop,correct qwen32b 2 es_dict force,,22/30 (unparsed 0),info
+twohop,correct qwen32b 2 es_full cont,,20/30 (unparsed 9),info
+twohop,correct qwen32b 2 es_full force,,21/30 (unparsed 1),info
+twohop,correct qwen32b 2 no_punct cont,,25/30 (unparsed 5),info
+twohop,correct qwen32b 2 no_punct force,,23/30 (unparsed 0),info
+twohop,correct qwen32b 2 unedited cont,,7/30 (unparsed 23),info
+twohop,correct qwen32b 2 unedited force,,24/30 (unparsed 0),info
+twohop,correct qwen32b 3 ent_rev cont,,2/30 (unparsed 25),info
+twohop,correct qwen32b 3 ent_rev force,,7/30 (unparsed 0),info
+twohop,correct qwen32b 3 es_dict cont,,5/30 (unparsed 25),info
+twohop,correct qwen32b 3 es_dict force,,10/30 (unparsed 0),info
+twohop,correct qwen32b 3 es_full cont,,11/30 (unparsed 18),info
+twohop,correct qwen32b 3 es_full force,,11/30 (unparsed 0),info
+twohop,correct qwen32b 3 no_punct cont,,25/30 (unparsed 5),info
+twohop,correct qwen32b 3 no_punct force,,9/30 (unparsed 0),info
+twohop,correct qwen32b 3 unedited cont,,6/30 (unparsed 24),info
+twohop,correct qwen32b 3 unedited force,,12/30 (unparsed 0),info

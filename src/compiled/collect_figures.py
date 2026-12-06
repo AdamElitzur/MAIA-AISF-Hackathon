@@ -48,11 +48,15 @@ M = [
  ("07_francesco_text_route", "results/injection/loops_square/fig_square.png", "Interim loops square (superseded by Milly's native square)."),
  ("07_francesco_text_route", "results/injection/effort_sweep/fig_effort.png", "Reasoning effort sweep."),
 ]
+for p in sorted(glob.glob(str(ROOT / "results/injection/extensions/figures/1_summary/*.png"))):
+    if "figpack__" in p or "summary__" in p or "synthesis__" in p:
+        continue
+    M.append(("01b_extensions_deck", str(Path(p).relative_to(ROOT)), f"Extensions deck-ready: {Path(p).stem} (see results/injection/extensions/figures/INDEX.md)."))
 for p in sorted(glob.glob(str(ROOT / "results/injection/surge/*/*.png"))):
     M.append(("08_surge", str(Path(p).relative_to(ROOT)), f"Surge: {Path(p).parent.name} (see RESULT.md alongside)."))
 for p in sorted(glob.glob(str(ROOT / "results/injection/extensions/*/*.png"))):
     M.append(("09_extensions", str(Path(p).relative_to(ROOT)), f"Extensions: {Path(p).parent.name} (see FINDINGS.md alongside)."))
-TITLES = {"01_deck": "Deck figures (start here)", "02_alan_exact": "Alan: exact Qwen3-1.7B replay", "03_adam_data": "Adam: data and corruption",
+TITLES = {"01_deck": "Deck figures (start here)", "01b_extensions_deck": "Extensions tab deck-ready figures (its DECK_v2.md)", "02_alan_exact": "Alan: exact Qwen3-1.7B replay", "03_adam_data": "Adam: data and corruption",
           "04_arjun_ablation": "Arjun: ablation", "05_milly_loops": "Milly: native Inkling loops", "06_e4_final": "Tab e4: final figures",
           "07_francesco_text_route": "Francesco (tab A): text-route figures", "08_surge": "Surge experiments (tab A)", "09_extensions": "Extensions tab"}
 

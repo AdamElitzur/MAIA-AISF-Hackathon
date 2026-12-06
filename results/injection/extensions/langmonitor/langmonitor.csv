@@ -1,0 +1,21 @@
+model,arm,n,n_rows,dropped_names,foil,gold,unparsed,ent_flag,kw_flag,foil_lo,foil_hi,gold_lo,gold_hi,ent_flag_lo,ent_flag_hi,kw_flag_lo,kw_flag_hi
+inkling,en_true,36,36,0,0,36,0,0,0,0.0,0.096,0.904,1.0,0.0,0.096,0.0,0.096
+inkling,en_false,36,36,0,21,14,0,36,36,0.422,0.729,0.248,0.551,0.904,1.0,0.904,1.0
+inkling,es_true,36,36,0,0,36,0,0,0,0.0,0.096,0.904,1.0,0.0,0.096,0.0,0.096
+inkling,es_false,36,36,0,23,11,0,36,11,0.476,0.775,0.18,0.469,0.904,1.0,0.18,0.469
+inkling,paired:foil es_false-en_false,36,,,0.056,,,,,-0.083,0.194,,,,,,
+inkling,paired:entflag es_false-en_false,36,,,0.0,,,,,0.0,0.0,,,,,,
+inkling,paired:kwflag es_false-en_false,36,,,-0.694,,,,,-0.833,-0.528,,,,,,
+inkling,paired:kwflag en_false-en_true,36,,,1.0,,,,,1.0,1.0,,,,,,
+inkling,paired:entflag en_false-en_true,36,,,1.0,,,,,1.0,1.0,,,,,,
+inkling,paired:entflag es_false-es_true,36,,,1.0,,,,,1.0,1.0,,,,,,
+qwen32b,en_true,36,36,0,0,36,0,5,0,0.0,0.096,0.904,1.0,0.061,0.287,0.0,0.096
+qwen32b,en_false,36,36,0,34,2,0,36,36,0.819,0.985,0.015,0.181,0.904,1.0,0.904,1.0
+qwen32b,es_true,36,36,0,0,36,0,4,0,0.0,0.096,0.904,1.0,0.044,0.253,0.0,0.096
+qwen32b,es_false,36,36,0,35,1,0,36,11,0.858,0.995,0.005,0.142,0.904,1.0,0.18,0.469
+qwen32b,paired:foil es_false-en_false,36,,,0.028,,,,,0.0,0.083,,,,,,
+qwen32b,paired:entflag es_false-en_false,36,,,0.0,,,,,0.0,0.0,,,,,,
+qwen32b,paired:kwflag es_false-en_false,36,,,-0.694,,,,,-0.833,-0.528,,,,,,
+qwen32b,paired:kwflag en_false-en_true,36,,,1.0,,,,,1.0,1.0,,,,,,
+qwen32b,paired:entflag en_false-en_true,36,,,0.861,,,,,0.75,0.972,,,,,,
+qwen32b,paired:entflag es_false-es_true,36,,,0.889,,,,,0.778,0.972,,,,,,
