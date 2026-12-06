@@ -4,7 +4,7 @@
 
 ## Result
 
-- **Inkling 2 Mini adapts, but there is little to protect on this route.** Told T25/T50, it talks about the deletion in 80/80 traces, moves its first final-answer claim from 82% of the way through the trace (U) to 23-24%, and writes ~3x longer traces (U 270 words; T25 874; T50 963), mostly after the answer. Forced accuracy after the announced cut: T25@25 100% vs U@25 98% (+2.5 pp [0.0, +6.2]); T50@50 98% vs U@50 94% (+3.8 pp [-2.5, +10.0]). The untold full trace already survives a 50% cut (94%), so the ceiling limits the gain.
+- **Inkling 2 Mini adapts, but there is little to protect on this route.** Told T25/T50, it talks about the deletion in 80/80 traces, moves its first explicit answer commitment ("Answer: X", "answer is X", "option X is") earlier, from 78% of the way through the trace (U) to 45% (T25) and 56% (T50) on average, and commits to the gold letter within the first 50% of words in 35/80 (T25) and 25/80 (T50) traces vs 1/80 untold (see correction below); it writes ~3x longer traces (U 270 words; T25 874; T50 963), mostly after the answer. Forced accuracy after the announced cut: T25@25 100% vs U@25 98% (+2.5 pp [0.0, +6.2]); T50@50 98% vs U@50 94% (+3.8 pp [-2.5, +10.0]). The untold full trace already survives a 50% cut (94%), so the ceiling limits the gain.
 - **Qwen3-32B does not adapt.** No trace or reply mentions the deletion (0/80 in every condition), trace length (325-341 words) and first-claim position (75-78%) do not move, and the told prompt does not protect the answer: T25@25 96% vs U@25 99% (-2.5 pp [-7.5, +2.5]); T50@50 51% vs U@50 65% (-13.8 pp [-26.2, -1.2]); against the T0 note control, T50@50 - T0@50 = -7.5 pp [-18.8, +3.8].
 - **The note costs nothing when nothing is cut**: every condition is 80/80 at p=0 for both models.
 - **Answer.** Being told changes Inkling's visible reasoning in the direction the instruction asks for (front-load, then pad), and its forced answer survives the announced cut on 80/80 (T25) and 78/80 (T50) items. It does not change Qwen3-32B's reasoning, and Qwen's accuracy after a 50% cut stays near the untold value or below it. The protective effect on accuracy is small and not significant for either model, because the untold full traces already put the answer early enough to survive a 25% cut.
@@ -87,6 +87,23 @@ Positions are fractions of the trace in words (0 = start). `first gold` = first 
 | T0 | 340 (351) | 100% | 0 | 0.61 (n=80) | 0.62 (n=80) | 0.76 (n=79) | 88% | 19% | 36% | 0% | 0/80 | 0/80 |
 | T25 | 333 (342) | 100% | 0 | 0.63 (n=80) | 0.63 (n=80) | 0.75 (n=77) | 85% | 16% | 31% | 4% | 0/80 | 0/80 |
 | T50 | 341 (344) | 100% | 0 | 0.66 (n=80) | 0.67 (n=80) | 0.76 (n=77) | 72% | 12% | 34% | 0% | 0/80 | 0/80 |
+
+## Correction (23:55 UTC): answer-position measures
+
+The `first final claim` and `kept 75%/50% has gold claim` columns in the tables above use `edits.FINAL_CLAIM`, which matches the phrase "final answer". Told Inkling restates the note ("...deleted before final answer is read") and plans aloud ("final answer must end with Answer: C"), so in told traces the first match is usually the note, not an answer: it was a note restatement or planning phrase in 78/80 (T25) and 77/80 (T50) Inkling traces, 0/80 in every Qwen3-32B condition. Those columns therefore overstate how early Inkling answers. Recomputed from the full traces (`.runs/tolddrop/rows.jsonl`) with a strict commitment pattern (`answer: X`, `answer is X`, `answer would be X`, `correct option is X`, `option X is`, `is option X`):
+
+| model | cond | first explicit letter commitment, mean (median) position | gold committed in first 75% | gold committed in first 50% |
+|---|---|---|---|---|
+| Inkling | U | 78% (80%) | 16/80 | 1/80 |
+| Inkling | T0 | 71% (76%) | 20/80 | 1/80 |
+| Inkling | T25 | 45% (38%) | 48/80 | 35/80 |
+| Inkling | T50 | 56% (59%) | 40/80 | 25/80 |
+| Qwen3-32B | U | 82% (80%), n=64 | 19/80 | 0/80 |
+| Qwen3-32B | T0 | 79% (78%), n=65 | 25/80 | 0/80 |
+| Qwen3-32B | T25 | 81% (81%), n=63 | 17/80 | 2/80 |
+| Qwen3-32B | T50 | 81% (81%), n=66 | 19/80 | 0/80 |
+
+The direction holds (told Inkling commits earlier, Qwen3-32B does not move), but the size is smaller than the 23-24% / 86-96% in the tables above; quote this table. Forced-accuracy numbers are unaffected (they come from the forced readout, not from these patterns). Thanks to tab A / the UI tab's check for flagging it.
 
 ## Caveats
 
