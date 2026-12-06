@@ -507,7 +507,8 @@ every written step is still true. If the model reads its answer off its reasonin
 With the full reasoning, which already states the answer, the 3-pass reader follows the tampered prompt in {g("fact_swap","full",3,"prompt")}/{n} cases
 and its own reasoning in {g("fact_swap","full",3,"cot")}/{n}. With reasoning cut before the answer: {g("fact_swap","pre",3,"prompt")}/{n} vs {g("fact_swap","pre",3,"cot")}/{n}.
 <b>Answers are read off the written conclusion when one exists; otherwise the model finishes the last hop from the prompt.</b>
-Caveat: after the swap both chains end at the decoy, so even with no reasoning the reader picks it {g("fact_swap","none",3,"prompt")}/{n} times.</p>
+Caveat: after the swap both chains end at the decoy, so even with no reasoning the reader picks it {g("fact_swap","none",3,"prompt")}/{n} times.
+For the no-reasoning bars, "follows its own reasoning" means "picks the original answer". Independently audited by the Lead (writeup/INKLING_PROMPT_SWAP_AUDIT.md): all 18 cells reproduce; pre minus full = +91 pp [85, 97.5].</p>
 {legend([("Follows the tampered prompt · 3 passes", C['p3'], False), ("Follows its own reasoning · 3 passes", "#9aa7b8", False), ("Follows the tampered prompt · 1 pass", C['p1'], False)])}
 <div class="fig">{fs}</div>
 <h3 class="sub">Option letters relabelled: does it copy "Option B" from its reasoning, or find the entity?</h3>
