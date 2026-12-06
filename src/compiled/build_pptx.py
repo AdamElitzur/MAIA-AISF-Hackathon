@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SPECS = ROOT / "results/compiled/slides"
 OUT = ROOT / "results/compiled/deck/MAIA_results_library.pptx"
 TPL = ROOT / "results/compiled/deck/_template/team_deck.pptx"
+ART = ROOT / "results/compiled/deck/_template/assets"
 INK, CARD, MUTED, BG, CORAL, RED, CYAN, LIME, PEACH, WHITE = "1F2247", "ECEEFF", "3D4275", "BCC1F2", "FF7A59", "D9472A", "6FD6F5", "C9F25A", "FFE0D6", "FFFFFF"
 HEAD, BODY, MONO = "Silkscreen", "Pixelify Sans", "JetBrains Mono"
 TAG = {"headline": LIME, "backup": CYAN, "appendix": CARD, "null": PEACH, "pilot": PEACH, "failed": CORAL, "post-lock": PEACH, "figure": CARD}
@@ -114,6 +115,11 @@ class Deck:
         w = min(9.2, .34 + len(title) * .205 * size / 19.5)
         card(sl, .68, .80, w, .45)
         text(sl, .84, .80, w - .2, .45, title, HEAD, size, INK, True, "m")
+        if dark:  # big robot standing on the skyline, as on the team's title slide
+            sl.shapes.add_picture(str(ART / "robot_big.png"), Inches(7.55), Inches(2.42), Inches(1.5), Inches(1.875))
+        else:     # small mascot on the city strip; the red-faced one marks nulls and failures
+            bot = "robot_sad.png" if status in ("null", "failed") else "robot_happy.png"
+            sl.shapes.add_picture(str(ART / bot), Inches(9.46), Inches(4.83), Inches(.44), Inches(.55))
         if status and status in TAG:
             tw = .16 + .085 * len(status)
             rect(sl, 9.37 - tw, .42, tw, .22, TAG[status], INK)
@@ -122,19 +128,27 @@ class Deck:
 
     def stat_card(self, sl, x, y, w, st, h=1.06, big=22.5):
         card(sl, x, y, w, h, PEACH if st.get("accent") else CARD)
-        text(sl, x + .16, y + .11, w - .3, .19, str(st.get("label", "")).upper(), HEAD, 9.5 if w < 2.6 else 10.5, MUTED)
-        text(sl, x + .16, y + .33, w - .3, .36, str(st.get("big", "")), HEAD, big, RED if st.get("accent") else INK, True)
+        bigtxt = str(st.get("big", ""))
+        cap = (w - .3) * 72 / (.74 * max(len(bigtxt), 1))  # Silkscreen is wide: shrink long numbers to fit the card
+        big = max(12, min(big, cap))
+        text(sl, x + .16, y + .10, w - .3, .18, str(st.get("label", "")).upper(), HEAD, 9 if w < 3.2 else 10.5, MUTED)
+        text(sl, x + .16, y + .29, w - .3, big / 72 + .04, bigtxt, HEAD, big, RED if st.get("accent") else INK, True)
         if st.get("sub"):
-            text(sl, x + .16, y + h - .36, w - .3, .32, str(st["sub"]), BODY, 9.5, INK)
+            sy = y + .29 + big * 1.18 / 72 + .03
+            text(sl, x + .16, sy, w - .3, max(.15, y + h - sy - .05), str(st["sub"]), BODY, 9 if h < 1.2 else 10, INK)
 
-    def bullets_card(self, sl, x, y, w, h, bullets, size=10.5):
-        n = sum(len(b) for b in bullets)
-        per_line = max(20, int(w * 72 / (size * .52)))
-        lines = sum(-(-len(b) // per_line) for b in bullets) + .5 * len(bullets)
-        while size > 8.5 and lines * size * 1.25 / 72 > h - .25:
-            size -= .5; per_line = max(20, int(w * 72 / (size * .52))); lines = sum(-(-len(b) // per_line) for b in bullets) + .5 * len(bullets)
+    def bullets_card(self, sl, x, y, w, h, bullets, size=10.5, floor=8.5):
+        def need(bs, sz):
+            per = max(18, int((w - .3) * 72 / (sz * .56)))
+            return sum(-(-(len(b) + 2) // per) for b in bs) * sz * 1.22 / 72 + (len(bs) - 1) * 5 / 72 + .26
+        while size > floor and need(bullets, size) > h:
+            size -= .5
+        spill = []
+        while len(bullets) > 1 and need(bullets, size) > h:
+            spill.insert(0, bullets.pop())
         card(sl, x, y, w, h)
-        text(sl, x + .16, y + .13, w - .3, h - .22, ["▪ " + b for b in bullets], BODY, size, INK, gap=5)
+        text(sl, x + .16, y + .12, w - .3, h - .2, ["▪ " + b for b in bullets], BODY, size, INK, gap=5)
+        return spill
 
     def add(self, sp, where):
         t = sp.get("type", "figure")
@@ -144,7 +158,7 @@ class Deck:
         bullets = [clip(str(b), LIM["bullet"], where, "bullet") for b in (sp.get("bullets") or []) if b][:5]
         stats = [st for st in (sp.get("stats") or []) if isinstance(st, dict)]
         footer = clip(sp.get("footer") or "", LIM["footer"], where, "footer")
-        fig = sp.get("figure")
+        fig = sp.get("figure"); spill = []
         if fig and not (ROOT / fig).is_file():
             problems.append(f"{where}: missing figure {fig}"); fig = None
         if t == "section":
@@ -165,15 +179,13 @@ class Deck:
                 side = bool(stats or bullets)
                 fw, fh = fit_picture(sl, fig, .68, top, 5.62 if side else 8.7, bot - top)
                 if side:
-                    x = max(.68 + fw + .22, 6.46) if fw <= 5.62 else 6.46
-                    x = min(x, 6.46); w = 9.38 - x
-                    y = top
+                    x = 6.46; w = 9.38 - x; y = top
                     stats = stats[: (2 if bullets else 3)]
-                    sh = 1.06 if len(stats) < 3 else .98
+                    sh = (1.06 if len(stats) < 3 else .98) if not bullets else .9
                     for st in stats:
-                        self.stat_card(sl, x, y, w, st, sh); y += sh + .12
-                    if bullets and bot - y > .6:
-                        self.bullets_card(sl, x, y, w, bot - y, bullets, 10)
+                        self.stat_card(sl, x, y, w, st, sh, 22.5 if not bullets else 19); y += sh + .11
+                    if bullets and bot - y > .5:
+                        spill = self.bullets_card(sl, x, y, w, bot - y, bullets, 9.5, 8)
             else:
                 y = top
                 if stats:
@@ -183,9 +195,10 @@ class Deck:
                         self.stat_card(sl, .68 + i * (w + gap), y, w, st, 1.28, {1: 33, 2: 33, 3: 26, 4: 20}[n])
                     y += 1.28 + .2
                 if bullets and bot - y > .6:
-                    self.bullets_card(sl, .68, y, 8.7, min(bot - y, .35 + .42 * len(bullets) + .2 * sum(len(b) > 95 for b in bullets)), bullets, 12)
-        if sp.get("notes"):
-            sl.notes_slide.notes_text_frame.text = sp["notes"]
+                    spill = self.bullets_card(sl, .68, y, 8.7, min(bot - y, .35 + .42 * len(bullets) + .2 * sum(len(b) > 95 for b in bullets)), bullets, 12, 9.5)
+        notes = (sp.get("notes") or "") + ((" More: " + " ".join(spill)) if spill else "")
+        if notes.strip():
+            sl.notes_slide.notes_text_frame.text = notes.strip()
         return sl
 
 
