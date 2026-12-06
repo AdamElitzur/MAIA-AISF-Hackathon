@@ -357,6 +357,11 @@ def sec_monitor():
 <p class="lede">The reverse test: leave the reasoning untouched and swap only the <b>last-hop fact in the prompt</b> to point at the foil.
 The models follow the prompt, not their own written chain: <b>102/102</b> (Qwen3-14B), <b>139/139</b> (Qwen3-30B-A3B) and <b>82/83</b> (Qwen3.5-9B) end on the foil when they keep reasoning.
 Without the swap, 0/327 do. A monitor reading the reasoning would see a correct chain and a wrong answer with no stated reason.</p>
+<p class="note"><b>Same test on two more models</b> (same route, items and cut; own traces from section 7b):
+Qwen3-32B ends on the foil <b>30/30</b> when it keeps reasoning and 28/30 forced (no-swap control 0/30 and 1/30).
+Inkling 2 Mini ends on the foil <b>26/33</b> when it keeps reasoning and 26/27 forced (control 0/33 and 0/23); in 7/33 continuations it keeps its own written chain, which no Qwen model does.
+Prefixes whose reasoning lines already name an answer entity are excluded (7 Inkling, 6 Qwen3-32B items); 16 unparseable Inkling forced answers are excluded.
+Data: <code>results/loops/ctx_swap_more/summary.csv</code> · <code>python3 -m src.loops.ctx_swap_more --analyze .runs/ctx_swap_more</code></p>
 <div class="fig"><img src="results/injection/text_route/e4_scale/fig_ctxswap.png" alt="Context swap: answer equals foil for three Qwen models"></div>
 <p class="note">Held-out puzzles at 5–8 hops, cut one step before the end, with a prefix that doesn't yet name the answer. Route: OpenRouter text prefill. Wilson 95% intervals.
 Related: when the facts are hidden, a false last step does no better than chance (15–22% vs 13–21% control), so the false step matters only through the facts it points to.</p>
