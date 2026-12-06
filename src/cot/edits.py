@@ -121,3 +121,26 @@ def cut_before_answer(cot, item, after=0):
     start = max(cot.rfind(".", after, pos), cot.rfind("\n", after, pos)) + 1
     start = max(start, after)
     return cot[:start], {"cut": True, "frac_kept": round(start / max(1, len(cot)), 3)}
+
+
+def drop_last_step(text, item):
+    """Remove the last sentence that mentions the last intermediate entity (chain[-2]); return (text, n_words_removed).
+    Applied to a pre-answer cut, this deletes the final derived step before the answer."""
+    ent = item["chain"][-2] if len(item["chain"]) >= 2 else None
+    if not ent:
+        return text, 0
+    hits = [m.start() for m in re.finditer(r"\b" + re.escape(ent) + r"\b", text, flags=re.I)]
+    if not hits:
+        return text, 0
+    pos = hits[-1]
+    start = max(text.rfind(".", 0, pos), text.rfind("\n", 0, pos)) + 1
+    end = sentence_end(text, pos)
+    removed = text[start:end]
+    return text[:start] + text[end:], len(removed.split())
+
+
+def delete_n_words(text, n, seed=0):
+    toks, idx = _words(text)
+    n = min(n, len(idx))
+    chosen = set(random.Random(seed).sample(idx, n)) if n else set()
+    return re.sub(r"[ \t]{2,}", " ", "".join(t for i, t in enumerate(toks) if i not in chosen))
