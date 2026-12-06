@@ -84,6 +84,8 @@ def main():
          f"Every claim, n, cohort, route, interval and command lives in [`{SHARED}`](../SHARED_RESULTS.md) (single writer: francesco-claude tab e4).",
          "Correct a number there, not here, via a `finding: to shared-results — …` board note.",
          "",
+         "**Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.",
+         "",
          f"Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (main @ `{git('rev-parse', '--short', 'origin/main').strip()}`).",
          "",
          "## Deck order and figure status", "",
