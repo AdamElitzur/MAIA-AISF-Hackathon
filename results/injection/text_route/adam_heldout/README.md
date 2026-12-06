@@ -1,6 +1,6 @@
 # adam_heldout - text route (`or_text_prefill`)
 
-Status: COMPLETE (all stages done)  (2026-12-06 20:38 UTC)
+Status: COMPLETE (all stages done)  (2026-12-06 20:50 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
 Items: team frozen held-out items, k=1..4; v3 export has 200 items, 800 traces, 15200 interventions.
