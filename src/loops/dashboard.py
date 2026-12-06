@@ -353,9 +353,9 @@ The exact-replay continuation pilot on Qwen3-1.7B failed its identity check and 
 def sec_monitor():
     return f"""
 <section id="monitor"><div class="kicker">7 · Result · what a CoT monitor would see</div>
-<h2>Every written step is true, and the answer is still wrong</h2>
+<h2>The written steps are the model's own, unedited, and the answer still moves</h2>
 <p class="lede">The reverse test: leave the reasoning untouched and swap only the <b>last-hop fact in the prompt</b> to point at the foil.
-The models follow the prompt, not their own written chain: <b>102/102</b> (Qwen3-14B), <b>139/139</b> (Qwen3-30B-A3B) and <b>82/83</b> (Qwen3.5-9B) end on the foil when they keep reasoning.
+The models follow the prompt, not their own written chain: <b>102/102</b> (Qwen3-14B), <b>139/139</b> (Qwen3-30B-A3B) and <b>82/83</b> (Qwen3.5-9B) end on the foil when they keep reasoning, on prefixes that have not yet written the answer (unfiltered 154/184, 184/193, 84/113).
 Without the swap, 0/327 do. A monitor reading the reasoning would see a correct chain and a wrong answer with no stated reason.</p>
 <p class="note"><b>Same test on two more models</b> (same route, items and cut; own traces from section 7b):
 Qwen3-32B ends on the foil <b>30/30</b> when it keeps reasoning and 28/30 forced (no-swap control 0/30 and 1/30).
@@ -508,7 +508,7 @@ def sec_prompt_swap():
 <section id="r4b"><div class="kicker">8b · Result · Keep the reasoning, change the prompt</div>
 <h2>Same reasoning, different prompt: whose answer wins?</h2>
 <p class="lede">We feed Inkling its <b>own saved reasoning</b> but change the prompt. In <b>fact swap</b> only the last fact is edited so it points to the decoy;
-every written step is still true. If the model reads its answer off its reasoning, the answer should not move.
+the reasoning is the model's own, unedited. If the model reads its answer off its reasoning, the answer should not move.
 With the full reasoning, which already states the answer, the 3-pass reader follows the tampered prompt in {g("fact_swap","full",3,"prompt")}/{n} cases
 and its own reasoning in {g("fact_swap","full",3,"cot")}/{n}. With reasoning cut before the answer: {g("fact_swap","pre",3,"prompt")}/{n} vs {g("fact_swap","pre",3,"cot")}/{n}.
 <b>Answers are read off the written conclusion when one exists; otherwise the model finishes the last hop from the prompt.</b>
