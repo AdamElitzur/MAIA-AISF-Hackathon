@@ -965,25 +965,25 @@ def build():
     except Exception:
         pass
     # --- end extensions lane ---
-    nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in navl)
+    from src.loops.dashboard_guide import SCRIPT, STYLE, organize
+
+    nav, panels = organize(parts, navl)
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
         ("r1", "−47 pp", "Qwen3-1.7B accuracy when the written reasoning is removed"),
         ("r2", "0.28 vs 0.94", "Qwen3-32B: cut half from the end vs delete half at random"),
         ("r3", "82%", "Qwen3-32B answers follow a false last step (vs 0.9% for earlier steps)"),
         ("r4", "57 vs 31", "Inkling: same text, read with 3 vs 1 internal passes (/80)")])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How much reasoning must a model write down?</title><style>{CSS}</style></head><body>
-<nav><b>MAIA × AISF hackathon</b>{nav}</nav><main>
+<title>How much reasoning must a model write down?</title><style>{CSS}{STYLE}</style></head><body>
+<nav class="tabbar" aria-label="Experiment groups">{nav}</nav><main>
 <header><div class="kicker">Auditing chain-of-thought reliance · Adam · Alan · Arjun · Francesco · Milly</div>
 <h1>How much of its reasoning does a model actually need to write down?</h1>
-<p class="answer">We gave models multi-hop puzzles, edited their written reasoning, and forced an answer.
-<b>They need the reasoning, but mainly its last step</b>: cut the end or plant a false last step and the answer follows.
-Delete random words or falsify an earlier step and it moves far less. Let the model keep reasoning and it usually repairs the lie.
-And a looped model with more internal passes can finish reasoning it never wrote.</p>
+<p class="answer">We gave models puzzles that require linking several facts, then changed their saved reasoning before asking for an answer. On the harder puzzles, removing the end of the trace often hurt much more than deleting scattered words. Select a tab to see how each experiment worked and where the result applies.</p>
+<p class="note">Slide impact is an editorial 1–10 rating of surprise, clarity and usefulness in a talk. The uncertainty and limitations appear under each result.</p>
 <div class="heads">{heads}</div></header>
-{''.join(parts)}
+{panels}
 <footer>Built from repo state {E(git_head())} · <a href="{REPO_URL}">{REPO_URL}</a></footer>
-</main></body></html>"""
+</main>{SCRIPT}</body></html>"""
 
 
 class H(BaseHTTPRequestHandler):
