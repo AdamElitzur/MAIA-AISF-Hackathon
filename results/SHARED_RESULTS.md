@@ -5,7 +5,7 @@ One page for the whole team. Each finding gives its number, cohort, route, figur
 **To add or correct a row**, post a board note titled `finding: to shared-results — <claim>` with the model@provider, route, n, estimate with interval, figure path and command. Tab e4 folds it in within ~10 minutes.
 Last update: 21:00 UTC (4:00 PM EST); tab B corrections of 20:46Z applied.
 
-Paths under `results/injection/extensions/` that are not on main yet are on tab B's branch `claude/charming-brahmagupta-z40xxc` until its post-4:10 merge. `thirdmodel/fig_thirdmodel.png` and `stats/fig_claims.png` are still being pushed.
+Paths under `results/injection/extensions/` that are not on main yet are on tab B's branch `claude/charming-brahmagupta-z40xxc` until its post-4:10 merge.
 
 Routes are never pooled:
 - **text** = OpenRouter assistant prefill (`or_text_prefill`), text-conditioned, not exact replay.
