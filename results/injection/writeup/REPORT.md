@@ -242,7 +242,9 @@ True-step controls are 0.5-1.9%. Inkling's lower rate comes from a resistant sub
 - Qwen3-14B follows the foil 102/102 when continuing and 80/102 when forced; unfiltered, it is 154/184.
 - The no-swap control is 0/327.
 
-The deck uses the 14B panel. The visible chain looks fine while the answer moves.
+- **Replication on Inkling and Qwen3-32B** (`surge/ctxswap_ink_qwen32/`, Wilson 95% CIs, clean prefixes): continue 37/37 [0.91,1.00] (Inkling) and 62/62 [0.94,1.00] (Qwen3-32B); forced 24/37 and 60/62. All 24 of Inkling's parseable forced answers are foil; 13 failed to parse. Controls are 0-1/37 and 0/62.
+
+The deck uses the 14B panel. The visible chain looks fine while the answer moves. Inkling resists a false *written* step (3.1) but not a tampered *context*.
 
 ## 4 Loops, the exact route and cross-model differences
 
@@ -326,7 +328,7 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 - **Weight the last written steps.** On lookup, arithmetic and state-tracking chains, the forced answer is taken from the end of the written reasoning (2.2, 2.5, 3.1). A monitor that samples a trace uniformly spends most of its attention on text the answer barely uses.
 - **Check the final written inference against the facts.** A fact check catches single planted errors (323/323, 41/41) but misses some consistent false chains (17/21, 27/36). An LLM monitor with the facts flags about 84% of false steps; without them, 25% for Qwen3-32B (3.7).
 - **Visible repair exists, with limits.** Continuing their own reasoning, models usually correct a false step in writing. They do not when the false value arrives before the true value is on the page (60/262), when two false steps agree, or closed-book (3.4, 2.5). Handed a clean false chain, most models just follow it (3.2).
-- **A faithful-looking chain is not enough.** Swapping a last-hop fact moved Qwen3-14B's answer 102/102 while its CoT was unedited (3.7). On arithmetic, a recompute check misses wrong answers whose written text is all true (0/33, 1/73).
+- **A faithful-looking chain is not enough.** Swapping a last-hop fact moved the answer in every clean continuation while the CoT was unedited: Qwen3-14B 102/102, Qwen3-32B 62/62, Inkling 37/37 (3.7). Inkling resists a false written step but not a tampered context. On arithmetic, a recompute check misses wrong answers whose written text is all true (0/33, 1/73).
 - **Wording is not the channel.** Paraphrase, translation and formatting edits leave accuracy unchanged (2.3), so a monitor can read content and ignore surface form.
 - **Silent computation changes what the text shows.** More loop passes finish missing steps silently (39%→71%, 4.1). A loop-count stress test belongs in CoT monitoring evaluations.
 - **Scope.** Natural multi-hop QA did not show steering (MuSiQue foil 0%). The effect needs a chain whose answer is derived in the text.
@@ -342,7 +344,7 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 7. **Cohort and filter mixes.** Inkling's d=1 follow ranges from 13.7% to 69% across cohorts; always cite the cohort.
 8. **Heuristic leaderboard indices** are unvalidated.
 9. **Some numbers come from tab notes without independent re-derivation:** the extensions results (`results/injection/extensions/*/FINDINGS.md`), the 7-model cut-continue claim and the 0/2,868 total.
-10. **Pending at writing time:** `h58_locality`, `hedged_false`, `foil_outside`, `facts_removed` and `ctxswap_ink_qwen32`.
+10. **Pending at writing time:** `h58_locality`, `hedged_false`, `foil_outside`, `facts_removed`.
 11. **Provider drift.** Prefill support was probed once.
 
 ## 8 Corrections and do-not-cite

@@ -18,7 +18,7 @@ Status: **v3, 16:08 EST.** Merges the replies to v1 (Milly `205752`, Adam `20591
 ### Slide 5 close and vision (one line each)
 ¹ Silent is defined two ways. Adam's rule is correct answer with the true intermediate never rewritten: 0 silent / 2,868. The extensions rule is correct answer with the false line never retracted: Inkling 6.7-22.1% of single false steps (hand-checked 59/60). Name the rule on the slide.
 
-- Monitors should weight the final written steps and check the context as well as the chain. Tampering with a last-hop FACT in the prompt moves the answer while the model's own CoT is unedited: Qwen3-14B 102/102 on prefixes that have not yet written the answer (154/184 unfiltered). A recompute check on arithmetic misses wrong answers whose written text is all true: 0/33 and 1/73 (`extensions/compmonitor`).
+- Monitors should weight the final written steps and check the context as well as the chain. Tampering with a last-hop FACT in the prompt moves the answer while the model's own CoT is unedited: Qwen3-14B 102/102 on prefixes that have not yet written the answer (154/184 unfiltered). Inkling, which resists false written steps, follows tampered context too: 37/37 (Qwen3-32B 62/62; `surge/ctxswap_ink_qwen32/`). A recompute check on arithmetic misses wrong answers whose written text is all true: 0/33 and 1/73 (`extensions/compmonitor`).
 - More silent computation (loops, latent reasoning) can finish steps the text never states, so a loop-count stress test belongs in CoT monitoring evaluations.
 - Next: natural multi-hop QA. On MuSiQue, false steps never steered the answer (foil 0%), and Inkling's own CoT lowered accuracy at k=4 (0.63 vs 0.93 no-CoT, n=30). The effect needs a chain whose answer is derived in the text.
 
