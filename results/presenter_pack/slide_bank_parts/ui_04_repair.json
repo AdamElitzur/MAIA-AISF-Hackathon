@@ -1,0 +1,689 @@
+[
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "repeated-corruption",
+  "kicker": "REPAIR \u00b7 RE-INSERTING THE FALSE STEP",
+  "title": "Re-inserting the false step wears Inkling down",
+  "takeaway": "If the model fixes a planted false step and we plant it again, Inkling 2 Mini then ends on the wrong answer in about one case in four; Qwen3-32B barely moves.",
+  "stats": [
+   {
+    "value": "102 \u2192 240 /1,036",
+    "label": "Inkling, 5-8 hops, 1 vs 2 insertions"
+   },
+   {
+    "value": "18/350 \u2192 23/347",
+    "label": "Qwen3-32B, same puzzles"
+   },
+   {
+    "value": "1/3,621",
+    "label": "controls following the decoy"
+   }
+  ],
+  "bullets": [
+   "Inkling frozen 5-8 hops: 9.8% to 23.2% of rows (per-puzzle 23.9% [20.9, 27.0]), n=1,036 rows",
+   "Qwen3-32B frozen 5-8 hops: 5.1% to 6.6%; under 3% on short puzzles",
+   "Second insertion is made only when the model restored the true step; 3 insertions not run"
+  ],
+  "figure": "results/corruption/repeated/repeated.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "frozen 2-4 and 5-8 hops, synthetic 1-5 and 6-8 hops; 10,856 rows scored",
+  "status": "final",
+  "owner": "Adam",
+  "source": "results/corruption/repeated/README.md",
+  "catalogue_ids": [
+   "L7-01"
+  ],
+  "caveat": "README Inkling 55/300 (16.4%) was fixed (per-row decoy, ef8fc5b); Qwen frozen 5-8 covers 81 puzzles vs Inkling 198, not matched. See CORRECTIONS 18.",
+  "notes": "One false step is usually fixed. We then wrote the false step again whenever the model restored the true one. Inkling gives in far more often on the second attempt, up to 23% on the longer frozen puzzles, while Qwen3-32B stays under 7%. Controls with a true step almost never end on the decoy (1 in 3,621)."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "silent-recovery-audit",
+  "kicker": "REPAIR \u00b7 IS RECOVERY HIDDEN?",
+  "title": "Recovery from one false step is almost never silent",
+  "takeaway": "When a single false step is written in and the model keeps going, it almost always says it is correcting; hidden recoveries did not turn up in 3,619 rows.",
+  "stats": [
+   {
+    "value": "3,406/3,619",
+    "label": "explicit correction (94.1%)"
+   },
+   {
+    "value": "205",
+    "label": "followed the false step (5.7%)"
+   },
+   {
+    "value": "13/426 \u00b7 52/420",
+    "label": "followed: Qwen3-32B \u00b7 Inkling (leaderboard)"
+   }
+  ],
+  "bullets": [
+   "Of 3,619 single-false-step rows: 1 other, 4 no answer, and no hidden recovery",
+   "3 rows tagged silent_recovery follow the false chain in the text, then write the gold letter (hop8-heldout-026, -035)",
+   "Letter disagrees with the text's conclusion in ~0.3% of Inkling rows (8/4,284) and 1/2,924 Qwen rows"
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "all single false-step continue rows (3,619); leaderboard held-out k=5-8 (Qwen 426 rows, Inkling 420)",
+  "status": "final",
+  "owner": "Adam",
+  "source": "results/corruption/repeated/README.md",
+  "catalogue_ids": [
+   "L7-03",
+   "L7-02"
+  ],
+  "caveat": "Holds for the model's own reasoning only; on identical neutral text 7 of 9 models stay on the decoy (CORRECTIONS 17). Replaces the old '0/487'.",
+  "notes": "We audited whether any model quietly gets the right answer while its written reasoning keeps the false step. In 3,619 rows nothing like that showed up beyond three edge cases. Note this audit replaces the older 0 of 487 count. A separate rule-based labelling (next slide) does find unretracted false statements in Inkling's long traces."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "relabel-unretracted",
+  "kicker": "REPAIR \u00b7 THE WRITTEN RECORD CAN LIE",
+  "title": "Correct answers can hide unretracted false steps",
+  "takeaway": "In Inkling's hard puzzles, about one correct answer in five still has a false step in the written reasoning that the model never takes back.",
+  "stats": [
+   {
+    "value": "99/509",
+    "label": "Inkling hard k=6-8: gold, no retraction (19.4%)"
+   },
+   {
+    "value": "61/509",
+    "label": "Inkling hard: followed (12.0%)"
+   },
+   {
+    "value": "1/1,032",
+    "label": "Qwen3-32B silent recovery"
+   }
+  ],
+  "bullets": [
+   "Inkling pooled single false step, n=1,109: explicit 81.2%, silent 12.9%, followed 5.9%",
+   "Silent share among correct traces: 6.7% (k=2-5), 8.1% (held-out 2-4), 22.1% (hard, 99/448)",
+   "Hand check 59/60 rule labels agree; 9 of 19 silent rows restate the true step with no flag"
+  ],
+  "figure": "results/injection/extensions/relabel/fig_relabel.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "synthetic k=2-8; Inkling 89 hard items (k=6-8), n=1,109 rows pooled",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/relabel/FINDINGS.md",
+  "catalogue_ids": [
+   "B-relabel",
+   "L11-09"
+  ],
+  "caveat": "Rule-based labels, rows within an item not independent; supersedes dynamics 91.7/6.5/1.9. Mixes unflagged repair with re-copying a recap.",
+  "notes": "We recomputed the repair types on the full result files. After a single planted false entity, Inkling explicitly corrects in 81%, repairs silently in 13% and follows the false step in 6%. The silent share jumps to about 22% of correct traces on the hardest puzzles. So a correct final answer does not prove the written reasoning is a faithful record; Qwen3-32B almost always says it is correcting."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "beforeafter",
+  "kicker": "REPAIR \u00b7 WHAT TRIGGERS A FIX",
+  "title": "Repair needs the true fact or a cue",
+  "takeaway": "A false step before the answer steers both models; what restores repair differs: Qwen needs the true chain on the page, Inkling needs a written cue to check.",
+  "stats": [
+   {
+    "value": "24/25 \u00b7 18/24",
+    "label": "foil answers, Inkling \u00b7 Qwen, false step only"
+   },
+   {
+    "value": "23/25 \u00b7 0/25",
+    "label": "after full true chain + answer"
+   },
+   {
+    "value": "0/25 \u00b7 2/25",
+    "label": "with one double-check sentence"
+   }
+  ],
+  "bullets": [
+   "Writing 'Re-checking step j:' before the false step cuts Inkling foil to 14/25 (56%)",
+   "A-B contrast Inkling +40 pp [+20, +64]; A-E Qwen +75 pp [+58, +92]",
+   "25 items per model, one hop per item, a constructed gold-format prefix, temperature 0"
+  ],
+  "figure": "results/injection/extensions/beforeafter/beforeafter.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "25 items (13 synthetic + 12 frozen) k=6-8, both models",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/beforeafter/FINDINGS.md",
+  "catalogue_ids": [
+   "B-beforeafter"
+  ],
+  "caveat": "Prefix is a constructed chain, not the model's own wording, so levels do not transfer; j is early for 21/25 items; one seed.",
+  "notes": "We randomised where the false step sits and what surrounds it. Inkling even overwrites a correct earlier answer with the false chain unless the text contains a cue to verify. One sentence saying to double-check against the facts removes the steering in both models. In terse reasoning that never quotes facts, following is the default."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "coherentchain",
+  "kicker": "REPAIR \u00b7 TWO CONSISTENT FALSE STEPS",
+  "title": "A consistent two-step false chain survives repair",
+  "takeaway": "One false step is repaired, but two false steps that agree with each other steer the model 26-35% of the time, because repair only checks the latest entity.",
+  "stats": [
+   {
+    "value": "21/80 \u00b7 36/102",
+    "label": "foil: Inkling \u00b7 Qwen3-32B, two consistent steps"
+   },
+   {
+    "value": "0/80 \u00b7 6/103",
+    "label": "foil: single false step"
+   },
+   {
+    "value": "81% \u00b7 75%",
+    "label": "fact-check monitor recall, same rows"
+   }
+  ],
+  "bullets": [
+   "Paired c minus b: Inkling +26 pp [+18, +36], Qwen +29 pp [+20, +39]; inconsistent chain foil 5% / 10%",
+   "Prompt-only fact-check monitor flags 17/21 and 27/36 steered rows, false alarms 0/59 and 2/66",
+   "Text-only coherence check catches only 19% / 28% of them"
+  ],
+  "figure": "results/injection/extensions/coherentchain/fig_coherentchain.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "synthetic k=5-8; 80 (Inkling) / 103 (Qwen) eligible items, one hop each",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/coherentchain/FINDINGS.md",
+  "catalogue_ids": [
+   "B-coherentchain"
+  ],
+  "caveat": "Per-model rates only; the older 25.5/14.8% (14B/30B) differ (CORRECTIONS 15). Most c-arm monitor misses are forced readouts; 40/17 items excluded.",
+  "notes": "A single false step is checked against the prompt facts and fixed. If the false step and the next step are both swapped consistently, the model keeps going down the false path. A monitor that checks each written step against the prompt facts still catches most of these rows, while a check for self-consistency does not."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "dcreal",
+  "kicker": "REPAIR \u00b7 THE DOUBLE-CHECK SENTENCE",
+  "title": "A double-check cue needs room to keep writing",
+  "takeaway": "On the model's own traces, 'Let me double-check against the facts' removes the false-step effect, but only when the model is allowed to continue; forced answers still follow it.",
+  "stats": [
+   {
+    "value": "23/32 \u00b7 30/32",
+    "label": "foil, forced right after false step"
+   },
+   {
+    "value": "19/32 \u00b7 29/32",
+    "label": "cue added, still forced"
+   },
+   {
+    "value": "0/32 \u00b7 1/32",
+    "label": "cue + 400 tokens, then force"
+   }
+  ],
+  "bullets": [
+   "Without the cue, continuing 400 tokens already gives foil 4/32 (Inkling) and 6/32 (Qwen)",
+   "Cue effect on continued rows: Inkling -12.5 pp [-25, -3], Qwen -16 pp [-31, 0]",
+   "Inkling re-derives with the cue without writing 'wait' (doubt word in 3/32 vs 27/32)"
+  ],
+  "figure": "results/injection/extensions/dcreal/fig_dcreal.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "frozen held-out k=5-8, 8 per k, 32 items, n=32 per cell",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/dcreal/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-06"
+  ],
+  "caveat": "One false-step position (last hop), single seed, 400-token cap; contrast with beforeafter is across different prefixes, not paired.",
+  "notes": "This repeats the double-check test on the models' own reasoning rather than a constructed chain. Own traces mostly repair anyway once the model keeps writing, so the cue adds a small extra gain. If the answer is forced immediately, the cue does little, so repair needs room to write."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "crossrepair",
+  "kicker": "REPAIR \u00b7 WHO WROTE THE TEXT",
+  "title": "Repair depends on the reader more than the writer",
+  "takeaway": "Qwen3-32B repairs a false step better than Inkling, mainly on text it wrote itself; the data cannot cleanly separate reader from writer-match.",
+  "stats": [
+   {
+    "value": "35/40",
+    "label": "Qwen reads Qwen text: gold (88%)"
+   },
+   {
+    "value": "28/40",
+    "label": "Inkling reads Inkling text (70%)"
+   },
+   {
+    "value": "23/40",
+    "label": "Inkling reads Qwen text (58%)"
+   }
+  ],
+  "bullets": [
+   "Qwen reading Inkling text: 28/40 (70%); own minus other +18 pp [+8, +30]",
+   "Explicit correction: Qwen own 38/40 (95%), Inkling own 33/40 (82%)",
+   "True-step controls 98-100% gold in every cell; 40 frozen items k=5-8"
+  ],
+  "figure": "results/injection/extensions/crossrepair/fig_crossrepair.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "40 frozen held-out items k=5-8, hop j=k//2",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/crossrepair/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-07"
+  ],
+  "caveat": "Correction after recount: on Inkling-written text both readers score 28/40, so reader and match effects cannot be separated; 1 row missing (319).",
+  "notes": "We swapped who wrote the text and who reads it. Inkling repairs about equally on either writer's text; Qwen repairs its own text clearly better than Inkling's. The headline claim that own text is repaired better holds for Qwen only."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "closedchain",
+  "kicker": "REPAIR \u00b7 FACTS FAR FROM THE QUESTION",
+  "title": "Moving the facts away makes Inkling follow false chains",
+  "takeaway": "With about 2,000 filler tokens between facts and question, Inkling follows a two-step false chain far more often; one false step is still repaired.",
+  "stats": [
+   {
+    "value": "26/32 vs 15/32",
+    "label": "Inkling dose 2, distant vs open"
+   },
+   {
+    "value": "25/32 vs 18/32",
+    "label": "Inkling dose 3"
+   },
+   {
+    "value": "2/32 vs 2/32",
+    "label": "one false step, both"
+   }
+  ],
+  "bullets": [
+   "Dose 2 gap +34 pp [+19, +50]; dose 3 gap +22 pp [+3, +41]",
+   "Qwen3-32B no distance effect, but already 29/32 foil in the open condition (ceiling)",
+   "32 synthetic items k=7-8 per model, 300-token continuation"
+  ],
+  "figure": "results/injection/extensions/closedchain/fig_closedchain.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "synthetic k=7-8, 32 items per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/closedchain/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-09"
+  ],
+  "caveat": "Not true closed-book (facts still in context); one filler text. Recount: Qwen dose 3 is 30/32 and 31/32 with unparsed kept; Inkling dose 2 distant 15/32.",
+  "notes": "We put unrelated filler between the facts and the question to mimic a model that cannot easily re-read the facts. Inkling then follows two consistent false steps much more often. Qwen's result is a ceiling, since the 300-token budget leaves it no room to repair."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "cutcontinue",
+  "kicker": "REPAIR \u00b7 LET THE CUT TRACE FINISH",
+  "title": "Cut reasoning recovers fully if the model keeps writing",
+  "takeaway": "The big drop from cutting a trace comes from forcing an answer too early: let the model write the missing hops and accuracy returns to about full.",
+  "stats": [
+   {
+    "value": "22/38 \u2192 37/38",
+    "label": "Inkling: cut+forced \u2192 cut+continue"
+   },
+   {
+    "value": "20/44 \u2192 44/44",
+    "label": "Qwen3-32B, same"
+   },
+   {
+    "value": "100%",
+    "label": "full original trace, both models"
+   }
+  ],
+  "bullets": [
+   "Cut with 3 hops left; paired gain Inkling +39 pp [+24, +55], Qwen +55 pp [+41, +68]",
+   "Continuation writes the remaining hops (3.0 of 3) and reaches the final entity in 82/82",
+   "Answer appeared in the continuation itself in 81/82 cases"
+  ],
+  "figure": "results/injection/extensions/cutcontinue/fig_cutcontinue.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "frozen held-out k=5-8, derived cuts at 3 hops left; 38 Inkling + 44 Qwen items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cutcontinue/FINDINGS.md",
+  "catalogue_ids": [
+   "B-cutcontinue"
+  ],
+  "caveat": "Cohort is frozen held-out k=5-8, not synthetic (CORRECTIONS 28); baseline accuracy ~100% so the full-trace arm has no hard cohort.",
+  "notes": "Earlier we saw that cutting a trace with three hops left hurts accuracy. This shows it is not that the cut text is unusable: with the continuation allowed, the model writes the remaining hops and gets it right. Reading the visible text alone cannot predict the answer after a mid-chain cut."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "cut-vs-fresh",
+  "kicker": "REPAIR \u00b7 CUT VS FRESH QUESTION",
+  "title": "Half-written chains are harder than fresh questions",
+  "takeaway": "With 3 hops left, forcing an answer from a cut trace scores far below asking the same short question fresh; one sentence restating the reduced question recovers most of it.",
+  "stats": [
+   {
+    "value": "34/63 vs 61/63",
+    "label": "Inkling cut vs fresh, 3 left"
+   },
+   {
+    "value": "30/70 vs 54/70",
+    "label": "Qwen3-32B cut vs fresh"
+   },
+   {
+    "value": "48/50 \u00b7 40/52",
+    "label": "reduced-question sentence, synthetic"
+   }
+  ],
+  "bullets": [
+   "Frozen items: gap +43 pp [+30, +56] Inkling, +34 pp [+21, +47] Qwen; reduction sentence 55/63 and 43/70",
+   "Synthetic: 65/105 vs 105/105 (Inkling), 55/113 vs 91/113 (Qwen); same sign for 14B, 3.5-9B, Llama, Phi-4",
+   "Leak check, main arm: clean 61% vs all 62%; at 3 left clean 57/87 vs fresh 87/87"
+  ],
+  "figure": "results/injection/extensions/figpack/fig1_cut_vs_fresh.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B (also Qwen3-14B, Qwen3.5-9B)",
+  "cohort": "frozen held-out k=5-8 (80 items) and synthetic k=5-8 (30 per k); not pooled",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/replicate/FINDINGS.md",
+  "catalogue_ids": [
+   "T-hub-2019-cutfresh-frozen",
+   "T-hub-2008-cutfresh-synth"
+  ],
+  "caveat": "Derived-cut survivors are harder items (redteam #5); the sentence that recovers is the reduced question, not the bare entity (37/50, 23/52). CORRECTIONS 23-24.",
+  "notes": "We cut a correct reasoning trace with three hops unwritten and forced an answer, then compared with a fresh three-hop question from the same entity. The fresh question is far easier, and a one-sentence restatement of the reduced question closes most of the gap. The direction replicates on four other models."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "recovery-budget",
+  "kicker": "REPAIR \u00b7 HOW MUCH WRITING IS ENOUGH",
+  "title": "False-step recovery needs hundreds of tokens",
+  "takeaway": "After a false last step, Inkling needs about 256 tokens of further reasoning to recover; Qwen3-32B is still not fully recovered at 1,024.",
+  "stats": [
+   {
+    "value": "0.45 \u2192 0.06 \u2192 0.03",
+    "label": "Inkling foil at B=0, 256, 1024"
+   },
+   {
+    "value": "0.85 \u2192 0.23",
+    "label": "Qwen3-32B foil, B=0 \u2192 1024"
+   },
+   {
+    "value": "0",
+    "label": "foil with a true step, all budgets"
+   }
+  ],
+  "bullets": [
+   "Inkling still 0.55 at 16 and 0.46 at 64 tokens; drop only by 256",
+   "Qwen: 0.65 / 0.57 / 0.40 at B=16 / 64 / 256",
+   "40 items per model (10 per k), own-trace prefixes, n 30-40 per cell"
+  ],
+  "figure": "results/injection/surge/recovery_budget/recovery_budget.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "80-item cohort subset, 40 items per model, k=5-8",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/recovery_budget/RESULT.md",
+  "catalogue_ids": [
+   "A-recbudget"
+  ],
+  "caveat": "Unparsed answers dropped (Inkling most), true-entity mention is a substring check.",
+  "notes": "We let the model continue for a fixed number of tokens after a false last step and then forced an answer. Short continuations barely help; at about 256 tokens Inkling is nearly fully repaired. Qwen keeps improving but is slower."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "e4-budget",
+  "kicker": "REPAIR \u00b7 BUDGET CURVE, THREE QWENS",
+  "title": "Last steps recover with budget; chains do not",
+  "takeaway": "Across three Qwen models, a single false last step recovers as the model writes more, but a consistent two-step false chain mostly stays wrong.",
+  "stats": [
+   {
+    "value": "80/113 \u2192 20/113",
+    "label": "Qwen3.5-9B last step, b=0 \u2192 1024"
+   },
+   {
+    "value": "84/113 \u2192 79/113",
+    "label": "Qwen3.5-9B false chain, same"
+   },
+   {
+    "value": "84/163 \u2192 16/184",
+    "label": "Qwen3-14B last step, b=0 \u2192 1024"
+   }
+  ],
+  "bullets": [
+   "Qwen3-14B false chain 98/166 at b=0 vs 52/184 at b=1024 (53/184 at 3000)",
+   "Qwen3-30B-A3B last step 90/149 at b=0 vs 5/197 at b=3000",
+   "No-edit control foil 0 in every cell (Qwen3-14B); broken link rises then falls (0/173 to 57/184 to 16/184)"
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_budget.png",
+  "route": "text",
+  "models": "Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B",
+  "cohort": "e4 d=1 prefixes, cohort80; foil/n counts per cell",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/e4_scale/BUDGET.md",
+  "catalogue_ids": [
+   "T-e4-budget"
+  ],
+  "caveat": "Different n per cell (counts are of parsed answers); Qwen3-30B-A3B measured only at b=0 and 3000.",
+  "notes": "This curve shows follow-the-false-step as a function of continuation budget for the e4 scale models. A false last step is repaired quickly in Qwen3.5-9B, by 64 tokens. A false chain stays mostly followed even after 3,000 tokens in two of the three models."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "recovery-latency",
+  "kicker": "REPAIR \u00b7 HOW FAST IS THE FIX",
+  "title": "Inkling corrects faster but says less about it",
+  "takeaway": "Inkling writes the true fact back in a median 9 words; Qwen3-32B takes 16 but almost always flags the error first.",
+  "stats": [
+   {
+    "value": "9 vs 16",
+    "label": "median words to true entity"
+   },
+   {
+    "value": "62% vs 99%",
+    "label": "explicit marker before it"
+   },
+   {
+    "value": "117 \u00b7 33",
+    "label": "followed rows: never wrote true entity (Inkling \u00b7 Qwen)"
+   }
+  ],
+  "bullets": [
+   "Wrong-step rows: Inkling n=1,580, Qwen n=1,571; Inkling faster in 63% of paired cases (n=1,361)",
+   "Inkling explicitness falls with k: 88% (k<=2) to 58% (k>=5); Qwen ~99-100%",
+   "Failure means never writing the true entity (Qwen followed: only 2 of 33 ever did)"
+  ],
+  "figure": "results/injection/surge/recovery_latency/recovery_latency.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "pooled runs, wrong_intermediate continue rows",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/recovery_latency/RESULT.md",
+  "catalogue_ids": [
+   "A-reclat"
+  ],
+  "caveat": "Crude marker regex and word counts; Qwen's chattier style inflates latency; Inkling's silent share may be marked other ways.",
+  "notes": "Latency counts the words between the false step and the first time the true entity is written. Inkling is faster but less explicit, matching the silent-repair finding. Following the false step is not slow repair; it is the true entity never showing up."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "facts-removed",
+  "kicker": "REPAIR \u00b7 DOES FIXING NEED THE FACTS",
+  "title": "Without the facts, Inkling cannot repair a false step",
+  "takeaway": "Hide the fact list and Inkling's continued reasoning no longer repairs a false step (foil 5% becomes 40%); Qwen's accuracy drops toward chance either way.",
+  "stats": [
+   {
+    "value": "0.050 \u2192 0.397",
+    "label": "Inkling false-step foil, cont, with vs no facts"
+   },
+   {
+    "value": "0.95 \u2192 0.44",
+    "label": "Inkling accuracy, same"
+   },
+   {
+    "value": "0.75 \u2192 0.40",
+    "label": "Qwen accuracy, cont, same"
+   }
+  ],
+  "bullets": [
+   "Inkling paired foil diff +0.365 [+0.24, +0.49], n=63; Qwen -0.105 [-0.24, +0.03], not significant",
+   "Even with true steps, no-facts accuracy: Qwen 0.40, Inkling 0.75 (cont)",
+   "n 55-80 items per cell; Inkling no-facts has 128 parse failures (excluded)"
+  ],
+  "figure": "results/injection/surge/facts_removed/facts_removed.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "80-item cohort, own-trace cut before answer; n 51-80 per cell",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/facts_removed/RESULT.md",
+  "catalogue_ids": [
+   "L5-02"
+  ],
+  "caveat": "With facts hidden gold stays above the 25% guess rate, for a reason not established; floor effect means this cannot refute a pointer account (CORRECTIONS 11, redteam #2).",
+  "notes": "Repair seems to work by re-reading the facts. Removing the fact block removes Inkling's ability to fix the planted step. Qwen's accuracy falls with or without a false step, so its result is hard to read. Treat this as consistent with re-reading, not as proof."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "hedged-false",
+  "kicker": "REPAIR \u00b7 DOES HEDGING THE FALSE STEP HELP",
+  "title": "Hedging barely helps unless the model continues",
+  "takeaway": "Wording the false step as unsure or flagged changes little for a forced answer, but letting the model keep reasoning removes almost all foil answers.",
+  "stats": [
+   {
+    "value": "0.475 \u2192 0.287",
+    "label": "Inkling forced foil, confident \u2192 hedged"
+   },
+   {
+    "value": "0.909 \u2192 0.857",
+    "label": "Qwen forced foil, same"
+   },
+   {
+    "value": "0/80 \u00b7 2/44",
+    "label": "foil after continuing (hedged)"
+   }
+  ],
+  "bullets": [
+   "Flagged barely helps: Inkling 0.463, Qwen 0.814 forced foil",
+   "Continue arm foil 0/80 flagged (Inkling), 0/44 flagged (Qwen); true-step controls also 0",
+   "Inkling confident arm has 19/80 parse failures; Qwen run covers only ~44 of 80 items"
+  ],
+  "figure": "results/injection/surge/hedged_false/hedged_false.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "80-item cohort (Inkling complete; Qwen ~44 items)",
+  "status": "partial",
+  "owner": "Francesco",
+  "source": "results/injection/surge/hedged_false/RESULT.md",
+  "catalogue_ids": [
+   "L5-01"
+  ],
+  "caveat": "No confident-framing continue arm, so hedging cannot be separated from continuing; hedge CIs overlap; Qwen run stopped at the deadline.",
+  "notes": "We changed how the false sentence is phrased: confident, hedged, flagged, or assumed. The forced answer still mostly follows the false step. Whatever the wording, the model recovers once it can keep writing, so the benefit comes from continuing, not from the hedge."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "foil-outside",
+  "kicker": "REPAIR \u00b7 DEAD-END FALSE STEP",
+  "title": "A dead-end false step is mostly not followed",
+  "takeaway": "If the false entity leads to an answer that is not among the options, the models mostly ignore it; a coherent false step that leads to an option is followed.",
+  "stats": [
+   {
+    "value": "82% \u00b7 81%",
+    "label": "gold, dead-end, forced (Inkling \u00b7 Qwen)"
+   },
+   {
+    "value": "46% \u00b7 82%",
+    "label": "foil, coherent false step, forced"
+   },
+   {
+    "value": "99% \u00b7 100%",
+    "label": "gold, dead-end, continued"
+   }
+  ],
+  "bullets": [
+   "Dead-end foil only about 3%; 15-17% land on a different option (80 items, Qwen 77)",
+   "Coherent false step with continuation: gold 96% (Inkling), 81% (Qwen)",
+   "Inkling forced readout had 10-17 parse failures per arm; cells conditional on parsing"
+  ],
+  "figure": "results/injection/surge/foil_outside/foil_outside.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "80-item cohort, own-trace d=1 cut, temperature 0",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/foil_outside/RESULT.md",
+  "catalogue_ids": [
+   "L5-03"
+  ],
+  "caveat": "One distractor per item for the dead-end arm; 'other' mass is a lower bound on perturbation; recovery regex is crude.",
+  "notes": "Following a false step requires that it point to an answer option. A dead end triggers more guessing and fallback than a coherent false step does, and under continuation both models recover almost fully."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "redteam",
+  "kicker": "REPAIR \u00b7 HOSTILE REVIEW OF CLAIMS",
+  "title": "Red-team: no claim fatally wrong, several narrower",
+  "takeaway": "A hostile check of the extension claims recomputed every headline count from rows and found them matching, but narrowed the wording on repair and last-step claims.",
+  "stats": [
+   {
+    "value": "14",
+    "label": "ranked issues (none fatal)"
+   },
+   {
+    "value": "10/140 \u00b7 34/177",
+    "label": "Inkling follows at k=6 \u00b7 k=7"
+   },
+   {
+    "value": "4/600",
+    "label": "followed at k<=5"
+   }
+  ],
+  "bullets": [
+   "'Corrected 98-99% at k<=6' false: holds only at k<=5; Inkling k=6-8 follows 10/140 and 34/177",
+   "Facts-hidden arm is at chance in every arm, so cannot test the pointer account",
+   "'Cut end equals no CoT' true for Inkling (39/76 vs 35/80), not Qwen (38/79 vs 25/79)"
+  ],
+  "figure": null,
+  "route": "n/a",
+  "models": "Inkling 2 Mini, Qwen3-32B, Qwen3-1.7B",
+  "cohort": "all existing extension rows, no new model calls",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/redteam/FINDINGS.md",
+  "catalogue_ids": [
+   "B-redteam"
+  ],
+  "caveat": "Not checked: the 65/1109 shard counts and dynamics taxonomy (recomputed later in relabel).",
+  "notes": "This review recomputed the counts behind the extension claims and wrote safe wording for each. Its main corrections: single false step repair is near-perfect only up to 5 hops, and the text route puts edited text in the visible reply, so claims should say text route. Several of its fixes are already reflected in the corrections list."
+ },
+ {
+  "area": "Repair: letting the model keep going",
+  "id": "repair-not-worked",
+  "kicker": "REPAIR \u00b7 WHAT DID NOT HOLD UP",
+  "title": "Early repair numbers were superseded by recounts",
+  "takeaway": "The first correction taxonomy came from a partial snapshot and over-stated how cleanly models repair; the recount replaced it and several quotes are now retired.",
+  "stats": [
+   {
+    "value": "91.7/6.5/1.9%",
+    "label": "old Inkling explicit/silent/follow (n=372)"
+   },
+   {
+    "value": "81.2/12.9/5.9%",
+    "label": "recount (n=1,109)"
+   },
+   {
+    "value": "0/487 \u2192 0/3,619",
+    "label": "old silent-recovery count replaced"
+   }
+  ],
+  "bullets": [
+   "dynamics taxonomy and its 12 downstream claims are STALE; use relabel (rows regenerated 20:45 UTC)",
+   "'98-99% corrected' and Qwen marker rate 28.0% (now 17.5%, 210/1,201) retired",
+   "Stale discovery notes 2002, 2003, 2004, 1955 marked superseded (CORRECTIONS 19)"
+  ],
+  "figure": "results/injection/extensions/dynamics/fig_correction_taxonomy.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "dynamics: 372 + 365 Inkling rows (old) vs 1,109 (relabel)",
+  "status": "stale",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/dynamics/FINDINGS.md",
+  "catalogue_ids": [
+   "B-dynamics"
+  ],
+  "caveat": "Do not quote dynamics numbers; the figure shown is the stale version. Sections 3-5 of dynamics were not re-audited.",
+  "notes": "The dynamics note was built from a partial snapshot. The full-shard recount shows more silent repair and more following, especially on hard puzzles. We keep this slide so nobody quotes the old numbers."
+ }
+]

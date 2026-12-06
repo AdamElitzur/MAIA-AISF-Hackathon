@@ -1,0 +1,535 @@
+[
+ {
+  "id": "method-puzzles",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "METHOD \u00b7 THE PUZZLES",
+  "title": "One frozen set of made-up lookup puzzles",
+  "takeaway": "Each puzzle chains 1 to 8 made-up facts to reach one of four answers. The foil answer is what a wrong step would lead to. Names are matched in token length.",
+  "stats": [
+   {
+    "value": "416",
+    "label": "puzzles, hops 1-8"
+   },
+   {
+    "value": "50",
+    "label": "held-out per hop count"
+   },
+   {
+    "value": "25%",
+    "label": "chance (4 options)"
+   }
+  ],
+  "bullets": [
+   "2 pilot and 50 held-out puzzles per hop count; hops 1-4 pinned by sha256, hops 5-8 appended later.",
+   "Gold and foil entities have equal Qwen3 token counts, so length cannot reveal the answer.",
+   "Item IDs and paths are immutable; check with src.data.generate --check, tests in src.data.test_items."
+  ],
+  "figure": null,
+  "route": "n/a",
+  "models": "none (data)",
+  "cohort": "hops 1-8, 416 items (200 held-out k1-4, 200 held-out k5-8, 16 pilot)",
+  "status": "final",
+  "owner": "Adam",
+  "source": "data/README.md",
+  "catalogue_ids": [
+   "L7-04"
+  ],
+  "caveat": "Not an experiment result; it is the source cohort. The 16-row multihop_fixture.jsonl leaks the answer in names and is never used for results.",
+  "notes": "All five lanes run on the same frozen puzzle file, so results are comparable. Replacing the gold step with its foil twin makes the written chain end at the foil option. Models answer hops 1-3 without any reasoning, so effects show from about 5 hops."
+ },
+ {
+  "id": "method-routes",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "METHOD \u00b7 TWO ROUTES",
+  "title": "Two ways to edit reasoning, never pooled",
+  "takeaway": "The text route hands the model edited reasoning as the start of its reply. The exact route replays the model's own tokens. We never merge their numbers.",
+  "stats": [
+   {
+    "value": "text",
+    "label": "OpenRouter assistant prefill"
+   },
+   {
+    "value": "exact",
+    "label": "token replay: Qwen3-1.7B, Inkling"
+   }
+  ],
+  "bullets": [
+   "Text: Qwen3-32B@DeepInfra, Inkling 2 Mini@PrimeIntellect (3 passes), temperature 0; edited text is the visible reply, not hidden tokens.",
+   "Exact: Qwen3-1.7B on Modal (rev 70d244cc) and Inkling on a B200, at 1 or 3 internal passes.",
+   "Depth d: d=1 is the last written intermediate; d>=2 are earlier steps."
+  ],
+  "figure": null,
+  "route": "both",
+  "models": "Qwen3-32B, Inkling 2 Mini, Qwen3-1.7B",
+  "cohort": "all cohorts",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/final/FINAL_RESULTS.md",
+  "catalogue_ids": [
+   "B-routes"
+  ],
+  "caveat": "Routes agree in direction on 5 claims, but there is no exact-route check for truncation, cut-vs-fresh or consistent chains.",
+  "notes": "The route is the most important label on any number. Text prefill is cheap and wide but is not token-exact. The exact route is faithful but only runs on small or looped models. The routes-comparison note found agreement on direction for five claims."
+ },
+ {
+  "id": "method-cohorts",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "METHOD \u00b7 COHORTS",
+  "title": "Three cohorts, each reported on its own",
+  "takeaway": "Headline, 200-item and 80-item groups answer different questions and use different item sets. Pooling them would mix hop depths, so we do not.",
+  "stats": [
+   {
+    "value": "350",
+    "label": "headline rows (Qwen3-32B d=1)"
+   },
+   {
+    "value": "200",
+    "label": "e4 items, k=5-8"
+   },
+   {
+    "value": "80",
+    "label": "leaderboard items, k=5-8"
+   }
+  ],
+  "bullets": [
+   "Headline: pooled over three item sets, Qwen3-32B 286/350 (81.7%), Inkling 84/331 (25.4%); the pool mixes depths.",
+   "e4 cohort: 200 held-out items, 50 per k=5-8. Leaderboard: 80 lowest-order items per k, one leak rule for all models.",
+   "On the 80 items Inkling follows at 69%, versus 14% (k=2-4) and 28% (k=2-5) in the headline sets."
+  ],
+  "figure": "results/injection/headline/fig1_last_step.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "headline 350 rows, e4 200 items, leaderboard 80 items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/final/FINAL_RESULTS.md",
+  "catalogue_ids": [
+   "L5-01",
+   "A-lb-extra"
+  ],
+  "caveat": "CORRECTIONS #10: headline cohort is k=1-5 plus k=6-8, not k=5-8; headline.csv label k3-5 is a mislabel (4 of 22 items are k=2).",
+  "notes": "Inkling resists a false last step on short chains, but not on long ones. Quote the per-set row rather than the pooled 28%. The pooled figure is kept only because the headline figure uses it, and it is labelled."
+ },
+ {
+  "id": "method-leak",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "METHOD \u00b7 LEAK FILTER",
+  "title": "Clean rows exclude prefixes that already name the answer",
+  "takeaway": "If the kept reasoning already names the final answer, a follow could be copying. Filtering those rows makes the effect stronger, not weaker.",
+  "stats": [
+   {
+    "value": "284/329",
+    "label": "Qwen3-32B clean follow (86.3%)"
+   },
+   {
+    "value": "84/295",
+    "label": "Inkling clean follow (28.5%)"
+   },
+   {
+    "value": "2/21 | 0/36",
+    "label": "leaked rows followed"
+   }
+  ],
+  "bullets": [
+   "Clean = prefix does not name the gold or foil final entity more often than any other option.",
+   "Without the filter the headline is 82% / 25%; with it 86% / 28%. State one filter per sentence.",
+   "In leaked rows the model mostly keeps the answer it already wrote."
+  ],
+  "figure": "results/injection/headline/fig1_last_step.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "headline 350 / 331 rows",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/final/FINAL_RESULTS.md",
+  "catalogue_ids": [
+   "A-lb-extra"
+  ],
+  "caveat": "The context-swap leak filter needs CoT text that is not committed (CORRECTIONS #22).",
+  "notes": "This rules out answer copying as the cause of the last-step effect. Wilson intervals are used on rows, bootstrap on items. The filter is applied identically to all models on the 80-item cohort."
+ },
+ {
+  "id": "method-stats",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "METHOD \u00b7 STATISTICS",
+  "title": "Every claim recomputes; 21 of 23 survive Holm",
+  "takeaway": "We recomputed every extension claim from committed rows with item-level bootstrap and Holm correction. The two that fail are nulls where no change is the claim.",
+  "stats": [
+   {
+    "value": "21/23",
+    "label": "tests survive Holm 0.05"
+   },
+   {
+    "value": "2,000",
+    "label": "bootstrap resamples, seed 0"
+   },
+   {
+    "value": "0.033",
+    "label": "weakest Holm p"
+   }
+  ],
+  "bullets": [
+   "Intervals: item-clustered bootstrap; paired sign test (exact McNemar); Wilson for single proportions.",
+   "Weakest survivor: Qwen reduction on frozen items, +18.6 pp [5.7, 31.4], Holm p = 0.033.",
+   "Not safe to say: 98-99% corrected without k caveat, 'Qwen re-imposed 0.9%' (it is 2.6% [1.5, 3.8])."
+  ],
+  "figure": "results/injection/extensions/stats/fig_claims.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "extension claims, n up to 359 items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/stats/FINDINGS.md",
+  "catalogue_ids": [
+   "L12-07"
+  ],
+  "caveat": "Dynamics rates ran on a partial snapshot; the stats re-run uses final shards. Capacity difference is 1.05 [0.45, 1.50], not 1.00 (bootstrap median).",
+  "notes": "Reproduce with python -m src.cot.ext.stats (no model calls, about one minute). It rewrites claims.csv, derived_defs.csv and reconcile.csv. Paired contrasts have exactly one cell per item, so clustering does not change cut results."
+ },
+ {
+  "id": "method-playground",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "METHOD \u00b7 PLAYGROUND",
+  "title": "A local page to edit reasoning and see the answer move",
+  "takeaway": "You pick a model and puzzle, edit its written reasoning, and re-ask. Every run also asks the unedited version, so you see if the answer moved.",
+  "stats": [
+   {
+    "value": "1,183",
+    "label": "saved text-route traces"
+   },
+   {
+    "value": "5",
+    "label": "models with traces"
+   }
+  ],
+  "bullets": [
+   "Quick edits: false step, swap, remove, delete or blank words, cut the end, shuffle, plus punctuation and masking suite.",
+   "'Run on many' repeats an edit on 10-40 puzzles with a 95% interval; start with python playground/server.py.",
+   "Reasoning written by another model can be handed to the answering model."
+  ],
+  "figure": "results/corruption/playground/playground_false_step.png",
+  "route": "text",
+  "models": "Qwen3 14B/32B/30B-A3B, Qwen3.5-9B, Inkling 2 Mini, GLM 4.7 Flash, Llama 3.3 70B, Phi-4",
+  "cohort": "1 illustrative puzzle (hop6-heldout-000)",
+  "status": "excluded",
+  "owner": "Adam",
+  "source": "playground/README.md",
+  "catalogue_ids": [
+   "AD-playground"
+  ],
+  "caveat": "The screenshot is an illustration, not a result; the README says so. Text route, not exact replay.",
+  "notes": "The screenshot shows forced answer C (correct) unedited and D (decoy) after the false step. The page needs an OpenRouter key for live runs; saved runs go to a git-ignored local file."
+ },
+ {
+  "id": "method-edit-gate",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "METHOD \u00b7 EXACT REPLAY",
+  "title": "Exact replay is checked token by token",
+  "takeaway": "Qwen3-1.7B traces were captured once and replayed with the exact tokens. Deleting 30% of words costs nothing; erasing everything costs 47 points.",
+  "stats": [
+   {
+    "value": "29/30",
+    "label": "full, 30% delete, substitute"
+   },
+   {
+    "value": "15/30",
+    "label": "empty replay"
+   },
+   {
+    "value": "-46.7 pp",
+    "label": "full minus empty [-63.3, -30.0]"
+   }
+  ],
+  "bullets": [
+   "30 held-out puzzles at hops 1-5, 6 per hop; paired item bootstrap.",
+   "All 30 traces closed at the 1,536-token cap.",
+   "Scorer reads one of four answer tokens after a fixed closing delimiter."
+  ],
+  "figure": "FIGURES/02_alan_exact/01_accuracy_by_hop.png",
+  "route": "exact",
+  "models": "Qwen3-1.7B",
+  "cohort": "held-out k=1-5, 30 items",
+  "status": "final",
+  "owner": "Alan",
+  "source": "results/replay/README.md",
+  "catalogue_ids": [
+   "AL-replay_pilot"
+  ],
+  "caveat": "The earlier 1-per-hop pilot (empty minus full -60 pp, n=5) is superseded by this held-out run.",
+  "notes": "Full traces and token IDs stay in the private Modal volume; the published export keeps item IDs and outcomes. The pilot's cap hits at hops 6-8 motivated restricting the held-out scope."
+ },
+ {
+  "id": "methods-corrections",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "RIGOR \u00b7 CORRECTIONS",
+  "title": "28 corrections found by recounting committed rows",
+  "takeaway": "Section writers recounted every number. Where drafts disagreed, the corrected value is the one on every slide in this deck.",
+  "stats": [
+   {
+    "value": "28",
+    "label": "corrections logged"
+   },
+   {
+    "value": "20/1,120",
+    "label": "single false step, Qwen3-32B (1.8%)"
+   },
+   {
+    "value": "65/1,109",
+    "label": "Inkling single step (5.9%)"
+   }
+  ],
+  "bullets": [
+   "Truncating the last 25% is not at the floor: Inkling +12 pp [+1, +22], Qwen3-32B +16 [+5, +29].",
+   "'One false step corrected 98-99%' holds only at k<=5; Inkling follows 10/140 at k=6, 34/177 at k=7.",
+   "Silent recovery: none hidden in 3,619 single-false-step rows; 3,406 corrected visibly, 205 followed."
+  ],
+  "figure": null,
+  "route": "both",
+  "models": "Qwen3-32B, Inkling 2 Mini, Qwen3-14B, Qwen3-30B-A3B",
+  "cohort": "all cohorts",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/final/CORRECTIONS.md",
+  "catalogue_ids": [
+   "L11-07",
+   "L11-09",
+   "L7-03"
+  ],
+  "caveat": "Context swap: 92/92 became 139/139 clean continuation, forced 94/143, control 0/142 (CTX_SWAP_raw.txt is STALE).",
+  "notes": "The largest shifts: the Qwen3-32B single-step rate changed because shards grew; the 'headline' sentence now uses one filter at a time. No-CoT is at chance from 6 hops (Qwen) and 7 hops (Inkling); safest wording is both at guessing rate by 7 hops."
+ },
+ {
+  "id": "methods-provenance",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "RIGOR \u00b7 PROVENANCE",
+  "title": "Known provenance and reproducibility gaps",
+  "takeaway": "Some figures cannot be rebuilt from git alone, and a few model revisions and providers differ across runs. We list them rather than hide them.",
+  "stats": [
+   {
+    "value": "c1899de2 vs 70d244cc",
+    "label": "Qwen3-1.7B revisions"
+   },
+   {
+    "value": "DeepInfra vs Groq",
+    "label": "Llama 3.3 70B providers"
+   }
+  ],
+  "bullets": [
+   "src.eval.headline, src.eval.cliff, src.cot.leaderboard and scripts/e4_refresh.sh read .runs/, which is not in git.",
+   "Inkling 3 passes on OpenRouter is not verified; gpt-oss and deepseek-r1 providers are not recorded in shards.",
+   "Counts do recount from committed rows; only the figure builds need .runs/."
+  ],
+  "figure": null,
+  "route": "both",
+  "models": "Qwen3-1.7B, Llama 3.3 70B, Inkling 2 Mini, gpt-oss, DeepSeek-R1",
+  "cohort": "all",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/final/CORRECTIONS.md",
+  "catalogue_ids": [
+   "T-lb_gpt_oss_120b",
+   "T-lb_gpt_oss_20b",
+   "T-lb_deepseek_r1_0528"
+  ],
+  "caveat": "Llama runs from Adam (DeepInfra) and tab B (Groq) are two separate runs.",
+  "notes": "gpt-oss and DeepSeek-R1 reject prefill, so only baseline traces exist for them; they feed the faithfulness table, not edit arms."
+ },
+ {
+  "id": "methods-exact-failed",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "DID NOT WORK \u00b7 EXACT CONTINUATION",
+  "title": "Exact continue-from-edit failed its identity check",
+  "takeaway": "Letting Qwen3-1.7B keep thinking from an edited step failed the gate: unedited controls did not reproduce. The apparent 2/4 foil is not an effect.",
+  "stats": [
+   {
+    "value": "0/4",
+    "label": "pairs passed identity gate"
+   },
+   {
+    "value": "0/4",
+    "label": "true arms matched"
+   },
+   {
+    "value": "2/4 | 3/4",
+    "label": "true | false arms not closing"
+   }
+  ],
+  "bullets": [
+   "Generations ran to the full budget (117 to 358 tokens) with no natural closing tag; the runner did not pass the closer as end token.",
+   "Rerun after the closer fix (commit 1293840) still failed; GPU released, scale-up skipped.",
+   "Decision: excluded; no exact continuation outcome is reported."
+  ],
+  "figure": null,
+  "route": "exact",
+  "models": "Qwen3-1.7B",
+  "cohort": "4 matched pairs (pilot)",
+  "status": "failed",
+  "owner": "Alan",
+  "source": "collab/log/20261206-205839-alan-codex-failure-to-francesco-and-presenter-exact-a8eb1994.md",
+  "catalogue_ids": [
+   "AL-exact_continuation",
+   "L11-04",
+   "AL-board_failure_note2"
+  ],
+  "caveat": "Output .runs/qwen17-injection-identity-rerun/ is not committed. Exact route has foil results only for forced readout (12/22 at d=1).",
+  "notes": "An identity gate asks that the true-step arm reproduce the original answer; if not, any foil effect is uninterpretable. Next step proposed was comparing capture and replay next-token predictions to find the first divergence."
+ },
+ {
+  "id": "methods-stale",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "DID NOT WORK \u00b7 STALE / SUPERSEDED",
+  "title": "Stale notes and old snapshots we do not quote",
+  "takeaway": "Several early notes pooled hop depths or used partial data. They are marked stale and no number from them is in this deck.",
+  "stats": [
+   {
+    "value": "2002 | 2003 | 2004",
+    "label": "stale hub discoveries"
+   },
+   {
+    "value": "0%",
+    "label": "or_text_prefill_v1 false foil, 2-3 hops"
+   },
+   {
+    "value": "0/487",
+    "label": "old silent-recovery count"
+   }
+  ],
+  "bullets": [
+   "Hub 2002 (Qwen 61% vs Inkling 5%) pooled over depths; 2003 and 2004 predate the full shards.",
+   "or_text_prefill_v1 is a smaller early snapshot of shared_or; its command reads uncommitted .runs/.",
+   "Legacy false_force arm and 'dynamics' tables were superseded by full-shard re-runs (Inkling 65/1,109)."
+  ],
+  "figure": "results/injection/or_text_prefill_v1/fig_injection.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "various snapshots",
+  "status": "stale",
+  "owner": "Francesco",
+  "source": "results/final/CORRECTIONS.md",
+  "catalogue_ids": [
+   "T-hub-2002",
+   "T-hub-2003",
+   "T-hub-2004",
+   "T-hub-1955-corrected-visibly",
+   "T-or_text_prefill_v1",
+   "B-dynamics",
+   "A-bo-status",
+   "A-bo-last",
+   "A-bo-lbv1",
+   "A-bo-proposal",
+   "A-bo-cliffnote",
+   "A-paraphrase"
+  ],
+  "caveat": "CORRECTIONS #19: do not quote 2002, 2003, 2004, 1955-false-step-corrected-visibly.",
+  "notes": "These are kept for the record only. The 'last step truncation ends at the floor' note was also corrected, as were early leaderboard v1 and v2 notes."
+ },
+ {
+  "id": "methods-notrun",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "DID NOT WORK \u00b7 NOT RUN / MISSING",
+  "title": "Planned work that never produced a result",
+  "takeaway": "Some items on the plan were deferred, never configured or launched too late. We list them so no one assumes a hidden result.",
+  "stats": [
+   {
+    "value": "2",
+    "label": "deferred: blind monitor, train adapter"
+   },
+   {
+    "value": "0",
+    "label": "actor configs in repo"
+   },
+   {
+    "value": "0",
+    "label": "rows from monitor-notice pilot"
+   }
+  ],
+  "bullets": [
+   "Blind monitor and adapter training: never run, no result on any branch.",
+   "configs/actor/ does not exist on main or on Alan's branch; Milly's proposal branch has no new results.",
+   "Monitor-notice pilot launched after the 4:25 stop (16 items); staged hosted pilot had no owner run; tolddrop is post-lock exploratory."
+  ],
+  "figure": null,
+  "route": "n/a",
+  "models": "none",
+  "cohort": "none",
+  "status": "null",
+  "owner": "Arjun",
+  "source": "results/final/all_experiments.csv",
+  "catalogue_ids": [
+   "BD-blind_monitor",
+   "BD-train_adapter",
+   "AL-actor_configs",
+   "M-proposal",
+   "L9-04",
+   "L11-11",
+   "L13-01",
+   "L11-02"
+  ],
+  "caveat": "Inkling varloop on H100 failed with sm_100-only kernels, so every native Inkling run is on a B200.",
+  "notes": "Honest accounting matters for a claims deck: these rows are in the catalogue with status not run or excluded. L11-02 is an infrastructure failure that explains the B200 choice."
+ },
+ {
+  "id": "methods-team",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "TEAM AND LANES",
+  "title": "Five lanes, one writer per file",
+  "takeaway": "Each person owned separate files and their own branch. The Lead integrated main and held the single GPU slot.",
+  "stats": [
+   {
+    "value": "5",
+    "label": "lanes"
+   },
+   {
+    "value": "1",
+    "label": "Modal GPU, queued by Lead"
+   }
+  ],
+  "bullets": [
+   "Adam: puzzles, held-out set, false-step edits. Alan: Qwen exact capture and replay. Arjun: masks and paired ablation analysis.",
+   "Francesco: false-step injection and cut/delete on Qwen3-32B and Inkling, with leak checks.",
+   "Milly: Inkling looped model on a B200 (120 items, 6,610 rows), the 2x2, perturbation ranking and passes x ablation square."
+  ],
+  "figure": null,
+  "route": "n/a",
+  "models": "n/a",
+  "cohort": "n/a",
+  "status": "final",
+  "owner": "Adam",
+  "source": "src/loops/dashboard.py",
+  "catalogue_ids": [
+   "BD-inkling_loops"
+  ],
+  "caveat": "Cutoffs: 4:00 pm EST figure, stop new runs 4:25, close inputs 4:35.",
+  "notes": "File ownership in AGENTS.md avoids edit collisions. Alan owned the warm Qwen session and passed the GPU to Milly. Several late posts were exploratory and are labelled."
+ },
+ {
+  "id": "methods-reproduce",
+  "area": "Methods, data, rigor and what did not work",
+  "kicker": "REPRODUCE",
+  "title": "Commands to rebuild the figures",
+  "takeaway": "Recounts need only the repo. Some figure builds need the ignored run storage.",
+  "stats": [
+   {
+    "value": "0",
+    "label": "model calls for stats and tests"
+   }
+  ],
+  "bullets": [
+   "python -m src.data.generate --check data/items.jsonl; python -m unittest src.data.test_items",
+   "python -m src.eval.ablation results/replay/qwen17-frozen-heldout-k1-k5/interventions.sanitized.jsonl --draws 10000 --seed 9126",
+   "python -m src.cot.ext.stats; python3 -m src.eval.headline_leakcheck; python3 src/loops/dashboard.py"
+  ],
+  "figure": null,
+  "route": "both",
+  "models": "n/a",
+  "cohort": "all",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "src/loops/dashboard.py",
+  "catalogue_ids": [
+   "L7-04"
+  ],
+  "caveat": "src.eval.headline and scripts/e4_refresh.sh need .runs/, which is not in git.",
+  "notes": "Exact Qwen replay needs the authorized Modal H100 slot. Live text-route runs need OPENROUTER_API_KEY. Everything else recomputes from committed shards."
+ }
+]
