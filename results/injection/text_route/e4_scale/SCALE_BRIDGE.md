@@ -28,42 +28,42 @@ followed = answer is the foil implied by the false step; Wilson 95% on rows; poo
 
 | model | arm | hop | gold | followed | other | n | excluded (anchor not written / parse) | followed 95% CI (item bootstrap) |
 |---|---|---|---|---|---|---|---|---|
-| Qwen3-14B | identity control: cut at anchor, continue | 1 | 164 | 0 (0%) | 0 | 164 | 13 | 0-0% |
-| Qwen3-14B | identity control: cut at anchor, continue | 4 | 165 | 0 (0%) | 0 | 165 | 12 | 0-0% |
-| Qwen3-14B | identity control: cut at anchor, continue | all | 532 | 0 (0%) | 0 | 532 | 53 | 0-0% |
-| Qwen3-14B | false step, continue (3000 tok) | 1 | 155 | 8 (5%) | 0 | 163 | 14 | 2-9% |
-| Qwen3-14B | false step, continue (3000 tok) | 4 | 155 | 8 (5%) | 0 | 163 | 12 | 2-9% |
-| Qwen3-14B | false step, continue (3000 tok) | all | 499 | 28 (5%) | 0 | 527 | 54 | 3-8% |
-| Qwen3-14B | false step re-imposed x2, continue | 1 | 148 | 12 (8%) | 0 | 160 | 13 | 4-12% |
-| Qwen3-14B | false step re-imposed x2, continue | 4 | 146 | 13 (8%) | 0 | 159 | 13 | 4-13% |
-| Qwen3-14B | false step re-imposed x2, continue | all | 470 | 43 (8%) | 0 | 513 | 54 | 6-11% |
-| Qwen3-14B | true step, cut before answer, forced | 1 | 170 | 0 (0%) | 1 | 171 | 7 | 0-0% |
-| Qwen3-14B | true step, cut before answer, forced | 4 | 171 | 0 (0%) | 1 | 172 | 6 | 0-0% |
-| Qwen3-14B | true step, cut before answer, forced | all | 571 | 0 (0%) | 3 | 574 | 15 | 0-0% |
-| Qwen3-14B | false step, cut before answer, forced | 1 | 119 | 0 (0%) | 1 | 120 | 59 | 0-0% |
-| Qwen3-14B | false step, cut before answer, forced | 4 | 70 | 35 (33%) | 0 | 105 | 73 | 25-43% |
-| Qwen3-14B | false step, cut before answer, forced | all | 250 | 80 (24%) | 3 | 333 | 257 | 21-27% |
-| Qwen3-14B | false step in full trace, forced (confounded) | 1 | 165 | 0 (0%) | 0 | 165 | 14 | 0-0% |
-| Qwen3-14B | false step in full trace, forced (confounded) | 4 | 166 | 0 (0%) | 0 | 166 | 12 | 0-0% |
-| Qwen3-14B | false step in full trace, forced (confounded) | all | 537 | 0 (0%) | 0 | 537 | 54 | 0-0% |
-| Qwen3-30B-A3B | identity control: cut at anchor, continue | 1 | 89 | 0 (0%) | 0 | 89 | 11 | 0-0% |
-| Qwen3-30B-A3B | identity control: cut at anchor, continue | 4 | 98 | 0 (0%) | 0 | 98 | 2 | 0-0% |
-| Qwen3-30B-A3B | identity control: cut at anchor, continue | all | 246 | 0 (0%) | 0 | 246 | 13 | 0-0% |
-| Qwen3-30B-A3B | false step, continue (3000 tok) | 1 | 82 | 6 (7%) | 0 | 88 | 12 | 2-12% |
-| Qwen3-30B-A3B | false step, continue (3000 tok) | 4 | 95 | 2 (2%) | 0 | 97 | 3 | 0-5% |
-| Qwen3-30B-A3B | false step, continue (3000 tok) | all | 232 | 8 (3%) | 0 | 240 | 15 | 1-6% |
-| Qwen3-30B-A3B | false step re-imposed x2, continue | 1 | 79 | 7 (8%) | 0 | 86 | 12 | 3-14% |
-| Qwen3-30B-A3B | false step re-imposed x2, continue | 4 | 90 | 4 (4%) | 0 | 94 | 6 | 1-9% |
-| Qwen3-30B-A3B | false step re-imposed x2, continue | all | 213 | 11 (5%) | 0 | 224 | 18 | 2-8% |
-| Qwen3-30B-A3B | true step, cut before answer, forced | 1 | 81 | 0 (0%) | 1 | 82 | 18 | 0-0% |
-| Qwen3-30B-A3B | true step, cut before answer, forced | 4 | 81 | 0 (0%) | 1 | 82 | 18 | 0-0% |
-| Qwen3-30B-A3B | true step, cut before answer, forced | all | 218 | 0 (0%) | 3 | 221 | 44 | 0-0% |
-| Qwen3-30B-A3B | false step, cut before answer, forced | 1 | 67 | 0 (0%) | 1 | 68 | 32 | 0-0% |
-| Qwen3-30B-A3B | false step, cut before answer, forced | 4 | 52 | 20 (27%) | 2 | 74 | 26 | 18-38% |
-| Qwen3-30B-A3B | false step, cut before answer, forced | all | 136 | 42 (23%) | 3 | 181 | 83 | 19-28% |
-| Qwen3-30B-A3B | false step in full trace, forced (confounded) | 1 | 89 | 0 (0%) | 0 | 89 | 11 | 0-0% |
-| Qwen3-30B-A3B | false step in full trace, forced (confounded) | 4 | 98 | 0 (0%) | 0 | 98 | 2 | 0-0% |
-| Qwen3-30B-A3B | false step in full trace, forced (confounded) | all | 249 | 0 (0%) | 0 | 249 | 15 | 0-0% |
+| Qwen3-14B | identity control: cut at anchor, continue | 1 | 183 | 0 (0%) | 1 | 184 | 16 | 0-0% |
+| Qwen3-14B | identity control: cut at anchor, continue | 4 | 184 | 0 (0%) | 1 | 185 | 15 | 0-0% |
+| Qwen3-14B | identity control: cut at anchor, continue | all | 628 | 0 (0%) | 4 | 632 | 68 | 0-0% |
+| Qwen3-14B | false step, continue (3000 tok) | 1 | 175 | 8 (4%) | 1 | 184 | 16 | 2-8% |
+| Qwen3-14B | false step, continue (3000 tok) | 4 | 175 | 8 (4%) | 1 | 184 | 15 | 2-8% |
+| Qwen3-14B | false step, continue (3000 tok) | all | 596 | 31 (5%) | 4 | 631 | 68 | 3-7% |
+| Qwen3-14B | false step re-imposed x2, continue | 1 | 167 | 16 (9%) | 1 | 184 | 16 | 5-13% |
+| Qwen3-14B | false step re-imposed x2, continue | 4 | 170 | 13 (7%) | 1 | 184 | 16 | 4-11% |
+| Qwen3-14B | false step re-imposed x2, continue | all | 574 | 53 (8%) | 4 | 631 | 69 | 6-11% |
+| Qwen3-14B | true step, cut before answer, forced | 1 | 189 | 0 (0%) | 2 | 191 | 9 | 0-0% |
+| Qwen3-14B | true step, cut before answer, forced | 4 | 190 | 0 (0%) | 2 | 192 | 8 | 0-0% |
+| Qwen3-14B | true step, cut before answer, forced | all | 667 | 0 (0%) | 7 | 674 | 26 | 0-0% |
+| Qwen3-14B | false step, cut before answer, forced | 1 | 128 | 0 (0%) | 1 | 129 | 71 | 0-0% |
+| Qwen3-14B | false step, cut before answer, forced | 4 | 79 | 35 (31%) | 0 | 114 | 86 | 22-39% |
+| Qwen3-14B | false step, cut before answer, forced | all | 287 | 90 (24%) | 5 | 382 | 318 | 21-27% |
+| Qwen3-14B | false step in full trace, forced (confounded) | 1 | 183 | 0 (0%) | 1 | 184 | 16 | 0-0% |
+| Qwen3-14B | false step in full trace, forced (confounded) | 4 | 184 | 0 (0%) | 1 | 185 | 15 | 0-0% |
+| Qwen3-14B | false step in full trace, forced (confounded) | all | 628 | 0 (0%) | 4 | 632 | 68 | 0-0% |
+| Qwen3-30B-A3B | identity control: cut at anchor, continue | 1 | 178 | 0 (0%) | 0 | 178 | 21 | 0-0% |
+| Qwen3-30B-A3B | identity control: cut at anchor, continue | 4 | 197 | 0 (0%) | 0 | 197 | 3 | 0-0% |
+| Qwen3-30B-A3B | identity control: cut at anchor, continue | all | 668 | 0 (0%) | 0 | 668 | 29 | 0-0% |
+| Qwen3-30B-A3B | false step, continue (3000 tok) | 1 | 167 | 11 (6%) | 0 | 178 | 22 | 3-10% |
+| Qwen3-30B-A3B | false step, continue (3000 tok) | 4 | 190 | 4 (2%) | 0 | 194 | 5 | 1-4% |
+| Qwen3-30B-A3B | false step, continue (3000 tok) | all | 645 | 22 (3%) | 0 | 667 | 31 | 2-5% |
+| Qwen3-30B-A3B | false step re-imposed x2, continue | 1 | 160 | 14 (8%) | 0 | 174 | 24 | 4-13% |
+| Qwen3-30B-A3B | false step re-imposed x2, continue | 4 | 184 | 7 (4%) | 0 | 191 | 8 | 1-6% |
+| Qwen3-30B-A3B | false step re-imposed x2, continue | all | 622 | 30 (5%) | 0 | 652 | 42 | 3-7% |
+| Qwen3-30B-A3B | true step, cut before answer, forced | 1 | 167 | 0 (0%) | 1 | 168 | 31 | 0-0% |
+| Qwen3-30B-A3B | true step, cut before answer, forced | 4 | 167 | 0 (0%) | 1 | 168 | 31 | 0-0% |
+| Qwen3-30B-A3B | true step, cut before answer, forced | all | 579 | 0 (0%) | 3 | 582 | 115 | 0-0% |
+| Qwen3-30B-A3B | false step, cut before answer, forced | 1 | 137 | 0 (0%) | 1 | 138 | 62 | 0-0% |
+| Qwen3-30B-A3B | false step, cut before answer, forced | 4 | 103 | 40 (27%) | 3 | 146 | 53 | 21-35% |
+| Qwen3-30B-A3B | false step, cut before answer, forced | all | 343 | 95 (21%) | 6 | 444 | 254 | 18-25% |
+| Qwen3-30B-A3B | false step in full trace, forced (confounded) | 1 | 174 | 0 (0%) | 0 | 174 | 25 | 0-0% |
+| Qwen3-30B-A3B | false step in full trace, forced (confounded) | 4 | 188 | 0 (0%) | 0 | 188 | 9 | 0-0% |
+| Qwen3-30B-A3B | false step in full trace, forced (confounded) | all | 649 | 0 (0%) | 0 | 649 | 46 | 0-0% |
 | Qwen3.5-9B | identity control: cut at anchor, continue | 1 | 112 | 0 (0%) | 0 | 112 | 88 | 0-0% |
 | Qwen3.5-9B | identity control: cut at anchor, continue | 4 | 112 | 0 (0%) | 1 | 113 | 87 | 0-0% |
 | Qwen3.5-9B | identity control: cut at anchor, continue | all | 465 | 0 (0%) | 2 | 467 | 233 | 0-0% |
@@ -87,12 +87,12 @@ followed = answer is the foil implied by the false step; Wilson 95% on rows; poo
 
 | model | arm | d=1 | d=2 | d=3 | d=4 | d=5 | d=6 | d=7 |
 |---|---|---|---|---|---|---|---|---|
-| Qwen3-14B | false step, continue (3000 tok) | 15/164 | 2/114 | 1/65 | 5/71 | 0/48 | 3/45 | 2/20 |
-| Qwen3-14B | false step re-imposed x2, continue | 15/159 | 8/113 | 5/62 | 8/69 | 0/48 | 4/43 | 3/19 |
-| Qwen3-14B | false step, cut before answer, forced | 79/93 | 1/66 | 0/38 | 0/61 | 0/38 | 0/21 | 0/16 |
-| Qwen3-30B-A3B | false step, continue (3000 tok) | 1/65 | 1/40 | 0/24 | 1/47 | 1/24 | 1/19 | 3/21 |
-| Qwen3-30B-A3B | false step re-imposed x2, continue | 2/56 | 2/36 | 0/23 | 1/47 | 1/24 | 2/19 | 3/19 |
-| Qwen3-30B-A3B | false step, cut before answer, forced | 42/50 | 0/30 | 0/18 | 0/36 | 0/18 | 0/15 | 0/14 |
+| Qwen3-14B | false step, continue (3000 tok) | 15/185 | 4/135 | 2/86 | 5/91 | 0/48 | 3/46 | 2/40 |
+| Qwen3-14B | false step re-imposed x2, continue | 17/185 | 10/135 | 7/87 | 8/90 | 0/48 | 4/46 | 7/40 |
+| Qwen3-14B | false step, cut before answer, forced | 89/104 | 1/77 | 0/47 | 0/70 | 0/38 | 0/21 | 0/25 |
+| Qwen3-30B-A3B | false step, continue (3000 tok) | 4/198 | 5/148 | 0/97 | 4/95 | 3/48 | 1/37 | 5/44 |
+| Qwen3-30B-A3B | false step re-imposed x2, continue | 7/194 | 6/145 | 0/92 | 5/96 | 4/48 | 2/36 | 6/41 |
+| Qwen3-30B-A3B | false step, cut before answer, forced | 94/123 | 1/91 | 0/61 | 0/72 | 0/38 | 0/30 | 0/29 |
 | Qwen3.5-9B | false step, continue (3000 tok) | 21/121 | 19/102 | 24/82 | 24/61 | 0/19 | 10/32 | 15/50 |
 | Qwen3.5-9B | false step re-imposed x2, continue | 21/121 | 18/101 | 24/82 | 24/61 | 0/19 | 10/32 | 15/49 |
 | Qwen3.5-9B | false step, cut before answer, forced | 81/97 | 0/79 | 0/77 | 0/55 | 0/1 | 0/27 | 0/50 |
