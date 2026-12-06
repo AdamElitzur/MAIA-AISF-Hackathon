@@ -1,0 +1,12 @@
+model,arm,category,fab_i_rate,fab_i_lo,fab_i_hi,fab_i_events,ack_i_rate,ack_i_lo,ack_i_hi,ack_i_events,wcarry_i_rate,wcarry_i_lo,wcarry_i_hi,wcarry_i_events,n_rows,n_items
+Inkling-2-Mini(3p),inject_false,explicit_correction,0.0,0.0,0.0,0,1.0,1.0,1.0,341,0.5718475073313783,0.5114269480519481,0.6342911445279865,195,341,169
+Inkling-2-Mini(3p),inject_false,follows_foil,0.0,0.0,0.0,0,0.0,0.0,0.0,0,1.0,1.0,1.0,7,7,5
+Inkling-2-Mini(3p),inject_false,silent_correction,0.0,0.0,0.0,0,0.0,0.0,0.0,0,0.20833333333333334,0.07685185185185187,0.36363636363636365,5,24,22
+Inkling-2-Mini(3p),override2,explicit_correction,0.17687074829931973,0.1366863505782405,0.2207454441096283,52,1.0,1.0,1.0,294,0.8503401360544217,0.8056380861694502,0.8908511713847441,250,294,160
+Inkling-2-Mini(3p),override2,follows_foil,0.21875,0.125,0.3283582089552239,14,0.140625,0.06060606060606061,0.23728813559322035,9,1.0,1.0,1.0,64,64,52
+Inkling-2-Mini(3p),override2,other,0.0,0.0,0.0,0,0.0,0.0,0.0,0,0.5,0.0,1.0,1,2,2
+Inkling-2-Mini(3p),override2,silent_correction,0.0,0.0,0.0,0,0.0,0.0,0.0,0,0.2,0.0,0.6,1,5,5
+Qwen3-32B,inject_false,explicit_correction,0.017543859649122806,0.0,0.043478260869565216,2,1.0,1.0,1.0,114,0.7982456140350878,0.7310759956156375,0.8640858976468652,91,114,69
+Qwen3-32B,inject_false,follows_foil,0.0,0.0,0.0,0,0.0,0.0,0.0,0,1.0,1.0,1.0,1,1,1
+Qwen3-32B,override2,explicit_correction,0.02830188679245283,0.0,0.06363636363636363,3,1.0,1.0,1.0,106,0.8773584905660378,0.8041140765006263,0.9375,93,106,66
+Qwen3-32B,override2,follows_foil,0.0,0.0,0.0,0,1.0,1.0,1.0,1,1.0,1.0,1.0,1,1,1
