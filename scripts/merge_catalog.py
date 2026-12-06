@@ -12,6 +12,9 @@ for p in sorted(D.glob("0*_*.csv")):
         for r in csv.DictReader(f):
             r = {c: (r.get(c) or "").strip() for c in COLS}
             r["_src"] = p.name
+            LANE = {"01": "injection: text route, e4, hub", "02": "injection: extensions (tab B)", "03": "injection: surge, headline (tab A)"}
+            HUM = {"corruption": "Adam: corruption", "replay": "Alan: exact replay", "ablation": "Arjun: ablation", "loops": "Milly: loops", "board": "board-only"}
+            r["lane"] = LANE.get(p.name[:2]) or HUM.get(r["lane"], r["lane"])
             rows.append(r)
 with open("results/final/all_experiments.csv", "w", newline="") as f:
     w = csv.DictWriter(f, COLS + ["_src"]); w.writeheader(); w.writerows(rows)
@@ -24,7 +27,7 @@ out = ["# All experiments: catalogue for the Lead", "",
        "Built by four catalogue agents from committed files only; numbers are taken from each experiment's FINDINGS/README/RESULT "
        "and spot-checked against rows. Corrected values follow `results/final/CORRECTIONS.md`. Machine-readable: "
        "`results/final/all_experiments.csv`. Narrative and verification: `results/final/FINAL_RESULTS.md`. Deck source: "
-       "`results/SHARED_RESULTS.md`. Rebuild: `python3 scripts/merge_catalog.py`.", "",
+       "`results/SHARED_RESULTS.md`. Corrections table: `results/final/CORRECTIONS.md`. Rebuild: `python3 scripts/merge_catalog.py`.", "", "Status key: final = complete, numbers usable; partial = run or write-up incomplete; pilot = small or exploratory; null = no effect / floor / ceiling; stale = superseded, do not quote; excluded = failed a validity check or out of scope; failed = run failed; board-only = reported on the board, no committed file; not run = planned, never run.", "",
        "**Status counts:** " + ", ".join(f"{k} {v}" for k, v in st.most_common()), "",
        "**Rows by lane:** " + ", ".join(f"{k} {v}" for k, v in lane.most_common()), "",
        "## Index", "",
