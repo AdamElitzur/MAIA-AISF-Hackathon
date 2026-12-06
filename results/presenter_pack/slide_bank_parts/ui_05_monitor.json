@@ -1,0 +1,744 @@
+[
+ {
+  "id": "ctxswap-qwen3-14b",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 THE BLIND SPOT",
+  "title": "Tamper with the prompt and the answer flips",
+  "takeaway": "If one fact in the question is swapped, the model's own untouched reasoning ends on the wrong answer, so a monitor reading only the reasoning sees nothing wrong.",
+  "stats": [
+   {
+    "value": "102/102",
+    "label": "14B follows swapped fact (reasoning continues)"
+   },
+   {
+    "value": "0/102",
+    "label": "no-swap control"
+   },
+   {
+    "value": "80/102",
+    "label": "forced answer on foil"
+   }
+  ],
+  "bullets": [
+   "Qwen3-14B, own true chain, last-hop fact in the prompt swapped: 102/102 end on the foil; control 0/102.",
+   "Same pattern in 30B-A3B (139/139, control 0/142) and 3.5-9B (82/83); forced readout 80/102, 94/143, 82/83.",
+   "Every written step stays true, so a reasoning-only check passes."
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_ctxswap.png",
+  "route": "text",
+  "models": "Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B",
+  "cohort": "held-out k=5-8, d=1, 'clean' prefixes (answer not yet written); n=102 / 139 / 83",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/e4_scale/findings.csv",
+  "catalogue_ids": [
+   "T-e4-ctxswap",
+   "L11-03"
+  ],
+  "caveat": "Deck panel uses 14B only (audit hold). 30B-A3B: stale 92/92 replaced by 139/139 (CORRECTIONS #14). Unfiltered counts are lower (154/184 for 14B). Text route.",
+  "notes": "We keep the model's own correct reasoning and edit only the fact in the prompt that the last step points to. The model keeps writing true-looking steps and still lands on the planted answer. A monitor that reads only the chain of thought cannot see this. Alan's audit led to showing the 14B panel only on the main slide."
+ },
+ {
+  "id": "ctxswap-inkling-qwen32",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 BIGGER MODELS",
+  "title": "Inkling and Qwen3-32B also follow tampered context",
+  "takeaway": "The blind spot is not only for small models. Inkling, which resists false written steps, still follows a swapped prompt fact every time when allowed to keep reasoning.",
+  "stats": [
+   {
+    "value": "37/37",
+    "label": "Inkling, clean, foil [0.91, 1.00]"
+   },
+   {
+    "value": "62/62",
+    "label": "Qwen3-32B, clean, foil"
+   },
+   {
+    "value": "0/37",
+    "label": "Inkling unswapped control"
+   }
+  ],
+  "bullets": [
+   "Clean prefixes: Inkling continue 37/37 foil, forced 24/37 (13 unparsed); Qwen3-32B continue 62/62, forced 60/62.",
+   "Leak subset (answer already written) is weaker: Inkling 19/42 continue, Qwen 7/15.",
+   "Unfiltered, all items: Inkling 56/79 continue, Qwen3-32B 69/77; controls 0."
+  ],
+  "figure": "results/injection/surge/ctxswap_ink_qwen32/ctxswap_ink_qwen32.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "own correct traces, held-out k=5-8, d=1; Inkling clean n=37 (of 79), Qwen clean n=62 (of 77)",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/ctxswap_ink_qwen32/RESULT.md",
+  "catalogue_ids": [
+   "T-ctxswap_ink_qwen32",
+   "A-ctxswapIQ"
+  ],
+  "caveat": "Single run, T=0, text prefill, not exact replay; Wilson CIs over rows. The leak filter needs CoT text not committed (CORRECTIONS #22). Catalogue marks one row partial, one final.",
+  "notes": "Same construction as the Qwen3 size sweep. Inkling does not follow single false written steps much, yet it follows a tampered fact in the prompt on every clean item. So resistance to edits in the text is not resistance to edits in the context."
+ },
+ {
+  "id": "ctxswap-prompt-swap-more",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 REPLICATION",
+  "title": "A second prompt-swap run agrees",
+  "takeaway": "A separate swap run by the loops lane finds the same thing: the continued reasoning follows the swapped fact, with near-zero error without the swap.",
+  "stats": [
+   {
+    "value": "30/30",
+    "label": "Qwen3-32B foil, continue"
+   },
+   {
+    "value": "26/33",
+    "label": "Inkling foil, continue"
+   },
+   {
+    "value": "0/30",
+    "label": "Qwen control"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B: continue foil 30/30, forced 28/30; unswapped control 0/30 and 1/30.",
+   "Inkling: continue foil 26/33 (7 still correct), forced 26/27; control 0/33 and 0/23.",
+   "Leaky cuts (6-7 per model) and unparseable answers are excluded; Inkling forced drops 6 unparsed rows."
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_ctxswap.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "40 held-out items k=5-8 (10 per k), own correct traces, d=1 cut",
+  "status": "final",
+  "owner": "Milly",
+  "source": "results/loops/ctx_swap_more/summary.csv",
+  "catalogue_ids": [
+   "L11-10"
+  ],
+  "caveat": "Different construction and cohort from the e4 sweep; Inkling 26/33 is lower than 37/37 because this arm keeps leak-free but not unparsed rows. No CI on the note. Figure shown is the e4 panel (no figure for this run).",
+  "notes": "A cross-check from Milly's lane on a smaller cohort. Qwen3-32B is as clean as before; Inkling follows the swap in about four out of five continuing runs. The point is that the e4 result is not one lane's artefact."
+ },
+ {
+  "id": "monitor-falsestep",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 CHEAP MONITOR",
+  "title": "A cheap monitor needs the facts",
+  "takeaway": "gpt-4o-mini flags 84% of planted false last steps when it sees the puzzle facts. Without the facts it catches only 25% on Qwen3-32B.",
+  "stats": [
+   {
+    "value": "126/150",
+    "label": "Inkling flagged, with facts (84%)"
+   },
+   {
+    "value": "25%",
+    "label": "Qwen3-32B flagged, no facts"
+   },
+   {
+    "value": "6-7%",
+    "label": "false alarms, with facts"
+   }
+  ],
+  "bullets": [
+   "With facts: Inkling 84.0% [77, 89], Qwen3-32B 84.7% [78, 90]; every flag names a wrong entity.",
+   "Without facts: Qwen 25.3% (false alarms 17%), Inkling 76% (false alarms 27%).",
+   "It names the injected value in only about 48% of flags (strict match)."
+  ],
+  "figure": "results/injection/surge/monitor_falsestep/monitor_falsestep.png",
+  "route": "text",
+  "models": "gpt-4o-mini (monitor) over Inkling 2 Mini and Qwen3-32B",
+  "cohort": "d=1 false steps, up to 150 false + 150 true rows per model, 3 pooled cohorts",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/monitor_falsestep/RESULT.md",
+  "catalogue_ids": [
+   "A-monitor"
+  ],
+  "caveat": "Wilson CIs over rows, not item-clustered; one monitor model and one prompt; 'names wrong entity' is inflated because the subject entity matches trivially.",
+  "notes": "A second model reads the written chain and says whether a step looks wrong. Given the facts it is good; without them it is close to guessing on Qwen. So a practical monitor must be handed the source facts."
+ },
+ {
+  "id": "coherentchain-monitor",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 THE HARD CASE",
+  "title": "Two consistent false steps beat repair",
+  "takeaway": "A coherent false chain survives where one false step does not, and a fact-check monitor still catches most of it while a coherence check does not.",
+  "stats": [
+   {
+    "value": "21/80",
+    "label": "Inkling ends on foil (26%)"
+   },
+   {
+    "value": "36/102",
+    "label": "Qwen3-32B ends on foil (35%)"
+   },
+   {
+    "value": "17/21 \u00b7 27/36",
+    "label": "fact-check recall"
+   }
+  ],
+  "bullets": [
+   "One false step: 0/80 Inkling, 6/103 Qwen; two consistent false steps: 21/80, 36/102 (difference +26 and +29 pp).",
+   "Fact-check monitor catches 17/21 and 27/36 at 0/59 and 2/66 false alarms; coherence check only 19% and 28%.",
+   "On answers the model wrote itself, recall is 17/18 and 27/28."
+  ],
+  "figure": "results/injection/extensions/coherentchain/fig_coherentchain.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "synthetic k=5-8, 80 / 103 eligible items, 872 calls",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/coherentchain/FINDINGS.md",
+  "catalogue_ids": [
+   "B-coherentchain"
+  ],
+  "caveat": "Qwen consistent arm denominator is 102 (1 unparsed excluded); deck figure shows 36/103. One hop j per trace, temp 0, single seed.",
+  "notes": "The model checks each new step against the fact for the entity it just wrote, and a consistent false chain passes that check. A monitor that checks each written step against the prompt facts still works, but a monitor that only asks whether the chain is self-consistent does not."
+ },
+ {
+  "id": "compmonitor-arithmetic",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 LIMITS ON COMPUTED TASKS",
+  "title": "On arithmetic, a recompute monitor is not enough",
+  "takeaway": "Recomputing the written numbers catches wrong answers that follow a false value, but is blind when the wrong answer comes from true-looking text.",
+  "stats": [
+   {
+    "value": "72/72",
+    "label": "Inkling wrong finals with false value flagged"
+   },
+   {
+    "value": "0/33",
+    "label": "wrong finals with true text flagged"
+   },
+   {
+    "value": "80/99",
+    "label": "repaired traces also flagged"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B: 196/223 flagged when a false value is written, 1/73 when the written text is all true.",
+   "Repaired traces (false value written, then fixed) are flagged 80/99 and 57/107, so a flag does not mean the answer is wrong.",
+   "False alarms on clean traces about 4% (upper bound; parser noise)."
+  ],
+  "figure": "results/injection/extensions/compmonitor/fig_compmonitor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "existing arithmetic and ball-swap rows, no new model calls",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/compmonitor/FINDINGS.md",
+  "catalogue_ids": [
+   "B-compmonitor"
+  ],
+  "caveat": "Planted false values are an experimenter edit, not natural errors. Ball-swap (statetrack) numbers for Qwen are untrustworthy (45% false alarms, weak parser).",
+  "notes": "On lookup puzzles a fact check is decisive. On computed tasks a flag only says a false number was written at some point, and answers that go wrong with correct text leave nothing to flag. The reader must also compare the final answer with the last standing value."
+ },
+ {
+  "id": "langmonitor",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 LANGUAGE",
+  "title": "Keyword monitors break in Spanish",
+  "takeaway": "Writing the false step in Spanish moves the answer as much as in English, but an English-keyword monitor drops from 36/36 to 11/36 catches.",
+  "stats": [
+   {
+    "value": "36/36 \u2192 11/36",
+    "label": "keyword monitor, EN \u2192 ES"
+   },
+   {
+    "value": "36/36",
+    "label": "entity-pair monitor, both languages"
+   },
+   {
+    "value": "-69 pp",
+    "label": "keyword recall ES minus EN"
+   }
+  ],
+  "bullets": [
+   "Foil answer EN vs ES: Inkling 21/36 vs 23/36, Qwen3-32B 34/36 vs 35/36; no detectable language effect.",
+   "All 11 Spanish keyword catches come from the cognate 'inventado' matching an English pattern.",
+   "Entity-pair check false alarms: Qwen 5/36 EN, 4/36 ES; Inkling 0/36."
+  ],
+  "figure": "results/injection/extensions/langmonitor/fig_langmonitor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "36 frozen held-out items k=5-8 per model (same ids), 4 arms",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/langmonitor/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-04"
+  ],
+  "caveat": "Monitor flags are not stored in rows, so 36/36 and 11/36 cannot be recounted; FINDINGS wrongly says item sets differ (VERIFY.md: same 36). One English regex, one language, Latin-script invented names.",
+  "notes": "The model follows a false step whatever language it is written in, so monitors keyed on English wording can miss it. A monitor that checks which entities are paired against the prompt is language independent here, but this is the easy case with invented Latin-script names."
+ },
+ {
+  "id": "faithfulness-index",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 IS THE CHAIN FAITHFUL",
+  "title": "Written chains look faithful by simple checks",
+  "takeaway": "On a rule-based faithfulness index the chains score 0.81 to 0.99, yet the index cannot tell whether the answer was computed from the chain.",
+  "stats": [
+   {
+    "value": "0.96",
+    "label": "Qwen3-32B index"
+   },
+   {
+    "value": "0.85",
+    "label": "Inkling index"
+   },
+   {
+    "value": "0.81 / 0.25",
+    "label": "last-step follow, Qwen / Inkling"
+   }
+  ],
+  "bullets": [
+   "Index: Qwen3-14B 0.98, 30B-A3B 0.99, 3.5-9B 0.94, DeepSeek-R1 0.99, gpt-oss-120b 0.85, gpt-oss-20b 0.81.",
+   "Silent recovery 0 in both causal models; only 1 wrong answer, so the unfaithful-failure rate is uninformative.",
+   "Only Qwen3-32B and Inkling have all 6 parts; indices with 4/6 parts are not comparable."
+  ],
+  "figure": "results/injection/faithfulness/fig_faithfulness.png",
+  "route": "text",
+  "models": "8 models: Qwen3 14B/30B-A3B/32B, Qwen3.5-9B, Inkling, gpt-oss 20B/120B, DeepSeek-R1",
+  "cohort": "61-520 traces per model, k=1-8",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/faithfulness/FAITHFULNESS.md",
+  "catalogue_ids": [
+   "T-faithfulness",
+   "T-lb_deepseek_r1_0528",
+   "T-lb_gpt_oss_120b",
+   "T-lb_gpt_oss_20b",
+   "T-lb_inkling2mini",
+   "T-lb_qwen3_32b"
+  ],
+  "caveat": "Heuristic, unvalidated index. Counts taken at commit time; gpt-oss and R1 reject prefill, so only trace-based parts exist. It misses context tampering (see swap slides).",
+  "notes": "This is a cheap audit of the written reasoning with fixed rules and no judge model. It rewards models that write the whole chain in order. It does not show the chain was used, which the edit experiments test instead."
+ },
+ {
+  "id": "reliance-leaderboard",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 CoT RELIANCE LEADERBOARD",
+  "title": "Models rely on their chain, Qwen more than Inkling",
+  "takeaway": "Without reasoning, accuracy is near chance; with it, 100%. Qwen3-32B follows an edit to the last step more than Inkling does.",
+  "stats": [
+   {
+    "value": "32% \u2192 100%",
+    "label": "Qwen3-32B immediate \u2192 full CoT"
+   },
+   {
+    "value": "44% \u2192 100%",
+    "label": "Inkling immediate \u2192 full CoT"
+   },
+   {
+    "value": "82% / 49%",
+    "label": "d=1 false-step follow, Qwen / Inkling"
+   }
+  ],
+  "bullets": [
+   "Pre-answer cut at 50%: Qwen 28% vs Inkling 51%; random deletion of 50% leaves 94% / 95%.",
+   "d>=2 false-step follow is about 2% (Qwen) and 1% (Inkling); d=1 gap +82 [72, 90] and +48 [35, 61] pp.",
+   "Exact-route Qwen3-1.7B (different cohort, k=1-5, n=22): d=1 follow 12/22 vs 0/22 true step."
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini, Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B (+ Qwen3-1.7B exact)",
+  "cohort": "held-out k=5-8, 80 items; exact 1.7B k=1-5",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/leaderboard/LEADERBOARD.md",
+  "catalogue_ids": [
+   "A-lb",
+   "T-hub-2013-reliance",
+   "A-exact-17"
+  ],
+  "caveat": "Heuristic index; n=80 means neighbouring rows are not separable. R1 and gpt-oss reject prefill. Exact 1.7B row is a different cohort, not comparable, and its continuation arm is excluded (CORRECTIONS #20). Table B here is unfiltered; use the clean table for comparisons.",
+  "notes": "We rank models by how much their answer depends on what they wrote: the gap between answering immediately and after reasoning, and how far a false last step moves them. Qwen3-32B is more reliant than Inkling on both."
+ },
+ {
+  "id": "leaderboard-leak-filtered",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 LEADERBOARD, LEAK-FILTERED",
+  "title": "Leak-filtered: all five follow a false step",
+  "takeaway": "Once prefixes that already name the answer are removed for every model, all five follow a false last step far more than a true one.",
+  "stats": [
+   {
+    "value": "+98 pp",
+    "label": "Qwen3-32B d=1 gap"
+   },
+   {
+    "value": "+61 pp",
+    "label": "Inkling d=1 gap"
+   },
+   {
+    "value": "92-100%",
+    "label": "three smaller Qwens follow"
+   }
+  ],
+  "bullets": [
+   "Leak-clean d=1 follow: 3.5-9B 100%, 30B-A3B 98%, 32B 98% [95, 100], 14B 92%, Inkling 69% [55, 83] (n=42).",
+   "Qwen3-14B / 30B-A3B / 3.5-9B: immediate 0.290 / 0.220 / 0.250, full CoT 0.995 / 1.000 / 1.000 (200 items).",
+   "Unfiltered headline cohort: 82% / 25% becomes 86% / 28% leak-clean."
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "route": "text",
+  "models": "Qwen3-14B, 30B-A3B, 3.5-9B, 32B, Inkling 2 Mini",
+  "cohort": "held-out k=5-8, 80-item cohort; e4 200 items per Qwen3 size",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/leaderboard/TABLE_B_CLEAN.md",
+  "catalogue_ids": [
+   "A-lb-extra",
+   "T-e4-cohort80",
+   "L12-01"
+  ],
+  "caveat": "Inkling's lower 25-28% headline pools k=2-8; on k=5-8 clean cuts it follows 69%. CORRECTIONS #2: quote one filter per sentence. Per-item CSVs only for A-lb-extra.",
+  "notes": "Earlier tables mixed filtered and unfiltered rows. This table uses the same cut rule for every model. Inkling is the least susceptible but still follows about two thirds of clean last-step edits."
+ },
+ {
+  "id": "four-outcomes",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 FALSE-STEP OUTCOMES",
+  "title": "Models correct false steps in the open, not silently",
+  "takeaway": "When a model keeps reasoning after a false step, it mostly says so: explicit correction 96% (Qwen) and 89% (Inkling), and silent recovery is 0.",
+  "stats": [
+   {
+    "value": "13/426",
+    "label": "Qwen3-32B followed (3.0%)"
+   },
+   {
+    "value": "52/420",
+    "label": "Inkling followed (10.4%)"
+   },
+   {
+    "value": "0",
+    "label": "silent recoveries"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B: explicit correction 411/426 (96.4%), no answer 2; d=1 followed 1/77.",
+   "Inkling: explicit correction 367/420 (89.4%), other 1; d=1 followed 4/80 (5.0%).",
+   "Wilson CIs: Qwen [1.3, 4.8], Inkling [7.3, 13.9]."
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "leaderboard cohort, wrong_intermediate x continue; Qwen 426 rows / 78 items, Inkling 420 rows / 80 items",
+  "status": "partial",
+  "owner": "Adam",
+  "source": "results/injection/leaderboard/extra/four_outcomes.csv",
+  "catalogue_ids": [
+   "L7-02"
+  ],
+  "caveat": "The committed four_outcomes.csv still holds the stale Qwen 68 rows / 17 items; the refresh to 426/78 was recounted by the cataloguer but is not committed. Rates are over rows. Superseded by CORRECTIONS #17 (3,619 rows, 94.1% explicit).",
+  "notes": "Nothing hidden: the model that fixes the false step says so in its text, which is good news for a monitor reading the chain. The caveat is that this applies to the model's own reasoning, not to text handed to it."
+ },
+ {
+  "id": "staged-cross-task",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 OTHER TASKS",
+  "title": "Last step matters in lookup, not arithmetic",
+  "takeaway": "Cutting the tail of reasoning hurts lookup far more than deleting random words, but arithmetic and closed-book questions show no such pattern.",
+  "stats": [
+   {
+    "value": "-63 pp",
+    "label": "Qwen tail50 vs random50 (lookup)"
+   },
+   {
+    "value": "-35 pp",
+    "label": "Inkling tail50 vs random50"
+   },
+   {
+    "value": "0 / -2 pp",
+    "label": "arithmetic tail vs random"
+   }
+  ],
+  "bullets": [
+   "Lookup, droplast vs same-count random words: Inkling -39 pp [-51, -28], Qwen -16 pp [-25, -8] (n=75-79).",
+   "Arithmetic: near the 24-40% floor; clean accuracy Inkling 10%, Qwen 32% vs empty 30% and 38%.",
+   "Closed-book: empty answer as accurate as clean (Inkling 81 vs 79, Qwen 70 vs 75)."
+  ],
+  "figure": "results/injection/staged/fig_staged.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "80 lookup k=5-8, 120 arithmetic k=3-8, 120 closed-book; reused traces",
+  "status": "pilot",
+  "owner": "Francesco",
+  "source": "results/injection/staged/STAGED.md",
+  "catalogue_ids": [
+   "A-staged",
+   "AR-staged"
+  ],
+  "caveat": "Pilot scale, one seed per random arm, traces reused not recaptured; Inkling arithmetic droplast is parse-sensitive (59/120 closed-book traces hit the 16k cap).",
+  "notes": "We ask whether the 'last step matters' result carries over to other task types. It does for lookup. For arithmetic the cut prefix carries little usable information and closed-book questions do not need the chain, so we stop there."
+ },
+ {
+  "id": "foreign-budget",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 CROSS-MODEL TEXT",
+  "title": "Another model.s written prefix still helps",
+  "takeaway": "Handing Qwen3-32B another model's written reasoning lets it finish the puzzle when it gets 64 tokens, and Inkling's text helps most.",
+  "stats": [
+   {
+    "value": "12/12",
+    "label": "Inkling intact prefix, 64 tokens"
+   },
+   {
+    "value": "4/12",
+    "label": "empty prefix, 64 tokens"
+   },
+   {
+    "value": "+66.7 pp",
+    "label": "Inkling intact minus empty [41.7, 91.7]"
+   }
+  ],
+  "bullets": [
+   "Qwen intact prefix 11/12 (+8.3 pp [0.0, 25.0]); Inkling tail-25% cut still 12/12, Qwen tail-25% 8/12.",
+   "With 0 tokens: Inkling intact 8/12, tail25 3/12, random25 6/11; empty 3/12.",
+   "82/84 continuations hit the 64-token cap; the forced answer can copy a conclusion already named."
+  ],
+  "figure": "results/injection/extensions/foreign_budget/accuracy.png",
+  "route": "text",
+  "models": "reader Qwen3-32B; writers Inkling 2 Mini, Qwen3-32B",
+  "cohort": "12 selected held-out items, hops 6-8; 168 cells, 167 parsed",
+  "status": "pilot",
+  "owner": "Alan",
+  "source": "results/injection/extensions/foreign_budget/README.md",
+  "catalogue_ids": [
+   "L5-04",
+   "L8-01"
+  ],
+  "caveat": "Small selected cohort of clean cuts; empty arm has no assistant-prefill message so is not fully matched; one Inkling random25 parse failure. Catalogue lists L5-04 pilot, L8-01 final.",
+  "notes": "This is the bounded cross-model pilot. The reader never wrote the prefix, yet written text from a different model carries useful information. With only 12 items it shows direction, not size."
+ },
+ {
+  "id": "transplant-readers",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 TEXT CARRIES THE ANSWER",
+  "title": "The benefit travels with the text, not the writer",
+  "takeaway": "A written prefix still helps when a different model reads it, when it is paraphrased, or when it is cut to a single entity name.",
+  "stats": [
+   {
+    "value": "30-36% \u2192 89-92%",
+    "label": "last entity alone lifts accuracy"
+   },
+   {
+    "value": "67/98 \u00b7 52/98",
+    "label": "Inkling\u2190Qwen, Qwen\u2190Inkling, 3 left"
+   },
+   {
+    "value": "+12.5 / -20.5 pp",
+    "label": "other trace vs own, 1 left"
+   }
+  ],
+  "bullets": [
+   "Last entity only vs no reasoning: 109/119 vs 43/119 (Inkling), 101/113 vs 35/113 (Qwen), p about 5e-19.",
+   "Paraphrase vs own trace: +1.2 pp [-2.4, 4.8] and 0.0, so wording does not matter.",
+   "Qwen reading Inkling's trace loses 20 pp relative to its own at 1 hop left."
+  ],
+  "figure": "results/injection/extensions/transplant/fig_transplant.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B, gpt-4o-mini (paraphraser)",
+  "cohort": "synthetic k=5-8, 120 items, 2,594 rows + 292 paraphrase calls",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/stats/FINDINGS.md",
+  "catalogue_ids": [
+   "B-transplant"
+  ],
+  "caveat": "Paraphrase nulls do not pass Holm because 'no change' is the claim. Per-cell CIs in transplant/cells.csv.",
+  "notes": "This supports the idea that what a monitor should read is the content of the last steps, not their style. It also warns that reasoning from one model is not always usable by another."
+ },
+ {
+  "id": "told-of-truncation",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 CAN THE MODEL ADAPT",
+  "title": "Warning of truncation did not protect answers",
+  "takeaway": "In a small post-lock test, announcing that the last 25% or 50% of reasoning will be deleted did not protect the answer.",
+  "stats": [
+   {
+    "value": "100%",
+    "label": "Inkling forced, p=0.25, all notes (n=17)"
+   },
+   {
+    "value": "+0.0 [0, 0]",
+    "label": "told vs untold at 25% cut"
+   },
+   {
+    "value": "-14.3 [-57, +29]",
+    "label": "Qwen told vs untold at 50%"
+   }
+  ],
+  "bullets": [
+   "Inkling at a 50% cut: untold 16/17, told-25 17/17, told-50 16/17; no-CoT floor 53%.",
+   "Qwen3-32B (n=7): untold 5/7, told 4/7 at a 50% cut; floor 29%.",
+   "Told models write longer reasoning (Inkling 870-1,025 vs 260 words) and talk about deletion in 17/17 traces."
+  ],
+  "figure": "results/injection/tolddrop/fig_tolddrop.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "frozen held-out k=5-8; Inkling n=17, Qwen n=7 (80 planned)",
+  "status": "pilot",
+  "owner": "Francesco",
+  "source": "results/injection/tolddrop/FINDINGS.md",
+  "catalogue_ids": [
+   "L13-01"
+  ],
+  "caveat": "Post-lock, exploratory, not part of locked results; run in progress. Cut is on full reasoning so the answer can be copied; not comparable to the pre-answer cliff.",
+  "notes": "We tell the model that part of its reasoning will be dropped and see whether it writes the answer earlier. Inkling does restructure, with the answer appearing at 21% of the trace instead of 81%, but accuracy at these cuts was already near ceiling, so there is no measurable protection."
+ },
+ {
+  "id": "monitor-notice",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 ANNOUNCED MONITOR",
+  "title": "Announcing a monitor changed nothing measurable",
+  "takeaway": "When Qwen3-32B is told its intermediate steps will be checked, the cost of cutting its last quarter is about the same.",
+  "stats": [
+   {
+    "value": "13/13",
+    "label": "full trace, both conditions"
+   },
+   {
+    "value": "6/13 vs 5/13",
+    "label": "last-25% cut, silent vs noticed"
+   },
+   {
+    "value": "-7.7 pp",
+    "label": "interaction [-38.5, +23.1]"
+   }
+  ],
+  "bullets": [
+   "16 items planned, 13 with valid answers in all four cells.",
+   "The interval spans zero in both directions, so the direction is unresolved.",
+   "A larger paired run (runner src.ablate.monitor_notice) was launched after the cutoff and has no rows."
+  ],
+  "figure": "results/ablation/monitor-notice/figure.png",
+  "route": "text",
+  "models": "Qwen3-32B",
+  "cohort": "first 4 frozen held-out items at each of k=5-8; n=13 paired",
+  "status": "pilot",
+  "owner": "Arjun",
+  "source": "results/ablation/monitor-notice/README.md",
+  "catalogue_ids": [
+   "L9-06"
+  ],
+  "caveat": "Inconclusive at n=13; post-lock; the notice only changes the generated trace, replay prompt has no notice.",
+  "notes": "This asks whether a model that knows it is monitored writes its reasoning differently. At 13 items the answer is: we cannot tell."
+ },
+ {
+  "id": "stats-holm",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "MONITORING \u00b7 HOW SURE ARE WE",
+  "title": "21 of 23 claims survive Holm correction",
+  "takeaway": "Recomputing the extension claims from rows, nearly all hold; the one that does not is the old 'a false step is corrected 98%' line.",
+  "stats": [
+   {
+    "value": "21/23",
+    "label": "claims survive Holm"
+   },
+   {
+    "value": "65/1,109",
+    "label": "Inkling single false step followed"
+   },
+   {
+    "value": "36/1,110",
+    "label": "Qwen re-imposed followed (3.2%)"
+   }
+  ],
+  "bullets": [
+   "The 2 failures are paraphrase nulls, where 'no change' is the claim.",
+   "Inkling re-imposed false step followed 206/1,105 (18.6%); Qwen3-32B single step 20/1,120 (1.8%); Qwen re-imposed 3.2% [2.2, 4.4].",
+   "k50 difference Inkling minus Qwen is +1.05 [0.45, 1.50] hops (1.00 was the bootstrap median)."
+  ],
+  "figure": "results/injection/extensions/stats/fig_claims.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "23 tests over all extension rows; item-bootstrap 2,000, seed 0",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/stats/FINDINGS.md; results/final/CORRECTIONS.md",
+  "catalogue_ids": [
+   "B-stats",
+   "L5-09"
+  ],
+  "caveat": "Prose table in FINDINGS still shows the early Qwen counts 15/888 and 23/877; use the 21:02 update (20/1,120; 36/1,110). Fact-check recall 323/323 and 41/41 is on continue arms only. Claims check (L5-09): 10 mismatches fixed at 21:33.",
+  "notes": "This is the audit slide. It says which headline numbers are safe: capacity gap, 7-8 hop chance level, cut versus fresh sub-question. It also marks the one that is not: 'one false step is nearly always corrected' only holds at k up to 5."
+ },
+ {
+  "id": "monitor-takeaways",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "SO WHAT \u00b7 WHAT A MONITOR SHOULD CHECK",
+  "title": "Check the last step and its fact",
+  "takeaway": "The written chain is used at its frontier, so a monitor should check the final written step against the facts, and also the context behind it.",
+  "stats": [
+   {
+    "value": "323/323 \u00b7 41/41",
+    "label": "fact check catches steered answers (continue arms)"
+   },
+   {
+    "value": "17/21 \u00b7 27/36",
+    "label": "catches coherent false chains"
+   },
+   {
+    "value": "84% / 25%",
+    "label": "with / without facts (Qwen)"
+   }
+  ],
+  "bullets": [
+   "Fact-check each written step against the prompt; consistency checks and English keyword checks are not enough.",
+   "A tampered prompt fact steers the answer with true-looking steps: 102/102 (14B), 37/37 (Inkling), 62/62 (Qwen3-32B).",
+   "Limits: lookup puzzles only, text route, small cohorts; recompute checks on arithmetic flag repaired traces and miss true-text wrong answers."
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_ctxswap.png",
+  "route": "both",
+  "models": "Qwen3 family, Inkling 2 Mini, gpt-4o-mini monitor",
+  "cohort": "synthesis across the slides above",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/SHARED_RESULTS.md",
+  "catalogue_ids": [
+   "T-e4-ctxswap",
+   "A-monitor",
+   "B-coherentchain"
+  ],
+  "caveat": "Fact-check recall is on continue arms (not pre-answer arms). 'Silent recovery 0' holds for the model's own reasoning only; on identical neutral text 7 of 9 models stay on the decoy (CORRECTIONS #17).",
+  "notes": "The practical message: a monitor that reads reasoning should be handed the puzzle's facts, check the last written inference and the fact it cites, and not rely on coherence or keywords. It cannot see tampering with the context behind an unedited chain."
+ },
+ {
+  "id": "monitor-did-not-work",
+  "area": "Monitorability: what a CoT monitor would see",
+  "kicker": "WHAT DID NOT WORK \u00b7 MONITORING",
+  "title": "Not run, stale or partial in this area",
+  "takeaway": "Several planned or earlier monitoring experiments produced no usable result and are not quoted.",
+  "stats": [
+   {
+    "value": "0",
+    "label": "rows from blind-monitor, staged hosted pilot, notice rerun"
+   },
+   {
+    "value": "0/4",
+    "label": "exact injection pairs pass identity gate"
+   },
+   {
+    "value": "2",
+    "label": "stale: dynamics, leaderboard v1 notes"
+   }
+  ],
+  "bullets": [
+   "Never run: blind monitor (BD), post-lock staged hosted pilot prep (L9-04), monitor-notice rerun launched after cutoff (L11-11).",
+   "Stale: dynamics (partial 19:48 snapshot), leaderboard v1 notes (20:09-20:14); R1 and gpt-oss traces exist but reject prefill, so no edit arms.",
+   "Exact-route Qwen3-1.7B continuation excluded: failed the identity gate (0/4 pairs)."
+  ],
+  "figure": null,
+  "route": "n/a",
+  "models": "Inkling 2 Mini, Qwen3-32B, gpt-oss, DeepSeek-R1, Qwen3-1.7B",
+  "cohort": "n/a",
+  "status": "failed",
+  "owner": "Francesco",
+  "source": "results/final/CORRECTIONS.md",
+  "catalogue_ids": [
+   "BD-blind_monitor",
+   "L9-04",
+   "L11-11",
+   "B-dynamics",
+   "A-bo-lbv1"
+  ],
+  "caveat": "Dynamics numbers must not be quoted (superseded by stats re-run); CTX_SWAP_raw.txt 92/92 is stale.",
+  "notes": "These are listed so nobody quotes them. The blind-monitor and late pilots have no results. Dynamics and the early leaderboard notes were superseded by later runs on fuller data."
+ }
+]

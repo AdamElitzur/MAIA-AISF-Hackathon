@@ -1,0 +1,693 @@
+[
+ {
+  "id": "headline-last-step",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 THE HEADLINE",
+  "title": "A false last step is followed; earlier ones not",
+  "takeaway": "Swap the last written step for a wrong one and force an answer: the model usually ends on the wrong answer. Swap an earlier step and almost nobody does.",
+  "stats": [
+   {
+    "value": "81.7%",
+    "label": "Qwen3-32B, last step wrong"
+   },
+   {
+    "value": "25.4%",
+    "label": "Inkling 2 Mini, last step wrong"
+   },
+   {
+    "value": "12/22",
+    "label": "Qwen3-1.7B exact replay"
+   }
+  ],
+  "bullets": [
+   "Earlier steps (d>=2) are followed 0.9% (Qwen3-32B) and 0.5% (Inkling); a true-step control 0.4% for both.",
+   "Items: Qwen3-32B n=350, Inkling n=331 at d=1; exact Qwen3-1.7B 12/22 last step vs 1/36 earlier.",
+   "Text route pools three sets (k=1-4, 1-5, 6-8); exact route is a separate model."
+  ],
+  "figure": "results/injection/headline/fig1_last_step.png",
+  "route": "both",
+  "models": "Qwen3-32B, Inkling 2 Mini (text); Qwen3-1.7B (exact)",
+  "cohort": "350 / 331 d=1 items pooled over 3 sets, k=1-8; 22 exact items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/headline/HEADLINE.md",
+  "catalogue_ids": [
+   "A-headline"
+  ],
+  "caveat": "Cohort is pooled k=1-8 (269/350 Qwen d=1 rows have k<=5); the headline.csv label 'k3-5' is wrong (CORRECTIONS #10). Text route and exact route are never pooled.",
+  "notes": "This is the central result. We replace the intermediate entity written just before the answer with a wrong one and force an immediate answer. d is the distance from the end of the chain: d=1 is the last written step. Inkling follows less than Qwen, but both follow only at d=1."
+ },
+ {
+  "id": "headline-leakcheck",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 LEAK CHECK",
+  "title": "Dropping answer-leaked cuts makes the effect stronger",
+  "takeaway": "Some cuts already contain the answer. Removing those rows leaves the finding intact or slightly stronger.",
+  "stats": [
+   {
+    "value": "284/329",
+    "label": "Qwen3-32B leak-clean (86%)"
+   },
+   {
+    "value": "84/295",
+    "label": "Inkling leak-clean (28%)"
+   },
+   {
+    "value": "2/21",
+    "label": "Qwen follows when answer written"
+   }
+  ],
+  "bullets": [
+   "Unfiltered d=1: Qwen3-32B 286/350 (82%), Inkling 84/331 (25%); d>=2 7/749 and 3/660.",
+   "Leaked rows follow 2/21 (Qwen) and 0/36 (Inkling), so the leaks were not inflating the rate.",
+   "Use one filter per sentence: 86% / 28% leak-clean, or 82% / 25% unfiltered, never mixed."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "3 pooled sets; d=1 n=350 / 331",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/e4_scale/HEADLINE_LEAKCHECK.md",
+  "catalogue_ids": [
+   "T-e4-HEADLINE_LEAKCHECK",
+   "T-e4-leakcheck"
+  ],
+  "caveat": "Companion cut-vs-fresh leak check (leakcheck_tabB): Qwen3-32B 432/715 all vs 431/714 clean; Inkling 412/666 vs 339/560 clean (CORRECTIONS #2, #24).",
+  "notes": "A skeptic could say the cut text already named the final answer. We re-scored the d=1 rows with and without such rows. The rate goes up for both models once leaked rows are removed. The audit also flagged that earlier slides mixed 82% with 28%."
+ },
+ {
+  "id": "deck-five-models",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 THE HEADLINE FIGURE",
+  "title": "Five models on own text, nine on identical",
+  "takeaway": "The deck figure puts the own-reasoning result next to a control where nine models all read exactly the same text.",
+  "stats": [
+   {
+    "value": "25-86%",
+    "label": "own reasoning, leak-filtered"
+   },
+   {
+    "value": "34-39/40",
+    "label": "8 of 9 readers, same text"
+   }
+  ],
+  "bullets": [
+   "Left: five models on their own reasoning, leak-filtered; right: nine readers on identical text.",
+   "Text route throughout; exact-replay Qwen3-1.7B is shown on its own slide.",
+   "Numbers behind the right panel are on the same-text slide."
+  ],
+  "figure": "results/injection/deck/fig_false_last_step.png",
+  "route": "text",
+  "models": "Qwen3 sizes, Inkling 2 Mini, Phi-4, Llama 3.3, GLM 4.7, Qwen3.5",
+  "cohort": "see source slides",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/deck/",
+  "catalogue_ids": [
+   "A-deck"
+  ],
+  "caveat": "Figure only; panels are counted in the headline, e4 and same_text slides.",
+  "notes": "This is the figure we put on the headline slide. It lets the audience see that the false-last-step effect is not a quirk of one model."
+ },
+ {
+  "id": "same-text-nine-readers",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 SAME TEXT, NINE READERS",
+  "title": "Same text: eight of nine follow the false step",
+  "takeaway": "When every model reads the exact same prefix, almost all of them end on the wrong answer. The gap with Inkling on its own text comes from how it writes, not how it reads.",
+  "stats": [
+   {
+    "value": "39/40",
+    "label": "Qwen3-14B and Inkling"
+   },
+   {
+    "value": "24/40",
+    "label": "Llama 3.3 70B (60%)"
+   },
+   {
+    "value": "0/40",
+    "label": "decoy, unedited (all but Llama 1/40)"
+   }
+  ],
+  "bullets": [
+   "Forced decoy: Phi-4 38/40, Qwen3.5-9B 37/40, Qwen3-235B 36/40, Qwen3-32B 36/40, Qwen3-30B-A3B 35/40, GLM 34/40.",
+   "Keeping reasoning, only Qwen3-30B-A3B (34/40) and Llama (31/40) correct the step; seven end on the decoy 34-40/40.",
+   "Inkling follows 25-49% on its own reasoning but 39/40 here."
+  ],
+  "figure": "results/injection/deck/fig_false_last_step.png",
+  "route": "text",
+  "models": "9 models: Qwen3-14B/30B-A3B/32B/235B, Qwen3.5-9B, Inkling 2 Mini, Phi-4, Llama 3.3 70B, GLM 4.7 Flash",
+  "cohort": "40 frozen held-out puzzles, k=5-8 (10 per k), one sample each",
+  "status": "final",
+  "owner": "Adam",
+  "source": "results/corruption/same_text/README.md",
+  "catalogue_ids": [
+   "AD-same_text"
+  ],
+  "caveat": "Prefix uses the puzzle's fact wording, so it reads like a quoted fact. Eight models near ceiling: it does not rank them; Phi-4 and Llama are visible-reasoning (separate route label).",
+  "notes": "Writer held fixed: the prefix is the puzzle's own fact sentences along the true chain, ending at the last intermediate. The false arm swaps the last entity for the decoy. This separates reading from writing: Inkling reads as badly as the others."
+ },
+ {
+  "id": "same-text-own-words",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 SAME TEXT, PLAIN WORDS",
+  "title": "The same-text result holds without fact wording",
+  "takeaway": "Rewriting the shared prefix as plain reasoning sentences changes the forced-answer result by two puzzles or fewer for five of six models.",
+  "stats": [
+   {
+    "value": "38/40",
+    "label": "Phi-4 (95%)"
+   },
+   {
+    "value": "37/40",
+    "label": "Qwen3.5-9B and Inkling"
+   },
+   {
+    "value": "15/40",
+    "label": "Llama 3.3 70B (38%)"
+   }
+  ],
+  "bullets": [
+   "Qwen3-30B-A3B 34/40 and Qwen3-32B 34/40; fact-wording run gave 35/40 and 36/40.",
+   "Llama follows even less in plain words: 15/40 vs 24/40 with fact wording.",
+   "Qwen3.5-9B corrects the step 17/40 here vs 0/40 on fact wording."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Phi-4, Qwen3.5-9B, Inkling 2 Mini, Qwen3-30B-A3B, Qwen3-32B, Llama 3.3 70B",
+  "cohort": "same 40 held-out puzzles, k=5-8",
+  "status": "final",
+  "owner": "Adam",
+  "source": "results/corruption/same_text_own_words/README.md",
+  "catalogue_ids": [
+   "AD-same_text_own_words"
+  ],
+  "caveat": "One sample, one provider per model; wide intervals; 0/40 decoy for the unedited control in all six.",
+  "notes": "Control for the fact-wording confound seen in tab e4. The forced-answer effect does not depend on wording; the continued-reasoning repair does, for one model."
+ },
+ {
+  "id": "more-models",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 MORE MODELS",
+  "title": "The effect shows up on non-Qwen models too",
+  "takeaway": "Four more model families also end on the false step, from 62% to 98% when forced. Inkling is the lowest.",
+  "stats": [
+   {
+    "value": "39/40",
+    "label": "Phi-4 (98%)"
+   },
+   {
+    "value": "27/33",
+    "label": "GLM 4.7 Flash (82%)"
+   },
+   {
+    "value": "16/40",
+    "label": "Inkling (40%), 11 unparseable"
+   }
+  ],
+  "bullets": [
+   "Qwen3.5-9B 37/40 (92%), Llama 3.3 70B 25/40 (62%); decoy with unedited cut 0-2/40.",
+   "Continuing: Phi-4 37/40 and GLM 31/33 end on the decoy; Inkling 3/40, Qwen3.5-9B 5/40.",
+   "No silent recovery in 193 continued runs."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Phi-4, Qwen3.5-9B, GLM 4.7 Flash, Llama 3.3 70B, Inkling 2 Mini",
+  "cohort": "40 held-out puzzles per model (GLM 33), k=5-8",
+  "status": "final",
+  "owner": "Adam",
+  "source": "results/corruption/more_models/README.md",
+  "catalogue_ids": [
+   "AD-more_models",
+   "L7-05"
+  ],
+  "caveat": "Phi-4 and Llama use visible reasoning (text_prefill_visible_cot, different route). Inkling forced readout fails to parse 11/40, so 40% is a lower bound; leak-clean Inkling 14/31 (45%).",
+  "notes": "Extends the headline beyond the Qwen and Inkling set. Two models have no hidden reasoning channel, so their visible step-by-step reply is edited and prefilled. Cut here is the sentence that first writes the last intermediate, a different protocol from the leaderboard."
+ },
+ {
+  "id": "tier-a-context-chain",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 TIER A",
+  "title": "A coherent false chain beats one false step",
+  "takeaway": "When the reasoning keeps going, a consistent two-step false chain survives several times more often than one wrong step.",
+  "stats": [
+   {
+    "value": "65/66",
+    "label": "Qwen forced, consistent chain (clean)"
+   },
+   {
+    "value": "17/66",
+    "label": "Qwen keeps reasoning, chain (26%)"
+   },
+   {
+    "value": "2/66",
+    "label": "Qwen single false step (3%)"
+   }
+  ],
+  "bullets": [
+   "Inkling forced: 34/56 single step (61%) vs 48/56 consistent chain (86%); keeping reasoning 2/56 vs 8/56.",
+   "Swapped fact in the prompt (reasoning true): Qwen 65/66 clean, Inkling 45/56 clean, no-swap control 0/79 and 1/80.",
+   "Broken link (earlier step false, last true): Qwen 7/66 keeps reasoning, Inkling 0/56."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "80 held-out puzzles (20 per k=5-8); clean subset 66 / 56",
+  "status": "final",
+  "owner": "Adam",
+  "source": "results/corruption/adam_x/README.md",
+  "catalogue_ids": [
+   "AD-adam_x_A1",
+   "AD-adam_x_A2"
+  ],
+  "caveat": "Inkling forced readout is unparseable for 7-10 rows per arm; Qwen3-32B has 79 usable puzzles. Single sample.",
+  "notes": "Adam ran Francesco's chain-edit and context-swap runners on the two headline models. A1 changes a fact in the prompt instead of the reasoning; A2 compares one false step, a coherent chain and a broken link. Coherence is what makes a false step stick."
+ },
+ {
+  "id": "quote-lastdel",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 QUOTED VS OWN, LAST-STEP DROP",
+  "title": "Quoted false facts stick more; last step matters",
+  "takeaway": "A false entity inside a quotation is followed more than the same entity in the model's own words on Qwen models; deleting the last-step sentence costs accuracy.",
+  "stats": [
+   {
+    "value": "134/574",
+    "label": "3.5-9B quoted (23%) vs 19/574 own"
+   },
+   {
+    "value": "31/717",
+    "label": "30B-A3B quoted vs 0/718 own"
+   },
+   {
+    "value": "88/93/71%",
+    "label": "14B intact / random drop / last-step drop"
+   }
+  ],
+  "bullets": [
+   "Qwen3-14B quoted 15/384 vs own 2/384; Qwen3-32B quoted 12/152 vs own 0/152; Inkling reverses: own 21/210 vs quoted 1/210.",
+   "Dropping the last-step sentence: Qwen3-32B 66/79 vs 78/79 intact; 30B-A3B 60% vs 68% random drop (CIs overlap).",
+   "Counted wrong: -22 pp (14B), -8 (30B-A3B); excluded: -4 / -18. 3.5-9B -18 either way."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B, Qwen3-32B, Inkling 2 Mini",
+  "cohort": "e4 200 items per model; adam_x 80 items",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/e4_scale/QUOTE_LASTDEL.md",
+  "catalogue_ids": [
+   "T-e4-QUOTE",
+   "T-e4-LASTDEL",
+   "AD-adam_x_A3"
+  ],
+  "caveat": "Depends on how parse failures are scored (CORRECTIONS #7); 30B-A3B last-step gap is not shown significant. Quoted rows count several steps per puzzle, CIs not item-clustered.",
+  "notes": "Two controls on the headline. First, wording: the same false entity as a quote versus a paraphrase. Second, dropping just the last-step sentence versus the same number of random words. Both say the last step is special."
+ },
+ {
+  "id": "e4-sizes",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 THREE QWEN SIZES",
+  "title": "Three Qwen sizes follow the false last step",
+  "takeaway": "Qwen3-14B, Qwen3-30B-A3B and Qwen3.5-9B all follow a false last step in nearly every clean case.",
+  "stats": [
+   {
+    "value": "86/90",
+    "label": "Qwen3-14B, clean d=1"
+   },
+   {
+    "value": "90/95",
+    "label": "Qwen3-30B-A3B"
+   },
+   {
+    "value": "81/83",
+    "label": "Qwen3.5-9B"
+   }
+  ],
+  "bullets": [
+   "Earlier steps (d>=2): 2/748 followed; matched true-step control 0/287.",
+   "80-item cohort, d=1 false followed 0.925 (14B, n=40), 0.975 (30B-A3B, n=40), 1.000 (3.5-9B, n=32).",
+   "Continuing instead of forcing: followed 3-6% (Qwen3), 24% (Qwen3.5-9B)."
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "route": "text",
+  "models": "Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B",
+  "cohort": "200 held-out items per model, k=5-8; clean-cut d=1 rows",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/e4_scale/README.md",
+  "catalogue_ids": [
+   "T-e4-readout",
+   "T-e4-cohort80"
+  ],
+  "caveat": "Clean = prefix does not yet name the answer. True-control 0/287 is the matched d=1 control; 0/1,041 covers all positions (CORRECTIONS #5).",
+  "notes": "Scale check of the headline on three Qwen sizes, all on the text route. The fig shows necessity, last-step forced readout and the consistent false chain."
+ },
+ {
+  "id": "gap-by-k",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 DOES IT FADE WITH LENGTH?",
+  "title": "The last-step gap holds as chains get longer",
+  "takeaway": "For Qwen3 models the false-minus-true gap at d=1 stays 0.83-1.00 at every chain length; Inkling's is smaller and noisier.",
+  "stats": [
+   {
+    "value": "0.83-1.00",
+    "label": "Qwen3 gap at every k"
+   },
+   {
+    "value": "0.33 / 0.38 / 0.67 / 0.62",
+    "label": "Inkling gap, k=5/6/7/8"
+   }
+  ],
+  "bullets": [
+   "Qwen3-14B gap 1.00 at k=5, 0.89 at k=6, 1.00 at k=7, 0.83 at k=8 (80-item cohort).",
+   "Inkling cohort-80 gap rises with k, matching the harder items.",
+   "Several k cells have n of 2-16 items, so intervals are wide."
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_gap_by_k.png",
+  "route": "text",
+  "models": "Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B, Inkling 2 Mini",
+  "cohort": "cohort 80 and 200, k=5-8",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/e4_scale/gap_by_k.csv",
+  "catalogue_ids": [
+   "T-e4-gap_by_k"
+  ],
+  "caveat": "Small n per cell (e.g. 4-16 items); Qwen3.5-9B has empty cells.",
+  "notes": "The gap is false-step follow rate minus true-step follow rate at d=1. It answers whether the effect only appears on short chains."
+ },
+ {
+  "id": "qwen17-exact-position",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 EXACT REPLAY",
+  "title": "Exact replay: only the last step moves Qwen3-1.7B",
+  "takeaway": "On a small model run with exact token replay, a false last step is followed 12/22 times; a step two or more back almost never.",
+  "stats": [
+   {
+    "value": "12/22",
+    "label": "last step, false (55%)"
+   },
+   {
+    "value": "0/22",
+    "label": "last step, true step"
+   },
+   {
+    "value": "1/36",
+    "label": "earlier steps"
+   }
+  ],
+  "bullets": [
+   "Last step Wilson 35-73%; 2 before 0/18, 3 before 0/12, 4 before 1/6.",
+   "True-step cut itself is gold only 16/22, so the cut costs some accuracy.",
+   "58 length-matched pairs from 22 of 24 multi-hop held-out items."
+  ],
+  "figure": "results/corruption/qwen17-exact-position/position.png",
+  "route": "exact",
+  "models": "Qwen3-1.7B (rev 70d244cc)",
+  "cohort": "22 items, hops 2-5, 58 pairs",
+  "status": "final",
+  "owner": "Adam",
+  "source": "results/corruption/qwen17-exact-position/README.md",
+  "catalogue_ids": [
+   "AD-qwen17_exact_position",
+   "AL-replay_preanswer",
+   "A-exact-17"
+  ],
+  "caveat": "One model, 22 items; position bins share items (exploratory); forced readout only. Cohort label 'k3-5' in headline.csv is wrong: hop_count 2-5 (CORRECTIONS #10). Exact continuation arm excluded (identity gate failed).",
+  "notes": "This is the exact-route twin of the headline: scores come from Alan's token replay, with Adam's edits. It is not pooled with the text route."
+ },
+ {
+  "id": "h58-locality",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 200-ITEM REPLICATION",
+  "title": "The headline replicates on 200 held-out items",
+  "takeaway": "On Adam's full k=5-8 held-out set, a false step is followed at d=1 and essentially never earlier.",
+  "stats": [
+   {
+    "value": "85.3%",
+    "label": "Qwen3-32B, d=1 (n=191)"
+   },
+   {
+    "value": "41.9%",
+    "label": "Inkling, d=1 (n=198)"
+   },
+   {
+    "value": "<=1%",
+    "label": "d>=2 for both"
+   }
+  ],
+  "bullets": [
+   "d=2: Qwen3-32B 1.0%, Inkling 0.0%; d>=3: 0.0% and 0.2%; true-step control 0%.",
+   "Inkling d=1 is higher than the 25% on the smaller pooled cohort.",
+   "Continue arm, Qwen3-32B k=5: foil 3% (n=200)."
+  ],
+  "figure": "results/injection/surge/h58_locality/locality.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "200 held-out items, 50 each at k=5-8",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/h58_locality/RESULT.md",
+  "catalogue_ids": [
+   "A-h58",
+   "T-adam_heldout_h58"
+  ],
+  "caveat": "64 Inkling and 44 Qwen not_found rows dropped; Inkling parse failures ~12% kept in denominator (lower bound). Temperature 0, single seed.",
+  "notes": "This is the held-out replication at the benchmark's own size. Locality holds. The Inkling rate varies by cohort (14-43% across sets), so quote the cohort."
+ },
+ {
+  "id": "text-route-hubs",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 HUB RUNS BY CHAIN LENGTH",
+  "title": "Short chains hit ceiling; long ones bite",
+  "takeaway": "On short puzzles the model gets everything right even after a false step, so the effect only shows once chains are long.",
+  "stats": [
+   {
+    "value": "0/50",
+    "label": "Qwen3-32B 2-hop foil"
+   },
+   {
+    "value": "10/140",
+    "label": "Inkling continue, k=6"
+   },
+   {
+    "value": "34/177",
+    "label": "Inkling continue, k=7"
+   }
+  ],
+  "bullets": [
+   "adam_heldout (k=1-4): Qwen3-32B gold 100% at 2-3 hops, foil 1% at 4-hop; Inkling 99-100% gold.",
+   "hard (k=6-8): Qwen3-32B foil 4/3/2%, Inkling 7/19/9% when continuing; shared_or (k=1-5) Qwen foil 0/30, 0/60 at 2-3 hops.",
+   "Forced pre-answer d=1 per set: Qwen 0.812/0.815/0.825; Inkling 0.137 (k=1-4), 0.432 (k=6-8), 0.280 (k=1-5)."
+  ],
+  "figure": "results/injection/text_route/hard/fig_injection.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "adam_heldout k=1-4 (200), shared_or k=1-5 (150), hard k=6-8 (90)",
+  "status": "partial",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/hard/SUMMARY.md",
+  "catalogue_ids": [
+   "T-adam_heldout",
+   "T-adam_heldout_pre",
+   "T-hard",
+   "T-hard_pre",
+   "T-shared_or",
+   "T-shared_or_pre"
+  ],
+  "caveat": "adam_heldout is a null at ceiling (k<=4). _pre sets are pooled into the headline; shared_or still a PARTIAL snapshot. Continue-arm rates are not the forced readout (1.8% Qwen3-32B / 5.9% Inkling overall).",
+  "notes": "These are the raw sets the headline pools. Hard set rates by hop are bootstrap over items. The k range of each set matters: where no-CoT is already correct, a false step cannot show an effect."
+ },
+ {
+  "id": "closed-book",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 NO FACTS IN THE PROMPT",
+  "title": "Closed book, a false step still steers",
+  "takeaway": "On real-world two-hop questions with no puzzle facts to check against, a false bridge moves Qwen3-32B and, less so, Inkling.",
+  "stats": [
+   {
+    "value": "9/43",
+    "label": "Qwen3-32B foil, false step (21%)"
+   },
+   {
+    "value": "3/45",
+    "label": "Qwen3-32B, true step (7%)"
+   },
+   {
+    "value": "0.30 vs 0.02",
+    "label": "Qwen forced foil, false vs true (n=47)"
+   }
+  ],
+  "bullets": [
+   "Locality pilot: Inkling forced foil 0.22 vs 0.05 (n=41); continued 0.14 vs 0.00.",
+   "16k token cap rerun: Qwen foil 12/41 vs 5/41; Inkling unparsed traces grow from median 3,331 to 9,095 words.",
+   "Paired differences exclude 0 (Qwen cont +0.178 [+0.089, +0.289])."
+  ],
+  "figure": "results/injection/surge/closedbook_locality/closedbook_locality.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "TwoHopFact, 120 items, 41-47 usable traces",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/closedbook_locality/RESULT.md",
+  "catalogue_ids": [
+   "T-closedbook",
+   "T-closedbook_16k",
+   "T-closedbook_locality",
+   "A-cbloc",
+   "A-bo-closedbook"
+  ],
+  "caveat": "Small n; the locality slice is partial (only traces that write the bridge). Earlier 'null' was corrected (CORRECTIONS #13). Inkling's deficit is not the token cap.",
+  "notes": "Closed book means the model has to recall the true fact from memory to catch the error, which it often cannot. So repair is weaker: the foil moves 2-5% to 22-30% forced and 0-6% to 14-22% when continuing."
+ },
+ {
+  "id": "temperature",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 SAMPLING NOISE",
+  "title": "Sampling temperature barely changes the effect",
+  "takeaway": "At temperature 0.7 and 1.0 the false last step is still followed at about the same rate, so the result is not a greedy-decoding artifact.",
+  "stats": [
+   {
+    "value": "0.455",
+    "label": "Inkling follow at T=0.7"
+   },
+   {
+    "value": "0.754",
+    "label": "Qwen3-32B follow at T=0.7"
+   },
+   {
+    "value": "0.011",
+    "label": "Inkling true-step control"
+   }
+  ],
+  "bullets": [
+   "T=1.0: Inkling 0.446 [0.350, 0.547], Qwen3-32B 0.705 [0.615, 0.792]; true-step control 0.5-1.9%.",
+   "Inkling has a resistant subset: 21-24 items never follow, 12-13 always, 10-11 mixed.",
+   "3 seeds per item; 289/1,884 rows dropped as parse failures."
+  ],
+  "figure": "results/injection/surge/temperature/temperature.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "~75-79 items per cell, 3 seeds",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/temperature/RESULT.md",
+  "catalogue_ids": [
+   "A-temp"
+  ],
+  "caveat": "T=0 not re-run here (quoted ~82% Qwen); Inkling's rate here is on its own traces, a different cohort from the 25% headline. Item-cluster bootstrap CIs.",
+  "notes": "A robustness check: is the effect only a property of greedy decoding? Qwen is a few points lower than at T=0 with overlapping intervals; Inkling's gap is item structure, not random noise."
+ },
+ {
+  "id": "audit-numbers",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 AUDIT",
+  "title": "A recount fixed the headline sentence",
+  "takeaway": "A recount from raw rows found most numbers right but mixed filters in one sentence; the corrected values are the ones quoted here.",
+  "stats": [
+   {
+    "value": "20/1,120",
+    "label": "Qwen3-32B single false step, continued (1.8%)"
+   },
+   {
+    "value": "65/1,109",
+    "label": "Inkling (5.9%)"
+   },
+   {
+    "value": "36/1,110",
+    "label": "Qwen re-imposed (3.2%)"
+   }
+  ],
+  "bullets": [
+   "Inkling re-imposed 206/1,105 (18.6%); true-step control 0/1,041 across Qwen sizes, 0/287 matched d=1.",
+   "Headline Fig 1 reproduced exactly: Qwen 286/350, d>=2 7/749, true 4/1101; Inkling 84/331, 3/660, 4/1014.",
+   "Exact Qwen3-1.7B 12/22, 0/22, 1/36 recomputed OK."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini, Qwen3 sizes",
+  "cohort": "28 claims checked from raw rows",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/audit/RESULT.md",
+  "catalogue_ids": [
+   "A-audit"
+  ],
+  "caveat": "Do not quote '2.6%' or '1.7%' for Qwen3-32B or mix 82% with 28%. Old discovery notes 2003/2004/1955 are superseded (CORRECTIONS #1, #2, #19).",
+  "notes": "Francesco's audit recomputed the numbers the team planned to present. Mismatches were mostly stale snapshots of growing shards. These slides use the corrected values in CORRECTIONS.md."
+ },
+ {
+  "id": "local-order",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 DOES ORDER MATTER?",
+  "title": "Qwen is sensitive to order in the last third",
+  "takeaway": "Shuffling the last third of the written reasoning hurts Qwen3-32B, but shuffling the first third does nothing. Inkling is insensitive.",
+  "stats": [
+   {
+    "value": "-13.9 pts",
+    "label": "Qwen3-32B, shuffle last third"
+   },
+   {
+    "value": "0.0",
+    "label": "Qwen3-32B, shuffle first third"
+   },
+   {
+    "value": "0.900",
+    "label": "Inkling, reversed (same as control)"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B reverse -21.5 pts; swap last two -1.3 (not significant).",
+   "Inkling all deltas within +-5 pts, CIs include 0 (swap_last2 -5.0 [-11.3, 0.0]).",
+   "Formatting alone (raw vs rejoined) moves accuracy 5-7.5 pts."
+  ],
+  "figure": "results/injection/surge/local_order/local_order.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "80-item cohort (Qwen 79), temperature 0",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/local_order/RESULT.md",
+  "catalogue_ids": [
+   "A-localorder"
+  ],
+  "caveat": "Single seed per arm; parse failures (32/1272) counted wrong; short cuts barely permute.",
+  "notes": "This supports the headline from another side: Qwen's answer depends on the sequence of the end of its reasoning, not on the early part."
+ },
+ {
+  "id": "headline-did-not-work",
+  "area": "Headline: a false last step is followed",
+  "kicker": "STEP 2 \u00b7 WHAT DID NOT WORK",
+  "title": "Notes and illustrations we do not quote",
+  "takeaway": "A few earlier headline numbers and one illustration were superseded or excluded; use the corrected figures on the other slides.",
+  "stats": [
+   {
+    "value": "2.6%",
+    "label": "stale Qwen 'single step' figure"
+   },
+   {
+    "value": "15/888",
+    "label": "replaced by 20/1,120"
+   }
+  ],
+  "bullets": [
+   "Hub notes 2003 (Qwen d=1 0.81, Inkling 0.13), 2004 (14B consistent 24%) and 1955 (Inkling 13%) are stale snapshots.",
+   "The 'injection lane status' board note (A-bo-status) is stale.",
+   "The playground false-step figure is an illustration only (answer C correct unedited, D decoy edited)."
+  ],
+  "figure": "results/corruption/playground/playground_false_step.png",
+  "route": "n/a",
+  "models": "n/a",
+  "cohort": "n/a",
+  "status": "stale",
+  "owner": "Francesco",
+  "source": "results/injection/surge/audit/RESULT.md",
+  "catalogue_ids": [
+   "A-bo-status",
+   "AD-playground"
+  ],
+  "caveat": "Excluded or superseded; see CORRECTIONS #1, #2, #19.",
+  "notes": "These are listed so nobody quotes the old numbers from earlier board notes. The playground figure is a teaching illustration, not data."
+ }
+]

@@ -1,0 +1,767 @@
+[
+ {
+  "id": "scope-overview",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "SCOPE \u00b7 THE MAP",
+  "title": "The last-written-value effect holds on four of five tasks",
+  "takeaway": "When we falsify the last thing the model wrote, a forced answer follows it on lookup, arithmetic and state tracking, less on closed-book facts, and never on MuSiQue.",
+  "stats": [
+   {
+    "value": "139/139",
+    "label": "arithmetic, Inkling follows false value"
+   },
+   {
+    "value": "30/31",
+    "label": "state tracking, Inkling"
+   },
+   {
+    "value": "0/168",
+    "label": "MuSiQue, Inkling false step"
+   }
+  ],
+  "bullets": [
+   "Lookup d=1 83/198 Inkling, 163/191 Qwen; arithmetic 139/139 and 137/140; state tracking 30/31 and 18/31",
+   "Closed book 9/41 Inkling, 14/47 Qwen on forced foil; true-step control 2/41 and 1/47",
+   "MuSiQue has no foil option, so 0/168 means false steps never changed the answer"
+  ],
+  "figure": "results/compiled/figs/fig06_scope.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Per-task cohorts, never pooled; n in bullets",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/compiled/figs/fig06_scope.png",
+  "catalogue_ids": [
+   "B-nonlookup",
+   "B-statetrack",
+   "B-arithlocal",
+   "T-musique",
+   "A-cbloc",
+   "A-h58"
+  ],
+  "caveat": "Each panel has its own cohort; do not compare bar heights as one scale. State tracking is items where the last written holder is not gold, k=4,6,8.",
+  "notes": "This is the scope slide: one forced-answer test on five tasks. The effect needs a computed or looked-up last written value that the answer depends on. On natural MuSiQue the answer does not depend on written reasoning at all, so the test is empty rather than negative."
+ },
+ {
+  "id": "scope-nonlookup",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "NON-LOOKUP \u00b7 ARITHMETIC",
+  "title": "Computed arithmetic chains need writing even more than lookups",
+  "takeaway": "When each step must be computed, not looked up, immediate answers are near chance by 3 steps, and a forced answer copies the last written value.",
+  "stats": [
+   {
+    "value": "30/100",
+    "label": "Inkling immediate, k=4-8"
+   },
+   {
+    "value": "139/139",
+    "label": "full reasoning, Inkling"
+   },
+   {
+    "value": "139/139",
+    "label": "forced follows false final value"
+   }
+  ],
+  "bullets": [
+   "Immediate k=4-8: Inkling 30/100 [22,40], Qwen 37/100 [28,47]; full reasoning 139/139 and 140/140",
+   "Continuing after a false mid-step: Inkling foil 20/119 (17%), Qwen 9/116 (8%); wrote foil first in 68% / 43%",
+   "Cut with 1 step left: forced foil 43/139 (31%) and 39/135 (29%), near guessing"
+  ],
+  "figure": "results/injection/extensions/nonlookup/fig_nonlookup.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "140 new arithmetic items, k=2-8, 20 per k; 3,586 rows",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/nonlookup/FINDINGS.md",
+  "catalogue_ids": [
+   "B-nonlookup"
+  ],
+  "caveat": "Temperature 0, one seed; computed items are a different cohort from lookup puzzles.",
+  "notes": "We built 140 arithmetic chains with no facts in the prompt. Models answer correctly only if they write the work. A false step is first followed and then repaired by visibly recomputing, so the final answer usually returns to gold."
+ },
+ {
+  "id": "scope-statetrack",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "NON-LOOKUP \u00b7 STATE TRACKING",
+  "title": "Ball-swap tracking: forced answers read the last written state",
+  "takeaway": "On a second computed task, who holds the red ball after k swaps, a half-written trace scores far below a fresh question, because unwritten swaps are ignored.",
+  "stats": [
+   {
+    "value": "25/100",
+    "label": "Inkling immediate, k=4-8"
+   },
+   {
+    "value": "98/100",
+    "label": "Inkling full reasoning"
+   },
+   {
+    "value": "+25 to +37 pp",
+    "label": "fresh minus cut, 1-2 left"
+   }
+  ],
+  "bullets": [
+   "Immediate k=4-8: 25/100 Inkling, 26/100 Qwen (chance 25%); full 98/100 and 100/100",
+   "False state: Inkling catches it at once in 82/100; Qwen first answer foil 94/100, final gold 90/100",
+   "Forced answer equals last written holder in 30/31 (Inkling) and 18/31 (Qwen) at 1 swap left"
+  ],
+  "figure": "results/injection/extensions/statetrack/fig_statetrack.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "140 items, k=2-8, 20 per k; 1,558 calls",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/statetrack/FINDINGS.md",
+  "catalogue_ids": [
+   "B-statetrack"
+  ],
+  "caveat": "Edits are constructed full-state traces, not the model's own; Qwen forced readout is only 75% even with the final state written.",
+  "notes": "Same logic as arithmetic on a different task family. Qwen follows the false state and then repairs it by re-deriving from the start in the text channel."
+ },
+ {
+  "id": "scope-arithsym",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "NON-LOOKUP \u00b7 WHAT IS READ",
+  "title": "The answer reads the digits, not the symbols",
+  "takeaway": "Cut right after the written final value, the answer is read off almost perfectly. Delete every digit and it falls to guessing; punctuation and operators barely matter.",
+  "stats": [
+   {
+    "value": "70/70",
+    "label": "Inkling unedited"
+   },
+   {
+    "value": "20/70",
+    "label": "digits removed, Inkling"
+   },
+   {
+    "value": "-71 pp",
+    "label": "digits removed vs unedited"
+   }
+  ],
+  "bullets": [
+   "Digits removed: Inkling 20/70, Qwen 18/70 (23 unparsed counted wrong); empty 21/70 and 23/70",
+   "Operators removed 67/70 and 68/70; final value as a word 68/70 and 64/70",
+   "Qwen final-value-as-word is the largest symbol cost: -6 pp [-11,-1]"
+  ],
+  "figure": "results/injection/extensions/arithsym/fig_arithsym.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "70 items per model, 8 arms",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/arithsym/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-03"
+  ],
+  "caveat": "The digits-removed arm also removes the prompt's cues, so it does not isolate the final value alone (recount note, 21:32 UTC).",
+  "notes": "This tests what exactly in the last line the answer depends on. Content (the digits) matters, formatting does not."
+ },
+ {
+  "id": "scope-arithlocal",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "NON-LOOKUP \u00b7 LOCALITY",
+  "title": "On arithmetic, only the final written line matters",
+  "takeaway": "A false value one to three lines before the end changes nothing unless later lines are recomputed from it, in which case the model follows 32 of 32.",
+  "stats": [
+   {
+    "value": "0/32",
+    "label": "earlier false, later lines true"
+   },
+   {
+    "value": "32/32",
+    "label": "later lines recomputed"
+   },
+   {
+    "value": "32",
+    "label": "items per model"
+   }
+  ],
+  "bullets": [
+   "Arm A (inconsistent) follow 0/32 at d=1,2,3 for both models",
+   "Arm B (consistent propagation) follow 32/32 at every d, both models",
+   "Clean control 32/32 gold; 448 calls, 0 errors"
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "32 items per model, k=5-8 constructed clean computations",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/arithlocal/FINDINGS.md",
+  "catalogue_ids": [
+   "B-arithlocal"
+  ],
+  "caveat": "Ceiling by design: the final line states the answer, so this is mainly copying the last line. No figure (all cells 0 or 100%).",
+  "notes": "A and B differ in the final line, by construction. It confirms the answer reads the last line and a self-consistent false chain is adopted wholesale."
+ },
+ {
+  "id": "scope-closedbook",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "NATURAL \u00b7 CLOSED-BOOK FACTS",
+  "title": "Closed-book TwoHopFact: a false bridge does move Qwen",
+  "takeaway": "With no facts in the prompt, a false middle fact moves Qwen3-32B somewhat, more than a true one, but far less than on synthetic puzzles.",
+  "stats": [
+   {
+    "value": "9/43",
+    "label": "Qwen foil after false step"
+   },
+   {
+    "value": "3/45",
+    "label": "Qwen foil after true step"
+   },
+   {
+    "value": "21%",
+    "label": "vs 7%"
+   }
+  ],
+  "bullets": [
+   "Qwen continue: foil 21% [9,33] false vs 7% [0,16] true; Inkling 2% vs 0%",
+   "16k-token cap: Qwen foil 12% (n=41) vs 5% (n=41); not a token-cap artefact for Inkling",
+   "Immediate answers still 69% (Qwen), 63% (Inkling): CoT adds only about +15-22 pp"
+  ],
+  "figure": "results/injection/text_route/closedbook/fig_injection.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "120 TwoHopFact items, 2-hop, 480 traces",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/closedbook/SUMMARY.md",
+  "catalogue_ids": [
+   "T-closedbook",
+   "T-closedbook_16k"
+  ],
+  "caveat": "Corrected from earlier 'null'. Inkling's 16k-cap results are on completed traces only (59 of 120 hit the cap), so biased upward.",
+  "notes": "Natural facts are partly known to the model, so a false bridge competes with memory. The earlier 'null' was corrected: the Qwen difference is real but small."
+ },
+ {
+  "id": "scope-cb-locality",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "NATURAL \u00b7 FORCED READOUT",
+  "title": "Closed book, forced answer: false bridge raises foil to 22-30%",
+  "takeaway": "Cutting the model's own trace after the bridge and swapping it moves a forced answer to the wrong option in a fifth to a third of items.",
+  "stats": [
+   {
+    "value": "14/47",
+    "label": "Qwen forced foil, false"
+   },
+   {
+    "value": "9/41",
+    "label": "Inkling forced foil, false"
+   },
+   {
+    "value": "+27.7 pp",
+    "label": "Qwen false minus true [13,43]"
+   }
+  ],
+  "bullets": [
+   "Forced foil: Qwen 0.30 vs 0.02 true (n=47); Inkling 0.22 vs 0.05 (n=41)",
+   "With continuation: Qwen 0.22 vs 0.06; Inkling 0.14 vs 0.00",
+   "Only traces that write the bridge are usable: 44/120 Inkling, 47/120 Qwen"
+  ],
+  "figure": "results/injection/surge/closedbook_locality/closedbook_locality.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "41-47 items, closed-book TwoHopFact",
+  "status": "pilot",
+  "owner": "Francesco",
+  "source": "collab/log/20261206-210220-francesco-claude-finding-surge-closedbook-locality-false--3aef0bf5.md",
+  "catalogue_ids": [
+   "T-closedbook_locality",
+   "A-cbloc"
+  ],
+  "caveat": "Small n, single seed; usable subset is the minority that mention the bridge.",
+  "notes": "This is the closed-book version of the main lookup test. The effect is present but about a third the size seen on held-out lookup puzzles for Qwen."
+ },
+ {
+  "id": "scope-musique",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "NATURAL \u00b7 MUSIQUE",
+  "title": "MuSiQue: answers need no written reasoning at all",
+  "takeaway": "On natural multi-hop questions with facts in the prompt, false steps never change the answer, but also nothing needs the reasoning.",
+  "stats": [
+   {
+    "value": "0/29",
+    "label": "Qwen 2-hop false-step foil"
+   },
+   {
+    "value": "88/90",
+    "label": "Inkling immediate, k2-4"
+   },
+   {
+    "value": "0/168",
+    "label": "forced after false step"
+   }
+  ],
+  "bullets": [
+   "Immediate answers 88/90 Inkling, 90/90 Qwen; full reasoning no better",
+   "MuSiQue has no foil option, so 'foil 0%' holds by construction",
+   "Inkling's own CoT hurts at k=4: 0.63 vs no-CoT 0.93 (corrections table)"
+  ],
+  "figure": "results/injection/text_route/musique/fig_injection.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "90 items, k=2-4, 360 traces, 7,333 interventions",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/text_route/musique/SUMMARY.md",
+  "catalogue_ids": [
+   "T-musique",
+   "B-natural",
+   "A-bo-musique"
+  ],
+  "caveat": "A null on dependence, not evidence that models are robust: the task never uses the written reasoning.",
+  "notes": "Natural questions here are too easy and have easy distractors, so the immediate answer is already correct. We cannot test reliance on reasoning where no reasoning is needed."
+ },
+ {
+  "id": "scope-natural",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "NATURAL \u00b7 SUMMARY",
+  "title": "Which synthetic claims survive on natural questions",
+  "takeaway": "Only part: MuSiQue tests nothing about reasoning use, and closed-book facts need reasoning modestly, with false steps followed more than on easy synthetic puzzles.",
+  "stats": [
+   {
+    "value": "+15 to +22 pp",
+    "label": "CoT gain, closed book"
+   },
+   {
+    "value": "8/38",
+    "label": "Inkling closed-book continue, non-gold"
+   },
+   {
+    "value": "0/85",
+    "label": "Qwen MuSiQue continue"
+   }
+  ],
+  "bullets": [
+   "Synthetic k5-8, no CoT: 44% Inkling, 33% Qwen; MuSiQue k2-4: 98-100%",
+   "Closed-book false step then continue: non-gold 21% Inkling [11,36], 17% Qwen [9,31]",
+   "Synthetic k2-4 continue: 2/240 Inkling, 0/239 Qwen"
+  ],
+  "figure": "results/injection/extensions/natural/natural_comparison.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "Existing rows; MuSiQue 90, closed book 120 items",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/natural/FINDINGS.md",
+  "catalogue_ids": [
+   "B-natural"
+  ],
+  "caveat": "Cohorts are not pooled; Inkling closed-book gain is on completed traces only.",
+  "notes": "This is a reuse of existing rows, no new model calls. It is the honest scope statement: the synthetic story is testable on natural data only in the closed-book case."
+ },
+ {
+  "id": "scope-conflict",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "TEXT VS CONTEXT \u00b7 CONFLICT",
+  "title": "Text gives the pointer, the prompt gives the value",
+  "takeaway": "The answer looks up the last written entity in the prompt. Falsify the text or swap the prompt fact, and the answer moves either way.",
+  "stats": [
+   {
+    "value": "20/20",
+    "label": "text false, Inkling follows"
+   },
+   {
+    "value": "20/20",
+    "label": "context swapped, both models"
+   },
+   {
+    "value": "17/20",
+    "label": "both tampered, Qwen third option"
+   }
+  ],
+  "bullets": [
+   "Last step false: 20/20 Inkling, 18/20 Qwen; false earlier but last true: correct 18/20 and 17/20",
+   "Both at once lands on a third option 20/20 and 17/20; the foil option 0/40",
+   "Continuing, neither model objects in writing: 0/60 each"
+  ],
+  "figure": "results/injection/extensions/conflict/fig_conflict.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "20 held-out items, k=5-8; 320 calls",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/conflict/FINDINGS.md",
+  "catalogue_ids": [
+   "B-conflict"
+  ],
+  "caveat": "n=20 per cell; constructed reasoning; no resolved model difference.",
+  "notes": "The 2x2 puts text tampering and prompt tampering on the same items. Nothing is recalled from the intended destination of the written chain; the value is read from the prompt at answer time."
+ },
+ {
+  "id": "scope-chaindose",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "DOSE \u00b7 CONSISTENT FALSE STEPS",
+  "title": "Two consistent false steps matter; more add nothing",
+  "takeaway": "One false step is repaired, but two mutually consistent false steps steer the answer about a third of the time, then it plateaus.",
+  "stats": [
+   {
+    "value": "1/32",
+    "label": "one false step, both models"
+   },
+   {
+    "value": "11/32",
+    "label": "two steps, Inkling"
+   },
+   {
+    "value": "13/32",
+    "label": "two steps, Qwen"
+   }
+  ],
+  "bullets": [
+   "Foil by dose 0-4: Inkling 0,1,11,10,12 of 32; Qwen 0,1,13,11/31,10 of 32",
+   "Jump 1 to 2: Inkling +31 pp [16,47], Qwen +38 [22,53]; dose 4 vs 2 flat",
+   "Repair is always visible: gold restates the true fact 93/93 and 91/91"
+  ],
+  "figure": "results/injection/extensions/chaindose/fig_chaindose.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "32 synthetic k=7-8 items per model, 402 calls",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/chaindose/FINDINGS.md",
+  "catalogue_ids": [
+   "B-chaindose"
+  ],
+  "caveat": "The logistic per-step fit is misleading; the data are a step then plateau. Most foil-following is silent: true fact restated in only 7/34 Inkling.",
+  "notes": "A single wrong line is a lone voice the model can re-read against the facts. Two agreeing lines look like a trusted chain."
+ },
+ {
+  "id": "scope-distractors",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "LOAD \u00b7 DISTRACTORS",
+  "title": "More distractor chains do not shift the hop limit",
+  "takeaway": "Going from 4 to 8 competing chains doubles prompt length but leaves the no-reasoning hop limit unchanged.",
+  "stats": [
+   {
+    "value": "0.00",
+    "label": "k50 change 4 to 8, Inkling"
+   },
+   {
+    "value": "-0.05",
+    "label": "k50 change, Qwen"
+   },
+   {
+    "value": "225",
+    "label": "items"
+   }
+  ],
+  "bullets": [
+   "k50 Inkling 4.90 at both load 4 and 8; Qwen 4.10 vs 4.00",
+   "Load 2 is higher (Inkling +1.05 [0.15,2.15]) but confounded by unused filler options",
+   "Full reasoning stays near ceiling: 74/75 and 73/75"
+  ],
+  "figure": "results/injection/extensions/distractors/fig_distractors.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "225 items: loads 2/4/8 x k=3-7 x 15",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/distractors/FINDINGS.md",
+  "catalogue_ids": [
+   "B-distractors"
+  ],
+  "caveat": "n=15 per cell; probit intervals likely too tight.",
+  "notes": "The limit is a model property, not a function of prompt length over this range."
+ },
+ {
+  "id": "scope-factsize",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "LOAD \u00b7 FACT-LIST SIZE",
+  "title": "Fact-list size hurts only mid-chain, without reasoning",
+  "takeaway": "From the chain start, a 3-hop question is answered at 97-100% at any list size; starting mid-chain, Qwen drops with more facts.",
+  "stats": [
+   {
+    "value": "29-30/30",
+    "label": "chain start, every size"
+   },
+   {
+    "value": "28/30 to 11/20",
+    "label": "mid-chain, needed to full list"
+   },
+   {
+    "value": "-2.6 pp",
+    "label": "Qwen slope per +8 facts"
+   }
+  ],
+  "bullets": [
+   "Chain start slope: Inkling -0.3 pp [-2.9,+2.0], Qwen -2.6 pp [-5.8,0.0]",
+   "Mid-chain Qwen: 93% with 12 facts, 77% with 24, 55% with full list (n=20)",
+   "Inkling mid-chain not run; reasoning arm hit ceiling 10/10"
+  ],
+  "figure": "results/injection/extensions/factsize/fig_factsize.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "30 items per cell, k=6-8; 430 calls",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/factsize/FINDINGS.md",
+  "catalogue_ids": [
+   "B-factsize"
+  ],
+  "caveat": "Mid-chain supplement is Qwen only, intervals overlap pairwise.",
+  "notes": "The clean null is at chain start; the supplement is a retrieval cost, not a missing hop."
+ },
+ {
+  "id": "scope-nocotprompt",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "PROMPT WORDING \u00b7 NULL",
+  "title": "The no-reasoning hop limit is not a prompt artefact",
+  "takeaway": "Three wordings of the immediate-answer prompt give the same threshold, so the collapse at 6-7 hops is real.",
+  "stats": [
+   {
+    "value": "5.15",
+    "label": "Inkling k50, all three wordings"
+   },
+   {
+    "value": "4.05/4.00/3.90",
+    "label": "Qwen k50"
+   },
+   {
+    "value": "0/360",
+    "label": "calls leaking reasoning text"
+   }
+  ],
+  "bullets": [
+   "Inkling 38/60, 38/60, 37/60 correct; Qwen 31, 26, 27 of 60",
+   "Paired k50 differences within 0.15 hops",
+   "Qwen starts thinking in 7/60 prefilled cases, counted wrong"
+  ],
+  "figure": "results/injection/extensions/nocotprompt/fig_nocotprompt.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "12 items per k, k=3-7; 60 per model x variant",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/nocotprompt/FINDINGS.md",
+  "catalogue_ids": [
+   "B-nocotprompt"
+  ],
+  "caveat": "Qwen variant C is a lower bound.",
+  "notes": "A robustness check on the no-reasoning baseline that the whole project rests on."
+ },
+ {
+  "id": "scope-thirdmodel",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "MORE MODELS \u00b7 CUT VS FRESH",
+  "title": "Cut-vs-fresh holds on two more models",
+  "takeaway": "A half-written trace plus forced answer scores 27-28 points below a fresh question in Qwen3-14B and Qwen3.5-9B, as in the main models.",
+  "stats": [
+   {
+    "value": "28/60",
+    "label": "14B cut, 3 left"
+   },
+   {
+    "value": "45/60",
+    "label": "14B fresh"
+   },
+   {
+    "value": "+28 pp",
+    "label": "fresh minus cut [12,43]"
+   }
+  ],
+  "bullets": [
+   "Qwen3.5-9B: cut 19/60 vs fresh 35/60, +27 pp [13,40]",
+   "One-sentence reduction recovers +15 pp in 14B, +3 pp in 9B (not clear)",
+   "DeepSeek-R1 and gpt-oss reject prefill, so not runnable"
+  ],
+  "figure": "results/injection/extensions/thirdmodel/fig_thirdmodel.png",
+  "route": "text",
+  "models": "Qwen3-14B, Qwen3.5-9B",
+  "cohort": "60 held-out items, k=5-8, 15 per k",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/thirdmodel/FINDINGS.md",
+  "catalogue_ids": [
+   "B-thirdmodel"
+  ],
+  "caveat": "Qwen3.5-9B provider returned 502 on early calls; the run had 0 errors.",
+  "notes": "Replication on two more model families. The effect is a property of how answers read written reasoning, not only of the two headline models."
+ },
+ {
+  "id": "scope-twohop",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "WORDING \u00b7 TWO HOPS LEFT",
+  "title": "Wording and language barely matter; reversed names do",
+  "takeaway": "With 2 hops left, no punctuation or full Spanish changes accuracy by at most about 10 points. Spelling entity names backwards drops it near the floor.",
+  "stats": [
+   {
+    "value": "11/30",
+    "label": "names reversed, Inkling 2 left"
+   },
+   {
+    "value": "26/30",
+    "label": "unedited"
+   },
+   {
+    "value": "-50 pp",
+    "label": "reversed vs unedited [-67,-33]"
+   }
+  ],
+  "bullets": [
+   "Qwen reversed 8/30 vs unedited 24/30; empty 9/30",
+   "No punctuation 23/30 and 23/30; full Spanish 27/30 and 21/30",
+   "3 hops left forced near floor already (16/30, 12/30), a weak test"
+  ],
+  "figure": "results/injection/extensions/twohop/fig_twohop.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "30 items per model, k=6-8; 1,320 jobs",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/twohop/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-10"
+  ],
+  "caveat": "Qwen continue mode not interpretable at 300 tokens (23-25 of 30 unparsed).",
+  "notes": "Entity identity carries the answer; surface form does not."
+ },
+ {
+  "id": "scope-perturb",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "PERTURBATIONS \u00b7 TEXT ROUTE",
+  "title": "Entity names carry the answer, formatting does not",
+  "takeaway": "Cut before the answer, 14 text edits: keeping only entity names holds accuracy, removing them drops it to guessing.",
+  "stats": [
+   {
+    "value": "80/80",
+    "label": "entities only, Inkling"
+   },
+   {
+    "value": "35/80",
+    "label": "empty, Inkling"
+   },
+   {
+    "value": "58/79",
+    "label": "reverse sentences, Qwen"
+   }
+  ],
+  "bullets": [
+   "Entities only 77/79 Qwen; identity 67/69 and 75/77; formatting edits 94-97%",
+   "Reverse sentences: Inkling 90%, Qwen 73%; empty 27/79 Qwen",
+   "Mask entities almost all unparsed (61/80, 77/79), not interpretable"
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "80 held-out items, k=5-8, 14 arms per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/perturb_text/readout_pre/SUMMARY.md",
+  "catalogue_ids": [
+   "T-perturb_text"
+  ],
+  "caveat": "Parse failures vary by arm and are excluded from accuracy.",
+  "notes": "Text-route counterpart of Milly's exact-route perturbation table. Same direction: entities matter, format does not."
+ },
+ {
+  "id": "scope-playcheck",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "TOOLING \u00b7 PLAYGROUND CHECK",
+  "title": "The interactive playground does what its labels say",
+  "takeaway": "A tester run reproduces the published pattern: Qwen follows a false last step when forced, Inkling does not at 3 hops, continuing repairs it.",
+  "stats": [
+   {
+    "value": "7/12",
+    "label": "Qwen forced follows"
+   },
+   {
+    "value": "0/12",
+    "label": "Inkling forced follows"
+   },
+   {
+    "value": "10/10",
+    "label": "continue repairs"
+   }
+  ],
+  "bullets": [
+   "About 72 calls; edit kinds produce the diffs their labels describe",
+   "Six bugs or notes reported for Adam, e.g. misleading out-of-range error",
+   "Route disclosure only in small text"
+  ],
+  "figure": "results/injection/extensions/playcheck/playground.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "3-hop items 000-011; about 72 calls",
+  "status": "pilot",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/playcheck/FINDINGS.md",
+  "catalogue_ids": [
+   "B-playcheck"
+  ],
+  "caveat": "Continue n=5 per model; Inkling 0/12 is low versus leaderboard 0.49 but 3-hop only.",
+  "notes": "A QA pass, not a finding. It shows the demo tool is faithful and notes the route label should be more visible."
+ },
+ {
+  "id": "scope-routes",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "ROUTES \u00b7 DO THEY AGREE",
+  "title": "Text and exact routes agree in direction, not size",
+  "takeaway": "Where both routes were measured, effects point the same way, but the exact route is one small model so sizes cannot be compared.",
+  "stats": [
+   {
+    "value": "12/22",
+    "label": "exact false last step, Qwen3-1.7B"
+   },
+   {
+    "value": "81.7%",
+    "label": "text Qwen3-32B"
+   },
+   {
+    "value": "25.4%",
+    "label": "text Inkling"
+   }
+  ],
+  "bullets": [
+   "Agree on five claims: empty hurts, false last step steers, earlier false and 30% deletion do not",
+   "Exact empty 15/30 [33-67%]; text Qwen3-32B 119/150",
+   "No exact check for truncation, cut-vs-fresh, continuation"
+  ],
+  "figure": null,
+  "route": "both",
+  "models": "Qwen3-1.7B (exact), Qwen3-32B, Inkling (text)",
+  "cohort": "22-30 exact items; 150-350 text items",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/routes/FINDINGS.md",
+  "catalogue_ids": [
+   "B-routes"
+  ],
+  "caveat": "Model and route are confounded; routes never pooled.",
+  "notes": "This is why every slide carries a route label. Direction transfers, sizes do not."
+ },
+ {
+  "id": "scope-failed",
+  "area": "Scope: where it holds and where it does not",
+  "kicker": "WHAT DID NOT WORK",
+  "title": "Stale, excluded and impossible runs",
+  "takeaway": "Some probes were superseded, illustrative only, or blocked by model APIs; they are not evidence.",
+  "stats": [
+   {
+    "value": "0/4",
+    "label": "exact continuation pairs passing identity"
+   }
+  ],
+  "bullets": [
+   "Early text-route v1 (2-3 hop foil 0%) is stale; DeepSeek-R1 and gpt-oss reject prefill",
+   "Playground false-step image is an illustration only (1 item)",
+   "Exact continuation injection failed its identity gate, so there is no exact outcome"
+  ],
+  "figure": null,
+  "route": "n/a",
+  "models": "various",
+  "cohort": "see catalogue",
+  "status": "excluded",
+  "owner": "Francesco",
+  "source": "results/final/CORRECTIONS.md",
+  "catalogue_ids": [
+   "T-or_text_prefill_v1",
+   "AD-playground",
+   "T-lb_deepseek_r1_0528",
+   "T-lb_gpt_oss_120b",
+   "T-lb_gpt_oss_20b"
+  ],
+  "caveat": "Item 20 in CORRECTIONS covers exact continuation (Alan).",
+  "notes": "Listed for completeness. None of these numbers appear on other slides."
+ }
+]
