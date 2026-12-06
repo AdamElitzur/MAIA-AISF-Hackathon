@@ -142,7 +142,7 @@ def analyze(args):
                 rs = [r for r in rows if r["part"] == part and r["model"] == m and r["arm"] == arm and r["kind"] == "force"]
                 n = len(rs)
                 if not n: continue
-                g = sum(r["pred"] == r["gold"] for r in rs); un = sum(r["pred"] is None for r in rs); lo, hi = wilson(g, n)
+                g = sum(r["pred"] == r["gold"] for r in rs); un = sum(r["pred"] is None for r in rs); _, lo, hi = wilson(g, n)
                 pr = collections.defaultdict(list)
                 for r in rs:
                     if r["item_id"] in base: pr[r["item_id"]].append((int(r["pred"] == r["gold"]), int(base[r["item_id"]]["pred"] == r["gold"])))
