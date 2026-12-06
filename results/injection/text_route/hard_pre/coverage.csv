@@ -1,0 +1,7 @@
+model,route,hop_count,items,traces,injection_rows,eligible_anchors,absent_anchors,errors,parse_fails,scored_rows,one_hop_items,note
+thinkingmachines/inkling-2-mini,or_text_prefill,6,30,60,150,140,10,0,0,140,0,
+thinkingmachines/inkling-2-mini,or_text_prefill,7,30,60,180,177,3,0,0,177,0,
+thinkingmachines/inkling-2-mini,or_text_prefill,8,30,60,210,192,18,0,0,192,0,
+qwen/qwen3-32b,or_text_prefill,6,30,60,150,150,0,0,2,148,0,
+qwen/qwen3-32b,or_text_prefill,7,30,60,180,164,16,0,4,160,0,
+qwen/qwen3-32b,or_text_prefill,8,30,60,210,210,0,0,2,208,0,
