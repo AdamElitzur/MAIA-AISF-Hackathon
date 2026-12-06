@@ -62,18 +62,8 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 
-# Large ML artifacts live in S3, not git
-data/raw/
-*.pt
-*.pth
-*.safetensors
-*.ckpt
-*.bin
-*.parquet
-*.npy
-*.npz
-*.h5
-wandb/
-outputs/
-checkpoints/
-adapters/
+# Raw experiment traces and resumable run shards
+.runs/
+
+# Organizer context copied locally for this hackathon
+.hackathon-context/

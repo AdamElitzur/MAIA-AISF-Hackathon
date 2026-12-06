@@ -1,13 +1,10 @@
 # MAIA × AISF Hackathon
 
-_TODO: one-paragraph project description and headline result._
+**Section B · Chain of Thought.** We test whether a small Qwen model’s reasoning trace carries a learned flag-triggered wrong answer. We compare token deletion with same-position underscore substitution and score solver replay and blind auditing on the same traces.
 
-## Working here
+- [Shared plan, lane assignments and interfaces](collab/PLAN.md)
+- [Milestones, slide brief and submission](collab/MILESTONES.md)
+- [Protocol, training gate and fallback routes](cot-dropout-hackathon.md)
+- [Agent rules](AGENTS.md) and task board `scripts/collab status --all`
 
-- Rules for humans and agents: [`AGENTS.md`](AGENTS.md)
-- Plan, lanes, clock: [`collab/PLAN.md`](collab/PLAN.md) — the only plan. Kept current by the plan merger (AGENTS.md section 8).
-- Board: `scripts/collab status --all`
-
-## Reproduce
-
-_TODO: the exact commands that regenerate the headline figure._
+The pilot fixes the run commands and artifact manifest. Analysis publishes the command and figure paths before the presentation block.
