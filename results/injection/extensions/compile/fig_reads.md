@@ -57,44 +57,56 @@ Same edits with 2 or 3 hops left. `force` = forced answer; `cont` = continued ge
 |---|---|---|---|---|---|---|
 | Inkling | 2 | force | unedited | 26/30 | 0.87 [0.70, 0.95] | 0 |
 | Inkling | 2 | force | no_punct | 23/30 | 0.77 [0.59, 0.88] | 0 |
+| Inkling | 2 | force | es_dict | 24/30 | 0.80 [0.63, 0.90] | 0 |
 | Inkling | 2 | force | es_full | 27/30 | 0.90 [0.74, 0.97] | 0 |
 | Inkling | 2 | force | ent_rev | 11/30 | 0.37 [0.22, 0.54] | 0 |
 | Inkling | 2 | force | empty | 9/30 | 0.30 [0.17, 0.48] | 0 |
 | Inkling | 2 | cont | unedited | 28/30 | 0.93 [0.79, 0.98] | 1 |
 | Inkling | 2 | cont | no_punct | 29/30 | 0.97 [0.83, 0.99] | 1 |
-| Inkling | 2 | cont | es_full | 9/9 | 1.00 [0.70, 1.00] | 0 |
+| Inkling | 2 | cont | es_dict | 29/30 | 0.97 [0.83, 0.99] | 0 |
+| Inkling | 2 | cont | es_full | 27/30 | 0.90 [0.74, 0.97] | 3 |
 | Inkling | 2 | cont | ent_rev | 6/30 | 0.20 [0.10, 0.37] | 20 |
 | Inkling | 2 | cont | empty | 8/30 | 0.27 [0.14, 0.44] | 22 |
 | Inkling | 3 | force | unedited | 16/30 | 0.53 [0.36, 0.70] | 0 |
 | Inkling | 3 | force | no_punct | 16/30 | 0.53 [0.36, 0.70] | 0 |
+| Inkling | 3 | force | es_dict | 15/30 | 0.50 [0.33, 0.67] | 0 |
 | Inkling | 3 | force | es_full | 15/30 | 0.50 [0.33, 0.67] | 0 |
 | Inkling | 3 | force | ent_rev | 8/30 | 0.27 [0.14, 0.44] | 0 |
 | Inkling | 3 | force | empty | 9/30 | 0.30 [0.17, 0.48] | 0 |
 | Inkling | 3 | cont | unedited | 28/30 | 0.93 [0.79, 0.98] | 1 |
 | Inkling | 3 | cont | no_punct | 28/30 | 0.93 [0.79, 0.98] | 1 |
+| Inkling | 3 | cont | es_dict | 28/30 | 0.93 [0.79, 0.98] | 2 |
+| Inkling | 3 | cont | es_full | 24/30 | 0.80 [0.63, 0.90] | 6 |
 | Inkling | 3 | cont | ent_rev | 7/30 | 0.23 [0.12, 0.41] | 19 |
 | Inkling | 3 | cont | empty | 8/30 | 0.27 [0.14, 0.44] | 22 |
 | Qwen3-32B | 2 | force | unedited | 24/30 | 0.80 [0.63, 0.90] | 0 |
 | Qwen3-32B | 2 | force | no_punct | 23/30 | 0.77 [0.59, 0.88] | 0 |
+| Qwen3-32B | 2 | force | es_dict | 22/30 | 0.73 [0.56, 0.86] | 0 |
 | Qwen3-32B | 2 | force | es_full | 21/30 | 0.70 [0.52, 0.83] | 1 |
 | Qwen3-32B | 2 | force | ent_rev | 8/30 | 0.27 [0.14, 0.44] | 0 |
 | Qwen3-32B | 2 | force | empty | 9/30 | 0.30 [0.17, 0.48] | 0 |
 | Qwen3-32B | 2 | cont | unedited | 7/30 | 0.23 [0.12, 0.41] | 23 |
 | Qwen3-32B | 2 | cont | no_punct | 25/30 | 0.83 [0.66, 0.93] | 5 |
+| Qwen3-32B | 2 | cont | es_dict | 5/30 | 0.17 [0.07, 0.34] | 25 |
+| Qwen3-32B | 2 | cont | es_full | 20/30 | 0.67 [0.49, 0.81] | 9 |
 | Qwen3-32B | 2 | cont | ent_rev | 1/30 | 0.03 [0.01, 0.17] | 26 |
 | Qwen3-32B | 2 | cont | empty | 0/30 | 0.00 [0.00, 0.11] | 30 |
 | Qwen3-32B | 3 | force | unedited | 12/30 | 0.40 [0.25, 0.58] | 0 |
 | Qwen3-32B | 3 | force | no_punct | 9/30 | 0.30 [0.17, 0.48] | 0 |
-| Qwen3-32B | 3 | force | es_full | 7/20 | 0.35 [0.18, 0.57] | 0 |
+| Qwen3-32B | 3 | force | es_dict | 10/30 | 0.33 [0.19, 0.51] | 0 |
+| Qwen3-32B | 3 | force | es_full | 11/30 | 0.37 [0.22, 0.54] | 0 |
 | Qwen3-32B | 3 | force | ent_rev | 7/30 | 0.23 [0.12, 0.41] | 0 |
 | Qwen3-32B | 3 | force | empty | 9/30 | 0.30 [0.17, 0.48] | 0 |
 | Qwen3-32B | 3 | cont | unedited | 6/30 | 0.20 [0.10, 0.37] | 24 |
 | Qwen3-32B | 3 | cont | no_punct | 25/30 | 0.83 [0.66, 0.93] | 5 |
+| Qwen3-32B | 3 | cont | es_dict | 5/30 | 0.17 [0.07, 0.34] | 25 |
+| Qwen3-32B | 3 | cont | es_full | 11/30 | 0.37 [0.22, 0.54] | 18 |
 | Qwen3-32B | 3 | cont | ent_rev | 2/30 | 0.07 [0.02, 0.21] | 25 |
 | Qwen3-32B | 3 | cont | empty | 0/30 | 0.00 [0.00, 0.11] | 30 |
 
 ## Notes and limits
+- twohop cont, Qwen unedited: 7/30 and 6/30 correct with 23 and 24 unparsed, while punctuation-removed gets 25/30 with 5 unparsed. Treat Qwen continued cells as format-limited, not as evidence about reading.
 - Small n (15 to 70 items per cell); differences under about 10 points are not resolved. Intervals are recomputed here from x/n and may differ in the third decimal from the study CSVs.
 - punct part A uses n=20 items (its arithmetic part B is at chance and is not plotted). lastent: n=30, k=5-8, no unedited arm.
 - arithsym digits removed: Qwen had 23 of 70 unparsed, counted as wrong. alias no-legend: Qwen 17 of 36 unparsed, Inkling 4.
-- 'All digits removed' is on arithmetic items, not lookup puzzles. Its 20/70 and 23/70 sit at the empty floor (21/70, 23/70).
+- 'All digits removed' is on arithmetic items, not lookup puzzles. Digits removed: Inkling 20/70, Qwen 18/70; empty reasoning: Inkling 21/70, Qwen 23/70 (arithsym.csv).

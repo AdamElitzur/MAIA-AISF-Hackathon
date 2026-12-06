@@ -121,15 +121,16 @@ for i, mode in enumerate(["force", "cont"]):
                         ax.errorbar(p, k + off, xerr=[[p - lo], [hi - p]], fmt="o", color=COL[m], ms=5, capsize=2)
                         ax.text(1.03, k + off, f"{x}/{n}", fontsize=7.5, va="center")
         ax.axvline(0.25, color="#888", ls="--", lw=1)
-        ax.set_yticks(range(len(EDITS))); ax.set_yticklabels([e[1] for e in EDITS]); ax.invert_yaxis()
+        ax.set_yticks(range(len(EDITS))); ax.set_yticklabels([e[1] for e in EDITS])
         ax.set_xlim(-0.02, 1.15)
         ax.set_title(f"{'forced answer' if mode == 'force' else 'continued (free generation)'}, {left} hops left", fontsize=10)
         ax.grid(axis="x", color="#eee")
+axs[0][0].invert_yaxis()
 for m in COL: axs[0][0].plot([], [], "o", color=COL[m], label=NAME[m])
-axs[0][0].legend(loc="lower right", fontsize=8)
-fig.suptitle("With 2-3 hops left, wording edits still change little; reversed names cost as much as no reasoning", fontsize=11.5, fontweight="bold")
-fig.text(0.5, 0.01, "Wilson 95%, x/n at right (n=30 unless shown; Spanish cells smaller). Dashed = 25% chance. Continued runs count unparsed as wrong (see fig_reads.md). Own unedited row is the baseline.", ha="center", fontsize=8, color="#444")
-fig.tight_layout(rect=(0, 0.03, 1, 0.95))
+axs[0][0].legend(loc="upper left", bbox_to_anchor=(0.0, -0.0), fontsize=8, ncol=2, frameon=False) if False else fig.legend(*axs[0][0].get_legend_handles_labels(), loc="upper right", bbox_to_anchor=(0.995,0.93), fontsize=8, ncol=2, frameon=False)
+fig.suptitle("With 2 hops left, reversed names fall to the floor and punctuation does not; at 3 hops even unedited is low", fontsize=11.5, fontweight="bold")
+fig.text(0.5, 0.01, "Wilson 95%, x/n at right (n=30 per cell). Dashed = 25% chance. Continued runs count unparsed as wrong (see fig_reads.md).\nQwen continued-unedited is mostly unparsed (23/30, 24/30): an output-format artifact, not a reading effect.", ha="center", fontsize=8, color="#444")
+fig.tight_layout(rect=(0, 0.05, 1, 0.95))
 fig.savefig(os.path.join(HERE, "fig_reads_twohop.png"), dpi=150)
 
 # ---------------- markdown
@@ -153,6 +154,7 @@ for r in two:
     x, n = int(r["correct"]), int(r["n"]); lo, hi = wilson(x, n)
     L.append(f"| {NAME[r['model']]} | {r['left']} | {r['mode']} | {r['arm']} | {x}/{n} | {x/n:.2f} [{lo:.2f}, {hi:.2f}] | {r['unparsed']} |")
 L += ["", "## Notes and limits",
+      "- twohop cont, Qwen unedited: 7/30 and 6/30 correct with 23 and 24 unparsed, while punctuation-removed gets 25/30 with 5 unparsed. Treat Qwen continued cells as format-limited, not as evidence about reading.",
       "- Small n (15 to 70 items per cell); differences under about 10 points are not resolved. Intervals are recomputed here from x/n and may differ in the third decimal from the study CSVs.",
       "- punct part A uses n=20 items (its arithmetic part B is at chance and is not plotted). lastent: n=30, k=5-8, no unedited arm.",
       "- arithsym digits removed: Qwen had 23 of 70 unparsed, counted as wrong. alias no-legend: Qwen 17 of 36 unparsed, Inkling 4.",
