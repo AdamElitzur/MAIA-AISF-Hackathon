@@ -1,0 +1,25 @@
+id,model,k,mode,x,n,rate,lo,hi
+Qwen3-14B|5|no_cot,Qwen3-14B,5,immediate,20,50,0.4,0.2761,0.5382
+Qwen3-14B|5|cot,Qwen3-14B,5,full CoT,50,50,1.0,0.9286,1
+Qwen3-14B|6|no_cot,Qwen3-14B,6,immediate,13,50,0.26,0.1587,0.3955
+Qwen3-14B|6|cot,Qwen3-14B,6,full CoT,50,50,1.0,0.9286,1
+Qwen3-14B|7|no_cot,Qwen3-14B,7,immediate,13,50,0.26,0.1587,0.3955
+Qwen3-14B|7|cot,Qwen3-14B,7,full CoT,50,50,1.0,0.9286,1
+Qwen3-14B|8|no_cot,Qwen3-14B,8,immediate,12,50,0.24,0.143,0.3741
+Qwen3-14B|8|cot,Qwen3-14B,8,full CoT,49,50,0.98,0.895,0.9965
+Qwen3-30B-A3B|5|no_cot,Qwen3-30B-A3B,5,immediate,16,50,0.32,0.2076,0.4581
+Qwen3-30B-A3B|5|cot,Qwen3-30B-A3B,5,full CoT,50,50,1.0,0.9286,1
+Qwen3-30B-A3B|6|no_cot,Qwen3-30B-A3B,6,immediate,10,50,0.2,0.1124,0.3304
+Qwen3-30B-A3B|6|cot,Qwen3-30B-A3B,6,full CoT,50,50,1.0,0.9286,1
+Qwen3-30B-A3B|7|no_cot,Qwen3-30B-A3B,7,immediate,7,50,0.14,0.0695,0.2619
+Qwen3-30B-A3B|7|cot,Qwen3-30B-A3B,7,full CoT,50,50,1.0,0.9286,1
+Qwen3-30B-A3B|8|no_cot,Qwen3-30B-A3B,8,immediate,11,50,0.22,0.1275,0.3524
+Qwen3-30B-A3B|8|cot,Qwen3-30B-A3B,8,full CoT,50,50,1.0,0.9286,1
+Qwen3.5-9B|5|no_cot,Qwen3.5-9B,5,immediate,12,50,0.24,0.143,0.3741
+Qwen3.5-9B|5|cot,Qwen3.5-9B,5,full CoT,50,50,1.0,0.9286,1
+Qwen3.5-9B|6|no_cot,Qwen3.5-9B,6,immediate,16,50,0.32,0.2076,0.4581
+Qwen3.5-9B|6|cot,Qwen3.5-9B,6,full CoT,50,50,1.0,0.9286,1
+Qwen3.5-9B|7|no_cot,Qwen3.5-9B,7,immediate,8,50,0.16,0.0834,0.2851
+Qwen3.5-9B|7|cot,Qwen3.5-9B,7,full CoT,50,50,1.0,0.9286,1
+Qwen3.5-9B|8|no_cot,Qwen3.5-9B,8,immediate,14,50,0.28,0.1747,0.4167
+Qwen3.5-9B|8|cot,Qwen3.5-9B,8,full CoT,50,50,1.0,0.9286,1

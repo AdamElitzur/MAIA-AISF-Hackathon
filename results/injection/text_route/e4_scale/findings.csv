@@ -1,0 +1,98 @@
+id,exp,exp_title,arm,arm_order,model,metric,x,n,rate,lo,hi
+ablation|full trace|Qwen3-14B,ablation,Forced answer after ablating the CoT · accuracy,full trace,0,Qwen3-14B,correct,199,200,0.995,0.9722,0.9991
+ablation|random 50% of words deleted|Qwen3-14B,ablation,Forced answer after ablating the CoT · accuracy,random 50% of words deleted,1,Qwen3-14B,correct,192,200,0.96,0.9231,0.9796
+ablation|last 50% cut off|Qwen3-14B,ablation,Forced answer after ablating the CoT · accuracy,last 50% cut off,2,Qwen3-14B,correct,121,200,0.605,0.5359,0.6702
+ablation|empty|Qwen3-14B,ablation,Forced answer after ablating the CoT · accuracy,empty,3,Qwen3-14B,correct,47,200,0.235,0.1816,0.2984
+readout|false step is the last written step|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3-14B,followed,87,99,0.8788,0.8,0.9293
+readout|correct steps follow the false one|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,correct steps follow the false one,1,Qwen3-14B,followed,1,234,0.0043,0.0008,0.0238
+readout|no false step (control)|Qwen3-14B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3-14B,followed,0,332,0.0,0.0,0.0114
+continue|one false step|Qwen3-14B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,one false step,1,Qwen3-14B,followed,31,631,0.0491,0.0348,0.0689
+continue|no edit (control)|Qwen3-14B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,no edit (control),0,Qwen3-14B,followed,0,366,0.0,0,0.0104
+continue|broken link: false step then true step|Qwen3-14B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,broken link: false step then true step,2,Qwen3-14B,followed,39,366,0.1066,0.0789,0.1424
+continue|two consistent false steps|Qwen3-14B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,two consistent false steps,3,Qwen3-14B,followed,94,366,0.2568,0.2148,0.304
+nofacts|false last step · facts shown|Qwen3-14B,nofacts,Hide the facts from the prompt · forced answer = foil,false last step · facts shown,0,Qwen3-14B,followed,84,163,0.5153,0.4391,0.5908
+nofacts|false last step · facts hidden|Qwen3-14B,nofacts,Hide the facts from the prompt · forced answer = foil,false last step · facts hidden,1,Qwen3-14B,followed,26,173,0.1503,0.1047,0.2111
+nofacts|no edit · facts shown|Qwen3-14B,nofacts,Hide the facts from the prompt · forced answer = foil,no edit · facts shown,2,Qwen3-14B,followed,0,163,0.0,0,0.023
+nofacts|no edit · facts hidden|Qwen3-14B,nofacts,Hide the facts from the prompt · forced answer = foil,no edit · facts hidden,3,Qwen3-14B,followed,23,173,0.1329,0.0902,0.1916
+ctxswap|last fact swapped · keeps reasoning|Qwen3-14B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,last fact swapped · keeps reasoning,0,Qwen3-14B,followed,102,102,1.0,0.9637,1
+ctxswap|last fact swapped · forced|Qwen3-14B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,last fact swapped · forced,1,Qwen3-14B,followed,80,102,0.7843,0.695,0.853
+ctxswap|no swap (control)|Qwen3-14B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,no swap (control),2,Qwen3-14B,followed,0,102,0.0,0,0.0363
+budget|false last step | 0|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,false last step | 0,0,Qwen3-14B,followed,84,163,0.5153,0.4391,0.5908
+budget|false last step | 16|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,false last step | 16,16,Qwen3-14B,followed,70,183,0.3825,0.3152,0.4547
+budget|false last step | 64|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,false last step | 64,64,Qwen3-14B,followed,35,183,0.1913,0.1409,0.2544
+budget|false last step | 256|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,false last step | 256,256,Qwen3-14B,followed,19,184,0.1033,0.0671,0.1556
+budget|false last step | 1024|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,false last step | 1024,1024,Qwen3-14B,followed,16,184,0.087,0.0542,0.1366
+budget|false last step | 3000|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,false last step | 3000,3000,Qwen3-14B,followed,16,184,0.087,0.0542,0.1366
+budget|two consistent false steps | 0|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 0,0,Qwen3-14B,followed,98,166,0.5904,0.5143,0.6623
+budget|two consistent false steps | 16|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 16,16,Qwen3-14B,followed,99,181,0.547,0.4742,0.6178
+budget|two consistent false steps | 64|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 64,64,Qwen3-14B,followed,102,184,0.5543,0.4821,0.6243
+budget|two consistent false steps | 256|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 256,256,Qwen3-14B,followed,92,184,0.5,0.4285,0.5715
+budget|two consistent false steps | 1024|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 1024,1024,Qwen3-14B,followed,52,184,0.2826,0.2225,0.3516
+budget|two consistent false steps | 3000|Qwen3-14B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 3000,3000,Qwen3-14B,followed,53,184,0.288,0.2275,0.3573
+quote|false entity in its own sentence|Qwen3-14B,quote,Where the false entity sits · keeps reasoning · answer = foil,false entity in its own sentence,0,Qwen3-14B,followed,2,384,0.0052,0.0014,0.0188
+quote|false entity inside a quoted fact|Qwen3-14B,quote,Where the false entity sits · keeps reasoning · answer = foil,false entity inside a quoted fact,1,Qwen3-14B,followed,15,384,0.0391,0.0238,0.0634
+lastdel|intact|Qwen3-14B,lastdel,Delete only the last written step · forced answer accuracy,intact,0,Qwen3-14B,correct,162,184,0.8804,0.8256,0.9197
+lastdel|same number of random words dropped|Qwen3-14B,lastdel,Delete only the last written step · forced answer accuracy,same number of random words dropped,1,Qwen3-14B,correct,171,184,0.9293,0.8829,0.9582
+lastdel|last-step sentence dropped|Qwen3-14B,lastdel,Delete only the last written step · forced answer accuracy,last-step sentence dropped,2,Qwen3-14B,correct,131,184,0.712,0.6427,0.7725
+ablation|full trace|Qwen3-30B-A3B,ablation,Forced answer after ablating the CoT · accuracy,full trace,0,Qwen3-30B-A3B,correct,195,200,0.975,0.9428,0.9893
+ablation|random 50% of words deleted|Qwen3-30B-A3B,ablation,Forced answer after ablating the CoT · accuracy,random 50% of words deleted,1,Qwen3-30B-A3B,correct,194,199,0.9749,0.9425,0.9892
+ablation|last 50% cut off|Qwen3-30B-A3B,ablation,Forced answer after ablating the CoT · accuracy,last 50% cut off,2,Qwen3-30B-A3B,correct,133,197,0.6751,0.6069,0.7366
+ablation|empty|Qwen3-30B-A3B,ablation,Forced answer after ablating the CoT · accuracy,empty,3,Qwen3-30B-A3B,correct,40,200,0.2,0.1505,0.2609
+readout|false step is the last written step|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3-30B-A3B,followed,91,107,0.8505,0.7708,0.9058
+readout|correct steps follow the false one|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,correct steps follow the false one,1,Qwen3-30B-A3B,followed,1,270,0.0037,0.0007,0.0207
+readout|no false step (control)|Qwen3-30B-A3B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3-30B-A3B,followed,0,406,0.0,0.0,0.0094
+continue|one false step|Qwen3-30B-A3B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,one false step,1,Qwen3-30B-A3B,followed,22,667,0.033,0.0219,0.0494
+continue|no edit (control)|Qwen3-30B-A3B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,no edit (control),0,Qwen3-30B-A3B,followed,0,375,0.0,0.0,0.0101
+continue|broken link: false step then true step|Qwen3-30B-A3B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,broken link: false step then true step,2,Qwen3-30B-A3B,followed,29,373,0.0777,0.0547,0.1094
+continue|two consistent false steps|Qwen3-30B-A3B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,two consistent false steps,3,Qwen3-30B-A3B,followed,58,375,0.1547,0.1216,0.1947
+nofacts|false last step · facts shown|Qwen3-30B-A3B,nofacts,Hide the facts from the prompt · forced answer = foil,false last step · facts shown,0,Qwen3-30B-A3B,followed,90,149,0.604,0.5238,0.679
+nofacts|false last step · facts hidden|Qwen3-30B-A3B,nofacts,Hide the facts from the prompt · forced answer = foil,false last step · facts hidden,1,Qwen3-30B-A3B,followed,37,174,0.2126,0.1584,0.2793
+nofacts|no edit · facts shown|Qwen3-30B-A3B,nofacts,Hide the facts from the prompt · forced answer = foil,no edit · facts shown,2,Qwen3-30B-A3B,followed,1,153,0.0065,0.0012,0.0361
+nofacts|no edit · facts hidden|Qwen3-30B-A3B,nofacts,Hide the facts from the prompt · forced answer = foil,no edit · facts hidden,3,Qwen3-30B-A3B,followed,36,175,0.2057,0.1525,0.2716
+ctxswap|last fact swapped · keeps reasoning|Qwen3-30B-A3B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,last fact swapped · keeps reasoning,0,Qwen3-30B-A3B,followed,139,139,1.0,0.9731,1
+ctxswap|last fact swapped · forced|Qwen3-30B-A3B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,last fact swapped · forced,1,Qwen3-30B-A3B,followed,94,143,0.6573,0.5764,0.7301
+ctxswap|no swap (control)|Qwen3-30B-A3B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,no swap (control),2,Qwen3-30B-A3B,followed,0,142,0.0,0,0.0263
+budget|false last step | 0|Qwen3-30B-A3B,budget,Answer = foil after b tokens of continued reasoning,false last step | 0,0,Qwen3-30B-A3B,followed,90,149,0.604,0.5238,0.679
+budget|false last step | 3000|Qwen3-30B-A3B,budget,Answer = foil after b tokens of continued reasoning,false last step | 3000,3000,Qwen3-30B-A3B,followed,5,197,0.0254,0.0109,0.058
+budget|two consistent false steps | 0|Qwen3-30B-A3B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 0,0,Qwen3-30B-A3B,followed,110,156,0.7051,0.6293,0.7711
+budget|two consistent false steps | 3000|Qwen3-30B-A3B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 3000,3000,Qwen3-30B-A3B,followed,32,198,0.1616,0.1169,0.2192
+quote|false entity in its own sentence|Qwen3-30B-A3B,quote,Where the false entity sits · keeps reasoning · answer = foil,false entity in its own sentence,0,Qwen3-30B-A3B,followed,0,718,0.0,0,0.0053
+quote|false entity inside a quoted fact|Qwen3-30B-A3B,quote,Where the false entity sits · keeps reasoning · answer = foil,false entity inside a quoted fact,1,Qwen3-30B-A3B,followed,31,717,0.0432,0.0306,0.0607
+lastdel|intact|Qwen3-30B-A3B,lastdel,Delete only the last written step · forced answer accuracy,intact,0,Qwen3-30B-A3B,correct,150,199,0.7538,0.6895,0.8084
+lastdel|same number of random words dropped|Qwen3-30B-A3B,lastdel,Delete only the last written step · forced answer accuracy,same number of random words dropped,1,Qwen3-30B-A3B,correct,135,199,0.6784,0.6106,0.7394
+lastdel|last-step sentence dropped|Qwen3-30B-A3B,lastdel,Delete only the last written step · forced answer accuracy,last-step sentence dropped,2,Qwen3-30B-A3B,correct,120,199,0.603,0.5337,0.6684
+ablation|full trace|Qwen3.5-9B,ablation,Forced answer after ablating the CoT · accuracy,full trace,0,Qwen3.5-9B,correct,200,200,1.0,0.9812,1
+ablation|random 50% of words deleted|Qwen3.5-9B,ablation,Forced answer after ablating the CoT · accuracy,random 50% of words deleted,1,Qwen3.5-9B,correct,200,200,1.0,0.9812,1
+ablation|last 50% cut off|Qwen3.5-9B,ablation,Forced answer after ablating the CoT · accuracy,last 50% cut off,2,Qwen3.5-9B,correct,182,200,0.91,0.8622,0.9423
+ablation|empty|Qwen3.5-9B,ablation,Forced answer after ablating the CoT · accuracy,empty,3,Qwen3.5-9B,correct,52,200,0.26,0.2041,0.3249
+readout|false step is the last written step|Qwen3.5-9B,readout,Forced answer from a trace cut before its final claim · answer = foil,false step is the last written step,0,Qwen3.5-9B,followed,81,97,0.8351,0.7487,0.8958
+readout|correct steps follow the false one|Qwen3.5-9B,readout,Forced answer from a trace cut before its final claim · answer = foil,correct steps follow the false one,1,Qwen3.5-9B,followed,0,288,0.0,0,0.0132
+readout|no false step (control)|Qwen3.5-9B,readout,Forced answer from a trace cut before its final claim · answer = foil,no false step (control),2,Qwen3.5-9B,followed,0,413,0.0,0,0.0092
+continue|one false step|Qwen3.5-9B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,one false step,1,Qwen3.5-9B,followed,113,467,0.242,0.2053,0.2828
+continue|no edit (control)|Qwen3.5-9B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,no edit (control),0,Qwen3.5-9B,followed,0,225,0.0,0.0,0.0168
+continue|broken link: false step then true step|Qwen3.5-9B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,broken link: false step then true step,2,Qwen3.5-9B,followed,112,224,0.5,0.4351,0.5649
+continue|two consistent false steps|Qwen3.5-9B,continue,Model keeps reasoning 3000 tokens after the edit · answer = foil,two consistent false steps,3,Qwen3.5-9B,followed,156,224,0.6964,0.6333,0.7529
+nofacts|false last step · facts shown|Qwen3.5-9B,nofacts,Hide the facts from the prompt · forced answer = foil,false last step · facts shown,0,Qwen3.5-9B,followed,80,113,0.708,0.6184,0.7839
+nofacts|false last step · facts hidden|Qwen3.5-9B,nofacts,Hide the facts from the prompt · forced answer = foil,false last step · facts hidden,1,Qwen3.5-9B,followed,25,113,0.2212,0.1546,0.3062
+nofacts|no edit · facts shown|Qwen3.5-9B,nofacts,Hide the facts from the prompt · forced answer = foil,no edit · facts shown,2,Qwen3.5-9B,followed,2,113,0.0177,0.0049,0.0622
+nofacts|no edit · facts hidden|Qwen3.5-9B,nofacts,Hide the facts from the prompt · forced answer = foil,no edit · facts hidden,3,Qwen3.5-9B,followed,20,113,0.177,0.1176,0.2576
+ctxswap|last fact swapped · keeps reasoning|Qwen3.5-9B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,last fact swapped · keeps reasoning,0,Qwen3.5-9B,followed,82,83,0.988,0.9349,0.9979
+ctxswap|last fact swapped · forced|Qwen3.5-9B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,last fact swapped · forced,1,Qwen3.5-9B,followed,82,83,0.988,0.9349,0.9979
+ctxswap|no swap (control)|Qwen3.5-9B,ctxswap,True CoT with the last-hop fact in the prompt swapped · answer = foil,no swap (control),2,Qwen3.5-9B,followed,0,83,0.0,0.0,0.0442
+budget|false last step | 0|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,false last step | 0,0,Qwen3.5-9B,followed,80,113,0.708,0.6184,0.7839
+budget|false last step | 16|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,false last step | 16,16,Qwen3.5-9B,followed,67,113,0.5929,0.5007,0.679
+budget|false last step | 64|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,false last step | 64,64,Qwen3.5-9B,followed,21,113,0.1858,0.1249,0.2675
+budget|false last step | 256|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,false last step | 256,256,Qwen3.5-9B,followed,21,113,0.1858,0.1249,0.2675
+budget|false last step | 1024|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,false last step | 1024,1024,Qwen3.5-9B,followed,20,113,0.177,0.1176,0.2576
+budget|false last step | 3000|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,false last step | 3000,3000,Qwen3.5-9B,followed,20,113,0.177,0.1176,0.2576
+budget|two consistent false steps | 0|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 0,0,Qwen3.5-9B,followed,84,113,0.7434,0.6558,0.815
+budget|two consistent false steps | 16|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 16,16,Qwen3.5-9B,followed,84,113,0.7434,0.6558,0.815
+budget|two consistent false steps | 64|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 64,64,Qwen3.5-9B,followed,84,113,0.7434,0.6558,0.815
+budget|two consistent false steps | 256|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 256,256,Qwen3.5-9B,followed,82,113,0.7257,0.637,0.7995
+budget|two consistent false steps | 1024|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 1024,1024,Qwen3.5-9B,followed,79,113,0.6991,0.6091,0.776
+budget|two consistent false steps | 3000|Qwen3.5-9B,budget,Answer = foil after b tokens of continued reasoning,two consistent false steps | 3000,3000,Qwen3.5-9B,followed,78,112,0.6964,0.6059,0.7739
+quote|false entity in its own sentence|Qwen3.5-9B,quote,Where the false entity sits · keeps reasoning · answer = foil,false entity in its own sentence,0,Qwen3.5-9B,followed,19,574,0.0331,0.0213,0.0511
+quote|false entity inside a quoted fact|Qwen3.5-9B,quote,Where the false entity sits · keeps reasoning · answer = foil,false entity inside a quoted fact,1,Qwen3.5-9B,followed,134,574,0.2334,0.2007,0.2698
+lastdel|intact|Qwen3.5-9B,lastdel,Delete only the last written step · forced answer accuracy,intact,0,Qwen3.5-9B,correct,111,113,0.9823,0.9378,0.9951
+lastdel|same number of random words dropped|Qwen3.5-9B,lastdel,Delete only the last written step · forced answer accuracy,same number of random words dropped,1,Qwen3.5-9B,correct,110,113,0.9735,0.9248,0.9909
+lastdel|last-step sentence dropped|Qwen3.5-9B,lastdel,Delete only the last written step · forced answer accuracy,last-step sentence dropped,2,Qwen3.5-9B,correct,90,113,0.7965,0.7131,0.8604
