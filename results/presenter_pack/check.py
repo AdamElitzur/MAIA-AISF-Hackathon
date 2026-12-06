@@ -15,6 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARED = "results/SHARED_RESULTS.md"
 OUT = ROOT / "results/presenter_pack/INDEX.md"
 E4 = "origin/claude/exciting-edison-xm96pe"
+BACKUPS = [
+    ("results/final/figs/fig_loops_grid_pct.png", "At the trained 3 passes, cutting 25% from the end drops Inkling from 71% to 48%; deleting 25% at random keeps 65%; 5 passes add nothing; 1 pass stays at 25–40%."),
+    ("results/final/figs/fig_loops_grid.png", "Formatting edits are harmless (69–72%); reordering or removing entities hurts (38–52%); only 3-pass text read at 3 passes reaches 57/80."),
+]
 SHORT = {"e4_scale/": "results/injection/text_route/e4_scale/",
          "extensions/": "results/injection/extensions/",
          "text_route/": "results/injection/text_route/",
@@ -70,7 +74,12 @@ def main():
     trees = {b: set(git("ls-tree", "-r", "--name-only", b).split("\n")) for b in ["origin/main", *branches]}
 
     def resolve(p):
-        if any(matches(p, f) for t in trees.values() for f in t) or p.endswith(("/", "*")):
+        if any(matches(p, f) for t in trees.values() for f in t):
+            return p
+        if p.endswith("/"):  # short folder name: the unique folder on main ending with it
+            hit = sorted({f[:f.index("/" + p) + len(p) + 1] for f in trees["origin/main"] if "/" + p in f})
+            return hit[0] if len(hit) == 1 else p
+        if p.endswith("*"):
             return p
         name = "/" + p.rsplit("/", 1)[-1]
         for t in trees.values():
@@ -111,8 +120,10 @@ def main():
          "",
          f"Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `{src}` @ `{git('rev-parse', '--short', src).strip()}`).",
          "",
-         *([f"**Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead).", ""]
+         *([f"**Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead); see also [`FINAL_RESULTS.md`](../final/FINAL_RESULTS.md), [`CORRECTIONS.md`](../final/CORRECTIONS.md) and [`catalog/`](../final/catalog/).", ""]
            if "results/final/ALL_EXPERIMENTS.md" in trees["origin/main"] else []),
+         *(["**All figures in one place:** [`FIGURES/README.md`](../../FIGURES/README.md) (captions and source paths; the deck set is `FIGURES/01_deck/`).", ""]
+           if "FIGURES/README.md" in trees["origin/main"] else []),
          "## Deck plan v2: slide figures", "",
          "Order and takeaways come from *Deck plan v2* on the shared page (Alan, as Lead and presenter, has final say). The *Do not show* list there is excluded here.", "",
          "| slide | takeaway | file | on main? |", "|---|---|---|---|"]
@@ -127,6 +138,13 @@ def main():
         n, _, t = label.partition(". ") if label[:1].isdigit() else ("backup", "", label)
         L.append(f"| {n if n != last else ''} | {t[:110] if n != last and n != 'backup' else ''} | `{p}` | {status} |")
         last = n
+    # Extra deck backups sent by tab e4 (captions are theirs, quoted verbatim).
+    L += ["", "### Extra backups from tab e4 (Inkling loops grids)", "",
+          "Run IDs `square-20261206-154621`, `forced-20261206-153542`; n=80 per cell, hops 5–8, chance 25%; exact route. Rebuild: `python3 -m src.eval.plot_loops_grid`.", "",
+          "| file | caption (tab e4) | on main? |", "|---|---|---|"]
+    for p, cap in BACKUPS:
+        w = where(p)
+        L.append(f"| `{p}` (+ .pdf) | {cap} | {'yes' if w == 'main' else f'**no**, on `{w}`' if w else '**missing**'} |")
     L += ["", "## Every cited figure, by section (with n, cohort and route on the shared page)", "",
           "| section | claim | file | on main? |", "|---|---|---|---|"]
     for sec, label, p in rest:
