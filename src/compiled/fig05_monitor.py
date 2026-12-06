@@ -41,6 +41,8 @@ def main():
         bars(a, i - w / 2, k, n, col, w)
         bars(a, i + w / 2, kc, nc, CTRL, w)
         a.text(i - w / 2 - .06, 104, f"{k}/{n}", ha="center", fontsize=9)
+        if m == "Qwen3-30B-A3B":
+            a.text(i, 116, "Lead audit hold", ha="center", fontsize=9, color="#b91c1c", style="italic")
         a.text(i + w / 2 + .08, 7, f"{kc}/{nc}", ha="center", fontsize=9, color=GREY)
     a.set_xticks(range(len(A))); a.set_xticklabels([r[0].replace("Qwen3", "Qwen3\n", 1) if False else r[0] for r in A], fontsize=11, rotation=15)
     a.set_ylim(0, 135); a.set_ylabel("answer = the swapped (foil) entity, %", fontsize=14)

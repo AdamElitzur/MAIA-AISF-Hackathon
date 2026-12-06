@@ -20,6 +20,9 @@ M = [
  ("01_deck", "writeup/fig_inkling_checkpoint.png", "Lead's slide 4 figure: native Inkling square checkpoint. Exact."),
  ("01_deck", "results/ablation/qwen17-frozen-heldout-k1-k5/paired.png", "Lead's slide 3 headline: exact Qwen3-1.7B, empty reasoning −46.7 pp [−63.3, −30.0], n=30."),
  ("01_deck", "results/corruption/playground/playground_false_step.png", "Slide 1 illustration: one puzzle, one swapped step (Adam's playground). Illustration, not a result."),
+ ("01_deck", "results/injection/extensions/compile/fig_headline_B.png", "Extensions pick 1: on 7 models a chain cut 3 hops short and forced scores below the same hops asked fresh (+27 to +55 pp); n=40-70/model. Text route."),
+ ("01_deck", "results/injection/extensions/compile/fig_reads.png", "Extensions pick 2: with one hop left the answer survives punctuation, other languages and number format, but not names that no longer match the context. n=20-70/cell; compare each study to its own baseline. Text route."),
+ ("01_deck", "results/injection/extensions/compile/fig_false_repair.png", "Extensions pick 3: a false step is followed when forced at once (23/32, 30/32), mostly repaired when continuing (4/32, 6/32); 2+ consistent false steps 11-13/32; the double-check cue adds little on real traces. Text route."),
  ("02_alan_exact", "results/replay/qwen17-frozen-heldout-k1-k5/accuracy_by_hop.png", "Exact Qwen3-1.7B replay accuracy by hop."),
  ("02_alan_exact", "results/replay/qwen17-heldout-preanswer/fig_preanswer.png", "Exact Qwen3-1.7B pre-answer false-step readout (12/22 vs 0/22)."),
  ("03_adam_data", "results/corruption/repeated/repeated.png", "Repeated corruption: 1 vs 2 false insertions."),
@@ -48,11 +51,15 @@ M = [
  ("07_francesco_text_route", "results/injection/loops_square/fig_square.png", "Interim loops square (superseded by Milly's native square)."),
  ("07_francesco_text_route", "results/injection/effort_sweep/fig_effort.png", "Reasoning effort sweep."),
 ]
+for p in sorted(glob.glob(str(ROOT / "results/injection/extensions/figures/1_summary/*.png"))):
+    if "figpack__" in p or "summary__" in p or "synthesis__" in p:
+        continue
+    M.append(("01b_extensions_deck", str(Path(p).relative_to(ROOT)), f"Extensions deck-ready: {Path(p).stem} (see results/injection/extensions/figures/INDEX.md)."))
 for p in sorted(glob.glob(str(ROOT / "results/injection/surge/*/*.png"))):
     M.append(("08_surge", str(Path(p).relative_to(ROOT)), f"Surge: {Path(p).parent.name} (see RESULT.md alongside)."))
 for p in sorted(glob.glob(str(ROOT / "results/injection/extensions/*/*.png"))):
     M.append(("09_extensions", str(Path(p).relative_to(ROOT)), f"Extensions: {Path(p).parent.name} (see FINDINGS.md alongside)."))
-TITLES = {"01_deck": "Deck figures (start here)", "02_alan_exact": "Alan: exact Qwen3-1.7B replay", "03_adam_data": "Adam: data and corruption",
+TITLES = {"01_deck": "Deck figures (start here)", "01b_extensions_deck": "Extensions tab deck-ready figures (its DECK_v2.md)", "02_alan_exact": "Alan: exact Qwen3-1.7B replay", "03_adam_data": "Adam: data and corruption",
           "04_arjun_ablation": "Arjun: ablation", "05_milly_loops": "Milly: native Inkling loops", "06_e4_final": "Tab e4: final figures",
           "07_francesco_text_route": "Francesco (tab A): text-route figures", "08_surge": "Surge experiments (tab A)", "09_extensions": "Extensions tab"}
 
