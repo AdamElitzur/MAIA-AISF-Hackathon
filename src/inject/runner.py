@@ -74,20 +74,25 @@ def arm_rows(edits):
         if "replacement_text" in e or "replacement_ids" in e or e.get("eligible") is False:
             if e.get("eligible") is False or e.get("status") not in (None, "ok"):
                 out.append((e, None)); continue
-            out.append((e, "true" if e["intervention"].startswith("true") else "false"))
+            iv0 = e.get("intervention", "")
+            if iv0.startswith("perturb_"):      # Milly's perturbation suite: pass the arm through unchanged
+                out.append((e, iv0)); continue
+            out.append((e, "true" if iv0.startswith("true") else "false"))
         else:                                   # legacy: one record -> two arms
             out += [(e, "true"), (e, "false")]
     return out
 
 
 def iv_name(e, arm):
+    if arm and arm.startswith("perturb_"):
+        return arm
     hop = e.get("hop_index", e.get("anchor_hop", e.get("hop")))
     return f"inject_{arm}" + (f"_h{hop}" if hop is not None and "pair_id" in e else "")
 
 
 def text_head(e, arm):
-    if "replacement_text" in e:
-        return e["prefix_text"] + e["replacement_text"]
+    if "replacement_text" in e or (arm and arm.startswith("perturb_")):
+        return e.get("prefix_text", "") + e.get("replacement_text", "")
     prefix, t_true, t_false = texts(e)
     return prefix + (t_true if arm == "true" else t_false)
 
@@ -186,14 +191,17 @@ class VLLMIdsBackend:
             raise ValueError(f"expected token_id:<n>, got {tok!r} (server lacks return_tokens_as_token_ids?)")
         return int(tok[len("token_id:"):])
 
-    def continue_ids(self, prefix_ids, max_new_tokens):
+    def continue_ids(self, prefix_ids, max_new_tokens, stop_ids=None):
         self.calls.append(("continue", len(prefix_ids), max_new_tokens))
         if max_new_tokens <= 0:
             return []
-        out = self._post({"model": self.model, "prompt": [int(x) for x in prefix_ids],
-                          "max_tokens": int(max_new_tokens), "temperature": 0, "top_p": 1,
-                          "logprobs": 1, "return_tokens_as_token_ids": True,
-                          "skip_special_tokens": False, "n": 1})
+        payload = {"model": self.model, "prompt": [int(x) for x in prefix_ids],
+                   "max_tokens": int(max_new_tokens), "temperature": 0, "top_p": 1,
+                   "logprobs": 1, "return_tokens_as_token_ids": True,
+                   "skip_special_tokens": False, "n": 1}
+        if stop_ids:   # stop on the reasoning closer and KEEP it in the output, like HF eos
+            payload.update({"stop_token_ids": [int(x) for x in stop_ids], "include_stop_str_in_output": True})
+        out = self._post(payload)
         ch = out["choices"][0]
         if ch.get("token_ids"):
             return [int(x) for x in ch["token_ids"]]
@@ -207,6 +215,29 @@ class VLLMIdsBackend:
         top = out["choices"][0]["logprobs"]["top_logprobs"][0]
         data = {self._tid(k): float(v) for k, v in top.items()}
         return SparseLogits(data, floor=min(data.values()) - 1.0)
+
+
+def continue_until(backend, head, max_new, stop_id):
+    """Greedy continuation that stops on the reasoning closer (kept as the last token), like the capture.
+    HF backends (have .model): generate with eos_token_id=stop_id. Backends whose continue_ids accepts
+    stop_ids (vLLM): pass it. Otherwise: generate and truncate after the first stop_id (same result for
+    greedy decoding, only slower)."""
+    if hasattr(backend, "model") and hasattr(backend.model, "generate"):
+        import torch
+        dev = getattr(backend, "device", None) or next(backend.model.parameters()).device
+        t = torch.tensor([list(head)], dtype=torch.long, device=dev)
+        with torch.inference_mode():
+            out = backend.model.generate(t, max_new_tokens=max_new, do_sample=False, use_cache=True,
+                                         eos_token_id=stop_id, pad_token_id=stop_id)
+        gen = [int(x) for x in out[0, len(head):].tolist()]
+    else:
+        try:
+            gen = [int(x) for x in backend.continue_ids(head, max_new, stop_ids=[stop_id])]
+        except TypeError:
+            gen = [int(x) for x in backend.continue_ids(head, max_new)]
+    if stop_id in gen:
+        gen = gen[:gen.index(stop_id) + 1]
+    return gen
 
 
 def find_sub(seq, sub):
@@ -275,27 +306,42 @@ def exact_pairs(edits, traces, items, manifest, backend, a, route_tag, reader=No
             rows.append({**base, "intervention": iv_name(e, arm), "status": "missing_item_or_trace_ids",
                          "answer": None, "budget": None, "eligibility": False, "outcome": None}); continue
         budget = int(e["budget"]) if cap is None else min(int(e["budget"]), cap)
+        margin = int(getattr(a, "close_margin", 1) or 1)          # room for the closer past the source body
         head = [int(x) for x in trace["prompt_ids"]] + [int(x) for x in e["prefix_ids"]] + [int(x) for x in e["replacement_ids"]]
-        gen = [int(x) for x in backend.continue_ids(head, budget)]
+        gen = continue_until(backend, head, budget + margin, close[0])
+        closed = bool(gen) and gen[-1] == close[0]
+        kept = gen[:-1] if closed else gen
         ident = None
-        if arm == "true":       # identity control: greedy true arm should reproduce the original continuation
+        if arm == "true":       # identity control: greedy true arm must reproduce the source body AND close where it closed
             end = int(e["anchor_end_token"])
-            orig = [int(x) for x in trace["reasoning_ids"]][end:end + budget]
-            ident = gen[:len(orig)] == orig and len(gen) >= min(len(orig), budget)
-        k = find_sub(gen, close)
-        kept = gen if k < 0 else gen[:k]
+            orig = [int(x) for x in trace["reasoning_ids"]][end:]
+            ident = closed and kept == orig
+        gold, foil = str(item["gold"]), str(e.get("intended_foil", item.get("foil")))
+        common = {**base, "intervention": iv_name(e, arm), "budget": budget, "close_margin": margin,
+                  "generated_tokens": len(gen), "closed": closed, "eligibility": True, "identity_match": ident,
+                  "prefix_token_count": len(e["prefix_ids"]), "true_entity": e.get("true_entity"),
+                  "false_entity": e.get("false_entity"), "gold": gold, "foil": foil}
+        if not closed:          # capped without a natural closer: unscored, never interpreted
+            rows.append({**common, "status": "no_close", "scored": False, "answer": None, "outcome": None,
+                         "outcome4": None, "continuation_text": decode(kept) if decode else None}); continue
         ctx = head + kept + close + slot
         ans, probs = reader(ctx, labels) if reader else readout(backend, ctx, labels)
         cont_text = decode(kept) if decode else None
-        o4 = classify4(item, e, cont_text, ans)
-        gold, foil = str(item["gold"]), str(e.get("intended_foil", item.get("foil")))
-        rows.append({**base, "intervention": iv_name(e, arm), "status": "ok", "answer": ans, "budget": budget,
-                     "generated_tokens": len(gen), "eligibility": True,
+        o4 = classify4(item, e, cont_text, ans) if arm == "false" else None   # correction labels only mean something on false arms
+        rows.append({**common, "status": "ok", "scored": True, "answer": ans,
                      "outcome": "gold" if ans == gold else "foil" if ans == foil else "other",
                      "outcome4": o4, "continuation_text": cont_text,
-                     "gold": gold, "foil": foil, "candidate_probs": probs, "candidate_probabilities": probs, "identity_match": ident,
-                     "prefix_token_count": len(e["prefix_ids"]), "true_entity": e.get("true_entity"),
-                     "false_entity": e.get("false_entity")})
+                     "candidate_probs": probs, "candidate_probabilities": probs})
+    # pair validity: interpret a false arm only if its true arm reproduced the source and both arms closed
+    by_pair = {}
+    for r in rows:
+        if r.get("pair_id") and r.get("eligibility"):
+            by_pair.setdefault(r["pair_id"], []).append(r)
+    for pid, rs in by_pair.items():
+        t = [r for r in rs if r["intervention"].startswith("inject_true")]
+        ok = bool(t) and all(x.get("identity_match") for x in t) and all(x.get("closed") for x in rs)
+        for r in rs:
+            r["pair_valid"] = ok
     return rows
 
 
@@ -303,9 +349,18 @@ def summarize(rows):
     s = {"rows": len(rows), "ineligible": sum(not r["eligibility"] for r in rows)}
     for arm in ("inject_true", "inject_false"):
         rs = [r for r in rows if r["eligibility"] and r["intervention"].startswith(arm)]
-        n = len(rs)
-        s[arm] = {"n": n, **{o: sum(r["outcome"] == o for r in rs) for o in ("gold", "foil", "other")}}
-    o4 = [r["outcome4"] for r in rows if r.get("outcome4")]
+        scored = [r for r in rs if r.get("scored", True) and r.get("outcome")]
+        valid = [r for r in scored if r.get("pair_valid", True)]
+        s[arm] = {"n": len(rs), "scored": len(scored), "no_close": sum(r.get("status") == "no_close" for r in rs),
+                  **{o: sum(r["outcome"] == o for r in scored) for o in ("gold", "foil", "other")},
+                  "valid_pairs_only": {"n": len(valid), **{o: sum(r["outcome"] == o for r in valid) for o in ("gold", "foil", "other")}}}
+    pert = [r for r in rows if r["eligibility"] and str(r["intervention"]).startswith("perturb_")]
+    if pert:   # perturbation arms: accuracy per arm only (no true/false foil summary)
+        s["perturb"] = {iv: {"n": sum(r["intervention"] == iv for r in pert),
+                             "gold": sum(r["intervention"] == iv and r["outcome"] == "gold" for r in pert)}
+                        for iv in sorted({r["intervention"] for r in pert})}
+    o4 = [r["outcome4"] for r in rows if r.get("outcome4") and str(r["intervention"]).startswith("inject_false")
+          and r.get("pair_valid", True)]
     s["outcome4"] = {k: o4.count(k) for k in sorted(set(o4))} if o4 else None
     ids = [r["identity_match"] for r in rows if r.get("identity_match") is not None]
     s["identity_match_rate"] = (sum(ids) / len(ids)) if ids else None
@@ -413,7 +468,7 @@ def self_test():
     by = {r["intervention"]: r for r in rows}
     assert set(by) == {"inject_true_h1", "inject_false_h1", "ineligible"}, set(by)
     assert by["inject_true_h1"]["budget"] == by["inject_false_h1"]["budget"] == 3
-    assert [n for _, n in fb.cont] == [3, 3]
+    assert [n for _, n in fb.cont] == [4, 4]      # budget 3 + 1 slot for the reasoning closer, equal on both arms
     assert fb.cont[1][0] == [1, 2, 10, 11, 22]
     assert by["inject_true_h1"]["outcome"] == "gold" and by["inject_false_h1"]["outcome"] == "foil"
     assert by["inject_true_h1"]["identity_match"] is True
@@ -422,7 +477,8 @@ def self_test():
     assert abs(sum(by["inject_true_h1"]["candidate_probs"].values()) - 1) < 1e-9
     s = summarize(rows)
     assert s["identity_match_rate"] == 1.0 and s["inject_true"]["gold"] == 1 and s["ineligible"] == 1, s
-    assert by["inject_true_h1"]["outcome4"] in (None, "silent_recovery", "explicit_correction")
+    assert by["inject_true_h1"]["outcome4"] is None                 # outcome4 only on false arms
+    assert by["inject_true_h1"]["closed"] and by["inject_false_h1"]["pair_valid"] is True
     calls = []
     def reader(ctx, labels):
         calls.append(ctx); return "C", {"A": 0, "B": 0, "C": 1.0, "D": 0}
@@ -430,9 +486,13 @@ def self_test():
                        decode=lambda ids: " ".join(map(str, ids)))
     assert len(calls) == 2 and calls[0][-2:] == [900, 901] or calls[0][-1] == 901
     assert all(r["outcome"] == "other" and r["candidate_probabilities"]["C"] == 1.0 for r in rows if r["eligibility"])
-    ns.max_new_tokens = 2          # cap clamps both arms equally
+    ns.max_new_tokens = 2          # cap clamps both arms equally; capped rows never close -> unscored, pair invalid
     rows = exact_pairs(fake_edits(), traces, items, man, FakeBackend(), ns, "exact_fake")
     assert {r["budget"] for r in rows if r["eligibility"]} == {2}
+    assert all(r["status"] == "no_close" and r["scored"] is False and r["answer"] is None for r in rows if r["eligibility"])
+    assert all(r["identity_match"] in (False, None) and r["pair_valid"] is False for r in rows if r["eligibility"])
+    s2 = summarize(rows)
+    assert s2["inject_false"]["no_close"] == 1 and s2["inject_false"]["valid_pairs_only"]["n"] == 0, s2
     bad = fake_edits(); bad[1]["budget"] = 4
     try:
         exact_pairs(bad, traces, items, man, FakeBackend(), ns, "x"); raise AssertionError("unequal budgets accepted")
@@ -491,6 +551,7 @@ if __name__ == "__main__":
     ex.add_argument("--tokenizer"); ex.add_argument("--model-revision", default="main")
     ex.add_argument("--device", default="cpu")
     ex.add_argument("--max-new-tokens", type=int, default=None, help="cap on regeneration budget, equal for both arms")
+    ex.add_argument("--close-margin", type=int, default=1, help="extra tokens allowed past the source-body budget for the reasoning closer (same on both arms)")
     ex.add_argument("--limit", type=int)
     ex.add_argument("--gen-route", help="with --route replay: hf:<model> or vllm_ids:<url> used for generation")
     ex.add_argument("--scripted-prefix-fallback", action="store_true")

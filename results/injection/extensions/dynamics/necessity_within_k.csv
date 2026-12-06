@@ -1,0 +1,7 @@
+model,armr,mh_odds_ratio_within_k,rows_in_mixed_strata
+Inkling-2-Mini(3p),inject_false/continue,2.901234567901234,230
+Inkling-2-Mini(3p),inject_false/force,,234
+Inkling-2-Mini(3p),override2/continue,0.47270306258322237,226
+Qwen3-32B,inject_false/continue,0.0,85
+Qwen3-32B,inject_false/force,,94
+Qwen3-32B,override2/continue,0.0,77

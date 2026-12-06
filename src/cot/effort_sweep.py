@@ -14,7 +14,7 @@ from .score import parse
 MODELS = {"inkling-2-mini": ("thinkingmachines/inkling-2-mini", "PrimeIntellect"),
           "qwen3-32b": ("qwen/qwen3-32b", "DeepInfra")}
 SETTINGS = {  # name -> reasoning object
-    "off": {"enabled": False},
+    "off": {"enabled": False}, "immediate": {"enabled": False}, "default": {"enabled": True},
     "minimal": {"effort": "minimal"}, "low": {"effort": "low"},
     "medium": {"effort": "medium"}, "high": {"effort": "high"},
     "mt64": {"max_tokens": 64}, "mt256": {"max_tokens": 256}, "mt1024": {"max_tokens": 1024},
@@ -37,8 +37,9 @@ def load_items(per_k, ks):
 
 def call(model, item, setting):
     mid, prov = MODELS[model]
-    body = {"model": mid, "messages": [{"role": "user", "content": prompt_text(item, "cot")}],
-            "temperature": 0.0, "seed": 0, "max_tokens": 6000, "reasoning": SETTINGS[setting],
+    imm = setting == "immediate"   # no_cot prompt + 64-token cap, same as backends.OpenRouter.no_cot
+    body = {"model": mid, "messages": [{"role": "user", "content": prompt_text(item, "no_cot" if imm else "cot")}],
+            "temperature": 0.0, "seed": 0, "max_tokens": 64 if imm else 6000, "reasoning": SETTINGS[setting],
             "provider": {"order": [prov], "allow_fallbacks": False}}
     row = {"model": model, "item_id": item["id"], "k": item["k"], "setting": setting}
     try:
@@ -110,10 +111,12 @@ def summarize(rows, per_k_cap=None):
         acc = [1.0 if r["correct"] else 0.0 for r in rs]   # errors/parse fails count as wrong
         lo, hi = boot_ci(acc, rng)
         rw = [r["reasoning_words"] for r in rs if r.get("reasoning_words") is not None]
+        cw = [r["content_words"] for r in rs if r.get("content_words") is not None]
         ct = [r["completion_tokens"] for r in rs if r.get("completion_tokens")]
         out.append(dict(model=m, k=k, setting=s, accuracy=round(float(np.mean(acc)), 4),
                         ci_lo=round(float(lo), 4), ci_hi=round(float(hi), 4),
                         mean_reasoning_words=round(float(np.mean(rw)), 1) if rw else "",
+                        mean_visible_reply_words=round(float(np.mean(cw)), 1) if cw else "",
                         mean_completion_tokens=round(float(np.mean(ct)), 1) if ct else "",
                         n=len(rs), n_errors=sum(1 for r in rs if r.get("error")),
                         n_parse_fail=sum(1 for r in rs if not r.get("error") and r["pred"] is None),
@@ -131,9 +134,9 @@ def report(a):
     with open(OUT / "rows_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(S[0])); w.writeheader(); w.writerows(S)
     plot_settings = a.plot_settings.split(",")
-    cols = {"off": "#000000", "minimal": "#E69F00", "low": "#56B4E9", "medium": "#009E73",
+    cols = {"immediate": "#000000", "off": "#7F7F7F", "default": "#999999", "minimal": "#E69F00", "low": "#56B4E9", "medium": "#009E73",
             "high": "#D55E00", "mt64": "#CC79A7", "mt256": "#0072B2", "mt1024": "#F0E442"}
-    mk = {"off": "s", "minimal": "o", "low": "^", "medium": "D", "high": "v", "mt64": "P", "mt256": "X", "mt1024": "*"}
+    mk = {"immediate": "s", "off": "x", "default": "h", "minimal": "o", "low": "^", "medium": "D", "high": "v", "mt64": "P", "mt256": "X", "mt1024": "*"}
     plt.rcParams.update({"font.size": 13, "axes.titlesize": 14, "axes.labelsize": 14, "legend.fontsize": 12})
     fig, ax = plt.subplots(2, 2, figsize=(15, 10.5))
     for i, m in enumerate(MODELS):
@@ -145,16 +148,16 @@ def report(a):
             a0.errorbar(ks, [x["accuracy"] for x in d],
                         yerr=[[x["accuracy"] - x["ci_lo"] for x in d], [x["ci_hi"] - x["accuracy"] for x in d]],
                         color=cols[s], marker=mk[s], ms=7, lw=2, capsize=3, label=s, alpha=.9)
-            dd = [x for x in d if x["mean_reasoning_words"] != ""]
+            dd = [x for x in d if x["mean_reasoning_words"] != "" and s in ("immediate", "off", "minimal", "default")]
             a1 = ax[i, 1]
-            a1.scatter([x["mean_reasoning_words"] for x in dd], [x["accuracy"] for x in dd], color=cols[s],
+            a1.scatter([float(x["mean_reasoning_words"]) + float(x["mean_visible_reply_words"]) for x in dd], [x["accuracy"] for x in dd], color=cols[s],
                        marker=mk[s], s=70, label=s, alpha=.9)
             for x in dd:
-                a1.annotate(str(x["k"]), (x["mean_reasoning_words"], x["accuracy"]), fontsize=11,
-                            xytext=(4, 4), textcoords="offset points")
+                a1.annotate(str(x["k"]), (float(x["mean_reasoning_words"]) + float(x["mean_visible_reply_words"]), x["accuracy"]), fontsize=11,
+                            xytext=(3, 3 + 6 * (s == "off")), textcoords="offset points")
         ax[i, 0].set_title(f"{m}: accuracy vs hops k"); ax[i, 0].set_xlabel("hops k"); ax[i, 0].set_ylabel("accuracy (95% bootstrap CI)")
         ax[i, 0].set_ylim(-0.03, 1.05); ax[i, 0].legend(title="reasoning setting", ncol=2)
-        ax[i, 1].set_title(f"{m}: accuracy vs written reasoning (labels = k)"); ax[i, 1].set_xlabel("mean reasoning words")
+        ax[i, 1].set_title(f"{m}: accuracy vs written words (labels = k)"); ax[i, 1].set_xlabel("mean written words (reasoning + visible reply)")
         ax[i, 1].set_ylabel("accuracy"); ax[i, 1].set_ylim(-0.03, 1.05)
         for a_ in ax[i]: a_.grid(alpha=.3)
     fig.tight_layout()
@@ -165,10 +168,10 @@ def report(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); sp = p.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("run")
-    r.add_argument("--settings", default="off,minimal,low,medium,high")
+    r.add_argument("--settings", default="immediate,off,default,minimal,low,medium,high")
     r.add_argument("--models", default=",".join(MODELS))
     r.add_argument("--per-k", type=int, default=20); r.add_argument("--ks", default="1,2,3,4,5,6,7,8")
     r.add_argument("--workers", type=int, default=16)
-    q = sp.add_parser("report"); q.add_argument("--plot-settings", default="off,minimal,low,medium,high")
+    q = sp.add_parser("report"); q.add_argument("--plot-settings", default="immediate,off,default,minimal,low,medium,high")
     a = p.parse_args()
     run(a) if a.cmd == "run" else report(a)

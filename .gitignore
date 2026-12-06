@@ -67,3 +67,5 @@ Thumbs.db
 
 # Organizer context copied locally for this hackathon
 .hackathon-context/
+dashboard/data.json
+dashboard/index.html

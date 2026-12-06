@@ -194,4 +194,7 @@ def get_model(name):
         return m
     if name in MODELS:
         return MODELS[name]()
+    if "@" in name:                  # "vendor/model@Provider" pins one OpenRouter provider
+        model, provider = name.split("@", 1)
+        return OpenRouter(model, provider=provider)
     return OpenRouter(name)          # any OpenRouter model id
