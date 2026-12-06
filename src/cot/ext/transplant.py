@@ -222,6 +222,30 @@ def analyze(args):
                 if ck:
                     w.writerow([key[0], S(key[1]), S(key[2]), key[3], key[4], k] + stat(ck))
     ms = list(MODELS)
+    # A cut is "derived" when the writer's prefix names every chain entity up to the cut. Inkling often opens by
+    # copying the fact list, so its first mention of chain[j] can come before it has derived anything.
+    items, pre = prefixes()
+    der = {(m, i, items[i]["k"] - j): all(word(e).search(t) for e in items[i]["chain"][:j + 1])
+           for i, d in pre.items() for m, c in d.items() for j, t in c.items() if j >= 1}
+    with open(OUT / "by_derived.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["reader", "writer", "hops_left", "prefix_names_all_earlier_hops", "correct", "n", "acc", "ci_lo", "ci_hi"])
+        for left in (1, 2, 3):
+            for reader in ms:
+                for writer in ms:
+                    c = cell[("transplant", reader, writer, "original", left)]
+                    for flag in (True, False):
+                        w.writerow([S(reader), S(writer), left, flag] + stat({i: v for i, v in c.items() if der[(writer, i, left)] == flag}))
+    with open(OUT / "contrasts_derived_only.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["contrast", "hops_left", "diff", "ci_lo", "ci_hi", "n_items_paired"])
+        for left in (1, 2, 3):
+            ok = lambda c: {i: v for i, v in c.items() if all(der[(m, i, left)] for m in ms)}
+            T = lambda r, wr: ok(cell[("transplant", r, wr, "original", left)])
+            for m in ms:
+                o = [x for x in ms if x != m][0]
+                w.writerow([f"reader_{S(m)}:other_writer_minus_own_writer", left] + [round(v, 3) for v in boot_diff(T(m, o), T(m, m))])
+                w.writerow([f"writer_{S(m)}:reader_Inkling_minus_reader_Qwen", left] + [round(v, 3) for v in boot_diff(T(ms[0], m), T(ms[1], m))])
+            for m in ms:
+                w.writerow([f"{S(m)}_own_derived_only_acc(correct/n in diff,n cols)", left, "", sum(T(m, m).values()), "", len(T(m, m))])
     own = lambda m, left=1: cell[("transplant", m, m, "original", left)]
     with open(OUT / "contrasts.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["contrast", "reader", "hops_left", "diff", "ci_lo", "ci_hi", "n_items_paired"])
@@ -278,7 +302,7 @@ def analyze(args):
     ax.set_ylim(0, 1.05); ax.set_ylabel("forced-answer accuracy, 1 hop left"); ax.legend(fontsize=8, loc="lower right")
     ax.set_title("What must the reasoning slot contain? (reader = writer, k = 5-8)", fontsize=10); ax.grid(alpha=0.3, axis="y")
     fig.tight_layout(); fig.savefig(OUT / "fig_transplant.png", dpi=150)
-    for n in ("cells.csv", "contrasts.csv", "paraphrase_drops.csv"):
+    for n in ("cells.csv", "contrasts.csv", "by_derived.csv", "contrasts_derived_only.csv", "paraphrase_drops.csv"):
         txt = open(OUT / n).read()
         print("==", n); print("\n".join(l for l in txt.splitlines() if n != "cells.csv" or ",5-8," in l or l.startswith("exp")))
     print("rows", len(rows), "unparsed", sum(r["pred"] is None for r in rows))
