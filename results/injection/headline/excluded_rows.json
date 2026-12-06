@@ -1,0 +1,26 @@
+{
+ "Inkling 2 Mini|false_d1": [
+  29,
+  360
+ ],
+ "Inkling 2 Mini|true": [
+  126,
+  1140
+ ],
+ "Inkling 2 Mini|false_d2plus": [
+  120,
+  780
+ ],
+ "Qwen3-32B|false_d1": [
+  10,
+  360
+ ],
+ "Qwen3-32B|true": [
+  39,
+  1140
+ ],
+ "Qwen3-32B|false_d2plus": [
+  31,
+  780
+ ]
+}
