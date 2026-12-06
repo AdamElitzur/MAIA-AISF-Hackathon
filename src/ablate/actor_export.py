@@ -1,4 +1,4 @@
-﻿"""Normalize Alan's shared exact-token scorer output into compact analysis rows."""
+"""Normalize Alan's shared exact-token scorer output into compact analysis rows."""
 
 import argparse
 import json
