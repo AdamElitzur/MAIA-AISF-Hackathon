@@ -101,7 +101,7 @@ At 25% removed, Qwen3-32B is at 48%, above its 32% floor, and reaches the floor 
 **Formatting and wording** (`perturb_text/readout_pre/`, `surge/paraphrase/`).
 - **Punctuation, case, whitespace, one-line and stopword edits:** among parsed answers, accuracy stays at 94-97%.
 - **Entity names only:** 97% (Qwen3-32B) and 100% (Inkling).
-- **Paraphrased or translated traces:** accuracy is no lower than on the clean cut, and on cross-model reading it is 0.96-1.00 for every variant. Content carries the answer, not exact wording.
+- **Paraphrased or translated traces:** no observed loss vs the clean cut (several cells improve, likely by repairing residual cut errors), and on cross-model reading it is 0.96-1.00 for every variant. Content carries the answer, not exact wording.
 - **Native Inkling ranking** (Milly; n=80; exact): punctuation and layout score 55-58/80 vs identity 57/80. Masking entities scores 33, reversing the order 32, keeping entities only 30, and no CoT 25.
 
 ### 2.4 Full-trace ablation hides reliance
@@ -176,7 +176,7 @@ Adam's same-text test (`results/corruption/same_text/`; text route; Wilson). Eve
 | GLM-4.7 Flash | 34/40 | 71-93 |
 | Llama-3.3-70B | 24/40 | 45-74 |
 
-The unedited control is 0/40, except Llama at 1/40. Inkling's lower follow rate on its own reasoning comes from the text it writes, not from Inkling as a reader. Caveat: the prefix uses the puzzle's fact wording, so the false sentence reads like a quoted fact.
+The unedited control is 0/40, except Llama at 1/40. Inkling's lower follow rate on its own reasoning comes from the text it writes, not from Inkling as a reader. The prefix uses the puzzle's fact sentences verbatim (40/40). An own-words control with the same 40 items (`results/corruption/same_text_own_words/`) gives Inkling 37/40, Qwen3-32B 34/40, Qwen3-30B-A3B 34/40, Phi-4 38/40, Qwen3.5-9B 37/40 and Llama-3.3-70B 15/40, so quoted-fact wording does not explain the result. Wording does change repair: under continuation, Qwen3.5-9B corrects 17/40 on own words vs 0/40 on fact wording.
 
 **Transplant** (`transplant/TRANSPLANT.md`; 80-item cohort; parsed answers only). Rows are the writer, columns the reader:
 
@@ -265,7 +265,7 @@ Milly's runs (B200, temperature 0, hops 5-8, n=80 per cell). Full CoT is 120/120
 |---|---|---|---|
 | 0% | 39% | 71% | 71% |
 | 25%, truncate end | 28% | 48% (38/80) | 49% |
-| 25%, random words | 39% | 65% (52/80) | 65% |
+| 25%, random words | 39% | 65% (52/80; −6.25 pp [−11.25,−1.25] vs 57/80) | 65% |
 
 - **3 passes minus 1 pass at zero removal:** +32.5 pp [21.25,43.75] (paired, 10,000 resamples).
 - **Random minus tail truncation at 25% removed and 3 passes:** +17.5 pp [6.25,28.75].
@@ -329,7 +329,7 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 - **Check the final written inference against the facts.** A fact check catches single planted errors (323/323, 41/41) but misses some consistent false chains (17/21, 27/36). An LLM monitor with the facts flags about 84% of false steps; without them, 25% for Qwen3-32B (3.7).
 - **Visible repair exists, with limits.** Continuing their own reasoning, models usually correct a false step in writing. They do not when the false value arrives before the true value is on the page (60/262), when two false steps agree, or closed-book (3.4, 2.5). Handed a clean false chain, most models just follow it (3.2).
 - **A faithful-looking chain is not enough.** Swapping a last-hop fact moved the answer in every clean continuation while the CoT was unedited: Qwen3-14B 102/102, Qwen3-32B 62/62, Inkling 37/37 (3.7). Inkling resists a false written step but not a tampered context. On arithmetic, a recompute check misses wrong answers whose written text is all true (0/33, 1/73).
-- **Wording is not the channel.** Paraphrase, translation and formatting edits leave accuracy unchanged (2.3), so a monitor can read content and ignore surface form.
+- **Wording is not the channel.** Paraphrase, translation and formatting edits show no observed loss (2.3), so a monitor can read content and ignore surface form.
 - **Silent computation changes what the text shows.** More loop passes finish missing steps silently (39%→71%, 4.1). A loop-count stress test belongs in CoT monitoring evaluations.
 - **Scope.** Natural multi-hop QA did not show steering (MuSiQue foil 0%). The effect needs a chain whose answer is derived in the text.
 
