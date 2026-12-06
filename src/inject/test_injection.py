@@ -3,6 +3,7 @@
 import unittest
 
 from src.inject.injection import (build_chain_edits, build_edits, build_preanswer_edits, classify_outcome,
+                                  exact_leaderboard_row, position_table,
                                   find_text_anchors, outcome_table,
                                   run_injection, token_offsets)
 
@@ -295,6 +296,28 @@ class ChainEditTests(unittest.TestCase):
                      foil_path=["Start", "BridgeFoil", "AnswerFoil"])
         rows, _ = build_chain_edits(traces, [short], tokenizer)
         self.assertEqual([(row["status"], row["eligible"]) for row in rows], [("fewer_than_two_intermediates", False)])
+
+
+class LeaderboardRowTests(unittest.TestCase):
+    def test_exact_row_splits_follow_rate_by_steps_remaining(self):
+        def score(item, arm, d, answer):
+            return {"item_id": item, "intervention": arm, "steps_remaining": d, "gold": "A", "intended_foil": "B",
+                    "answer": answer, "candidate_probabilities": {"A": 0.9, "B": 0.1, "C": 0.0, "D": 0.0}}
+        scores = [score("i1", "false_preanswer", 1, "B"), score("i1", "true_preanswer", 1, "A"),
+                  score("i2", "false_preanswer", 1, "A"), score("i2", "true_preanswer", 1, "A"),
+                  score("i1", "false_preanswer", 2, "A"), score("i1", "true_preanswer", 2, "A")]
+        replay = [{"item_id": i, "intervention": arm, "correct": ok, "model": "m", "status": "ok"}
+                  for i, full, empty in (("i1", True, False), ("i2", True, True))
+                  for arm, ok in (("full", full), ("empty", empty))]
+        row = exact_leaderboard_row(scores, replay, draws=200)
+        self.assertEqual((row["route"], row["n_items"], row["full_acc"], row["immediate_acc"], row["necessity_gap"]),
+                         ("exact", 2, 1.0, 0.5, 0.5))
+        self.assertEqual((row["false_follow_d1"], row["true_follow_d1"], row["follow_gap_d1"], row["false_follow_d2p"]),
+                         (0.5, 0.0, 0.5, 0.0))
+        self.assertNotIn("reliance_index", row)
+        table = position_table(scores)
+        self.assertEqual([(r["steps_remaining"], r["pairs"], r["false_foil"], r["true_foil"]) for r in table],
+                         [(1, 2, 1, 0), (2, 1, 0, 0)])
 
 
 if __name__ == "__main__":

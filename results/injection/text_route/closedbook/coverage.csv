@@ -1,2 +1,3 @@
 model,route,hop_count,items,traces,injection_rows,eligible_anchors,absent_anchors,errors,parse_fails,scored_rows,one_hop_items,note
-thinkingmachines/inkling-2-mini,or_text_prefill,2,120,240,211,71,140,0,9,62,0,
+thinkingmachines/inkling-2-mini,or_text_prefill,2,120,240,480,168,312,0,20,148,0,
+qwen/qwen3-32b,or_text_prefill,2,120,240,480,187,292,1,9,179,0,
