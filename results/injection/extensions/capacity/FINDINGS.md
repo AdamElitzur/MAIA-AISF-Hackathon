@@ -6,14 +6,12 @@
 | model | fit | params (95% CI) | k50 (95% CI) | AIC | BIC | leave-one-k-out LL | GOF p |
 |---|---|---|---|---|---|---|---|
 | inkling | M1 per-hop p^(k-1) | 0.843 (0.813-0.868) | 5.06 (4.35-5.9) | 209.98 | 213.46 | -112.31 | 0.0 |
-| inkling | M1b per-hop p^k | 0.881 (0.86-0.9) | 5.47 (4.6-6.58) | 227.29 | 230.77 | -122.66 | 0.0 |
 | inkling | M2 probit capacity (c,s) | 5.4 (5.05-5.7); 0.9 (0.55-1.2) | 5.4 (5.05-5.7) | 154.8 | 161.76 | -76.44 | 0.9191 |
 | inkling | M3 hard step (c,lapse) | 5.5 (4.5-6.5); 0.059 (0.009-0.105) | 5.5 (4.5-6.5) | 181.0 | 187.96 | -102.75 | 0.0001 |
 | qwen | M1 per-hop p^(k-1) | 0.788 (0.751-0.825) | 3.91 (3.42-4.6) | 227.66 | 231.14 | -117.86 | 0.0 |
-| qwen | M1b per-hop p^k | 0.843 (0.815-0.868) | 4.06 (3.39-4.9) | 247.15 | 250.63 | -129.07 | 0.0 |
 | qwen | M2 probit capacity (c,s) | 4.35 (4.05-4.9); 0.75 (0.15-1.3) | 4.35 (4.05-4.9) | 192.46 | 199.42 | -99.39 | 0.7168 |
 | qwen | M3 hard step (c,lapse) | 4.5 (3.5-4.5); 0.059 (0.001-0.091) | 4.5 (3.5-4.5) | 207.71 | 214.67 | -119.7 | 0.0042 |
-M1 uses p^(k-1) because hop 1 is a direct lookup of the named entity (both models 30/30 at k=1); p^k shown as M1b. k50 = hop count where accuracy is halfway from 1 to chance (0.625). Tail vs chance (binomial vs 0.25): Inkling k=7-8 12/60 p=0.456; Qwen 15/60 p=1.0 -> tail is statistically indistinguishable from guessing (n=60 each; CIs in floor_tests.csv). Chance implied by each model's own letter bias on these items: Inkling 0.246, Qwen 0.247. Second item set (adam_heldout, n=50/k, not used in fit), observed vs M2 95% prediction interval: inkling k=3: 50 vs [48,50]; inkling k=4: 50 vs [43,50]; qwen k=3: 50 vs [45,50]; qwen k=4: 43 vs [30,47].
+M1 uses p^(k-1) because hop 1 is a direct lookup of the named entity (both models 30/30 at k=1); the p^k variant (M1b, in capacity_fits.csv) fits worse (AIC +17 Inkling, +19 Qwen). k50 = hop count where accuracy is halfway from 1 to chance (0.625). Tail vs chance (binomial vs 0.25): Inkling k=7-8 12/60 p=0.456; Qwen 15/60 p=1.0 -> tail is statistically indistinguishable from guessing (n=60 each; CIs in floor_tests.csv). Chance implied by each model's own letter bias on these items: Inkling 0.246, Qwen 0.247. Second item set (adam_heldout, n=50/k, not used in fit), observed vs M2 95% prediction interval: inkling k=3: 50 vs [48,50]; inkling k=4: 50 vs [43,50]; qwen k=3: 50 vs [45,50]; qwen k=4: 43 vs [30,47].
 
 ## 2. Error structure of wrong immediate answers (k>=2)
 | model | n wrong | designated foil (95% CI), p vs 1/3 | wrong picks A/B/C/D (expected if uniform) | letter chi2 p | final-fact listed first/mid/last among wrong options, chi2 p |
