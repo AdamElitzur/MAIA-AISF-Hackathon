@@ -504,7 +504,7 @@ def sec_team():
               ("Alan", "Qwen exact replay (Lead)", "Captured Qwen3-1.7B traces once on the H100 and verified token-exact replay of every edit.", "src/exp/capture.py, results/replay/"),
               ("Arjun", "Masks and ablation", "Built matched-index deletion and substitution masks and the paired bootstrap analysis.", "src/exp/ablation.py, results/ablation/"),
               ("Francesco", "False-step injection", "Ran the false-step and cut/delete experiments on Qwen3-32B and Inkling 2 Mini, with leak checks.", "src/inject/runner.py, results/injection/"),
-              ("Milly", "Inkling loops", "Ran the Inkling varloop model at 1 and 3 passes with exact tokens, including the writer × reader and perturbation panels.", "src/loops/, results/loops/")]
+              ("Milly", "Inkling loops and this page", "Got Inkling's looped model running with exact tokens on a B200 at 1 and 3 passes (120 items, 6,610 rows). Ran the writer × reader 2×2, the CoT perturbation ranking, the passes × %-ablated square (1/3/5 passes) and the prompt swap. Built this presentation page and the team-status dashboard.", "src/loops/, results/loops/")]
     cards = "".join(f'<div class="person"><b>{n}</b><span>{r}</span><p>{d}</p><code>{p}</code></div>' for n, r, d, p in people)
     return f"""
 <section id="team"><div class="kicker">10 · Team and reproduction</div>
