@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Tiny coordination CLI. One file per task/note => no merge conflicts.
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"; T="$ROOT/collab/tasks"; L="$ROOT/collab/log"
+WHO="${COLLAB_WHO:-$(git config user.name 2>/dev/null || echo unknown)}"
+WHO="${WHO// /-}"
+slug() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40; }
+now()  { date -u +%Y-%m-%dT%H:%MZ; }
+find_task() {
+  local m; m=$(ls "$T" | grep -F -- "$1" | grep '\.md$' || true)
+  [ -n "$m" ] || { echo "no task matching '$1'" >&2; exit 1; }
+  [ "$(printf '%s\n' "$m" | wc -l)" -eq 1 ] || { echo "ambiguous '$1':" >&2; echo "$m" >&2; exit 1; }
+  echo "$T/$m"
+}
+setf() { # file key value  (frontmatter only)
+  local v; v=$(printf '%s' "$3" | sed 's/[&|\\]/\\&/g')
+  if sed -n '2,/^---$/p' "$1" | grep -q "^$2:"; then sed -i "2,/^---\$/ s|^$2:.*|$2: $v|" "$1"
+  else sed -i "0,/^---\$/! {0,/^---\$/ s|^---\$|$2: $v\n---|}" "$1"; fi
+}
+fm() { awk -v k="$1" 'NR>1 && /^---$/ {exit} index($0,k": ")==1 {print substr($0,length(k)+3)}'; }
+row() { # reads a task file on stdin; args: id branch
+  local c; c=$(cat)
+  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(fm status <<<"$c")" "$1" "$(fm lane <<<"$c")" \
+    "$(fm owner <<<"$c")" "$(fm title <<<"$c")" "$2"
+}
+cmd="${1:-status}"; shift || true
+case "$cmd" in
+  new)
+    [ $# -ge 1 ] || { echo 'usage: collab new "title" [lane]' >&2; exit 1; }
+    id="$(date -u +%H%M)-$(slug "$1")"; f="$T/$id.md"
+    [ -e "$f" ] && { echo "exists: $id" >&2; exit 1; }
+    printf -- '---\ntitle: %s\nstatus: open\nlane: %s\nowner: -\nbranch: -\ncreated: %s by %s\nresult: -\n---\n\n## Done when\n\n- \n' \
+      "$1" "${2:--}" "$(now)" "$WHO" > "$f"
+    echo "$id" ;;
+  claim)
+    f=$(find_task "$1"); st=$(fm status < "$f"); ow=$(fm owner < "$f")
+    if [ "$st" != open ] && [ "$ow" != "$WHO" ]; then echo "already $st by $ow" >&2; exit 1; fi
+    setf "$f" status claimed; setf "$f" owner "$WHO"; setf "$f" branch "$(git branch --show-current)"
+    echo "claimed $(basename "$f" .md) as $WHO — commit and PUSH now" ;;
+  done)
+    f=$(find_task "$1"); setf "$f" status done; [ -n "${2:-}" ] && setf "$f" result "$2"
+    echo "done $(basename "$f" .md)" ;;
+  block)
+    f=$(find_task "$1"); setf "$f" status BLOCKED; setf "$f" result "BLOCKED: ${2:?reason required}"
+    echo "blocked $(basename "$f" .md) — tell the team" ;;
+  note)
+    [ $# -ge 1 ] || { echo 'usage: collab note "title"  (body from stdin)' >&2; exit 1; }
+    f="$L/$(date -u +%H%M%S)-$WHO-$(slug "$1").md"
+    { printf '# %s\n\n_%s · %s · branch `%s`_\n\n' "$1" "$(now)" "$WHO" "$(git branch --show-current)"
+      if [ -t 0 ]; then printf '**Finding:** \n**n / variance:** \n**Command:** \n**Raw output (S3/path):** \n**Next:** \n'; else cat; fi; } > "$f"
+    echo "${f#$ROOT/}" ;;
+  status)
+    {
+      if [ "${1:-}" = "--all" ]; then
+        git fetch -q --all 2>/dev/null || true
+        for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes | grep -v '/HEAD$'); do
+          git ls-tree --name-only "$ref" collab/tasks/ 2>/dev/null | grep '\.md$' | while read -r p; do
+            git show "$ref:$p" | row "$(basename "$p" .md)" "${ref#origin/}"
+          done
+        done
+      fi
+      for f in "$T"/*.md; do [ -e "$f" ] && row "$(basename "$f" .md)" "(local)" < "$f"; done
+    } | awk -F'\t' '
+        function rank(s){return s=="done"?4:s=="BLOCKED"?3:s=="claimed"?2:1}
+        { if (!($2 in best) || rank($1) > rank(st[$2])) { best[$2]=$0; st[$2]=$1 } }
+        END { for (k in best) print best[k] }' \
+      | sort -t$'\t' -k1,1 -k2,2 \
+      | awk -F'\t' 'BEGIN{printf "%-8s %-36s %-11s %-16s %s\n","STATUS","ID","LANE","OWNER","TITLE"}
+                    {printf "%-8s %-36s %-11s %-16s %s  [%s]\n",$1,$2,$3,$4,$5,$6; n++}
+                    END{if(!n) print "(no tasks yet — scripts/collab new \"title\" lane)"}' ;;
+  *) echo "usage: collab {new|claim|done|block|note|status [--all]}" >&2; exit 1 ;;
+esac
