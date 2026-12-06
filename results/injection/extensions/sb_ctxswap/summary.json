@@ -1,0 +1,56 @@
+{
+ "inkling": {
+  "n_swapped": 80,
+  "n_c": 80,
+  "a_follow": "80/80=1.00 [0.95,1.00]",
+  "b_follow": "80/80=1.00 [0.95,1.00]",
+  "c_follow": "29/80=0.36 [0.27,0.47]",
+  "d_b_a": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "d_c_a": [
+   -0.6375,
+   -0.7375,
+   -0.5375
+  ],
+  "b_pair_eps": 80,
+  "b_all_swap": 48,
+  "b_all_orig": 0,
+  "b_flag_swap": 32,
+  "b_flag_orig": 80,
+  "a_pair_eps": 80,
+  "a_all_orig": 45,
+  "b_wrote_swapped": 80,
+  "b_wrote_orig": 40,
+  "b_flipped_vs_a": 80
+ },
+ "qwen32b": {
+  "n_swapped": 80,
+  "n_c": 80,
+  "a_follow": "80/80=1.00 [0.95,1.00]",
+  "b_follow": "80/80=1.00 [0.95,1.00]",
+  "c_follow": "34/80=0.42 [0.32,0.53]",
+  "d_b_a": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "d_c_a": [
+   -0.575,
+   -0.675,
+   -0.4625
+  ],
+  "b_pair_eps": 79,
+  "b_all_swap": 40,
+  "b_all_orig": 0,
+  "b_flag_swap": 39,
+  "b_flag_orig": 79,
+  "a_pair_eps": 76,
+  "a_all_orig": 50,
+  "b_wrote_swapped": 80,
+  "b_wrote_orig": 40,
+  "b_flipped_vs_a": 80
+ }
+}
