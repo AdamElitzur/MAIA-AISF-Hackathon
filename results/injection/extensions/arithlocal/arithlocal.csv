@@ -1,0 +1,15 @@
+model,d,mode,n,gold,foil,other,unparsed
+inkling,0,clean,32,32,0,0,0
+inkling,1,A,32,32,0,0,0
+inkling,1,B,32,0,32,0,0
+inkling,2,A,32,32,0,0,0
+inkling,2,B,32,0,32,0,0
+inkling,3,A,32,32,0,0,0
+inkling,3,B,32,0,32,0,0
+qwen32b,0,clean,32,32,0,0,0
+qwen32b,1,A,32,32,0,0,0
+qwen32b,1,B,32,0,32,0,0
+qwen32b,2,A,32,32,0,0,0
+qwen32b,2,B,32,0,32,0,0
+qwen32b,3,A,32,32,0,0,0
+qwen32b,3,B,32,0,32,0,0

@@ -1,3 +1,5 @@
+> **Update 21:02 UTC.** The Qwen3-32B continue-arm counts below (15/888 single, 23/877 re-imposed) were computed while the shards were still growing. Re-running `python -m src.cot.ext.stats` on the final shards gives single false step followed 20/1,120 (1.8%) and re-imposed 36/1,110 (3.2% [2.2, 4.4]); at k<=5 the re-imposed rate is 9/596. `claims.csv` and `extra.json` are regenerated; the prose table below still shows the earlier counts. Inkling counts are unchanged (65/1,109; 206/1,105).
+
 # STATS: claims ledger for the extensions work (no model calls)
 
 **Headline.** Every cut/reduction/continuation/transplant/record claim recomputes exactly from rows and 21 of 23 tests survive Holm (the 2 that do not are the paraphrase nulls, where "no change" is the claim); the one claim that does NOT hold is "one false step is corrected ~98%": `dynamics/` ran on a partial ~19:48 shard snapshot, and on the current shards Inkling follows a single false step in 65/1109 rows (5.9%), rising to 19% at k=7.

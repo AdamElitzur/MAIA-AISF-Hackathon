@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async()=>{
+ const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1280,height:1000},deviceScaleFactor:2});
+ const p=await ctx.newPage(); const errs=[]; 
+ p.on('console',m=>{if(m.type()==='error')errs.push('console: '+m.text())}); p.on('pageerror',e=>errs.push('pageerror: '+e.message));
+ p.on('response',r=>{if(r.status()>=400)errs.push('http '+r.status()+' '+r.url())});
+ await p.goto('http://localhost:8770'); await p.waitForTimeout(1500);
+ console.log('models',await p.$$eval('#model option',o=>o.map(x=>x.textContent)));
+ await p.selectOption('#model','qwen/qwen3-32b');
+ const opts=await p.$$eval('#item option',o=>o.map(x=>[x.value,x.textContent]));
+ console.log('items',opts.length,opts.slice(0,3));
+ const v=opts.find(o=>o[0]==='hop3-heldout-001')||opts[0]; await p.selectOption('#item',v[0]); await p.waitForTimeout(800);
+ console.log('hop options',await p.$$eval('#hop option',o=>o.map(x=>x.textContent)));
+ await p.click('[data-edit=false_step]'); await p.waitForTimeout(800);
+ console.log('note',await p.textContent('#editnote'));
+ await p.click('#force'); await p.waitForSelector('#results:not(.hidden)',{timeout:90000}); await p.waitForTimeout(800);
+ console.log('results',(await p.textContent('#results')).replace(/\s+/g,' ').slice(0,600));
+ console.log('mentions route in body:',/text route|prefill|exact replay/i.test(await p.textContent('body')));
+ await p.screenshot({path:'playground.png',fullPage:true});
+ console.log('errors',errs); await b.close();
+})();

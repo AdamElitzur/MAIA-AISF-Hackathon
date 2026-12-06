@@ -1,3 +1,4 @@
+status: STALE (21:05 UTC, surge audit `results/injection/surge/audit/RESULT.md`): older row snapshot; do not quote. Current numbers are in `results/SHARED_RESULTS.md`.
 status: measured (tab e4), route or_text_prefill (text-conditioned, NOT exact replay)
 # A self-consistent false chain steers continued reasoning; single false steps are caught by local consistency
 

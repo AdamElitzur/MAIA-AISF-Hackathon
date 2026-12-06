@@ -45,6 +45,20 @@ Q1,qwen32b,text,immediate arithmetic,5,6,20,0.3,0.1455,0.519,wilson_rows,extensi
 Q1,qwen32b,text,immediate arithmetic,6,9,20,0.45,0.2582,0.6579,wilson_rows,extensions/nonlookup/necessity_by_k.csv
 Q1,qwen32b,text,immediate arithmetic,7,7,20,0.35,0.1812,0.5671,wilson_rows,extensions/nonlookup/necessity_by_k.csv
 Q1,qwen32b,text,immediate arithmetic,8,7,20,0.35,0.1812,0.5671,wilson_rows,extensions/nonlookup/necessity_by_k.csv
+Q1,inkling,text,immediate state tracking,2,7,20,0.35,0.1812,0.5671,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,inkling,text,immediate state tracking,3,10,20,0.5,0.2993,0.7007,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,inkling,text,immediate state tracking,4,4,20,0.2,0.0807,0.416,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,inkling,text,immediate state tracking,5,4,20,0.2,0.0807,0.416,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,inkling,text,immediate state tracking,6,6,20,0.3,0.1455,0.519,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,inkling,text,immediate state tracking,7,8,20,0.4,0.2188,0.6134,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,inkling,text,immediate state tracking,8,3,20,0.15,0.0524,0.3604,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,qwen32b,text,immediate state tracking,2,5,20,0.25,0.1119,0.4687,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,qwen32b,text,immediate state tracking,3,6,20,0.3,0.1455,0.519,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,qwen32b,text,immediate state tracking,4,3,20,0.15,0.0524,0.3604,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,qwen32b,text,immediate state tracking,5,7,20,0.35,0.1812,0.5671,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,qwen32b,text,immediate state tracking,6,6,20,0.3,0.1455,0.519,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,qwen32b,text,immediate state tracking,7,5,20,0.25,0.1119,0.4687,wilson_rows,extensions/statetrack/necessity_by_k.csv
+Q1,qwen32b,text,immediate state tracking,8,5,20,0.25,0.1119,0.4687,wilson_rows,extensions/statetrack/necessity_by_k.csv
 Q1,qwen17,exact,empty,1,6,6,1.0,0.6097,1.0,wilson_rows,ablation/qwen17-frozen-heldout-k1-k5/paired.csv
 Q1,qwen17,exact,empty,2,3,6,0.5,0.1876,0.8124,wilson_rows,ablation/qwen17-frozen-heldout-k1-k5/paired.csv
 Q1,qwen17,exact,empty,3,2,6,0.3333,0.0968,0.7,wilson_rows,ablation/qwen17-frozen-heldout-k1-k5/paired.csv
