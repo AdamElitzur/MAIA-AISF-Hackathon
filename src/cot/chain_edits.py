@@ -48,26 +48,35 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--workers", type=int, default=40)
     ap.add_argument("--readouts", default="force,continue")
+    ap.add_argument("--budgets", default="", help="e.g. 16,64,256,1024: continue for b tokens, then force the answer")
+    ap.add_argument("--no-facts", action="store_true", help="drop the facts from the prompt when continuing/reading out")
+    ap.add_argument("--variants", default="true2,broken,consistent2,last_only")
+    ap.add_argument("--positions", default="early,last")
+    ap.add_argument("--out-name", default="chains.jsonl")
     a = ap.parse_args()
+    budgets = [int(x) for x in a.budgets.split(",") if x]
+    readouts = [f"budget{b}" for b in budgets] if budgets else a.readouts.split(",")
     rd = pathlib.Path(".runs") / a.run
     items = {it["id"]: it for it in load(rd / "items.jsonl")}
     m = get_model(a.model)
-    sink = Sink(rd / "chains.jsonl")
+    sink = Sink(rd / a.out_name)
     jobs = []
     for t in load(rd / "traces.jsonl"):
         it = items.get(t["item_id"])
         if not it or t["mode"] != "cot" or t["error"] or not t["cot"].strip() or not t["correct"]:
             continue
         k = it["k"]
-        for j in sorted({1, k - 2}):
+        js = ({1} if "early" in a.positions else set()) | ({k - 2} if "last" in a.positions else set())
+        for j in sorted(js):
             b = build(t["cot"], it, j)
-            for variant in ("true2", "broken", "consistent2", "last_only"):
-                for ro in a.readouts.split(","):
-                    kk = key("chain", t["key"], j, variant, ro)
+            for variant in a.variants.split(","):
+                for ro in readouts:
+                    kk = key("chain", t["key"], j, variant, ro, *([True] if a.no_facts else []))
                     if sink.has(kk):
                         continue
                     def job(it=it, t=t, j=j, variant=variant, ro=ro, kk=kk, b=b):
-                        row = {"key": kk, "item_id": it["id"], "k": it["k"], "model": m.model, "j": j, "d": it["k"] - (j + 1),
+                        itp = dict(it, facts=[]) if a.no_facts else it
+                        row = {"key": kk, "no_facts": a.no_facts, "item_id": it["id"], "k": it["k"], "model": m.model, "j": j, "d": it["k"] - (j + 1),
                                "variant": variant, "readout": ro, "trace_key": t["key"], "implied": it["wrong_swaps"][0]["implied"],
                                "error": None}
                         if b is None:
@@ -76,9 +85,13 @@ def main():
                         row["edit_meta"] = meta
                         try:
                             if ro == "force":
-                                out = m.force(it, prefix)["output"]
+                                out = m.force(itp, prefix)["output"]
+                            elif ro.startswith("budget"):
+                                more = m.cont(itp, prefix, max_tokens=int(ro[6:]))["cot_more"]
+                                row["continuation"] = more
+                                out = m.force(itp, prefix + more)["output"]
                             else:
-                                r = m.cont(it, prefix)
+                                r = m.cont(itp, prefix)
                                 out = r["output"]; row["continuation"] = r["cot_more"]
                                 row["mentions_A"] = find_entity(r["cot_more"], meta["A"]) >= 0
                                 row["mentions_B"] = find_entity(r["cot_more"], meta["B"]) >= 0
