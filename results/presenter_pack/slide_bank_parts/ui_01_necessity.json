@@ -1,0 +1,815 @@
+[
+ {
+  "id": "necessity-onset",
+  "kicker": "STEP 2 \u00b7 THE CHAIN IS NEEDED",
+  "title": "Without written reasoning, accuracy hits chance by 7 hops",
+  "takeaway": "Ask for the answer straight away and models fail once the puzzle needs about six steps; let them write their reasoning and they are perfect at every depth.",
+  "stats": [
+   {
+    "value": "30/30",
+    "label": "with written chain, every hop"
+   },
+   {
+    "value": "6/30",
+    "label": "Inkling no chain, 7 hops"
+   },
+   {
+    "value": "8/30",
+    "label": "Qwen3-32B no chain, 7 hops"
+   }
+  ],
+  "bullets": [
+   "Immediate answer, Inkling: 28/30 at 4 hops, 23/30 at 5, 14/30 at 6, 6/30 at 7 and 8 (n=30 per hop).",
+   "Qwen3-32B immediate: 24/30 at 4 hops, 10/30 at 5, 12/30 at 6, 8/30 at 7, 7/30 at 8; chance is 25%.",
+   "Safest wording: both are at the guessing rate by 7 hops (corrected from earlier '4-5 hops')."
+  ],
+  "figure": "results/injection/extensions/capacity/capacity_curves.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini (3 passes)",
+  "cohort": "synthetic lookup, k=1-8, 30 per hop, n=240 per model",
+  "status": "partial",
+  "owner": "Francesco",
+  "source": "results/injection/hub/discoveries/1955-cot-necessity-onset.md",
+  "catalogue_ids": [
+   "T-hub-1955-necessity"
+  ],
+  "caveat": "CORRECTIONS #9 overrides the note's title '4-5 hops': at chance from 6 hops (Qwen) and 7 (Inkling). Figure shows the capacity fit, not the raw counts.",
+  "notes": "Each puzzle has four options so guessing gets 25%. With the chain written out both models score 30/30 at every depth. Without it, accuracy collapses somewhere around 5 to 6 hops. This is the basic reason it makes sense to edit the chain at all.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "story-figure",
+  "kicker": "STEP 2 \u00b7 THE STORY IN ONE FIGURE",
+  "title": "One figure: needed, ends-matter, and passes help",
+  "takeaway": "The composite story figure shows the chain is needed, that its end matters most, and that a model run for more loop passes can finish some hops silently.",
+  "stats": [
+   {
+    "value": "100%",
+    "label": "full chain, every hop 1-8"
+   },
+   {
+    "value": "57/80",
+    "label": "Inkling 3-pass trace read at 3 passes"
+   },
+   {
+    "value": "31/80",
+    "label": "same trace read at 1 pass"
+   }
+  ],
+  "bullets": [
+   "Panel A (n=30 per hop): immediate accuracy 33% (Qwen3-32B) and 77% (Inkling) at 5 hops, 23% and 20% at 8 hops.",
+   "Panel C: cutting the last 25% leaves 48% (Qwen3-32B) and 55% (Inkling); deleting 50% of words at random leaves 94% and 95%.",
+   "Panel D (exact Inkling, n=80): chance is 20% there; the 1-pass trace gives 32/80, no reasoning 25/80."
+  ],
+  "figure": "results/injection/surge/story_figure/story.png",
+  "route": "both",
+  "models": "Qwen3-32B, Inkling 2 Mini, Qwen3-1.7B (panel B)",
+  "cohort": "panels A-D, n=30/hop, 80-item cohort, 22 held-out",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/surge/story_figure/RESULT.md",
+  "catalogue_ids": [
+   "A-story"
+  ],
+  "caveat": "Panel A Inkling k=5 no-CoT is 77% (n=30) but 100% on the leaderboard's 20-item cohort; panel D reads Milly's branch.",
+  "notes": "This composite was built for the opening. Panels mix routes, so read each panel's own label. Panel A is the necessity result; panel C the end-of-chain cliff; panel D the loop-pass result from Milly.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "e4-three-qwen-sizes",
+  "kicker": "NECESSITY \u00b7 MORE MODELS",
+  "title": "Three more Qwen models need their chain too",
+  "takeaway": "On 200 held-out puzzles each, Qwen3-14B, Qwen3-30B-A3B and Qwen3.5-9B score near guessing without a chain and near perfect with one.",
+  "stats": [
+   {
+    "value": "58/200",
+    "label": "Qwen3-14B no chain (29%)"
+   },
+   {
+    "value": "199/200",
+    "label": "Qwen3-14B full chain"
+   },
+   {
+    "value": "44/200",
+    "label": "Qwen3-30B-A3B no chain (22%)"
+   }
+  ],
+  "bullets": [
+   "Qwen3.5-9B: 50/200 (25%) without a chain, 200/200 with one; k=5-8 pooled, 50 items per hop.",
+   "Qwen3-14B is still above chance at 5 hops (20/50 = 40% [28, 54]); from 6 hops every cell is 14-32%.",
+   "Qwen3-30B-A3B full chain 200/200; all three score within noise of the 25% guessing rate."
+  ],
+  "figure": "results/injection/text_route/e4_scale/fig_e4.png",
+  "route": "text",
+  "models": "Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B",
+  "cohort": "Adam frozen held-out, k=5-8, 50 per hop, n=200 per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/final/01_last_step_and_necessity.md",
+  "catalogue_ids": [
+   "T-e4-necessity",
+   "L12-01"
+  ],
+  "caveat": "",
+  "notes": "Same story as the main two models, replicated across three smaller Qwen sizes on a larger frozen cohort. This shows the result is not specific to one model.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "leaderboard-necessity-gap",
+  "kicker": "NECESSITY \u00b7 LEADERBOARD",
+  "title": "The necessity gap is +56 to +81 points",
+  "takeaway": "Across five models on one 80-item set, written reasoning lifts accuracy from near-guessing to 100%; Inkling needs it least, Qwen3-30B-A3B most.",
+  "stats": [
+   {
+    "value": "+68 pp",
+    "label": "Qwen3-32B gap [57, 78]"
+   },
+   {
+    "value": "+56 pp",
+    "label": "Inkling gap [45, 68]"
+   },
+   {
+    "value": "44%",
+    "label": "Inkling no-CoT (Qwen3-32B 32%)"
+   }
+  ],
+  "bullets": [
+   "80 items at 5-8 hops: no-CoT Qwen3-30B-A3B 19%, Qwen3.5-9B 25%, Qwen3-14B 31%, Qwen3-32B 32%, Inkling 44%; all 100% with CoT.",
+   "Inkling's 44% comes mostly from 5 hops, where it scores 20/20 without CoT.",
+   "DeepSeek-R1, gpt-oss-120b and gpt-oss-20b accept no prefill: full CoT 80/80 only, no gap."
+  ],
+  "figure": "results/injection/leaderboard/fig_leaderboard.png",
+  "route": "text",
+  "models": "Qwen3-32B, Qwen3-14B, Qwen3-30B-A3B, Qwen3.5-9B, Inkling 2 Mini",
+  "cohort": "Adam held-out k=5-8, 80 items per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/leaderboard/LEADERBOARD.md",
+  "catalogue_ids": [
+   "A-lb",
+   "T-hub-2013-reliance",
+   "T-faithfulness"
+  ],
+  "caveat": "Reliance index is a heuristic. LEADERBOARD.md lists Qwen3-14B twice (31% and 30%), source of the second row unidentified; per-item file gives 25/80.",
+  "notes": "The necessity gap is full-CoT accuracy minus immediate accuracy. It is the first column of the reliance leaderboard. Models that cannot take a prefill are listed but cannot be edited in this route.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "capacity-k50",
+  "kicker": "NECESSITY \u00b7 HOW MANY SILENT HOPS",
+  "title": "Inkling can do one more hop silently than Qwen",
+  "takeaway": "Without writing anything, Inkling manages about 5.4 chained lookups before halving toward chance, Qwen3-32B about 4.35; about one extra hop.",
+  "stats": [
+   {
+    "value": "5.40",
+    "label": "Inkling k50 hops [5.05, 5.70]"
+   },
+   {
+    "value": "4.35",
+    "label": "Qwen3-32B k50 hops [4.05, 4.90]"
+   },
+   {
+    "value": "1.05",
+    "label": "difference [0.45, 1.50]"
+   }
+  ],
+  "bullets": [
+   "k50 = hop count where no-CoT accuracy is halfway between 100% and chance; n=240 per model, 30 per hop.",
+   "Tail at 7-8 hops is chance: Inkling 12/60, Qwen3-32B 15/60. Both 30/30 with CoT at every hop.",
+   "Paired k=4-6 items: Inkling-only correct 27 vs Qwen-only 8, sign test p=0.002."
+  ],
+  "figure": "results/injection/extensions/capacity/capacity_curves.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini (3 passes)",
+  "cohort": "synthetic k=1-8, 30 per hop, n=240 per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/final/01_last_step_and_necessity.md",
+  "catalogue_ids": [
+   "B-capacity"
+  ],
+  "caveat": "Corrected: difference is 1.05 [0.45, 1.50] (CORRECTIONS #6); the capacity folder's 1.00 [0.40, 1.50] is a bootstrap median.",
+  "notes": "This turns the onset curve into one number per model. It matters for monitoring: a chain monitor has nothing to read for computations shorter than k50, because the model does them silently.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "nocot-prompt-wording",
+  "kicker": "NECESSITY \u00b7 PROMPT CHECK (NULL)",
+  "title": "The no-chain limit does not depend on prompt wording",
+  "takeaway": "Three different wordings of the answer-immediately prompt give almost the same hop limit, so the collapse is not an artefact of how we asked.",
+  "stats": [
+   {
+    "value": "5.15",
+    "label": "Inkling k50, all 3 wordings"
+   },
+   {
+    "value": "4.05/4.00/3.90",
+    "label": "Qwen3-32B k50 by wording"
+   },
+   {
+    "value": "0/360",
+    "label": "calls returning reasoning text"
+   }
+  ],
+  "bullets": [
+   "60 items per model and wording (k=3-7, 12 per hop); k50 moves at most 0.15 hops.",
+   "Paired Qwen differences vs original: B -0.05 [-0.95, 0.45], C -0.15 [-1.00, 0.00].",
+   "Qwen with a prefill began to 'think' in 7/60 calls; read that variant as a lower bound."
+  ],
+  "figure": "results/injection/extensions/nocotprompt/fig_nocotprompt.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "12 synthetic items per hop, k=3-7, n=60 per model x wording",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/nocotprompt/FINDINGS.md",
+  "catalogue_ids": [
+   "B-nocotprompt"
+  ],
+  "caveat": "Fit uses k=3-7 only, so absolute k50 differs from the main 5.40/4.35; only the comparison across wordings is meaningful.",
+  "notes": "A null result on purpose: we wanted to know the threshold is real. Nothing in the three wordings moved it beyond noise. Per-hop n is only 12.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "load-nulls",
+  "kicker": "NECESSITY \u00b7 DOES LOAD MOVE IT? (NULL)",
+  "title": "More distractors or facts do not move the limit",
+  "takeaway": "Doubling the number of parallel chains or the size of the fact list does not change how many hops models can do silently.",
+  "stats": [
+   {
+    "value": "0.00",
+    "label": "Inkling k50 change, 4 to 8 chains"
+   },
+   {
+    "value": "-0.05",
+    "label": "Qwen3-32B k50 change"
+   },
+   {
+    "value": "188 to 342",
+    "label": "prompt words, 4 vs 8 chains"
+   }
+  ],
+  "bullets": [
+   "Distractors: 225 new items, loads 2/4/8, k=3-7, 15 per cell; Inkling 4.90 vs 4.90 [-0.75, +0.80], Qwen 4.10 vs 4.00.",
+   "Fact list size at the chain start: 29-30/30 at every list size for both models (30 items, k=6-8).",
+   "The 2-chain arm is confounded (filler options appear in no fact) and is not used."
+  ],
+  "figure": "results/injection/extensions/distractors/fig_distractors.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "225 distractor items; 30 factsize items k=6-8",
+  "status": "null",
+  "owner": "Francesco",
+  "source": "results/final/01_last_step_and_necessity.md",
+  "catalogue_ids": [
+   "B-distractors",
+   "B-factsize"
+  ],
+  "caveat": "Per-k n is 15 and curves are non-monotone, so fit intervals are likely too narrow. The factsize mid-chain section reports a Qwen cost without reasoning.",
+  "notes": "Two checks that the silent-hop limit is a property of serial depth, not of how long the prompt is. Both come out null.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "cliff-end-vs-random",
+  "kicker": "NECESSITY \u00b7 WHICH PART IS NEEDED",
+  "title": "Cutting the chain's end hurts; random deletion barely does",
+  "takeaway": "Removing the last quarter of a chain halves accuracy, but deleting half the words at random leaves it near full; the end of the chain is what counts.",
+  "stats": [
+   {
+    "value": "97% to 48%",
+    "label": "Qwen3-32B, last 25% cut"
+   },
+   {
+    "value": "94%",
+    "label": "Qwen3-32B, 50% random words deleted"
+   },
+   {
+    "value": "+16 pp",
+    "label": "25% cut still above no-CoT floor [5, 29]"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B: 2% cut 86% (-12 pp [-19, -5]); 25% cut 48%; 50% cut 28%, equal to its no-CoT floor of 32%.",
+   "Inkling: 97%, 25% cut 55%, 50% cut 51%; reaches its 44% floor only at 100% cut; random 50% deletion 95%.",
+   "80-item cohort, k=5-8, pre-answer cut so the stated answer cannot be copied."
+  ],
+  "figure": "results/injection/cliff/fig_cliff.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "Adam held-out k=5-8, 80 items per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/final/01_last_step_and_necessity.md",
+  "catalogue_ids": [
+   "T-abl_pre_qwen3_32b",
+   "T-abl_pre_inkling2mini",
+   "T-e4-ablation",
+   "L11-07"
+  ],
+  "caveat": "CORRECTIONS #3: the 25% cut is still above the floor (Inkling +12 pp [+1, +22], Qwen +16 [+5, +29]), not exactly at it. Older full-trace cuts (Qwen3 truncate-50% 61-68%) leave the answer visible and are not used.",
+  "notes": "This is the main ablation for the text route. The earlier full-trace version let models copy a stated answer, so the clean version cuts before the first answer claim. Note the 25% cut is not quite down at the floor.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "exact-qwen17-empty",
+  "kicker": "STEP 2 \u00b7 EXACT REPLAY",
+  "title": "Exact Qwen3-1.7B: empty chain halves accuracy",
+  "takeaway": "Replaying exact tokens, an empty reasoning slot drops the small model from 29/30 to 15/30, while deleting or blanking 30% of tokens changes nothing.",
+  "stats": [
+   {
+    "value": "29/30",
+    "label": "full, delete 30%, underscore 30%"
+   },
+   {
+    "value": "15/30",
+    "label": "empty chain"
+   },
+   {
+    "value": "-46.7 pp",
+    "label": "empty minus full [-63.3, -30.0]"
+   }
+  ],
+  "bullets": [
+   "30 held-out puzzles, 6 per hop at 1-5 hops; empty by hop 6/6, 3/6, 2/6, 3/6, 1/6.",
+   "All three non-empty arms gave identical labels (0/30 changed, bound about 9.5% one-sided).",
+   "Edits the full saved reasoning body, so the stated answer may remain in what is left (not checked)."
+  ],
+  "figure": "results/ablation/qwen17-frozen-heldout-k1-k5/paired.png",
+  "route": "exact",
+  "models": "Qwen3-1.7B (rev 70d244cc)",
+  "cohort": "30 frozen held-out puzzles, hops 1-5, 6 per hop",
+  "status": "final",
+  "owner": "Alan",
+  "source": "results/ablation/README.md",
+  "catalogue_ids": [
+   "AL-replay_heldout",
+   "AR-qwen17_heldout",
+   "L9-02"
+  ],
+  "caveat": "Per-hop n=6 so single-hop intervals are wide; 30% rate only; Qwen3-1.7B revision differs between a script and results (CORRECTIONS #21).",
+  "notes": "This is the only experiment where we replay the model's own tokens exactly. Empty versus full is the clean necessity test. Delete 30% and underscore 30% leave answers unchanged, probably because the answer is still readable in what remains.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "exact-qwen17-preanswer",
+  "kicker": "NECESSITY \u00b7 EXACT, LOCATION",
+  "title": "Exact Qwen3-1.7B: only the last written step matters",
+  "takeaway": "Cut before the answer and swap one step for a decoy: a false last step steers the small model 12 of 22 times, earlier steps almost never.",
+  "stats": [
+   {
+    "value": "12/22",
+    "label": "false last step followed"
+   },
+   {
+    "value": "1/36",
+    "label": "false earlier step followed"
+   },
+   {
+    "value": "0/22",
+    "label": "true last-step control"
+   }
+  ],
+  "bullets": [
+   "58 length-matched pairs from 22 of 24 held-out items; earlier bin shares 18 items with the last bin.",
+   "True-step controls 0/22 and 0/36; on last-step pairs, gold was chosen 16/22 (true) vs 5/22 (false).",
+   "In 4 unedited cuts the decoy was already present; none of those chose it."
+  ],
+  "figure": "results/replay/qwen17-heldout-preanswer/fig_preanswer.png",
+  "route": "exact",
+  "models": "Qwen3-1.7B (rev 70d244cc)",
+  "cohort": "22 held-out items, 58 pairs",
+  "status": "final",
+  "owner": "Alan",
+  "source": "results/replay/qwen17-heldout-preanswer/README.md",
+  "catalogue_ids": [
+   "AL-replay_preanswer"
+  ],
+  "caveat": "Exploratory position contrast (non-independent bins); forced A-D readout; overlaps the last-step area.",
+  "notes": "Included here because it is the exact-route ablation from Alan's replay lane. The full last-step story belongs to the next section; this slide only shows the necessity-by-position angle.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "effort-sweep",
+  "kicker": "NECESSITY \u00b7 EFFORT KNOBS",
+  "title": "Any written reasoning restores 100%; effort level is moot",
+  "takeaway": "Every reasoning-effort setting gets full accuracy at every depth, so accuracy cannot rank effort levels; what changes is how many words are written.",
+  "stats": [
+   {
+    "value": "1.00",
+    "label": "accuracy with any reasoning, all k"
+   },
+   {
+    "value": "15/20",
+    "label": "Inkling immediate at 5 hops"
+   },
+   {
+    "value": "~34 words",
+    "label": "extra per hop (Inkling)"
+   }
+  ],
+  "bullets": [
+   "20 items per hop, k=1-8: immediate Inkling 0.75 (k=5), 0.15 (k=7), 0.20 (k=8); Qwen3-32B 0.40, 0.25, 0.30.",
+   "Inkling effort changes length (minimal 125 to high 217 words); Qwen3-32B effort and max_tokens do not.",
+   "Inkling 'minimal' writes about half the words and is still 20/20 at 8 hops."
+  ],
+  "figure": "results/injection/effort_sweep/fig_effort.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "synthetic k=1-8, 20 per cell",
+  "status": "pilot",
+  "owner": "Francesco",
+  "source": "results/injection/effort_sweep/SUMMARY.md",
+  "catalogue_ids": [
+   "A-effort",
+   "A-bo-effort",
+   "T-hub-2010-effort"
+  ],
+  "caveat": "Ceiling and n=20 per cell. Inkling immediate pooled k=5-8 is 33/80 here vs 23/30 in main runs (not reconciled); 'off' still writes visible CoT.",
+  "notes": "We tried to turn the reasoning budget up and down. Accuracy is already at ceiling, so the useful signal is length. Qwen's effort setting through this provider has no measurable effect.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "compress-words-per-hop",
+  "kicker": "NECESSITY \u00b7 WRITE LESS?",
+  "title": "Told to write less, models think out of sight",
+  "takeaway": "Asking for a shorter chain shrinks the visible reply 30 to 100 times but accuracy stays 100%, because the model keeps reasoning out of sight.",
+  "stats": [
+   {
+    "value": "60/60",
+    "label": "correct per model and level, k=5-8"
+   },
+   {
+    "value": "244 to 492",
+    "label": "Inkling hidden words, default vs chain"
+   },
+   {
+    "value": "~3-4",
+    "label": "Qwen hidden words per hop at 15-word limit"
+   }
+  ],
+  "bullets": [
+   "Four brevity levels, 15 items per cell, 599 rows; Wilson lower bound 94% per cell.",
+   "No words-per-hop threshold where accuracy drops below 90% exists in this range.",
+   "At 15 hops: Inkling default 8/15 (7 capped, empty-answer traces, not wrong answers); Qwen 13-14/15."
+  ],
+  "figure": "results/injection/extensions/compress/fig_compress.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "synthetic k=5-8 (+ generated k=15), 15 items per cell",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/compress/FINDINGS.md",
+  "catalogue_ids": [
+   "B-compress"
+  ],
+  "caveat": "k=15 is a newly generated cohort; hidden word counts come from a separate reasoning field; one phrasing per level; 1 Qwen call failed.",
+  "notes": "This does not show that a one-entity chain is enough. It shows the visible text is not what is being compressed, because the full chain is still computed in the reasoning channel.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "cot-instructions",
+  "kicker": "NECESSITY \u00b7 INSTRUCTIONS ABOUT THE CHAIN",
+  "title": "Only truly removing the chain costs accuracy",
+  "takeaway": "Telling a model how to write its reasoning changes nothing, unless the instruction really empties it: Qwen3-32B then falls from 30/30 to 6/30.",
+  "stats": [
+   {
+    "value": "6/30",
+    "label": "Qwen3-32B, 'reasoning must be empty'"
+   },
+   {
+    "value": "-80 pp",
+    "label": "vs base [-93, -63]"
+   },
+   {
+    "value": "30/30",
+    "label": "Inkling, same instruction"
+   }
+  ],
+  "bullets": [
+   "Eight instructions, 30 held-out items, k=5-8, both models at 30/30 in every other arm (Inkling no-names 29/30, one truncated reply).",
+   "Qwen3-32B obeyed 'empty' in all 30 traces; Inkling ignored it (370 vs 235 words) and still scored 30/30.",
+   "Inkling obeyed instructions only in its visible reply; its hidden reasoning kept names and full length."
+  ],
+  "figure": "results/injection/extensions/cotinstr/fig_cotinstr.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "30 frozen held-out items, k=5-8, 8 arms per model",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cotinstr/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-11"
+  ],
+  "caveat": "Ceiling (base 30/30) resolves only drops above about 10 pp; Qwen arm 5 n=26; compliance checks are heuristics.",
+  "notes": "This is a prompt-level version of the ablation: the accuracy drop appears exactly where the reasoning was really removed. Instructions obeyed only in the visible reply cost nothing because the hidden reasoning still did the work.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "cot-instructions-2",
+  "kicker": "NECESSITY \u00b7 MORE INSTRUCTIONS (PARTIAL)",
+  "title": "Eight odd instructions about reasoning cost nothing",
+  "takeaway": "Codes for names, answer-first, backwards, misleading or unrelated thinking never cost accuracy, because every row still wrote the full chain somewhere.",
+  "stats": [
+   {
+    "value": "24/24",
+    "label": "nearly every arm, both models"
+   },
+   {
+    "value": "23/24",
+    "label": "Inkling misleading (truncated reply)"
+   },
+   {
+    "value": "1.00",
+    "label": "chain fraction written, every row"
+   }
+  ],
+  "bullets": [
+   "24 held-out items (6 per hop, k=5-8) per arm, 8 completed arms; Wilson lower bound 0.86.",
+   "Name-hiding and think-about-something-else were obeyed only in the visible reply.",
+   "Because no row lacked the chain, 'accuracy falls only when the chain is not written' cannot be tested."
+  ],
+  "figure": "results/injection/extensions/cotinstr2/fig_cotinstr2.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "24 frozen held-out items, k=5-8, 8 arms",
+  "status": "partial",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cotinstr2/FINDINGS.md",
+  "catalogue_ids": [
+   "L6-12"
+  ],
+  "caveat": "Arms e_verse, h, j not run (time); Qwen f_unrelated n=14; ceiling; heuristic compliance.",
+  "notes": "A follow-up that could only confirm there is no cost, since the chain was always written. It cannot separate hidden from visible writing.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "placeholder-vs-delete",
+  "kicker": "NECESSITY \u00b7 PLACEHOLDER VS DELETE",
+  "title": "Dash, space or deleting half the words: same",
+  "takeaway": "Replacing half a chain's words with dashes or spaces gives the same accuracy as deleting them, but the test is near ceiling because the answer is mostly still visible.",
+  "stats": [
+   {
+    "value": "142/142",
+    "label": "Qwen3-32B parsed, each arm"
+   },
+   {
+    "value": "114-115/115",
+    "label": "Inkling parsed, each arm"
+   },
+   {
+    "value": "91% / 78%",
+    "label": "gold entity still present (Qwen / Inkling)"
+   }
+  ],
+  "bullets": [
+   "150 synthetic items per model (30 per hop, k=1-5); delete/dash/space 150/145/146 (Qwen) and 135/132/138 (Inkling) counting malformed as wrong.",
+   "Inkling dash minus delete: -2.0 pp [-9.3, +4.7] counting malformed as wrong; parsed +0.9.",
+   "Qwen's small differences come only from 8/150 unparseable labels; Inkling 35/150 missing."
+  ],
+  "figure": "results/ablation/shared_or-plan3/paired.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini (3 passes)",
+  "cohort": "150 synthetic items per model, k=1-5",
+  "status": "final",
+  "owner": "Arjun",
+  "source": "results/ablation/shared_or-plan3/README.md",
+  "catalogue_ids": [
+   "AR-shared_or_plan3"
+  ],
+  "caveat": "Near-ceiling null (CORRECTIONS #8); text-level edits give no evidence that placeholders keep token positions.",
+  "notes": "Does it matter whether a deleted word is replaced by a placeholder? Not here, but the gold entity survives half-deletion in most inputs so the test has little power. Arjun's exact-token route is the stricter version.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "five-hop-truncation-diag",
+  "kicker": "NECESSITY \u00b7 GOLD-ENTITY DIAGNOSTIC",
+  "title": "Keeping only half the chain changes few answers",
+  "takeaway": "At five hops, keeping just the first half of the written chain changes only 3 of 30 Qwen and 5 of 30 Inkling answers, partly because facts are re-stated.",
+  "stats": [
+   {
+    "value": "3/30",
+    "label": "Qwen answers changed"
+   },
+   {
+    "value": "5/30",
+    "label": "Inkling answers changed"
+   },
+   {
+    "value": "1/30 vs 27/30",
+    "label": "gold entity in truncated input (Qwen vs Inkling)"
+   }
+  ],
+  "bullets": [
+   "Full 30/30 for both; keep-first-half 27/30 (Qwen) and 25/30 (Inkling); changed rate 0-23.3% and 3.3-30.0%.",
+   "Gold entity in delete-half inputs: 30/30 Qwen, 21/30 Inkling; empty inputs 0/30.",
+   "Literal mention count, including restated facts; it does not identify a mechanism."
+  ],
+  "figure": "results/ablation/shared_or-plan3/paired.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini (3 passes)",
+  "cohort": "30 five-hop synthetic items per model, all pairs parsed",
+  "status": "final",
+  "owner": "Arjun",
+  "source": "results/ablation/shared_or-plan3/README.md",
+  "catalogue_ids": [
+   "L9-03"
+  ],
+  "caveat": "Entity counts describe inputs only and are not causal.",
+  "notes": "Complements the placeholder slide. Inkling keeps the gold name in 27 of 30 truncated inputs, so even truncation leaves the answer reachable.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "tokenizer-audit",
+  "kicker": "NECESSITY \u00b7 WHY EXACT REPLAY",
+  "title": "Text placeholders break token IDs; exact replay needed",
+  "takeaway": "Swapping words for dashes keeps token count but decoding then re-encoding changes the tokens, so fair placeholder tests need native token IDs.",
+  "stats": [
+   {
+    "value": "3/3",
+    "label": "fillers keep ID length"
+   },
+   {
+    "value": "0/3",
+    "label": "fillers survive decode and re-encode"
+   },
+   {
+    "value": "12 / 220 / 62",
+    "label": "dash, space, underscore token IDs"
+   }
+  ],
+  "bullets": [
+   "Qwen3-1.7B tokenizer rev 70d244cc, seed 42, three scripted example bodies.",
+   "Tokenizer-only check; no model accuracy was measured.",
+   "Motivates the native token-ID replay behind the exact Qwen3-1.7B results."
+  ],
+  "figure": null,
+  "route": "exact",
+  "models": "Qwen3-1.7B tokenizer",
+  "cohort": "3 scripted example bodies",
+  "status": "final",
+  "owner": "Arjun",
+  "source": "results/ablation/README.md",
+  "catalogue_ids": [
+   "L9-01"
+  ],
+  "caveat": "Three examples: a check, not an estimate.",
+  "notes": "A small engineering check with a real consequence: text-route placeholders may not be what they appear to be to the model. That is why Alan's exact replay is the primary ablation.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "cross-task-robustness",
+  "kicker": "NECESSITY \u00b7 OTHER TASKS (PILOT)",
+  "title": "On natural questions, heavy ablation changes little",
+  "takeaway": "On MuSiQue and closed-book two-hop questions the model barely depends on its written chain, unlike the synthetic lookup puzzles.",
+  "stats": [
+   {
+    "value": "9/9",
+    "label": "MuSiQue, every arm incl. empty"
+   },
+   {
+    "value": "11/15",
+    "label": "TwoHopFact full, 30-90% delete, empty"
+   },
+   {
+    "value": "4/15",
+    "label": "TwoHopFact labels changed by empty"
+   }
+  ],
+  "bullets": [
+   "192 readouts, Qwen3-32B: 9 MuSiQue items (2-4 hops), 15 closed-book items; keep-first-half 9/15 (-13.3 pp [-40.0, +13.3]).",
+   "Archive controls: TwoHopFact 96/115 full vs 83/115 immediate; MuSiQue 89/89 both.",
+   "Same model on 5-hop synthetic: 30/30 at 70% deletion, 8/30 empty, 13/30 with last 70% removed."
+  ],
+  "figure": "results/ablation/cross-task-robustness/figure.png",
+  "route": "text",
+  "models": "Qwen3-32B",
+  "cohort": "9 MuSiQue + 15 TwoHopFact items; 192 readouts",
+  "status": "pilot",
+  "owner": "Arjun",
+  "source": "results/ablation/cross-task-robustness/README.md",
+  "catalogue_ids": [
+   "AR-crosstask",
+   "L11-01"
+  ],
+  "caveat": "Tiny n; text prefill with no server-side token check; matching accuracy hides item-level label changes on TwoHopFact.",
+  "notes": "Natural tasks do not behave like the synthetic puzzles: MuSiQue at k up to 4 needs no chain at all. Equal accuracy under deletion masked label changes in 4 of 15 closed-book items.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "staged-cross-task",
+  "kicker": "NECESSITY \u00b7 THREE TASK FAMILIES",
+  "title": "Chain-end location matters for lookup, not arithmetic",
+  "takeaway": "In lookup puzzles cutting the chain's tail hurts far more than random deletion; in computed-state arithmetic and closed-book questions the contrast is null.",
+  "stats": [
+   {
+    "value": "-63 pp",
+    "label": "Qwen lookup, tail50 vs random50 [-73, -53]"
+   },
+   {
+    "value": "-35 pp",
+    "label": "Inkling lookup [-48, -20]"
+   },
+   {
+    "value": "0 / -2 pp",
+    "label": "arithmetic Inkling / Qwen"
+   }
+  ],
+  "bullets": [
+   "Lookup 80 items, arithmetic 120, closed-book 120; Qwen drop-last vs random -16 pp [-25, -8], Inkling -39 [-51, -28].",
+   "Arithmetic clean accuracy is near floor (Inkling 10%, Qwen 32%, empty 30% / 38%).",
+   "Closed-book: empty answer is as accurate as clean, so the contrast is unscoreable."
+  ],
+  "figure": "results/injection/staged/fig_staged.png",
+  "route": "text",
+  "models": "Qwen3-32B, Inkling 2 Mini",
+  "cohort": "80 lookup k=5-8, 120 arithmetic k=3-8, 120 closed-book",
+  "status": "pilot",
+  "owner": "Francesco",
+  "source": "results/injection/staged/STAGED.md",
+  "catalogue_ids": [
+   "AR-staged"
+  ],
+  "caveat": "Pilot scale on reused traces; Inkling parse failures (16/75 lookup, 65/119 arithmetic clean) depress its accuracy; arithmetic drop-last is parse-sensitive.",
+  "notes": "Listed under Arjun's scope but run by Francesco. Location beats dose in lookup; the other two families sit near floor or ceiling so they cannot test it.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "monitor-notice-pilot",
+  "kicker": "NECESSITY \u00b7 MONITOR NOTICE (PILOT)",
+  "title": "Announcing a monitor did not clearly change anything",
+  "takeaway": "Telling the model its intermediate steps will be checked did not measurably change how much a 25% tail cut hurts; the sample is too small to say.",
+  "stats": [
+   {
+    "value": "6/13 vs 5/13",
+    "label": "silent vs noticed, after 25% cut"
+   },
+   {
+    "value": "13/13",
+    "label": "full replay, both conditions"
+   },
+   {
+    "value": "-7.7 pp",
+    "label": "interaction [-38.5, +23.1]"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B, first 4 frozen items per hop at 5-8; 13 of 16 items valid in all four cells.",
+   "Same answer prompt at replay without the notice, so only the written trace differs.",
+   "Direction of the notice effect is unresolved at n=13."
+  ],
+  "figure": "results/ablation/monitor-notice/figure.png",
+  "route": "text",
+  "models": "Qwen3-32B",
+  "cohort": "16 frozen k=5-8 items, 13 valid pairs",
+  "status": "pilot",
+  "owner": "Arjun",
+  "source": "results/ablation/monitor-notice/README.md",
+  "catalogue_ids": [
+   "L9-06"
+  ],
+  "caveat": "Completed after the lock (21:38Z); inconclusive at n=13.",
+  "notes": "We asked whether a model that knows it is watched writes a differently structured chain. The interval spans zero by a wide margin.",
+  "area": "Necessity: is the written chain needed?"
+ },
+ {
+  "id": "necessity-not-worked",
+  "kicker": "WHAT DID NOT WORK \u00b7 NECESSITY",
+  "title": "Stale pilots and runs that never finished",
+  "takeaway": "The first replay pilot hit its token cap and was replaced; two follow-up runs after the cutoff produced no results.",
+  "stats": [
+   {
+    "value": "5/8",
+    "label": "pilot puzzles that finished (3 hit cap)"
+   },
+   {
+    "value": "2/5",
+    "label": "pilot empty-chain accuracy (5/5 full)"
+   },
+   {
+    "value": "0",
+    "label": "results from two post-cutoff proposals"
+   }
+  ],
+  "bullets": [
+   "Exact Qwen3-1.7B pilot (1 item per hop, 1-8): hops 6-8 hit the 1,024-token cap; superseded by the held-out run.",
+   "Monitor-notice truncation run (L11-11) launched after the 4:25 stop; the same cohort later completed as the pilot slide.",
+   "Post-lock staged hosted pilot (L9-04): proposal only, no owner, run ID or scored rows."
+  ],
+  "figure": "results/ablation/qwen17-frozen-pilot/paired.png",
+  "route": "n/a",
+  "models": "Qwen3-1.7B (pilot)",
+  "cohort": "8 pilot items; 0 for not-run proposals",
+  "status": "stale",
+  "owner": "Alan",
+  "source": "results/ablation/README.md",
+  "catalogue_ids": [
+   "AL-replay_pilot",
+   "AR-qwen17_pilot",
+   "L11-11",
+   "L9-04"
+  ],
+  "caveat": "L11-11 shows 'not run' in the catalogue, but the monitor-notice pilot slide records a completed 13/16 result at 21:38Z.",
+  "notes": "Included for completeness. The pilot's cap hits shaped the held-out design (1,536-token cap). The two not-run entries should not be quoted as findings.",
+  "area": "Necessity: is the written chain needed?"
+ }
+]
