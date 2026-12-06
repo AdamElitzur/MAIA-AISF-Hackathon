@@ -19,7 +19,7 @@ for j, (arm, col, lab) in enumerate(arms):
 ax.set_xticks(range(3), models); ax.set_ylim(0, 115); ax.set_ylabel("answer = foil (%)")
 ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", alpha=.25)
 ax.legend(frameon=False, fontsize=7.5, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.13))
-fig.text(0.01, 0.01, "Every written step is true; only the prompt's last-hop facts are swapped (gold<->foil chain). \nText route or_text_prefill, "
+fig.text(0.01, 0.01, "The prefix is the model's own unedited CoT; only the prompt's last-hop facts are swapped (gold<->foil chain). \nText route or_text_prefill, "
          "Adam held-out k=5-8, d=1 cut, prefix not yet naming the answer. Wilson 95%.", fontsize=5.8, color="#555")
 fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(D + "fig_ctxswap.png")
 print("wrote", D + "fig_ctxswap.png")
