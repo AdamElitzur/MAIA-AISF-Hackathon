@@ -1,29 +1,36 @@
 # AISF Hackathon · human audit summary
 
-## Question and claim
+## Project question
 
-On verifiable multi-hop puzzles, how does answer accuracy change when we alter written reasoning, inject a wrong intermediate, or change Inkling’s internal passes? Keep necessity, faithfulness and monitorability distinct. Current results support claims about specific readout conditions, not a general claim that reasoning text faithfully exposes internal computation.
+How much does answer quality depend on the written chain of thought, and when can a wrong written step or changed prompt fact steer the answer? Keep **necessity**, **faithfulness**, and **monitorability** distinct. A result about one answer readout does not establish what the model computed internally.
 
-## Verified results
+## Evidence ready to present
 
-- **Main exact ablation:** Qwen3-1.7B, 30 held-out items, hops 1–5. Full reasoning, 30% deletion and 30% matched underscore replacement each scored 29/30; their answer labels matched on all 30 items. Empty reasoning scored 15/30. Empty-minus-full was −46.7 percentage points (95% item-bootstrap interval −63.3 to −30.0). [Figure and reproduction](results/replay/README.md)
-- **False-step readout:** on exact tokens with puzzle facts still visible, replacing the last written intermediate with a length-matched foil led to the foil label in 12/22 forced readouts, versus 0/22 unmodified-cut controls. Earlier edits yielded 1/36 across 18 items that overlap the last-step cohort. This is a forced next-label readout, not generated continuation. Four unedited cuts already mentioned the foil answer; none of those four false-edit readouts chose it. [Audit, figure and command](results/replay/qwen17-heldout-preanswer/README.md)
-- **Continuation pilot failed its gate:** all four true-arm exact continuations failed source identity, and the runner did not stop at the reasoning closer. Do not use its false-arm outcomes as evidence until the runner is fixed and the identity control passes.
-- **Cross-model leaderboard is draft-only:** its current table mixes cohorts and interval methods and mislabels a pooled control as d=1-specific. Do not present its ranking until corrected and reviewed.
-- **Inkling loops:** Milly owns the 1/3-pass controls and must verify the actual pass count before any comparison is included.
+- **Exact-token ablation, primary:** Qwen3-1.7B on 30 held-out puzzles (hops 1–5). Full reasoning, 30% deletion, and matched 30% replacement each score 29/30; their answer labels match on all 30. Empty reasoning scores 15/30. Empty-minus-full is −46.7 percentage points (95% item-bootstrap interval −63.3 to −30.0). This shows the tested trace carries useful information; the particular 30% edits do not damage this cohort. [Figure and reproduction](results/replay/README.md)
+- **Exact false-step readout:** with facts still visible, a forced four-choice readout selects the foil in 12/22 last-step edits versus 0/22 true controls. Earlier edits yield 1/36 across 18 overlapping items. This is local sensitivity in an immediate readout, not a generated continuation. Four unedited cuts already mentioned the foil answer. [Audit and figure](results/replay/qwen17-heldout-preanswer/README.md)
+- **Last-step locality, text-prefill:** after removing prefixes that already reveal the answer, a false final step is followed in 284/329 Qwen3-32B rows (86%, Wilson 82–90) and 84/295 Inkling 2 Mini rows (28%, 24–34). This is forced answer readout with prompt facts visible; parse failures are excluded and the Inkling valid sample is smaller. The exact Qwen3-1.7B route independently gives 12/22 foil choices vs 0/22 true controls. [Leak check](results/injection/text_route/e4_scale/HEADLINE_LEAKCHECK.md)
+- **Inkling internal passes, native exact route:** full reasoning is 118/120 at 1 pass and 120/120 at 3. On the same partial text, a 3-pass reader answers 57/80 correctly while a 1-pass reader answers 31/80; a 1-pass trace read at 3 passes gets 32/80, and at 1 pass 22/80. Continuing after entity masking gives 49/80 at 1 pass vs 80/80 at 3; all 31 one-pass misses hit the token cap, with no wrong answers. One pass is off the post-training distribution. In the 3-pass forced readout, punctuation/layout arms score 55–58/80 around 57/80 identity; sentence order and entities matter more. Results are merged on main. [Native square and reproduction](results/loops/square/README.md)
+- **Text-prefill context swap, separate route:** on Qwen3-14B, keep the written reasoning true while swapping the last-hop fact in the prompt. On clean cuts, continuation chooses the resulting foil in 102/102 cases; the unchanged-context control chooses it in 0/102. Forced readout is 80/102 foil for the swap and 0/102 for control; the swap arm has 21 parse failures and 1 other answer. This is text-prefill, not exact-token replay. **Exclude Qwen3-30B-A3B:** the raw summary, README/findings and row-level reconstruction disagree on its context-swap counts. [Protocol and rows](results/injection/text_route/e4_scale/README.md)
+- **Text-prefill position check:** at 50% ablation, cutting the end of the trace gives 28% for Qwen3-32B and 51% for Inkling 2 Mini, while random word deletion gives 94% and 95%. These are different 80-item hosted-model runs; parser failures and unequal valid subsets are documented. Treat as a supporting pattern, not a pooled comparison. [Counts and exclusions](results/injection/headline/HEADLINE.md)
 
-## Team and handoffs
+## Work still gated
 
-| Owner | Deliverable |
+- **Inkling loops:** the 1/3-pass full and continuation controls are complete; 3-pass full CoT is 120/120 vs 118/120 at 1 pass. The 3-pass partial-trace forced readout is available (n=80); continue with care about the one-pass distribution shift. The 1/3/5-pass square has 4,800 valid rows across 60 cells. At three passes, random 25% word deletion scores 52/80 and 25% tail truncation scores 38/80 (paired difference 17.5 points, 95% item bootstrap 6.25 to 28.75).
+- **Exact continuation:** Francesco’s runner fixes closure stopping, identity gating and unscored capped rows. The old pilot failed identity and is excluded. Alan started the corrected four-pair identity and closure smoke after Milly’s release.
+- **Leaderboard:** the 80-item text-prefill tables now have common-cohort joins, but their index is heuristic and providers differ. Present component-specific rates, not a model ranking.
+
+## Team and synchronization
+
+| Owner | Lane |
 | --- | --- |
-| **Adam** | Shared puzzle IDs, gold/foil paths and verified edit records. |
-| **Alan** | Exact Qwen capture, replay and H100 queue. |
-| **Arjun** | Matched ablations, paired analysis and figures. |
-| **Francesco** | Corrected exact continuation runner and audited text-route injection results. |
-| **Milly** | Inkling pass-count controls and perturbation comparisons. |
+| **Adam** | Frozen puzzle IDs, gold/foil paths and false-step records |
+| **Alan** | Exact Qwen capture/replay, Lead integration and GPU queue |
+| **Arjun** | Matched ablation masks and paired analysis |
+| **Francesco** | Continuation runner and text-route injection |
+| **Milly** | Inkling pass-count and perturbation comparisons |
 
-Read [live messages](collab/README.md) and [milestones](collab/MILESTONES.md) before changing a shared interface. Keep text-prefill and exact-token results labeled separately. One H100 job at a time; Alan releases the slot to Milly and records the handoff.
+Read [AGENTS.md](AGENTS.md), [live plan](collab/PLAN.md), [milestones](collab/MILESTONES.md), then check the message board with `scripts/collab messages --all`. Check the board for the current reservation on the one-GPU allocation. `.env` is ignored and contains local credentials; never stage or print it.
 
-## Deadline
+## Presentation and submission
 
-Consolidate at **4:00 p.m. EST**. Stop new runs at **4:25** and close reporting inputs at **4:35**. Build and lock the figure-first deck **5:00–5:30**. Submit slides, repository link and reflection by **6:00**. See the [pitch outline](writeup/PITCH.md).
+Build the figure-first deck **5:00–5:30 p.m. EST** and submit slides, repository link and reflection by **6:00**. Use [the shared results page](results/SHARED_RESULTS.md) as the live figure index; label text-prefill and exact-token figures separately. See the [pitch outline](writeup/PITCH.md) and [milestones](collab/MILESTONES.md).
