@@ -2,7 +2,9 @@
 
 Build and lock the figure-first deck **5:00–5:30 p.m. EST**. Submit slides, the repository link and a short reflection by **6:00**. The integrated [shared results page](../results/SHARED_RESULTS.md) is the current figure index and eight-slide evidence outline. Keep exact native replay and hosted text-prefill clearly separated.
 
-## Suggested figure-first deck
+Use the [4:00 Lead checkpoint](PRESENTATION_CHECKPOINT.md) for the selected five-slide sequence. The figures below are available for an appendix.
+
+## Extended figure index
 
 | Slide | Claim | Figure or visual |
 | --- | --- | --- |
