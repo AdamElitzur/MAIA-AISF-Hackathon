@@ -1,0 +1,13 @@
+model,armr,depth,foil_i_rate,foil_i_lo,foil_i_hi,foil_i_events,n_rows,n_items
+Inkling-2-Mini(3p),inject_false/continue,early (hop<=k/2),0.03680981595092025,0.006024096385542169,0.07648190045248864,6,163,96
+Inkling-2-Mini(3p),inject_false/continue,late (hop>k/2),0.007751937984496124,0.0,0.024390243902439025,1,129,95
+Inkling-2-Mini(3p),inject_false/force,early (hop<=k/2),0.0,0.0,0.0,0,167,98
+Inkling-2-Mini(3p),inject_false/force,late (hop>k/2),0.0,0.0,0.0,0,133,98
+Inkling-2-Mini(3p),override2/continue,early (hop<=k/2),0.175,0.11687514939048681,0.23781905842314227,28,160,95
+Inkling-2-Mini(3p),override2/continue,late (hop>k/2),0.20634920634920634,0.1333203125,0.2764352720450281,26,126,93
+Qwen3-32B,inject_false/continue,early (hop<=k/2),0.021739130434782608,0.0,0.06818181818181818,1,46,38
+Qwen3-32B,inject_false/continue,late (hop>k/2),0.0,0.0,0.0,0,39,39
+Qwen3-32B,inject_false/force,early (hop<=k/2),0.0,0.0,0.0,0,53,42
+Qwen3-32B,inject_false/force,late (hop>k/2),0.0,0.0,0.0,0,41,41
+Qwen3-32B,override2/continue,early (hop<=k/2),0.024390243902439025,0.0,0.075,1,41,36
+Qwen3-32B,override2/continue,late (hop>k/2),0.0,0.0,0.0,0,36,36
