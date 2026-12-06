@@ -287,11 +287,13 @@ def _block(h, key, d, corr, base, tree):
     if not head:
         head = _first_numeric(E, ([_primary_md(mds)] if mds else []) + mds)
     if not head:
-        head = f"raw rows only ({len(data)} files); summarised in leaderboard/, cliff/ and headline/" if data and not pngs else f"{len(pngs)} figure(s)"
+        used = ("leaderboard/ and faithfulness/" if d.name.startswith("lb_") else
+                "cliff/, headline/ (Fig 2) and leaderboard/ (Table A)" if d.name.startswith("abl_pre") else "the analyses above")
+        head = f"raw rows only ({len(data)} files), summarised in {used}" if data and not pngs else f"{len(pngs)} figure(s)"
     badges = ""
     if stale_dir:
         badges += '<span class="trb">stale / do not cite</span>'
-    st = _status(d / "README.md") if (d / "README.md").exists() else ""
+    st = _status(d / "README.md").split("(")[0].strip() if (d / "README.md").exists() else ""
     if st and not stale_dir:
         badges += f'<span class="trs">{E(st[:40])}</span>'
     if nums:
@@ -302,7 +304,8 @@ def _block(h, key, d, corr, base, tree):
     for n in sorted(nums):
         if n in corr:
             item, was, use, _ = corr[n]
-            body.append(f'<div class="corr"><b>Correction #{n}</b> ({E(item[:80])}): was {_inline(E, was, 160)}; <b>use</b> {_inline(E, use, 420)}</div>')
+            was = f"was {_inline(E, was, 160)}; <b>use</b>" if was.strip() not in ("", "—", "-") else "<b>caveat:</b>"
+            body.append(f'<div class="corr"><b>Correction #{n}</b> ({_inline(E, item, 80)}): {was} {_inline(E, use, 420)}</div>')
     pm = _primary_md(mds) if mds else None
     if pm is not None and not _is_stale(pm):
         kind, kl = _key_lines(_read(pm))
@@ -388,7 +391,7 @@ def sec_text_route(h):
                        + "".join(groups["t"]))
         if groups["x"]:
             out.append('<h3 class="sub">Retired (do not cite)</h3>' + "".join(groups["x"]))
-        out.append(h["source"]("results/injection/INDEX.md", "python -m src.cot.run … && scripts/e4_refresh.sh  (per-directory commands are in each README)"))
+        out.append(h["source"]("results/injection/INDEX.md", "bash scripts/e4_refresh.sh   # each directory's README gives its own command"))
         out.append("</section>")
         return "\n".join(out)
     except Exception as e:
