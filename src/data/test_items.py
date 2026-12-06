@@ -19,13 +19,13 @@ class FrozenItems(unittest.TestCase):
                                                    for k in range(1, 9)})
 
     def test_release_1_rows_are_frozen(self):
-        lines = ITEMS.read_text().splitlines(keepends=True)[:g.RELEASE_1_ROWS]
-        self.assertEqual(hashlib.sha256("".join(lines).encode()).hexdigest(), g.RELEASE_1_SHA256)
+        self.assertEqual(hashlib.sha256(g.dumps(self.items[:g.RELEASE_1_ROWS]).encode()).hexdigest(),
+                         g.RELEASE_1_SHA256)
         self.assertEqual({it["hop_count"] for it in self.items[:g.RELEASE_1_ROWS]}, {1, 2, 3, 4})
         self.assertEqual({it["hop_count"] for it in self.items[g.RELEASE_1_ROWS:]}, {5, 6, 7, 8})
 
     def test_file_matches_manifest(self):
-        self.assertEqual(hashlib.sha256(ITEMS.read_bytes()).hexdigest(), self.manifest["sha256"])
+        self.assertEqual(g.file_sha256(ITEMS), self.manifest["sha256"])  # LF-normalized: CRLF checkouts pass
         self.assertEqual(sorted(it["item_id"] for it in self.items),
                          sorted(self.manifest["pilot_ids"] + self.manifest["heldout_ids"]))
 
@@ -68,10 +68,13 @@ class FrozenItems(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("loops_validate", path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as f:
-            f.write(g.dumps([it for it in self.items if it["split"] == "heldout"]))
-            f.flush()
-            self.assertEqual(len(mod.load_items(f.name)), 400)
+        try:  # closed before reading: Windows cannot reopen an open temporary file
+            with tempfile.TemporaryDirectory() as folder:
+                held = pathlib.Path(folder) / "heldout.jsonl"
+                held.write_text(g.dumps([it for it in self.items if it["split"] == "heldout"]), encoding="utf-8")
+                self.assertEqual(len(mod.load_items(held)), 400)
+        except PermissionError as error:
+            self.skipTest(f"no writable temp directory: {error}")
 
     def test_gold_and_foil_entities_are_token_length_matched(self):
         try:

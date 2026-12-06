@@ -216,6 +216,11 @@ def check(items):
     return summary
 
 
+def file_sha256(path):
+    """sha256 of the file with LF line endings, so a CRLF checkout (Windows autocrlf) still verifies."""
+    return hashlib.sha256(pathlib.Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def load(path):
     return [json.loads(line) for line in pathlib.Path(path).read_text().splitlines() if line.strip()]
 
@@ -252,7 +257,7 @@ def main():
     if a.check:
         items = load(a.check)
         print(json.dumps(check(items), indent=1))
-        print("sha256", hashlib.sha256(pathlib.Path(a.check).read_bytes()).hexdigest())
+        print("sha256 (LF-normalized)", file_sha256(a.check))
         return
     toklen = None if a.match_tokenizer == "none" else _toklen(a.match_tokenizer)
     items = generate(RELEASES, a.seed, toklen)

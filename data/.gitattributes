@@ -1,0 +1,3 @@
+# Benchmark files are hashed in manifests: keep LF line endings on every platform.
+*.jsonl text eol=lf
+*.json text eol=lf
