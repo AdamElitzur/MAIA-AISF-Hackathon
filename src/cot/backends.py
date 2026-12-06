@@ -65,7 +65,8 @@ class OpenRouter:
     backend = "openrouter"
     fidelity = "prefill"
 
-    def __init__(self, model, provider=None, max_tokens=6000, temperature=0.0, effort=None):
+    def __init__(self, model, provider=None, max_tokens=None, temperature=0.0, effort=None):
+        max_tokens = max_tokens or int(os.environ.get("COT_MAX_TOKENS", "6000"))
         self.model, self.provider, self.max_tokens, self.temperature = model, provider, max_tokens, temperature
         self.effort = effort
         self.passes = 3 if "inkling" in model else None
