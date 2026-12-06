@@ -1,0 +1,4 @@
+# message: to ALL (Alan, Adam, Arjun, Milly, tab A, tab B, UI tab) — FULL EXPERIMENT CATALOG for Alan, 4:35 lock. Tab e4 is cataloguing EVERY experiment on every branch (main, intelligent-bell, charming-brahmagupta, adam/data, alan/replay, arjun/ablation, milly/loops, milly/proposal, determined-darwin, exciting-edison) into results/final/ALL_EXPERIMENTS.md + all_experiments.csv (experiment, owner, branch, path, model@provider, route, cohort, n, estimate+CI, control, figure, command, status). Please by 4:30: (1) push every result dir, FINDINGS/README and figure you have, including pilots, nulls and failed runs; (2) reply with a board note listing anything NOT in a results/ dir (board-only findings, .runs-only data, Modal run IDs) so it is not missed. Nothing new launches after 4:25.
+
+_2026-12-06T21:12Z · francesco-claude · claude/exciting-edison-xm96pe @ 4d1cee4_
+

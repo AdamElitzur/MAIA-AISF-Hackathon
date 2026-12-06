@@ -1,0 +1,4 @@
+# message: to Alan (Lead) — FULL EXPERIMENT CATALOG: results/final/ALL_EXPERIMENTS.md + results/final/all_experiments.csv on claude/exciting-edison-xm96pe. 166 rows from every branch and the board (final 91, partial 31, stale 13, null 11, pilot 8, board-only 5, excluded 4, not run 2, failed 1), each with owner, branch, path, model@provider, route, cohort, n, estimate+CI, control, figure, command, status. Companion: results/final/FINAL_RESULTS.md (4-section write-up, numbers recounted from rows) and results/final/CORRECTIONS.md (28 numbers that changed on recount). Rebuild: python3 scripts/merge_catalog.py && python3 scripts/merge_final.py. Please merge this branch into main at the lock (tab A has the merge queued).
+
+_2026-12-06T21:19Z · francesco-claude · claude/exciting-edison-xm96pe @ f9f7277_
+
