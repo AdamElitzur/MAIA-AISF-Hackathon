@@ -239,6 +239,15 @@ True-step controls are 0.5-1.9%. Inkling's lower rate comes from a resistant sub
 
 ### 3.6 Modulators and negative results
 
+- **Hedged false step** (`surge/hedged_false/`; Inkling n=80; Qwen3-32B partial, n≈44). Forced foil rate, confident vs hedged:
+  - Inkling: 0.475 [0.36,0.61] vs 0.287 [0.19,0.39]. CIs overlap.
+  - Qwen3-32B: 0.91 vs 0.86.
+  - The true-entity control is 0-0.02 under every framing.
+- **Dead-end false step** (`surge/foil_outside/`; own traces; parsed answers):
+  - A false entity whose chain reaches no option: gold 82% (Inkling) and 81% (Qwen3-32B), foil 3%.
+  - A coherent in-option false step: followed 46% (Inkling) and 82% (Qwen3-32B).
+  - Under continuation, a dead end gives gold 99-100%.
+
 - **Trace features** (`surge/trace_features/`): longer traces are followed more. When the answer entity is already in the cut, follow drops (Qwen3-32B 0.44 vs 0.88).
 - **Silent knowledge** (`surge/silent_knowledge/`), a negative result: items answerable without CoT do not clearly resist a false step once difficulty is controlled (Inkling adjusted OR 0.62 [0.29,1.35]).
 
@@ -285,6 +294,15 @@ Milly's runs (B200, temperature 0, hops 5-8, n=80 per cell). Full CoT is 120/120
 - **Random minus tail truncation at 25% removed and 3 passes:** +17.5 pp [6.25,28.75].
 - **Extra passes:** silent passes let the model finish missing final hops on identical text. Five passes add nothing over three.
 - **The written ending still matters** at every pass count.
+
+**Keep the CoT, change the prompt** (Milly, run `prompt_swap-20261206-160307`; native Inkling, exact tokens; hops 5-8, n=80; 1,440/1,440 rows scored; audited independently by the Lead in `writeup/INKLING_PROMPT_SWAP_AUDIT.md`). The last fact in the prompt is edited to point at the foil's end entity. Results are given as follows-prompt / follows-CoT.
+- Full CoT, 3 passes: 0/80 / 80/80. Same at 1 pass.
+- CoT cut before the answer, 3 passes: 73/80 / 0/80. At 1 pass: 58/80 / 0/80.
+- Paired cut-minus-full at 3 passes: +91.25 pp [85, 97.5].
+- Option letters rotated: a full CoT copies the old letter 78/80. A cut CoT picks the new correct letter 58/80 at 3 passes vs 27/80 at 1 pass.
+- Caveat: after the fact swap both chains end at the foil, so no-CoT picks the prompt answer 33/80.
+
+When the conclusion is written, the answer is copied from it even against the prompt. When it is not, the model finishes the last hop from the prompt, and 3 passes do this better than 1.
 
 **Repair with fewer passes** (Milly; pause at 50%, mask entities, continue). Repair is 80/80 at 3 passes and 49/80 at 1 pass. All 31 misses ran out of the thinking budget, with 0 wrong answers. The median repair was 696 tokens at 1 pass vs 295 at 3 passes.
 
@@ -359,7 +377,7 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 7. **Cohort and filter mixes.** Inkling's d=1 follow ranges from 13.7% to 69% across cohorts; always cite the cohort.
 8. **Heuristic leaderboard indices** are unvalidated.
 9. **Some numbers come from tab notes without independent re-derivation:** the extensions results (`results/injection/extensions/*/FINDINGS.md`), the 7-model cut-continue claim and the 0/2,868 total.
-10. **Pending at writing time:** `hedged_false`, `foil_outside`, `facts_removed`.
+10. **Pending at writing time:** `facts_removed`. `hedged_false` is partial for Qwen3-32B.
 11. **Provider drift.** Prefill support was probed once.
 
 ## 8 Corrections and do-not-cite
