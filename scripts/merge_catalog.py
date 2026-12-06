@@ -7,7 +7,7 @@ import csv, collections, pathlib, re
 D = pathlib.Path("results/final/catalog")
 COLS = "id,lane,owner,experiment,question,branch,path,models,route,cohort,n,result,ci,control,figure,command,status,notes".split(",")
 rows = []
-for p in sorted(D.glob("0*_*.csv")):
+for p in sorted(D.glob("[0-9][0-9]_*.csv")):
     with open(p, newline="") as f:
         for r in csv.DictReader(f):
             r = {c: (r.get(c) or "").strip() for c in COLS}
@@ -16,6 +16,12 @@ for p in sorted(D.glob("0*_*.csv")):
             HUM = {"corruption": "Adam: corruption", "replay": "Alan: exact replay", "ablation": "Arjun: ablation", "loops": "Milly: loops", "board": "board-only"}
             r["lane"] = LANE.get(p.name[:2]) or HUM.get(r["lane"], r["lane"])
             rows.append(r)
+# a late row whose notes contain "supersedes:<id>[,<id>]" replaces those earlier rows
+import re as _re
+sup = {i.strip() for r in rows for m in _re.findall(r"supersedes:\s*([\w.,\- ]+)", r["notes"]) for i in m.split(",") if i.strip()}
+dropped = [r["id"] for r in rows if r["id"] in sup and "supersedes:" not in r["notes"]]
+rows = [r for r in rows if not (r["id"] in sup and "supersedes:" not in r["notes"])]
+print("superseded:", dropped)
 with open("results/final/all_experiments.csv", "w", newline="") as f:
     w = csv.DictWriter(f, COLS + ["_src"]); w.writeheader(); w.writerows(rows)
 
@@ -37,7 +43,7 @@ for r in rows:
     out.append("| " + " | ".join(esc(x) for x in (r["id"], r["experiment"], r["owner"],
                f"{r['models']} · {r['route']} · {r['n']}", res, r["status"], f"`{r['path']}`")) + " |")
 out += ["", "---", ""]
-for p in sorted(D.glob("0*_*.md")):
+for p in sorted(D.glob("[0-9][0-9]_*.md")):
     t = p.read_text().strip()
     t = re.sub(r"^# ", "## ", t, count=1)
     out += [t.replace("\n# ", "\n## "), "", f"_source: `results/final/catalog/{p.name}`_", "", "---", ""]
