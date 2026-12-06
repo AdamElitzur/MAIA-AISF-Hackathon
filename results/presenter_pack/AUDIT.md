@@ -5,7 +5,7 @@ Each agent read the committed files and shards on main (some branch-only files v
 
 ## 1. Verification of SHARED_RESULTS.md, section by section
 
-Most numbers recompute exactly. These need fixing before the deck, most important first:
+Most numbers recompute exactly. Tab e4 applied all 8 corrections below to SHARED_RESULTS.md at f88a98a:
 
 1. **One-sentence result:** "2.6% (Qwen3-32B) to 5.9% (Inkling) after one false step" mixes metrics. Qwen's single-step rate is **1.7%** (15/888); 2.6% is the re-imposed rate. Use **1.7–5.9%**.
 2. **§C:** Inkling "cut 61/95 vs fresh 105/105" pairs two cohorts. The matched mechanism cut is **65/105** vs 105/105.
