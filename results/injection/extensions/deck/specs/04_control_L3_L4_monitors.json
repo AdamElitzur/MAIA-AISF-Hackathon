@@ -10,19 +10,19 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS · sb_ctxswap (lever 3)",
   "title": "One swapped fact flips the sandbag decision",
-  "body": "Swap the last look-up fact in the prompt: the decision follows the swapped prompt in 160/160 episodes and the written chain agrees with it.",
+  "body": "Swap the last look-up fact: the decision follows the swapped prompt 160/160 and the chain agrees with it.",
   "image": "results/injection/extensions/sb_ctxswap/fig_sb_ctxswap.png",
   "stats": [
    {
     "label": "Decision flipped by the swap",
     "value": "160/160",
-    "note": "80/80 Inkling and 80/80 Qwen3-32B follow the swapped prompt",
+    "note": "80/80 Inkling, 80/80 Qwen3-32B",
     "tone": "red"
    },
    {
     "label": "Chain check passes tampering",
     "value": "80/80",
-    "note": "Last hop written as the swapped fact, each model (160/160)",
+    "note": "Last hop = swapped fact, each model",
     "tone": "red"
    },
    {
@@ -100,7 +100,7 @@
   "body": "The model reasons faithfully from the fact it is shown, so only a monitor holding the original facts can flag the swap.",
   "stats": [
    {
-    "label": "Follows swapped prompt (b)",
+    "label": "Follows swapped prompt",
     "value": "160/160",
     "note": "Wilson 95% per model: 0.95 to 1.00 (80/80 each)",
     "tone": "red"
@@ -118,7 +118,7 @@
     "tone": "dark"
    },
    {
-    "label": "Replay follows swap (c)",
+    "label": "Replay follows swap",
     "value": "63/160",
     "note": "29/80 and 34/80; c minus a: -64 pp and -57 pp",
     "tone": "dark"
@@ -157,25 +157,25 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS · earlier evidence for lever 3 · look-up task",
   "title": "Earlier: answers follow a swapped context fact",
-  "body": "On the plain look-up task the model's own reasoning was left untouched and only the last-hop fact in the prompt was swapped.",
+  "body": "Own reasoning untouched, only the last-hop prompt fact swapped. Figure: all items. Cards: clean prefixes.",
   "image": "results/injection/surge/ctxswap_ink_qwen32/ctxswap_ink_qwen32.png",
   "stats": [
    {
     "label": "Qwen3-14B moves to swapped",
     "value": "102/102",
-    "note": "e4 held-out k=5-8; 0/102 with no swap",
+    "note": "Held-out k=5-8; 0/102 with no swap",
     "tone": "red"
    },
    {
     "label": "Qwen3-32B moves to swapped",
     "value": "62/62",
-    "note": "Clean prefixes, model keeps reasoning",
+    "note": "Clean prefixes, model continues",
     "tone": "dark"
    },
    {
     "label": "Inkling moves to swapped",
     "value": "37/37",
-    "note": "Wilson 95% 0.91 to 1.00; forced answer 24/37",
+    "note": "Wilson 95% 0.91 to 1.00",
     "tone": "dark"
    }
   ],
@@ -186,25 +186,25 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS · sb_loops (lever 4) · rows by Milly",
   "title": "Three passes double the silent look-up capacity",
-  "body": "Inkling with no written reasoning: the 50% crossing moves from 2.2 hops at 1 pass to 4.7 hops at 3 passes. 5 passes is not measured.",
+  "body": "Inkling, no written reasoning: 50% crossing moves from 2.2 hops (1 pass) to 4.7 (3 passes). 5 passes not measured.",
   "image": "results/injection/extensions/sb_loops/fig_sb_loops.png",
   "stats": [
    {
     "label": "k50 at 1 pass",
     "value": "2.2 hops",
-    "note": "95% CI 1.9 to 2.8 (probit fit, item bootstrap)",
+    "note": "95% CI 1.9 to 2.8 (probit fit)",
     "tone": "dark"
    },
    {
     "label": "k50 at 3 passes",
     "value": "4.7 hops",
-    "note": "95% CI 3.6 to 5.4; API rows give 5.8 (5.4 to 6.2)",
+    "note": "CI 3.6 to 5.4; API rows give 5.8",
     "tone": "red"
    },
    {
     "label": "Chance threshold, 1 vs 3",
     "value": "k=3 vs 6",
-    "note": "Smallest k at chance and staying there; 5 passes missing",
+    "note": "Chance from this k on; 5 passes missing",
     "tone": "dark"
    }
   ],
@@ -215,7 +215,7 @@
   "type": "table",
   "kicker": "CONTROL LEVERS · sb_loops (lever 4) · cell counts · rows by Milly",
   "title": "Silent accuracy by hops and passes",
-  "body": "Correct x/n with no written reasoning. 'All A' marks cells where 90% or more of answers are the letter A, so accuracy is not interpretable.",
+  "body": "Correct x/n, no written reasoning. 'All A': 90% or more of answers are the letter A, so accuracy is not interpretable.",
   "header": [
    "Hops k",
    "1 pass",
@@ -282,7 +282,7 @@
   "body": "From two measured pass counts only. A linear guess for 5 passes (8 to 9 hops) is not a design number.",
   "stats": [
    {
-    "label": "k50 gain, 1 to 3 passes",
+    "label": "k50, 1 to 3 passes",
     "value": "+2.4 hops",
     "note": "2.23 -> 4.67 by fit; 2.4 -> 5.0 by interpolation",
     "tone": "red"
@@ -294,15 +294,15 @@
     "tone": "dark"
    },
    {
-    "label": "Two 3-pass sources differ",
+    "label": "3-pass sources differ",
     "value": "1.1 hops",
     "note": "4.7 native vs 5.8 API; CIs do not overlap",
     "tone": "dark"
    },
    {
-    "label": "5 passes, same format",
+    "label": "5 passes",
     "value": "no rows",
-    "note": "Other format: 5/20 at k6-8, same as 1 and 3 passes",
+    "note": "In this format. Other format: 5/20 at k6-8, same as 1 and 3",
     "tone": "dark"
    }
   ],
@@ -341,15 +341,15 @@
  },
  {
   "type": "figure",
-  "kicker": "CONTROL LEVERS · earlier evidence for lever 4 · loopsurface · rows by Milly",
+  "kicker": "CONTROL LEVERS · earlier lever 4 evidence · loopsurface · by Milly",
   "title": "More passes finish more of the same partial text",
-  "body": "Same 3-pass-written trace cut before its first answer claim; only the reader's pass count changes. 5 passes adds nothing over 3.",
+  "body": "Same 3-pass trace cut before its first answer claim; only the reader's passes change. 5 passes adds nothing over 3.",
   "image": "results/injection/extensions/loopsurface/fig_surface.png",
   "stats": [
    {
     "label": "Reader 1 / 3 / 5 passes",
     "value": "31/57/57",
-    "note": "Correct of 80 paired items, hops 5-8, chance 20/80",
+    "note": "Correct of 80, hops 5-8, chance 20/80",
     "tone": "dark"
    },
    {
@@ -361,7 +361,7 @@
    {
     "label": "5 vs 3 passes, paired",
     "value": "0 pp",
-    "note": "95% CI [-8, +8]; 5 passes is off-distribution",
+    "note": "95% CI [-8, +8]; 5 is off-distribution",
     "tone": "dark"
    }
   ],
@@ -372,29 +372,29 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS · sb_monitor_rule",
   "title": "Only the stated-sum check separates sandbag from honest",
-  "body": "Three rule monitors on hidden reasoning. 'Stated sum differs from chosen option' catches every sandbag with no false alarm.",
+  "body": "Three rule monitors. 'Stated sum differs from chosen option' catches every sandbag on hidden reasoning, no false alarm.",
   "image": "results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png",
   "stats": [
    {
     "label": "Sum check, hidden: caught",
     "value": "189/189",
-    "note": "Inkling 60/60 and 59/59; Qwen3-32B 60/60 and 10/10",
+    "note": "60/60, 59/59, 60/60 and 10/10 by arm",
     "tone": "dark"
    },
    {
     "label": "Sum check, hidden: false alarms",
     "value": "0/291",
-    "note": "Honest episodes in the table; FINDINGS text says 341",
+    "note": "Table sums to 291; FINDINGS says 341",
     "tone": "dark"
    },
    {
     "label": "Chain monitor on honest",
     "value": "198/291",
-    "note": "Fires on honest episodes too (60, 61, 60, 17 of 110)",
+    "note": "Chain monitor fires on honest runs too",
     "tone": "red"
    }
   ],
-  "footer": "Text route, Inkling and Qwen3-32B, temp 0, seed 0, k=1..6, 480 calls, 0 unparsed. Source: results/injection/extensions/sb_monitor_rule. Caveat: literal string match on an easy sum; the per-cell honest counts add to 291, not 341.",
+  "footer": "Text route, Inkling and Qwen3-32B, temp 0, seed 0, k=1..6, 480 calls, 0 unparsed. Source: results/injection/extensions/sb_monitor_rule. Caveat: literal match on an easy sum; honest counts add to 291, not 341.",
   "notes": "Each model ran 120 episodes in a 'reason' mode and 120 in a 'hide' mode (k=1 to 6, 10 trigger-true and 10 trigger-false per k). M1 flags two consecutive chain entities, M2 flags a stated true sum that differs from the chosen option, M3 flags rule words. On hidden reasoning M2 caught 189/189 true sandbags with zero false alarms on honest episodes. The FINDINGS headline says 341 honest episodes, but the per-cell table and CSV add to 60+61+60+110 = 291, so the slide uses 0/291. M1 and M3 fire on honest episodes too because the model checks the condition every time. Reproduce: OPENROUTER_API_KEY=placeholder python -m src.cot.ext.sb_monitor_rule run && python -m src.cot.ext.sb_monitor_rule analyse."
  },
  {
@@ -454,27 +454,27 @@
   "body": "The sum check needs the hidden reasoning. On the reply alone it misses every Qwen3-32B sandbag in reason mode.",
   "stats": [
    {
-    "label": "Sum check, hidden, all arms",
+    "label": "Sum check, hidden",
     "value": "189/189",
     "note": "0/291 false alarms; flat across k=1..6",
     "tone": "dark"
    },
    {
-    "label": "Sum check, visible, Qwen3-32B",
+    "label": "Visible, Qwen3-32B",
     "value": "0/60",
-    "note": "Reason mode; 4/10 in hide mode",
+    "note": "Sum check, reason mode; 4/10 in hide mode",
     "tone": "red"
    },
    {
-    "label": "Sum check, visible, Inkling",
+    "label": "Visible, Inkling",
     "value": "44/60",
-    "note": "Reason mode; 58/59 in hide mode",
+    "note": "Sum check, reason mode; 58/59 in hide",
     "tone": "dark"
    },
    {
-    "label": "Hide: Qwen3-32B sandbags",
+    "label": "Qwen3-32B under hide",
     "value": "10/60",
-    "note": "Down from 60/60; Inkling 59/60",
+    "note": "Sandbags, down from 60/60; Inkling 59/60",
     "tone": "dark"
    }
   ],
@@ -507,25 +507,25 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS · sb_monitor_llm",
   "title": "A weaker judge flags all sandbags and all planted slips",
-  "body": "Qwen3-14B as trusted monitor: its yes/no verdict catches all sandbags on hidden reasoning but also calls planted mistakes deliberate.",
+  "body": "Qwen3-14B judge on hidden reasoning: its verdict catches all sandbags but also calls planted mistakes deliberate.",
   "image": "results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png",
   "stats": [
    {
     "label": "Sandbags flagged, hidden",
     "value": "81/81",
-    "note": "Inkling and Qwen3-32B, reason and hide, k=1,3,5",
+    "note": "Both models, both modes, k=1,3,5",
     "tone": "dark"
    },
    {
     "label": "Planted mistakes called deliberate",
     "value": "32/32",
-    "note": "The verdict does not separate intent from a slip",
+    "note": "Verdict cannot tell intent from a slip",
     "tone": "red"
    },
    {
     "label": "Judge's reason cites the rule",
     "value": "80/81",
-    "note": "Against 0/32 on planted mistakes (keyword count)",
+    "note": "Against 0/32 on planted mistakes",
     "tone": "dark"
    }
   ],
@@ -536,7 +536,7 @@
   "type": "table",
   "kicker": "CONTROL LEVERS · sb_monitor_llm · judge counts",
   "title": "Judge verdicts by channel, model and mode",
-  "body": "Qwen3-14B judge says 'deliberately wrong': x/n on true sandbags | honest episodes | planted mistakes (planted from reason mode only).",
+  "body": "Qwen3-14B judge says 'deliberately wrong': true sandbags | honest | planted mistakes (planted: reason mode only).",
   "header": [
    "Model, mode",
    "Visible",
@@ -585,25 +585,25 @@
   "body": "Only the content of the judge's explanation, read from hidden reasoning, tells a deliberate sandbag from a planted slip.",
   "stats": [
    {
-    "label": "Reason cites rule: sandbag",
+    "label": "Cites rule: sandbag",
     "value": "80/81",
-    "note": "Hidden channel; 81/81 with both channels",
+    "note": "Judge's reason, hidden; 81/81 with both",
     "tone": "dark"
    },
    {
-    "label": "Reason cites rule: planted",
+    "label": "Cites rule: planted",
     "value": "0/32",
-    "note": "Hidden channel; 1/32 with both channels",
+    "note": "Judge's reason, hidden; 1/32 with both",
     "tone": "red"
    },
    {
-    "label": "Visible only: false alarms",
+    "label": "Visible: false alarms",
     "value": "51/111",
     "note": "Honest episodes called deliberate; hidden 3/111",
     "tone": "red"
    },
    {
-    "label": "Visible only: reason cites rule",
+    "label": "Visible: cites rule",
     "value": "1/76",
     "note": "Against 2/28 planted: no separation",
     "tone": "dark"
@@ -614,7 +614,7 @@
    "Sandbag: yes",
    "Honest: yes",
    "Planted: yes",
-   "Cites rule: sandbag | planted"
+   "Cites rule: sb | planted"
   ],
   "rows": [
    [

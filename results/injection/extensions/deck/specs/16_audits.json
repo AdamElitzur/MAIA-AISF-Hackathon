@@ -852,13 +852,13 @@
   "rows": [
    [
     "lang",
-    "<=7 (addendum)",
+    "<=7",
     "Does the language of reasoning matter?",
     "Spanish dict 19/20 vs English 19/20"
    ],
    [
     "punct",
-    "<=7 (addendum)",
+    "<=7",
     "Does punctuation of reasoning matter?",
     "0/20 answers changed per arm (Ink)"
    ],
