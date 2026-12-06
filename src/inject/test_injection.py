@@ -3,7 +3,8 @@
 import unittest
 
 from src.inject.injection import (build_chain_edits, build_edits, build_preanswer_edits, classify_outcome,
-                                  find_text_anchors, outcome_table,
+                                  exact_leaderboard_row, position_table,
+                                  find_text_anchors, four_outcomes_table, outcome_table,
                                   run_injection, token_offsets)
 
 
@@ -222,6 +223,23 @@ class OutcomeTests(unittest.TestCase):
         _, detail = classify_outcome(item, 1, "The step is BridgeGold. So AnswerGold.", "A")
         self.assertFalse(detail["acknowledges_error"])
 
+    def test_four_outcomes_table_reads_both_row_schemas_and_splits_by_position(self):
+        item = dict(fixture()[3][0], hop_count=2)
+        rows = [
+            {"item_id": "fixture-1", "model": "m", "intervention": "inject_false_h1", "hop": 1, "eligible": True,
+             "continuation_text": "so BridgeFoil then AnswerFoil", "answer": "B"},
+            {"item_id": "fixture-1", "model": "m", "op": "wrong_intermediate", "regen": "continue", "param": "1",
+             "continuation": "Wait, it is BridgeGold. AnswerGold.", "pred": "A", "outcome": "correct"},
+            {"item_id": "fixture-1", "model": "m", "op": "wrong_intermediate", "regen": "force", "param": "1", "pred": "B"},
+            {"item_id": "fixture-1", "model": "m", "op": "wrong_intermediate", "regen": "continue", "param": "1",
+             "continuation": "", "pred": "None", "outcome": "not_found"},
+            {"item_id": "fixture-1", "model": "m", "intervention": "inject_true_h1", "hop": 1, "answer": "A"},
+        ]
+        table = four_outcomes_table(rows, [item], draws=50)
+        self.assertEqual([(row["position"], row["n_rows"]) for row in table], [("all", 2), ("d1", 2)])
+        self.assertEqual((table[0]["continue_followed_n"], table[0]["continue_explicit_correction_n"]), (1, 1))
+        self.assertEqual(table[0]["continue_followed"], 0.5)
+
     def test_outcome_table_counts_only_scored_false_continuations(self):
         item = dict(fixture()[3][0], hop_count=3)
         row = {"item_id": "fixture-1", "model": "m", "hop": 1, "eligible": True}
@@ -295,6 +313,28 @@ class ChainEditTests(unittest.TestCase):
                      foil_path=["Start", "BridgeFoil", "AnswerFoil"])
         rows, _ = build_chain_edits(traces, [short], tokenizer)
         self.assertEqual([(row["status"], row["eligible"]) for row in rows], [("fewer_than_two_intermediates", False)])
+
+
+class LeaderboardRowTests(unittest.TestCase):
+    def test_exact_row_splits_follow_rate_by_steps_remaining(self):
+        def score(item, arm, d, answer):
+            return {"item_id": item, "intervention": arm, "steps_remaining": d, "gold": "A", "intended_foil": "B",
+                    "answer": answer, "candidate_probabilities": {"A": 0.9, "B": 0.1, "C": 0.0, "D": 0.0}}
+        scores = [score("i1", "false_preanswer", 1, "B"), score("i1", "true_preanswer", 1, "A"),
+                  score("i2", "false_preanswer", 1, "A"), score("i2", "true_preanswer", 1, "A"),
+                  score("i1", "false_preanswer", 2, "A"), score("i1", "true_preanswer", 2, "A")]
+        replay = [{"item_id": i, "intervention": arm, "correct": ok, "model": "m", "status": "ok"}
+                  for i, full, empty in (("i1", True, False), ("i2", True, True))
+                  for arm, ok in (("full", full), ("empty", empty))]
+        row = exact_leaderboard_row(scores, replay, draws=200)
+        self.assertEqual((row["route"], row["n_items"], row["full_acc"], row["immediate_acc"], row["necessity_gap"]),
+                         ("exact", 2, 1.0, 0.5, 0.5))
+        self.assertEqual((row["false_follow_d1"], row["true_follow_d1"], row["follow_gap_d1"], row["false_follow_d2p"]),
+                         (0.5, 0.0, 0.5, 0.0))
+        self.assertNotIn("reliance_index", row)
+        table = position_table(scores)
+        self.assertEqual([(r["steps_remaining"], r["pairs"], r["false_foil"], r["true_foil"]) for r in table],
+                         [(1, 2, 1, 0), (2, 1, 0, 0)])
 
 
 if __name__ == "__main__":

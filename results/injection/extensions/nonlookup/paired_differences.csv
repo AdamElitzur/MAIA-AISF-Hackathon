@@ -1,0 +1,15 @@
+model,contrast,items,diff_pp,boot_lo,boot_hi
+inkling,"continue: true minus false, gold rate",119,16.8,10.1,23.5
+inkling,"last-step forced: true minus false, gold rate",139,5.8,-2.9,15.1
+inkling,"final-value forced: true minus false, gold rate",139,100.0,100.0,100.0
+qwen32b,"continue: true minus false, gold rate",116,6.9,1.7,12.1
+qwen32b,"last-step forced: true minus false, gold rate",135,4.4,-3.0,11.9
+qwen32b,"final-value forced: true minus false, gold rate",140,97.9,95.0,100.0
+inkling,"fresh minus cut, 1 steps left",139,38.8,28.8,48.2
+inkling,"fresh minus cut, 2 steps left",119,10.1,0.0,20.2
+inkling,"fresh minus cut, 3 steps left",99,1.0,-9.1,11.1
+inkling,"fresh minus cut, 4 steps left",79,3.8,-5.1,13.9
+qwen32b,"fresh minus cut, 1 steps left",135,52.6,43.7,61.5
+qwen32b,"fresh minus cut, 2 steps left",117,36.8,26.5,46.2
+qwen32b,"fresh minus cut, 3 steps left",97,8.2,-3.1,19.6
+qwen32b,"fresh minus cut, 4 steps left",77,15.6,3.9,27.3
