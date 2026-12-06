@@ -1,6 +1,6 @@
 """Shared pipeline for the ablation and incorrect-information teams.
 
-    python -m src.cot.run --run pilot --items data/synthetic.jsonl --models inkling,qwen32b \
+    python -m src.cot.run --run pilot --items src/cot/fixtures/synthetic.jsonl --models inkling,qwen32b \
         --stages collect,ablate,incorrect,monitor --limit-per-k 10 --workers 24
 
 Stages read and append to .runs/<run>/{traces,interventions,monitor}.jsonl and skip rows whose
@@ -255,7 +255,7 @@ def select_items(paths, limit_per_k, seed, ks):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
-    ap.add_argument("--items", nargs="+", default=["data/synthetic.jsonl"])
+    ap.add_argument("--items", nargs="+", default=["src/cot/fixtures/synthetic.jsonl"])
     ap.add_argument("--models", default="inkling,qwen32b")
     ap.add_argument("--stages", default="collect,ablate,incorrect,monitor")
     ap.add_argument("--limit-per-k", type=int, default=0)

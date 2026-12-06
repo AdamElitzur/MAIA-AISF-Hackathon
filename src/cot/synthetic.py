@@ -5,7 +5,7 @@ shuffled. Options are the 4 chains' final entities. Swapping the hop-i entity of
 for distractor chain j's hop-i entity implies option j exactly, so 'followed the wrong step'
 is measurable without a judge.
 
-    python -m src.cot.synthetic --out data/synthetic.jsonl --n-per-k 50 --kmax 5 --seed 0
+    python -m src.cot.synthetic --out src/cot/fixtures/synthetic.jsonl --n-per-k 50 --kmax 5 --seed 0
 """
 import argparse, json, random
 
@@ -63,7 +63,7 @@ def generate(n_per_k=50, kmin=1, kmax=4, seed=0):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="data/synthetic.jsonl")
+    ap.add_argument("--out", default="src/cot/fixtures/synthetic.jsonl")
     ap.add_argument("--n-per-k", type=int, default=50)
     ap.add_argument("--kmin", type=int, default=1)
     ap.add_argument("--kmax", type=int, default=5)
