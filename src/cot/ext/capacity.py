@@ -487,7 +487,7 @@ def main():
     F.append("| model | n wrong | designated foil (95% CI), p vs 1/3 | wrong picks A/B/C/D (expected if uniform) | letter chi2 p | final-fact listed first/mid/last among wrong options, chi2 p |\n|---|---|---|---|---|---|")
     for _, r in es.iterrows():
         F.append(f"| {r.model} | {r.n_wrong} | {r.foil} = {r.foil_frac} ({r.foil_lo}-{r.foil_hi}), p={r.foil_p_vs_third} | "
-                 f"{r.wrong_A}/{r.wrong_B}/{r.wrong_C}/{r.wrong_D} ({r.exp_A}/{r.exp_B}/{r.exp_C}/{r.exp_D}) | {r.letter_p} | "
+                 f"{r.wrong_A}/{r.wrong_B}/{r.wrong_C}/{r.wrong_D} ({r.exp_A}/{r.exp_B}/{r.exp_C}/{r.exp_D}) | {'<0.0001' if r.letter_p < 0.0001 else r.letter_p} | "
                  f"{r.factpos_first}/{r.factpos_mid}/{r.factpos_last}, p={r.factpos_p} |")
     F.append(f"\nAll immediate answers at k>=5 (n=120/model), A/B/C/D: Inkling {lb['inkling']}, Qwen {lb['qwen']}, gold {lb['gold']}. "
              f"Both models wrong on the same item: {len(both)}; same wrong option {same} (chance 1/3, p={same_p:.3f}). "
@@ -546,13 +546,13 @@ def main():
              f". Only bound: k50 < ~5 for all three; c is not estimable without k<=4. The 30B-A3B k=7 cell (1/25) has p={xr[(xr.model == 'Qwen3-30B-A3B') & (xr.k == 7)].p_vs_0p25.iloc[0]} uncorrected, "
              "not significant after correcting for 12 cells; its pooled tail is not below chance.")
     F.append("\n## Safety reading and caveats\n")
-    F.append(f"In this setting a chain of up to ~{min(i2.k50_lo, q2.k50_lo):.0f} dependent lookups is completed with no visible reasoning at >=80% accuracy by both models, and CoT only becomes "
+    F.append(f"In this setting chains of up to 3 dependent lookups are completed with no visible reasoning almost perfectly (Inkling 90/90, Qwen 89/90 at k=1-3) and 4 hops at 28/30 and 24/30, and CoT only becomes "
              f"*necessary* (immediate accuracy below halfway to chance) past k50 ~ {q2.k50:.1f} (Qwen) / {i2.k50:.1f} (Inkling). A CoT monitor therefore has no guarantee of seeing "
              "serial computation shorter than k50; its leverage starts where the task exceeds latent capacity. Limits: synthetic in-context lookups with invented entities "
              "(not recalled knowledge, not planning); n=30 items per cell so single-k differences of <25 points are noise; one prompt format, text route, temperature 0, two models; "
              "the forced-immediate prompt may understate latent capacity; k50 is a property of model x task family, not a constant. Predictions in section 3 are inferred from assumed scaling laws, not measured.\n")
     F.append(f"Reproduce: `python -m src.cot.ext.capacity --out {out}` (seed 0). Files: capacity_fits.csv, floor_tests.csv, heldout_set_check.csv, error_structure.csv, "
-             "loop_predictions.csv, loop_power.csv, fit_curve.csv, reasoning_economics.csv, natural_accuracy.csv, accuracy_by_k.csv, per_item_immediate.csv, per_trace.csv, capacity_curves.png, reasoning_economics.png.")
+             "loop_predictions.csv, loop_power.csv, fit_curve.csv, extra_models_tail.csv, reasoning_economics.csv, natural_accuracy.csv, accuracy_by_k.csv, per_item_immediate.csv, per_trace.csv, capacity_curves.png, reasoning_economics.png.")
     with open(f"{out}/FINDINGS.md", "w") as f:
         lines = [l for l in "\n".join(F).split("\n") if l.strip()]
         f.write("\n".join(("\n" + l) if l.startswith("## ") else l for l in lines) + "\n")
