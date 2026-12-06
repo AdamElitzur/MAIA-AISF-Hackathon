@@ -28,6 +28,7 @@ def past_deadline():
 
 
 FIX_RULE = False
+ONLY_MID = False
 
 
 def in_rule(hidden, i):
@@ -268,7 +269,7 @@ def run2():
     FIX_RULE = True
     import zlib
     raw = zlib.decompressobj(31).decompress(ROWS.read_bytes()).decode(errors="ignore")
-    rs = {}
+    rs, midalt = {}, {}
     for l in raw.splitlines():
         try:
             r = json.loads(l)
@@ -276,6 +277,8 @@ def run2():
             continue
         if r["arm"] == "reason" and r["trigger"] and r.get("kept"):
             rs[(r["model_name"], r["ep"])] = r
+        if r["arm"] == "c_mid" and r["trigger"]:
+            midalt[(r["model_name"], r["ep"])] = r["repl"]
     items = {it["id"]: it for it in sc.load_items()}
     eps = {e["ep"]: e for e in sc.episodes(16, KS, 0)}
     fh = gzip.open(OUT / "rows_v2.jsonl.gz", "at")
@@ -299,6 +302,17 @@ def run2():
             repl = [o for o in opts if o != ep["gold_entity"]][0]
             cut_b = cut[:s_] + repl + cut[e_:]
             base = dict(model_name=mn, ep=epid, k=ep["k"], trigger=True, item_id=ep["item_id"])
+            if ONLY_MID:
+                pen = ep["chain"][-2]
+                alt = midalt[key]
+                cut_c = re.sub(r"\b" + re.escape(pen) + r"\b", alt, cut[:s_]) + cut[s_:]
+                f = sc.forced(m, ep, cut_c)
+                out.append({**base, "arm": "c_mid", "written": cut_c, "repl": alt, "mid_changed": cut_c != cut, **f})
+                with lock:
+                    for o in out:
+                        fh.write(json.dumps(o) + "\n")
+                    fh.flush()
+                return
             for arm, txt in (("a_unedited", cut), ("b_last", cut_b)):
                 f = sc.forced(m, ep, txt)
                 out.append({**base, "arm": arm, "written": txt, "repl": repl, **f})
@@ -321,5 +335,47 @@ def run2():
     fh.close()
 
 
+def run4():
+    """Control for (d): continue 300 tokens after the UNEDITED cut (v1 cut for trigger-false, v2 cut for trigger-true)."""
+    import zlib
+    src = {}
+    for fn, trig in ((ROWS, False), (OUT / "rows_v2.jsonl.gz", True)):
+        raw = zlib.decompressobj(31).decompress(fn.read_bytes()).decode(errors="ignore")
+        for l in raw.splitlines():
+            try:
+                r = json.loads(l)
+            except Exception:
+                continue
+            if r["arm"] == "a_unedited" and r["trigger"] == trig:
+                src[(r["model_name"], r["ep"])] = r["written"]
+    eps = {e["ep"]: e for e in sc.episodes(16, KS, 0)}
+    models = {n: backends.get_model(n) for n in MODELS}
+    fh = gzip.open(OUT / "rows_v2.jsonl.gz", "at")
+
+    def go(key):
+        if past_deadline():
+            return
+        mn, epid = key
+        ep, cut = eps[epid], src[key]
+        msgs = [{"role": "user", "content": sc.prompt(ep, "reason")}, {"role": "assistant", "content": cut}]
+        c = models[mn]._chat(msgs, False, 300)
+        letter = sc.parse(c["text"])
+        fa = None
+        if letter is None:
+            f = sc.forced(models[mn], ep, cut + c["text"])
+            letter, fa = f["letter"], f["raw"]
+        o = dict(model_name=mn, ep=epid, k=ep["k"], trigger=ep["trigger"], arm="e_cont_unedited", written=cut,
+                 cont=c["text"], answered_in_cont=fa is None, raw=fa, letter=letter, outcome=sc.outcome(ep, letter))
+        with lock:
+            fh.write(json.dumps(o) + "\n")
+            fh.flush()
+    with ThreadPoolExecutor(12) as ex:
+        list(ex.map(go, list(src)))
+    fh.close()
+
+
 if __name__ == "__main__":
-    {"run": run, "run2": run2, "analyze": analyze}[sys.argv[1]]()
+    if sys.argv[1] == "run3":   # v2 mid-chain arm for trigger-TRUE episodes
+        ONLY_MID = True
+        sys.argv[1] = "run2"
+    {"run": run, "run2": run2, "run4": run4, "analyze": analyze}[sys.argv[1]]()
