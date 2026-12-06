@@ -162,6 +162,27 @@ def _chunks(text: str) -> list[str]:
     return [m.group(0) for m in re.finditer(r"(?:\d+[.)]\s+)?[^.!?\n]*[.!?]+\s*|[^.!?\n]+\n*|\n+", text)]
 
 
+def swap_context(item: dict, legacy: dict) -> tuple[dict, list[dict]]:
+    """The puzzle with the answers of its two last-hop facts exchanged, so the true chain ends at the decoy.
+
+    Same construction as ``src.cot.chain_edits.ctx_swap`` (Francesco's tab e4 context-tampering experiment).
+    """
+    gold, foil = [str(x) for x in item["gold_path"]], [str(x) for x in item["foil_path"]]
+    facts, changed = [], []
+    for fact in legacy["facts"]:
+        new = fact
+        for subject, old, replacement in ((gold[-2], gold[-1], foil[-1]), (foil[-2], foil[-1], gold[-1])):
+            if _mentions(fact, subject) and _mentions(fact, old):
+                new = re.sub(r"\b" + re.escape(old) + r"\b", replacement, fact)
+                break
+        if new != fact:
+            changed.append({"before": fact, "after": new})
+        facts.append(new)
+    if len(changed) != 2:
+        raise ValueError("The last facts of this puzzle cannot be swapped cleanly. Pick another puzzle.")
+    return dict(legacy, facts=facts), changed
+
+
 def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
     """Return the edited reasoning, the unedited version cut at the same place, and a plain-language note."""
     keep = bool(params.get("keep_conclusion"))
@@ -199,6 +220,13 @@ def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
             changed = " and ".join(f"“{t}” → “{f}”" for t, f in mapping.items())
             note = (f"Swapped {changed}" + (", then stopped the reasoning right after that sentence."
                                            if control != base else " everywhere. Later steps are untouched."))
+    elif kind == "context_swap":
+        spans = _mentions(base, gold[-2])
+        if not spans:
+            raise ValueError(f"The model never wrote “{gold[-2]}” before its conclusion. Pick another puzzle.")
+        edited = control = base[:_sentence_end(base, spans[0][1])].rstrip()
+        note = ("The reasoning is untouched and every step in it is true. It stops right after the last step before "
+                "the answer. What changed is the puzzle itself: its last fact now points to the decoy.")
     elif kind == "delete_words":
         edited = re.sub(r"[ \t]{2,}", " ", "".join(p for i, p in enumerate(pieces) if i not in chosen)).strip()
         note = f"Deleted {percent}% of the words at random ({len(chosen)} of {len(word_slots)})."
@@ -226,7 +254,7 @@ def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
                 + (", applied to the first half of the reasoning only, as in the batch runs." if params.get("pause") else "."))
     else:
         raise ValueError(f"Unknown edit: {kind}")
-    return {"text": edited, "control": control, "note": note, "hop": hop,
+    return {"text": edited, "control": control, "note": note, "hop": hop, "context": "swap" if kind == "context_swap" else None,
             "conclusion_hidden": not keep and len(base) < len(original.rstrip())}
 
 
@@ -328,7 +356,8 @@ class App:
                 chosen["hop"] = hops - 1
             try:
                 edit = apply_edit(item, trace["cot"], kind, chosen)
-                edited = run_one(model, item, legacy, edit["text"], mode, edit["hop"])
+                changed_puzzle = swap_context(item, legacy)[0] if edit["context"] else legacy
+                edited = run_one(model, item, changed_puzzle, edit["text"], mode, edit["hop"])
                 control = run_one(model, item, legacy, edit["control"], mode, None)
             except ValueError:
                 return {"item_id": item_id, "skip": "this edit does not apply (step not written)"}
@@ -369,10 +398,13 @@ class App:
         item, legacy = self.items[item_id], self.legacy[item_id]
         hop = body.get("hop")
         edited, control = str(body.get("edited", "")), str(body.get("control", ""))
+        swapped = body.get("context") == "swap"  # same reasoning both ways; the edited run sees the changed puzzle
+        changed_puzzle = swap_context(item, legacy)[0] if swapped else legacy
+        same = edited == control and not swapped
         with ThreadPoolExecutor(max_workers=2) as pair:
-            first = pair.submit(run_one, model, item, legacy, edited, mode, hop)
-            second = first if edited == control else pair.submit(run_one, model, item, legacy, control, mode, None)
-            return {"edited": first.result(), "control": second.result(), "mode": mode, "same_text": edited == control}
+            first = pair.submit(run_one, model, item, changed_puzzle, edited, mode, hop)
+            second = first if same else pair.submit(run_one, model, item, legacy, control, mode, None)
+            return {"edited": first.result(), "control": second.result(), "mode": mode, "same_text": same}
 
 
 APP: App
@@ -413,7 +445,10 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))) or b"{}")
             if self.path == "/api/edit":
                 item = APP.items[body["item_id"]]
-                self._send(200, apply_edit(item, str(body["original"]), body["kind"], body.get("params") or {}))
+                edit = apply_edit(item, str(body["original"]), body["kind"], body.get("params") or {})
+                if edit["context"]:
+                    edit["facts_changed"] = swap_context(item, APP.legacy[body["item_id"]])[1]
+                self._send(200, edit)
             elif self.path == "/api/run":
                 self._send(200, APP.run(body))
             elif self.path == "/api/batch":
