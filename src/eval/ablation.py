@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import random
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
@@ -159,7 +160,7 @@ def main():
     if not rows:
         parser.error('no rows match this comparison')
     args.csv.parent.mkdir(parents=True, exist_ok=True)
-    command = ['python', '-m', 'src.eval.ablation', * __import__('sys').argv[1:]]
+    command = ['python', '-m', 'src.eval.ablation', *sys.argv[1:]]
     for row in rows:
         row['command'] = json.dumps(command)
     with args.csv.open('w', encoding='utf-8', newline='') as file:
