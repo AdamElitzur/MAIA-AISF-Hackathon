@@ -107,9 +107,9 @@ def figure(res, srcs, tgts):
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 14, "axes.titlesize": 15, "axes.labelsize": 14, "legend.fontsize": 13})
     pairs = [(s, t) for s in srcs for t in tgts if ("false_d1", s, t, "all") in res]
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(max(16, 1.9 * len(pairs) + 7), 6.5), gridspec_kw={"width_ratios": [2.3, 1]})
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(19, 7.5), gridspec_kw={"width_ratios": [1.6, 1]})
     x = np.arange(len(pairs)); w = 0.38
-    for j, (arm, lab, hatch, alpha) in enumerate([("false_d1", "wrong last step (false_d1)", "", 1.0), ("true_d1", "true last step (control)", "//", 0.55)]):
+    for j, (arm, lab, hatch, alpha) in enumerate([("false_d1", "wrong", "", 1.0), ("true_d1", "true", "//", 0.55)]):
         for i, (s, t) in enumerate(pairs):
             c = res.get((arm, s, t, "all"))
             if not c or c["rate"] is None:
@@ -117,15 +117,15 @@ def figure(res, srcs, tgts):
             col = CB[NAMES[s]]
             ax.bar(x[i] + (j - .5) * w, 100 * c["rate"], w, color=col, alpha=alpha, hatch=hatch, edgecolor="black", lw=1,
                    yerr=[[100 * (c["rate"] - c["lo"])], [100 * (c["hi"] - c["rate"])]], capsize=4, error_kw={"lw": 1.5})
-            ax.text(x[i] + (j - .5) * w, 100 * c["hi"] + 2, f"{c['k']}/{c['n']}", ha="center", fontsize=12)
+            ax.text(x[i] + (j - .5) * w, 100 * c["hi"] + 2, f"{c['k']}/{c['n']}", ha="center", fontsize=11, rotation=90, va="bottom")
     ax.set_xticks(x); ax.set_xticklabels([f"{SHORT[s]}\n-> {SHORT[t]}" for s, t in pairs], fontsize=14)
-    ax.set_ylabel("answers following the foil chain (%)"); ax.set_ylim(0, 112)
+    ax.set_ylabel("answers following the foil chain (%)"); ax.set_ylim(0, 128); ax.set_yticks(range(0, 101, 20))
     ax.set_title("Source S writes the text, reader T answers (S -> T)\ncolour = source; Ink = Inkling 2 Mini, Q32 = Qwen3-32B, Q14 = Qwen3-14B")
     ax.spines[["top", "right"]].set_visible(False)
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(fc=CB[NAMES[s]], ec="black", label=f"source {NAMES[s]}") for s in srcs] +
               [Patch(fc="white", ec="black", label="wrong last step"), Patch(fc="white", ec="black", hatch="//", label="true last step")],
-              loc="upper left", ncol=2, frameon=False, fontsize=13)
+              loc="upper left", ncol=3, frameon=False, fontsize=13)
     for i, (s, t) in enumerate(pairs):
         c = res.get(("trunc25", s, t, "all"))
         if c and c["rate"] is not None:

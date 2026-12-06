@@ -14,4 +14,6 @@ python playground/server.py        # open http://localhost:8770
 
 Models: Qwen3 14B, 32B and 30B-A3B, Qwen3.5 9B, Inkling 2 Mini, GLM 4.7 Flash, and two models with no hidden reasoning channel (Llama 3.3 70B, Phi-4), where the visible step-by-step reply is what you edit. `playground/scale.py` runs the false-last-step test over many puzzles per model from the command line; see `results/corruption/more_models/README.md`.
 
+A link can open a prepared view, for example `http://localhost:8770/#model=qwen/qwen3.5-9b&puzzle=hop6-heldout-000&edit=false_step&step=5&run=force` (`edit` is any quick edit, `run` is `force` or `continue`).
+
 Live runs use the team's OpenRouter text route in `src/cot/backends.py` (assistant prefill, pinned providers). They need `OPENROUTER_API_KEY` in the environment or an `openrouter_api_key=` line in `.env.local`. This is the text route, not exact token replay: the edited text is the start of the model's visible reply, not its hidden thinking tokens. Standard library only; the server listens on localhost.
