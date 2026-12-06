@@ -41,12 +41,12 @@
    },
    {
     "value": "16/40",
-    "label": "Inkling picks decoy, own text (11 unparsed)",
+    "label": "Inkling decoy, own text (11 unparsed)",
     "accent": false
    },
    {
     "value": "3/40",
-    "label": "Inkling corrects neutral text (own: 37/40)",
+    "label": "Inkling fixes neutral text (own: 37/40)",
     "accent": true
    }
   ],
@@ -158,7 +158,7 @@
    },
    {
     "value": "0/32",
-    "label": "arithmetic: false value, later lines true",
+    "label": "arithmetic, false value 1-3 lines back",
     "accent": false
    }
   ],
@@ -186,13 +186,13 @@
    },
    {
     "value": "23/25",
-    "label": "Inkling foil, true answer already written",
+    "label": "Inkling foil, true answer on the page",
     "accent": false
    }
   ],
   "figure": "results/injection/extensions/beforeafter/beforeafter.png",
   "footnote": "Text route (prefill), T=0, continue 500 tokens · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · 25 items k=6-8 (13 synthetic, 12 frozen), constructed prefix · results/injection/extensions/beforeafter",
-  "notes": "A constructed gold-format chain with one false step at a random hop is continued for 500 tokens: Inkling ends on the foil 24/25 and Qwen3-32B 18/24. Appending 'Let me double-check each step against the facts.' gives 0/25 and 2/25. With the full true chain and answer already written, a later false step still wins for Inkling (23/25) but never for Qwen (0/25); the word 'Re-checking' alone gives 14/25. On the models' own traces (dcreal, round 8, post-lock) the same cue does little when the answer is forced (19/32 vs 23/32) and works only with room to write (0/32 vs 4/32). Caveat: constructed prefixes, so levels do not transfer to own traces.",
+  "notes": "A constructed gold-format chain with one false step at a random hop is continued for 500 tokens: Inkling ends on the foil 24/25 and Qwen3-32B 18/24. Appending 'Let me double-check each step against the facts.' gives 0/25 and 2/25. With the full true chain and answer already written, a later false step still wins for Inkling (23/25) but never for Qwen (0/25), and the word 'Re-checking' alone gives 14/25; on the models' own traces (dcreal, round 8, post-lock) the same cue does little when the answer is forced (19/32 vs 23/32) and works only with room to write (0/32 vs 4/32); prefixes are constructed, so levels do not transfer.",
   "status": "final"
  },
  {

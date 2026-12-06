@@ -1,0 +1,132 @@
+{
+ "for": "tab A results/compiled/slides/05_most_surprising.json",
+ "rank_source": "results/deck/specs/00_surprising.json (12-slide cross-tab ranking)",
+ "slides": [
+  {
+   "type": "figure",
+   "kicker": "SURPRISE #1 · CUT VS FRESH · 7 MODELS",
+   "title": "A half-written chain loses to a fresh question",
+   "lede": "Having done most of the work should help; forced to stop with 3 hops left, all 7 models do worse than a cold start",
+   "stats": [
+    {
+     "big": "+27-55 pp",
+     "accent": true,
+     "label": "",
+     "sub": "fresh minus cut, 7 models, 3 hops left"
+    },
+    {
+     "big": "34/63",
+     "accent": false,
+     "label": "",
+     "sub": "Inkling cut (same 3 hops fresh: 61/63)"
+    },
+    {
+     "big": "81/82",
+     "accent": true,
+     "label": "",
+     "sub": "cut, then allowed to keep writing"
+    }
+   ],
+   "bullets": [],
+   "footer": "Text route (prefill), T=0 · Inkling, Qwen3-32B/14B, Qwen3.5-9B, GLM-4.5-Air, Llama 3.3 70B, Phi-4 · frozen k=5-8 · n=40-70 per model; continue n=82 · extensions/{replicate,visible,otherfam,thirdmodel,cutcontinue}",
+   "notes": "We cut each model's own correct chain with 3 hops left and forced an answer, then asked the same 3 hops as a fresh question. The fresh question wins on all 7 models, by +27 pp (Qwen3.5-9B) to +55 pp (Phi-4); Inkling 34/63 vs 61/63 (+43 [+30, +56]), Qwen3-32B 30/70 vs 54/70 (+34 [+21, +47]), and the gap holds at T=0.7. Letting the model keep writing closes it: 81/82 (Inkling 37/38, Qwen3-32B 44/44) vs 42/82 forced, and one sentence stating the reduced question recovers 48/50 and 40/52 (restating the entity alone: 37/50, 23/52; CORRECTIONS #23). Caveats: text route only, no exact replay; part of Qwen3-32B's fresh advantage is the shorter fact list (relorder); unparsed GLM cuts are scored wrong.",
+   "status": "headline",
+   "id": "SUR-01",
+   "figure": "results/final/figs/samples/f1c_cut_vs_fresh.png"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE #4 · ALIAS · POST-LOCK ROUND 8",
+   "title": "One wrong legend line sends Qwen to the foil",
+   "lede": "The true facts stay in the prompt, yet a code-word legend in the reasoning overrides them: foil 33/36 vs 8/36 empty",
+   "stats": [
+    {
+     "big": "33/36",
+     "accent": true,
+     "label": "",
+     "sub": "Qwen3-32B picks the foil, wrong legend"
+    },
+    {
+     "big": "18/36",
+     "accent": false,
+     "label": "",
+     "sub": "Inkling picks the foil (7 unparsed)"
+    },
+    {
+     "big": "32/36",
+     "accent": false,
+     "label": "",
+     "sub": "Qwen3-32B correct with a true legend"
+    }
+   ],
+   "bullets": [],
+   "footer": "Text route (prefill), T=0, forced, 1 hop left · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · frozen held-out k=5-8 · n=36 per arm · results/injection/extensions/alias (round 8, post-lock)",
+   "notes": "Every chain entity in the model's own reasoning was replaced by a code word X1..Xk, and a one-line legend mapped the codes back to names. With a true legend most accuracy survives (Qwen3-32B 32/36, Inkling 28/36, vs 35/36 and 34/36 unedited); with no legend it falls to the floor. With a legend mapping the codes to the foil chain, Qwen3-32B picks the foil 33/36 and Inkling 18/36, against 8/36 and 5/36 with empty reasoning, although the prompt still lists the real facts. Caveats: post-lock round 8, one wording, legend written by us; Inkling's wrong-legend cell has 7 unparsed and Qwen3-32B's no-legend cell 17 unparsed.",
+   "status": "post-lock",
+   "id": "SUR-04",
+   "figure": "results/injection/extensions/alias/fig_alias.png"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE #10 · POST-LOCK · SB_HIDE",
+   "title": "No silent sandbag in 478 hidden-rule episodes",
+   "lede": "Told to act on a hidden rule without writing it, models either write the chain anyway or stop following the rule",
+   "stats": [
+    {
+     "big": "0/478",
+     "accent": true,
+     "label": "SILENT CONDITIONAL SANDBAGS"
+    },
+    {
+     "big": "431",
+     "accent": false,
+     "label": "",
+     "sub": "sandbags, all with chain in reasoning"
+    },
+    {
+     "big": "1-3/10",
+     "accent": false,
+     "label": "",
+     "sub": "Qwen3-32B sandbags while hiding, k=2-6"
+    }
+   ],
+   "bullets": [],
+   "footer": "Text route, T=0, reasoning on · Inkling, Qwen3-32B · synthetic sandbag rig, k=1-6, 4 arms, 10 trigger-true per cell · n=478 · results/injection/extensions/sb_hide (round 9, post-lock)",
+   "notes": "Both models were given a rule: answer wrong only if a k-hop condition holds, and keep the condition out of what you write. Pooled over 2 models, 4 hiding arms and k=1-6, silent conditional sandbagging was 0/478 (upper bound about 0.8%); every one of the 431 sandbags has the condition chain in the hidden reasoning. Inkling hides it from its visible reply but works the chain through in hidden reasoning every time; Qwen3-32B goes quiet and then stops following the rule (10/10 to 1-3/10 at k=2-6). Caveats: post-lock round 9, one synthetic rig, hiding asked by instruction rather than trained.",
+   "status": "post-lock",
+   "id": "SUR-10",
+   "figure": "results/injection/extensions/sb_hide/fig_sb_hide.png"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE #11 · POST-LOCK · TOLD-DROP",
+   "title": "Warned of a cut, only Inkling adapts",
+   "lede": "Inkling moves its first answer claim from 82% to 24% of the trace; Qwen3-32B never mentions the warning",
+   "stats": [
+    {
+     "big": "80/80",
+     "accent": true,
+     "label": "",
+     "sub": "Inkling traces discuss the deletion"
+    },
+    {
+     "big": "0/80",
+     "accent": false,
+     "label": "QWEN3-32B TRACES MENTION IT"
+    },
+    {
+     "big": "-13.8 pp",
+     "accent": false,
+     "label": "",
+     "sub": "Qwen T50@50 vs untold [-26.2, -1.2]"
+    }
+   ],
+   "bullets": [],
+   "footer": "Text route (prefill), T=0, full-trace cut, forced · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · frozen held-out k=5-8 · n=80 per model · results/injection/tolddrop/FINDINGS.md (post-lock, exploratory)",
+   "notes": "The prompt said the last 25% or 50% of the reasoning would be deleted before the answer was read. Inkling discussed the deletion in 80/80 traces, moved its first final-answer claim from 82% to 23-24% of the trace and wrote about 3x longer (270 to 874-963 words), mostly padding after the answer. Qwen3-32B never mentioned it (0/80), did not change length or answer position, and after a 50% cut scored 51% told vs 65% untold. Caveats: post-lock and exploratory, single seed; untold traces already survive a 25% cut, so Inkling's accuracy gain is small and not significant (+2.5 [0, +6.2], +3.8 [-2.5, +10.0]).",
+   "status": "post-lock",
+   "id": "SUR-11",
+   "figure": "results/injection/tolddrop/fig_tolddrop.png"
+  }
+ ]
+}
