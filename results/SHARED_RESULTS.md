@@ -53,7 +53,7 @@ Built on Alan's five-slide spine (`writeup/PRESENTATION_CHECKPOINT.md`), with ta
 
 **Backup slides:** `e4_scale/fig_gap_by_k.png` (gap by depth), `extensions/figpack/fig2_hops_needed.png` (lookup vs arithmetic vs state tracking), `extensions/capacity/capacity_curves.png`, `results/injection/leaderboard/fig_leaderboard.png`, `results/injection/extensions/figpack/fig4_summary.png` (one-page recap), `extensions/stats/fig_claims.png` (21/23 survive Holm).
 
-**Figures not yet on main** (UI tab check): `writeup/fig_inkling_checkpoint.png` (adam/data), `results/injection/extensions/figpack/fig1_cut_vs_fresh.png`, `fig2_hops_needed.png`, `fig3_false_statements.png`, `fig4_summary.png` (claude/charming-brahmagupta-z40xxc). Lead: merge both branches before 5:00. Strong backup for slide 4/5: `results/injection/extensions/conflict/fig_conflict.png` (the 2×2).
+**All deck figures are on main** (checked 21:12 UTC, after tab A merged tab B at 6ee36ab). Still to merge at the lock: tab B `punct/` (0/20 answers change per punctuation arm), `lang/`, final `RESEARCH.md`; this branch (`results/final/`). Strong backup for slide 4/5: `results/injection/extensions/conflict/fig_conflict.png` (the 2×2).
 
 **Do not show:** the exact continue-from-edit rerun (it failed the identity gate), and the discovery files 2002, 2003, 2004 and 1955-false-step-corrected-visibly (stale snapshots, now marked STALE; superseded by this page). The exact continuation injection is **EXCLUDED** (identity gate 0/4 pairs).
 
