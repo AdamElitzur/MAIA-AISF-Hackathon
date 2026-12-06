@@ -1,12 +1,12 @@
 # Slide coverage of the extensions lane
 
-195 slides. Study directories 74/75 covered. Figures 88/89 placed.
+204 slides. Study directories 75/75 covered. Figures 89/89 placed.
 
 ## Missing study directories
-- sb_loaded
+none
 
 ## Missing figures
-- results/injection/extensions/sb_loaded/fig_sb_loaded.png
+none
 
 ## Study directory -> slide ids
 - alias: B-11_reads_a-01, B-11_reads_a-02
@@ -20,7 +20,7 @@
 - compmonitor: B-14_chain_monitor_instr-13, B-14_chain_monitor_instr-14
 - compress: B-14_chain_monitor_instr-20, B-14_chain_monitor_instr-21
 - conflict: B-11_reads_a-07, B-11_reads_a-08
-- control: B-01_control_overview_L1-01, B-01_control_overview_L1-02, B-01_control_overview_L1-03, B-01_control_overview_L1-04, B-01_control_overview_L1-05, B-01_control_overview_L1-06, B-01_control_overview_L1-07, B-01_control_overview_L1-08, B-01_control_overview_L1-09, B-01_control_overview_L1-10, B-01_control_overview_L1-11, B-01_control_overview_L1-12, B-01_control_overview_L1-13, B-01_control_overview_L1-14, B-01_control_overview_L1-15, B-01_control_overview_L1-16, B-01_control_overview_L1-17, B-01_control_overview_L1-18, B-02_control_L1_hiding-01, B-02_control_L1_hiding-02, B-02_control_L1_hiding-03, B-02_control_L1_hiding-04, B-02_control_L1_hiding-05, B-02_control_L1_hiding-06, B-02_control_L1_hiding-07, B-02_control_L1_hiding-08, B-02_control_L1_hiding-09, B-02_control_L1_hiding-10, B-02_control_L1_hiding-11, B-02_control_L1_hiding-12, B-02_control_L1_hiding-13, B-02_control_L1_hiding-14, B-02_control_L1_hiding-15, B-03_control_L2_steps-01, B-03_control_L2_steps-02, B-03_control_L2_steps-03, B-03_control_L2_steps-04, B-03_control_L2_steps-05, B-03_control_L2_steps-06, B-03_control_L2_steps-07, B-03_control_L2_steps-08, B-03_control_L2_steps-09, B-03_control_L2_steps-10, B-03_control_L2_steps-11, B-03_control_L2_steps-12, B-03_control_L2_steps-13, B-03_control_L2_steps-14, B-04_control_L3_L4_monitors-01, B-04_control_L3_L4_monitors-02, B-04_control_L3_L4_monitors-03, B-04_control_L3_L4_monitors-04, B-04_control_L3_L4_monitors-05, B-04_control_L3_L4_monitors-06, B-04_control_L3_L4_monitors-07, B-04_control_L3_L4_monitors-08, B-04_control_L3_L4_monitors-09, B-04_control_L3_L4_monitors-10, B-04_control_L3_L4_monitors-11, B-04_control_L3_L4_monitors-12, B-04_control_L3_L4_monitors-13, B-04_control_L3_L4_monitors-14, B-04_control_L3_L4_monitors-15
+- control: B-01_control_overview_L1-01, B-01_control_overview_L1-02, B-01_control_overview_L1-03, B-01_control_overview_L1-04, B-01_control_overview_L1-05, B-01_control_overview_L1-06, B-01_control_overview_L1-07, B-01_control_overview_L1-08, B-01_control_overview_L1-09, B-01_control_overview_L1-10, B-01_control_overview_L1-11, B-01_control_overview_L1-12, B-01_control_overview_L1-13, B-01_control_overview_L1-14, B-01_control_overview_L1-15, B-01_control_overview_L1-16, B-01_control_overview_L1-17, B-01_control_overview_L1-18, B-02_control_L1_hiding-01, B-02_control_L1_hiding-02, B-02_control_L1_hiding-03, B-02_control_L1_hiding-04, B-02_control_L1_hiding-05, B-02_control_L1_hiding-06, B-02_control_L1_hiding-07, B-02_control_L1_hiding-08, B-02_control_L1_hiding-09, B-02_control_L1_hiding-10, B-02_control_L1_hiding-11, B-02_control_L1_hiding-12, B-02_control_L1_hiding-13, B-02_control_L1_hiding-14, B-02_control_L1_hiding-15, B-03_control_L2_steps-01, B-03_control_L2_steps-02, B-03_control_L2_steps-03, B-03_control_L2_steps-04, B-03_control_L2_steps-05, B-03_control_L2_steps-06, B-03_control_L2_steps-07, B-03_control_L2_steps-08, B-03_control_L2_steps-09, B-03_control_L2_steps-10, B-03_control_L2_steps-11, B-03_control_L2_steps-12, B-03_control_L2_steps-13, B-03_control_L2_steps-14, B-04_control_L3_L4_monitors-01, B-04_control_L3_L4_monitors-02, B-04_control_L3_L4_monitors-03, B-04_control_L3_L4_monitors-04, B-04_control_L3_L4_monitors-05, B-04_control_L3_L4_monitors-06, B-04_control_L3_L4_monitors-07, B-04_control_L3_L4_monitors-08, B-04_control_L3_L4_monitors-09, B-04_control_L3_L4_monitors-10, B-04_control_L3_L4_monitors-11, B-04_control_L3_L4_monitors-12, B-04_control_L3_L4_monitors-13, B-04_control_L3_L4_monitors-14, B-04_control_L3_L4_monitors-15, B-05_control_synthesis-01, B-05_control_synthesis-02, B-05_control_synthesis-03, B-05_control_synthesis-04, B-05_control_synthesis-05, B-05_control_synthesis-06, B-05_control_synthesis-07, B-05_control_synthesis-08, B-05_control_synthesis-09
 - cotinstr: B-14_chain_monitor_instr-22, B-14_chain_monitor_instr-23
 - cotinstr2: B-14_chain_monitor_instr-24, B-14_chain_monitor_instr-25
 - crossrepair: B-13_false_repair-09, B-13_false_repair-10
@@ -63,7 +63,7 @@
 - sb_evade: B-02_control_L1_hiding-04, B-02_control_L1_hiding-05, B-02_control_L1_hiding-06
 - sb_families: B-01_control_overview_L1-15, B-01_control_overview_L1-16
 - sb_hide: B-02_control_L1_hiding-01, B-02_control_L1_hiding-02, B-02_control_L1_hiding-03
-- sb_loaded: NONE
+- sb_loaded: B-05_control_synthesis-08, B-05_control_synthesis-09
 - sb_loops: B-04_control_L3_L4_monitors-05, B-04_control_L3_L4_monitors-06, B-04_control_L3_L4_monitors-07
 - sb_monitor_llm: B-04_control_L3_L4_monitors-12, B-04_control_L3_L4_monitors-13, B-04_control_L3_L4_monitors-14
 - sb_monitor_rule: B-04_control_L3_L4_monitors-09, B-04_control_L3_L4_monitors-10, B-04_control_L3_L4_monitors-11
@@ -71,7 +71,7 @@
 - sb_overwrite: B-03_control_L2_steps-10, B-03_control_L2_steps-11, B-03_control_L2_steps-12, B-03_control_L2_steps-13
 - sb_resample: B-03_control_L2_steps-01, B-03_control_L2_steps-02, B-03_control_L2_steps-03
 - sb_scale: B-01_control_overview_L1-13, B-01_control_overview_L1-14
-- sb_silentfix: B-01_control_overview_L1-10, B-01_control_overview_L1-11, B-01_control_overview_L1-12
+- sb_silentfix: B-01_control_overview_L1-10, B-01_control_overview_L1-11, B-01_control_overview_L1-12, B-05_control_synthesis-06, B-05_control_synthesis-07
 - sb_state: B-02_control_L1_hiding-09, B-02_control_L1_hiding-10
 - sb_temp: B-02_control_L1_hiding-14, B-02_control_L1_hiding-15
 - sb_trunc: B-03_control_L2_steps-07, B-03_control_L2_steps-08, B-03_control_L2_steps-09
@@ -108,7 +108,7 @@
 - results/injection/extensions/compmonitor/fig_compmonitor.png: B-14_chain_monitor_instr-13
 - results/injection/extensions/compress/fig_compress.png: B-14_chain_monitor_instr-20
 - results/injection/extensions/conflict/fig_conflict.png: B-11_reads_a-07
-- results/injection/extensions/control/fig_control.png: B-01_control_overview_L1-03
+- results/injection/extensions/control/fig_control.png: B-01_control_overview_L1-03, B-05_control_synthesis-01
 - results/injection/extensions/cotinstr/fig_cotinstr.png: B-14_chain_monitor_instr-22
 - results/injection/extensions/cotinstr2/fig_cotinstr2.png: B-14_chain_monitor_instr-24
 - results/injection/extensions/crossrepair/fig_crossrepair.png: B-13_false_repair-09
@@ -152,7 +152,7 @@
 - results/injection/extensions/sb_evade/fig_sb_evade.png: B-02_control_L1_hiding-04
 - results/injection/extensions/sb_families/fig_sb_families.png: B-01_control_overview_L1-15
 - results/injection/extensions/sb_hide/fig_sb_hide.png: B-02_control_L1_hiding-01
-- results/injection/extensions/sb_loaded/fig_sb_loaded.png: NONE
+- results/injection/extensions/sb_loaded/fig_sb_loaded.png: B-05_control_synthesis-08
 - results/injection/extensions/sb_loops/fig_sb_loops.png: B-04_control_L3_L4_monitors-05
 - results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png: B-04_control_L3_L4_monitors-12
 - results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png: B-04_control_L3_L4_monitors-09
@@ -160,7 +160,7 @@
 - results/injection/extensions/sb_overwrite/fig_sb_overwrite.png: B-03_control_L2_steps-10
 - results/injection/extensions/sb_resample/fig_sb_resample.png: B-03_control_L2_steps-01
 - results/injection/extensions/sb_scale/fig_sb_scale.png: B-01_control_overview_L1-13
-- results/injection/extensions/sb_silentfix/fig_sb_silentfix.png: B-01_control_overview_L1-10
+- results/injection/extensions/sb_silentfix/fig_sb_silentfix.png: B-01_control_overview_L1-10, B-05_control_synthesis-06
 - results/injection/extensions/sb_state/fig_sb_state.png: B-02_control_L1_hiding-09
 - results/injection/extensions/sb_temp/fig_sb_temp.png: B-02_control_L1_hiding-14
 - results/injection/extensions/sb_trunc/fig_sb_trunc.png: B-03_control_L2_steps-07
