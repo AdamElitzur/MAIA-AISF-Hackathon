@@ -1054,6 +1054,66 @@ def repeated_table(runs: Sequence[tuple[str, Sequence[Mapping[str, Any]], Sequen
     return table
 
 
+def four_outcomes_table(rows: Sequence[Mapping[str, Any]], item_rows: Sequence[Mapping[str, Any]], *,
+                        draws: int = 2000, seed: int = 0) -> list[dict[str, Any]]:
+    """Four-way outcomes after ONE false step with continued reasoning, per model and position.
+
+    Reads both published row schemas: ``intervention``/``hop``/``continuation_text``/``answer`` and
+    ``op``/``param``/``continuation``/``pred``. ``position`` is ``all``, ``d1`` (the false step is the
+    last written intermediate) or ``d2plus``. Rates average within item first; intervals are a
+    bootstrap over items. Rows where the edit was not applied are excluded.
+    """
+    items = {str(row["item_id"]): row for row in item_rows}
+    cells: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    for row in rows:
+        if "op" in row:
+            single = row.get("op") == "wrong_intermediate" and row.get("regen") == "continue"
+            hop, text, answer = row.get("param"), row.get("continuation"), row.get("pred")
+        else:
+            single = re.sub(r"_h\d+", "", str(row.get("intervention", ""))) == "inject_false"
+            hop, text, answer = row.get("hop_index", row.get("hop")), row.get("continuation_text"), row.get("answer")
+        item = items.get(str(row.get("item_id")))
+        if (not single or item is None or hop is None or not item.get("foil_path")
+                or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
+            continue
+        label, _ = classify_outcome(item, int(hop), text, None if answer in (None, "None") else answer)
+        remaining = int(item["hop_count"]) - int(hop)
+        for position in ("all", "d1" if remaining == 1 else "d2plus"):
+            cells.setdefault((str(row.get("model")), position), []).append((str(row["item_id"]), label))
+    table = []
+    for (model, position), pairs in sorted(cells.items()):
+        out: dict[str, Any] = {"model": model, "position": position, "n_rows": len(pairs),
+                               "n_items": len({item_id for item_id, _ in pairs})}
+        for label in OUTCOMES:
+            mean, lo, hi = _boot(_item_means([(item_id, float(found == label)) for item_id, found in pairs]), draws, seed)
+            out.update({f"continue_{label}": round(mean, 4), f"continue_{label}_lo": round(lo, 4),
+                        f"continue_{label}_hi": round(hi, 4), f"continue_{label}_n": sum(found == label for _, found in pairs)})
+        table.append(out)
+    return table
+
+
+def four_outcomes_main(argv: Sequence[str] | None = None) -> int:
+    import csv
+    parser = argparse.ArgumentParser(prog="python -m src.inject.injection four-outcomes",
+                                     description="Four-way outcomes after one false step, continued reasoning.")
+    parser.add_argument("--run", action="append", required=True, metavar="SHARD_DIR",
+                        help="directory with interventions.jsonl.gz; repeat for more runs")
+    parser.add_argument("--items", default="data/items.jsonl", help="frozen items with gold_path and foil_path")
+    parser.add_argument("--out", required=True, help="output CSV")
+    args = parser.parse_args(argv)
+    rows = [row for folder in args.run for row in _open_rows(Path(folder) / "interventions.jsonl.gz")]
+    table = four_outcomes_table(rows, _open_rows(args.items))
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.out, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+    for row in table:
+        print(f"{row['model']:<32} {row['position']:<7} rows={row['n_rows']:<4} items={row['n_items']:<3} " + "  ".join(
+            f"{label} {row['continue_' + label + '_n']} ({100 * row['continue_' + label]:.1f}%)" for label in OUTCOMES))
+    return 0
+
+
 def repeated_main(argv: Sequence[str] | None = None) -> int:
     import csv
     parser = argparse.ArgumentParser(prog="python -m src.inject.injection repeated",
@@ -1157,6 +1217,8 @@ if __name__ == "__main__":
         raise SystemExit(outcomes_main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "leaderboard-row":
         raise SystemExit(leaderboard_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "four-outcomes":
+        raise SystemExit(four_outcomes_main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "repeated":
         raise SystemExit(repeated_main(sys.argv[2:]))
     raise SystemExit(main())
