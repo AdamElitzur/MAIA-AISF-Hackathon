@@ -21,11 +21,15 @@ Install matplotlib to add `--figure .runs/ablation-demo/pilot.png` to the analys
 Use Alan's pinned shared trace shard, closure manifest, and approved warm scorer. Use separate run IDs and directories for pilot, held-out, and different backend or checkpoint routes.
 
 ```sh
-python -m src.ablate.run --traces .runs/qwen-pilot/traces.jsonl --manifest .runs/qwen-pilot/manifest.json --items data/items.jsonl --backend adapter_module:make_backend --run-id qwen-ablation-pilot --output-dir .runs/qwen-ablation-pilot --max-requests 32 --batch-size 8
+python -m src.ablate.run --traces .runs/qwen-pilot/traces.jsonl --manifest .runs/qwen-pilot/manifest.json --items data/items.jsonl --splits pilot --backend adapter_module:make_backend --run-id qwen-ablation-pilot --output-dir .runs/qwen-ablation-pilot --max-requests 32 --batch-size 8
 python -m src.eval.ablation .runs/qwen-ablation-pilot/interventions.jsonl --csv results/ablation/qwen-pilot.csv --figure results/ablation/qwen-pilot.png
 ```
 
 Replace `adapter_module:make_backend` with the local factory for the shared scorer once its callable is published. The factory accepts `manifest=` and returns a backend with `answer_batch(requests)` and, for substitution/reversal, `tokenizer(trace)`. Each request carries the exact `input_token_ids`, the edited reasoning IDs, and the manifest's A–D readout IDs. The scorer should independently process the edited prefix and return its observed input IDs, answer label, and one answer token of readout. It may also return candidate probabilities and a correctness boolean. The runner verifies a correctness boolean against the shared item's `gold` label. Use `--prepare-only` to write `edits.jsonl` for a scorer that consumes files.
+
+Install the optional `tokenizers` package to use `--tokenizer-json PATH` with a local tokenizer from the same pinned model revision. This also enables preparation without importing a scorer. To audit an asset before running, use `python -m src.ablate.tokenizer_check --tokenizer-json PATH --traces .runs/qwen-pilot/traces.jsonl`. `--require-text-round-trip` makes the audit return a nonzero exit code when the edited body changes after decode and re-encode.
+
+The tokenizer-only Qwen3-1.7B check used revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` with tokenizer SHA-256 `aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4`. Dash, space, and underscore each preserved ID length on three example bodies. Each filler changed IDs on all three decode-and-re-encode checks, demonstrating the need for a native token-ID replay route in these cases.
 
 A real input trace supplies `prompt_ids` through the thinking opener, body-only `reasoning_ids` (or PLAN3 `cot_token_ids`), pinned identity and model revision, and a valid source status. The manifest supplies `model_revision`, `closure_ids`, `answer_slot_ids`, and A–D `label_token_ids`. Model-specific `thinking_delimiter_ids` can add protected IDs. The team item file supplies gold labels and hop counts.
 
