@@ -1,9 +1,10 @@
 # Every figure
 
-288 figures on main (linked in place) + 10 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
+289 figures on main (linked in place) + 10 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
 
-## results/ablation (4)
+## results/ablation (5)
 - [results/ablation/cross-task-robustness/figure.png](../results/ablation/cross-task-robustness/figure.png)
+- [results/ablation/monitor-notice/figure.png](../results/ablation/monitor-notice/figure.png)
 - [results/ablation/qwen17-frozen-heldout-k1-k5/paired.png](../results/ablation/qwen17-frozen-heldout-k1-k5/paired.png)
 - [results/ablation/qwen17-frozen-pilot/paired.png](../results/ablation/qwen17-frozen-pilot/paired.png) **DNC**
 - [results/ablation/shared_or-plan3/paired.png](../results/ablation/shared_or-plan3/paired.png)
