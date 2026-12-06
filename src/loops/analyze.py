@@ -8,7 +8,7 @@ import argparse, csv, json, random
 from collections import defaultdict
 from pathlib import Path
 
-ARMS = ["immediate", "cont_empty", "cont_no_punct", "cont_delete_matched_punct", "cont_shuffle_words", "cont_mask_entities", "cont_identity", "full", "cross_from3"]
+ARMS = ["forced_immediate", "pre_empty", "pre_no_punct", "pre_delete_matched_punct", "pre_shuffle_words", "pre_mask_entities", "pre_identity", "full", "cont_identity"]
 BANDS = {1: "1-2", 2: "1-2", 3: "3-4", 4: "3-4", 5: "5-6", 6: "5-6", 7: "7-8", 8: "7-8"}
 
 
@@ -26,6 +26,20 @@ def main():
     a = ap.parse_args()
     res = json.loads(Path(a.result).read_text())
     rows = [r for r in res["rows"] if r.get("type") == "result"]
+    # Rescore readouts that are not a bare letter but name exactly one option (e.g. "Velvilu"); flagged, never guessed.
+    items = {}
+    ip = Path(__file__).resolve().parents[2] / "data/items.jsonl"
+    if ip.exists():
+        items = {json.loads(x)["item_id"]: json.loads(x) for x in ip.read_text().splitlines() if x.strip()}
+    n_rescored = 0
+    for r in rows:
+        it = items.get(r["item_id"])
+        if r.get("status") == "invalid_readout" and it and r.get("readout_text"):
+            hits = {k for k, v in it["options"].items() if v.lower() in r["readout_text"].lower()}
+            if len(hits) == 1:
+                r["answer"] = hits.pop(); r["status"] = "ok"; r["rescored"] = True; n_rescored += 1
+                r["correct"] = r["answer"] == r["gold"]; r["chose_foil"] = r["answer"] == r["foil"]
+    print(f"rescored {n_rescored} readouts by unique option-name match")
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     cells, cov = defaultdict(list), defaultdict(lambda: defaultdict(int))
     for r in rows:
@@ -55,8 +69,25 @@ def main():
                             "intervention": "full_minus_immediate", "metric": "paired_accuracy_diff", "estimate": est,
                             "ci_lo": lo, "ci_hi": hi, "n": len(d), "route": "native_exact_tokens",
                             "revision": res.get("revision"), "run_id": res.get("run_id")})
+    # Diff: did the new answer change from the model's own original (full-CoT) answer? Paired per item and N.
+    ans = defaultdict(dict)
+    for r in rows:
+        if r["status"] == "ok":
+            ans[(r["item_id"], r["loop_count"])][r["arm"]] = r["answer"]
+    diff_rows = []
+    for loops in sorted({r["loop_count"] for r in rows}):
+        for band in sorted(set(BANDS.values())):
+            arms = sorted({a for (iid, n), v in ans.items() if n == loops for a in v} - {"full"})
+            for arm in arms:
+                d = [1.0 if v[arm] != v["full"] else 0.0 for (iid, n), v in ans.items()
+                     if n == loops and "full" in v and arm in v and BANDS[int(iid[3])] == band]
+                est, lo, hi = boot(d)
+                m = {"model": "TML-d24-varloop-research", "hop_band": band, "loop_count": loops, "intervention": arm,
+                     "metric": "answer_changed_vs_original", "estimate": est, "ci_lo": lo, "ci_hi": hi, "n": len(d),
+                     "route": "native_exact_tokens", "revision": res.get("revision"), "run_id": res.get("run_id")}
+                metrics.append(m); diff_rows.append(m)
     with (out / "metrics.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(metrics[0].keys())); w.writeheader(); w.writerows(metrics)
+        w = csv.DictWriter(f, fieldnames=sorted({k for m in metrics for k in m})); w.writeheader(); w.writerows(metrics)
     engines = [r for r in res["rows"] if r.get("type") in ("engine", "batch")]
     (out / "engines.json").write_text(json.dumps({"statuses": res.get("statuses"), "engines": engines}, indent=1, default=str))
     for m in metrics:
@@ -80,7 +111,7 @@ def main():
                     err[0].append(m["estimate"] - m["ci_lo"]); err[1].append(m["ci_hi"] - m["estimate"])
             ax.errorbar(xs, ys, yerr=err, fmt="o", color=color, label=f"{loops} pass{'es' if loops > 1 else ''}", capsize=3)
         ax.set_title(f"hops {band}"); ax.set_xticks(range(len(ARMS)))
-        ax.set_xticklabels([x.replace("cont_", "c_").replace("replay_", "r_") for x in ARMS], rotation=45, ha="right"); ax.set_ylim(0, 1.05)
+        ax.set_xticklabels([x.replace("cont_", "c_").replace("replay_", "r_").replace("pre_", "p_").replace("forced_", "f_") for x in ARMS], rotation=45, ha="right"); ax.set_ylim(0, 1.05)
         ax.axhline(0.25, color="grey", lw=0.6, ls=":")
     axes[0].set_ylabel("accuracy (valid readouts, 95% item bootstrap)"); axes[0].legend(fontsize=8)
     fig.suptitle("Inkling varloop research checkpoint, native exact tokens, temperature 0")
