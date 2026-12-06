@@ -13,7 +13,7 @@ Routes are never pooled:
 
 ## The result in one sentence
 
-On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is at chance from about 6 hops), and a forced answer **reads off the last written step**: falsify that step and the answer follows it (Qwen3 82–98%, Inkling 28%, exact Qwen3-1.7B 55%), while falsifying any earlier step does almost nothing (≤1%). Let the model keep reasoning, though, and it re-derives from the facts: after one false step it ends on the false answer only 2.6% (Qwen3-32B) to 5.9% (Inkling) of the time.
+On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is at chance from about 6 hops), and a forced answer **reads off the last written step**: falsify that step and the answer follows it (Qwen models 86–98% on clean cuts, Inkling 28%, exact Qwen3-1.7B 55%), while falsifying any earlier step does almost nothing (≤1%). Let the model keep reasoning, though, and it re-derives from the facts: after one false step it ends on the false answer only 2.6% (Qwen3-32B) to 5.9% (Inkling) of the time.
 
 ## Proposed deck (figure-first, 5:00–5:30)
 
