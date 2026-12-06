@@ -159,7 +159,7 @@ def boot(d, B=5000, seed=0):
 def cell(k, n):
     if not n:
         return "-"
-    lo, hi = wilson(k, n)
+    lo, hi = wilson(k, n)[-2:]
     return f"{k}/{n} ({100*k/n:.0f}% [{100*lo:.0f},{100*hi:.0f}])"
 
 
