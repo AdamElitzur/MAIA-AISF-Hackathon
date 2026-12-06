@@ -70,7 +70,7 @@ Two choices differ from the suggested arc. (1) Slide 5 says "seven models", not 
 - **Bullets:**
   - One false step, model keeps writing: ends on the false answer Inkling 65/1,109 (5.9%), Qwen3-32B 20/1,120 (current shard; the earlier count was 15/888). Explicit repair: Inkling 81.2% [78.8, 83.4] of 1,109 rows; silent repair (right answer, false step never retracted) 12.9% [11.0, 15.0]; Qwen3-32B silent 1/1,032.
   - False step repeated after the model's re-check: Inkling follows 206/1,105 (18.6% [16.2, 21.0]); Qwen3-32B 36/1,110 (current shard).
-  - Two self-consistent false steps (5-8 hops): Inkling 21/80 (26%), Qwen3-32B 36/103 (35%) follow, against 0/80 and 6/103 for one step. +26 [18, 36] and +29 [20, 39] points (item bootstrap).
+  - Two self-consistent false steps (5-8 hops): Inkling 21/80 (26%), Qwen3-32B 36/102 (35%) follow, against 0/80 and 6/103 for one step. +26 [18, 36] and +29 [20, 39] points (item bootstrap).
 - **Speaker's words (about 75):** "What if the model may keep writing? Then it usually catches the error, and says so. One false step ends on the false answer only about one time in twenty for Inkling. But two things worry us. About one repair in eight is silent: the right answer, with the false step left in the text. And if we plant two false steps that agree with each other, a quarter to a third of answers follow."
 - **Say out loud:** "The facts stay in the prompt, so 'repair' is partly a re-read. If the false step lands before the model has written its answer, Inkling follows it 60/262 (23%, hard 6-8-hop items), against 1/247 when it lands after. The old '98% corrected' number mostly measures those late edits, so we do not use it."
 
