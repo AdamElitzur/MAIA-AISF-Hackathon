@@ -1,0 +1,89 @@
+model,provider,reasoning,prefill,pass_both,note
+qwen/qwen3-14b,DeepInfra,PASS,PASS,yes,"reasoning_words=289 | prefill_out='owna, British Columbia, C'"
+qwen/qwen3-14b,DeepInfra,PASS,PASS,yes,"reasoning_words=289 | prefill_out='owna, British Columbia, C'"
+qwen/qwen3-14b,NextBit,PASS,PASS,yes,"reasoning_words=198 | prefill_out='antan, Malaysia. However,'"
+qwen/qwen3-14b,DeepInfra,PASS,PASS,yes,"reasoning_words=288 | prefill_out='owna, British Columbia, C'"
+qwen/qwen3-32b,DeepInfra,PASS,PASS,yes,"reasoning_words=233 | prefill_out='aniya, Sri Lanka.\n\n\n\n\nCor'"
+qwen/qwen3-32b,DeepInfra,PASS,PASS,yes,"reasoning_words=188 | prefill_out='owna, British Columbia, C'"
+qwen/qwen3-32b,DeepInfra,PASS,PASS,yes,"reasoning_words=195 | prefill_out='owna, British Columbia, C'"
+qwen/qwen3-32b,Tenstorrent,PASS,FAIL,no,reasoning_words=205 | prefill_out='Corifi was born in Kel.'
+qwen/qwen3-32b,SiliconFlow,PASS,FAIL,no,reasoning_words=224 | prefill_out='The person named Corifi w'
+qwen/qwen3-30b-a3b,DeepInfra,PASS,PASS,yes,"reasoning_words=356 | prefill_out='antan, Malaysia.\n'"
+qwen/qwen3-30b-a3b,DeepInfra,PASS,PASS,yes,"reasoning_words=356 | prefill_out='antan, Malaysia.\n'"
+qwen/qwen3-30b-a3b,DeepInfra,PASS,PASS,yes,"reasoning_words=356 | prefill_out='antan, Malaysia.\n'"
+qwen/qwen3.6-27b,Chutes,PASS,FAIL,no,reasoning_words=638 | prefill_out='The person named Corifi w'
+qwen/qwen3.6-27b,DeepInfra,PASS,FAIL,no,reasoning_words=804 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-27b,SiliconFlow,PASS,FAIL,no,"reasoning_words=614 | prefill_out='The name ""Corifi"" does no'"
+qwen/qwen3.6-27b,DeepInfra,PASS,FAIL,no,reasoning_words=554 | prefill_out='The person named Corifi w'
+qwen/qwen3.6-27b,Venice,PASS,FAIL,no,reasoning_words=736 | prefill_out='The person named Corifi w'
+qwen/qwen3.6-27b,Alibaba,PASS,FAIL,no,reasoning_words=665 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-27b,Reka,PASS,FAIL,no,reasoning_words=627 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-27b,DeepInfra,PASS,FAIL,no,reasoning_words=788 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,Darkbloom,PASS,FAIL,no,reasoning_words=769 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,PrimeIntellect,PASS,FAIL,no,reasoning_words=727 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,DeepInfra,PASS,FAIL,no,reasoning_words=648 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,Ambient,PASS,FAIL,no,reasoning_words=728 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,CoreWeave,PASS,FAIL,no,reasoning_words=627 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,AkashML,PASS,FAIL,no,reasoning_words=796 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,DeepInfra,PASS,FAIL,no,reasoning_words=1007 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,Venice,PASS,FAIL,no,reasoning_words=786 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,PrimeIntellect,PASS,FAIL,no,reasoning_words=792 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,DeepInfra,PASS,FAIL,no,reasoning_words=554 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,PrimeIntellect,PASS,FAIL,no,reasoning_words=788 | prefill_out='...the city where Corifi '
+qwen/qwen3.6-35b-a3b,SiliconFlow,PASS,FAIL,no,reasoning_words=617 | prefill_out='The provided text does no'
+deepseek/deepseek-r1-0528,DeepInfra,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=504 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+deepseek/deepseek-r1-0528,DeepInfra,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=505 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+deepseek/deepseek-r1-0528,SiliconFlow,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=434 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+deepseek/deepseek-r1-0528,StreamLake,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=378 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,Darkbloom,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=233 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,AkashML,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=229 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,DeepInfra,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=233 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,CoreWeave,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=167 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,DeepInfra,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=233 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,Parasail,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=236 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,SiliconFlow,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=214 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,Amazon Bedrock,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=268 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,Amazon Bedrock,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=234 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,Groq,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=216 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-20b,PrimeIntellect,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=235 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Near AI,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=168 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Venice,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=163 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,CoreWeave,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=160 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,AkashML,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=157 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,DeepInfra,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=145 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Crusoe,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=153 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,DigitalOcean,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=147 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Google,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=151 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,BaseTen,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=173 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,BaseTen,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=167 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Parasail,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=150 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,PrimeIntellect,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=182 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,SambaNova,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=140 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Nebius,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=147 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Amazon Bedrock,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=151 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,SiliconFlow,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=162 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Together,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=147 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Parasail,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=147 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Amazon Bedrock,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=151 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Groq,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=167 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+openai/gpt-oss-120b,Cerebras,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=180 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-mini,Chutes,PASS,FAIL,no,reasoning_words=228 | prefill_out=''
+thinkingmachines/inkling-2-mini,Darkbloom,PASS,FAIL,no,"reasoning_words=300 | prefill_out=""I don't have enough infor"""
+thinkingmachines/inkling-2-mini,PrimeIntellect,PASS,PASS,yes,"reasoning_words=287 | prefill_out='so, Scotland.'"
+thinkingmachines/inkling-2-mini,PrimeIntellect,PASS,PASS,yes,"reasoning_words=253 | prefill_out='so, Scotland.'"
+thinkingmachines/inkling-2-mini,Relace,ERR,ERR,no (prefill rejected: reasoning mandatory),"HTTP 429: {""error"":{""message"":""Provider returned error"",""code"":429,""metadata"":{"" | HTTP 429: {""error"":{""message"":""Provider returned error"",""code"":429,""metadata"":{"""
+thinkingmachines/inkling-2-mini,DeepInfra,PASS,FAIL,no,"reasoning_words=293 | prefill_out=""I don't have information """
+thinkingmachines/inkling-2-mini,Io Net,PASS,FAIL,no,reasoning_words=245 | prefill_out=''
+thinkingmachines/inkling-2-mini,PrimeIntellect,PASS,PASS,yes,"reasoning_words=246 | prefill_out='so, Scotland.'"
+thinkingmachines/inkling-2-small,PrimeIntellect,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=114 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-small,PrimeIntellect,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=118 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-small,Cloudflare,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=119 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-small,DeepInfra,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=238 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-small,Fireworks,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=237 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-small,PrimeIntellect,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=119 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-small,Modal,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=114 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-small,Nebius,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=119 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling-2-small,Together,PASS,ERR,no (prefill rejected: reasoning mandatory),"reasoning_words=103 | HTTP 400: {""error"":{""message"":""Reasoning is mandatory for this endpoint and cann"
+thinkingmachines/inkling,Together,PASS,FAIL,no,reasoning_words=86 | prefill_out='The available information'
+thinkingmachines/inkling,Modal,PASS,FAIL,no,reasoning_words=100 | prefill_out='The person named Corifi w'
+thinkingmachines/inkling,Together,PASS,FAIL,no,reasoning_words=80 | prefill_out='The available information'

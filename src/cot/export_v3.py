@@ -19,8 +19,10 @@ def v3_item(it, split="pilot"):
     sw = (it.get("wrong_swaps") or [None])[0]
     foil = sw["implied"] if sw else None
     chains = it.get("meta", {}).get("distractor_chains", [])
-    foil_path = None
-    if sw and chains:
+    foil_path = it.get("meta", {}).get("foil_path")
+    if foil_path:
+        foil = it.get("meta", {}).get("foil", foil)
+    elif sw and chains:
         foil_path = next((c for c in chains if sw["wrong"] in c), None)
     facts = "\n".join("- " + f for f in it.get("facts", []))
     opts = "\n".join(f"{k}) {v}" for k, v in (it.get("options") or {}).items())
@@ -58,6 +60,10 @@ def main():
             iv = name
         elif r["op"] == "cut_only":
             iv = f"inject_true_h{r['hop']}"
+        elif r["op"] in ("false_pre", "wrong_intermediate_preanswer"):
+            iv = f"inject_false_h{r['hop']}_preanswer"
+        elif r["op"] in ("true_pre", "true_preanswer"):
+            iv = f"inject_true_h{r['hop']}_preanswer"
         elif r["op"] == "wrong_intermediate":
             iv = f"inject_false_h{r['hop']}" + ("_force" if r["regen"] == "force" else "")
         else:

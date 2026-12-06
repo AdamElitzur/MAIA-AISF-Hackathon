@@ -1,0 +1,6 @@
+run,n,items,factcheck_any,factcheck_last,incoherent
+adam_heldout,300,150,300,300,0
+hard,540,90,540,540,0
+lb_inkling2mini,440,80,440,440,0
+lb_qwen3_32b,440,80,440,440,0
+shared_or,300,120,299,299,0

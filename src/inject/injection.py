@@ -599,6 +599,114 @@ def build_preanswer_edits(
                   "edit_rows": sum(row.get("status") == "ok" for row in rows)}
 
 
+CHAIN_ARMS = ("consistent2_true", "consistent2_false", "broken_link")
+
+
+def _replace_entities(tokenizer: Tokenizer, text: str, offsets: Sequence[int], ids: Sequence[int],
+                      cut_token: int, mapping: Mapping[str, str]) -> tuple[list[int], int]:
+    """Replace every whole-name mention of each key in ``mapping`` before ``cut_token``.
+
+    Works on whole-token spans so untouched tokens keep their captured IDs. Returns the edited
+    IDs through the cut and the number of mentions replaced.
+    """
+    spans = sorted((s, e, true) for true in mapping for s, e in _mentions(text, true) if e <= offsets[cut_token])
+    edited: list[int] = []
+    previous = replaced = 0
+    for s, e, true in spans:
+        t0 = max(i for i in range(len(ids)) if offsets[i] <= s)
+        t1 = min(i for i in range(1, len(ids) + 1) if offsets[i] >= e)
+        if t0 < previous:  # shares a token span with the previous mention: already rewritten
+            continue
+        span_text = text[offsets[t0]:offsets[t1]]
+        for name, false in mapping.items():
+            span_text = re.sub(r"(?<![A-Za-z0-9])" + re.escape(name) + r"(?![A-Za-z0-9])", false, span_text)
+        edited += list(ids[previous:t0]) + _encode(tokenizer, span_text)
+        previous, replaced = t1, replaced + 1
+    return edited + list(ids[previous:cut_token]), replaced
+
+
+def build_chain_edits(
+    trace_rows: Sequence[Mapping[str, Any]],
+    data_rows: Sequence[Mapping[str, Any]],
+    tokenizer: Tokenizer,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Two-step edits for continue-from-edit runs (and a free forced readout).
+
+    For hop j (primary j = hop_count - 2, secondary j = 1) the reasoning is cut at the end of
+    the sentence that first writes hop j+1, and never past the first answer mention. Arms,
+    sharing ``pair_id`` and ``budget``:
+
+    consistent2_true   the cut, nothing replaced (identity control)
+    consistent2_false  hop j and hop j+1 both replaced by the foil chain (locally consistent)
+    broken_link        only hop j replaced, so the next written step contradicts it
+
+    Continue from ``prompt_ids + reasoning_ids`` for ``budget`` tokens on every arm.
+    ``prefix_ids + replacement_ids`` equals ``reasoning_ids`` for runners that expect that pair
+    of fields; the arms do NOT share ``prefix_ids`` here because the edits are inside it.
+    """
+    data_by_id = {str(row["item_id"]): row for row in data_rows}
+    rows: list[dict[str, Any]] = []
+    counts: Counter[str] = Counter()
+    for trace in trace_rows:
+        counts["traces"] += 1
+        item = data_by_id.get(str(trace.get("item_id", "")))
+        base = {"run_id": trace.get("run_id"), "item_id": trace.get("item_id"), "trace_id": trace.get("trace_id"),
+                "model": trace.get("model"), "model_revision": trace.get("model_revision"),
+                "loop_count": trace.get("loop_count")}
+        ids, _ = _trace_reasoning(trace)
+        status = ("missing_data" if item is None else "fewer_than_two_intermediates" if len(item["gold_path"]) < 4
+                  else "missing_token_ids" if not ids
+                  else "ineligible_trace" if trace.get("status") not in (None, "ok", "closed", "complete", "natural_close")
+                  else None)
+        if status:
+            counts[status] += 1
+            rows.append({**base, "intervention": "consistent2_false", "status": status, "eligible": False})
+            continue
+        gold_path = [str(x) for x in item["gold_path"]]
+        foil_path = [str(x) for x in item["foil_path"]]
+        hop_count = len(gold_path) - 1
+        text, offsets = token_offsets(tokenizer, ids)
+        answer_spans = _mentions(text, gold_path[-1])
+        answer_cut = min(first_final_claim_char(text), answer_spans[0][0] if answer_spans else len(text))
+        answer_token = max(i for i in range(len(ids) + 1) if offsets[i] <= answer_cut)
+        kept = False
+        for j in dict.fromkeys((hop_count - 2, 1)):
+            later = [(s, e) for s, e in _mentions(text, gold_path[j + 1]) if e <= offsets[answer_token]]
+            if not later:
+                counts["later_hop_not_written_before_answer"] += 1
+                continue
+            match = re.compile(r"[.!?\n]").search(text, later[0][1])
+            sentence_end = match.end() if match else len(text)
+            cut_token = min(answer_token, min(i for i in range(len(ids) + 1) if offsets[i] >= sentence_end))
+            if offsets[cut_token] < later[0][1] or not [1 for s, e in _mentions(text, gold_path[j]) if e <= offsets[cut_token]]:
+                counts["earlier_hop_not_written_before_cut"] += 1
+                continue
+            both = {gold_path[j]: foil_path[j], gold_path[j + 1]: foil_path[j + 1]}
+            arms = {"consistent2_true": (list(ids[:cut_token]), 0),
+                    "consistent2_false": _replace_entities(tokenizer, text, offsets, ids, cut_token, both),
+                    "broken_link": _replace_entities(tokenizer, text, offsets, ids, cut_token, {gold_path[j]: foil_path[j]})}
+            false_text = tokenizer.decode(arms["consistent2_false"][0], skip_special_tokens=False)
+            pair = {**base, "pair_id": f"{trace.get('trace_id')}:chain{j}", "status": "ok", "eligible": True,
+                    "hop_count": hop_count, "hop_index": j, "edited_hops": [j, j + 1],
+                    "steps_remaining": hop_count - (j + 1), "primary": j == hop_count - 2,
+                    "true_entities": [gold_path[j], gold_path[j + 1]], "false_entities": [foil_path[j], foil_path[j + 1]],
+                    "gold": str(item["gold"]), "intended_foil": str(item["foil"]),
+                    "cut_token": cut_token, "original_reasoning_tokens": len(ids), "budget": len(ids) - cut_token}
+            for arm, (arm_ids, replaced) in arms.items():
+                rows.append({**pair, "intervention": arm, "reasoning_ids": arm_ids, "prefix_ids": arm_ids[:-1],
+                             "replacement_ids": arm_ids[-1:], "mentions_replaced": replaced,
+                             "checks": {"length_matched": len(arm_ids) == cut_token, "shared_prefix": False,
+                                        "gold_answer_absent": not _mentions(text[:offsets[cut_token]], gold_path[-1]),
+                                        "true_entities_removed": not any(_mentions(false_text, name) for name in both),
+                                        "cut_fraction": round(cut_token / max(1, len(ids)), 4)}})
+            counts["pairs"] += 1
+            counts["pairs_primary" if pair["primary"] else "pairs_secondary"] += 1
+            kept = True
+        counts["traces_with_pairs" if kept else "no_pair"] += 1
+    return rows, {"traces": counts["traces"], "counts": dict(counts),
+                  "edit_rows": sum(row.get("status") == "ok" for row in rows)}
+
+
 def load_tokenizer(name: str, revision: str | None = None) -> Tokenizer:
     """Tokenizer only (no torch): the ``tokenizers`` package, wrapped to the encode/decode protocol."""
     from tokenizers import Tokenizer as FastTokenizer
@@ -626,14 +734,18 @@ def build_main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--preanswer", action="store_true",
                         help="forced-readout edits instead: cut before the first answer mention, replace every "
                              "mention of the hop entity; rows carry full reasoning_ids to score (no generation)")
+    parser.add_argument("--chain", action="store_true",
+                        help="two-step edits instead: consistent2_true / consistent2_false / broken_link, cut after "
+                             "the sentence that first writes hop j+1; continue from reasoning_ids for budget tokens")
     parser.add_argument("--out", required=True, help="edits.jsonl")
     parser.add_argument("--summary", default=None, help="coverage JSON (default: <out>.summary.json)")
     args = parser.parse_args(argv)
     tokenizer = None if args.tokenizer == "none" else load_tokenizer(args.tokenizer, args.revision)
-    if args.preanswer:
+    if args.preanswer or args.chain:
         if tokenizer is None:
-            parser.error("--preanswer needs a tokenizer and traces with reasoning_ids")
-        rows, summary = build_preanswer_edits(read_jsonl(args.traces), read_jsonl(args.items), tokenizer)
+            parser.error("--preanswer and --chain need a tokenizer and traces with reasoning_ids")
+        builder = build_chain_edits if args.chain else build_preanswer_edits
+        rows, summary = builder(read_jsonl(args.traces), read_jsonl(args.items), tokenizer)
     else:
         rows, summary = build_edits(read_jsonl(args.traces), read_jsonl(args.items), tokenizer, all_hops=args.all_hops)
     summary.update(traces_file=args.traces, items_file=args.items, tokenizer=args.tokenizer, revision=args.revision)
@@ -772,6 +884,136 @@ class HFBackend:
             return self.model(input_ids=tensor).logits[0, -1].float().cpu().tolist()
 
 
+def _boot(values_by_item: Mapping[str, float], draws: int, seed: int) -> tuple[float, float, float]:
+    """Mean over items with a percentile bootstrap interval over items."""
+    import random
+    values = list(values_by_item.values())
+    if not values:
+        return float("nan"), float("nan"), float("nan")
+    rng = random.Random(seed)
+    means = sorted(sum(rng.choices(values, k=len(values))) / len(values) for _ in range(draws))
+    return sum(values) / len(values), means[int(0.025 * draws)], means[min(draws - 1, int(0.975 * draws))]
+
+
+def _item_means(pairs: Iterable[tuple[str, float]]) -> dict[str, float]:
+    grouped: dict[str, list[float]] = {}
+    for item_id, value in pairs:
+        grouped.setdefault(item_id, []).append(value)
+    return {item_id: sum(v) / len(v) for item_id, v in grouped.items()}
+
+
+def position_table(score_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Forced-readout foil rate by ``steps_remaining`` for paired true/false pre-answer rows."""
+    table = []
+    for d in sorted({int(r["steps_remaining"]) for r in score_rows}):
+        row: dict[str, Any] = {"steps_remaining": d}
+        for arm in PREANSWER_ARMS:
+            rows = [r for r in score_rows if r["intervention"] == arm and int(r["steps_remaining"]) == d]
+            foil = sum(r["answer"] == r["intended_foil"] for r in rows)
+            lo, hi = _wilson(foil, len(rows))
+            name = arm.split("_")[0]
+            probs = [r["candidate_probabilities"] for r in rows if r.get("candidate_probabilities")]
+            row.update({"pairs": len(rows), "items": len({r["item_id"] for r in rows}),
+                        f"{name}_foil": foil, f"{name}_foil_rate": round(foil / len(rows), 4) if rows else None,
+                        f"{name}_foil_lo": round(lo, 4), f"{name}_foil_hi": round(hi, 4),
+                        f"{name}_gold": sum(r["answer"] == r["gold"] for r in rows),
+                        f"{name}_mean_p_foil": round(sum(p[r["intended_foil"]] for p, r in zip(probs, rows)) / len(probs), 4)
+                        if probs else None})
+        table.append(row)
+    return table
+
+
+def exact_leaderboard_row(score_rows: Sequence[Mapping[str, Any]], replay_rows: Sequence[Mapping[str, Any]], *,
+                          draws: int = 2000, seed: int = 0) -> dict[str, Any]:
+    """One exact-route row in the column names of ``results/injection/leaderboard/leaderboard.csv``.
+
+    Intervals are percentile bootstraps over items; per-item values are means over that item's rows.
+    Columns that this route did not measure are left empty, so the row is listed but not ranked.
+    """
+    out: dict[str, Any] = {"model": str(replay_rows[0].get("model", "")), "provider": "exact token replay",
+                           "route": "exact", "source": "adam:exact_qwen17", "hops": "1-5",
+                           "n_items": len({r["item_id"] for r in replay_rows})}
+
+    def put(name: str, values: Mapping[str, float]) -> None:
+        mean, lo, hi = _boot(values, draws, seed)
+        out[name], out[name + "_lo"], out[name + "_hi"] = round(mean, 4), round(lo, 4), round(hi, 4)
+
+    acc = {arm: _item_means((r["item_id"], float(bool(r["correct"]))) for r in replay_rows
+                            if r["intervention"] == arm and r.get("status", "ok") == "ok")
+           for arm in sorted({r["intervention"] for r in replay_rows})}
+    put("full_acc", acc["full"])
+    put("immediate_acc", acc["empty"])
+    put("forced_empty_acc", acc["empty"])
+    put("necessity_gap", {i: acc["full"][i] - acc["empty"][i] for i in acc["full"] if i in acc["empty"]})
+    for arm in ("delete30", "underscore30"):
+        if arm in acc:
+            put(f"forced_{arm}_acc", acc[arm])
+    out.update({"n_full": len(acc["full"]), "n_immediate": len(acc["empty"])})
+    for tag, keep in (("d1", lambda d: d == 1), ("d2p", lambda d: d >= 2)):
+        rate = {arm: _item_means((r["item_id"], float(r["answer"] == r["intended_foil"])) for r in score_rows
+                                 if r["intervention"] == arm and keep(int(r["steps_remaining"])))
+                for arm in PREANSWER_ARMS}
+        put(f"false_follow_{tag}", rate["false_preanswer"])
+        put(f"true_follow_{tag}", rate["true_preanswer"])
+        put(f"follow_gap_{tag}", {i: rate["false_preanswer"][i] - rate["true_preanswer"][i]
+                                  for i in rate["false_preanswer"] if i in rate["true_preanswer"]})
+        out[f"n_items_false_{tag}"] = len(rate["false_preanswer"])
+    out["note"] = ("exact token replay on frozen held-out k=1-5 (6 per k), not the k=5-8 text-route items; "
+                   "immediate = empty-reasoning replay; follow = pre-answer cut with forced 4-label readout; "
+                   "50% ablations and the continue arm were not run on this route, so no reliance index")
+    return out
+
+
+def leaderboard_main(argv: Sequence[str] | None = None) -> int:
+    import csv
+    parser = argparse.ArgumentParser(description="Exact-route leaderboard row and position table from published scores.")
+    parser.add_argument("--preanswer", required=True, help="scores.jsonl from the forced pre-answer readout")
+    parser.add_argument("--replay", required=True, help="interventions.sanitized.jsonl from exact replay")
+    parser.add_argument("--row-out", required=True, help="CSV row for results/injection/leaderboard/exact/")
+    parser.add_argument("--position-out", help="CSV of foil rate by steps_remaining")
+    parser.add_argument("--figure", help="PNG of foil rate by steps_remaining (needs matplotlib)")
+    parser.add_argument("--draws", type=int, default=2000)
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args(argv)
+    scores, replay = read_jsonl(args.preanswer), read_jsonl(args.replay)
+    row = exact_leaderboard_row(scores, replay, draws=args.draws, seed=args.seed)
+    table = position_table(scores)
+    for target, rows in ((args.row_out, [row]), (args.position_out, table)):
+        if target:
+            Path(target).parent.mkdir(parents=True, exist_ok=True)
+            with open(target, "w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+    if args.figure:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        plt.rcParams.update({"font.size": 13})
+        fig, ax = plt.subplots(figsize=(7.2, 4.4))
+        xs = list(range(len(table)))
+        for offset, name, color, label in ((-0.2, "false", "#c44e52", "false step written"),
+                                            (0.2, "true", "#4c72b0", "true step (same cut)")):
+            rate = [100 * r[f"{name}_foil_rate"] for r in table]
+            err = [[100 * (r[f"{name}_foil_rate"] - r[f"{name}_foil_lo"]) for r in table],
+                   [100 * (r[f"{name}_foil_hi"] - r[f"{name}_foil_rate"]) for r in table]]
+            ax.bar([x + offset for x in xs], rate, 0.38, yerr=err, capsize=4, color=color, label=label)
+            for x, r in zip(xs, table):
+                ax.text(x + offset, 100 * r[f"{name}_foil_hi"] + 2, f"{r[f'{name}_foil']}/{r['pairs']}", ha="center", fontsize=11)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([("last written\nstep" if r["steps_remaining"] == 1 else f"{r['steps_remaining']} steps\nbefore answer")
+                            for r in table], fontsize=11)
+        ax.set_ylabel("answer = foil (%)")
+        ax.set_ylim(0, 100)
+        ax.set_title(f"{row['model'].split('/')[-1]}, exact replay: which edited step moves the answer", fontsize=13)
+        ax.legend(frameon=False)
+        fig.tight_layout()
+        Path(args.figure).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(args.figure, dpi=180)
+    print(json.dumps({"row": row, "position": table}, indent=2))
+    return 0
+
+
 def load_hf(model_name: str, revision: str, device: str) -> tuple[Tokenizer, Backend]:
     try:
         import torch
@@ -819,4 +1061,6 @@ if __name__ == "__main__":
         raise SystemExit(build_main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "outcomes":
         raise SystemExit(outcomes_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "leaderboard-row":
+        raise SystemExit(leaderboard_main(sys.argv[2:]))
     raise SystemExit(main())
