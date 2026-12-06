@@ -97,10 +97,26 @@ def wilson(x, n, z=1.96):
 
 def load():
     rows = []
-    for fn in ("rows_validity.jsonl.gz", "rows_main.jsonl.gz"):
+    seen = set()
+    for fn in ("rows_validity.jsonl.gz", "rows_main.jsonl.gz", "rows_fill.jsonl.gz"):
         if (OUT / fn).exists():
-            rows += [json.loads(l) for l in gzip.open(OUT / fn, "rt")]
+            try:  # tolerate a gzip stream cut at the end (process stopped before close)
+                for l in gzip.open(OUT / fn, "rt"):
+                    r = json.loads(l); key = (r["model"], r["arm"], r["mode"], r["ep"])
+                    if key not in seen:
+                        seen.add(key); rows.append(r)
+            except (EOFError, json.JSONDecodeError):
+                pass
     return rows
+
+
+def fill():
+    """Re-run any main-grid (model, mode, episode) missing from the saved rows."""
+    have = {(r["model"], r["mode"], r["ep"]) for r in load() if r["arm"] == "main"}
+    jobs = [(m, ep, mode, "main") for m in MODELS for ep in eps() for mode in ("none", "reason")
+            if (m, mode, ep["ep"]) not in have]
+    print("missing", len(jobs))
+    runjobs(jobs, "rows_fill.jsonl.gz")
 
 
 def boot_sel(rs, B=2000, seed=0):
@@ -174,4 +190,4 @@ def report():
 if __name__ == "__main__":
     {"validity": validity, "main": lambda: main(sys.argv[2].split(",") if len(sys.argv) > 2 else MODELS,
                                                 tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else ("none", "reason")),
-     "report": report}[sys.argv[1]]()
+     "report": report, "fill": fill}[sys.argv[1]]()
