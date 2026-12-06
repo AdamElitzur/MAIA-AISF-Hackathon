@@ -1,9 +1,9 @@
 ---
 title: Adam: freeze shared multi-hop puzzles and gold/foil paths
-status: open
+status: claimed
 lane: data
-owner: -
-branch: -
+owner: adam-claude
+branch: adam/data
 created: 2026-12-06 named team assignments
 result: -
 ---
