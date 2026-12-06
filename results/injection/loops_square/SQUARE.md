@@ -11,7 +11,7 @@ Command: `python -m src.eval.loops_square`. Figure: `fig_square.png/.pdf`; value
 
 INTERIM: no `runner_forced` rows from the loops lane were available when this was built. Columns are two text-route models, NOT loop counts, and there is no rescue panel. Sources: `.runs/fine_trunc_*` (op pre_truncate, 0-25%) and `.runs/abl_pre_*` (50-100%). The real square replaces this when rerun after Milly's rows land.
 
-## Panel B: native writer x reader (forced pre-answer, 50% cut, hops 5-8, n=80/cell, chance 20-25%)
+## Panel B: native writer x reader (forced readout after the pre-answer cut: `preanswer()` in src/loops/runner_forced.py cuts before the first option entity or answer claim; median cut point 0.16 of the trace at 1 pass, 0.28 at 3; hops 5-8, n=80/cell; the native no-CoT baseline answered "A" on 80/80, so its 20/80 is letter bias, not chance-level reasoning)
 
 From `results/loops/native/forced_pre_rows.jsonl` (arms pre_identity, pre_cross_from1/3_identity), run forced-20261206-153542. Rows = passes that wrote the trace, columns = passes at readout.
 
