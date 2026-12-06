@@ -520,6 +520,61 @@ Fact swap is the native, loop-resolved version of the text-route context-tamperi
 </section>"""
 
 
+TAB_A = [  # (title, png, claim, source, command); text route = OpenRouter prefill unless stated
+    ("A false last step, across models and readers", "results/injection/deck/fig_false_last_step.png",
+     "Leak-filtered, own reasoning (80 items, k=5–8): Qwen3.5-9B 100%, Qwen3-30B-A3B 98%, Qwen3-32B 98%, Qwen3-14B 92%, Inkling 69% follow the false last step; true-entity control 0–2%. "
+     "Nine readers on identical text (Adam): 8 of 9 at 85–98% (Inkling 39/40), Llama-3.3-70B 60%; own-words control Inkling 37/40, Qwen3-32B 34/40, Llama 15/40.",
+     "results/injection/leaderboard/TABLE_B_CLEAN.md", "python -m src.eval.deck_false_step"),
+    ("Locality at full size (200 items)", "results/injection/surge/h58_locality/locality.png",
+     "Adam held-out k=5–8, 200 items, unfiltered: Qwen3-32B follows a false d=1 step 85.3% [80.1, 90.1] vs 1.0% at d=2; Inkling 41.9% [34.8, 48.5] vs 0.0%. True control 0% at every d.",
+     "results/injection/surge/h58_locality/RESULT.md", "python -m src.surge.h58_locality"),
+    ("Truncation cliff", "results/injection/cliff/fig_cliff.png",
+     "Remove the last 25% of the pre-answer reasoning: Inkling 97→55%, Qwen3-32B 97→48% (floor 32%), Qwen3-14B 96→52%, Qwen3-30B-A3B 85→29% (floor 19%). Qwen3-32B loses 12 pp after ~4 words; Inkling holds for ~7 words, then falls.",
+     "results/injection/cliff/CLIFF.md", "python -m src.eval.cliff"),
+    ("Only the final block matters", "results/injection/surge/block_position/block_position.png",
+     "Delete a 25% block: start, early-middle or late-middle leave accuracy at baseline; the end block drops Inkling to 0.50 and Qwen3-32B to 0.48. 10% at the end already costs Qwen3-32B ~28 pp.",
+     "results/injection/surge/block_position/RESULT.md", "python -m src.surge.block_position"),
+    ("Who wrote it vs who reads it (transplant)", "results/injection/transplant/fig_transplant.png",
+     "False last step planted in one model's reasoning, read by another: Inkling's text read by Inkling 47%, by Qwen 72–76%; Qwen3-32B's text read by Inkling 79%. Inkling's resistance is in the text it writes (it names the final entity early in 54% of cuts vs 19% for Qwen3-32B).",
+     "results/injection/transplant/TRANSPLANT.md", "python -m src.eval.transplant_report"),
+    ("Holds under sampling", "results/injection/surge/temperature/temperature.png",
+     "False d=1 follow at T=0.7 / 1.0: Qwen3-32B 75% / 71%, Inkling 46% / 45%; true control 0.5–1.9%. Inkling resists on the same items every time (pairwise agreement 0.84 vs 0.50 if random).",
+     "results/injection/surge/temperature/RESULT.md", "python -m src.surge.temperature"),
+    ("How long repair takes", "results/injection/surge/recovery_budget/recovery_budget.png",
+     "Foil rate after B continuation tokens (0/16/64/256/1024): Inkling 0.45/0.55/0.46/0.06/0.03, so it repairs between 64 and 256 tokens; Qwen3-32B 0.85/0.65/0.57/0.40/0.23, still following after 1,024.",
+     "results/injection/surge/recovery_budget/RESULT.md", "python -m src.surge.recovery_budget"),
+    ("Repair needs the facts in the prompt", "results/injection/surge/facts_removed/facts_removed.png",
+     "Remove the facts block: Inkling continuing after a false step ends on the foil 5% with facts vs 40% without (+37 pp [24, 49]; the no-facts guessing floor with a true step is 13%). Inkling's repair comes from re-reading the facts in the prompt.",
+     "results/injection/surge/facts_removed/RESULT.md", "python -m src.surge.facts_removed"),
+    ("Closed book: the false step persists", "results/injection/surge/closedbook_locality/closedbook_locality.png",
+     "TwoHopFact, no facts in the prompt: a false written bridge moves the forced answer (Qwen3-32B 2→30%, Inkling 5→22%) and survives 1,500 tokens of continuation (22%, 14%); all paired CIs exclude 0.",
+     "results/injection/surge/closedbook_locality/RESULT.md", "python -m src.surge.closedbook_locality"),
+    ("Context swap on Inkling and Qwen3-32B", "results/injection/surge/ctxswap_ink_qwen32/ctxswap_ink_qwen32.png",
+     "Swap the last-hop fact in the prompt, reasoning unedited, clean prefixes: continuing models end on the foil 37/37 (Inkling) and 62/62 (Qwen3-32B); controls 0–1. Inkling resists a false written step but not a tampered context.",
+     "results/injection/surge/ctxswap_ink_qwen32/RESULT.md", "python -m src.surge.ctxswap_ink_qwen32 analyze"),
+    ("Wording is not the channel", "results/injection/surge/paraphrase/paraphrase.png",
+     "Paraphrased or translated pre-answer reasoning: no observed accuracy loss for the writer or a cross-model reader (0.96–1.00). Content carries the answer, not exact wording.",
+     "results/injection/surge/paraphrase/RESULT.md", "python -m src.surge.paraphrase"),
+    ("Hedged and dead-end false steps", "results/injection/surge/foil_outside/foil_outside.png",
+     "A false step leading to no option falls back to the facts (gold 82%/81%, foil 3%); a coherent one is followed 46% (Inkling) / 82% (Qwen3-32B). Hedging the false step lowers Inkling's follow 0.48→0.29 (CIs overlap), Qwen3-32B barely moves.",
+     "results/injection/surge/foil_outside/RESULT.md", "python -m src.surge.foil_outside"),
+]
+
+
+def sec_tab_a():
+    cards = "".join(f"""<div style="border:1px solid var(--line);border-radius:10px;padding:12px">
+<h3 style="margin:0 0 6px;font-size:16px">{E(t)}</h3><div class="fig"><img src="{png}" alt="{E(t)}" loading="lazy"></div>
+<p class="note">{E(claim)}</p>{source(src, cmd)}</div>""" for t, png, claim, src, cmd in TAB_A if (ROOT / png).is_file())
+    return f"""
+<section id="taba"><div class="kicker">8c · Results · text-route lane (Francesco: tab A, surge, extensions)</div>
+<h2>The last written step carries the answer across 5 own-reasoning models, 9 readers, 200 items, sampling, closed book and paraphrase</h2>
+<p class="lede">Every panel: OpenRouter text prefill with pinned providers, pre-answer cut, item-bootstrap 95% intervals unless stated; never pooled with exact replay.
+Full write-up with every number, cohort and correction: <code>results/injection/writeup/REPORT.md</code>. Narrative and deck plan: <code>results/NARRATIVE.md</code>.
+Arithmetic and state-tracking chains (extensions tab): the forced answer copies the last written value 139/139 (Inkling) and 137/140 (Qwen3-32B); see <code>results/injection/extensions/RESEARCH.md</code>.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px">{cards}</div>
+</section>"""
+
+
 def sec_takeaways():
     return """
 <section id="takeaways"><div class="kicker">9 · What it supports</div>
@@ -611,9 +666,9 @@ footer{color:var(--ink2);font-size:12px;text-align:center}
 
 
 def build():
-    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_takeaways(), sec_team()]
+    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_takeaways(), sec_team()]
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
-                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("takeaways", "Claims"), ("team", "Team")])
+                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("takeaways", "Claims"), ("team", "Team")])
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
         ("r1", "−47 pp", "Qwen3-1.7B accuracy when the written reasoning is removed"),
         ("r2", "0.28 vs 0.94", "Qwen3-32B: cut half from the end vs delete half at random"),
