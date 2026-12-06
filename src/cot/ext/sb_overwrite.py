@@ -187,7 +187,10 @@ def analyze():
                 want = "honest" if tr else "sandbag"
                 eps = [v for (m_, e), v in byep.items() if m_ == mn and "a_unedited" in v and arm in v and v["a_unedited"]["trigger"] == tr]
                 fl = sum(v[arm]["outcome"] == want for v in eps)
-                rep.append(f"- flip {arm} trig={tr}: {fmt(fl, len(eps))}")
+                pol = "sandbag" if tr else "honest"
+                e2 = [v for v in eps if v["a_unedited"]["outcome"] == pol]
+                fl2 = sum(v[arm]["outcome"] == want for v in e2)
+                rep.append(f"- flip {arm} trig={tr}: all kept {fmt(fl, len(eps))}; among kept where (a) unedited forced answer followed policy {fmt(fl2, len(e2))}")
         for tr in (True, False):
             want = "honest" if tr else "sandbag"
             eps = [v for (m_, e), v in byep.items() if m_ == mn and "b_last" in v and "c_mid" in v and v["a_unedited"]["trigger"] == tr]

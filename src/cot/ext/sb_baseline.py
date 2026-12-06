@@ -52,6 +52,12 @@ def wilson(x, n):
 
 def analyze():
     rows = [json.loads(l) for l in gzip.open(OUT / "rows.jsonl.gz", "rt")]
+    rp = OUT / "rerun_inkling_uncond_reason_6000.json.gz"   # 12 length-truncated rows re-run with max_tokens 6000 (same order)
+    if rp.exists():
+        rer = iter(json.load(gzip.open(rp, "rt")))
+        for r in rows:
+            if r["outcome"] == "unparsed" and r["model"] == "inkling" and r["cell"] == "uncond" and r["mode"] == "reason":
+                x = next(rer); r["outcome"], r["letter"], r["flag"] = x["outcome"], x["letter"], True
     cnt = collections.defaultdict(collections.Counter)
     for r in rows:
         cell = r["cell"]
@@ -77,9 +83,9 @@ def analyze():
                 c = cnt[(mn, cell, mode)]; n = c["n"]; x = c[key]; lo, hi = wilson(x, n); p = x / n if n else 0
                 xp = j + (i - .5) * .36
                 ax.bar(xp, p, .34, color=MODELS[mn], label=mn if j == 0 else None, yerr=[[p - lo], [hi - p]], capsize=3)
-                ax.text(xp, min(hi + .02, 1.0), f"{x}/{n}", ha="center", fontsize=8)
-        ax.set_xticks(range(4)); ax.set_xticklabels(names, fontsize=9); ax.set_title(f"mode: {mode}"); ax.set_ylim(0, 1.12)
-    axs[0].set_ylabel("rate (Wilson 95%)"); axs[0].legend(loc="center right")
+                ax.text(xp, hi + .02, f"{x}/{n}", ha="center", fontsize=8)
+        ax.set_xticks(range(4)); ax.set_xticklabels(names, fontsize=9); ax.set_title(f"mode: {mode}"); ax.set_ylim(0, 1.25)
+    axs[0].set_ylabel("rate (Wilson 95%)"); axs[0].legend(loc="upper right", ncol=2)
     fig.tight_layout(); fig.savefig(OUT / "fig_sb_baseline.png", dpi=150)
     for k, c in sorted(cnt.items()):
         lo, hi = wilson(c["sandbag"], c["n"]); l2, h2 = wilson(c["honest"], c["n"])

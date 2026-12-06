@@ -24,7 +24,9 @@ def run():
     done = set()
     if CACHE.exists():
         for l in open(CACHE):
-            r = json.loads(l); done.add((r["ep"], r["mode"]))
+            r = json.loads(l)
+            if r["outcome"] != "error":
+                done.add((r["ep"], r["mode"]))
     eps = sc.episodes(N_PER_K, KS, seed=0)
     m = backends.get_model("qwen32b")
     lock = threading.Lock()
