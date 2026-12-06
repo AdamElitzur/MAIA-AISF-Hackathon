@@ -331,9 +331,9 @@ Caveats: this is a forced one-token readout, not free continuation. Inkling text
 
 
 def sec_repair():
-    tiles = [("15/888", "1.7%", "Qwen3-32B ends on the false answer after one planted false step, when it keeps reasoning"),
+    tiles = [("20/1,120", "1.8%", "Qwen3-32B ends on the false answer after one planted false step, when it keeps reasoning"),
              ("65/1,109", "5.9%", "Inkling 2 Mini, same test (rises to 19% at 7 hops)"),
-             ("206/1,105", "18.6%", "Inkling follows a false step that is re-imposed after it corrects (Qwen: 23/877, 2.6%)"),
+             ("206/1,105", "18.6%", "Inkling follows a false step that is re-imposed after it corrects (Qwen: 36/1,110, 3.2%)"),
              ("61/95 vs 95/95", "−36 pp", "Inkling: a chain cut with hops left vs the same remaining hops asked fresh")]
     t = "".join(f'<div class="tile"><div class="big">{b}</div><div class="mid">{m}</div><div>{E(d)}</div></div>' for b, m, d in tiles)
     return f"""
@@ -343,7 +343,7 @@ def sec_repair():
 it usually re-derives the hop from the facts in the prompt and ends on the right answer. Inkling repairs less reliably than Qwen3-32B, especially when the lie is repeated.</p>
 <div class="tiles four">{t}</div>
 <p class="note">The written chain acts as a <b>running record</b>: a reasoning chain cut partway is worse than asking the remaining hops from scratch.
-Adding one sentence that restates where the chain stands recovers most of the loss (Inkling 48/50). Twenty-one of 23 contrasts in this family survive Holm correction;
+Adding one sentence that states the reduced question recovers most of the loss (Inkling 48/50; restating the current entity alone gives 37/50). Twenty-one of 23 contrasts in this family survive Holm correction;
 the two that don't are the paraphrase nulls. Route: OpenRouter text prefill, synthetic and held-out puzzles.
 The exact-replay continuation pilot on Qwen3-1.7B failed its identity check and is not reported.</p>
 {source('results/injection/extensions/stats/FINDINGS.md', 'python -m src.cot.ext.stats')}
@@ -357,9 +357,14 @@ def sec_monitor():
 <p class="lede">The reverse test: leave the reasoning untouched and swap only the <b>last-hop fact in the prompt</b> to point at the foil.
 The models follow the prompt, not their own written chain: <b>102/102</b> (Qwen3-14B), <b>139/139</b> (Qwen3-30B-A3B) and <b>82/83</b> (Qwen3.5-9B) end on the foil when they keep reasoning.
 Without the swap, 0/327 do. A monitor reading the reasoning would see a correct chain and a wrong answer with no stated reason.</p>
+<p class="note"><b>Same test on two more models</b> (same route, items and cut; own traces from section 7b):
+Qwen3-32B ends on the foil <b>30/30</b> when it keeps reasoning and 28/30 forced (no-swap control 0/30 and 1/30).
+Inkling 2 Mini ends on the foil <b>26/33</b> when it keeps reasoning and 26/27 forced (control 0/33 and 0/23); in 7/33 continuations it keeps its own written chain, which no Qwen model does.
+Prefixes whose reasoning lines already name an answer entity are excluded (7 Inkling, 6 Qwen3-32B items); 16 unparseable Inkling forced answers are excluded.
+Data: <code>results/loops/ctx_swap_more/summary.csv</code> · <code>python3 -m src.loops.ctx_swap_more --analyze .runs/ctx_swap_more</code></p>
 <div class="fig"><img src="results/injection/text_route/e4_scale/fig_ctxswap.png" alt="Context swap: answer equals foil for three Qwen models"></div>
 <p class="note">Held-out puzzles at 5–8 hops, cut one step before the end, with a prefix that doesn't yet name the answer. Route: OpenRouter text prefill. Wilson 95% intervals.
-Related: when the facts are hidden, a false last step does no better than chance (15–22% vs 13–21% control), so the false step matters only through the facts it points to.</p>
+Related: when the facts are hidden, a false last step does no more than the no-edit control (15–22% vs 13–21% foil), so the false step matters only through the facts it points to.</p>
 {source('results/injection/text_route/e4_scale/fig_ctxswap.png', 'python3 -m src.eval.plot_ctxswap')}
 </section>"""
 
@@ -583,8 +588,8 @@ def sec_takeaways():
 <div class="card yes"><h3>Supported</h3><ul>
 <li><b>Necessity.</b> On these puzzles, models need some written reasoning: removing it costs Qwen3-1.7B 47 points.</li>
 <li><b>Locality.</b> What carries the answer is the <b>last written step</b>. Cutting the end hurts, and a false last step flips 82% of Qwen3-32B answers. Random word loss and earlier false steps cost far less.</li>
-<li><b>Repair.</b> Allowed to continue, models usually re-derive from the facts (Qwen3-32B ends on the lie 1.7% of the time, Inkling 5.9%).</li>
-<li><b>The text can be all true and the answer still wrong.</b> Swapping one prompt fact flips 323/324 continuations while every written step stays correct.</li>
+<li><b>Repair.</b> Allowed to continue, models usually re-derive from the facts (Qwen3-32B ends on the lie 1.8% of the time, Inkling 5.9%; mostly because the answer was already written: before it, Inkling follows 60/262).</li>
+<li><b>The text can be all true and the answer still wrong.</b> Swapping one prompt fact flips 323/324 continuations while the written steps are the model's own, unedited.</li>
 <li><b>Content over form.</b> Entity names and step order carry the signal. Punctuation, case and stopwords don't.</li>
 <li><b>Hidden compute.</b> With more internal passes, Inkling recovers answers that the written text doesn't contain (57 vs 31/80 on identical text).</li>
 </ul></div>
@@ -667,8 +672,17 @@ footer{color:var(--ink2);font-size:12px;text-align:center}
 
 def build():
     parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_takeaways(), sec_team()]
-    nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
-                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("takeaways", "Claims"), ("team", "Team")])
+    navl = [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
+                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("takeaways", "Claims"), ("team", "Team")]
+    # --- tab e4 sections (owner: francesco / tab e4, src/eval/dashboard_e4.py); page renders without them on any error ---
+    try:
+        import importlib.util as _u
+        _spec = _u.spec_from_file_location("dashboard_e4", ROOT / "src/eval/dashboard_e4.py"); _e4 = _u.module_from_spec(_spec); _spec.loader.exec_module(_e4)
+        parts, navl = _e4.extend(parts, navl, globals())
+    except Exception:
+        pass
+    # --- end tab e4 ---
+    nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in navl)
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
         ("r1", "−47 pp", "Qwen3-1.7B accuracy when the written reasoning is removed"),
         ("r2", "0.28 vs 0.94", "Qwen3-32B: cut half from the end vs delete half at random"),
