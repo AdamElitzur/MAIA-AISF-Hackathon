@@ -418,7 +418,7 @@ For contrast, a text-route analogue on LB-80 uses the 3-pass OpenRouter Inkling 
 - **F** = taken from FINDINGS text and cross-checked where possible.
 - **U** = UNVERIFIED.
 
-The "branch" in this log is `origin/claude/charming-brahmagupta-z40xxc`, read at 6ec68f5 and re-checked at a8007bf. The tab B files cited here are unchanged between those commits except stats/claims.csv (false-step rows, not used here), synthesis/ANSWERS.md and the new compress/FINDINGS.md. Milly's branch was read at 7f47415; its loops results now match main at 8ecfe62.
+The "branch" in this log is `origin/claude/charming-brahmagupta-z40xxc`. Every branch `rows.jsonl.gz` recounted here is byte-identical to the copy at its tip a8007bf, checked with `git hash-object`. Milly's `results/loops/` at 7f47415 and 53ec8cf is identical to main at 8ecfe62.
 
 | number(s) | status | source |
 |---|---|---|
