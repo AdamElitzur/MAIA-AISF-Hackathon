@@ -1,9 +1,9 @@
 ---
 title: Record owners, GPU status and the route decision
-status: open
+status: claimed
 lane: lead
-owner: -
-branch: -
+owner: alan-codex
+branch: main
 created: 2026-12-06 kickoff
 result: -
 ---

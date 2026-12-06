@@ -1,9 +1,9 @@
 ---
 title: Prepare the figure-first sandbagging pitch
-status: open
+status: claimed
 lane: presentation
-owner: -
-branch: -
+owner: alan-codex
+branch: main
 created: 2026-12-06 kickoff
 result: -
 ---
