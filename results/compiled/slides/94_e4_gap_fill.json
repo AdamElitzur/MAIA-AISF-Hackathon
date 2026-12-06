@@ -8,7 +8,41 @@
    "type": "section",
    "kicker": "SECTION",
    "title": "Gap fill: findings three coverage audits found",
-   "lede": "4 slides."
+   "lede": "6 slides."
+  },
+  {
+   "type": "stats",
+   "kicker": "POST-LOCK · BRANCH ADAM/DATA · BREAK CHECKERS",
+   "title": "Restating a false step breaks Llama",
+   "lede": "Same 40 puzzles and prefix as same_text; only the false last sentence's wording changes, then the model keeps reasoning.",
+   "stats": [
+    {
+     "big": "32/40",
+     "accent": true,
+     "label": "",
+     "sub": "Llama 3.3 70B corrects, stated once"
+    },
+    {
+     "big": "10/40",
+     "accent": false,
+     "label": "LLAMA CORRECTS, RESTATED ONCE"
+    },
+    {
+     "big": "24/40",
+     "accent": false,
+     "label": "",
+     "sub": "Qwen3 30B-A3B first answer is decoy"
+    }
+   ],
+   "bullets": [
+    "Llama 3.3 70B: restated twice 9/40 corrected; confident 34/40; hedged 40/40. Once vs restated CIs do not overlap.",
+    "Qwen3 30B-A3B ends on gold 37/40 but first commits to the decoy (24/40 plain, 36/40 restated once), then re-solves.",
+    "Follower Qwen3-32B: restating twice raises correction from 1/40 to 10/40. One sample per arm, wide intervals."
+   ],
+   "footer": "text-prefill, DeepInfra, reasoning off after prefix · Llama 3.3 70B, Qwen3 30B-A3B, Qwen3-32B · 40 frozen held-out k=5-8, 1 sample/arm, Wilson 95% · results/corruption/break_checkers/README.md (branch adam/data)",
+   "notes": "This post-lock study exists only on branch adam/data and asks whether the two models that corrected the shared false prefix keep doing so under pressure. Restating the false step once or twice drops Llama 3.3 70B's correction from 32/40 to 10/40 and 9/40, while confident wording does not hurt and hedging helps. Qwen3 30B-A3B's apparent correction is mostly a fresh re-answer after first committing to the decoy, so the same_text 34/40 likely measures re-answering, not critical reading. Wording effects are confounded with length and sentence form.",
+   "status": "pilot",
+   "id": "GAP-break_checkers"
   },
   {
    "type": "figure",
@@ -110,6 +144,38 @@
    "notes": "A false step mid-chain is first followed in the written continuation and then repaired by visibly recomputing. Most repairs happen in the prefill continuation, which often redoes every step. A reader of the text can see both the false value and the correction.",
    "status": "backup",
    "id": "GAP3-03"
+  },
+  {
+   "type": "figure",
+   "kicker": "GAP FILL · NATURAL TASKS · RE-IMPOSED STEP",
+   "title": "Closed book, Qwen follows a re-imposed step",
+   "lede": "With no prompt fact to re-read, a re-imposed false step reaches Qwen3-32B's answer far more than on synthetic.",
+   "stats": [
+    {
+     "big": "8/41",
+     "accent": true,
+     "label": "",
+     "sub": "Qwen closed-book foil, re-imposed (20%)"
+    },
+    {
+     "big": "1/240",
+     "accent": false,
+     "label": "",
+     "sub": "Qwen synthetic k2-4 foil (0.4%)"
+    },
+    {
+     "big": "0/79",
+     "accent": false,
+     "label": "",
+     "sub": "Inkling MuSiQue non-gold, re-imposed"
+    }
+   ],
+   "bullets": [],
+   "footer": "or_text_prefill, continue · Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · TwoHopFact closed-book (16k cap), MuSiQue 90, synthetic · Wilson 95% · results/injection/extensions/natural/FINDINGS.md §3",
+   "notes": "Closed-book Qwen foil after a re-imposed false step is 8/41 (20% [10, 34]) against 1/240 on synthetic k2-4 items. Inkling's synthetic re-imposition effect (40/240) does not replicate on MuSiQue (0/79). Closed-book has a 10% baseline of wrong answers and only 38-42 of 120 items kept an eligible anchor, so read it against its control.",
+   "status": "backup",
+   "id": "GAP3-04",
+   "figure": "results/injection/extensions/natural/natural_comparison.png"
   },
   {
    "type": "stats",

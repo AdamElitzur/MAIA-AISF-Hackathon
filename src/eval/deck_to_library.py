@@ -16,11 +16,11 @@ TABB = "origin/claude/charming-brahmagupta-z40xxc"
 MINE = {"75_e4_text_route.json", "76_human_lanes.json", "94_e4_gap_fill.json", "95_more_results.json"}
 STATUS = {"final": "backup", "partial": "backup", "pilot": "pilot", "null": "null", "stale": "failed", "excluded": "failed",
           "failed": "failed", "board-only": "appendix", "post-lock": "post-lock", "not run": "appendix", "headline": "headline"}
-# out file, order, section title, source spec files, dedupe?
+# out file, order, section title, source spec files, dedupe? (gap fill: no; the audits already checked the library)
 # The deck's "most surprising" opener is tab A's 05_most_surprising.json; e4's ranking (00_surprising.json) is sent there, not added.
 PLAN = [("75_e4_text_route.json", 75, "Text-route experiments (tab e4): every row", ["40_e4_textroute.json"], True),
         ("76_human_lanes.json", 76, "Human lanes: Adam, Alan, Arjun, Milly", ["50_human_lanes.json"], True),
-        ("94_e4_gap_fill.json", 94, "Gap fill: findings three coverage audits found missing", ["60_gapfill_catalog.json", "61_gapfill_findings.json", "62_gapfill_narrative.json"], True),
+        ("94_e4_gap_fill.json", 94, "Gap fill: findings three coverage audits found missing", ["60_gapfill_catalog.json", "61_gapfill_findings.json", "62_gapfill_narrative.json"], False),
         ("95_more_results.json", 95, "More results and methods not shown above", ["01_key_findings.json", "05_methods_limits.json", "20_tabA.json", "30_tabB_part1.json", "31_tabB_part2.json"], True)]
 
 
