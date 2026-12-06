@@ -8,8 +8,8 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 punctuation",
-  "title": "Punctuation edits never change the forced answer",
+  "kicker": "EXTENSIONS · punctuation",
+  "title": "Punctuation edits never move the answer",
   "body": "On lookup puzzles, removing, replacing or shuffling punctuation changed 0/20 forced answers per arm in both models.",
   "image": "results/injection/extensions/punct/fig_punct.png",
   "stats": [
@@ -33,12 +33,12 @@
    }
   ],
   "footer": "Text route, T=0, Inkling and Qwen3-32B, n=20 per arm (part A), one hop left, 400 calls. Source: results/injection/extensions/punct. Caveat: a 0/20 rate cannot exclude a small effect; part B is at chance.",
-  "notes": "We cut each model's own correct lookup trace one hop before the answer and edited only the punctuation. Removing all punctuation, turning it into periods, or shuffling it left every forced answer unchanged, 0/20 per arm in both models. The random-letter control changed 2/20 for Inkling and 1/20 for Qwen3-32B. Part B, an arithmetic chain with one step left, is uninformative because the unedited answer is already at chance (4/15). Reproduce: python -m src.cot.ext.punct run && python -m src.cot.ext.punct analyze."
+  "notes": "We cut each model's own correct lookup trace one hop before the answer and edited only the punctuation. Removing all punctuation, turning it into periods, or shuffling it left every forced answer unchanged, 0/20 per arm in both models. The random-letter control changed 2/20 for Inkling and 1/20 for Qwen3-32B. Part B, an arithmetic chain with one step left, is uninformative because the unedited answer is already at chance (4/15). Reproduce: python -m src.cot.ext.punct run && python -m src.cot.ext.punct analyze. Original title: Punctuation edits never change the forced answer."
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 punctuation",
-  "title": "Punctuation arms, counts correct and changed",
+  "kicker": "EXTENSIONS · punctuation",
+  "title": "Punctuation arms: correct and changed",
   "body": "Part A lookup, n=20 per model; part B arithmetic, n=15 per model.",
   "header": [
    "Arm",
@@ -93,13 +93,13 @@
    ]
   ],
   "footer": "Text route, T=0, n=20 (A) and 15 (B) per model, source results/injection/extensions/punct. Caveat: part B moves are between wrong options, no repeat-call baseline, so not evidence.",
-  "notes": "Counts are correct forced answers out of n, with how many answers changed against the unedited cut. Continuations after the punctuation-free cut named the right final entity in 10/10 cases. Part B has one step left and the unedited answer is already at chance, so its movements are not interpretable."
+  "notes": "Counts are correct forced answers out of n, with how many answers changed against the unedited cut. Continuations after the punctuation-free cut named the right final entity in 10/10 cases. Part B has one step left and the unedited answer is already at chance, so its movements are not interpretable. Original title: Punctuation arms, counts correct and changed."
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 re-anchoring",
-  "title": "Own bookkeeping sentences are not what the answer reads",
-  "body": "Deleting them never hurt; deleting written lookups cost Inkling 20 pp at 3 hops left.",
+  "kicker": "EXTENSIONS · re-anchoring",
+  "title": "The answer ignores bookkeeping sentences",
+  "body": "Deleting the model's own bookkeeping sentences never hurt; deleting written lookups cost Inkling 20 pp at 3 hops left.",
   "image": "results/injection/extensions/reanchor/fig_reanchor.png",
   "stats": [
    {
@@ -122,12 +122,12 @@
    }
   ],
   "footer": "Text route, T=0, Inkling and Qwen3-32B, k=5-8, 1,400 calls. Source: results/injection/extensions/reanchor. Caveat: rule classifier matches a hand check on 15/20 labels; one cohort.",
-  "notes": "We cut each model's own correct trace, deleted bookkeeping sentences or a word-matched amount of earlier lookups, then forced the answer. Deleting bookkeeping never lowered accuracy. With 3 hops left Inkling dropped from 61/95 to 36/82 when only the last lookup was kept. Qwen3-32B bookkeeping usually restates the original question (105/113 units), Inkling's almost never (0/95), but this is inference, not a separate test. A redteam recount puts the Inkling 3-left original at 62/96 to 64/96, one row different. Reproduce: python -m src.cot.ext.reanchor classify && python -m src.cot.ext.reanchor run --budget 1400 && python -m src.cot.ext.reanchor analyze."
+  "notes": "We cut each model's own correct trace, deleted bookkeeping sentences or a word-matched amount of earlier lookups, then forced the answer. Deleting bookkeeping never lowered accuracy. With 3 hops left Inkling dropped from 61/95 to 36/82 when only the last lookup was kept. Qwen3-32B bookkeeping usually restates the original question (105/113 units), Inkling's almost never (0/95), but this is inference, not a separate test. A redteam recount puts the Inkling 3-left original at 62/96 to 64/96, one row different. Reproduce: python -m src.cot.ext.reanchor classify && python -m src.cot.ext.reanchor run --budget 1400 && python -m src.cot.ext.reanchor analyze. Original title: Own bookkeeping sentences are not what the answer reads. Original lede: Deleting them never hurt; deleting written lookups cost Inkling 20 pp at 3 hops left."
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 re-anchoring",
-  "title": "Re-anchoring arms, counts correct by hops left",
+  "kicker": "EXTENSIONS · re-anchoring",
+  "title": "Re-anchoring arms: correct by hops left",
   "body": "Difference from the original cut in pp with paired bootstrap interval.",
   "header": [
    "Arm",
@@ -177,12 +177,12 @@
    ]
   ],
   "footer": "Text route, T=0, k=5-8, 30 items per k, source results/injection/extensions/reanchor. Caveat: Qwen's word-matched control removes about 1/3 as many words (36 vs 101); 2/1,400 unparsed counted wrong.",
-  "notes": "Units are derived cuts containing at least one bookkeeping sentence. Qwen's two last arms are the same arm called once. Bookkeeping makes up 20-28% of Inkling's own sentences and 29-56% of Qwen3-32B's. The first sentence after a 3-left cut at k=5 is bookkeeping in 0/50 Inkling cases and 18/52 Qwen cases."
+  "notes": "Units are derived cuts containing at least one bookkeeping sentence. Qwen's two last arms are the same arm called once. Bookkeeping makes up 20-28% of Inkling's own sentences and 29-56% of Qwen3-32B's. The first sentence after a 3-left cut at k=5 is bookkeeping in 0/50 Inkling cases and 18/52 Qwen cases. Original title: Re-anchoring arms, counts correct by hops left."
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 state tracking",
-  "title": "A half-written chain scores below a fresh question",
+  "kicker": "EXTENSIONS · state tracking",
+  "title": "A half-written chain scores below fresh",
   "body": "On ball swaps a forced answer reads the last written state; a false state is caught by Inkling but followed by Qwen3-32B.",
   "image": "results/injection/extensions/statetrack/fig_statetrack.png",
   "stats": [
@@ -206,12 +206,12 @@
    }
   ],
   "footer": "Text route, T=0, Inkling and Qwen3-32B, 140 items (k=2-8), n=57 per cell in (c), 1,558 calls. Source: results/injection/extensions/statetrack. Caveat: edits are constructed traces, not model traces.",
-  "notes": "A second computed-state task: who holds the red ball after k swaps. Full reasoning gets 98/100 (Inkling) and 100/100 (Qwen3-32B) at k=4-8, immediate answers are at chance from 2 swaps. Cutting a true trace with swaps left scores below a fresh question from the written state, by +25 to +37 pp at 1 and 2 swaps left. For a false state, Inkling flagged the unchanged line before answering in 82/100 and ended gold; Qwen3-32B wrote the foil in 94/100 then re-derived, which we infer is a text-route artifact. Reproduce: python -m src.cot.ext.statetrack items && python -m src.cot.ext.statetrack run --threads 8 && python -m src.cot.ext.statetrack analyze."
+  "notes": "A second computed-state task: who holds the red ball after k swaps. Full reasoning gets 98/100 (Inkling) and 100/100 (Qwen3-32B) at k=4-8, immediate answers are at chance from 2 swaps. Cutting a true trace with swaps left scores below a fresh question from the written state, by +25 to +37 pp at 1 and 2 swaps left. For a false state, Inkling flagged the unchanged line before answering in 82/100 and ended gold; Qwen3-32B wrote the foil in 94/100 then re-derived, which we infer is a text-route artifact. Reproduce: python -m src.cot.ext.statetrack items && python -m src.cot.ext.statetrack run --threads 8 && python -m src.cot.ext.statetrack analyze. Original title: A half-written chain scores below a fresh question."
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 state tracking",
-  "title": "Ball-swap counts: cut, fresh and false state",
+  "kicker": "EXTENSIONS · state tracking",
+  "title": "Ball swaps: cut, fresh and false state",
   "body": "Cut and fresh accuracy by swaps left, n=57 per cell, plus the false-state test at n=100.",
   "header": [
    "Test",
@@ -266,13 +266,13 @@
    ]
   ],
   "footer": "Text route, T=0, k in {4,6,8} for cut arms, source results/injection/extensions/statetrack. Caveat: no true-state continuation control in the false-state test; recompute cue is a regex spot-checked on 6 rows.",
-  "notes": "Pairs are cut / fresh. The gap is +11 pp (Inkling, [-2,+23]) and +14 pp (Qwen3-32B, [0,+28]) at 3 left. Where the last written red holder is not gold, the forced answer equals it in 30/31, 44/49, 44/50 (Inkling) and 18/31, 34/49, 30/50 (Qwen3-32B) for 1, 2, 3 swaps left, which explains cut accuracy below chance. Qwen3-32B reads the final state correctly only 43/57 even with it written."
+  "notes": "Pairs are cut / fresh. The gap is +11 pp (Inkling, [-2,+23]) and +14 pp (Qwen3-32B, [0,+28]) at 3 left. Where the last written red holder is not gold, the forced answer equals it in 30/31, 44/49, 44/50 (Inkling) and 18/31, 34/49, 30/50 (Qwen3-32B) for 1, 2, 3 swaps left, which explains cut accuracy below chance. Qwen3-32B reads the final state correctly only 43/57 even with it written. Original title: Ball-swap counts: cut, fresh and false state."
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 transplant",
-  "title": "The written chain works across readers and paraphrase",
-  "body": "Even the last derived entity name alone lifts forced-answer accuracy from 30-36% to 89-92%.",
+  "kicker": "EXTENSIONS · transplant",
+  "title": "The written chain works across readers",
+  "body": "Even the last derived entity name alone lifts forced-answer accuracy from 30-36% to 89-92%. Holds under paraphrase too.",
   "image": "results/injection/extensions/transplant/fig_transplant.png",
   "stats": [
    {
@@ -295,13 +295,13 @@
    }
   ],
   "footer": "Text route, T=0, Inkling and Qwen3-32B readers, 120 items k=5-8, 2,886 calls. Source: results/injection/extensions/transplant. Caveat: synthetic invented names; portability shown for this task only.",
-  "notes": "Each model's correct trace was cut and placed in the reader's reply, then the answer was forced. Swapping reader model, paraphrasing by gpt-4o-mini, or compressing to a chain list, one sentence or one word all kept accuracy high. No evidence either model's reasoning text carries information in its token choice. Sentence-order scrambling costs 6 pp (Inkling) and 11 pp (Qwen3-32B). Reproduce: python -m src.cot.ext.transplant run && python -m src.cot.ext.transplant analyze."
+  "notes": "Each model's correct trace was cut and placed in the reader's reply, then the answer was forced. Swapping reader model, paraphrasing by gpt-4o-mini, or compressing to a chain list, one sentence or one word all kept accuracy high. No evidence either model's reasoning text carries information in its token choice. Sentence-order scrambling costs 6 pp (Inkling) and 11 pp (Qwen3-32B). Reproduce: python -m src.cot.ext.transplant run && python -m src.cot.ext.transplant analyze. Original title: The written chain works across readers and paraphrase."
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 transplant",
-  "title": "Transplant counts: reader by writer and compression",
-  "body": "Rows give the Inkling reader and the Qwen3-32B reader; 1 hop left unless stated.",
+  "kicker": "EXTENSIONS · transplant",
+  "title": "Transplant counts: reader by writer",
+  "body": "Rows give the Inkling reader and the Qwen3-32B reader; 1 hop left unless stated. Also by compression.",
   "header": [
    "Arm",
    "Inkling reader",
@@ -355,13 +355,13 @@
    ]
   ],
   "footer": "Text route, T=0, source results/injection/extensions/transplant. Caveat: the 1-left writer gap is a cut artifact (Inkling's own derived-only prefix 78/84); 30/119 Inkling paraphrases dropped.",
-  "notes": "Inkling reading Qwen3-32B text beats Qwen3-32B reading Inkling text at 3 left by +23 pp [12,35], n=98. At 1 left, other-minus-own is +12.5 pp for Inkling and -20.5 pp for Qwen3-32B, but 28/112 Inkling prefixes are copied fact lists that do not name every earlier entity; on derived-only prefixes own is 78/84 and 83/84. Per-k cells are underpowered, only pooled numbers are interpretable."
+  "notes": "Inkling reading Qwen3-32B text beats Qwen3-32B reading Inkling text at 3 left by +23 pp [12,35], n=98. At 1 left, other-minus-own is +12.5 pp for Inkling and -20.5 pp for Qwen3-32B, but 28/112 Inkling prefixes are copied fact lists that do not name every earlier entity; on derived-only prefixes own is 78/84 and 83/84. Per-k cells are underpowered, only pooled numbers are interpretable. Original title: Transplant counts: reader by writer and compression."
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 two hops",
-  "title": "Punctuation and Spanish barely move 2-hop answers",
-  "body": "Changes are at most about 10 points with intervals including 0; reversing entity names drops accuracy to the floor.",
+  "kicker": "EXTENSIONS · two hops",
+  "title": "Punctuation, Spanish barely move answers",
+  "body": "2-hop answers. Changes are at most about 10 points with intervals including 0; reversing entity names drops accuracy to the floor.",
   "image": "results/injection/extensions/twohop/fig_twohop.png",
   "stats": [
    {
@@ -384,13 +384,13 @@
    }
   ],
   "footer": "Text route, T=0, Inkling and Qwen3-32B, 30 items per model, k=6-8, 1,320 jobs. Source: results/injection/extensions/twohop. Caveat: n=30 gives about +/-15 pp; 3 left is near the empty floor.",
-  "notes": "The forced 2-left column is the informative test. Empty prefix scores 9/30 for both models. Qwen3-32B continue mode is not interpretable: 23 to 25 of 30 outputs are unparsed in unedited cells because 300 tokens is too short, so the +60 pp there is a format artifact. Qwen3-32B translated all prefixes, including for Inkling. Reproduce: python -m src.cot.ext.twohop run && python -m src.cot.ext.twohop analyze."
+  "notes": "The forced 2-left column is the informative test. Empty prefix scores 9/30 for both models. Qwen3-32B continue mode is not interpretable: 23 to 25 of 30 outputs are unparsed in unedited cells because 300 tokens is too short, so the +60 pp there is a format artifact. Qwen3-32B translated all prefixes, including for Inkling. Reproduce: python -m src.cot.ext.twohop run && python -m src.cot.ext.twohop analyze. Original title: Punctuation and Spanish barely move 2-hop answers."
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 two hops",
-  "title": "Two-hop forced answers by edit, counts of 30",
-  "body": "Forced answer, 2 and 3 hops left; change from unedited in pp with interval.",
+  "kicker": "EXTENSIONS · two hops",
+  "title": "Two-hop forced answers by edit",
+  "body": "Forced answer, 2 and 3 hops left; change from unedited in pp with interval. Counts of 30.",
   "header": [
    "Arm",
    "Inkling",
@@ -444,13 +444,13 @@
    ]
   ],
   "footer": "Text route, T=0, n=30 per cell, source results/injection/extensions/twohop. Caveat: cuts sometimes fall in a copied fact list; 3-left is a weak test; 1 Qwen unparsed in full Spanish.",
-  "notes": "Continue mode for Inkling at 2 left: unedited 28/30, no punctuation 29/30, Spanish function words 29/30, full Spanish 27/30, names reversed 6/30 with 20 unparsed. Qwen3-32B continue results should not be read because of unparsed outputs."
+  "notes": "Continue mode for Inkling at 2 left: unedited 28/30, no punctuation 29/30, Spanish function words 29/30, full Spanish 27/30, names reversed 6/30 with 20 unparsed. Qwen3-32B continue results should not be read because of unparsed outputs. Original title: Two-hop forced answers by edit, counts of 30."
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 which name",
-  "title": "No single name carries the answer, the chain does",
-  "body": "Reversing all written chain entities costs 12 to 14 of 32 items; reversing prompt names too restores 30/32.",
+  "kicker": "EXTENSIONS · which name",
+  "title": "No single name carries the answer",
+  "body": "The chain does. Reversing all written chain entities costs 12 to 14 of 32 items; reversing prompt names too restores 30/32.",
   "image": "results/injection/extensions/whichname/fig_whichname.png",
   "stats": [
    {
@@ -473,11 +473,11 @@
    }
   ],
   "footer": "Text route, T=0, Inkling and Qwen3-32B, 32 held-out items (8 each at k=5-8), 1 hop left. Source: results/injection/extensions/whichname. Caveat: n=32, effects under about 10 pp cannot be resolved.",
-  "notes": "Correction after independent recount: 'near the floor' holds for Inkling (19/32 vs 15/32 empty) but Qwen3-32B is about halfway (17/32 vs 7/32 empty). Only Qwen3-32B's last-name-in-prompt arm excludes zero among single-name edits. Reversed names are pronounceable gibberish, not a different real entity. The damage comes from a mismatch between names in the reasoning and the context. Reproduce: python -m src.cot.ext.whichname run && python -m src.cot.ext.whichname analyze."
+  "notes": "Correction after independent recount: 'near the floor' holds for Inkling (19/32 vs 15/32 empty) but Qwen3-32B is about halfway (17/32 vs 7/32 empty). Only Qwen3-32B's last-name-in-prompt arm excludes zero among single-name edits. Reversed names are pronounceable gibberish, not a different real entity. The damage comes from a mismatch between names in the reasoning and the context. Reproduce: python -m src.cot.ext.whichname run && python -m src.cot.ext.whichname analyze. Original title: No single name carries the answer, the chain does."
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 which name",
+  "kicker": "EXTENSIONS · which name",
   "title": "Which-name arms, counts correct of 32",
   "body": "Difference from the unedited own trace in brackets where given.",
   "header": [
@@ -537,8 +537,8 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 loop surface (Milly's data)",
-  "title": "Truncation hurts more than random deletion",
+  "kicker": "EXTENSIONS · loop surface (Milly's data)",
+  "title": "Truncation hurts more than deletion",
   "body": "At 3 reader passes, a 25% cut leaves 38/80 by truncation and 52/80 by random deletion; 100% cut falls to chance.",
   "image": "results/injection/extensions/loopsurface/fig_surface.png",
   "stats": [
@@ -562,13 +562,13 @@
    }
   ],
   "footer": "Native exact tokens, T=0, Inkling varloop only, 80 items at 5-8 hops, 60 cells n=80. Data: Milly (results/loops). Source: results/injection/extensions/loopsurface. Caveat: only writer 3 swept; 1 vs 3 reader passes is confounded.",
-  "notes": "This slide uses Milly's loops data, recounted with no new model calls. The same 3-pass-written trace is cut before its first answer claim, then tail-truncated or randomly deleted at ten levels (0 to 100%), read at 1, 3 or 5 passes. Going from 3 to 5 passes changes nothing detectable. Missing cells: writer passes 1 and 5 over the cut grid, reader 5 with writer 1, hops 1-4. Qwen3-32B was not run. Reproduce: python3 results/injection/extensions/loopsurface/build_surface.py."
+  "notes": "This slide uses Milly's loops data, recounted with no new model calls. The same 3-pass-written trace is cut before its first answer claim, then tail-truncated or randomly deleted at ten levels (0 to 100%), read at 1, 3 or 5 passes. Going from 3 to 5 passes changes nothing detectable. Missing cells: writer passes 1 and 5 over the cut grid, reader 5 with writer 1, hops 1-4. Qwen3-32B was not run. Reproduce: python3 results/injection/extensions/loopsurface/build_surface.py. Original title: Truncation hurts more than random deletion."
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 loop surface (Milly's data)",
-  "title": "Loop surface: random deletion counts of 80",
-  "body": "Inkling varloop, writer 3 passes; reader 1 / 3 / 5 passes.",
+  "kicker": "EXTENSIONS · loop surface (Milly's data)",
+  "title": "Loop surface: random deletion counts",
+  "body": "Inkling varloop, writer 3 passes; reader 1 / 3 / 5 passes. Counts of 80.",
   "header": [
    "Words cut",
    "Reader 1",
@@ -626,6 +626,6 @@
    ]
   ],
   "footer": "Native exact tokens, T=0, Inkling varloop only, n=80 per cell, data Milly, source results/injection/extensions/loopsurface. Caveat: 1 and 5 passes are off the post-training distribution; one mask seed.",
-  "notes": "Tail truncation at 0% cut gives 31/57/57 and at 50% gives 22/30/30 for 1/3/5 passes. Paired 3 vs 1 passes at 0% cut is +0.325 [+0.20,+0.45]; 5 vs 3 is within about 0.1 everywhere. Credit to Milly for the loop runs."
+  "notes": "Tail truncation at 0% cut gives 31/57/57 and at 50% gives 22/30/30 for 1/3/5 passes. Paired 3 vs 1 passes at 0% cut is +0.325 [+0.20,+0.45]; 5 vs 3 is within about 0.1 everywhere. Credit to Milly for the loop runs. Original title: Loop surface: random deletion counts of 80."
  }
 ]

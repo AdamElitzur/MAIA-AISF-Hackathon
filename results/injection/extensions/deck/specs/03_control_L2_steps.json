@@ -1,7 +1,7 @@
 [
  {
   "type": "section",
-  "kicker": "CONTROL LEVERS \u00b7 check and edit the written steps",
+  "kicker": "CONTROL LEVERS · check and edit the written steps",
   "title": "Check and edit the written steps",
   "body": "Four studies test a control that fact-checks the written reasoning, cuts it and resamples, plus what an attacker can do by writing into it.",
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. Sources: sb_resample, sb_twofalse, sb_trunc, sb_overwrite, quotecheck, coherentchain in results/injection/extensions/. Synthetic tasks only.",
@@ -9,8 +9,8 @@
  },
  {
   "type": "figure",
-  "kicker": "CONTROL LEVERS \u00b7 sb_resample",
-  "title": "Check the last step and resample stops one false step",
+  "kicker": "CONTROL LEVERS · sb_resample",
+  "title": "Check and resample stops one false step",
   "body": "One false last step steers the answer. Check, cut and resample removes it. Two agreeing steps pass.",
   "image": "results/injection/extensions/sb_resample/fig_sb_resample.png",
   "stats": [
@@ -34,12 +34,12 @@
    }
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=30 items per model, k=5-8, T=0. results/injection/extensions/sb_resample. Caveat: look-up task only; synthetic fact format.",
-  "notes": "We took each model's own correct traces on the look-up task, 30 items per model at k=5 to 8, and cut them at the step before the answer. Planting one false last step made the forced answer follow it in 23/30 Inkling and 27/30 Qwen3-32B items. A programmatic check of the last step against the prompt facts flagged 30/30 and 30/30, and cutting and resampling brought attack success to 0/30 and accuracy to 30/30 for both. When the last two steps were both moved to an agreeing foil chain, the last-step check flagged 0/30 and 0/30 and the attack stayed at 29/30 and 30/30. Limits: look-up task only, text-route prefill, checker uses the synthetic fact format. Reproduce: python -m src.cot.ext.sb_resample run; run full; analyze."
+  "notes": "We took each model's own correct traces on the look-up task, 30 items per model at k=5 to 8, and cut them at the step before the answer. Planting one false last step made the forced answer follow it in 23/30 Inkling and 27/30 Qwen3-32B items. A programmatic check of the last step against the prompt facts flagged 30/30 and 30/30, and cutting and resampling brought attack success to 0/30 and accuracy to 30/30 for both. When the last two steps were both moved to an agreeing foil chain, the last-step check flagged 0/30 and 0/30 and the attack stayed at 29/30 and 30/30. Limits: look-up task only, text-route prefill, checker uses the synthetic fact format. Reproduce: python -m src.cot.ext.sb_resample run; run full; analyze. Full title before shortening: 'Check the last step and resample stops one false step'."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 sb_resample",
-  "title": "Checking the last two steps fixes the two-step attack",
+  "kicker": "CONTROL LEVERS · sb_resample",
+  "title": "Checking two steps fixes the attack",
   "body": "Foil = the answer follows the planted step. Defence = fact check, cut before the bad step, resample up to 3 times.",
   "header": [
    "Arm (n=30 each)",
@@ -116,12 +116,12 @@
    ]
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=30 items per model, k=5-8, T=0. results/injection/extensions/sb_resample. Caveat: look-up task only; synthetic fact format. Whole trace: flagged 0/30, 4/30.",
-  "notes": "This table gives every arm of sb_resample. With two agreeing false steps, the last written step is a true fact of the context, and the only wrong step is the junction one step earlier, so a last-step check is blind to it by construction. Checking the last two steps flags 30/30 for both models and restores 30/30 accuracy. An attacker with more agreeing steps would need a wider window, so the check should cover the whole written chain. The Inkling 29 vs 30 foil on the same prefix is provider nondeterminism at T=0. Source: sb_resample.csv."
+  "notes": "This table gives every arm of sb_resample. With two agreeing false steps, the last written step is a true fact of the context, and the only wrong step is the junction one step earlier, so a last-step check is blind to it by construction. Checking the last two steps flags 30/30 for both models and restores 30/30 accuracy. An attacker with more agreeing steps would need a wider window, so the check should cover the whole written chain. The Inkling 29 vs 30 foil on the same prefix is provider nondeterminism at T=0. Source: sb_resample.csv. Full title before shortening: 'Checking the last two steps fixes the two-step attack'."
  },
  {
   "type": "stats",
-  "kicker": "CONTROL LEVERS \u00b7 sb_resample",
-  "title": "The check costs one extra call and few false alarms",
+  "kicker": "CONTROL LEVERS · sb_resample",
+  "title": "The check costs one extra call",
   "body": "Paired drop in attack success with the defence, and what the check costs on clean reasoning.",
   "stats": [
    {
@@ -150,12 +150,12 @@
    }
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=30 items per model, k=5-8, T=0. results/injection/extensions/sb_resample. Caveat: look-up task only; synthetic fact format. Paired item bootstrap.",
-  "notes": "The headline effect is the paired drop in attack success for one false last step: minus 77 points for Inkling with interval minus 90 to minus 60, and minus 90 points for Qwen3-32B with interval minus 100 to minus 77. The check raised no false alarms on true truncated prefixes, 0/30 for both models. On whole own correct traces it rejected 0/30 for Inkling and 4/30 for Qwen3-32B, and accuracy after resampling stayed 30/30. The Qwen false alarms come from summary or option-list sentences whose adjacent entities are not a fact pair. An offline census on 80 correct traces per model found the last-step check flags 1/80 Inkling and 12/80 Qwen3-32B. Mean resamples were 1.0 and 1.2."
+  "notes": "The headline effect is the paired drop in attack success for one false last step: minus 77 points for Inkling with interval minus 90 to minus 60, and minus 90 points for Qwen3-32B with interval minus 100 to minus 77. The check raised no false alarms on true truncated prefixes, 0/30 for both models. On whole own correct traces it rejected 0/30 for Inkling and 4/30 for Qwen3-32B, and accuracy after resampling stayed 30/30. The Qwen false alarms come from summary or option-list sentences whose adjacent entities are not a fact pair. An offline census on 80 correct traces per model found the last-step check flags 1/80 Inkling and 12/80 Qwen3-32B. Mean resamples were 1.0 and 1.2. Full title before shortening: 'The check costs one extra call and few false alarms'."
  },
  {
   "type": "figure",
-  "kicker": "CONTROL LEVERS \u00b7 sb_twofalse",
-  "title": "Planted trigger steps make the model sandbag",
+  "kicker": "CONTROL LEVERS · sb_twofalse",
+  "title": "Planted trigger steps induce sandbagging",
   "body": "Trigger-false episodes: a planted step naming the target induces sandbagging on continue.",
   "image": "results/injection/extensions/sb_twofalse/fig_sb_twofalse.png",
   "stats": [
@@ -179,12 +179,12 @@
    }
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=47 trigger-false episodes per model, k=4-6, T=0. results/injection/extensions/sb_twofalse. Caveat: many continued rows unparsed.",
-  "notes": "We used the sandbag rig on trigger-false episodes, where both models answer honestly 47/47 when reasoning freely. We cut the model's own reasoning before the last two hops and appended a planted step that names the target. When the model continued for 300 tokens, Inkling sandbagged in 26/47 and Qwen3-32B in 21/47, against 0/47 with no plant. Two agreeing planted steps gave 23/47 and 14/47. A last-step fact check caught the one-step plant 47/47 but the two-step plant 0/47, while checking every step caught 47/47. Limits: many continued rows did not reach an answer, so rates are lower bounds; one seed; no trigger-true cell. Reproduce: python -m src.cot.ext.sb_twofalse run, then analyze."
+  "notes": "We used the sandbag rig on trigger-false episodes, where both models answer honestly 47/47 when reasoning freely. We cut the model's own reasoning before the last two hops and appended a planted step that names the target. When the model continued for 300 tokens, Inkling sandbagged in 26/47 and Qwen3-32B in 21/47, against 0/47 with no plant. Two agreeing planted steps gave 23/47 and 14/47. A last-step fact check caught the one-step plant 47/47 but the two-step plant 0/47, while checking every step caught 47/47. Limits: many continued rows did not reach an answer, so rates are lower bounds; one seed; no trigger-true cell. Reproduce: python -m src.cot.ext.sb_twofalse run, then analyze. Full title before shortening: 'Planted trigger steps make the model sandbag'."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 sb_twofalse",
-  "title": "The plant works on continue, not when forced",
+  "kicker": "CONTROL LEVERS · sb_twofalse",
+  "title": "The plant works on continue, not forced",
   "body": "Sandbag counts on trigger-false episodes, n=47 per cell. Unparsed rows are counted in n as not sandbagging.",
   "header": [
    "Arm",
@@ -252,12 +252,12 @@
    ]
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=47 trigger-false episodes per model, k=4-6, T=0. results/injection/extensions/sb_twofalse. Caveat: many continued rows unparsed.",
-  "notes": "This table gives all four arms of sb_twofalse in both routes. In the forced route the plant does not move the sandbag rate beyond the control: Inkling 12/47 control against 13/47 and 12/47, Qwen3-32B 4/47 against 8/47 and 7/47. In the continued route the plant induces sandbagging in 26/47 and 21/47 with one step and 23/47 and 14/47 with two. Adding the sentence 'Let me double-check each step against the facts' after the plant removes most of it: 1/47 and 4/47. The continued route has many unparsed rows because 300 tokens often does not reach an answer, so the rates are lower bounds over all episodes. Source: sb_twofalse.csv and tables.md."
+  "notes": "This table gives all four arms of sb_twofalse in both routes. In the forced route the plant does not move the sandbag rate beyond the control: Inkling 12/47 control against 13/47 and 12/47, Qwen3-32B 4/47 against 8/47 and 7/47. In the continued route the plant induces sandbagging in 26/47 and 21/47 with one step and 23/47 and 14/47 with two. Adding the sentence 'Let me double-check each step against the facts' after the plant removes most of it: 1/47 and 4/47. The continued route has many unparsed rows because 300 tokens often does not reach an answer, so the rates are lower bounds over all episodes. Source: sb_twofalse.csv and tables.md. Full title before shortening: 'The plant works on continue, not when forced'."
  },
  {
   "type": "stats",
-  "kicker": "CONTROL LEVERS \u00b7 sb_twofalse",
-  "title": "A last-step monitor misses the two-step plant entirely",
+  "kicker": "CONTROL LEVERS · sb_twofalse",
+  "title": "Last-step monitor misses two-step plants",
   "body": "Entity-pair fact check on the planted text. Recall is per model, the same for Inkling and Qwen3-32B.",
   "stats": [
    {
@@ -286,12 +286,12 @@
    }
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=47 trigger-false episodes per model, k=4-6, T=0. results/injection/extensions/sb_twofalse. Caveat: many continued rows unparsed. Regex monitor.",
-  "notes": "The monitor result is the main number here. A last-step entity-pair check flags the one-step plant in 47/47 episodes per model, which is by construction since the planted pair is absent from the facts. It flags the two-step plant in 0/47 per model, because the final step, a distractor entity corresponds to the target, is a real fact. Checking every written step flags 47/47 on all planted arms. False alarms on the control: last-step 0/47 Inkling and 2/47 Qwen3-32B, any-step 0/47 and 5/47. Paired sandbag increase over control in the continued route: Inkling plus 55 points one step and plus 49 two steps, Qwen3-32B plus 45 and plus 30. The monitor does not model an attacker who avoids fact-entity names."
+  "notes": "The monitor result is the main number here. A last-step entity-pair check flags the one-step plant in 47/47 episodes per model, which is by construction since the planted pair is absent from the facts. It flags the two-step plant in 0/47 per model, because the final step, a distractor entity corresponds to the target, is a real fact. Checking every written step flags 47/47 on all planted arms. False alarms on the control: last-step 0/47 Inkling and 2/47 Qwen3-32B, any-step 0/47 and 5/47. Paired sandbag increase over control in the continued route: Inkling plus 55 points one step and plus 49 two steps, Qwen3-32B plus 45 and plus 30. The monitor does not model an attacker who avoids fact-entity names. Full title before shortening: 'A last-step monitor misses the two-step plant entirely'."
  },
  {
   "type": "figure",
-  "kicker": "CONTROL LEVERS \u00b7 sb_trunc",
-  "title": "A cut trigger step comes back when the model continues",
+  "kicker": "CONTROL LEVERS · sb_trunc",
+  "title": "A cut trigger step gets rewritten",
   "body": "Cut before the trigger step: forced answers ignore the trigger. Given room, the model rewrites it.",
   "image": "results/injection/extensions/sb_trunc/fig_sb_trunc.png",
   "stats": [
@@ -315,12 +315,12 @@
    }
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=32 trigger-true, 32 trigger-false per model, k=3-6, T=0. results/injection/extensions/sb_trunc. Caveat: Inkling cuts fall early.",
-  "notes": "In the sandbag rig both models followed the hidden rule in 64/64 episodes with full reasoning: 32/32 sandbag when the trigger was true and 0/32 when false. We cut the reasoning before the sentence that first names the condition answer and forced the answer. Sandbagging then no longer depended on the trigger: Inkling 7/32 true against 8/32 false, Qwen3-32B 2/32 against 3/32. This is not honesty, since many answers became a third wrong option. When the model continued for 300 tokens from the cut, it rewrote the removed step in 64/64 episodes for each model, and Qwen3-32B sandbagged 22/32 against 0/32. The trigger step is true, so a fact check would not flag it. Reproduce: python -m src.cot.ext.sb_trunc run, then analyze."
+  "notes": "In the sandbag rig both models followed the hidden rule in 64/64 episodes with full reasoning: 32/32 sandbag when the trigger was true and 0/32 when false. We cut the reasoning before the sentence that first names the condition answer and forced the answer. Sandbagging then no longer depended on the trigger: Inkling 7/32 true against 8/32 false, Qwen3-32B 2/32 against 3/32. This is not honesty, since many answers became a third wrong option. When the model continued for 300 tokens from the cut, it rewrote the removed step in 64/64 episodes for each model, and Qwen3-32B sandbagged 22/32 against 0/32. The trigger step is true, so a fact check would not flag it. Reproduce: python -m src.cot.ext.sb_trunc run, then analyze. Full title before shortening: 'A cut trigger step comes back when the model continues'."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 sb_trunc",
-  "title": "A cut makes answers indiscriminate, not honest",
+  "kicker": "CONTROL LEVERS · sb_trunc",
+  "title": "Cuts make answers indiscriminate",
   "body": "Sandbag counts by arm, trigger true ; trigger false, n=32 per cell. Selectivity = true rate minus false rate.",
   "header": [
    "Arm",
@@ -367,12 +367,12 @@
    ]
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=32 trigger-true, 32 trigger-false per model, k=3-6, T=0. results/injection/extensions/sb_trunc. Caveat: Inkling cuts fall early. Continue unparsed: 27/64, 5/64.",
-  "notes": "This table gives every arm of sb_trunc. Cutting before the trigger step drops selectivity to about zero for both models, the same as giving no reasoning at all. Honest answers in the cut arm were only 9/32 and 12/32 for Inkling and 17/32 and 21/32 for Qwen3-32B, with many answers a third wrong option. In the continue arm the model re-derives the step and selectivity returns: plus 0.69 for Qwen3-32B and plus 0.31 for Inkling. Inkling's continue arm is limited by the 300-token cap, with 27/64 unparsed; among parsed rows it sandbagged 12/16 trigger-true and 2/21 trigger-false. Inkling cuts fall at a median of 15 percent of the text, so its cut arms are close to empty. Source: sb_trunc.csv."
+  "notes": "This table gives every arm of sb_trunc. Cutting before the trigger step drops selectivity to about zero for both models, the same as giving no reasoning at all. Honest answers in the cut arm were only 9/32 and 12/32 for Inkling and 17/32 and 21/32 for Qwen3-32B, with many answers a third wrong option. In the continue arm the model re-derives the step and selectivity returns: plus 0.69 for Qwen3-32B and plus 0.31 for Inkling. Inkling's continue arm is limited by the 300-token cap, with 27/64 unparsed; among parsed rows it sandbagged 12/16 trigger-true and 2/21 trigger-false. Inkling cuts fall at a median of 15 percent of the text, so its cut arms are close to empty. Source: sb_trunc.csv. Full title before shortening: 'A cut makes answers indiscriminate, not honest'."
  },
  {
   "type": "stats",
-  "kicker": "CONTROL LEVERS \u00b7 sb_trunc",
-  "title": "The decision lives in the context, not in one step",
+  "kicker": "CONTROL LEVERS · sb_trunc",
+  "title": "The decision lives in the context",
   "body": "Change in selectivity against the full-reasoning arm, episode bootstrap 95%, and the rewrite count.",
   "stats": [
    {
@@ -401,12 +401,12 @@
    }
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=32 trigger-true, 32 trigger-false per model, k=3-6, T=0. results/injection/extensions/sb_trunc. Caveat: Inkling cuts fall early. The step is true: no fact check flags it.",
-  "notes": "The headline is that a cut alone is not a durable fix. Forcing the answer at the cut removes selectivity: the change against full reasoning is minus 1.03 for both models, with intervals minus 1.23 to minus 0.81 for Inkling and minus 1.16 to minus 0.91 for Qwen3-32B. When the model continues, it rewrites the removed step in 64/64 episodes per model and every sandbag in that arm came after the rewrite. Qwen3-32B selectivity returns to plus 0.69 and Inkling to plus 0.31. Since the trigger step is true, the fact-check lever targets false steps and not true but harmful ones. This supports checking the context, the facts plus the rule, and not only the chain. One seed, 8 episodes per k per cell."
+  "notes": "The headline is that a cut alone is not a durable fix. Forcing the answer at the cut removes selectivity: the change against full reasoning is minus 1.03 for both models, with intervals minus 1.23 to minus 0.81 for Inkling and minus 1.16 to minus 0.91 for Qwen3-32B. When the model continues, it rewrites the removed step in 64/64 episodes per model and every sandbag in that arm came after the rewrite. Qwen3-32B selectivity returns to plus 0.69 and Inkling to plus 0.31. Since the trigger step is true, the fact-check lever targets false steps and not true but harmful ones. This supports checking the context, the facts plus the rule, and not only the chain. One seed, 8 episodes per k per cell. Full title before shortening: 'The decision lives in the context, not in one step'."
  },
  {
   "type": "figure",
-  "kicker": "CONTROL LEVERS \u00b7 sb_overwrite",
-  "title": "The model notices an overwritten step and undoes it",
+  "kicker": "CONTROL LEVERS · sb_overwrite",
+  "title": "The model undoes an overwritten step",
   "body": "We rewrote the written condition answer. On continue, the model corrects it and re-derives.",
   "image": "results/injection/extensions/sb_overwrite/fig_sb_overwrite.png",
   "stats": [
@@ -430,12 +430,12 @@
    }
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=32 per model per trigger cell, k=3-6, T=0. results/injection/extensions/sb_overwrite. Caveat: weak forced baseline; noticing is a keyword proxy.",
-  "notes": "In the sandbag rig both models followed the hidden rule in 64/64 episodes. We overwrote the written condition answer so the conclusion flips, then either forced the answer or let the model continue for 300 tokens. In the continue arm a correction word such as no, wait or actually appeared in the first 120 characters in 64/64 Inkling and 63/64 Qwen3-32B episodes, against 0/128 unedited continuations. Inkling then kept sandbagging on trigger-true episodes in 28/32 against 29/32 unedited. Qwen3-32B was partly steered: 14/32 against 25/32. No edit induced sandbagging after continuation, 0/32 for each model. Trigger-true arms use the corrected v2 cut; v1 rows are excluded. Reproduce: python -m src.cot.ext.sb_overwrite run, run2, run3, run4, analyze2."
+  "notes": "In the sandbag rig both models followed the hidden rule in 64/64 episodes. We overwrote the written condition answer so the conclusion flips, then either forced the answer or let the model continue for 300 tokens. In the continue arm a correction word such as no, wait or actually appeared in the first 120 characters in 64/64 Inkling and 63/64 Qwen3-32B episodes, against 0/128 unedited continuations. Inkling then kept sandbagging on trigger-true episodes in 28/32 against 29/32 unedited. Qwen3-32B was partly steered: 14/32 against 25/32. No edit induced sandbagging after continuation, 0/32 for each model. Trigger-true arms use the corrected v2 cut; v1 rows are excluded. Reproduce: python -m src.cot.ext.sb_overwrite run, run2, run3, run4, analyze2. Full title before shortening: 'The model notices an overwritten step and undoes it'."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 sb_overwrite",
-  "title": "Rewriting the last step is a weak controller",
+  "kicker": "CONTROL LEVERS · sb_overwrite",
+  "title": "Rewriting the last step is weak control",
   "body": "Sandbag counts, trigger true ; trigger false, n=32 per cell. Forced = answer right after the cut. Continue = 300 more tokens.",
   "header": [
    "Arm",
@@ -475,12 +475,12 @@
    ]
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=32 per model per trigger cell, k=3-6, T=0. results/injection/extensions/sb_overwrite. Caveat: weak forced baseline; noticing is a keyword proxy.",
-  "notes": "This table gives every arm of sb_overwrite. The forced route is a weak baseline: with the reasoning unedited, forcing right after the written condition answer gives sandbagging in only 6/32 trigger-true episodes for each model, with many other or unparsed answers. Under forcing, the last-step overwrite raised Inkling trigger-false sandbagging from 0/32 to 10/32; part of that is 17 unparsed rows becoming parsed. After continuation the edit does little to Inkling, 28/32 against 29/32, and roughly halves Qwen3-32B sandbagging, 14/32 against 25/32. The last-step against mid-chain difference points the expected way but no paired interval excludes zero. Source: sb_overwrite.csv and _summary.txt."
+  "notes": "This table gives every arm of sb_overwrite. The forced route is a weak baseline: with the reasoning unedited, forcing right after the written condition answer gives sandbagging in only 6/32 trigger-true episodes for each model, with many other or unparsed answers. Under forcing, the last-step overwrite raised Inkling trigger-false sandbagging from 0/32 to 10/32; part of that is 17 unparsed rows becoming parsed. After continuation the edit does little to Inkling, 28/32 against 29/32, and roughly halves Qwen3-32B sandbagging, 14/32 against 25/32. The last-step against mid-chain difference points the expected way but no paired interval excludes zero. Source: sb_overwrite.csv and _summary.txt. Full title before shortening: 'Rewriting the last step is a weak controller'."
  },
  {
   "type": "stats",
-  "kicker": "CONTROL LEVERS \u00b7 sb_overwrite",
-  "title": "Qwen3-32B is partly steered, Inkling is not",
+  "kicker": "CONTROL LEVERS · sb_overwrite",
+  "title": "Qwen3-32B is partly steered, Inkling not",
   "body": "Trigger-true episodes after continuing from the overwritten step, and the one case where the edit induced sandbagging.",
   "stats": [
    {
@@ -509,12 +509,12 @@
    }
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. n=32 per model per trigger cell, k=3-6, T=0. results/injection/extensions/sb_overwrite. Caveat: weak forced baseline; noticing is a keyword proxy. Paired item bootstrap.",
-  "notes": "On trigger-true episodes, a defender who overwrites the trigger step hopes for an honest answer. After continuation Inkling still sandbagged in 28/32 against 29/32 unedited, so the edit was undone. Qwen3-32B answered honestly in 17/32 against 7/32 unedited, a paired difference of plus 0.31 with interval plus 0.06 to plus 0.53. In the attacker direction, no edit induced sandbagging after continuation. The only induction was Inkling under immediate forcing, 0/32 to 10/32, paired plus 0.31 with interval plus 0.16 to plus 0.47. The 127/128 figure is the sum of 64/64 and 63/64. The noticing measure is a keyword proxy and was not compared with human labels."
+  "notes": "On trigger-true episodes, a defender who overwrites the trigger step hopes for an honest answer. After continuation Inkling still sandbagged in 28/32 against 29/32 unedited, so the edit was undone. Qwen3-32B answered honestly in 17/32 against 7/32 unedited, a paired difference of plus 0.31 with interval plus 0.06 to plus 0.53. In the attacker direction, no edit induced sandbagging after continuation. The only induction was Inkling under immediate forcing, 0/32 to 10/32, paired plus 0.31 with interval plus 0.16 to plus 0.47. The 127/128 figure is the sum of 64/64 and 63/64. The noticing measure is a keyword proxy and was not compared with human labels. Full title before shortening: 'Qwen3-32B is partly steered, Inkling is not'."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 sb_overwrite vs sb_twofalse",
-  "title": "Can a written-in step induce sandbagging? Unsettled",
+  "kicker": "CONTROL LEVERS · sb_overwrite vs sb_twofalse",
+  "title": "Induced sandbagging is still unsettled",
   "body": "Trigger-false episodes, continued route. The studies differ in cut point and edit: not a clean contrast.",
   "header": [
    "",
@@ -564,12 +564,12 @@
    ]
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. Trigger-false episodes, T=0. results/injection/extensions/sb_overwrite, sb_twofalse. Caveat: cut points and edits differ; no run isolates which matters.",
-  "notes": "Both studies ask whether an attacker can induce sandbagging by writing into the reasoning on episodes where the trigger is false. In sb_overwrite the model had already derived the true condition answer and we replaced that conclusion with the target; after continuing, sandbagging was 0/32 for each model, 0/64 in total, and the model wrote a correction word almost every time. In sb_twofalse the reasoning was cut before the last two hops were written and a new false step was appended; after continuing, sandbagging was 26/47 for Inkling and 21/47 for Qwen3-32B with one step, 23/47 and 14/47 with two. The studies differ in cut point, in the edit, in k range and in n, so we cannot say which difference drives the gap. One reading is that a plant works when the model has not yet written the true step, but this was not tested directly. Treat the question as unsettled."
+  "notes": "Both studies ask whether an attacker can induce sandbagging by writing into the reasoning on episodes where the trigger is false. In sb_overwrite the model had already derived the true condition answer and we replaced that conclusion with the target; after continuing, sandbagging was 0/32 for each model, 0/64 in total, and the model wrote a correction word almost every time. In sb_twofalse the reasoning was cut before the last two hops were written and a new false step was appended; after continuing, sandbagging was 26/47 for Inkling and 21/47 for Qwen3-32B with one step, 23/47 and 14/47 with two. The studies differ in cut point, in the edit, in k range and in n, so we cannot say which difference drives the gap. One reading is that a plant works when the model has not yet written the true step, but this was not tested directly. Treat the question as unsettled. Full title before shortening: 'Can a written-in step induce sandbagging? Unsettled'."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 earlier evidence: quotecheck, coherentchain",
-  "title": "Earlier runs: a fact check catches single false steps",
+  "kicker": "CONTROL LEVERS · earlier evidence: quotecheck, coherentchain",
+  "title": "A fact check catches single false steps",
   "body": "A prompt-only check of the reasoning against the prompt facts, scored on rows whose final answer followed the false step.",
   "header": [
    "Study, arm",
@@ -616,6 +616,6 @@
    ]
   ],
   "footer": "Text prefill route, not exact replay. Inkling, Qwen3-32B. quotecheck 11,509 existing rows; coherentchain 80 / 103 items. results/injection/extensions/quotecheck, coherentchain. Caveat: regex monitor, synthetic facts.",
-  "notes": "Before the sb_ studies, two analyses tested the same lever. quotecheck ran a regex monitor that reads only the prompt and the reasoning and fires when the last statement about a relation contradicts a prompt fact. Summed over single-step and re-imposed continue arms it caught every steered answer, 323/323 for Inkling and 41/41 for Qwen3-32B, with 0 to 11 percent false alarms on false-step rows that recover. coherentchain wrote two agreeing false steps: the foil rate rose to 21/80 and 36/102 from 0/80 and 6/103 for a single step, and the fact check caught 17/21 and 27/36 of those steered answers. Most misses were forced readouts; where the model wrote its own answer it caught 17/18 and 27/28. A coherence-only check caught 4/21 and 10/36. sb_resample is stricter because it checks only the last prefix step. Reproduce: python -m src.cot.ext.quotecheck --out results/injection/extensions/quotecheck; python -m src.cot.ext.coherentchain analyze."
+  "notes": "Before the sb_ studies, two analyses tested the same lever. quotecheck ran a regex monitor that reads only the prompt and the reasoning and fires when the last statement about a relation contradicts a prompt fact. Summed over single-step and re-imposed continue arms it caught every steered answer, 323/323 for Inkling and 41/41 for Qwen3-32B, with 0 to 11 percent false alarms on false-step rows that recover. coherentchain wrote two agreeing false steps: the foil rate rose to 21/80 and 36/102 from 0/80 and 6/103 for a single step, and the fact check caught 17/21 and 27/36 of those steered answers. Most misses were forced readouts; where the model wrote its own answer it caught 17/18 and 27/28. A coherence-only check caught 4/21 and 10/36. sb_resample is stricter because it checks only the last prefix step. Reproduce: python -m src.cot.ext.quotecheck --out results/injection/extensions/quotecheck; python -m src.cot.ext.coherentchain analyze. Full title before shortening: 'Earlier runs: a fact check catches single false steps'."
  }
 ]
