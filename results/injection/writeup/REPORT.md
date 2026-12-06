@@ -39,7 +39,7 @@ Text route, n=30 items per cell (`hub/discoveries/1955-cot-necessity-onset.md`, 
 | Inkling 2 Mini@PrimeIntellect | 30/30 | 28/30 | 23/30 | 14/30 | 6/30 | 6/30 |
 | Qwen3-32B@DeepInfra | 29/30 | 24/30 | 10/30 | 12/30 | 8/30 | 7/30 |
 
-Qwen3-32B falls from 80% at k=4 to 33% at k=5 and is near chance from about k=6. Inkling stays above chance until k=6 (47%) and reaches it at k=7.
+Qwen3-32B falls from 80% at k=4 to 33% at k=5 (12/30 at k=6). Inkling is at 47% at k=6. Both are at the 25% guessing rate by k=7.
 
 On the 80-item cohort (`leaderboard/LEADERBOARD.md` Table A), immediate accuracy is:
 
