@@ -18,7 +18,7 @@ for p in sorted(D.glob("[0-9][0-9]_*.csv")):
             rows.append(r)
 # a late row whose notes contain "supersedes:<id>[,<id>]" replaces those earlier rows
 import re as _re
-sup = {i.strip() for r in rows for m in _re.findall(r"supersedes:\s*([\w.,\- ]+)", r["notes"]) for i in m.split(",") if i.strip()}
+sup = {i.strip() for r in rows for m in _re.findall(r"supersedes:\s*([A-Za-z0-9][\w\-]*(?:\s*,\s*[A-Za-z0-9][\w\-]*)*)", r["notes"]) for i in m.split(",") if i.strip()}
 dropped = [r["id"] for r in rows if r["id"] in sup and "supersedes:" not in r["notes"]]
 rows = [r for r in rows if not (r["id"] in sup and "supersedes:" not in r["notes"])]
 print("superseded:", dropped)
