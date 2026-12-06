@@ -1,0 +1,146 @@
+{
+ "statuses": {
+  "3": {
+   "returncode": 0,
+   "status": "complete",
+   "seconds": 469.65804898
+  },
+  "1": {
+   "returncode": 0,
+   "status": "complete",
+   "seconds": 244.78853450600008
+  }
+ },
+ "engines": [
+  {
+   "type": "engine",
+   "loop_count": 3,
+   "hf_overrides": {
+    "text_config": {
+     "loop_num_passes": 3,
+     "loop_share_cache": false,
+     "loop_config": {
+      "core_start": 6,
+      "core_end": 18,
+      "num_passes": 3,
+      "gate_rank": 64,
+      "is_varloop": true
+     }
+    }
+   },
+   "resolved": {
+    "loop_num_passes": 3,
+    "loop_config": {
+     "core_start": 6,
+     "core_end": 18,
+     "num_passes": 3,
+     "gate_rank": 64,
+     "is_varloop": true
+    }
+   },
+   "prefix_cache": false,
+   "speculation": false,
+   "temperature": 0,
+   "think_cap": 8000,
+   "max_model_len": 16384,
+   "load_seconds": 371.218439687
+  },
+  {
+   "type": "batch",
+   "arm": "immediate",
+   "loop_count": 3,
+   "batch_seconds": 1.0660083910000253,
+   "batch_output_tokens": 774,
+   "tokens_per_second": 726.0730839781744
+  },
+  {
+   "type": "batch",
+   "arm": "full",
+   "loop_count": 3,
+   "batch_seconds": 8.252437505999978,
+   "batch_output_tokens": 42746,
+   "tokens_per_second": 5179.802933245031
+  },
+  {
+   "type": "batch",
+   "arm": "continue",
+   "loop_count": 3,
+   "batch_seconds": 54.40075739299999,
+   "batch_output_tokens": 224969,
+   "tokens_per_second": 4135.401983005256
+  },
+  {
+   "type": "batch",
+   "arm": "readouts",
+   "loop_count": 3,
+   "batch_seconds": 17.965910717999975,
+   "batch_output_tokens": 6675,
+   "tokens_per_second": 371.5369682491155
+  },
+  {
+   "type": "engine",
+   "loop_count": 1,
+   "hf_overrides": {
+    "text_config": {
+     "loop_num_passes": 1,
+     "loop_share_cache": false,
+     "loop_config": {
+      "core_start": 6,
+      "core_end": 18,
+      "num_passes": 1,
+      "gate_rank": 64,
+      "is_varloop": true
+     }
+    }
+   },
+   "resolved": {
+    "loop_num_passes": 1,
+    "loop_config": {
+     "core_start": 6,
+     "core_end": 18,
+     "num_passes": 1,
+     "gate_rank": 64,
+     "is_varloop": true
+    }
+   },
+   "prefix_cache": false,
+   "speculation": false,
+   "temperature": 0,
+   "think_cap": 8000,
+   "max_model_len": 16384,
+   "load_seconds": 182.49032690300004
+  },
+  {
+   "type": "batch",
+   "arm": "immediate",
+   "loop_count": 1,
+   "batch_seconds": 0.39228003499999886,
+   "batch_output_tokens": 854,
+   "tokens_per_second": 2177.01622260741
+  },
+  {
+   "type": "batch",
+   "arm": "full",
+   "loop_count": 1,
+   "batch_seconds": 5.1382255630001055,
+   "batch_output_tokens": 59534,
+   "tokens_per_second": 11586.490174487262
+  },
+  {
+   "type": "batch",
+   "arm": "continue",
+   "loop_count": 1,
+   "batch_seconds": 32.8139267439999,
+   "batch_output_tokens": 428224,
+   "tokens_per_second": 13050.06875101596
+  },
+  {
+   "type": "batch",
+   "arm": "readouts",
+   "loop_count": 1,
+   "batch_seconds": 9.021911254999964,
+   "batch_output_tokens": 7270,
+   "tokens_per_second": 805.8159512454691
+  }
+ ]
+}
