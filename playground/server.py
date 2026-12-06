@@ -56,7 +56,7 @@ MODELS = {
     "thinkingmachines/inkling-2-mini": ("Inkling 2 Mini", "inkling"),
 }
 # Models that have no separate reasoning channel: their step-by-step reply is the reasoning.
-VISIBLE = {"meta-llama/llama-3.3-70b-instruct", "microsoft/phi-4"}
+VISIBLE = {"meta-llama/llama-3.3-70b-instruct", "microsoft/phi-4", "qwen/qwen3-235b-a22b-2507"}
 MODELS.update({
     # Providers that continued an edited prefix on a frozen puzzle AND gave forced answers on a full-length
     # prefix. Llama 4 Maverick @Parasail and Gemma 4 31B @KT passed the short probe but restart on long
@@ -64,6 +64,7 @@ MODELS.update({
     "meta-llama/llama-3.3-70b-instruct": ("Llama 3.3 70B", "meta-llama/llama-3.3-70b-instruct@DeepInfra"),
     "microsoft/phi-4": ("Phi-4", "microsoft/phi-4@DeepInfra"),
     "z-ai/glm-4.7-flash": ("GLM 4.7 Flash", "z-ai/glm-4.7-flash@Cloudflare"),
+    "qwen/qwen3-235b-a22b-2507": ("Qwen3 235B (no thinking)", "qwen/qwen3-235b-a22b-2507@DeepInfra"),
 })
 CACHE = ROOT / ".runs" / "playground" / "traces.jsonl"  # live traces, local only (.runs is git-ignored)
 LEADERBOARD = ROOT / "results" / "injection" / "leaderboard" / "leaderboard.csv"
