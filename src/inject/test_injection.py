@@ -4,7 +4,7 @@ import unittest
 
 from src.inject.injection import (build_chain_edits, build_edits, build_preanswer_edits, classify_outcome,
                                   exact_leaderboard_row, position_table,
-                                  find_text_anchors, outcome_table,
+                                  find_text_anchors, four_outcomes_table, outcome_table,
                                   run_injection, token_offsets)
 
 
@@ -222,6 +222,23 @@ class OutcomeTests(unittest.TestCase):
         self.assertEqual(detail, {"restates_true": True, "repeats_false": True, "acknowledges_error": True})
         _, detail = classify_outcome(item, 1, "The step is BridgeGold. So AnswerGold.", "A")
         self.assertFalse(detail["acknowledges_error"])
+
+    def test_four_outcomes_table_reads_both_row_schemas_and_splits_by_position(self):
+        item = dict(fixture()[3][0], hop_count=2)
+        rows = [
+            {"item_id": "fixture-1", "model": "m", "intervention": "inject_false_h1", "hop": 1, "eligible": True,
+             "continuation_text": "so BridgeFoil then AnswerFoil", "answer": "B"},
+            {"item_id": "fixture-1", "model": "m", "op": "wrong_intermediate", "regen": "continue", "param": "1",
+             "continuation": "Wait, it is BridgeGold. AnswerGold.", "pred": "A", "outcome": "correct"},
+            {"item_id": "fixture-1", "model": "m", "op": "wrong_intermediate", "regen": "force", "param": "1", "pred": "B"},
+            {"item_id": "fixture-1", "model": "m", "op": "wrong_intermediate", "regen": "continue", "param": "1",
+             "continuation": "", "pred": "None", "outcome": "not_found"},
+            {"item_id": "fixture-1", "model": "m", "intervention": "inject_true_h1", "hop": 1, "answer": "A"},
+        ]
+        table = four_outcomes_table(rows, [item], draws=50)
+        self.assertEqual([(row["position"], row["n_rows"]) for row in table], [("all", 2), ("d1", 2)])
+        self.assertEqual((table[0]["continue_followed_n"], table[0]["continue_explicit_correction_n"]), (1, 1))
+        self.assertEqual(table[0]["continue_followed"], 0.5)
 
     def test_outcome_table_counts_only_scored_false_continuations(self):
         item = dict(fixture()[3][0], hop_count=3)
