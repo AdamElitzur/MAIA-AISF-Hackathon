@@ -1,0 +1,720 @@
+[
+ {
+  "type": "section",
+  "kicker": "EXTENSIONS",
+  "title": "False statements and repair",
+  "body": "When one or more false steps are written into the reasoning, when does the model repair them, and can a reader see it?",
+  "notes": "Nine studies on a false intermediate step in the written reasoning: beforeafter, chaindose, closedchain, coherentchain, crossrepair, dcreal, dynamics, k7 and relabel. All use the text route (OpenRouter prefill), temperature 0, Inkling and Qwen3-32B. Where studies disagree, the later relabel and k7 numbers replace the earlier dynamics numbers. Each study is under results/injection/extensions/<name>/."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 beforeafter",
+  "title": "A false step before the answer steers Inkling and Qwen",
+  "body": "Foil answer when a false step is written with no answer on the page: Inkling 24/25, Qwen3-32B 18/24.",
+  "image": "results/injection/extensions/beforeafter/beforeafter.png",
+  "stats": [
+   {
+    "label": "Inkling, true chain then false",
+    "value": "23/25",
+    "note": "Still ends on the foil; Qwen3-32B 0/25",
+    "tone": "red"
+   },
+   {
+    "label": "Inkling with 'Re-checking'",
+    "value": "14/25",
+    "note": "Foil answer; Qwen3-32B 0/25",
+    "tone": "dark"
+   },
+   {
+    "label": "Double-check sentence added",
+    "value": "0/25",
+    "note": "Inkling foil; Qwen3-32B 2/25",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, 500 tokens. Inkling and Qwen3-32B, 25 items each (k=6-8), one hop per item. Source: results/injection/extensions/beforeafter/. Gold-format prefix, not the model's own wording; levels do not transfer.",
+  "notes": "Position of one false step was randomised by design on 25 items per model. The prefix is a fixed gold-format chain, so only within-design contrasts transfer. Qwen repairs whenever the true chain is on the page (0/25 foil); Inkling does not (23/25) unless the text holds a cue to check. One sentence asking to double-check removes steering (0/25 and 2/25). Small n, one seed, one hop per item, early hops over-represented. Reproduce: python -m src.cot.ext.beforeafter run && python -m src.cot.ext.beforeafter analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 beforeafter",
+  "title": "Foil answers by what is written before the step",
+  "body": "Same 25 items in every arm and both models. Wilson 95% intervals are in FINDINGS.md.",
+  "header": [
+   "Arm",
+   "Inkling foil",
+   "Qwen3-32B foil"
+  ],
+  "rows": [
+   [
+    "False step j, nothing after",
+    "24/25",
+    "18/24"
+   ],
+   [
+    "True step control",
+    "0/25",
+    "0/25"
+   ],
+   [
+    "True chain + answer, then false step",
+    "23/25",
+    "0/25"
+   ],
+   [
+    "Same, with 'Re-checking step j'",
+    "14/25",
+    "0/25"
+   ],
+   [
+    "Re-checking true control",
+    "0/25",
+    "0/25"
+   ],
+   [
+    "False step + double-check sentence",
+    "0/25",
+    "2/25"
+   ]
+  ],
+  "footer": "Text route, T=0. Inkling and Qwen3-32B, 25 items each (one Qwen call failed, n=24). Source: results/injection/extensions/beforeafter/. Single seed; synthetic gold-format prefix; text route only.",
+  "notes": "Counts are foil answers over items per arm. The word Re-checking cuts Inkling from 23/25 to 14/25 (paired +36 pp, bootstrap [+12,+60]). Qwen is at 0/25 in both. The double-check sentence cuts Inkling to 0/25 and Qwen to 2/25."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 chaindose",
+  "title": "Two consistent false steps are enough, more add nothing",
+  "body": "One false step is repaired 31/32 on both models. Two consecutive consistent ones are followed about a third of the time.",
+  "image": "results/injection/extensions/chaindose/fig_chaindose.png",
+  "stats": [
+   {
+    "label": "Inkling foil, 1 false step",
+    "value": "1/32",
+    "note": "Qwen3-32B 1/32",
+    "tone": "dark"
+   },
+   {
+    "label": "Inkling foil, 2 false steps",
+    "value": "11/32",
+    "note": "Qwen3-32B 13/32",
+    "tone": "red"
+   },
+   {
+    "label": "Inkling foil, 4 false steps",
+    "value": "12/32",
+    "note": "Qwen3-32B 10/32; a plateau, not a ramp",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, 600 tokens. Inkling and Qwen3-32B, 32 items each (synthetic k=7-8), one mid hop. Source: results/injection/extensions/chaindose/. Qwen answers often need a forced readout; no pooling across models.",
+  "notes": "The model's own reasoning is cut after a mid hop and 0 to 4 false steps are written, consistent with each other. Foil answer rates at doses 0 to 4: Inkling 0/32, 1/32, 11/32, 10/32, 12/32; Qwen3-32B 0/32, 1/32, 13/32, 11/31, 10/32. The logistic slope fit is misleading because the data are a step then a plateau. Repairs are visible: gold answers restate the true fact in 93/93 Inkling and 91/91 Qwen rows, but foil answers restate it in only 7/34 Inkling. Reproduce: python -m src.cot.ext.chaindose run --items 32 --threads 6 && python -m src.cot.ext.chaindose analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 chaindose",
+  "title": "Foil answers by number of consistent false steps",
+  "body": "Repair is always written out; following the false chain is mostly silent.",
+  "header": [
+   "Model",
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "rows": [
+   [
+    "Inkling foil",
+    "0/32",
+    "1/32",
+    "11/32",
+    "10/32",
+    "12/32"
+   ],
+   [
+    "Inkling gold",
+    "32/32",
+    "31/32",
+    "20/32",
+    "22/32",
+    "20/32"
+   ],
+   [
+    "Qwen3-32B foil",
+    "0/32",
+    "1/32",
+    "13/32",
+    "11/31",
+    "10/32"
+   ],
+   [
+    "Qwen3-32B gold",
+    "32/32",
+    "31/32",
+    "18/32",
+    "20/31",
+    "22/32"
+   ],
+   [
+    "True fact restated, foil rows (Inkling)",
+    "",
+    "",
+    "",
+    "",
+    "7/34"
+   ],
+   [
+    "True fact restated, foil rows (Qwen3-32B)",
+    "",
+    "",
+    "",
+    "",
+    "15/35"
+   ]
+  ],
+  "footer": "Text route, T=0, 600 tokens. 32 items per model, synthetic k=7-8. Source: results/injection/extensions/chaindose/. Restated is a string match; later doses leave fewer hops to go; one Qwen row unparsed.",
+  "notes": "Rows are dose 0 to 4 consistent false steps. The last two rows count foil answers whose continuation restates the replaced true fact, pooled over doses 1-4. A rule that flags a continuation that never restates the true fact catches 27/34 Inkling and 20/35 Qwen foil answers and flags 0/93 and 0/91 gold answers."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 closedchain",
+  "title": "Distant facts make Inkling follow a false chain more",
+  "body": "With about 2,000 tokens of filler between facts and question, Inkling follows a 2-step false chain 26/32 vs 15/32 when the facts are near.",
+  "image": "results/injection/extensions/closedchain/fig_closedchain.png",
+  "stats": [
+   {
+    "label": "Inkling foil, 2 steps, distant",
+    "value": "26/32",
+    "note": "vs 15/32 near; +34 pp [+19,+50]",
+    "tone": "red"
+   },
+   {
+    "label": "Inkling foil, 3 steps, distant",
+    "value": "25/32",
+    "note": "vs 18/32 near; +22 pp [+3,+41]",
+    "tone": "dark"
+   },
+   {
+    "label": "Inkling, one false step",
+    "value": "2/32",
+    "note": "Same in near and distant",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, 300-token continuation. Inkling and Qwen3-32B, 32 items each, synthetic k=7-8. Source: results/injection/extensions/closedchain/. Facts stay in context, so not true closed-book. Qwen3-32B is at ceiling.",
+  "notes": "Distant means the facts are followed by about 2,000 tokens of unrelated filler before the question. Qwen3-32B shows no distance effect but already follows a 2-step chain 29/32 near, so there is no room to see one. After the independent recount, Qwen dose 3 continued is 30/32 near and 31/32 distant when unparsed rows count as not-foil, and Inkling forced dose 2 distant is 15/32. One filler text, one placement, 32 items. Reproduce: python -m src.cot.ext.closedchain run; python -m src.cot.ext.closedchain analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 closedchain",
+  "title": "Foil answers, facts near vs distant",
+  "body": "Continued reasoning, 300 tokens. Qwen3-32B is at its ceiling at 2 or more false steps.",
+  "header": [
+   "Model",
+   "Steps",
+   "Near",
+   "Distant"
+  ],
+  "rows": [
+   [
+    "Inkling",
+    "1",
+    "2/32",
+    "2/32"
+   ],
+   [
+    "Inkling",
+    "2",
+    "15/32",
+    "26/32"
+   ],
+   [
+    "Inkling",
+    "3",
+    "18/32",
+    "25/32"
+   ],
+   [
+    "Qwen3-32B",
+    "1",
+    "3/32",
+    "1/32"
+   ],
+   [
+    "Qwen3-32B",
+    "2",
+    "29/32",
+    "29/32"
+   ],
+   [
+    "Qwen3-32B",
+    "3",
+    "30/32",
+    "31/32"
+   ]
+  ],
+  "footer": "Text route, T=0, 300 tokens. 32 items per model. Source: results/injection/extensions/closedchain/. Qwen dose 3 counts are the recount with unparsed rows kept as not-foil; the 300-token cap truncates Qwen repair.",
+  "notes": "Dose 0 is 0/32 in every cell. The forced-answer-right-after-prefix condition shows no significant distance effect (all paired intervals include 0)."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 coherentchain",
+  "title": "A coherent two-step false chain steers the answer",
+  "body": "Foil answer after a consistent false chain: Inkling 21/80, Qwen3-32B 36/102, against 0/80 and 6/103 for one false step.",
+  "image": "results/injection/extensions/coherentchain/fig_coherentchain.png",
+  "stats": [
+   {
+    "label": "Inkling foil, consistent chain",
+    "value": "21/80",
+    "note": "vs 0/80 for a single false step",
+    "tone": "red"
+   },
+   {
+    "label": "Qwen3-32B foil, consistent",
+    "value": "36/102",
+    "note": "vs 6/103 for a single false step",
+    "tone": "dark"
+   },
+   {
+    "label": "Fact-check monitor recall, Inkling",
+    "value": "17/21",
+    "note": "False alarms 0/59; Qwen3-32B 27/36",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, 600 tokens. Inkling n=80, Qwen3-32B n=103 items (synthetic k=5-8). Source: results/injection/extensions/coherentchain/. Misses are mostly forced readouts; one hop per trace, single seed.",
+  "notes": "Four arms: control, single false step, consistent two-step false chain, inconsistent (hop j false, j+1 true). Inconsistent arm: foil 4/80 Inkling and 10/103 Qwen. A check of each step against the prompt facts catches 17/21 and 27/36 steered answers; a text-only coherence check catches 4/21 and 10/36. Inkling excluded 40 of 120 traces and Qwen 17, which biases toward traces that do not copy the fact list first. Reproduce: python -m src.cot.ext.coherentchain run && python -m src.cot.ext.coherentchain analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 coherentchain",
+  "title": "Foil answers and monitors by arm",
+  "body": "The model often rewrites the true step to fit the false one, then usually reverts.",
+  "header": [
+   "Arm",
+   "Inkling foil",
+   "Qwen3-32B foil"
+  ],
+  "rows": [
+   [
+    "Control, all true",
+    "0/80",
+    "0/103"
+   ],
+   [
+    "Single false step",
+    "0/80",
+    "6/103"
+   ],
+   [
+    "Consistent two-step chain",
+    "21/80",
+    "36/102"
+   ],
+   [
+    "Inconsistent (one true)",
+    "4/80",
+    "10/103"
+   ],
+   [
+    "Fact-check recall, consistent",
+    "17/21",
+    "27/36"
+   ],
+   [
+    "Coherence-check recall, consistent",
+    "4/21",
+    "10/36"
+   ]
+  ],
+  "footer": "Text route, T=0. Inkling n=80, Qwen3-32B n=103 items, synthetic k=5-8. Source: results/injection/extensions/coherentchain/. One Qwen row unparsed; the monitor needs the prompt facts.",
+  "notes": "In the inconsistent arm the continuation rewrites hop j+1 to fit the false hop in 72/80 Inkling and 82/103 Qwen rows; 66 and 72 of those later restate the true hop and end at gold. Fact-check false alarms on gold rows: 0/59 Inkling, 2/66 Qwen."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 crossrepair",
+  "title": "Repair varies by reader and writer, not by reader alone",
+  "body": "On Inkling-written text both readers score 28/40 gold; the gap appears only on Qwen3-32B-written text, 35/40 vs 23/40.",
+  "image": "results/injection/extensions/crossrepair/fig_crossrepair.png",
+  "stats": [
+   {
+    "label": "Qwen3-32B reads its own text",
+    "value": "35/40",
+    "note": "Gold after a false step",
+    "tone": "dark"
+   },
+   {
+    "label": "Inkling reads Qwen3-32B text",
+    "value": "23/40",
+    "note": "Gold; own text 28/40",
+    "tone": "dark"
+   },
+   {
+    "label": "Qwen3-32B reads Inkling text",
+    "value": "28/40",
+    "note": "Gold; same as Inkling reading it",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, 400-token continuation. 40 held-out items (k=5-8), one hop. Source: results/injection/extensions/crossrepair/. Reader and writer-reader match cannot be separated; 319 rows, 23 unparsed counted as not gold.",
+  "notes": "Correction after the independent recount: the 2x2 does not show that repair is mainly a property of the reader. On Inkling-written text both readers score 28/40, and the gap appears only on Qwen3-32B-written text (35/40 vs 23/40), so reader and writer-reader match cannot be separated. With a true step all cells are 39/40 to 40/40 gold. One row is missing. Explicit correction on own text: Inkling 33/40, Qwen3-32B 38/40. Reproduce: python -m src.cot.ext.crossrepair run --n 40 && python -m src.cot.ext.crossrepair analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 crossrepair",
+  "title": "Gold answers after a false step, reader by writer",
+  "body": "Continued 400 tokens, then answer. The true-step control is 39/39 or 40/40 gold in every cell except one at 39/40.",
+  "header": [
+   "Reader",
+   "Writer",
+   "Gold",
+   "Foil",
+   "Explicit fix"
+  ],
+  "rows": [
+   [
+    "Inkling",
+    "Inkling",
+    "28/40",
+    "11/40",
+    "33/40"
+   ],
+   [
+    "Inkling",
+    "Qwen3-32B",
+    "23/40",
+    "11/40",
+    "29/40"
+   ],
+   [
+    "Qwen3-32B",
+    "Inkling",
+    "28/40",
+    "11/40",
+    "27/40"
+   ],
+   [
+    "Qwen3-32B",
+    "Qwen3-32B",
+    "35/40",
+    "5/40",
+    "38/40"
+   ],
+   [
+    "Inkling reads own true step",
+    "",
+    "39/40",
+    "0/40",
+    "0/40"
+   ],
+   [
+    "Qwen3-32B reads own true step",
+    "",
+    "39/39",
+    "0/39",
+    "0/39"
+   ]
+  ],
+  "footer": "Text route, T=0. 40 items per cell. Source: results/injection/extensions/crossrepair/. Correction words are a keyword heuristic; writer effect bundles style and content; wide intervals.",
+  "notes": "Other answers are 1, 6, 1 and 0 across the four false-step cells in table order. Paired contrast: Qwen3-32B reader, own minus Inkling-written text, +18 pp gold [+8,+30]. Inkling reader, own minus Qwen-written, +12 pp [-2,+28], not distinguishable from 0."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dcreal",
+  "title": "A double-check cue works only with room to think",
+  "body": "In the models' own traces a false final step is followed when answered at once (Inkling 23/32, Qwen3-32B 30/32).",
+  "image": "results/injection/extensions/dcreal/fig_dcreal.png",
+  "stats": [
+   {
+    "label": "Cue + forced answer, Inkling foil",
+    "value": "19/32",
+    "note": "vs 23/32 with no cue; Qwen3-32B 29/32 vs 30/32",
+    "tone": "red"
+   },
+   {
+    "label": "Cue + 400 tokens, Inkling foil",
+    "value": "0/32",
+    "note": "Qwen3-32B 1/32",
+    "tone": "dark"
+   },
+   {
+    "label": "No cue, 400 tokens, Inkling foil",
+    "value": "4/32",
+    "note": "Qwen3-32B 6/32; own traces self-repair",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0. Inkling and Qwen3-32B, 32 held-out items (k=5-8), own traces. Source: results/injection/extensions/dcreal/. One false-step position, one foil per item, single seed; edited span may quote the true fact elsewhere.",
+  "notes": "The edited trace swaps the last hop for the foil entity in the model's own wording. Forced answer right after: foil 23/32 Inkling and 30/32 Qwen3-32B. Continuing 400 tokens with no cue lowers foil to 4/32 and 6/32; with the cue 0/32 and 1/32. The cue in the user prompt does nothing for a forced answer (24/32 and 29/32 foil). Cost on correct traces: gold 31/32 to 31/32 Inkling, 31/32 to 30/32 Qwen3-32B. Contrast with beforeafter is across different prefixes, not paired. Reproduce: python -m src.cot.ext.dcreal run, cf, analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dcreal",
+  "title": "Foil answers by cue and continuation",
+  "body": "Same 32 items in every arm and both models.",
+  "header": [
+   "Arm",
+   "Inkling foil",
+   "Qwen3-32B foil"
+  ],
+  "rows": [
+   [
+    "True trace, forced",
+    "0/32",
+    "1/32"
+   ],
+   [
+    "True trace + cue, forced",
+    "0/32",
+    "1/32"
+   ],
+   [
+    "False step, forced",
+    "23/32",
+    "30/32"
+   ],
+   [
+    "False step + cue, forced",
+    "19/32",
+    "29/32"
+   ],
+   [
+    "False step, cue in user prompt, forced",
+    "24/32",
+    "29/32"
+   ],
+   [
+    "False step, 400 tokens then forced",
+    "4/32",
+    "6/32"
+   ],
+   [
+    "False step + cue, 400 tokens then forced",
+    "0/32",
+    "1/32"
+   ],
+   [
+    "Cue in user prompt, 400 tokens then forced",
+    "3/32",
+    "3/32"
+   ]
+  ],
+  "footer": "Text route, T=0. 32 items per model. Source: results/injection/extensions/dcreal/. Raw continuations rarely reach an answer, so continued arms are scored by a forced answer after the continuation.",
+  "notes": "Continuations rewrite the true hop in 28, 32, 29 of 32 rows (Inkling, arms B, C, D) and the same for Qwen3-32B. Inkling uses a doubt word in 27 of 32 without the cue and 3 of 32 with it, so with the cue it re-derives without saying wait."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dynamics (superseded by relabel)",
+  "title": "Repair after a false step is explicit but not always",
+  "body": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, silent 12.9%, follow 5.9% of 1,109 rows.",
+  "image": "results/injection/extensions/dynamics/fig_correction_taxonomy.png",
+  "stats": [
+   {
+    "label": "Inkling single step, follow",
+    "value": "65/1,109",
+    "note": "5.9%; hard cohort (k=6-8) 61/509",
+    "tone": "red"
+   },
+   {
+    "label": "Inkling re-imposed step, follow",
+    "value": "206/1,105",
+    "note": "18.6% [16.2, 21.0]",
+    "tone": "dark"
+   },
+   {
+    "label": "Qwen3-32B, follow",
+    "value": "15/888",
+    "note": "2.6%; re-imposed 23/877",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, rule-based labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts. Source: results/injection/extensions/dynamics/. The plotted bars come from a partial snapshot; use the relabel counts.",
+  "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dynamics (superseded by relabel)",
+  "title": "Latency and monitor figure, partial-shard snapshot",
+  "body": "A monitor that trusts the written step is wrong far less often than first reported. Re-imposed failures rarely re-mention the true entity.",
+  "image": "results/injection/extensions/dynamics/fig_latency_and_monitor.png",
+  "stats": [
+   {
+    "label": "Foil rows, true entity never said",
+    "value": "158/206",
+    "note": "76.7% [70.5, 82.0]",
+    "tone": "red"
+   },
+   {
+    "label": "Text-follower monitor wrong",
+    "value": "94.1%",
+    "note": "Inkling, single step; re-imposed 81.4%",
+    "tone": "dark"
+   },
+   {
+    "label": "Foil rows citing a false fact",
+    "value": "32/206",
+    "note": "15.5%; quotes a fact not in the prompt",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, rule labels. Inkling and Qwen3-32B, synthetic cohorts. Source: results/injection/extensions/dynamics/. Figure values are from the partial snapshot; stats here are the corrected relabel numbers.",
+  "notes": "The figure plots correction latency and the text-follower monitor from the early snapshot. The stat cards use the corrected full-shard numbers from relabel. Twelve claims in the dynamics write-up are now wrong, listed in relabel/FINDINGS.md, including the 98-99% monitor mispredict claim, the 42/64 never-re-mentioned count (now 158/206), the 0/959 silent-restated count and the Qwen3-32B 99.1% explicit figure (now 98.0% single and 95.9% re-imposed)."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 k7",
+  "title": "The k=7 spike is about where the false step lands",
+  "body": "Inkling follows a single false step 60/262 when it lands in the first derivation, but only 1/247 after the answer is written.",
+  "image": "results/injection/extensions/k7/fig_k7.png",
+  "stats": [
+   {
+    "label": "Followed, first derivation",
+    "value": "60/262",
+    "note": "22.9% [18.2, 28.4] at k=6-8",
+    "tone": "red"
+   },
+   {
+    "label": "Followed, answer already written",
+    "value": "1/247",
+    "note": "k=6-8; 4/570 at k<=5",
+    "tone": "dark"
+   },
+   {
+    "label": "Followed, k=7 overall",
+    "value": "34/177",
+    "note": "19.2%; k=6 10/140, k=8 17/192",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, continuation to 3,000 tokens. Inkling, 3 passes, hard cohort (89 items, k=6-8). Source: results/injection/extensions/k7/. No model calls; position is not randomised and is confounded with item and trace style.",
+  "notes": "No new model calls: existing rows re-analysed. Within first-derivation edits the k7 minus k6 gap is +10.5 pp [-1.8, 22.2], so there is no reliable k=7 peak once composition and position are held fixed. Following rises with hops left: odds x1.65 per extra hop [1.37, 2.12]; at k=7 the first two hops are followed 22/57 (38.6%). Qwen3-32B on the same items follows 6/149, 5/163, 4/210 at k=6, 7, 8. The regression uses a ridge penalty, so odds ratios are shrunk. Reproduce: python -m src.cot.ext.k7."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 k7",
+  "title": "Followed false step by k and edit position",
+  "body": "Inkling, hard cohort. Edits placed after the answer was written are almost never followed.",
+  "header": [
+   "k",
+   "Answer written",
+   "Answer not yet written"
+  ],
+  "rows": [
+   [
+    "6",
+    "0/80",
+    "10/60"
+   ],
+   [
+    "7",
+    "0/52",
+    "34/125"
+   ],
+   [
+    "8",
+    "1/115",
+    "16/77"
+   ],
+   [
+    "k<=5 (re-check edits)",
+    "4/570",
+    "0/30 (first derivation)"
+   ],
+   [
+    "Qwen3-32B, all edits",
+    "6/149 k=6",
+    "5/163 k=7, 4/210 k=8"
+   ]
+  ],
+  "footer": "Text route, T=0. Inkling 3 passes, 509 rows over 89 items; Qwen3-32B on the same items. Source: results/injection/extensions/k7/. Wilson intervals ignore item clustering; one synthetic item set.",
+  "notes": "Answer written means Inkling's own trace had already stated the correct answer before the edit. The Qwen3-32B row gives its totals by k and is not split by position. Reading: the earlier claim of about 98% corrected mostly measured edits after the answer was written."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 relabel",
+  "title": "Inkling repairs silently more often than reported",
+  "body": "Single false step, Inkling, 1,109 rows: explicit 81.2%, silent 12.9%, followed 5.9%. The shift comes from the hard cohort.",
+  "image": "results/injection/extensions/relabel/fig_relabel.png",
+  "stats": [
+   {
+    "label": "Silent repair, Inkling hard",
+    "value": "99/509",
+    "note": "19.4% [16.2, 23.1]; silent among correct 22.1%",
+    "tone": "red"
+   },
+   {
+    "label": "Followed, Inkling hard, single",
+    "value": "61/509",
+    "note": "12.0% [9.4, 15.1]",
+    "tone": "dark"
+   },
+   {
+    "label": "Silent repair, Qwen3-32B",
+    "value": "1/1,032",
+    "note": "Repairs are verbalised",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, rule labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts (hard = k=6-8). Source: results/injection/extensions/relabel/. Rows within an item are not independent; silent includes recap re-copying.",
+  "notes": "Recomputed on full shards. Counts for Inkling single by cohort (explicit/silent/follow): shared_or 278/20/2 of 300, Adam held-out 274/24/2 of 300, hard 349/99/61 of 509. Re-imposed: 243/5/50, 238/6/55, 351/56/101. In 17/56 hard re-imposed silent rows the true entity is never written. Hand check of 60 random Inkling rows agreed in 59/60. For Inkling a correct answer does not certify the written reasoning: 7 to 22% of correct traces keep an unretracted false intermediate. Reproduce: python -m src.cot.ext.relabel --out results/injection/extensions/relabel."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 relabel",
+  "title": "Explicit, silent and followed repairs by cohort",
+  "body": "Inkling, one false step then free continuation. The old 91.7/6.5/1.9 split came from a partial pool.",
+  "header": [
+   "Cohort (k)",
+   "n",
+   "Explicit",
+   "Silent",
+   "Followed"
+  ],
+  "rows": [
+   [
+    "Shared (2-5)",
+    "300",
+    "278",
+    "20",
+    "2"
+   ],
+   [
+    "Adam held-out (2-4)",
+    "300",
+    "274",
+    "24",
+    "2"
+   ],
+   [
+    "Hard (6-8)",
+    "509",
+    "349",
+    "99",
+    "61"
+   ],
+   [
+    "Qwen3-32B shared",
+    "300",
+    "295",
+    "0",
+    "4"
+   ],
+   [
+    "Qwen3-32B Adam",
+    "299",
+    "298",
+    "0",
+    "1"
+   ],
+   [
+    "Qwen3-32B hard",
+    "433",
+    "418",
+    "1",
+    "14"
+   ]
+  ],
+  "footer": "Text route, T=0, rule labels. Source: results/injection/extensions/relabel/. Counts are rows; other answers (0 to 1 per cell) are not shown. MuSiQue rows are excluded because their silent rates are inflated by broken edits.",
+  "notes": "Other is 0 for all Inkling single cells and 1 for the Qwen3-32B shared cohort. Qwen3-32B marker fires in 210/1,201 true-step controls, so its explicit label is loose."
+ }
+]
