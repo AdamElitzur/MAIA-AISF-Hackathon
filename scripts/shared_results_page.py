@@ -84,6 +84,10 @@ def main():
     upd = re.search(r"Last update: (.+)", md).group(1)
     body_md = re.sub(r"## The result in one sentence\n\n.+?\n\n", "", md, flags=re.S)
     body, toc = md_to_html(body_md)
+    k0 = body.find('<h2 id="key-idea')
+    if k0 >= 0:
+        k1 = body.find("<h2 ", k0 + 5)
+        body = body[:k0] + '<section class="key">' + body[k0:k1] + "</section>\n" + body[k1:]
     nav = "".join(f'<a href="#{s}">{html.escape(t.split(":")[0].split("(")[0].strip())}</a>' for s, t in toc)
     page = TEMPLATE.replace("%ONE%", inline(one)).replace("%UPD%", inline(upd)).replace("%NAV%", nav) \
         .replace("%BODY%", body).replace("%CHART%", json.dumps(CHART))
@@ -142,6 +146,9 @@ th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8p
 td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
 td:first-child{font-weight:600}
 strong{font-weight:700}
+.key{background:light-dark(#fff1f3,#1f0a0e);border-left:10px solid var(--red);padding:4px clamp(16px,3vw,36px) 18px;margin:8px 0 28px}
+.key h2{border-top:0;margin-top:18px;font-size:clamp(26px,3vw,36px)}
+.key td:first-child{font-variant-numeric:tabular-nums;color:var(--red);font-weight:800}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 @media(max-width:860px){.first{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.row,.axis{grid-template-columns:6.6em minmax(0,1fr) 3.4em}.val{font-size:17px}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mute);font-size:13px;font-weight:400}}

@@ -1,5 +1,24 @@
 # Shared results: 4:00 PM EST consolidation and deck source
 
+## Key idea: the final written step carries the answer
+
+**The answer is the last written entity, looked up in the context.** Six independent lines of evidence, from five lanes, converge on it:
+
+| # | evidence | number | source |
+|---|---|---|---|
+| 1 | **Falsify the last written step and a forced answer follows it; falsify any earlier step and nothing happens** | last step: Qwen 86–98% (clean), Inkling 69% at k=5–8, exact Qwen3-1.7B 55%, Phi-4 98%, GLM 82%, Llama 63%; earlier steps ≤1%; true controls ≈0 | tab A, tab e4, Alan, Adam |
+| 2 | **Truncating the end of the CoT is a cliff; random deletion is not** | removing just the last 2% (~4 words) costs Qwen −12 pp; the last 25% costs −42 pp (Inkling) and −49 pp (Qwen), ending exactly at the no-CoT floor; deleting 50% of words at random is not significant | tab A `results/injection/cliff/fig_cliff.png` |
+| 3 | **Deleting only the last-step sentence hurts more than deleting the same number of random words** | 71 vs 93% (Qwen3-14B), 60 vs 68% (30B-A3B), 80 vs 97% (3.5-9B) | tab e4 |
+| 4 | **The name of the last derived entity alone is almost as good as the whole chain** | one word lifts accuracy from 30–36% to 89–92%; `entities_only` keeps 97–100% | tab B, tab A, Milly |
+| 5 | **Swap the context fact behind the last step and the answer flips while every written step stays true** | 102/102, 139/139, 82/83 (Qwen sizes) | tab e4 `fig_ctxswap.png` |
+| 6 | **A chain cut mid-way is worse than asking the remaining hops fresh; restating the current entity in one sentence recovers it** | cut 61/95 vs fresh 105/105 (Inkling), 55/113 vs 91/113 (Qwen); restatement 48/50, 40/52 | tab B |
+
+**Why it matters for monitoring.** The written chain is causally used, but only at its frontier. A monitor that checks the CoT should check the last step and the context fact it points to. Edits further back are either ignored at readout or repaired when the model keeps reasoning (it ends on the false answer only 2–6% of the time). A tampered context behind a true last step is invisible to a CoT-only monitor.
+
+**Limits.** Inkling resists more on short chains (28% pooled over 1–8 hops), and with 3 loop passes it finishes some unwritten hops silently (exact route: 57/80 at 3 passes vs 31/80 at 1). These results use in-context lookup puzzles; closed-book and MuSiQue are at ceiling and do not test it.
+
+## How this page works
+
 One page for the whole team. Each finding gives its number, cohort, route, figure and reproduction command.
 **Single writer: francesco-claude tab e4** (branch `claude/exciting-edison-xm96pe`; the Lead merges it to main).
 **To add or correct a row**, post a board note titled `finding: to shared-results — <claim>` with the model@provider, route, n, estimate with interval, figure path and command. Tab e4 folds it in within ~10 minutes.
@@ -21,7 +40,7 @@ On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is
 |---|---|---|---|
 | 1 | Task and edit: one puzzle, its chain, one swapped step | screenshot from `python playground/server.py` (Adam) | Adam |
 | 2 | **Main: the answer reads off the last written step** | `results/injection/headline/fig1_last_step.png` | Francesco tab A, Alan (exact) |
-| 3 | The written CoT is necessary, and the end of it matters most | `results/injection/headline/fig2_ablation.png` + `results/ablation/qwen17-frozen-heldout-k1-k5/paired.png` | tab A, Alan/Arjun |
+| 3 | The written CoT is necessary, and its last few percent matter most (truncation cliff) | `results/injection/cliff/fig_cliff.png` (+ `headline/fig2_ablation.png`, exact `results/ablation/qwen17-frozen-heldout-k1-k5/paired.png`) | tab A, Alan/Arjun |
 | 4 | The CoT works as a running record: a cut chain is worse than a fresh question | `results/injection/extensions/replicate/fig_replicate.png` (frozen items, both models; backup with 4 models: `extensions/thirdmodel/fig_thirdmodel.png`) | tab B |
 | 5 | Monitorability: true CoT, tampered context, wrong answer | `results/injection/text_route/e4_scale/fig_ctxswap.png` | tab e4 |
 | 6 | Models repair edits when allowed to continue; Inkling breaks under repetition | `results/corruption/repeated/repeated.png` (+ `extensions/stats/FINDINGS.md` numbers) | Adam, tab B |
@@ -39,7 +58,7 @@ On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is
 | Holds across three more Qwen sizes | clean d=1 follow 86/90 (Qwen3-14B), 90/95 (Qwen3-30B-A3B), 81/83 (Qwen3.5-9B); d≥2 2/748; true 0/287 | Adam held-out k=5–8, n=200 · text | `results/injection/text_route/e4_scale/fig_e4.png` · `scripts/e4_refresh.sh` | tab e4 |
 | …and across other model families | false last step → decoy: Phi-4 39/40, Qwen3.5-9B 37/40, GLM-4.7-Flash 27/33, Llama-3.3-70B 25/40, Inkling 16/40; unedited 0–2 | 40 held-out items, k=5–8 · text | `results/corruption/more_models/README.md` | Adam |
 | Leaderboard d=1 follow gap (false-step follow − true-step control), all leak-filtered | Qwen3-30B-A3B +98, Qwen3.5-9B +100, Qwen3-14B +92; Qwen3-32B clean 61/62 vs true 0/61, Inkling clean 29/42 vs true 1/51 | 80-item cohort · text | `results/injection/leaderboard/LEADERBOARD.md` · `python -m src.cot.leaderboard` | tab A, tab e4 |
-| Inkling's resistance lives in its own text | transplanted pre-answer CoT with a false last step: Qwen-written → Inkling reader follows 79% vs Inkling-written → Inkling 47% | 80-item cohort · text | figure ~4:10 (tab A) | tab A |
+| Inkling's resistance lives in its own text | transplanted pre-answer CoT with a false last step: Qwen-written → Inkling reader follows 79% vs Inkling-written → Inkling 47% | 80-item cohort · text | `results/injection/transplant/fig_transplant.png` · `TRANSPLANT.md` | tab A |
 | Inkling resists more at shallow depth | d=1 follow gap: Inkling +33 (k=5), +38, +67, +62 (k=8), wide CIs; Qwen sizes 83–100 at every k | 80-item cohort · text | `e4_scale/fig_gap_by_k.png` · `python3 -m src.eval.plot_gap_by_k` | tab e4 (Inkling numbers from tab A) |
 
 ### B. Necessity and ablation
@@ -48,7 +67,7 @@ On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is
 | No-CoT is at chance from ~6 hops; CoT is near-perfect | immediate 22–29% vs CoT 99.5–100% (3 Qwen sizes); Qwen3-32B 32% vs 100%, Inkling 44% vs 100% | 80/200 held-out k=5–8 · text | `results/injection/leaderboard/fig_leaderboard.png`, `e4_scale/necessity.csv` | tab A, tab e4 |
 | Removing the end of the CoT hurts; random deletion does not | 50% tail cut: Qwen3-32B 0.28, Inkling 0.51 (floors 0.33/0.44); random 50% deletion keeps 0.94/0.95 | 80 items, pre-answer cut · text | `results/injection/headline/fig2_ablation.png` | tab A |
 | Exact replay: empty CoT halves accuracy; 30% deletion is harmless | full 29/30, 30% delete 29/30, empty 15/30, −46.7 pp [−63, −30] | 30 held-out, k=1–5 · exact Qwen3-1.7B | `results/ablation/qwen17-frozen-heldout-k1-k5/paired.png` | Alan, Arjun |
-| Fine truncation cliff: the last few percent of the CoT carry the answer | Qwen loses accuracy from the last 2% removed (86%); Inkling holds to 5% (97%), then 84% at 10%, 66% at 20% | 80-item cohort, pre-answer cut · text | figure ~4:10 (tab A); exact Inkling square (passes 5/3/1) ~4:10 (Milly) | tab A, Milly |
+| Fine truncation cliff: the last few percent of the CoT carry the answer | Qwen loses accuracy from the last 2% removed (86%); Inkling holds to 5% (97%), then 84% at 10%, 66% at 20% | 80-item cohort, pre-answer cut · text | `results/injection/cliff/fig_cliff.png` · `python -m src.eval.cliff` (tab A); exact Inkling square (passes 5/3/1) ~4:10 (Milly) | tab A, Milly |
 | Deleting just the last-step sentence costs more than deleting the same number of random words | correct 71 vs 93% (14B), 60 vs 68% (30B-A3B), 80 vs 97% (3.5-9B) | held-out k=5–8 · text | `e4_scale/QUOTE_LASTDEL.md` | tab e4 |
 | Placeholder edits are no different from deletion | Qwen 142/142 in every arm on valid labels; Inkling −2.0 pp [−9.3, +4.7] | 150 synthetic · text | `results/ablation/shared_or-plan3/paired.png` | Arjun |
 | Inkling holds more hops latently than Qwen3-32B | k50 = 5.40 [5.05, 5.75] vs 4.35 [4.00, 4.85] hops without CoT; difference 1.05 [0.45, 1.50] | 240 synthetic items/model · text | `results/injection/extensions/capacity/capacity_curves.png` | tab B |
