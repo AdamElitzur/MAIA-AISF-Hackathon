@@ -7,6 +7,7 @@ from pathlib import Path
 import random
 
 ARMS = ('full', 'delete30', 'underscore30', 'empty')
+PERCENT = dict(zip(ARMS, (0, 30, 30, 100)))
 KEYS = ('run_id', 'item_id', 'trace_id')
 
 
@@ -17,6 +18,26 @@ def read_jsonl(path):
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def export_scores(run, out, result):
+    """Publish only answer readouts, selected positions and run metadata."""
+    rows = read_jsonl(run / 'interventions.jsonl')
+    fields = (*KEYS, 'intervention', 'status', 'answer', 'gold', 'hop_count', 'split',
+              'selected_indices', 'source_count', 'retained_count')
+    with (out / 'interventions.sanitized.jsonl').open('w', encoding='utf-8') as file:
+        for row in rows:
+            record = {key: row[key] for key in fields}
+            valid = row['status'] == 'ok'
+            record.update(
+                model=result['model'], model_revision=result['model_revision'],
+                route='exact', source='model', bench='synthetic-hops',
+                param=PERCENT[row['intervention']],
+                correct=(row['answer'] == row['gold']) if valid else None,
+                token_preservation='exact' if valid else None,
+                full_matches_original=True if valid and row['intervention'] == 'full' else None,
+            )
+            file.write(json.dumps(record) + '\n')
 
 
 def analyze(run):
@@ -92,6 +113,7 @@ def main():
     result = analyze(args.run)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / 'summary.json').write_text(json.dumps(result, indent=2)+'\n')
+    export_scores(args.run, args.out, result)
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
