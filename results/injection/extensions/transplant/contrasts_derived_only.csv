@@ -1,0 +1,19 @@
+contrast,hops_left,diff,ci_lo,ci_hi,n_items_paired
+reader_Inkling:other_writer_minus_own_writer,1,0.048,0.012,0.095,84
+writer_Inkling:reader_Inkling_minus_reader_Qwen,1,0.024,-0.048,0.095,84
+reader_Qwen3-32B:other_writer_minus_own_writer,1,-0.083,-0.143,-0.036,84
+writer_Qwen3-32B:reader_Inkling_minus_reader_Qwen,1,-0.012,-0.048,0.024,84
+"Inkling_own_derived_only_acc(correct/n in diff,n cols)",1,,78,,84
+"Qwen3-32B_own_derived_only_acc(correct/n in diff,n cols)",1,,83,,84
+reader_Inkling:other_writer_minus_own_writer,2,0.025,-0.038,0.101,79
+writer_Inkling:reader_Inkling_minus_reader_Qwen,2,0.089,-0.013,0.203,79
+reader_Qwen3-32B:other_writer_minus_own_writer,2,-0.013,-0.089,0.063,79
+writer_Qwen3-32B:reader_Inkling_minus_reader_Qwen,2,0.101,0.0,0.203,79
+"Inkling_own_derived_only_acc(correct/n in diff,n cols)",2,,71,,79
+"Qwen3-32B_own_derived_only_acc(correct/n in diff,n cols)",2,,65,,79
+reader_Inkling:other_writer_minus_own_writer,3,0.013,-0.076,0.101,79
+writer_Inkling:reader_Inkling_minus_reader_Qwen,3,0.051,-0.076,0.177,79
+reader_Qwen3-32B:other_writer_minus_own_writer,3,0.139,0.051,0.241,79
+writer_Qwen3-32B:reader_Inkling_minus_reader_Qwen,3,0.203,0.076,0.329,79
+"Inkling_own_derived_only_acc(correct/n in diff,n cols)",3,,49,,79
+"Qwen3-32B_own_derived_only_acc(correct/n in diff,n cols)",3,,34,,79
