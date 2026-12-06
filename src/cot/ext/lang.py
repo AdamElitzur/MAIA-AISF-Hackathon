@@ -220,7 +220,7 @@ def analyze():
     ax.set_xticks(range(len(ARMS))); ax.set_xticklabels([lab[a] for a in ARMS], fontsize=9)
     ax.set_ylim(0, 1.12); ax.set_ylabel("forced-answer accuracy (1 hop left)")
     ax.set_title("The answer survives another language but not altered entity names", fontsize=11, loc="left")
-    ax.spines[["top", "right"]].set_visible(False); ax.legend(frameon=False, loc="lower left", fontsize=9)
+    ax.spines[["top", "right"]].set_visible(False); ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.0, 0.6), fontsize=9)
     fig.tight_layout(); fig.savefig(OUT / "fig_lang.png", dpi=160)
 
 
