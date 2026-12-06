@@ -1,13 +1,13 @@
 ---
-title: Publish flag-policy v2 fixture and splits
+title: Publish reusable multi-hop puzzles and gold/foil paths
 status: open
 lane: data
 owner: -
 branch: -
-created: 2026-12-06 kickoff
+created: 2026-12-06 PLAN3 integration
 result: -
 ---
 
 ## Done when
 
-- Post a fixture immediately. Verify independent train, pilot and held-out seeds, four flag rows per train puzzle, cyclic foils and balanced near misses.
+- Validate 1–4 hops, option labels, intermediate paths and a frozen held-out seed order. Share the fixture and generator command.

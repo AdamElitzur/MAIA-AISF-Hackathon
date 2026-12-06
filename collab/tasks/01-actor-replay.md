@@ -1,13 +1,13 @@
 ---
-title: Prove same-index edits and common-flag replay
+title: Alan: capture and ablate exact Qwen reasoning
 status: open
 lane: actor
 owner: -
 branch: -
-created: 2026-12-06 kickoff
+created: 2026-12-06 PLAN3 integration
 result: -
 ---
 
 ## Done when
 
-- Smoke-test four candidate IDs and full replay. Verify matched edit indices, underscore length and shared-prompt empty logits. Publish a command and ETA.
+- Verify one natural trace then compare full, matched deletion and substitution, and empty. Publish IDs, command and GPU ETA.

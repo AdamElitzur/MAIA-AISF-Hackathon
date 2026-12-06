@@ -1,5 +1,5 @@
 ---
-title: Record owners, GPU status and the route decision
+title: Record five owners, GPU reservations and the consolidation decision
 status: claimed
 lane: lead
 owner: alan-codex
@@ -10,4 +10,4 @@ result: -
 
 ## Done when
 
-- Publish handles and branches, artifact location, form fields and the 2:45 route decision. Include failed gates and the pilot seed/config.
+- Publish handles and branches, artifact location, form fields and the 4:00 consolidation decision. Include failed gates and the frozen seed/config.

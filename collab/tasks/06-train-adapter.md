@@ -1,11 +1,11 @@
 ---
 title: Train and gate a small Qwen flag-policy adapter
-status: open
+status: deferred
 lane: train
 owner: -
 branch: -
 created: 2026-12-06 flag-policy pivot
-result: -
+result: PLAN3 and mentor feedback prioritize frozen models. Use a released sandbagging model only as a follow-up.
 ---
 
 ## Done when
