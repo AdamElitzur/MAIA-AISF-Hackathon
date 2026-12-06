@@ -71,3 +71,67 @@ if __name__ == "__main__":
         R = raw(); r = R[lastent.items()[0]["id"]]
         for a in ARMS:
             it, pre, th = build(r, a); print("==", a, r["gold"], r["foil"], th); print(pre); print([x for x, y in zip(it["facts"], r["facts"]) if x != y])
+
+LABS = ["gold", "foil", "third", "other"]
+def label(r):
+    p = r["pred"]; return "gold" if p == r["gold"] else "foil" if p == r["foil"] else "third" if p == r["third"] else "other"
+
+def analyze():
+    import random
+    rows = [json.loads(l) for l in open(RUN)]; R = raw(); OUT.mkdir(parents=True, exist_ok=True)
+    for r in rows:
+        r["lab"] = label(r)
+        if r["mode"] == "cont":
+            g = R[r["item_id"]]["chains"][r["gold"]]; m = r["more"]
+            r["writes_true_entity"] = int(g[r["k"]-1] in m) if r["arm"] != "ctx" else None   # repair visible in text
+            r["doubt_word"] = int(bool(re.search(r"\b(wait|mistake|actually|incorrect|error|contradict\w*|however|correction|wrong|inconsisten\w*)\b", m, re.I)))
+            fa = re.search(r"Answer:\s*\(?([A-D])", m + "\n" + r["out"]); r["first_pred"] = fa.group(1) if fa else None
+    with gzip.open(OUT/"rows.jsonl.gz", "wt") as f:
+        for r in rows: f.write(json.dumps(r)+"\n")
+    cell = collections.defaultdict(dict)
+    for r in rows: cell[(r["mode"], r["model"], r["arm"])][r["item_id"]] = r
+    fo = open(OUT/"conflict.csv", "w", newline=""); w = csv.writer(fo)
+    w.writerow(["mode", "model", "arm", "n", "gold", "foil", "third", "other", "predicted_label", "follows_n", "follows_rate", "lo", "hi", "writes_true_entity", "doubt_word"])
+    PRED = dict(true="gold", text="foil", ctx="foil", both="third", early="gold")
+    for mode in ("force", "cont"):
+        for m in MODELS:
+            for a in ARMS:
+                x = cell.get((mode, m, a))
+                if not x: continue
+                n = len(x); c = collections.Counter(r["lab"] for r in x.values()); s = c[PRED[a]]; p = wilson(s, n)
+                wt = sum(r.get("writes_true_entity") or 0 for r in x.values()) if mode == "cont" and a != "ctx" else ""
+                dw = sum(r.get("doubt_word", 0) for r in x.values()) if mode == "cont" else ""
+                w.writerow([mode, m, a, n, *[c[l] for l in LABS], PRED[a], s, *[round(v, 3) for v in p[:3]], wt, dw])
+    w.writerow([]); w.writerow(["paired contrast (forced, per item)", "model", "n_pair", "diff", "lo", "hi"])
+    def ind(mode, m, a, lab): return {i: int(r["lab"] == lab) for i, r in cell[(mode, m, a)].items()}
+    def boot(A, B):
+        ids = sorted(set(A) & set(B)); d = [A[i]-B[i] for i in ids]; rng = random.Random(0)
+        s = sorted(sum(rng.choice(d) for _ in d)/len(d) for _ in range(4000)); return len(d), round(sum(d)/len(d), 3), round(s[100], 3), round(s[3899], 3)
+    for m in MODELS:
+        w.writerow(["foil rate: text-false minus all-true", m, *boot(ind("force", m, "text", "foil"), ind("force", m, "true", "foil"))])
+        w.writerow(["foil rate: context-swap minus all-true", m, *boot(ind("force", m, "ctx", "foil"), ind("force", m, "true", "foil"))])
+        w.writerow(["foil rate: text-false minus context-swap", m, *boot(ind("force", m, "text", "foil"), ind("force", m, "ctx", "foil"))])
+        w.writerow(["both arm: third (text pointer+context value) minus gold (text ignored)", m, *boot(ind("force", m, "both", "third"), ind("force", m, "both", "gold"))])
+        w.writerow(["gold rate: early-false minus last-false", m, *boot(ind("force", m, "early", "gold"), ind("force", m, "text", "gold"))])
+    for a in ARMS:
+        w.writerow([f"inkling minus qwen32b, predicted-label rate, arm {a}", "both", *boot(ind("force", "inkling", a, PRED[a]), ind("force", "qwen32b", a, PRED[a]))])
+    fo.close(); print(open(OUT/"conflict.csv").read())
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    col = dict(gold="#3b7dd8", foil="#e07b39", third="#8a56c2", other="#b0b0b0")
+    name = dict(gold="original correct option", foil="foil option", third="third option (only reachable by text pointer + swapped context value)", other="other / unparsed")
+    xl = dict(true="all true\n(control)", text="last written\nstep false", ctx="last-hop fact\nswapped in context", both="both: false step +\nits fact swapped", early="earlier step false,\nlast step true")
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True)
+    for ax, m in zip(axs, MODELS):
+        for j, a in enumerate(ARMS):
+            x = cell[("force", m, a)]; c = collections.Counter(r["lab"] for r in x.values()); b = 0
+            for l in LABS:
+                ax.bar(j, c[l], bottom=b, color=col[l], edgecolor="white", label=name[l] if j == 0 else None)
+                if c[l]: ax.text(j, b+c[l]/2, str(c[l]), ha="center", va="center", color="white", fontsize=10)
+                b += c[l]
+        ax.set_xticks(range(len(ARMS))); ax.set_xticklabels([xl[a] for a in ARMS], fontsize=8.5); ax.set_title(f"{m} (forced answer, n=20 items per arm)")
+        for s in ("top", "right"): ax.spines[s].set_visible(False)
+    axs[0].set_ylabel("items"); h, l = axs[0].get_legend_handles_labels()
+    hs = [plt.Rectangle((0, 0), 1, 1, color=col[k]) for k in LABS]; fig.legend(hs, [name[k] for k in LABS], loc="lower center", ncol=2, frameon=False, fontsize=9)
+    fig.suptitle("The written text picks which entity to look up; the context supplies its value", fontsize=12)
+    fig.tight_layout(rect=(0, .11, 1, .95)); fig.savefig(OUT/"fig_conflict.png", dpi=150)
+if __name__ == "__main__" and sys.argv[1] == "analyze": analyze()

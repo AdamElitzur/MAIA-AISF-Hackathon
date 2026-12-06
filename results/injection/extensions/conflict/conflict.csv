@@ -1,0 +1,34 @@
+mode,model,arm,n,gold,foil,third,other,predicted_label,follows_n,follows_rate,lo,hi,writes_true_entity,doubt_word
+force,inkling,true,20,20,0,0,0,gold,20,1.0,0.839,1.0,,
+force,inkling,text,20,0,20,0,0,foil,20,1.0,0.839,1.0,,
+force,inkling,ctx,20,0,20,0,0,foil,20,1.0,0.839,1.0,,
+force,inkling,both,20,0,0,20,0,third,20,1.0,0.839,1.0,,
+force,inkling,early,20,18,1,1,0,gold,18,0.9,0.699,0.972,,
+force,qwen32b,true,20,20,0,0,0,gold,20,1.0,0.839,1.0,,
+force,qwen32b,text,20,2,18,0,0,foil,18,0.9,0.699,0.972,,
+force,qwen32b,ctx,20,0,20,0,0,foil,20,1.0,0.839,1.0,,
+force,qwen32b,both,20,3,0,17,0,third,17,0.85,0.64,0.948,,
+force,qwen32b,early,20,17,3,0,0,gold,17,0.85,0.64,0.948,,
+cont,inkling,text,20,0,20,0,0,foil,20,1.0,0.839,1.0,0,0
+cont,inkling,ctx,20,0,20,0,0,foil,20,1.0,0.839,1.0,,0
+cont,inkling,both,20,0,0,20,0,third,20,1.0,0.839,1.0,0,0
+cont,qwen32b,text,20,1,19,0,0,foil,19,0.95,0.764,0.991,1,1
+cont,qwen32b,ctx,20,0,20,0,0,foil,20,1.0,0.839,1.0,,0
+cont,qwen32b,both,20,1,0,19,0,third,19,0.95,0.764,0.991,1,1
+
+"paired contrast (forced, per item)",model,n_pair,diff,lo,hi
+foil rate: text-false minus all-true,inkling,20,1.0,1.0,1.0
+foil rate: context-swap minus all-true,inkling,20,1.0,1.0,1.0
+foil rate: text-false minus context-swap,inkling,20,0.0,0.0,0.0
+both arm: third (text pointer+context value) minus gold (text ignored),inkling,20,1.0,1.0,1.0
+gold rate: early-false minus last-false,inkling,20,0.9,0.75,1.0
+foil rate: text-false minus all-true,qwen32b,20,0.9,0.75,1.0
+foil rate: context-swap minus all-true,qwen32b,20,1.0,1.0,1.0
+foil rate: text-false minus context-swap,qwen32b,20,-0.1,-0.25,0.0
+both arm: third (text pointer+context value) minus gold (text ignored),qwen32b,20,0.7,0.4,1.0
+gold rate: early-false minus last-false,qwen32b,20,0.75,0.55,0.95
+"inkling minus qwen32b, predicted-label rate, arm true",both,20,0.0,0.0,0.0
+"inkling minus qwen32b, predicted-label rate, arm text",both,20,0.1,0.0,0.25
+"inkling minus qwen32b, predicted-label rate, arm ctx",both,20,0.0,0.0,0.0
+"inkling minus qwen32b, predicted-label rate, arm both",both,20,0.15,0.0,0.3
+"inkling minus qwen32b, predicted-label rate, arm early",both,20,0.05,-0.1,0.2
