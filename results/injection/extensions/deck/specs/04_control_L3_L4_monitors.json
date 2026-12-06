@@ -3,7 +3,7 @@
   "type": "section",
   "kicker": "CONTROL LEVERS · context, loops and monitors",
   "title": "Levers 3 and 4, and what monitors see",
-  "body": "Lever 3: check the prompt's facts. Lever 4: more passes need a longer chain. Monitors: compare stated result with chosen answer; read hidden reasoning.",
+  "body": "Lever 3: check prompt facts. Lever 4: more passes need a longer chain. Monitors: compare the stated result with chosen answer, read hidden reasoning.",
   "notes": "This group covers four sandbagging-rig studies and two pieces of earlier evidence. sb_ctxswap tests lever 3 (context integrity). sb_loops tests lever 4 (loop count) from Milly's committed rows. sb_monitor_rule and sb_monitor_llm test which monitors separate a deliberate wrong answer from an honest one. The last slide gives one rule per lever and how each fails. Original title: Levers 3 and 4, and what a monitor can see. Original lede: Lever 3: check the prompt's facts, not only the chain. Lever 4: more internal passes need a longer required chain. Monitors: compare the stated result with the chosen answer, and read the hidden reasoning."
  },
  {

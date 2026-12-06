@@ -2,7 +2,7 @@
  {
   "type": "section",
   "kicker": "CONTROL LEVERS · synthesis",
-  "title": "Four control levers: what holds or breaks",
+  "title": "Four control levers: what holds, breaks",
   "body": "A synthesis of committed look-up evidence and 22 round-9 sandbag-rig studies (22 of 22 folded in). No new model calls.",
   "footer": "Source: results/injection/extensions/control (CONTROL.md, control.csv, fig_control.png). Text route, Inkling and Qwen3-32B, instructed (not trained) sandbagging on synthetic chains.",
   "notes": "This section summarises results/injection/extensions/control/CONTROL.md. It folds existing look-up studies and the round-9 sandbag rig into four levers: L1 make the trigger longer than silent capacity, L2 check the last written steps and resample, L3 check the context against a trusted copy, L4 re-measure when passes or model change. Every number is copied from a committed file as x/n. Rebuild with python3 src/cot/ext/control.py. Original title: Four control levers: what holds, what breaks."
