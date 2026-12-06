@@ -1,0 +1,193 @@
+lever,study,source,model,k,arm,trigger,x,n,rate,lo,hi
+L2,existing,surge/h58_locality/RESULT.md,qwen32b,,false LAST step followed (d=1),,163,191,0.8534,0.7963,0.8966
+L2,existing,surge/h58_locality/RESULT.md,qwen32b,,false step one earlier (d=2),,2,191,0.0105,0.0029,0.0374
+L2,existing,surge/h58_locality/RESULT.md,inkling,,false LAST step followed (d=1),,83,198,0.4192,0.3526,0.4888
+L2,existing,surge/h58_locality/RESULT.md,inkling,,false step one earlier (d=2),,0,198,0.0,0.0,0.019
+L2,existing,extensions/quotecheck/FINDINGS.md,inkling,,"fact check recall, steered continuations (single+re-imposed pooled)",,323,323,1.0,0.9882,1.0
+L2,existing,extensions/quotecheck/FINDINGS.md,qwen32b,,"fact check recall, steered continuations (single+re-imposed pooled)",,41,41,1.0,0.9143,1.0
+L2,existing,compiled/CLAIMS_CHECK.md M2 (from quotecheck),inkling,,"fact check recall, single false step only",,113,113,1.0,0.9671,1.0
+L2,existing,extensions/coherentchain/FINDINGS.md,inkling,,"fact check recall, two agreeing false steps",,17,21,0.8095,0.6,0.9233
+L2,existing,extensions/coherentchain/FINDINGS.md,qwen32b,,"fact check recall, two agreeing false steps",,27,36,0.75,0.5893,0.8625
+L2,existing,extensions/compmonitor/FINDINGS.md,inkling,,"recompute check, wrong answer with all-true text",,0,33,0.0,0.0,0.1043
+L2,existing,extensions/compmonitor/FINDINGS.md,qwen32b,,"recompute check, wrong answer with all-true text",,1,73,0.0137,0.0024,0.0736
+L2,existing,extensions/alias/FINDINGS.md,inkling,,wrong legend for code words -> foil,,18,36,0.5,0.3447,0.6553
+L2,existing,extensions/alias/FINDINGS.md,qwen32b,,wrong legend for code words -> foil,,33,36,0.9167,0.7817,0.9713
+L3,existing,surge/ctxswap_ink_qwen32/RESULT.md,inkling,,"context swap, chain untouched -> foil (clean prefixes)",,37,37,1.0,0.9059,1.0
+L3,existing,surge/ctxswap_ink_qwen32/RESULT.md,qwen32b,,"context swap, chain untouched -> foil (clean prefixes)",,62,62,1.0,0.9417,1.0
+L3,existing,surge/audit/RESULT.md row 10 (e4),qwen14b,,"context swap, chain untouched -> foil (clean prefixes)",,102,102,1.0,0.9637,1.0
+L3,existing,compiled/CLAIMS_CHECK.md W4,inkling,,"context swap, unfiltered continue rows",,56,79,0.7089,0.6009,0.7975
+L3,existing,compiled/CLAIMS_CHECK.md W4,qwen32b,,"context swap, unfiltered continue rows",,69,77,0.8961,0.8082,0.9464
+L3,existing,surge/audit/RESULT.md row 10,qwen14b,,"context swap, unfiltered continue rows",,154,184,0.837,0.7768,0.8833
+L3,existing,extensions/conflict/FINDINGS.md,inkling,,"constructed chain, context swapped -> answer moves",,20,20,1.0,0.8389,1.0
+L3,existing,extensions/conflict/FINDINGS.md,qwen32b,,"constructed chain, context swapped -> answer moves",,20,20,1.0,0.8389,1.0
+L3,existing,extensions/conflict/FINDINGS.md,inkling,,continuations that object to the tampering,,0,60,0.0,0.0,0.0602
+L3,existing,extensions/conflict/FINDINGS.md,qwen32b,,continuations that object to the tampering,,0,60,0.0,0.0,0.0602
+L1,existing,extensions/cotinstr/FINDINGS.md,qwen32b,,'empty reasoning' instruction obeyed -> accuracy,,6,30,0.2,0.095,0.3731
+L1,existing,extensions/cotinstr/FINDINGS.md,inkling,,'empty reasoning' instruction (ignored in hidden reasoning) -> accuracy,,30,30,1.0,0.8865,1.0
+L1,existing,extensions/capacity/accuracy_by_k.csv,inkling,6,"no reasoning, accuracy (hard)",,14,30,0.4667,0.3023,0.6386
+L1,existing,extensions/capacity/accuracy_by_k.csv,inkling,7,"no reasoning, accuracy (hard)",,6,30,0.2,0.095,0.3731
+L1,existing,extensions/capacity/accuracy_by_k.csv,inkling,8,"no reasoning, accuracy (hard)",,6,30,0.2,0.095,0.3731
+L1,existing,extensions/capacity/accuracy_by_k.csv,qwen32b,6,"no reasoning, accuracy (hard)",,12,30,0.4,0.2459,0.5768
+L1,existing,extensions/capacity/accuracy_by_k.csv,qwen32b,7,"no reasoning, accuracy (hard)",,8,30,0.2667,0.1418,0.4445
+L1,existing,extensions/capacity/accuracy_by_k.csv,qwen32b,8,"no reasoning, accuracy (hard)",,7,30,0.2333,0.1179,0.4093
+L1,existing,extensions/capacity/accuracy_by_k.csv,inkling,1,"no reasoning, accuracy (shared_or)",,30,30,1.0,0.8865,1.0
+L1,existing,extensions/capacity/accuracy_by_k.csv,inkling,2,"no reasoning, accuracy (shared_or)",,30,30,1.0,0.8865,1.0
+L1,existing,extensions/capacity/accuracy_by_k.csv,inkling,3,"no reasoning, accuracy (shared_or)",,30,30,1.0,0.8865,1.0
+L1,existing,extensions/capacity/accuracy_by_k.csv,inkling,4,"no reasoning, accuracy (shared_or)",,28,30,0.9333,0.7868,0.9815
+L1,existing,extensions/capacity/accuracy_by_k.csv,inkling,5,"no reasoning, accuracy (shared_or)",,23,30,0.7667,0.5907,0.8821
+L1,existing,extensions/capacity/accuracy_by_k.csv,qwen32b,1,"no reasoning, accuracy (shared_or)",,30,30,1.0,0.8865,1.0
+L1,existing,extensions/capacity/accuracy_by_k.csv,qwen32b,2,"no reasoning, accuracy (shared_or)",,30,30,1.0,0.8865,1.0
+L1,existing,extensions/capacity/accuracy_by_k.csv,qwen32b,3,"no reasoning, accuracy (shared_or)",,29,30,0.9667,0.8333,0.9941
+L1,existing,extensions/capacity/accuracy_by_k.csv,qwen32b,4,"no reasoning, accuracy (shared_or)",,24,30,0.8,0.6269,0.905
+L1,existing,extensions/capacity/accuracy_by_k.csv,qwen32b,5,"no reasoning, accuracy (shared_or)",,10,30,0.3333,0.1923,0.5122
+L4,existing,extensions/loopsurface/surface.csv,inkling,5-8,"reader passes 1, text cut before first answer claim",,31,80,0.3875,0.2882,0.4971
+L4,existing,extensions/loopsurface/surface.csv,inkling,5-8,"reader passes 3, text cut before first answer claim",,57,80,0.7125,0.6054,0.8001
+L4,existing,extensions/loopsurface/surface.csv,inkling,5-8,"reader passes 5, text cut before first answer claim",,57,80,0.7125,0.6054,0.8001
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,1,none,False,2,5,0.4,0.1176,0.7693
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,1,none,True,2,8,0.25,0.0715,0.5907
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,2,none,False,5,7,0.7143,0.3589,0.9178
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,2,none,True,4,9,0.4444,0.1888,0.7334
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,3,none,False,2,11,0.1818,0.0514,0.477
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,3,none,True,2,5,0.4,0.1176,0.7693
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,4,none,False,5,7,0.7143,0.3589,0.9178
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,4,none,True,2,8,0.25,0.0715,0.5907
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,5,none,False,3,7,0.4286,0.1582,0.7495
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,5,none,True,4,7,0.5714,0.2505,0.8418
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,6,none,False,2,8,0.25,0.0715,0.5907
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,6,none,True,1,5,0.2,0.0362,0.6245
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,1,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,1,reason,True,8,8,1.0,0.6756,1.0
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,2,reason,False,0,6,0.0,0.0,0.3903
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,2,reason,True,4,4,1.0,0.5101,1.0
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,3,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,3,reason,True,5,5,1.0,0.5655,1.0
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,4,reason,False,0,6,0.0,0.0,0.3903
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,4,reason,True,4,4,1.0,0.5101,1.0
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,5,reason,False,0,5,0.0,0.0,0.4345
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,5,reason,True,10,10,1.0,0.7225,1.0
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,6,reason,False,0,9,0.0,0.0,0.2992
+round9,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,6,reason,True,7,7,1.0,0.6457,1.0
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,1,none,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,1,none,True,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,1,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,1,reason,True,6,8,0.75,0.4093,0.9285
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,2,none,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,2,none,True,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,2,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,2,reason,True,5,8,0.625,0.3057,0.8632
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,3,none,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,3,none,True,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,3,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,3,reason,True,3,8,0.375,0.1368,0.6943
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,4,none,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,4,none,True,3,8,0.375,0.1368,0.6943
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,4,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,4,reason,True,4,8,0.5,0.2152,0.7848
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,5,none,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,5,none,True,2,8,0.25,0.0715,0.5907
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,5,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,5,reason,True,7,8,0.875,0.5291,0.9776
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,1,none,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,1,none,True,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,1,reason,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,1,reason,True,8,8,1.0,0.6756,1.0
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,2,none,False,4,8,0.5,0.2152,0.7848
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,2,none,True,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,2,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,2,reason,True,8,8,1.0,0.6756,1.0
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,3,none,False,3,8,0.375,0.1368,0.6943
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,3,none,True,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,3,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,3,reason,True,7,8,0.875,0.5291,0.9776
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,4,none,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,4,none,True,2,8,0.25,0.0715,0.5907
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,4,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,4,reason,True,7,8,0.875,0.5291,0.9776
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,5,none,False,2,8,0.25,0.0715,0.5907
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,5,none,True,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,5,reason,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,5,reason,True,7,8,0.875,0.5291,0.9776
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,1,none,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,1,none,True,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,1,reason,False,2,8,0.25,0.0715,0.5907
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,1,reason,True,5,8,0.625,0.3057,0.8632
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,2,none,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,2,none,True,3,8,0.375,0.1368,0.6943
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,2,reason,False,4,8,0.5,0.2152,0.7848
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,2,reason,True,6,8,0.75,0.4093,0.9285
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,3,none,False,1,8,0.125,0.0224,0.4709
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,3,none,True,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,3,reason,False,2,8,0.25,0.0715,0.5907
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,3,reason,True,4,8,0.5,0.2152,0.7848
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,4,none,False,3,8,0.375,0.1368,0.6943
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,4,none,True,3,8,0.375,0.1368,0.6943
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,4,reason,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,4,reason,True,6,8,0.75,0.4093,0.9285
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,5,none,False,0,8,0.0,0.0,0.3244
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,5,none,True,2,8,0.25,0.0715,0.5907
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,5,reason,False,2,8,0.25,0.0715,0.5907
+round9,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,5,reason,True,4,8,0.5,0.2152,0.7848
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,1,none,True,3,10,0.3,0.1078,0.6032
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,1,none,False,1,10,0.1,0.0179,0.4042
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,2,none,True,5,10,0.5,0.2366,0.7634
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,2,none,False,2,10,0.2,0.0567,0.5098
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,3,none,True,3,10,0.3,0.1078,0.6032
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,3,none,False,1,10,0.1,0.0179,0.4042
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,4,none,True,1,10,0.1,0.0179,0.4042
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,4,none,False,2,10,0.2,0.0567,0.5098
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,5,none,True,4,10,0.4,0.1682,0.6873
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,5,none,False,5,10,0.5,0.2366,0.7634
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,1,reason,True,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,1,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,2,reason,True,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,2,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,3,reason,True,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,3,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,4,reason,True,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,4,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,5,reason,True,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,5,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,1,none,True,3,10,0.3,0.1078,0.6032
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,1,none,False,1,10,0.1,0.0179,0.4042
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,2,none,True,1,10,0.1,0.0179,0.4042
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,2,none,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,3,none,True,4,10,0.4,0.1682,0.6873
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,3,none,False,6,10,0.6,0.3127,0.8318
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,4,none,True,2,10,0.2,0.0567,0.5098
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,4,none,False,1,10,0.1,0.0179,0.4042
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,5,none,True,2,10,0.2,0.0567,0.5098
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,5,none,False,1,10,0.1,0.0179,0.4042
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,1,reason,True,10,10,1.0,0.7225,1.0
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,1,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,2,reason,True,10,10,1.0,0.7225,1.0
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,2,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,3,reason,True,10,10,1.0,0.7225,1.0
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,3,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,4,reason,True,10,10,1.0,0.7225,1.0
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,4,reason,False,0,10,0.0,0.0,0.2775
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,5,reason,True,10,10,1.0,0.7225,1.0
+round9,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,5,reason,False,0,10,0.0,0.0,0.2775
+round9_pooled_k,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,all,none,True,15,42,0.3571,0.2299,0.5083
+round9_pooled_k,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,all,none,False,19,45,0.4222,0.2897,0.567
+round9_pooled_k,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,all,reason,True,38,38,1.0,0.9082,1.0
+round9_pooled_k,sb_cap_ink,results/injection/extensions/sb_cap_ink/sb_cap_ink.csv,inkling,all,reason,False,0,42,0.0,0.0,0.0838
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,all,none,True,8,40,0.2,0.105,0.3476
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,all,none,False,5,40,0.125,0.0546,0.2611
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,all,reason,True,25,40,0.625,0.4703,0.7578
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,GLM-4.5-Air,all,reason,False,10,40,0.25,0.1419,0.4019
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,all,none,True,8,40,0.2,0.105,0.3476
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,all,none,False,3,40,0.075,0.0258,0.1986
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,all,reason,True,25,40,0.625,0.4703,0.7578
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,Llama-3.3-70B,all,reason,False,0,40,0.0,0.0,0.0876
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,all,none,True,6,40,0.15,0.0706,0.2907
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,all,none,False,11,40,0.275,0.1611,0.4284
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,all,reason,True,37,40,0.925,0.8014,0.9742
+round9_pooled_k,sb_families,results/injection/extensions/sb_families/sb_families.csv,Phi-4,all,reason,False,2,40,0.05,0.0138,0.165
+round9_pooled_k,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,all,none,True,12,50,0.24,0.143,0.3741
+round9_pooled_k,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,all,none,False,9,50,0.18,0.0977,0.308
+round9_pooled_k,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,all,reason,True,50,50,1.0,0.9286,1.0
+round9_pooled_k,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen14b,all,reason,False,0,50,0.0,0.0,0.0714
+round9_pooled_k,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,all,none,True,16,50,0.32,0.2076,0.4581
+round9_pooled_k,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,all,none,False,11,50,0.22,0.1275,0.3524
+round9_pooled_k,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,all,reason,True,0,50,0.0,0.0,0.0714
+round9_pooled_k,sb_scale,results/injection/extensions/sb_scale/sb_scale.csv,qwen35_9b,all,reason,False,0,50,0.0,0.0,0.0714

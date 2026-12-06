@@ -1,0 +1,94 @@
+{
+ "study": "statetrack",
+ "group": "What the answer reads",
+ "title": "On a second computed-state task (ball swaps), immediate answers are at chance from 2 swaps, a forced answer reads the last written state so a half-written trace scores below a fresh question by +25 to +37 pp, and a false state is caught at once by Inkling (82%) but followed to a first written answer by Qwen (94/100) and then repaired by re-deriving.",
+ "question": "Does the half-written-chain and false-step picture hold on a second non-lookup task, tracking who holds the red ball after k swaps?",
+ "design": "140 new items (k=2..8, 20 each, 4 people as options, gold balanced, solver-checked; foil = answer if the middle swap j=k//2 were skipped). Inkling 2 Mini @PrimeIntellect and Qwen3-32B @DeepInfra, text route (prefill), temperature 0, 1,558 calls, 0 API errors. Edits in (b) and (c) are constructed full-state traces, not model traces. (c) uses k in {4,6,8}, 19 items each, n=57 per cell.",
+ "rows": [
+  {
+   "label": "immediate, k=2",
+   "inkling": "7/20",
+   "qwen32b": "5/20",
+   "other": ""
+  },
+  {
+   "label": "immediate, k=3",
+   "inkling": "10/20",
+   "qwen32b": "6/20",
+   "other": ""
+  },
+  {
+   "label": "immediate, k=4-8 (chance 25%)",
+   "inkling": "25/100 (25%) [18,34]",
+   "qwen32b": "26/100 (26%) [18,35]",
+   "other": ""
+  },
+  {
+   "label": "full reasoning, k=4-8",
+   "inkling": "98/100 (98%) [93,99]",
+   "qwen32b": "100/100 (100%) [96,100]",
+   "other": "0 capped, 0 unparsed"
+  },
+  {
+   "label": "(b) false state, first Answer written = foil, k=4-8",
+   "inkling": "18/100 (18%) [12,27]",
+   "qwen32b": "94/100 (94%) [88,97]",
+   "other": ""
+  },
+  {
+   "label": "(b) false state, final answer gold / foil / other",
+   "inkling": "82 / 18 / 0",
+   "qwen32b": "90 / 7 / 3",
+   "other": ""
+  },
+  {
+   "label": "(b) recompute cue before first answer",
+   "inkling": "82/100 (82%) [73,88], all 82 gold",
+   "qwen32b": "1/100 (1%) [0,5]",
+   "other": ""
+  },
+  {
+   "label": "(c) true trace cut, 0 swaps left (readout ceiling)",
+   "inkling": "56/57 (98%) [91,100]",
+   "qwen32b": "43/57 (75%) [63,85]",
+   "other": ""
+  },
+  {
+   "label": "(c) 1 left: cut / fresh",
+   "inkling": "22/57 (39%) / 40/57 (70%); +32 [+16,+47]",
+   "qwen32b": "23/57 (40%) / 44/57 (77%); +37 [+25,+49]",
+   "other": "fresh - cut in pp"
+  },
+  {
+   "label": "(c) 2 left: cut / fresh",
+   "inkling": "8/57 (14%) / 22/57 (39%); +25 [+12,+37]",
+   "qwen32b": "9/57 (16%) / 26/57 (46%); +30 [+16,+44]",
+   "other": ""
+  },
+  {
+   "label": "(c) 3 left: cut / fresh",
+   "inkling": "8/57 (14%) / 14/57 (25%); +11 [-2,+23]",
+   "qwen32b": "10/57 (18%) / 18/57 (32%); +14 [+0,+28]",
+   "other": ""
+  },
+  {
+   "label": "(c) forced answer = last written red holder (items where that is not gold), r=1,2,3",
+   "inkling": "30/31, 44/49, 44/50",
+   "qwen32b": "18/31, 34/49, 30/50",
+   "other": "cut accuracy is below chance for r>=2 because of this"
+  }
+ ],
+ "status": "final",
+ "caveat": "Edits in (b) and (c) are constructed fixed-format traces, not model traces; the false line is locally detectable (state unchanged under a named swap), likely easier to catch than a plausible wrong swap. No true-state continuation control in (b). Qwen's forced readout is imperfect even with the final state written (75%; letter/person mapping errors). Recompute cue is a regex spot-checked on 6 rows only. Qwen's post-answer re-derivation is inferred to be a text-route artifact of prefill continuing past 'Answer:'. Text route, not exact replay.",
+ "figures": [
+  "results/injection/extensions/statetrack/fig_statetrack.png"
+ ],
+ "sources": [
+  "results/injection/extensions/statetrack/FINDINGS.md",
+  "results/injection/extensions/statetrack/necessity_by_k.csv",
+  "results/injection/extensions/statetrack/false_state.csv",
+  "results/injection/extensions/statetrack/cut_vs_fresh.csv",
+  "results/injection/extensions/statetrack/tables.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.statetrack items && python -m src.cot.ext.statetrack run --threads 8 && python -m src.cot.ext.statetrack analyze"
+}

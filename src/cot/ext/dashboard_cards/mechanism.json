@@ -1,0 +1,125 @@
+{
+ "study": "mechanism",
+ "group": "Half-written chain vs fresh question",
+ "title": "The mid-chain deficit comes from the prefix, not the later hops: the same last 3 hops asked fresh are answered 105/105 (Inkling) and 91/113 (Qwen3-32B) against 65/105 and 55/113 from the cut trace, and one written sentence that reduces the question recovers 48/50 and 40/52.",
+ "question": "Why is a half-written chain answered worse than the same remaining hops asked as a fresh question?",
+ "design": "Correct full-CoT traces on k=5-8 items cut after hop j with 3 or 4 hops left: 431 cells (Inkling 205, Qwen 226; 120 items). Conditions: mid-sentence cut, sentence cut, restatement, restatement only, fresh sub-question, reduction sentence, continuation with word budgets. Inkling 2 Mini@PrimeIntellect and Qwen3-32B@DeepInfra, text prefill route (not exact replay), temperature 0, seed 0. 2,665 new calls, 0 API errors; unparsed answers count as wrong.",
+ "rows": [
+  {
+   "label": "3 hops left: Cut mid-sentence at hop-j entity (original)",
+   "inkling": "65/105",
+   "qwen32b": "55/113",
+   "other": "unparsed 0; Qwen unparsed 1"
+  },
+  {
+   "label": "4 hops left: Cut mid-sentence at hop-j entity (original)",
+   "inkling": "43/100",
+   "qwen32b": "38/113",
+   "other": "unparsed 3; Qwen unparsed 1"
+  },
+  {
+   "label": "3 hops left: Cut at end of that sentence",
+   "inkling": "23/105",
+   "qwen32b": "53/113",
+   "other": "vs cut_mid Inkling -40.0 pp [-50.5,-29.5]; unparsed 60; Qwen -1.8 pp [-11.5,7.1]; unparsed 1"
+  },
+  {
+   "label": "4 hops left: Cut at end of that sentence",
+   "inkling": "24/100",
+   "qwen32b": "35/113",
+   "other": "vs cut_mid Inkling -19.0 pp [-29.0,-8.0]; unparsed 42; Qwen -2.7 pp [-13.3,7.1]; unparsed 1"
+  },
+  {
+   "label": "3 hops left: Sentence cut + \"So far: <hop-j description> is <entity>.\"",
+   "inkling": "26/105",
+   "qwen32b": "41/113",
+   "other": "vs cut_mid Inkling -37.1 pp [-47.6,-26.7]; unparsed 59; Qwen -12.4 pp [-21.2,-3.5]; unparsed 29"
+  },
+  {
+   "label": "4 hops left: Sentence cut + \"So far: <hop-j description> is <entity>.\"",
+   "inkling": "19/100",
+   "qwen32b": "28/113",
+   "other": "vs cut_mid Inkling -24.0 pp [-33.0,-15.0]; unparsed 47; Qwen -8.8 pp [-19.5,1.8]; unparsed 17"
+  },
+  {
+   "label": "3 hops left: Only the restatement, no reasoning history",
+   "inkling": "77/105",
+   "qwen32b": "59/113",
+   "other": "vs cut_mid Inkling +11.4 pp [3.8,19.0]; unparsed 0; Qwen +3.5 pp [-6.2,14.2]; unparsed 0"
+  },
+  {
+   "label": "4 hops left: Only the restatement, no reasoning history",
+   "inkling": "55/100",
+   "qwen32b": "44/113",
+   "other": "vs cut_mid Inkling +12.0 pp [4.0,20.0]; unparsed 0; Qwen +5.3 pp [-4.4,15.0]; unparsed 0"
+  },
+  {
+   "label": "3 hops left: Fresh sub-question from chain[j], immediate answer",
+   "inkling": "105/105",
+   "qwen32b": "91/113",
+   "other": "vs cut_mid Inkling +38.1 pp [29.5,47.6]; unparsed 0; Qwen +31.9 pp [22.1,42.5]; unparsed 0"
+  },
+  {
+   "label": "4 hops left: Fresh sub-question from chain[j], immediate answer",
+   "inkling": "90/100",
+   "qwen32b": "57/113",
+   "other": "vs cut_mid Inkling +47.0 pp [37.0,58.0]; unparsed 0; Qwen +16.8 pp [7.1,26.5]; unparsed 0"
+  },
+  {
+   "label": "3 hops left: Fresh sub-question, CoT prompt + forced readout",
+   "inkling": "104/105",
+   "qwen32b": "94/113",
+   "other": "vs cut_mid Inkling +37.1 pp [28.6,46.7]; unparsed 0; Qwen +34.5 pp [24.8,44.2]; unparsed 0"
+  },
+  {
+   "label": "4 hops left: Fresh sub-question, CoT prompt + forced readout",
+   "inkling": "86/100",
+   "qwen32b": "55/113",
+   "other": "vs cut_mid Inkling +43.0 pp [32.0,54.0]; unparsed 0; Qwen +15.0 pp [5.3,25.7]; unparsed 0"
+  },
+  {
+   "label": "3 hops left: Restatement + \"So the question reduces to: <fresh sub-question>\" (even-numbered items)",
+   "inkling": "48/50",
+   "qwen32b": "40/52",
+   "other": "vs cut_mid Inkling +30.0 pp [16.0,44.0]; unparsed 0; Qwen +32.7 pp [17.3,48.1]; unparsed 0"
+  },
+  {
+   "label": "3 hops left: Continue from cut, 8 new words then forced answer",
+   "inkling": "29/50",
+   "qwen32b": "20/52",
+   "other": "vs cut_mid Inkling -8.0 pp [-24.0,8.0]; unparsed 10; Qwen -5.8 pp [-15.4,3.8]; unparsed 0"
+  },
+  {
+   "label": "3 hops left: Continue from cut, 25 new words then forced answer",
+   "inkling": "42/50",
+   "qwen32b": "37/52",
+   "other": "vs cut_mid Inkling +18.0 pp [4.0,34.0]; unparsed 0; Qwen +26.9 pp [11.5,42.3]; unparsed 0"
+  },
+  {
+   "label": "3 hops left: Continue from cut, up to 100 tokens then forced answer",
+   "inkling": "45/50",
+   "qwen32b": "52/52",
+   "other": "vs cut_mid Inkling +24.0 pp [12.0,38.0]; unparsed 0; Qwen +55.8 pp [42.3,69.2]; unparsed 0"
+  },
+  {
+   "label": "Later hops written in the continuation (rows pooled over budgets): 0 / 1 / 2 / 3 written",
+   "inkling": "5/19, 30/43, 6/9, 75/79",
+   "qwen32b": "31/71, 24/31, 22/22, 32/32",
+   "other": "accuracy returns as hops are written, about 60-70 words"
+  }
+ ],
+ "status": "final",
+ "caveat": "One synthetic family, two models, text route; the restatement is our text, not the model's. Inkling does not accept a forced readout after a completed sentence (60/105 and 42/100 sentence-cut outputs are 'Answer: <letter>. Need determine ...'), so sentence-cut and restate arms are depressed for Inkling; among parsed answers the accuracy is 51% and 41%. Some Inkling entity-based cuts land in a verbatim fact list (affects the cut-trace rows only). Underpowered: reduction and continuation arms (50-52 cells per model, 3 hops left only), per-k splits, and Inkling's 2-later-hops cell (n=9). Part of Qwen's fresh-question gap is item context (about 16 of 48 points at 3 hops). Word budgets are truncations of one continuation. The reading section of FINDINGS is inference.",
+ "sources": [
+  "results/injection/extensions/mechanism/FINDINGS.md",
+  "results/injection/extensions/mechanism/by_condition.csv",
+  "results/injection/extensions/mechanism/by_k.csv",
+  "results/injection/extensions/mechanism/continuation.csv",
+  "results/injection/extensions/mechanism/error_letters.csv",
+  "results/injection/extensions/mechanism/reduce_subset.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=... python -m src.cot.ext.mechanism run && python -m src.cot.ext.mechanism analyze",
+ "figures": [
+  "results/injection/extensions/mechanism/fig_mechanism.png"
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "study": "exactcut",
+ "group": "Half-written chain vs fresh question",
+ "title": "On committed exact-token rows the Inkling cut chain beats an empty thinking block (57/80 vs 20/80 at 3 passes) but does worse than a fresh 1-hop question (10/10); no new exact calls were possible because no endpoint was reachable.",
+ "question": "Does a cut chain do worse than a fresh short question on an exact-token route?",
+ "design": "Section 1 is committed rows (results/loops/native/forced_pre_rows.jsonl, run forced-20261206-153542): Inkling native exact tokens, own thinking cut at the sentence boundary before the first answer-entity mention, forced single-letter readout, passes 1 and 3, 80 paired items at k=5-8. Section 2 is an approximate text probe: Qwen3-32B via OpenRouter, own trace cut after chain[k-2], 20 items (5 each k=5-8). Blocked: a new exact hop-aligned cut (no endpoint or credentials).",
+ "rows": [
+  {
+   "label": "exact, passes=3: own thinking cut before first answer-entity mention (k=5-8, same 80 items)",
+   "inkling": "57/80 = 0.71 [0.61,0.80]",
+   "qwen32b": "-",
+   "other": "Inkling native exact tokens"
+  },
+  {
+   "label": "exact, passes=3: no-CoT (empty thinking)",
+   "inkling": "20/80 = 0.25 [0.17,0.35]",
+   "qwen32b": "-",
+   "other": "answered 'A' on 80/80 items: letter bias, not reasoning"
+  },
+  {
+   "label": "exact, passes=3: paired cut minus no-CoT",
+   "inkling": "+0.46 [0.33,0.59]",
+   "qwen32b": "-",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "exact, passes=1: cut",
+   "inkling": "22/80 = 0.28 [0.19,0.38]",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "exact, passes=1: no-CoT",
+   "inkling": "20/80 = 0.25 [0.17,0.35]",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "exact, passes=1: paired diff",
+   "inkling": "+0.03 [-0.10,0.15]",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "fresh short no-CoT, k=1",
+   "inkling": "10/10 [0.72,1.00] (either pass count)",
+   "qwen32b": "-",
+   "other": "cross-item reference; no k=1 row in exactcut.csv"
+  },
+  {
+   "label": "fresh short no-CoT, k=2",
+   "inkling": "passes=1 7/10; passes=3 6/10",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "fresh short no-CoT, k=3",
+   "inkling": "2/10",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "fresh short no-CoT, k=4",
+   "inkling": "2/10",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "per-k cut, passes=3 (k: x/n)",
+   "inkling": "k2=10/10 k3=10/10 k4=10/10 k5=17/20 k6=17/20 k7=14/20 k8=9/20",
+   "qwen32b": "-",
+   "other": "from exactcut.csv"
+  },
+  {
+   "label": "per-k cut, passes=1 (k: x/n)",
+   "inkling": "k2=10/10 k3=6/10 k4=4/10 k5=2/20 k6=10/20 k7=4/20 k8=6/20",
+   "qwen32b": "-",
+   "other": "from exactcut.csv"
+  },
+  {
+   "label": "Qwen3-1.7B exact replay (n=30): full / empty",
+   "inkling": "-",
+   "qwen32b": "full 29/30, empty 15/30",
+   "other": "only full, delete30, underscore30, empty arms; no hop-aligned cut"
+  },
+  {
+   "label": "text-route probe: prefill + reasoning ON, 2 hops left (n=20)",
+   "inkling": "-",
+   "qwen32b": "19/20 = 0.95 [0.76,0.99]; unparsed 1",
+   "other": "reasoning field empty 0/20"
+  },
+  {
+   "label": "text-route probe: prefill + reasoning OFF (n=20)",
+   "inkling": "-",
+   "qwen32b": "19/20 = 0.95 [0.76,0.99]; unparsed 1",
+   "other": ""
+  }
+ ],
+ "status": "blocked",
+ "caveat": "CORRECTION (21:32 UTC, compile/VERIFY.md): counts match the rows; the median cut point 0.28 / 0.16 is over k=1-8, and on the k=5-8 rows used in the table it is 0.24 (3 passes) and 0.14 (1 pass). The hops left after the cut are not known (at least 1) and the comparison with fresh 1-hop is across items. The no-CoT readout is degenerate (letter A on 80/80). The Qwen probe did not continue in the thinking channel (reasoning field empty 20/20), so it is the same route as reasoning off.",
+ "figures": [
+  "results/injection/extensions/exactcut/fig_exactcut.png"
+ ],
+ "sources": [
+  "results/injection/extensions/exactcut/FINDINGS.md",
+  "results/injection/extensions/exactcut/exactcut.csv",
+  "results/loops/native/forced_pre_rows.jsonl"
+ ],
+ "reproduce": "python -m src.cot.ext.exactcut analyze; python -m src.cot.ext.exactcut fig; OPENROUTER_API_KEY=placeholder python -m src.cot.ext.exactcut run"
+}

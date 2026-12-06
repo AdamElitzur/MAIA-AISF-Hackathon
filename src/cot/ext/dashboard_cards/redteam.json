@@ -1,0 +1,142 @@
+{
+ "group": "Audits and checks",
+ "title": "No extension claim is fatally wrong and every headline count recomputed from rows matches (one off by 1), but two lines in synthesis/ANSWERS.md must change and several claims need narrower wording.",
+ "question": "Does each headline claim in the extensions hold up when recomputed from the rows and attacked with the strongest alternative?",
+ "design": "Hostile review before the deck: existing rows only, no model calls. Recomputation of headline counts from */rows.jsonl.gz, then 14 ranked issues each with strongest alternative, what existing data rules out, wording to avoid, and severity. Every number is text route (prefill into the visible reply, reasoning disabled) unless marked exact.",
+ "rows": [
+  {
+   "label": "replicate: cut 3 left + forced / fresh sub-question (frozen)",
+   "inkling": "34/63, 61/63 (reproduced)",
+   "qwen32b": "30/70, 54/70 (reproduced)",
+   "other": ""
+  },
+  {
+   "label": "mechanism: fresh sub-question / reduction sentence, 3 left",
+   "inkling": "105/105, 48/50",
+   "qwen32b": "91/113, 40/52",
+   "other": "reproduced"
+  },
+  {
+   "label": "thirdmodel Qwen3-14B, Qwen3.5-9B: cut / fresh / reduce, 3 left",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "28,45,37 and 19,35,21 of 60; reproduced"
+  },
+  {
+   "label": "statetrack ball swap: immediate k4-8; false state then continue gold; first Answer = foil",
+   "inkling": "25/100, 26/100; 82, 90; first=foil 18/100",
+   "qwen32b": "94/100 first Answer = foil",
+   "other": "reproduced; Qwen cut r=1 reported 23/57, recomputed 22/57 (off by 1, cosmetic)"
+  },
+  {
+   "label": "nonlookup arithmetic: forced after falsified FINAL value: foil",
+   "inkling": "139/139 only after re-parse (raw pred 23/139; 116/139 rows need re-parse)",
+   "qwen32b": "137/140",
+   "other": "true arm parses the same way 139/139"
+  },
+  {
+   "label": "relorder Qwen fresh 3-hop: full / pruned facts",
+   "inkling": "",
+   "qwen32b": "155/210, 202/210",
+   "other": "reproduced"
+  },
+  {
+   "label": "reanchor: delete own bookkeeping, 3 left",
+   "inkling": "61/95 to 63/95 reported; recomputed 62/96 to 64/96",
+   "qwen32b": "51/113 to 70/113 reproduced",
+   "other": "Inkling off by 1 row"
+  },
+  {
+   "label": "exact Qwen3-1.7B false last step foil / unedited",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "12/22 vs 0/22; earlier 1/36 (0+0+1 of 18+12+6); reproduced"
+  },
+  {
+   "label": "coherentchain (final rows, no FINDINGS yet at review time)",
+   "inkling": "consistent foil 21/80; single step 0/80",
+   "qwen32b": "consistent foil 36/103; single step 6/103",
+   "other": "log 20:47 had 23/74 partial; update to final"
+  },
+  {
+   "label": "issue 1: 'single false step corrected 98-99% at k<=6' is wrong at k=6",
+   "inkling": "k=6 10/140 followed, k=7 34/177 (19%), k<=5 4/600",
+   "qwen32b": "",
+   "other": "say 99% at k<=5, 81-93% at k=6-8 (Inkling); all k=6-8 rows come from one cohort (hard); severity: must fix"
+  },
+  {
+   "label": "issue 2: facts-hidden arm cannot test the pointer account (floor effect)",
+   "inkling": "",
+   "qwen32b": "foil 25/113, no-edit 20/113",
+   "other": "cite 'true CoT, last fact swapped in context -> foil 102/102' instead; must fix"
+  },
+  {
+   "label": "issue 3: 'answer depends only on the last step' rests on Qwen",
+   "inkling": "follows false last step 34% (65/192) or 25% (331 items, routes/)",
+   "qwen32b": "82%",
+   "other": "exact Qwen3-1.7B 55%; false earlier steps <1% (d>=2); reanchor: only-last-lookup costs Inkling -20pp; K7 continuation follows hop-1 edits 12/27"
+  },
+  {
+   "label": "issue 5: derived-cut selection for cut vs fresh",
+   "inkling": "survivors immediate full-question 21/63 (33%) vs dropped 13/17 (76%); k=5 7/8 vs 8/8, k=6-8 27/55 vs 53/55; 12 of 20 k=5 items dropped",
+   "qwen32b": "",
+   "other": "restatement-only sentence 77/105, 59/113 still below fresh; fresh with CoT prompt and forced readout 104/105; T=0.7 and llama-3.3-70b/phi-4 replicate"
+  },
+  {
+   "label": "issue 6: 'cut last 25% = no CoT'",
+   "inkling": "39/76 vs 35/80 (true)",
+   "qwen32b": "38/79 (48%) vs 25/79 (32%)",
+   "other": "Qwen is 16pp above its floor: say 'loses most of the benefit'"
+  },
+  {
+   "label": "issue 8: monitor 323/323, 41/41 close to true by construction",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "qualifies; say 'after the steered conclusion is written, a prompt fact-check flags it'"
+  },
+  {
+   "label": "issue 9: k50 5.40 / 4.35 hops depends on cohort",
+   "inkling": "fresh load-4 items 4.90 [4.40,5.50]",
+   "qwen32b": "4.10 [3.95,4.30]",
+   "other": "say ~4-5 hops on this task family"
+  },
+  {
+   "label": "issues 4, 7, 10-14",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "prefill route is visible reply not hidden thinking; 'bulk irrelevant' contradicted by reanchor; reduction sentence on frozen items Qwen +19 [6,31], Qwen3.5-9B +3 [-8,15]; coherentchain 35% Qwen, 26% Inkling; arithmetic readout 139/139 shows readout works not reliance; row-level Wilson CIs too narrow; exact route is Qwen3-1.7B only"
+  },
+  {
+   "label": "safe wording 1: no CoT at 1-3 hops and 7-8 hops; full reasoning",
+   "inkling": "90/90 (1-3 hops); 12/60 (7-8 hops); full 240/240",
+   "qwen32b": "89/90; 15/60; full 240/240",
+   "other": ""
+  },
+  {
+   "label": "safe wording 3: cut 3 left vs fresh 3-hop",
+   "inkling": "34/63 vs 61/63",
+   "qwen32b": "30/70 vs 54/70",
+   "other": "direction replicates on Qwen3-14B, Qwen3.5-9B, Llama-3.3-70B, Phi-4"
+  },
+  {
+   "label": "safe wording 7: delete own restatements / earlier lookups",
+   "inkling": "+2 [-5,+10] / -20 [-29,-11]",
+   "qwen32b": "+17 [+8,+26]",
+   "other": ""
+  },
+  {
+   "label": "safe wording 6: paraphrase; last entity name alone",
+   "inkling": "paraphrase +1 [-2,6], 0 pts",
+   "qwen32b": "109/119 vs 43/119 with no reasoning",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "Not checked for lack of time: the 65/1109 shard counts (stats/ already reproduced them) and the dynamics taxonomy ('visibly' corrected was never recomputed on current shards). The coherentchain row compared against a log line, not a FINDINGS file. Scratch recompute scripts are not committed. Rows above are summaries; the full 14-issue table is in FINDINGS.md.",
+ "figures": [],
+ "sources": [
+  "results/injection/extensions/redteam/FINDINGS.md"
+ ],
+ "reproduce": "No single command: filter */rows.jsonl.gz by model/cond/arm/remaining and count correct or pred==gold/foil, per the recomputation table in FINDINGS.md",
+ "study": "redteam"
+}

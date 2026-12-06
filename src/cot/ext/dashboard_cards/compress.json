@@ -1,0 +1,139 @@
+{
+ "group": "Instructions and prompts",
+ "title": "Asked to write less, both models stay at 100% accuracy for k=5-8 under all four instructions, because the shortened visible text is backed by an unchanged or longer hidden reasoning channel.",
+ "question": "Is there a words-per-hop threshold below which accuracy drops when the model is told to write less?",
+ "design": "Synthetic lookup, n=15 items per model, instruction level and k; k=5 (synthetic.jsonl), 6-8 (synthetic_hard.jsonl), 15 (generated here by cycling level templates, not a frozen fixture); four instruction levels (default, chain only, at most 15 words, last entity only); OpenRouter chat with reasoning enabled, temperature 0, max_tokens 6000; Inkling 2 Mini and Qwen3-32B; 600 calls, 599 rows (1 Qwen k=15 'last' call failed on a JSON error).",
+ "rows": [
+  {
+   "label": "k=5, default instruction (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 31/252, Qwen 105/221; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=5, chain only (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 7/389, Qwen 7/198; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=5, <=15 words (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 13/297, Qwen 0/83; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=5, last entity only (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 1/344, Qwen 2/234; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=6, default instruction (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 36/215, Qwen 131/291; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=6, chain only (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 9/468, Qwen 9/257; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=6, <=15 words (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 14/351, Qwen 0/137; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=6, last entity only (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 1/351, Qwen 2/308; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=7, default instruction (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 42/232, Qwen 156/382; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=7, chain only (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 10/535, Qwen 11/252; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=7, <=15 words (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 14/335, Qwen 0/236; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=7, last entity only (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 1/309, Qwen 1/304; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=8, default instruction (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 51/260, Qwen 172/404; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=8, chain only (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 13/547, Qwen 13/326; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=8, <=15 words (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 10/414, Qwen 0/232; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=8, last entity only (correct)",
+   "inkling": "15/15",
+   "qwen32b": "15/15",
+   "other": "median words visible/hidden: Inkling 1/378, Qwen 2/370; capped: 0, 0; no prediction: 0, 0"
+  },
+  {
+   "label": "k=15, default instruction (correct)",
+   "inkling": "8/15",
+   "qwen32b": "14/15",
+   "other": "median words visible/hidden: Inkling 77/3129, Qwen 297/1164; capped: 7, 1; no prediction: 7, 1"
+  },
+  {
+   "label": "k=15, chain only (correct)",
+   "inkling": "8/15",
+   "qwen32b": "13/15",
+   "other": "median words visible/hidden: Inkling 0/3551, Qwen 18/1002; capped: 8, 0; no prediction: 7, 0"
+  },
+  {
+   "label": "k=15, <=15 words (correct)",
+   "inkling": "12/15",
+   "qwen32b": "13/15",
+   "other": "median words visible/hidden: Inkling 16/2327, Qwen 0/482; capped: 3, 2; no prediction: 3, 2"
+  },
+  {
+   "label": "k=15, last entity only (correct)",
+   "inkling": "13/15",
+   "qwen32b": "14/14",
+   "other": "median words visible/hidden: Inkling 1/2422, Qwen 0.5/835.0; capped: 2, 1; no prediction: 2, 0"
+  }
+ ],
+ "status": "final",
+ "caveat": "k=5-8 is 60/60 per model and level (Wilson lower bound 94% pooled; each k cell alone is [80,100]); the k=15 Inkling default and chain failures are 7 capped empty-answer traces (hidden reasoning 3000+ words), not wrong answers, so they confound accuracy; hidden-channel words come from a separate reasoning field whose relation to model tokens is unknown; one phrasing per instruction; no paired bootstrap, descriptive medians only. Inkling hidden median words (k=5-8): 244 default, 492 chain, 353 15-words, 327 last; Qwen 302, 258, 164, 304. CSV capped column is 8 for Inkling chain k=15 while FINDINGS counts 7 empty-answer traces (the CSV pred_none is 7).",
+ "sources": [
+  "results/injection/extensions/compress/FINDINGS.md",
+  "results/injection/extensions/compress/frontier.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.compress run && python -m src.cot.ext.compress analyze",
+ "study": "compress",
+ "figures": [
+  "results/injection/extensions/compress/fig_compress.png"
+ ]
+}

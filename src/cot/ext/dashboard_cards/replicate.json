@@ -1,0 +1,124 @@
+{
+ "study": "replicate",
+ "group": "Half-written chain vs fresh question",
+ "title": "On the team's frozen benchmark, a correct chain cut with 3 hops left is answered at 54% (Inkling) and 43% (Qwen3-32B), while a fresh 3-hop sub-question gets 97% and 77%; one reduction sentence recovers most of the gap for Inkling and about half for Qwen.",
+ "question": "Do the cut-vs-fresh and reduction-sentence results replicate on the frozen held-out items?",
+ "design": "First 20 held-out items per k (k=5-8, 80 items), model's own full-CoT trace (160/160 correct, 0 capped), derived cuts only, forced answer after the cut vs fresh sub-question vs reduction sentence alone; hops left 2, 3, 4; text route (OpenRouter prefill), temperature 0; Inkling 2 Mini @PrimeIntellect and Qwen3-32B @DeepInfra; same item and cut in every arm; 2,074 calls.",
+ "rows": [
+  {
+   "label": "2 left: cut + forced answer",
+   "inkling": "52/59 (88%)",
+   "qwen32b": "50/70 (71%)",
+   "other": ""
+  },
+  {
+   "label": "2 left: fresh sub-question, immediate",
+   "inkling": "59/59 (100%)",
+   "qwen32b": "66/70 (94%)",
+   "other": "fresh - cut: Inkling +12pp [+5,+20]; Qwen +23pp [+11,+34]"
+  },
+  {
+   "label": "2 left: reduction sentence only",
+   "inkling": "57/59 (97%)",
+   "qwen32b": "69/70 (99%)",
+   "other": "reduce - cut: Inkling +8pp [+2,+17]; Qwen +27pp [+17,+39]"
+  },
+  {
+   "label": "2 left: cut trace + reduction sentence appended",
+   "inkling": "53/59 (90%), 1 unparsed",
+   "qwen32b": "34/70 (49%), 36 unparsed",
+   "other": "unparsed counted wrong; not interpretable"
+  },
+  {
+   "label": "3 left: cut + forced answer",
+   "inkling": "34/63 (54%)",
+   "qwen32b": "30/70 (43%)",
+   "other": "original synthetic: Inkling 65/105 (62%); Qwen 55/113 (49%)"
+  },
+  {
+   "label": "3 left: fresh sub-question, immediate",
+   "inkling": "61/63 (97%)",
+   "qwen32b": "54/70 (77%)",
+   "other": "fresh - cut: Inkling +43pp [+30,+56]; Qwen +34pp [+21,+47]; original: Inkling 105/105, Qwen 91/113"
+  },
+  {
+   "label": "3 left: reduction sentence only",
+   "inkling": "55/63 (87%)",
+   "qwen32b": "43/70 (61%)",
+   "other": "reduce - cut: Inkling +33pp [+22,+46]; Qwen +19pp [+6,+31]; original: Inkling 48/50 (96%), Qwen 40/52 (77%)"
+  },
+  {
+   "label": "3 left: cut trace + reduction sentence appended",
+   "inkling": "18/63 (29%), 32 unparsed",
+   "qwen32b": "9/70 (13%), 61 unparsed",
+   "other": "unparsed counted wrong; not interpretable"
+  },
+  {
+   "label": "4 left: cut + forced answer",
+   "inkling": "26/65 (40%)",
+   "qwen32b": "20/70 (29%)",
+   "other": "original: Inkling 43/100, Qwen 38/113"
+  },
+  {
+   "label": "4 left: fresh sub-question, immediate",
+   "inkling": "53/65 (82%)",
+   "qwen32b": "32/70 (46%)",
+   "other": "fresh - cut: Inkling +42pp [+29,+54]; Qwen +17pp [+6,+30]; original: Inkling 90/100, Qwen 57/113"
+  },
+  {
+   "label": "4 left: reduction sentence only",
+   "inkling": "39/65 (60%)",
+   "qwen32b": "27/70 (39%)",
+   "other": "reduce - cut: Inkling +20pp [+9,+31]; Qwen +10pp [+0,+21]"
+  },
+  {
+   "label": "4 left: cut trace + reduction sentence appended",
+   "inkling": "14/65 (22%), 40 unparsed",
+   "qwen32b": "0/70 (0%), 69 unparsed",
+   "other": "unparsed counted wrong; not interpretable"
+  },
+  {
+   "label": "3-4 left pooled: cut",
+   "inkling": "60/128 (47%)",
+   "qwen32b": "50/140 (36%)",
+   "other": ""
+  },
+  {
+   "label": "3-4 left pooled: fresh",
+   "inkling": "114/128 (89%)",
+   "qwen32b": "86/140 (61%)",
+   "other": "fresh - cut: Inkling +42pp [+32,+52]; Qwen +26pp [+16,+36]"
+  },
+  {
+   "label": "3-4 left pooled: reduction only",
+   "inkling": "94/128 (73%)",
+   "qwen32b": "70/140 (50%)",
+   "other": "reduce - cut: Inkling +27pp [+19,+35]; Qwen +14pp [+6,+23]"
+  },
+  {
+   "label": "Immediate, full question, k=5 / 6 / 7 / 8 (n=20 each)",
+   "inkling": "20, 5, 4, 5 correct",
+   "qwen32b": "8, 4, 3, 8 correct",
+   "other": ""
+  },
+  {
+   "label": "Fresh sub-question, all 80 items, 2 / 3 / 4 hops",
+   "inkling": "79, 78, 67 of 80",
+   "qwen32b": "76, 62, 36 of 80",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "Same relation templates as the synthetic fixtures, so new items rather than a new task; one run at temperature 0, one provider per model. The reduction arm is the sentence alone with no trace text; it is below the fresh question at 3 left (Inkling 87% vs 97%, Qwen 61% vs 77%), and weaker than the original 96% / 77% for Qwen. Dropped cells of 240 per model: Inkling 39 with no clean cut and 14 fact-list cuts; Qwen 30 with no clean cut. The original cut numbers were not filtered for derived cuts, so the Inkling comparison is approximate. The arm appending the sentence to the cut trace failed as a readout (239/397 forced replies were not a letter) and is not interpretable. Text route, not exact replay.",
+ "figures": [
+  "results/injection/extensions/replicate/fig_replicate.png"
+ ],
+ "sources": [
+  "results/injection/extensions/replicate/FINDINGS.md",
+  "results/injection/extensions/replicate/by_condition.csv",
+  "results/injection/extensions/replicate/immediate_by_k.csv",
+  "results/injection/extensions/replicate/traces_summary.csv",
+  "results/injection/extensions/replicate/tables.md"
+ ],
+ "reproduce": "python -m src.cot.ext.replicate run && python -m src.cot.ext.replicate analyze (needs OpenRouter key)"
+}

@@ -1,0 +1,61 @@
+{
+ "study": "cutcontinue",
+ "group": "Half-written chain vs fresh question",
+ "title": "A trace cut with 3 hops left gives 51% (both models) with a forced answer but 99% when the model may keep writing; the full trace gives 100%, so the deficit is answering before the remaining hops are written.",
+ "question": "Does the cut-vs-fresh deficit disappear if the model may keep reasoning after the cut?",
+ "design": "Frozen held-out items k=5-8 (first 12 per k), traces from replicate/traces.jsonl.gz cut at j=k-3 (3 hops left); 82 of 96 model-items qualified (Inkling 38, Qwen 44). Text prefill, temperature 0, continuation cap 700 tokens. (a) cut+forced, (b) cut+continue, (c) full trace.",
+ "rows": [
+  {
+   "label": "(a) cut + forced answer",
+   "inkling": "22/38 = 58% [42,72]",
+   "qwen32b": "20/44 = 45% [32,60]",
+   "other": "both 42/82 = 51% [41,62]"
+  },
+  {
+   "label": "(b) cut + continue (<=700 tokens)",
+   "inkling": "37/38 = 97% [87,100]",
+   "qwen32b": "44/44 = 100% [92,100]",
+   "other": "both 81/82 = 99% [93,100]"
+  },
+  {
+   "label": "(c) full original trace",
+   "inkling": "38/38 = 100% [91,100]",
+   "qwen32b": "44/44 = 100% [92,100]",
+   "other": "both 82/82 = 100% [96,100]"
+  },
+  {
+   "label": "b minus a (paired)",
+   "inkling": "+39pp [+24,+55]",
+   "qwen32b": "+55pp [+41,+68]",
+   "other": "both +48pp [+37,+59]"
+  },
+  {
+   "label": "b minus c (paired)",
+   "inkling": "-3pp [-8,0]",
+   "qwen32b": "0pp [0,0]",
+   "other": "both -1pp [-4,0]"
+  },
+  {
+   "label": "c minus a (paired)",
+   "inkling": "+42pp [+26,+58]",
+   "qwen32b": "+55pp [+41,+68]",
+   "other": "both +49pp [+38,+60]"
+  },
+  {
+   "label": "what the continuation writes",
+   "inkling": "further hops 3.0 of 3; final entity reached 38/38; resume 28, restart 2, other 8; mean 162 words; answer in continuation 38",
+   "qwen32b": "further hops 3.0 of 3; final entity reached 44/44; resume 32, other 12; mean 304 words; answer in continuation 43",
+   "other": "both: final entity 82/82; resume 60, restart 2, other 20; answer in continuation 81/82; 1 needed forced readout"
+  }
+ ],
+ "status": "final",
+ "caveat": "(c) is 100% because baseline accuracy is about 100% on these items, so there is no hard cohort for the full trace. Only derived cuts at 3 hops left; underpowered for a small b-c difference (Inkling 1 miss). Text route, not exact replay. 'both' is for convenience; cohorts are not pooled in the paired rows.",
+ "figures": [
+  "results/injection/extensions/cutcontinue/fig_cutcontinue.png"
+ ],
+ "sources": [
+  "results/injection/extensions/cutcontinue/FINDINGS.md",
+  "results/injection/extensions/cutcontinue/summary.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.cutcontinue run && python -m src.cot.ext.cutcontinue analyze"
+}
