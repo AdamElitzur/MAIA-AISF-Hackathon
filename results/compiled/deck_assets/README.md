@@ -17,3 +17,10 @@ Positions are inches on the 10 x 5.625 slide, as used in the deck.
 Suggested use: section dividers on a cityscape background with one robot; content slides keep the footer strip and may carry
 `robot_small.png` (about 0.45 in wide) at the right end of the title row; `robot_no_cot.png` beside failing or null results and
 `robot_with_cot.png` beside results that hold.
+
+## Robots with faces (`robots/`)
+
+`python -m src.cot.ext.robots` draws the same 16 x 20 robot with a face, 768 x 960 px, transparent background; `robots/sheet.png` shows all.
+Suggested meaning: happy, wave (title, hello), joy (result holds), surprised (surprising finding), love (thank you), wink, cool,
+thinking (open question, method), detective (monitor slides), sneaky (sandbagging, hiding), alert (monitor fires, warning),
+sad (null or failed result), error (blocked run, limits), sleepy (no reasoning / silent arm).
