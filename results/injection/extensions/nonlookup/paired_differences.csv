@@ -1,11 +1,13 @@
 model,contrast,items,diff_pp,boot_lo,boot_hi
-inkling,"continue: true minus false, gold rate",1,0.0,0.0,0.0
-inkling,"last-step forced: true minus false, gold rate",2,0.0,0.0,0.0
-qwen32b,"continue: true minus false, gold rate",0,nan,nan,nan
-qwen32b,"last-step forced: true minus false, gold rate",1,0.0,0.0,0.0
-inkling,"fresh minus cut, 2 steps left",1,0.0,0.0,0.0
-inkling,"fresh minus cut, 3 steps left",1,0.0,0.0,0.0
-inkling,"fresh minus cut, 4 steps left",0,nan,nan,nan
-qwen32b,"fresh minus cut, 2 steps left",2,0.0,0.0,0.0
-qwen32b,"fresh minus cut, 3 steps left",1,0.0,0.0,0.0
-qwen32b,"fresh minus cut, 4 steps left",0,nan,nan,nan
+inkling,"continue: true minus false, gold rate",21,23.8,4.8,42.9
+inkling,"last-step forced: true minus false, gold rate",21,-9.5,-23.8,0.0
+qwen32b,"continue: true minus false, gold rate",15,20.0,0.0,40.0
+qwen32b,"last-step forced: true minus false, gold rate",21,9.5,0.0,23.8
+inkling,"fresh minus cut, 1 steps left",0,nan,nan,nan
+inkling,"fresh minus cut, 2 steps left",21,0.0,-19.0,19.0
+inkling,"fresh minus cut, 3 steps left",21,-4.8,-19.0,9.5
+inkling,"fresh minus cut, 4 steps left",16,6.2,-12.5,25.0
+qwen32b,"fresh minus cut, 1 steps left",0,nan,nan,nan
+qwen32b,"fresh minus cut, 2 steps left",22,50.0,27.3,72.7
+qwen32b,"fresh minus cut, 3 steps left",21,14.3,-9.5,38.1
+qwen32b,"fresh minus cut, 4 steps left",16,31.2,12.5,56.2

@@ -283,6 +283,9 @@ def run(args):
                 if p:
                     stage2.append((f"{m}|{it['id']}|{arm}", m, it, arm, {"j": jl, "foil": it["foil_last_letter"]},
                                    f_force(c, it, p)))
+            if prefix_at(cot, it, jl):             # fresh 1-step question matching the last_true arm
+                stage2.append((f"{m}|{it['id']}|fresh|1", m, it, "fresh", {"j": jl, "remaining": 1},
+                               f_imm(c, fresh_item(it, jl))))
             for rem in (2, 3, 4):
                 j = k - rem
                 if j < 1: continue
@@ -324,12 +327,21 @@ def analyze(args):
     items = {it["id"]: it for it in load_items()}
     rows = [json.loads(l) for l in open(RUN / "rows.jsonl")]
     rows = list({r["key"]: r for r in rows}.values())
+    reparsed = 0
+    for r in rows:                                  # forced readouts like 'Answer: BStart with 55' (Inkling runs on
+        if r["pred"] is None and r["arm"] in ("cut", "fresh", "immediate", "last_false", "last_true"):   # after the letter)
+            mm = re.match(r"\s*Answer:\s*\(?([A-D])(?![a-z])", r.get("output") or "")
+            if mm: r["pred"] = mm.group(1); reparsed += 1
+        if r["arm"] == "last_true":                 # doubles as the 1-step-left cut
+            r["remaining"] = 1
+    for r in [r for r in rows if r["arm"] == "last_true"]:
+        rows.append({**r, "arm": "cut", "key": r["key"] + "|ascut"})
     OUT.mkdir(parents=True, exist_ok=True)
     with open(RUN / "rows.jsonl", "rb") as a, gzip.open(OUT / "rows.jsonl.gz", "wb") as b:
         shutil.copyfileobj(a, b)
     by = collections.defaultdict(dict)
     for r in rows:
-        by[(r["model"], r["arm"])][(r["item_id"], r.get("remaining"))] = r
+        by[(r["model"], r["arm"])][(r["item_id"], r.get("remaining") if r["arm"] in ("cut", "fresh") else None)] = r
     L, models = [], [m for m in MODELS if (m, "trace") in by]
 
     # 1 necessity
@@ -365,9 +377,9 @@ def analyze(args):
 
     # 2/3 false step
     L.append("\n### 2. False step (edits of correct traces; outcome of the final answer)\n")
-    L.append("| model | arm | n | gold | foil | other | unparsed |")
+    L.append("| model | arm | n | final answer gold | final answer foil | other | unparsed |")
     L.append("|---|---|---|---|---|---|---|")
-    fs = []
+    fs, first = [], {}
     for m in models:
         for arm in ("cont_false", "cont_true", "last_false", "last_true"):
             rs = list(by[(m, arm)].values())
@@ -375,6 +387,14 @@ def analyze(args):
             n = len(rs); g = sum(r["pred"] == r["gold"] for r in rs); fo = sum(r["pred"] == r["foil"] for r in rs)
             u = sum(r["pred"] is None for r in rs); o = n - g - fo - u
             resc = sum(bool(r.get("rescued")) for r in rs); rew = sum(bool(r.get("true_value_rewritten")) for r in rs)
+            if arm.startswith("cont"):
+                for r in rs:                        # which final value the continued reasoning writes first
+                    it = items[r["item_id"]]
+                    pos = {t: (num(v).search(r["cot_more"]) or re.search("$", r["cot_more"])).start()
+                           for t, v in (("gold", it["values"][-1]), ("foil", it["foil_mid_final"]))}
+                    r["first"] = "neither" if pos["gold"] == pos["foil"] else min(pos, key=pos.get)
+                first[(m, arm)] = collections.Counter(r["first"] for r in rs)
+                first[(m, arm, "foil_then_gold")] = sum(r["first"] == "foil" and r["pred"] == r["gold"] for r in rs)
             fs.append([m, arm, n, g, fo, o, u, resc, rew] + [round(v, 3) for v in wilson(g, n)] + [round(v, 3) for v in wilson(fo, n)])
             L.append(f"| {m} | {arm} | {n} | {fmt(g, n)} | {fmt(fo, n)} | {o} | {u} |")
     with open(OUT / "false_step.csv", "w", newline="") as f:
@@ -394,8 +414,11 @@ def analyze(args):
     d2 = {(r[0], r[1]): r for r in fs}
     for m in models:
         r = d2[(m, "cont_false")]
-        L.append(f"\n{m} cont_false: true value re-written in the continuation in {r[8]}/{r[2]}; "
-                 f"{r[7]}/{r[2]} continuations had no 'Answer:' and were read out by a forced answer.")
+        c = first[(m, "cont_false")]
+        L.append(f"\n{m} cont_false, n={r[2]}: the continued reasoning writes the foil final value first in {fmt(c['foil'], r[2])}, "
+                 f"the gold value first in {c['gold']}, neither in {c['neither']}; foil first and final answer still gold in "
+                 f"{first[(m, 'cont_false', 'foil_then_gold')]}; true step value re-written in {r[8]}; "
+                 f"{r[7]} had no 'Answer:' and were read out by a forced answer.")
 
     # 4 cut vs fresh
     L.append("\n### 3. Half-written chain: prefix cut after step j, answer forced, vs fresh immediate question from the step-j value\n")
@@ -403,7 +426,7 @@ def analyze(args):
     L.append("|---|---|---|---|---|---|")
     cutrows = []
     for m in models:
-        for rem in (2, 3, 4):
+        for rem in (1, 2, 3, 4):
             pairs = collections.defaultdict(list); cx = cn = fx = fn = 0
             for key, r in by[(m, "cut")].items():
                 f_ = by[(m, "fresh")].get(key)
@@ -411,7 +434,7 @@ def analyze(args):
                 pairs[r["item_id"]].append((f_["pred"] == f_["gold"], r["pred"] == r["gold"]))
                 cn += 1; cx += r["pred"] == r["gold"]; fn += 1; fx += f_["pred"] == f_["gold"]
             d, lo, hi = boot(pairs)
-            nat = next(r for r in nec if r[0] == m and r[1] == rem)
+            nat = next((r for r in nec if r[0] == m and r[1] == rem), [0, 0, "-", "-"])
             cutrows.append([m, rem, cx, cn] + [round(v, 3) for v in wilson(cx, cn)] + [fx, fn] + [round(v, 3) for v in wilson(fx, fn)]
                            + [round(d, 1), round(lo, 1), round(hi, 1), nat[2], nat[3]])
             diffs.append([m, f"fresh minus cut, {rem} steps left", len(pairs), round(d, 1), round(lo, 1), round(hi, 1)])
@@ -426,6 +449,7 @@ def analyze(args):
     L.append("\nPaired differences (item-clustered bootstrap, 4000 draws):")
     for r in diffs[:2 * len(models)]:
         L.append(f"- {r[0]}, {r[1]}: {r[3]:+.0f} pp [{r[4]:+.0f},{r[5]:+.0f}], {r[2]} items")
+    L.append(f"\nForced outputs re-read as 'Answer: X' followed by run-on text: {reparsed}.")
     L.append("\nExclusions: " + "; ".join(excl) + ". Edits need the step value to be written before any later value; "
              "traces where it is not are skipped (arm n above).")
     (OUT / "tables.md").write_text("\n".join(L) + "\n")
@@ -462,7 +486,7 @@ def analyze(args):
                         yerr=[[r[o + 2] - r[o + 3] for r in cr], [r[o + 4] - r[o + 2] for r in cr]],
                         marker=mk, ls=ls, capsize=3, color=col, label=lab)
             for r in cr: ax.annotate(f"n={r[o + 1]}", (r[1], r[o + 2]), textcoords="offset points", xytext=(6, 6 if o == 7 else -12), fontsize=7, color=col)
-        ax.axhline(0.25, color="gray", lw=0.8, ls=":"); ax.set_ylim(0, 1.05); ax.set_xticks([2, 3, 4])
+        ax.axhline(0.25, color="gray", lw=0.8, ls=":"); ax.set_ylim(0, 1.05); ax.set_xticks([1, 2, 3, 4])
         ax.set_xlabel("steps left unwritten"); ax.set_ylabel("accuracy (95% Wilson CI)")
         ax.set_title("half-written chain", fontsize=10); ax.legend(fontsize=8, loc="lower left"); ax.grid(alpha=0.3)
     fig.suptitle("Computed-state (non-lookup) arithmetic chains, text route (assistant prefill), temperature 0, cohort: 140 new items (20 per k)", fontsize=11)
