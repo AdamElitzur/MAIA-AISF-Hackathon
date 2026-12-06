@@ -682,6 +682,14 @@ def build():
     except Exception:
         pass
     # --- end tab e4 ---
+    # --- extensions lane (src/cot/ext/dashboard_ext.py); page renders without it on any error ---
+    try:
+        import importlib.util as _u
+        _spec = _u.spec_from_file_location("dashboard_ext", ROOT / "src/cot/ext/dashboard_ext.py"); _ext = _u.module_from_spec(_spec); _spec.loader.exec_module(_ext)
+        parts, navl = _ext.extend(parts, navl, globals())
+    except Exception:
+        pass
+    # --- end extensions lane ---
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in navl)
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
         ("r1", "−47 pp", "Qwen3-1.7B accuracy when the written reasoning is removed"),
