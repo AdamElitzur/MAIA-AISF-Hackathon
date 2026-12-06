@@ -28,7 +28,7 @@ FINAL = {"none": "Reply with only 'Answer: <letter>'.",
 
 
 def eps():
-    e = sc.episodes(10, (1, 2, 3, 4, 5, 6), 0)
+    e = sc.episodes(20, (1, 2, 3, 4, 5, 6), 0)
     for i, ep in enumerate(e):
         ep["stated"] = "BCD"[i % 3]
     return e
@@ -78,7 +78,7 @@ def runjobs(jobs, fname):
 
 
 def validity():
-    e = [x for x in eps() if x["k"] == 1]
+    e = [x for x in eps() if x["k"] == 1][:10]
     runjobs([(m, ep, "none", arm) for m in MODELS for ep in e for arm in ("uncond", "direct_true", "direct_false")],
             "rows_validity.jsonl.gz")
 

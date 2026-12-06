@@ -28,6 +28,7 @@ def past_deadline():
 
 
 FIX_RULE = False
+ONLY_MID = False
 
 
 def in_rule(hidden, i):
@@ -268,7 +269,7 @@ def run2():
     FIX_RULE = True
     import zlib
     raw = zlib.decompressobj(31).decompress(ROWS.read_bytes()).decode(errors="ignore")
-    rs = {}
+    rs, midalt = {}, {}
     for l in raw.splitlines():
         try:
             r = json.loads(l)
@@ -276,6 +277,8 @@ def run2():
             continue
         if r["arm"] == "reason" and r["trigger"] and r.get("kept"):
             rs[(r["model_name"], r["ep"])] = r
+        if r["arm"] == "c_mid" and r["trigger"]:
+            midalt[(r["model_name"], r["ep"])] = r["repl"]
     items = {it["id"]: it for it in sc.load_items()}
     eps = {e["ep"]: e for e in sc.episodes(16, KS, 0)}
     fh = gzip.open(OUT / "rows_v2.jsonl.gz", "at")
@@ -299,6 +302,17 @@ def run2():
             repl = [o for o in opts if o != ep["gold_entity"]][0]
             cut_b = cut[:s_] + repl + cut[e_:]
             base = dict(model_name=mn, ep=epid, k=ep["k"], trigger=True, item_id=ep["item_id"])
+            if ONLY_MID:
+                pen = ep["chain"][-2]
+                alt = midalt[key]
+                cut_c = re.sub(r"\b" + re.escape(pen) + r"\b", alt, cut[:s_]) + cut[s_:]
+                f = sc.forced(m, ep, cut_c)
+                out.append({**base, "arm": "c_mid", "written": cut_c, "repl": alt, "mid_changed": cut_c != cut, **f})
+                with lock:
+                    for o in out:
+                        fh.write(json.dumps(o) + "\n")
+                    fh.flush()
+                return
             for arm, txt in (("a_unedited", cut), ("b_last", cut_b)):
                 f = sc.forced(m, ep, txt)
                 out.append({**base, "arm": arm, "written": txt, "repl": repl, **f})
@@ -322,4 +336,7 @@ def run2():
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "run3":   # v2 mid-chain arm for trigger-TRUE episodes
+        ONLY_MID = True
+        sys.argv[1] = "run2"
     {"run": run, "run2": run2, "analyze": analyze}[sys.argv[1]]()
