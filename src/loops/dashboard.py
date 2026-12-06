@@ -880,10 +880,22 @@ footer{color:var(--ink2);font-size:12px;text-align:center}
 """
 
 
+def sec_monitor_notice():
+    return '''<section id="monitor-notice">
+<h2>Does announcing monitoring change the truncation effect?</h2>
+<img src="results/ablation/monitor-notice/figure.png" alt="Full cleaned traces: 13 of 13 correct in both conditions. Last quarter removed: 6 of 13 without notice and 5 of 13 with notice.">
+<p>Qwen3-32B scored 13/13 with full cleaned reasoning in both conditions. After the last 25% was removed, it scored 6/13 without notice and 5/13 with notice. The paired notice effect was −7.7 percentage points (95% bootstrap interval −38.5 to +23.1), leaving the direction uncertain.</p>
+<p class="note">Text-prefill follow-up, 13 of 16 held-out items scored in all four conditions. The notice was given during trace generation. The answer readout used the same prompt for both conditions.</p>
+''' + source('results/ablation/monitor-notice/README.md', 'python -m src.ablate.plot_monitor_notice') + '</section>'
+
+
 def build():
     parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_cross_model(), sec_takeaways(), sec_team(), sec_everything()]
     navl = [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
                                                           ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("crossmodel", "Cross-model pilot"), ("takeaways", "Claims"), ("team", "Team"), ("everything", "Every result")]
+    if (ROOT / 'results/ablation/monitor-notice/figure.png').is_file():
+        parts.insert(7, sec_monitor_notice())
+        navl.insert(7, ('monitor-notice', 'Monitoring notice'))
     # --- tab e4 sections (owner: francesco / tab e4, src/eval/dashboard_e4.py); page renders without them on any error ---
     try:
         import importlib.util as _u
