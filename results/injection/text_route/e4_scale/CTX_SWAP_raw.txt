@@ -1,3 +1,4 @@
+# STALE (20:11 UTC partial snapshot, 30B-A3B run still running). Current counts: findings.csv (ctxswap rows), rebuilt by scripts/e4_refresh.sh at 20:34: 30B-A3B continue 139/139, forced 94/143, control 0/142.
 == qwen35_9b
    ('continue', 'ctx_swap', 'clean') foil 82 gold 0 n=83
    ('continue', 'ctx_swap', 'leak') foil 2 gold 28 n=30
