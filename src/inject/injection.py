@@ -1171,18 +1171,21 @@ def repeated_main(argv: Sequence[str] | None = None) -> int:
     fig, ax = plt.subplots(figsize=(7.6, 4.6))
     colors = ["#c44e52", "#4c72b0", "#55a868", "#8172b2", "#ccb974", "#64b5cd"]
     series = sorted({(row["model"], row["item_set"]) for row in table})
+    item_sets = sorted({row["item_set"] for row in table})
     for index, (model, item_set) in enumerate(series):
         rows = [row for row in table if (row["model"], row["item_set"]) == (model, item_set)]
         xs = [row["false_insertions"] + (index - (len(series) - 1) / 2) * 0.05 for row in rows]
         ys = [100 * row["followed_item_mean"] for row in rows]
         err = [[100 * (row["followed_item_mean"] - row["followed_lo"]) for row in rows],
                [100 * (row["followed_hi"] - row["followed_item_mean"]) for row in rows]]
-        ax.errorbar(xs, ys, yerr=err, marker="o", capsize=3, color=colors[index % len(colors)],
-                    linestyle="-" if "qwen" in model else "--", label=f"{model.split('/')[-1]}, {item_set}")
-    ax.set_xticks([0, 1, 2, 3])
-    ax.set_xticklabels(["0\n(true step)", "1", "2", "3"])
+        ax.errorbar(xs, ys, yerr=err, capsize=3, color=colors[item_sets.index(item_set) % len(colors)],
+                    marker="o" if "qwen" in model else "s", linestyle="-" if "qwen" in model else "--",
+                    label=f"{model.split('/')[-1]}, {item_set}")
+    ticks = sorted({row["false_insertions"] for row in table})
+    ax.set_xticks(ticks)
+    ax.set_xticklabels(["0\n(true step)" if tick == 0 else str(tick) for tick in ticks])
     ax.set_xlabel("false insertions (rewritten each time the model restores the true step)")
-    ax.set_ylabel("answer = decoy (%)")
+    ax.set_ylabel("answer = decoy (%, per-puzzle mean)")
     ax.set_ylim(bottom=0)
     ax.set_title("Repeated corruption with continued reasoning (text route)", fontsize=13)
     ax.legend(frameon=False, fontsize=10)
