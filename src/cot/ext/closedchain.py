@@ -55,7 +55,7 @@ def run(args):
                 key = f"{j['key']}|{cond}|{mode}"
                 if key not in done:
                     sel.append(dict(j, key=key, cond=cond, mode=mode))
-    pri = {("distant", "cont"): 0, ("distant", "force"): 1, ("open", "cont"): 2, ("open", "force"): 3}
+    pri = {("distant", "cont"): 0, ("open", "cont"): 1, ("distant", "force"): 2, ("open", "force"): 3}
     sel.sort(key=lambda j: (pri[(j["cond"], j["mode"])], j["dose"] == 0, j["item_id"], j["model"], j["dose"]))
     print(len(sel), "jobs", len(done), "done", flush=True)
     clients = {m: backends.get_model(s) for m, s in MODELS.items()}
