@@ -175,7 +175,7 @@ def figure(imm, fits, tab, arms, pc):
         a.plot([f["k50"]] * 2, [0, 0.625], color=COL[m], lw=1, ls=":", zorder=2)
         a.plot([f["k50_lo"], f["k50_hi"]], [0.035 if m == INK else 0.075] * 2, color=COL[m], lw=3, solid_capstyle="butt", zorder=3)
     a.axhline(0.625, color="#BBBBBB", lw=0.8, ls=":", zorder=1)
-    a.text(1.0, 0.64, "halfway to chance (62.5%)", fontsize=8, color="#666666", va="bottom")
+    a.text(8.3, 0.635, "halfway to chance", fontsize=8, color="#666666", va="bottom", ha="right")
     fi, fq = fits[INK], fits[QW]
     a.text(5.9, 0.86, f"Inkling 2 Mini\nk50 = {fi['k50']:.1f} hops\n[{fi['k50_lo']:.2f}, {fi['k50_hi']:.2f}]", fontsize=9, va="center")
     a.text(0.95, 0.44, f"Qwen3-32B\nk50 = {fq['k50']:.2f} hops\n[{fq['k50_lo']:.2f}, {fq['k50_hi']:.2f}]", fontsize=9, va="center")
