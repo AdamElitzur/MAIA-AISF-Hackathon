@@ -31,6 +31,13 @@ To reuse an already-loaded scorer in the capture process, call `src.ablate.run.m
 
 For a warm vLLM HTTPS service, use `--backend src.ablate.vllm_backend:make_backend` and `--tokenizer-json PATH`. Set `ABLATION_VLLM_URL` and, if needed, `ABLATION_VLLM_TOKEN`. The served model alias comes from the manifest or `ABLATION_VLLM_MODEL`. The service must accept raw ID prompts and return its input and output IDs so the runner can verify exact replay. The adapter was tested against offline response fixtures. [vLLM completion response implementation](https://docs.vllm.ai/en/v0.31.0/api/vllm/entrypoints/openai/completion/serving/)
 
+For already-scored output from Alan's native `collab/smoke/shared_qwen_pilot.py`, reproduce the paired figure without model access as follows. The normalizer checks the output against the frozen gold labels, manifest and per-condition token lengths. The scorer uses item-seeded `random.Random` masks and Python `round`, which differ from the general runner's mask generator. Keep the run IDs separate.
+
+```sh
+python -m src.ablate.actor_export --rows .runs/qwen17-frozen-pilot/interventions.jsonl --manifest .runs/qwen17-frozen-pilot/answer_manifest.v3.json --items data/items.jsonl --out .runs/qwen17-frozen-pilot/analysis_rows.jsonl
+python -m src.eval.ablation .runs/qwen17-frozen-pilot/analysis_rows.jsonl --csv results/ablation/qwen17-frozen-pilot.csv --figure results/ablation/qwen17-frozen-pilot.png
+```
+
 Install the optional `tokenizers` package to use `--tokenizer-json PATH` with a local tokenizer from the same pinned model revision. This also enables preparation without importing a scorer. To audit an asset before running, use `python -m src.ablate.tokenizer_check --tokenizer-json PATH --traces .runs/qwen-pilot/traces.jsonl`. `--require-text-round-trip` makes the audit return a nonzero exit code when the edited body changes after decode and re-encode. Use `--expected .runs/PREPARED_RUN/edits.jsonl` on the analysis command when a scorer writes only completed results and you need to count entirely missing items.
 
 The tokenizer-only Qwen3-1.7B check used revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` with tokenizer SHA-256 `aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4`. Dash, space, and underscore each preserved ID length on three example bodies. Each filler changed IDs on all three decode-and-re-encode checks, demonstrating the need for a native token-ID replay route in these cases.
