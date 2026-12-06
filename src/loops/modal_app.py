@@ -118,7 +118,7 @@ def main(action: str, items: str = 'data/items.jsonl', orders: str = '0-39,200-2
          output: str = '.runs/loops/varloop-v2.json', src_run: str = ''):
     if action == 'prepare':
         print(json.dumps(prepare.remote(), indent=2)); return
-    if action in ('forced', 'square'):
+    if action in ('forced', 'square', 'prompt_swap'):
         data = select(items, orders); run_id = time.strftime(f'{action}-%Y%m%d-%H%M%S')
         print(f'run_id {run_id}: forced readouts on traces from {src_run}', flush=True)
         result = forced.remote(data, [int(x) for x in loops.split(',')], src_run, run_id, mode=action)
