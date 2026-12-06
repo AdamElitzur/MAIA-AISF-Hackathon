@@ -1,6 +1,6 @@
 # Every figure
 
-289 figures on main (linked in place) + 10 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
+301 figures on main (linked in place) + 13 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
 
 ## results/ablation (5)
 - [results/ablation/cross-task-robustness/figure.png](../results/ablation/cross-task-robustness/figure.png)
@@ -43,7 +43,7 @@
 ## results/injection/effort_sweep (1)
 - [results/injection/effort_sweep/fig_effort.png](../results/injection/effort_sweep/fig_effort.png)
 
-## results/injection/extensions (132)
+## results/injection/extensions (137)
 - [results/injection/extensions/alias/fig_alias.png](../results/injection/extensions/alias/fig_alias.png)
 - [results/injection/extensions/arithsym/fig_arithsym.png](../results/injection/extensions/arithsym/fig_arithsym.png)
 - [results/injection/extensions/beforeafter/beforeafter.png](../results/injection/extensions/beforeafter/beforeafter.png)
@@ -66,6 +66,7 @@
 - [results/injection/extensions/compmonitor/fig_compmonitor.png](../results/injection/extensions/compmonitor/fig_compmonitor.png)
 - [results/injection/extensions/compress/fig_compress.png](../results/injection/extensions/compress/fig_compress.png)
 - [results/injection/extensions/conflict/fig_conflict.png](../results/injection/extensions/conflict/fig_conflict.png)
+- [results/injection/extensions/control/fig_control.png](../results/injection/extensions/control/fig_control.png)
 - [results/injection/extensions/cotinstr/fig_cotinstr.png](../results/injection/extensions/cotinstr/fig_cotinstr.png)
 - [results/injection/extensions/cotinstr2/fig_cotinstr2.png](../results/injection/extensions/cotinstr2/fig_cotinstr2.png)
 - [results/injection/extensions/crossrepair/fig_crossrepair.png](../results/injection/extensions/crossrepair/fig_crossrepair.png)
@@ -166,6 +167,10 @@
 - [results/injection/extensions/relorder/fig_relorder.png](../results/injection/extensions/relorder/fig_relorder.png)
 - [results/injection/extensions/remaining_hops/fig_remaining_hops.png](../results/injection/extensions/remaining_hops/fig_remaining_hops.png)
 - [results/injection/extensions/replicate/fig_replicate.png](../results/injection/extensions/replicate/fig_replicate.png)
+- [results/injection/extensions/sb_baseline/fig_sb_baseline.png](../results/injection/extensions/sb_baseline/fig_sb_baseline.png)
+- [results/injection/extensions/sb_cap_ink/fig_sb_cap_ink.png](../results/injection/extensions/sb_cap_ink/fig_sb_cap_ink.png)
+- [results/injection/extensions/sb_cap_qwen/fig_sb_cap_qwen.png](../results/injection/extensions/sb_cap_qwen/fig_sb_cap_qwen.png)
+- [results/injection/extensions/sb_families/fig_sb_families.png](../results/injection/extensions/sb_families/fig_sb_families.png)
 - [results/injection/extensions/statetrack/fig_statetrack.png](../results/injection/extensions/statetrack/fig_statetrack.png)
 - [results/injection/extensions/stats/fig_claims.png](../results/injection/extensions/stats/fig_claims.png)
 - [results/injection/extensions/summary/fig_summary.png](../results/injection/extensions/summary/fig_summary.png)
@@ -321,7 +326,14 @@
 ## writeup/fig_inkling_checkpoint.png (1)
 - [writeup/fig_inkling_checkpoint.png](../writeup/fig_inkling_checkpoint.png)
 
-## writeup/pixel_deck (12)
+## writeup/pixel_deck (19)
+- [writeup/pixel_deck/assets/0e8dc03979.png](../writeup/pixel_deck/assets/0e8dc03979.png)
+- [writeup/pixel_deck/assets/3346dddd47.png](../writeup/pixel_deck/assets/3346dddd47.png)
+- [writeup/pixel_deck/assets/467e1a3aa0.png](../writeup/pixel_deck/assets/467e1a3aa0.png)
+- [writeup/pixel_deck/assets/9667ed33e4.png](../writeup/pixel_deck/assets/9667ed33e4.png)
+- [writeup/pixel_deck/assets/c163116e85.png](../writeup/pixel_deck/assets/c163116e85.png)
+- [writeup/pixel_deck/assets/d4ae3e3508.png](../writeup/pixel_deck/assets/d4ae3e3508.png)
+- [writeup/pixel_deck/assets/e31e2a1451.png](../writeup/pixel_deck/assets/e31e2a1451.png)
 - [writeup/pixel_deck/png/cliff.png](../writeup/pixel_deck/png/cliff.png)
 - [writeup/pixel_deck/png/cover.png](../writeup/pixel_deck/png/cover.png)
 - [writeup/pixel_deck/png/exact.png](../writeup/pixel_deck/png/exact.png)
@@ -335,7 +347,7 @@
 - [writeup/pixel_deck/png/takeaway.png](../writeup/pixel_deck/png/takeaway.png)
 - [writeup/pixel_deck/png/thanks.png](../writeup/pixel_deck/png/thanks.png)
 
-## branch-only (10)
+## branch-only (13)
 - [origin/milly/loops:FIGURES/05_milly_loops/02_fig_steps_removed.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__02_fig_steps_removed.png)
 - [origin/milly/loops:FIGURES/05_milly_loops/03_fig_loops.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__03_fig_loops.png)
 - [origin/milly/loops:FIGURES/05_milly_loops/05_fig_leaderboard.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__05_fig_leaderboard.png)
@@ -346,3 +358,6 @@
 - [origin/milly/loops:FIGURES/06_e4_final/05_fig_e4.png](10_branch_only/milly_loops/FIGURES__06_e4_final__05_fig_e4.png)
 - [origin/milly/loops:FIGURES/06_e4_final/06_fig_gap_by_k.png](10_branch_only/milly_loops/FIGURES__06_e4_final__06_fig_gap_by_k.png)
 - [origin/milly/loops:FIGURES/06_e4_final/07_fig_budget.png](10_branch_only/milly_loops/FIGURES__06_e4_final__07_fig_budget.png)
+- [origin/adam/data:writeup/pixel_deck/assets/waffle_exact_10.png](10_branch_only/adam_data/writeup__pixel_deck__assets__waffle_exact_10.png)
+- [origin/adam/data:writeup/pixel_deck/assets/waffle_exact_16.png](10_branch_only/adam_data/writeup__pixel_deck__assets__waffle_exact_16.png)
+- [origin/adam/data:writeup/pixel_deck/assets/waffle_exact_22.png](10_branch_only/adam_data/writeup__pixel_deck__assets__waffle_exact_22.png)
