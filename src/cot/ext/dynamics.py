@@ -251,9 +251,9 @@ def figures(out: Path, t1, tk, t3, t2) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    cats = ["explicit_correction", "silent_correction", "follows_foil", "other"]
-    names = ["explicit correction", "silent correction (gold, no acknowledgement)", "follows false step to foil", "other / parse fail"]
-    cols = ["#4477AA", "#CCBB44", "#EE6677", "#BBBBBB"]
+    cats = ["follows_foil", "silent_correction", "explicit_correction", "other"]
+    names = ["follows false step to foil", "silent correction (gold, no acknowledgement)", "explicit correction", "other / parse fail"]
+    cols = ["#EE6677", "#CCBB44", "#4477AA", "#BBBBBB"]
     fig, ax = plt.subplots(1, 2, figsize=(13, 4.8), gridspec_kw={"width_ratios": [1, 1.5]})
     a = t1[t1.src == "synthetic"].reset_index(drop=True)
     labels = [f"{r.model.split('(')[0].replace('-2-Mini', '')}\n{r.arm}\nn={r.n_rows}" for r in a.itertuples()]
@@ -275,7 +275,7 @@ def figures(out: Path, t1, tk, t3, t2) -> None:
         axx.set_ylabel("% of scorable false-step continuations")
     ax[0].set_title("What the model does after a false step (synthetic, regen=continue)", fontsize=10)
     ax[1].set_title("Inkling-2-Mini (3 passes) by hop count k: single injection (inj) vs re-imposed (ovr2)", fontsize=10)
-    ax[1].legend(loc="lower left", fontsize=8, framealpha=0.95)
+    ax[1].legend(loc="center right", fontsize=8, framealpha=0.95)
     fig.text(0.5, 0.005, "Error bars: item-clustered bootstrap 95% CI on the foil share. Rule-based labels; text route (OpenRouter prefill), temperature 0.",
              ha="center", fontsize=8)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
@@ -301,7 +301,7 @@ def figures(out: Path, t1, tk, t3, t2) -> None:
     ax[0].set_ylabel("% answers = foil (follows the false step)")
     ax[0].set_ylim(0, 110)
     ax[0].set_title("Correction latency vs following the false step (Inkling, synthetic)", fontsize=10)
-    ax[0].legend(loc="upper left", fontsize=8)
+    ax[0].legend(loc="center left", fontsize=8)
     m = t2[(t2.src == "synthetic")].reset_index(drop=True)
     labs = [f"{r.model.split('(')[0].replace('-2-Mini', '')}\n{r.arm.replace('_force', '')}\n{r.regen}\nn={r.n_rows}" for r in m.itertuples()]
     v = 100 * m["foil_i_rate"].to_numpy()
