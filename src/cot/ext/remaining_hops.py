@@ -113,7 +113,7 @@ def analyze(args):
     rem = collections.defaultdict(lambda: [0, 0])          # (model, remaining), k >= 5 only
     for r in rows:
         cell[(r["model"], r["k"], r["j"])][0] += r["correct"]; cell[(r["model"], r["k"], r["j"])][1] += 1
-        if r["k"] >= 5:
+        if r["k"] >= 5 and r["j"] > 0:   # j = 0 is the empty-prefix control, reported in by_k_j.csv
             rem[(r["model"], r["remaining"])][0] += r["correct"]; rem[(r["model"], r["remaining"])][1] += 1
     with open(OUT / "by_k_j.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["model", "k", "hops_written_j", "remaining", "correct", "n", "acc", "ci_lo", "ci_hi"])
