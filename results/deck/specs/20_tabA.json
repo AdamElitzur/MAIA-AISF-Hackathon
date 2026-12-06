@@ -3,7 +3,7 @@
   "id": "A-headline",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 HEADLINE FIG 1/2",
-  "title": "A false last step steers Qwen 82%, Inkling 25%",
+  "title": "A false last step: Qwen 82%, Inkling 25%",
   "subtitle": "Forced answer follows a false d=1 step; d>=2 and true-step controls stay under 1%.",
   "stats": [
    {
@@ -32,7 +32,7 @@
   "id": "A-fig2abl",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 FIG 2 CUT VS DELETE",
-  "title": "Cutting CoT's end hurts; random delete doesn't",
+  "title": "Cutting CoT's end hurts, random doesn't",
   "subtitle": "At 50% ablated, cut-from-end falls toward the no-CoT floor while random delete stays near 0.94.",
   "stats": [
    {
@@ -61,7 +61,7 @@
   "id": "A-lb",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 COT RELIANCE LEADERBOARD",
-  "title": "Immediate answers fall far below full CoT",
+  "title": "Immediate answers sit far below full CoT",
   "subtitle": "On 80 held-out k=5-8 items, full CoT gives 100% for both anchor models.",
   "stats": [
    {
@@ -90,7 +90,7 @@
   "id": "A-lb-extra",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 LEADERBOARD EXTRAS",
-  "title": "Leak filtering moves headline rates slightly",
+  "title": "Leak filtering shifts headline rates",
   "subtitle": "Per-item CSVs back the leaderboard; no RESULT text, counts not independently verified.",
   "stats": [
    {
@@ -117,7 +117,7 @@
   "id": "A-exact-17",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 QWEN3-1.7B EXACT ROUTE",
-  "title": "Exact 1.7B forced readout follows foil 12/22",
+  "title": "Exact 1.7B forced readout: foil 12/22",
   "subtitle": "Continuation injection on this route failed the identity gate and is excluded.",
   "stats": [
    {
@@ -150,7 +150,7 @@
   "id": "A-cliff",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 TRUNCATION CLIFF",
-  "title": "Cutting the last 25% of CoT costs about 45 pp",
+  "title": "Cutting the last 25% of CoT costs ~45 pp",
   "subtitle": "Truncated last 25% is still above the floor, not at it (corrected from the board note).",
   "stats": [
    {
@@ -179,7 +179,7 @@
   "id": "A-cliff14",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 CLIFF QWEN3-14B",
-  "title": "Qwen3-14B decays with an Inkling-like onset",
+  "title": "Qwen3-14B decays, Inkling-like onset",
   "subtitle": "Accuracy holds near 96% for tiny cuts, then declines steadily to the floor.",
   "stats": [
    {
@@ -208,7 +208,7 @@
   "id": "A-cliff30",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 CLIFF QWEN3-30B-A3B",
-  "title": "Qwen3-30B-A3B falls 85% to 29% at a 25% cut",
+  "title": "Qwen3-30B-A3B: 85% to 29% at 25% cut",
   "subtitle": "Full trace is 80/80 and no-CoT is 15/80.",
   "stats": [
    {
@@ -237,7 +237,7 @@
   "id": "A-h58",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 H58 LOCALITY REPLICATION",
-  "title": "Last-step locality replicates on full held-out",
+  "title": "Last-step locality replicates held-out",
   "subtitle": "Only the d=1 position steers the answer; d>=2 is near zero.",
   "stats": [
    {
@@ -266,7 +266,7 @@
   "id": "A-audit",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 SURGE AUDIT",
-  "title": "The audit corrected 10 headline mismatches",
+  "title": "Audit corrected 10 headline mismatches",
   "subtitle": "Recounted rates for single and re-imposed false steps; they drive CORRECTIONS.md.",
   "stats": [
    {
@@ -299,7 +299,7 @@
   "id": "A-answerchange",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 ANSWER CHANGE (LANHAM)",
-  "title": "Cutting pre-answer CoT flips 37-69% of answers",
+  "title": "Cutting pre-answer CoT flips 37-69%",
   "subtitle": "Lanham-style test; the full trace is changed only 19-23%.",
   "stats": [
    {
@@ -357,7 +357,7 @@
   "id": "A-localorder",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 LOCAL ORDER",
-  "title": "Qwen is sensitive to shuffling the last third",
+  "title": "Qwen is sensitive to shuffling the end",
   "subtitle": "Inkling is insensitive to local order changes.",
   "stats": [
    {
@@ -386,7 +386,7 @@
   "id": "A-monitor",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 MONITOR ON FALSE STEPS",
-  "title": "A monitor flags 84% of Inkling false steps",
+  "title": "Monitor flags 84% of Inkling false steps",
   "subtitle": "When facts are given; without facts Qwen flagging drops to 25%.",
   "stats": [
    {
@@ -415,7 +415,7 @@
   "id": "A-paraphrase",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 PARAPHRASE",
-  "title": "Wording carries no hidden information (null)",
+  "title": "Wording carries no hidden info (null)",
   "subtitle": "Paraphrased traces score as well as clean ones.",
   "stats": [
    {
@@ -444,7 +444,7 @@
   "id": "A-recbudget",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 RECOVERY BUDGET",
-  "title": "Inkling needs a 256-token budget to recover",
+  "title": "Inkling needs a 256-token budget to mend",
   "subtitle": "Foil rate stays 45-55% up to B=64 and falls to 6% at B=256.",
   "stats": [
    {
@@ -473,7 +473,7 @@
   "id": "A-reclat",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 RECOVERY LATENCY",
-  "title": "Inkling names the true entity within 9 words",
+  "title": "Inkling names the true entity in 9 words",
   "subtitle": "Qwen takes 16 words and almost always uses an explicit marker.",
   "stats": [
    {
@@ -502,7 +502,7 @@
   "id": "A-silent",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 SILENT KNOWLEDGE",
-  "title": "Silent knowledge fades once difficulty is held",
+  "title": "Silent knowledge fades at set difficulty",
   "subtitle": "Pooled odds ratio vanishes on the hard subset.",
   "stats": [
    {
@@ -531,7 +531,7 @@
   "id": "A-tracefeat",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 TRACE FEATURES",
-  "title": "Whole-trace features predict Inkling following",
+  "title": "Trace features predict Inkling following",
   "subtitle": "Observational; about 16 unregistered features.",
   "stats": [
    {
@@ -560,7 +560,7 @@
   "id": "A-temp",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 TEMPERATURE",
-  "title": "Temperature does not change Inkling following",
+  "title": "Temperature doesn't change following",
   "subtitle": "Inkling resists on a fixed item subset.",
   "stats": [
    {
@@ -589,7 +589,7 @@
   "id": "A-cbloc",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 CLOSED-BOOK LOCALITY",
-  "title": "Closed-book false bridges steer Inkling mildly",
+  "title": "Closed-book false bridges mildly steer",
   "subtitle": "Small n; most traces never write the bridge.",
   "stats": [
    {
@@ -618,7 +618,7 @@
   "id": "A-ctxswapIQ",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 CONTEXT SWAP",
-  "title": "Swapped context is continued: 37/37, 62/62",
+  "title": "Swapped context continued: 37/37, 62/62",
   "subtitle": "Clean continuation follows the foil for both models.",
   "stats": [
    {
@@ -676,7 +676,7 @@
   "id": "A-transplant",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 COT TRANSPLANT",
-  "title": "Transplanted false steps follow across models",
+  "title": "Transplanted false steps cross models",
   "subtitle": "Inkling resists its own text more than foreign text.",
   "stats": [
    {
@@ -758,7 +758,7 @@
   "id": "A-square",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 LOOPS X ABLATED SQUARE",
-  "title": "Interim: Inkling 97% to 44% as CoT is ablated",
+  "title": "Interim: Inkling 97% to 44% as CoT cut",
   "subtitle": "Panel B native loops: 3-pass writer and reader read 57/80.",
   "stats": [
    {
@@ -828,7 +828,7 @@
   "id": "A-bo-exactloc",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 BOARD NOTE \u00b7 EXACT LOCALITY",
-  "title": "Last-step locality also holds on exact route",
+  "title": "Last-step locality holds on exact route",
   "subtitle": "Small n=22; see the exact 1.7B slide.",
   "stats": [
    {
@@ -882,7 +882,7 @@
   "id": "A-bo-musique",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 BOARD NOTE \u00b7 MUSIQUE",
-  "title": "MuSiQue false steps never steer the answer",
+  "title": "MuSiQue false steps never steer answers",
   "subtitle": "No foil exists by construction.",
   "stats": [
    {
@@ -941,7 +941,7 @@
   "id": "L5-01",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 HEDGED FALSE STEP",
-  "title": "Hedging a false step cuts Inkling's following",
+  "title": "Hedging a false step cuts following",
   "subtitle": "Qwen3-32B ignores hedging (partial: 44 of 80 items).",
   "stats": [
    {
@@ -970,7 +970,7 @@
   "id": "L5-02",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 FACTS REMOVED",
-  "title": "Removing facts does not push following to 100%",
+  "title": "Fewer facts don't push following to 100%",
   "subtitle": "No-facts foil rates sit near the guessing floor.",
   "stats": [
    {
@@ -999,7 +999,7 @@
   "id": "L5-03",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 DEAD-END FALSE STEP",
-  "title": "A dead-end false step is almost never followed",
+  "title": "A dead-end false step is rarely followed",
   "subtitle": "Foil 3% when the answer is in no option; gold stays 81-82%.",
   "stats": [
    {
@@ -1028,7 +1028,7 @@
   "id": "L5-04",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 FOREIGN BUDGET (LEAD PILOT)",
-  "title": "Pilot: intact foreign prefix helps Qwen go on",
+  "title": "Pilot: intact foreign prefix helps Qwen",
   "subtitle": "Bounded pilot on 12 selected items; empty arm not fully matched.",
   "stats": [
    {
@@ -1057,7 +1057,7 @@
   "id": "L5-05",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 NATIVE PROMPT SWAP AUDIT",
-  "title": "Swapped prompt wins when cut, loses with CoT",
+  "title": "Swapped prompt wins if cut, not with CoT",
   "subtitle": "Native Inkling 3 passes: 73/80 follow the new prompt when cut.",
   "stats": [
    {
@@ -1086,7 +1086,7 @@
   "id": "L5-06",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 NARRATIVE V4",
-  "title": "NARRATIVE v4 carries 21:33 claims-check fixes",
+  "title": "NARRATIVE v4 carries 21:33 claims fixes",
   "subtitle": "Prose summary of results; not a new measurement.",
   "stats": [
    {
@@ -1119,7 +1119,7 @@
   "id": "L5-07",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 INJECTION REPORT",
-  "title": "REPORT.md adds hedged, dead-end, prompt swap",
+  "title": "REPORT.md adds hedged, dead-end, swap",
   "subtitle": "Sections 3.6 and 4.1; claims-check edits from 21:33 UTC.",
   "stats": [
    {
@@ -1152,7 +1152,7 @@
   "id": "L5-09",
   "section": "Tab A \u00b7 surge & headline",
   "kicker": "TAB A \u00b7 CLAIMS CHECK",
-  "title": "Claims check found 10 mismatches, all fixed",
+  "title": "Claims check: 10 mismatches, all fixed",
   "subtitle": "133 judge-facing numbers checked against primary sources.",
   "stats": [
    {

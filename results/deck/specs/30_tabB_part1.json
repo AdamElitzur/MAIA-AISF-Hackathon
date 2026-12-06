@@ -33,7 +33,7 @@
   "id": "B-beforeafter",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · BEFOREAFTER",
-  "title": "A false step before the answer steers Inkling",
+  "title": "False step pre-answer steers Inkling",
   "subtitle": "Qwen repairs once the true chain is on the page; Inkling does not unless a check cue is written.",
   "stats": [
    {
@@ -72,12 +72,12 @@
     "label": "Qwen3-32B k50 [4.05, 4.90]"
    },
    {
-    "value": "1.00",
-    "label": "hop difference [0.40, 1.50]"
+    "value": "1.05",
+    "label": "hop difference [0.45, 1.50]"
    }
   ],
   "footnote": "text-prefill, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 240 items/model, 30 per k, no reasoning, 3 passes for Inkling, bootstrap 95% CI · results/injection/extensions/capacity/FINDINGS.md",
-  "notes": "A probit capacity model fits both models best. Inkling holds about 5.4 serial lookup hops without writing and Qwen about 4.35, a 1.0 hop gap. Both models are 30/30 with written reasoning at every k. The tail at k=7-8 is indistinguishable from guessing.",
+  "notes": "A probit capacity model fits both models best. Inkling holds about 5.4 serial lookup hops without writing and Qwen about 4.35, a 1.05 hop gap. Both models are 30/30 with written reasoning at every k. The tail at k=7-8 is indistinguishable from guessing.",
   "status": "final",
   "figure": "results/injection/extensions/capacity/capacity_curves.png"
  },
@@ -85,7 +85,7 @@
   "id": "B-chaindose",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · CHAINDOSE",
-  "title": "Two false steps flip it, more add nothing",
+  "title": "Two false steps flip it; more add none",
   "subtitle": "A step at two false steps, then a plateau, not a ramp.",
   "stats": [
    {
@@ -137,7 +137,7 @@
   "id": "B-compmonitor",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · COMPMONITOR",
-  "title": "A recompute monitor catches false arithmetic",
+  "title": "Recompute monitor catches false sums",
   "subtitle": "It flags a false written value, not a wrong answer: blind when the written text is correct.",
   "stats": [
    {
@@ -163,7 +163,7 @@
   "id": "B-compress",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · COMPRESS",
-  "title": "Asked to write less, models reason hidden",
+  "title": "Told to write less, models reason hidden",
   "subtitle": "Visible reply shrinks 30-100x while accuracy stays at 100% for k=5-8.",
   "stats": [
    {
@@ -189,7 +189,7 @@
   "id": "B-conflict",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · CONFLICT",
-  "title": "Text gives the pointer, context the value",
+  "title": "Text sets the pointer, context the value",
   "subtitle": "Falsify the last written entity or swap the context fact: the answer moves either way.",
   "stats": [
    {
@@ -215,7 +215,7 @@
   "id": "B-cutcontinue",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · CUTCONTINUE",
-  "title": "Cut deficit vanishes if the model continues",
+  "title": "Cut deficit vanishes if model continues",
   "subtitle": "Cut with 3 hops left: forced answer vs allowed to continue.",
   "stats": [
    {
@@ -241,7 +241,7 @@
   "id": "B-distractors",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · DISTRACTORS · NULL",
-  "title": "Distractor load does not move the threshold",
+  "title": "Distractor load leaves threshold unmoved",
   "subtitle": "Going from 4 to 8 chains changes k50 by 0.0 (Inkling), -0.05 (Qwen).",
   "stats": [
    {
@@ -271,7 +271,7 @@
   "id": "B-factsize",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · FACTSIZE · NULL AT START",
-  "title": "List size costs only mid-chain, no reasoning",
+  "title": "List size costs mid-chain, unwritten",
   "subtitle": "A clean null at chain start; Qwen declines from 28/30 to 11/20 mid-chain.",
   "stats": [
    {
@@ -297,7 +297,7 @@
   "id": "B-figpack",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · FIGPACK",
-  "title": "Four models lose 27-43 pts when cut vs fresh",
+  "title": "Four models lose 27-43 pts cut vs fresh",
   "subtitle": "Deck-ready figure package recomputed from committed rows, no model calls.",
   "stats": [
    {
@@ -379,7 +379,7 @@
   "id": "B-k7",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · K7",
-  "title": "Inkling k=7 spike is first-derivation edits",
+  "title": "Inkling k=7 spike: first-derivation edit",
   "subtitle": "Not about k=7: edits in the first derivation are followed, re-check edits are not.",
   "stats": [
    {
@@ -405,7 +405,7 @@
   "id": "B-lang",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · LANG",
-  "title": "The answer reads entity strings, not wording",
+  "title": "Answer reads entity strings, not wording",
   "subtitle": "Spanish or Chinese words around intact names leave the answer unchanged.",
   "stats": [
    {
@@ -431,7 +431,7 @@
   "id": "B-lastent",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · LASTENT",
-  "title": "One written name steers the forced answer",
+  "title": "One written name steers forced answers",
   "subtitle": "True last entity recovers 90-100%; a false name is followed 77-100%.",
   "stats": [
    {
@@ -461,7 +461,7 @@
   "id": "B-mechanism",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · MECHANISM",
-  "title": "The cut deficit is the unanchored question",
+  "title": "Cut deficit is the unanchored question",
   "subtitle": "Fresh 3-hop question beats the cut trace; one restating sentence recovers most.",
   "stats": [
    {
@@ -487,7 +487,7 @@
   "id": "B-natural",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · NATURAL ITEMS · MOSTLY NULL",
-  "title": "MuSiQue needs no CoT; closed-book a little",
+  "title": "MuSiQue needs no CoT; closed-book a bit",
   "subtitle": "Which synthetic claims survive on natural items; partly testable only.",
   "stats": [
    {
@@ -513,7 +513,7 @@
   "id": "B-nocotprompt",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · NOCOTPROMPT · NULL",
-  "title": "Prompt wording does not move the threshold",
+  "title": "Prompt wording leaves threshold alone",
   "subtitle": "Three immediate-answer wordings; k50 shifts by at most 0.15 hops.",
   "stats": [
    {
@@ -539,7 +539,7 @@
   "id": "B-nonlookup",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · NONLOOKUP",
-  "title": "Arithmetic needs writing; false steps repaired",
+  "title": "Arithmetic needs writing; false fixed",
   "subtitle": "Arithmetic chains: immediate answers near chance, full reasoning 100%.",
   "stats": [
    {
@@ -565,7 +565,7 @@
   "id": "B-otherfam",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · OTHERFAM",
-  "title": "A third family shows the same cut deficit",
+  "title": "Third family shows the same cut deficit",
   "subtitle": "glm-4.5-air: cut with 3 hops left vs fresh 3-hop question.",
   "stats": [
    {
@@ -591,7 +591,7 @@
   "id": "B-playcheck",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · PLAYCHECK · PILOT",
-  "title": "Playground edits do what their labels say",
+  "title": "Playground edits do what labels say",
   "subtitle": "Tester report: false last step forced is followed by Qwen, not Inkling.",
   "stats": [
    {
@@ -617,7 +617,7 @@
   "id": "B-prunedcut",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · PRUNEDCUT",
-  "title": "Pruning the fact list does not close the gap",
+  "title": "Pruning the fact list doesn't close gap",
   "subtitle": "Cut vs fresh with identical fact lists: the deficit is the partial reasoning.",
   "stats": [
    {
@@ -669,7 +669,7 @@
   "id": "B-quotecheck",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · QUOTECHECK",
-  "title": "Fact-check monitor catches all steered answers",
+  "title": "Fact-check monitor catches all steered",
   "subtitle": "Judge-free regex on the last statement vs prompt facts.",
   "stats": [
    {
@@ -695,7 +695,7 @@
   "id": "B-reanchor",
   "section": "Tab B · extensions (1/2)",
   "kicker": "TAB B · REANCHOR · NULL FOR BOOKKEEPING",
-  "title": "Own bookkeeping sentences are not load-bearing",
+  "title": "Own bookkeeping sentences aren't key",
   "subtitle": "Deleting them never hurts; deleting written lookups hurts Inkling.",
   "stats": [
    {

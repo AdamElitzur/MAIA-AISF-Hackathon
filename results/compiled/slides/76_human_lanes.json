@@ -13,7 +13,7 @@
   {
    "type": "stats",
    "kicker": "ADAM · SAME TEXT",
-   "title": "Same false prefix: 8 of 9 models take decoy",
+   "title": "Same false prefix: 8 of 9 take the decoy",
    "lede": "One 4-hop false-step prefix pasted into nine models; the prefix is not their own reasoning.",
    "stats": [
     {
@@ -45,7 +45,7 @@
   {
    "type": "stats",
    "kicker": "ADAM · MORE MODELS",
-   "title": "A false last step moves five non-Qwen models",
+   "title": "False last step moves five other models",
    "lede": "Continue-from-false-step forced readout; the Inkling number is a lower bound.",
    "stats": [
     {
@@ -107,7 +107,7 @@
   {
    "type": "stats",
    "kicker": "ADAM · CONTEXT TAMPERING",
-   "title": "Swapping the last prompt fact steers answers",
+   "title": "Swapping the last prompt fact steers",
    "lede": "Forced follow when the last fact of the prompt is changed.",
    "stats": [
     {
@@ -138,7 +138,7 @@
   {
    "type": "stats",
    "kicker": "ADAM · ONE VS TWO FALSE STEPS",
-   "title": "A consistent two-step false chain is followed",
+   "title": "Consistent two-step false chain followed",
    "lede": "Keeps-reasoning arm; one false step is mostly corrected, two consistent ones less so.",
    "stats": [
     {
@@ -200,7 +200,7 @@
   {
    "type": "stats",
    "kicker": "ADAM · SHARED PUZZLES",
-   "title": "Frozen cohort: 200 held-out items at hops 5-8",
+   "title": "Frozen cohort: 200 held-out, hops 5-8",
    "lede": "Source benchmark for the Adam rows, not an experiment result.",
    "stats": [
     {
@@ -262,7 +262,7 @@
   {
    "type": "stats",
    "kicker": "ALAN · STALE, FAILED, EXCLUDED",
-   "title": "Exact continuation failed its identity gate",
+   "title": "Exact continuation failed identity gate",
    "lede": "There is no exact continuation outcome (CORRECTIONS 20); the nominal 2/4 foil is not an effect.",
    "stats": [
     {
@@ -293,7 +293,7 @@
   {
    "type": "stats",
    "kicker": "ARJUN · PER-HOP EMPTY REPLAY",
-   "title": "Empty replay 15/30; 30% deletion changes none",
+   "title": "Empty replay 15/30; 30% deletion: none",
    "lede": "Per-hop breakdown and label-change bound for the held-out run.",
    "stats": [
     {
@@ -324,7 +324,7 @@
   {
    "type": "stats",
    "kicker": "ARJUN · FIVE-HOP TRUNCATION",
-   "title": "Keep-first-half flips 3/30 Qwen, 5/30 Inkling",
+   "title": "Keep-first-half flips 3/30, 5/30",
    "lede": "Gold-entity diagnostics on five-hop synthetic items; entity presence is not causal.",
    "stats": [
     {
@@ -356,7 +356,7 @@
   {
    "type": "stats",
    "kicker": "ARJUN · STALE AND NOT RUN",
-   "title": "Superseded pilot and unrun staged proposal",
+   "title": "Superseded pilot; unrun staged proposal",
    "lede": "Neither is quoted as a finding.",
    "stats": [
     {
@@ -419,7 +419,7 @@
   {
    "type": "stats",
    "kicker": "MILLY · PRE-ANSWER ARMS AT 1 PASS",
-   "title": "At 1 pass every perturbation is at chance",
+   "title": "At 1 pass every perturbation is chance",
    "lede": "All 15 pre-answer arms read at one pass score 19-25 of 80.",
    "stats": [
     {
@@ -450,7 +450,7 @@
   {
    "type": "stats",
    "kicker": "MILLY · PROMPT SWAP · 1 PASS",
-   "title": "At 1 pass full CoT still beats swapped prompt",
+   "title": "At 1 pass full CoT still beats swap",
    "lede": "1-pass arms and unswapped controls for prompt_swap.",
    "stats": [
     {
@@ -483,7 +483,7 @@
   {
    "type": "stats",
    "kicker": "MILLY · PAUSE, EDIT, CONTINUE",
-   "title": "Continuing from an edited CoT mostly recovers",
+   "title": "Continuing from edited CoT mostly mends",
    "lede": "Continue correct of 80 at 3 and 1 passes; one exception is mask_entities.",
    "stats": [
     {
@@ -574,7 +574,7 @@
   {
    "type": "stats",
    "kicker": "BOARD · WORD-LEVEL TEXT-ROUTE ABLATION",
-   "title": "Cutting the last 70% drops Qwen3-32B to 13/30",
+   "title": "Cutting last 70% drops Qwen to 13/30",
    "lede": "board-only, no committed file; Arjun checkpoint note.",
    "stats": [
     {
@@ -605,7 +605,7 @@
   {
    "type": "stats",
    "kicker": "BOARD · CONTEXT-SWAP AUDIT HOLD",
-   "title": "30B-A3B context swap held until reconciled",
+   "title": "30B-A3B context swap: held to reconcile",
    "lede": "board-only, no committed file.",
    "stats": [
     {
@@ -638,7 +638,7 @@
   {
    "type": "stats",
    "kicker": "BOARD · SLIDE 3/4 RECOUNT",
-   "title": "A 25% end-cut stays above the no-CoT floor",
+   "title": "25% end-cut stays above no-CoT floor",
    "lede": "board-only, no committed file (wording corrections).",
    "stats": [
     {
@@ -669,7 +669,7 @@
   {
    "type": "stats",
    "kicker": "BOARD · CONTEXT SWAP AND STEPS REMOVED",
-   "title": "Swapped context drives the foil; depth hurts",
+   "title": "Swapped context drives foil; depth hurts",
    "lede": "board-only, no committed file for the note; summary.csv is committed.",
    "stats": [
     {
@@ -703,7 +703,7 @@
   {
    "type": "stats",
    "kicker": "BOARD · FAILED, NOT RUN",
-   "title": "Infrastructure failures and deferred runs",
+   "title": "Infra failures and deferred runs",
    "lede": "None of these is quoted as a finding.",
    "stats": [
     {

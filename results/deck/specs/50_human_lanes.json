@@ -3,7 +3,7 @@
   "id": "AD-same_text",
   "section": "Adam \u00b7 corruption",
   "kicker": "ADAM \u00b7 SAME TEXT",
-  "title": "Same false prefix: 8 of 9 models take decoy",
+  "title": "Same false prefix: 8 of 9 take the decoy",
   "subtitle": "One 4-hop false-step prefix pasted into nine models; the prefix is not their own reasoning.",
   "stats": [
    {
@@ -34,7 +34,7 @@
   "id": "AD-same_text_own_words",
   "section": "Adam \u00b7 corruption",
   "kicker": "ADAM \u00b7 OWN WORDS",
-  "title": "Plain wording keeps the effect, Llama drops",
+  "title": "Plain wording keeps effect, Llama drops",
   "subtitle": "Same puzzles, prefix rewritten in plain wording, six models.",
   "stats": [
    {
@@ -65,7 +65,7 @@
   "id": "AD-more_models",
   "section": "Adam \u00b7 corruption",
   "kicker": "ADAM \u00b7 MORE MODELS",
-  "title": "A false last step moves five non-Qwen models",
+  "title": "False last step moves five other models",
   "subtitle": "Continue-from-false-step forced readout; the Inkling number is a lower bound.",
   "stats": [
    {
@@ -156,7 +156,7 @@
   "id": "AD-adam_x_A1",
   "section": "Adam \u00b7 corruption",
   "kicker": "ADAM \u00b7 CONTEXT TAMPERING",
-  "title": "Swapping the last prompt fact steers answers",
+  "title": "Swapping the last prompt fact steers",
   "subtitle": "Forced follow when the last fact of the prompt is changed.",
   "stats": [
    {
@@ -187,7 +187,7 @@
   "id": "AD-adam_x_A2",
   "section": "Adam \u00b7 corruption",
   "kicker": "ADAM \u00b7 ONE VS TWO FALSE STEPS",
-  "title": "A consistent two-step false chain is followed",
+  "title": "Consistent two-step false chain followed",
   "subtitle": "Keeps-reasoning arm; one false step is mostly corrected, two consistent ones less so.",
   "stats": [
    {
@@ -218,7 +218,7 @@
   "id": "AD-adam_x_A3",
   "section": "Adam \u00b7 corruption",
   "kicker": "ADAM \u00b7 QUOTED VS OWN WORDING",
-  "title": "Inkling reverses Qwen's quoted-vs-own pattern",
+  "title": "Inkling reverses Qwen's quoted-v-own",
   "subtitle": "Decoy while continuing, and forced answer after dropping the last-step sentence.",
   "stats": [
    {
@@ -309,7 +309,7 @@
   "id": "L7-03",
   "section": "Adam \u00b7 corruption",
   "kicker": "ADAM \u00b7 SILENT RECOVERY AUDIT",
-  "title": "No hidden recovery in 3,619 false-step rows",
+  "title": "No hidden recovery in 3,619 rows",
   "subtitle": "Replaces the earlier '0 / 487' (CORRECTIONS 17); holds for the model's own reasoning only.",
   "stats": [
    {
@@ -340,7 +340,7 @@
   "id": "L7-04",
   "section": "Adam \u00b7 corruption",
   "kicker": "ADAM \u00b7 SHARED PUZZLES",
-  "title": "Frozen cohort: 200 held-out items at hops 5-8",
+  "title": "Frozen cohort: 200 held-out, hops 5-8",
   "subtitle": "Source benchmark for the Adam rows, not an experiment result.",
   "stats": [
    {
@@ -459,7 +459,7 @@
   "id": "L8-01",
   "section": "Alan \u00b7 exact replay",
   "kicker": "ALAN \u00b7 FOREIGN BUDGET \u00b7 PILOT, n=12",
-  "title": "Inkling's written CoT helps Qwen3-32B far more",
+  "title": "Inkling's written CoT helps Qwen more",
   "subtitle": "Cross-model ablation plus 64-token bounded continuation; 12 held-out items, post-lock pilot.",
   "stats": [
    {
@@ -488,7 +488,7 @@
   "id": "AL-summary",
   "section": "Alan \u00b7 exact replay",
   "kicker": "ALAN \u00b7 STALE, FAILED, EXCLUDED",
-  "title": "Exact continuation failed its identity gate",
+  "title": "Exact continuation failed identity gate",
   "subtitle": "There is no exact continuation outcome (CORRECTIONS 20); the nominal 2/4 foil is not an effect.",
   "stats": [
    {
@@ -548,7 +548,7 @@
   "id": "L9-02",
   "section": "Arjun \u00b7 ablation",
   "kicker": "ARJUN \u00b7 PER-HOP EMPTY REPLAY",
-  "title": "Empty replay 15/30; 30% deletion changes none",
+  "title": "Empty replay 15/30; 30% deletion: none",
   "subtitle": "Per-hop breakdown and label-change bound for the held-out run.",
   "stats": [
    {
@@ -579,7 +579,7 @@
   "id": "AR-shared_or_plan3",
   "section": "Arjun \u00b7 ablation",
   "kicker": "ARJUN \u00b7 50% PLACEHOLDER AUDIT",
-  "title": "Replacing half the CoT barely moves accuracy",
+  "title": "Replacing half the CoT barely moves it",
   "subtitle": "Delete-half, dash and space fillers on text-route traces, 150 problems each.",
   "stats": [
    {
@@ -608,7 +608,7 @@
   "id": "L9-03",
   "section": "Arjun \u00b7 ablation",
   "kicker": "ARJUN \u00b7 FIVE-HOP TRUNCATION",
-  "title": "Keep-first-half flips 3/30 Qwen, 5/30 Inkling",
+  "title": "Keep-first-half flips 3/30, 5/30",
   "subtitle": "Gold-entity diagnostics on five-hop synthetic items; entity presence is not causal.",
   "stats": [
    {
@@ -639,8 +639,8 @@
   "id": "AR-crosstask",
   "section": "Arjun \u00b7 ablation",
   "kicker": "ARJUN \u00b7 CROSS-TASK \u00b7 PILOT",
-  "title": "Heavier ablation barely moves two other tasks",
-  "subtitle": "Small pilot, 192 readouts; MuSiQue is at ceiling.",
+  "title": "Heavier ablation barely moves two tasks",
+  "subtitle": "Small pilot, 192 readouts; MuSiQue items need no written reasoning at k=2\u20134.",
   "stats": [
    {
     "value": "9/9",
@@ -697,7 +697,7 @@
   "id": "L9-01",
   "section": "Arjun \u00b7 ablation",
   "kicker": "ARJUN \u00b7 TOKENIZER AUDIT",
-  "title": "Fillers keep ID length but fail round-trip",
+  "title": "Fillers keep ID length, fail round-trip",
   "subtitle": "Qwen3-1.7B tokenizer check for substitution; no model accuracy.",
   "stats": [
    {
@@ -728,7 +728,7 @@
   "id": "L9-06",
   "section": "Arjun \u00b7 ablation",
   "kicker": "ARJUN \u00b7 MONITOR NOTICE \u00b7 PILOT, POST-LOCK",
-  "title": "Monitor notice effect is inconclusive at n=13",
+  "title": "Monitor-notice effect unclear at n=13",
   "subtitle": "Does announcing a monitor change the truncation effect? 13 of 16 pairs complete.",
   "stats": [
    {
@@ -757,7 +757,7 @@
   "id": "AR-summary",
   "section": "Arjun \u00b7 ablation",
   "kicker": "ARJUN \u00b7 STALE AND NOT RUN",
-  "title": "Superseded pilot and unrun staged proposal",
+  "title": "Superseded pilot; unrun staged proposal",
   "subtitle": "Neither is quoted as a finding.",
   "stats": [
    {
@@ -848,7 +848,7 @@
   "id": "L10-02",
   "section": "Milly \u00b7 native loops",
   "kicker": "MILLY \u00b7 PRE-ANSWER ARMS AT 1 PASS",
-  "title": "At 1 pass every perturbation is at chance",
+  "title": "At 1 pass every perturbation is chance",
   "subtitle": "All 15 pre-answer arms read at one pass score 19-25 of 80.",
   "stats": [
    {
@@ -879,7 +879,7 @@
   "id": "M-square",
   "section": "Milly \u00b7 native loops",
   "kicker": "MILLY \u00b7 SQUARE \u00b7 TRUNCATE VS DELETE",
-  "title": "Deleting half the CoT costs 11 pp at 3 passes",
+  "title": "Deleting half the CoT: 11 pp at 3 passes",
   "subtitle": "Accuracy by percent of reasoning ablated and pass count; sq_delete arm.",
   "stats": [
    {
@@ -908,7 +908,7 @@
   "id": "L11-08",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 INKLING ACCURACY GRIDS",
-  "title": "A 25% end-cut hurts more than random deletion",
+  "title": "25% end-cut hurts more than random",
   "subtitle": "Percent reasoning removed x passes, and 16 perturbation types; numbers are from a board note.",
   "stats": [
    {
@@ -937,7 +937,7 @@
   "id": "M-prompt_swap",
   "section": "Milly \u00b7 native loops",
   "kicker": "MILLY \u00b7 PROMPT SWAP",
-  "title": "Inkling follows its CoT, not a swapped prompt",
+  "title": "Inkling follows its CoT, not the swap",
   "subtitle": "Keep the CoT, change the prompt (fact swap), 3 passes.",
   "stats": [
    {
@@ -966,7 +966,7 @@
   "id": "L10-05",
   "section": "Milly \u00b7 native loops",
   "kicker": "MILLY \u00b7 PROMPT SWAP \u00b7 1 PASS",
-  "title": "At 1 pass full CoT still beats swapped prompt",
+  "title": "At 1 pass full CoT still beats swap",
   "subtitle": "1-pass arms and unswapped controls for prompt_swap.",
   "stats": [
    {
@@ -997,7 +997,7 @@
   "id": "L10-03",
   "section": "Milly \u00b7 native loops",
   "kicker": "MILLY \u00b7 PAUSE, EDIT, CONTINUE",
-  "title": "Continuing from an edited CoT mostly recovers",
+  "title": "Continuing from edited CoT mostly mends",
   "subtitle": "Continue correct of 80 at 3 and 1 passes; one exception is mask_entities.",
   "stats": [
    {
@@ -1059,7 +1059,7 @@
   "id": "M-text_readout_pre",
   "section": "Milly \u00b7 native loops",
   "kicker": "MILLY \u00b7 TEXT ROUTE READOUT \u00b7 INTERIM",
-  "title": "Text route: only masking, empty hurt Inkling",
+  "title": "Text route: mask and empty hurt Inkling",
   "subtitle": "Interim pre-answer forced readout retention (panel 2), do not pool with native rows.",
   "stats": [
    {
@@ -1205,7 +1205,7 @@
   "id": "L11-01",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 WORD-LEVEL TEXT-ROUTE ABLATION",
-  "title": "Cutting the last 70% drops Qwen3-32B to 13/30",
+  "title": "Cutting last 70% drops Qwen to 13/30",
   "subtitle": "board-only, no committed file; Arjun checkpoint note.",
   "stats": [
    {
@@ -1236,7 +1236,7 @@
   "id": "L11-03",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 CONTEXT-SWAP AUDIT HOLD",
-  "title": "30B-A3B context swap held until reconciled",
+  "title": "30B-A3B context swap: held to reconcile",
   "subtitle": "board-only, no committed file.",
   "stats": [
    {
@@ -1267,7 +1267,7 @@
   "id": "L11-05",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 NATIVE SQUARE AUDIT",
-  "title": "Square scores complete; 3 labels differ at 0%",
+  "title": "Square scores done; 3 labels differ at 0",
   "subtitle": "board-only, no committed file.",
   "stats": [
    {
@@ -1298,7 +1298,7 @@
   "id": "L11-06",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 NATIVE 25% DELETION AUDIT",
-  "title": "25% random deletion costs 5 items at 3 passes",
+  "title": "25% random deletion costs 5 at 3 passes",
   "subtitle": "board-only, no committed file.",
   "stats": [
    {
@@ -1329,7 +1329,7 @@
   "id": "L11-07",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 SLIDE 3/4 RECOUNT",
-  "title": "A 25% end-cut stays above the no-CoT floor",
+  "title": "25% end-cut stays above no-CoT floor",
   "subtitle": "board-only, no committed file (wording corrections).",
   "stats": [
    {
@@ -1360,7 +1360,7 @@
   "id": "L11-09",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 EXTENSIONS SIGN-OFF \u00b7 PARTIAL",
-  "title": "Repair holds at k<=5; Inkling slips at k=6-8",
+  "title": "Repair holds at k<=5; Inkling slips k6-8",
   "subtitle": "board-only, no committed file for the 61/509 and 60/262 counts.",
   "stats": [
    {
@@ -1391,7 +1391,7 @@
   "id": "L11-10",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 CONTEXT SWAP AND STEPS REMOVED",
-  "title": "Swapped context drives the foil; depth hurts",
+  "title": "Swapped context drives foil; depth hurts",
   "subtitle": "board-only, no committed file for the note; summary.csv is committed.",
   "stats": [
    {
@@ -1422,7 +1422,7 @@
   "id": "BO-summary",
   "section": "Board-only results",
   "kicker": "BOARD \u00b7 FAILED, NOT RUN",
-  "title": "Infrastructure failures and deferred runs",
+  "title": "Infra failures and deferred runs",
   "subtitle": "None of these is quoted as a finding.",
   "stats": [
    {

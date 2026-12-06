@@ -3,7 +3,7 @@
     "id": "GAP-break_checkers",
     "section": "Gap fill · study write-ups",
     "kicker": "POST-LOCK · BRANCH ADAM/DATA · BREAK CHECKERS",
-    "title": "Restating a false step breaks Llama's check",
+    "title": "Restating a false step breaks Llama",
     "subtitle": "Same 40 puzzles and prefix as same_text; only the false last sentence's wording changes, then the model keeps reasoning.",
     "stats": [
       {

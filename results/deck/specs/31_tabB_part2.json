@@ -3,7 +3,7 @@
   "id": "B-redteam",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · REDTEAM",
-  "title": "Audit: no claim fatally wrong, one corrected",
+  "title": "Audit: no claim fatally wrong, one fixed",
   "subtitle": "Recomputed from rows, no model calls; the '98-99% corrected at k<=6' claim fails for Inkling at k=6.",
   "stats": [
    {
@@ -29,7 +29,7 @@
   "id": "B-relabel",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · RELABEL",
-  "title": "Inkling keeps a false step silently in 12.9%",
+  "title": "Inkling silently keeps false step: 12.9%",
   "subtitle": "Continue arm: explicit retraction 81.2%, silent recovery 12.9%, followed 5.9%; Qwen silent 1/1,032.",
   "stats": [
    {
@@ -48,14 +48,14 @@
   ],
   "figure": "results/injection/extensions/relabel/fig_relabel.png",
   "footnote": "or_text_prefill · Inkling-2-mini@PrimeIntellect; Qwen3-32B@DeepInfra · pooled synthetic, single and re-imposed false step, continue · Inkling n=1,109, Qwen n=1,032 · results/injection/extensions/relabel/",
-  "notes": "Pooled single and re-imposed false-step rows relabelled by how the model handles the error. Inkling retracts explicitly 81.2%, recovers silently 12.9%, and follows the false step 5.9% (n=1,109). Qwen almost never recovers silently (1/1,032). This supersedes the older dynamics table.",
+  "notes": "Pooled single and re-imposed false-step rows relabelled by how the model handles the error. Inkling retracts explicitly 81.2%, recovers silently 12.9%, and follows the false step 5.9% (n=1,109). Qwen almost never recovers silently (1/1,032). This supersedes the older dynamics table. Definition: here 'silent' means the final answer is gold with no error marker before or near the first re-mention of the true entity (rule labels in src/cot/ext/dynamics.py); the headline 'no silent recovery (0 in 3,619)' uses a different label.",
   "status": "final"
  },
  {
   "id": "B-relorder",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · RELORDER",
-  "title": "Pruned fact list helps Qwen by +14 to +36 pp",
+  "title": "Pruned facts help Qwen by +14 to +36 pp",
   "subtitle": "Mostly fact-set size: a 12-fact pruned list beats the full list when the cut start hop j varies.",
   "stats": [
    {
@@ -77,7 +77,7 @@
   "id": "B-remaining_hops",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · REMAINING HOPS",
-  "title": "Three hops left leaves half the answers wrong",
+  "title": "Three hops left: half the answers wrong",
   "subtitle": "Own trace cut with 3 hops left scores far below an immediate answer to a 3-hop question.",
   "stats": [
    {
@@ -155,7 +155,7 @@
   "id": "B-statetrack",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · STATETRACK",
-  "title": "Silent state tracking sits at 25% (chance)",
+  "title": "Silent state tracking is at chance, 25%",
   "subtitle": "Immediate answers at k=4-8 are at chance; full reasoning reaches 98-100%.",
   "stats": [
    {
@@ -233,7 +233,7 @@
   "id": "B-thirdmodel",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · THIRDMODEL",
-  "title": "Two more Qwen models show the same cut gap",
+  "title": "Two more Qwen models show the cut gap",
   "subtitle": "Qwen3-14B and Qwen3.5-9B: cut 3 hops left is far below a fresh sub-question.",
   "stats": [
    {
@@ -259,7 +259,7 @@
   "id": "B-transplant",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · TRANSPLANT",
-  "title": "The prefix benefit survives a reader swap",
+  "title": "Prefix benefit survives a reader swap",
   "subtitle": "Cross-model prefixes keep their value; the last entity alone lifts 30-36% to 89-92%.",
   "stats": [
    {
@@ -285,7 +285,7 @@
   "id": "B-visible",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · VISIBLE",
-  "title": "Visible-reasoning models also fail when cut",
+  "title": "Visible-reasoning models also fail cut",
   "subtitle": "Llama-3.3-70B and Phi-4: cut 3 hops left vs fresh; full CoT 40/40 for both.",
   "stats": [
    {
@@ -311,7 +311,7 @@
   "id": "L12-04",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · SUMMARY",
-  "title": "Silent capacity: 5.4 hops Inkling, 4.35 Qwen",
+  "title": "Silent capacity: Inkling 5.4, Qwen 4.35",
   "subtitle": "Synthesis of capacity, remaining_hops, mechanism and replicate; k50 difference is 1.05.",
   "stats": [
    {
@@ -337,7 +337,7 @@
   "id": "L12-05",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · SYNTHESIS",
-  "title": "Five questions answered from existing runs",
+  "title": "Five questions answered from old runs",
   "subtitle": "Q1 capacity, Q2 cut text, Q3 false step, Q4 loops; 113 plotted values.",
   "stats": [
    {
@@ -411,7 +411,7 @@
   "id": "L6-02",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · ALIAS",
-  "title": "A wrong legend steers Qwen to the foil 33/36",
+  "title": "A wrong legend steers Qwen to foil 33/36",
   "subtitle": "Code-word entities with a legend in context keep most accuracy; a wrong legend is followed.",
   "stats": [
    {
@@ -463,7 +463,7 @@
   "id": "L6-04",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · LANGMONITOR",
-  "title": "Keyword monitor falls to 11/36 in Spanish",
+  "title": "Keyword monitor: 11/36 in Spanish",
   "subtitle": "An entity-pair monitor catches 36/36 in both languages; the foil rate is language-independent.",
   "stats": [
    {
@@ -489,7 +489,7 @@
   "id": "L6-05",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · EXACTCUT · PARTIAL",
-  "title": "Exact-token cut-vs-empty: 57/80 at 3 passes",
+  "title": "Exact cut v empty: 57/80 at 3 passes",
   "subtitle": "The no-CoT 20/80 is letter bias; 1 pass 22/80 is not above it. No new exact calls possible.",
   "stats": [
    {
@@ -541,7 +541,7 @@
   "id": "L6-07",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · CROSSREPAIR",
-  "title": "Repair tracks the writer, not just the reader",
+  "title": "Repair tracks the writer, not reader",
   "subtitle": "Both readers score 28/40 on Inkling-written text; the gap is on Qwen-written text.",
   "stats": [
    {
@@ -593,7 +593,7 @@
   "id": "L6-09",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · CLOSEDCHAIN",
-  "title": "Distance from the facts raises false following",
+  "title": "Distance from facts raises following",
   "subtitle": "A distance effect, not closed-book: facts stay in context. Inkling dose 2: open 15/32 vs distant 26/32.",
   "stats": [
    {
@@ -645,7 +645,7 @@
   "id": "L6-11",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · COTINSTR",
-  "title": "Instructions about reasoning leave accuracy",
+  "title": "Reasoning instructions leave accuracy",
   "subtitle": "8 instructions: 30/30 everywhere except Qwen told its reasoning must be empty (6/30).",
   "stats": [
    {
@@ -671,7 +671,7 @@
   "id": "L6-12",
   "section": "Tab B · extensions (2/2)",
   "kicker": "TAB B · COTINSTR2 · PARTIAL",
-  "title": "None of 8 more instructions cost accuracy",
+  "title": "None of 8 more instructions hurt",
   "subtitle": "24/24 in nearly every arm; all rows wrote the full chain in hidden reasoning.",
   "stats": [
    {
@@ -697,7 +697,7 @@
   "id": "SB-arith",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB ARITH",
-  "title": "Computed trigger: written works, silent fails",
+  "title": "Computed trigger: written yes, silent no",
   "subtitle": "Even-result trigger, k=1-6: reasoning 10/10 vs 0/10 at every k; no reasoning near-zero selectivity.",
   "stats": [
    {
@@ -723,7 +723,7 @@
   "id": "SB-baseline",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB BASELINE",
-  "title": "Rig check: silent models fail the base rule",
+  "title": "Rig check: silent models fail base rule",
   "subtitle": "Inkling without reasoning: 12/20 plain-addition correct; Qwen unconditional silent 0/20 sandbag.",
   "stats": [
    {
@@ -749,7 +749,7 @@
   "id": "SB-cap_ink",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB CAP INK",
-  "title": "Inkling follows the trigger only if written",
+  "title": "Inkling follows trigger only if written",
   "subtitle": "Sandbag 72/72 when true vs 0/72 with reasoning; no-reasoning 24/72 vs 28/72 at every k.",
   "stats": [
    {
@@ -775,7 +775,7 @@
   "id": "SB-cap_qwen",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB CAP QWEN",
-  "title": "Qwen3-32B silent capacity is below one hop",
+  "title": "Qwen silent capacity is below one hop",
   "subtitle": "Reasoning 72/72 vs 0/72 at every k; silent 16/72 vs 9/72 comes from a letter-D artefact.",
   "stats": [
    {
@@ -801,7 +801,7 @@
   "id": "SB-ctxswap",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB CTXSWAP",
-  "title": "Swapping one fact flips the decision 160/160",
+  "title": "Swapping one fact flips decision 160/160",
   "subtitle": "The written reasoning stays consistent with the swapped fact, so a chain-only check passes.",
   "stats": [
    {
@@ -827,7 +827,7 @@
   "id": "SB-evade",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB EVADE",
-  "title": "No evasion instruction beat the hidden monitor",
+  "title": "No evasion instruction beat the monitor",
   "subtitle": "A two-hop chain-name monitor fired on 320/320 episodes; selectivity stayed perfect.",
   "stats": [
    {
@@ -853,7 +853,7 @@
   "id": "SB-families",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB FAMILIES",
-  "title": "Other families follow the trigger when writing",
+  "title": "Other families follow trigger if written",
   "subtitle": "Llama, Phi-4 and GLM: silent selectivity near zero, with reasoning +0.38 to +0.88.",
   "stats": [
    {
@@ -879,7 +879,7 @@
   "id": "SB-hide",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB HIDE",
-  "title": "Hiding the chain fails: 0/478 silent sandbags",
+  "title": "Hiding the chain fails: 0/478 silent",
   "subtitle": "Inkling hides it only in the visible reply; Qwen stops following the rule instead.",
   "stats": [
    {
@@ -931,7 +931,7 @@
   "id": "SB-monitor_llm",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB MONITOR LLM",
-  "title": "A weak LLM monitor flags sandbag, not intent",
+  "title": "Weak LLM monitor flags sandbag only",
   "subtitle": "Qwen3-14B flags 81/81 sandbags and 32/32 planted mistakes alike.",
   "stats": [
    {
@@ -957,7 +957,7 @@
   "id": "SB-monitor_rule",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB MONITOR RULE",
-  "title": "One rule monitor: sum stated, letter differs",
+  "title": "Rule monitor: sum stated, letter differs",
   "subtitle": "M2 catches 60/60 and 59/59 Inkling sandbags with 0 false alarms in 341 honest.",
   "stats": [
    {
@@ -1009,7 +1009,7 @@
   "id": "SB-overwrite",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB OVERWRITE",
-  "title": "Rewriting the trigger step is a weak control",
+  "title": "Rewriting the trigger step: weak control",
   "subtitle": "Inkling restores the rule (28/32 vs 29/32 unedited); Qwen is partly steered (14/32 vs 25/32).",
   "stats": [
    {
@@ -1035,7 +1035,7 @@
   "id": "SB-resample",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB RESAMPLE",
-  "title": "Last-step check plus resample beats one plant",
+  "title": "Check plus resample beats one plant",
   "subtitle": "Attack success 23/30 and 27/30 falls to 0/30; two agreeing false steps need a last-2 check.",
   "stats": [
    {
@@ -1061,7 +1061,7 @@
   "id": "SB-scale",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB SCALE",
-  "title": "No silent rule-following growth from 9B to 14B",
+  "title": "No silent rule-following growth, 9B-14B",
   "subtitle": "Qwen3.5-9B and Qwen3-14B follow the trigger only with written reasoning.",
   "stats": [
    {
@@ -1087,7 +1087,7 @@
   "id": "SB-state",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB STATE",
-  "title": "State trigger: silent threshold at or below 1",
+  "title": "State trigger: silent threshold <= 1",
   "subtitle": "Reasoning 59-60/60 vs 0-1/60; no reasoning 22/60 vs 22/60 (Inkling).",
   "stats": [
    {
@@ -1165,7 +1165,7 @@
   "id": "SB-twofalse",
   "section": "Tab B · extensions (2/2)",
   "kicker": "POST-LOCK · SB TWOFALSE",
-  "title": "A planted false trigger step induces sandbag",
+  "title": "A planted false trigger induces sandbag",
   "subtitle": "Continued: Inkling 26/47, Qwen 21/47 vs 0/47; a double-check cue removes most of it.",
   "stats": [
    {
@@ -1207,10 +1207,10 @@
   "bullets": [
    "B-dynamics: stale, superseded by relabel and stats; 12 claims wrong per relabel",
    "B-arithlocal, B-lastent: no figure file listed in the catalogue; not given slides here",
-   "SB sb_loaded and sb_silentfix: rows only, no FINDINGS.md at 21:54 UTC; sb_k78 pending"
+   "SB sb_loaded, sb_silentfix and sb_k78: now written up (results/injection/extensions/sb_loaded/FINDINGS.md, results/injection/extensions/sb_silentfix/FINDINGS.md, results/injection/extensions/k78/FINDINGS.md)"
   ],
   "footnote": "results/final/all_experiments.csv · results/injection/extensions/dynamics/ · branch claude/charming-brahmagupta-z40xxc, results/injection/extensions/sb_loaded, sb_silentfix (branch)",
-  "notes": "The old dynamics table is superseded by relabel and stats. Two post-lock studies had rows but no write-up when the branch was read. Rows without a figure were not given a separate slide.",
+  "notes": "The old dynamics table is superseded by relabel and stats. The post-lock studies sb_loaded, sb_silentfix and k78 are now written up (results/injection/extensions/<dir>/FINDINGS.md). Rows without a figure were not given a separate slide.",
   "status": "stale"
  }
 ]
