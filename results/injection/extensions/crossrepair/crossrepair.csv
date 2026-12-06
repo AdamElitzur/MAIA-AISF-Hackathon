@@ -1,0 +1,9 @@
+step,reader,writer,n,cont_gold,cont_foil,imm_gold,imm_foil,corr
+false,inkling,inkling,40,28,11,14,8,33
+false,inkling,qwen32b,40,23,11,9,14,29
+false,qwen32b,inkling,40,28,11,9,15,27
+false,qwen32b,qwen32b,40,35,5,5,12,38
+true,inkling,inkling,40,39,0,19,4,0
+true,inkling,qwen32b,40,40,0,22,6,0
+true,qwen32b,inkling,40,40,0,16,8,0
+true,qwen32b,qwen32b,39,39,0,11,6,0
