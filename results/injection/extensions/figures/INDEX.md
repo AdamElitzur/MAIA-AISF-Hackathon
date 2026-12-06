@@ -39,7 +39,7 @@ Copies of every figure, so they can be browsed in one place. Originals and the s
 | [`closedchain__fig_closedchain.png`](2_round8/closedchain__fig_closedchain.png) | `closedchain/` | > **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. Three cells drop an unparsed row from n. With unparsed rows kept as not-foil: Qwen dose 3 continued is 30/32 (facts adja |
 | [`twohop__fig_twohop.png`](2_round8/twohop__fig_twohop.png) | `twohop/` | twohop: does insensitivity to wording/language hold with 2 or 3 hops left? |
 | [`cotinstr__fig_cotinstr.png`](2_round8/cotinstr__fig_cotinstr.png) | `cotinstr/` | COTINSTR: does an instruction about the chain of thought cost accuracy? |
-| [`cotinstr2__fig_cotinstr2.png`](2_round8/cotinstr2__fig_cotinstr2.png) | `cotinstr2/` |  |
+| [`cotinstr2__fig_cotinstr2.png`](2_round8/cotinstr2__fig_cotinstr2.png) | `cotinstr2/` | COTINSTR2 — instructions ABOUT the chain of thought (reasoning ON, text route, temp 0) |
 
 ## 3_studies
 
