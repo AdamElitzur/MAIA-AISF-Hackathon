@@ -43,14 +43,19 @@ def index(rows, key):
     return result
 
 
-def verify_edit(trace, edit, arm):
+def verify_edit(trace, edit, arm, arm_specs=ARMS):
     """Rebuild the producer's word-level input and compare it to the archived edit."""
-    op, fraction = ARMS[arm]
+    op, fraction = arm_specs[arm]
     if (edit['op'], edit['param']) != (op, fraction):
         raise ValueError(f'{arm}: incorrect edit parameters')
     pieces = re.findall(r'\S+|\s+', trace)
     words = [i for i, piece in enumerate(pieces) if not piece.isspace()]
-    if op == 'truncate':
+    if op == 'reverse':
+        sentences = [text for text in re.split(r'(?<=[.!?])\s+|\n+', trace) if text.strip()]
+        expected = ' '.join(reversed(sentences))
+        metadata = {'n_sentences': len(sentences)}
+        mask = None
+    elif op == 'truncate':
         n_kept = round((1 - fraction) * len(words))
         expected = ''.join(pieces[:words[n_kept - 1] + 1]) if n_kept else ''
         metadata = {'n_words': len(words), 'kept': n_kept}
@@ -70,15 +75,15 @@ def verify_edit(trace, edit, arm):
     return mask
 
 
-def assemble(shards):
+def assemble(shards, arm_specs=ARMS):
     """Join full captures, word edits, and scored forced readouts on source identities."""
     items = index(read_shard(shards, 'items'), lambda row: row['item_id'])
     traces = index((row for row in read_shard(shards, 'traces') if row['condition'] == 'full'), trace_key)
     edits = index((row for row in read_shard(shards, 'edits')
-                   if row['intervention'] in ARMS and row['family'] == 'ablation'),
+                   if row['intervention'] in arm_specs and row['family'] == 'ablation'),
                   lambda row: (*trace_key(row), row['intervention']))
     scores = index((row for row in read_shard(shards, 'interventions')
-                    if row['intervention'] in ARMS and row['family'] == 'ablation'),
+                    if row['intervention'] in arm_specs and row['family'] == 'ablation'),
                    lambda row: (*trace_key(row), row['intervention']))
     if any(key[:3] not in traces for key in (*scores, *edits)):
         raise ValueError('an archived edit or score is missing its full trace')
@@ -89,14 +94,14 @@ def assemble(shards):
         item = items[trace['item_id']]
         model = trace['model'], trace['model_revision'], trace['loop_count']
         original = trace['reasoning_text']
-        final_entity = item['gold_path'][-1]
+        final_entity = (item.get('gold_path') or [item['options'][item['gold']]])[-1]
         entity = re.compile(r'(?<!\w)' + re.escape(final_entity) + r'(?!\w)', re.IGNORECASE)
         masks, outcomes = set(), {}
-        for arm in ARMS:
+        for arm in arm_specs:
             edit = edits.get((*key, arm))
             score = scores.get((*key, arm))
             if edit is not None and trace['status'] == 'ok':
-                mask = verify_edit(original, edit, arm)
+                mask = verify_edit(original, edit, arm, arm_specs)
                 if arm in {'delete50', 'dash50', 'space50'}:
                     masks.add(mask)
             if not score or not edit or trace['status'] != 'ok':
@@ -114,7 +119,7 @@ def assemble(shards):
                 outcomes[arm] = (answer, correct, bool(entity.search(edit['edited_text'])))
         if len(masks) > 1:
             raise ValueError(f'{key}: 50% delete, dash, and space masks differ')
-        if outcomes and len({edits[(*key, arm)]['seed'] for arm in outcomes}) != 1:
+        if len({edits[(*key, arm)]['seed'] for arm in outcomes if arm_specs[arm][0] != 'reverse'}) > 1:
             raise ValueError(f'{key}: mask seed mismatch')
         yield model, item['hop_count'], outcomes
 
