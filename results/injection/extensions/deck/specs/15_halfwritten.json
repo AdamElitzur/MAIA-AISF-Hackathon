@@ -317,7 +317,7 @@
  {
   "type": "figure",
   "kicker": "EXTENSIONS · half-written chain vs fresh question · otherfam",
-  "title": "A fourth model family shows the same gap",
+  "title": "A different model family shows the same gap",
   "body": "glm-4.5-air: cut with 3 hops left gets 14/40; the same 3 hops asked fresh get 29/40.",
   "image": "results/injection/extensions/otherfam/fig_thirdmodel.png",
   "stats": [
@@ -860,18 +860,18 @@
    ],
    [
     "llama-3.3-70b",
-    "Full / no reasoning",
+    "Full reasoning",
     "40/40",
-    "19/40"
+    "40/40"
    ],
    [
     "phi-4",
-    "Full / no reasoning",
+    "Full reasoning",
     "40/40",
-    "16/40"
+    "40/40"
    ]
   ],
-  "footer": "Text prefill, T=0. Source: results/injection/extensions/visible/visible.csv. In the last two rows the middle column is full reasoning and the right column is no reasoning on the full question.",
+  "footer": "Text prefill, T=0. Source: results/injection/extensions/visible/visible.csv. No reasoning on the full question: llama 19/40, phi-4 16/40. Full reasoning is the same at both depths.",
   "notes": "Not Inkling or Qwen3-32B: these two models are the non-hidden-reasoning check. Fresh arm uses the full fact list as in earlier cohorts. One forced-answer template."
  }
 ]

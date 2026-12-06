@@ -179,7 +179,7 @@
   "type": "figure",
   "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 closedchain",
   "title": "Distant facts make Inkling follow a false chain more",
-  "body": "With about 2,000 tokens of filler between facts and question, Inkling follows a 2-step false chain 26/32 vs 15/32 when the facts are near.",
+  "body": "Inkling follows a 2-step false chain 26/32 with 2,000 tokens of filler before the question, vs 15/32 without.",
   "image": "results/injection/extensions/closedchain/fig_closedchain.png",
   "stats": [
    {
@@ -428,7 +428,7 @@
    {
     "label": "Cue + forced answer, Inkling foil",
     "value": "19/32",
-    "note": "vs 23/32 with no cue; Qwen3-32B 29/32 vs 30/32",
+    "note": "No cue 23/32; Qwen3-32B 29/32 vs 30/32",
     "tone": "red"
    },
    {
@@ -504,7 +504,7 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dynamics (superseded by relabel)",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dynamics (old)",
   "title": "Repair after a false step is explicit but not always",
   "body": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, silent 12.9%, follow 5.9% of 1,109 rows.",
   "image": "results/injection/extensions/dynamics/fig_correction_taxonomy.png",
@@ -533,9 +533,9 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dynamics (superseded by relabel)",
+  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dynamics (old)",
   "title": "Latency and monitor figure, partial-shard snapshot",
-  "body": "A monitor that trusts the written step is wrong far less often than first reported. Re-imposed failures rarely re-mention the true entity.",
+  "body": "A monitor that trusts the written step is wrong less often than first reported. Re-imposed failures rarely name the true entity.",
   "image": "results/injection/extensions/dynamics/fig_latency_and_monitor.png",
   "stats": [
    {
@@ -639,7 +639,7 @@
    {
     "label": "Silent repair, Inkling hard",
     "value": "99/509",
-    "note": "19.4% [16.2, 23.1]; silent among correct 22.1%",
+    "note": "19.4% [16.2, 23.1] of rows",
     "tone": "red"
    },
    {

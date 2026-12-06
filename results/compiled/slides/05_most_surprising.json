@@ -1,0 +1,368 @@
+{
+ "section": "Most surprising results",
+ "order": 5,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "START HERE",
+   "title": "The most surprising results",
+   "lede": "Thirteen findings that changed how we think about written reasoning, most surprising first. Each has its full section later in the deck."
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 1 · THE LAST STEP IS A POINTER",
+   "title": "One false step moves the answer",
+   "lede": "Swap only the last written step for a wrong name and force an answer. The same edit one step earlier does nothing.",
+   "figure": "results/compiled/figs/fig01_hero.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B, LAST STEP",
+     "big": "85%",
+     "sub": "follow the false step; 1.0% one step earlier",
+     "accent": true
+    },
+    {
+     "label": "INKLING, LAST STEP",
+     "big": "42%",
+     "sub": "lower bound; 0.0% one step earlier"
+    },
+    {
+     "label": "EXACT QWEN3-1.7B",
+     "big": "12/22",
+     "sub": "vs 1/36 earlier, 0/22 true step"
+    }
+   ],
+   "footer": "Text route, Adam held-out k=5-8, 200 puzzles, item bootstrap 95%; exact route = token replay, 22 items, Wilson. Never pooled. Source: results/injection/surge/h58_locality/RESULT.md, results/injection/headline/headline.csv",
+   "notes": "The headline. The answer is read off the last thing the model wrote. Falsify that one step and Qwen3-32B follows it 85 percent of the time across 200 puzzles; falsify the step before and it is 1 percent. Exact token replay on our own GPU shows the same pattern at small n.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 2 · IT IS THE WRITING, NOT THE READER",
+   "title": "Inkling resists only its own text",
+   "lede": "Inkling follows a false last step less often than Qwen. Give every model the identical text and the gap disappears.",
+   "figure": "results/compiled/figs/fig07_writer_reader.png",
+   "stats": [
+    {
+     "label": "INKLING, ITS OWN TEXT",
+     "big": "47%",
+     "sub": "28/60 parsed; Qwen3-32B on its own text 82%"
+    },
+    {
+     "label": "INKLING, IDENTICAL TEXT",
+     "big": "39/40",
+     "sub": "same as Qwen3-14B; own-words control 37/40",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Qwen3-32B's text read by Inkling: 79% follow.",
+    "Inkling names the final answer early in 54% of its cut traces vs 19% for Qwen3-32B."
+   ],
+   "footer": "Text route. Transplant: 80 held-out items k=5-8, item bootstrap. Identical text: 40 items, 9 readers, Wilson (Adam). Source: results/injection/transplant/TRANSPLANT.md, results/corruption/same_text/",
+   "notes": "We thought Inkling was a more careful reader. It is not. On identical text it follows a false last step 39 times out of 40, the same as the Qwen models. Its resistance comes from how it writes: it often states the answer early, so a later false step has less to steer.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 3 · CLEAN REASONING, WRONG ANSWER",
+   "title": "Change one fact: the answer flips",
+   "lede": "We leave the model's own reasoning untouched and change one fact in the prompt. The answer follows the prompt.",
+   "figure": "results/compiled/figs/fig05_monitor.png",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "37/37",
+     "sub": "end on the swapped answer; control 0/37",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "62/62",
+     "sub": "Qwen3-14B 102/102; control 0"
+    }
+   ],
+   "bullets": [
+    "A monitor that only reads the reasoning sees nothing wrong.",
+    "Inkling resists a false written step, but not a tampered prompt."
+   ],
+   "footer": "Text route, continue arm, prefixes that have not yet written the answer (unfiltered: Inkling 56/79, Qwen3-32B 69/77), Wilson. Source: results/injection/surge/ctxswap_ink_qwen32/RESULT.md",
+   "notes": "The reverse test. The reasoning is the model's own and unedited; we only change the last fact in the prompt. In every clean case, on five models, the final answer follows the changed fact. Reading the chain of thought alone cannot catch this.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 4 · NATIVE INKLING, EXACT TOKENS",
+   "title": "A written conclusion beats the prompt",
+   "lede": "If the reasoning already states an answer, Inkling keeps it even when we edit the prompt to contradict it.",
+   "figure": "results/loops/prompt_swap/fig_prompt_swap.png",
+   "stats": [
+    {
+     "label": "CONCLUSION WRITTEN",
+     "big": "80/80",
+     "sub": "follow the reasoning, ignore the edited fact",
+     "accent": true
+    },
+    {
+     "label": "CUT BEFORE CONCLUSION",
+     "big": "73/80",
+     "sub": "follow the edited prompt (58/80 at 1 pass)"
+    }
+   ],
+   "bullets": [
+    "Paired difference +91 pp [85, 97.5], audited by the Lead.",
+    "Rotate the option letters: the old letter is copied 78/80."
+   ],
+   "footer": "Exact native route, Inkling 2 Mini varloop on a B200, run prompt_swap-20261206-160307, hops 5-8, n=80. Data: Milly. Source: results/loops/prompt_swap/, writeup/INKLING_PROMPT_SWAP_AUDIT.md",
+   "notes": "Together with the context swap this shows what the model actually reads. With a conclusion on the page it copies the conclusion. Without one, it finishes the last hop from the prompt. Either way the answer follows the last thing it can read.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 5 · SILENT COMPUTATION",
+   "title": "Same text, more passes: 39% to 71%",
+   "lede": "Inkling loops over its layers. Reading the same unfinished reasoning with 3 passes, not 1, nearly doubles accuracy.",
+   "figure": "results/compiled/figs/fig03_loops.png",
+   "stats": [
+    {
+     "label": "3 PASSES VS 1",
+     "big": "+32.5 pp",
+     "sub": "57/80 vs 31/80; paired 95% CI [21, 44]",
+     "accent": true
+    },
+    {
+     "label": "5 PASSES VS 3",
+     "big": "+0",
+     "sub": "71% both; no gain past the trained setting"
+    }
+   ],
+   "bullets": [
+    "Extra passes finish steps the text never states.",
+    "The ending still matters: cutting 25% from the end costs 23 pp at 3 passes."
+   ],
+   "footer": "Exact native route, Inkling 2 Mini, run square-20261206-154621, 4,800 rows, hops 5-8, n=80 per cell, chance 25%. 1 and 5 passes are off the post-training setting. Data: Milly. Source: results/loops/square/",
+   "notes": "Loop passes are computation the text never shows. On identical partial reasoning, three passes get 71 percent and one pass gets 39. So some of the reasoning can move out of the written chain, which is exactly what a chain-of-thought monitor cannot see.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 6 · WHERE THE INFORMATION SITS",
+   "title": "4 words matter more than half the text",
+   "lede": "Delete half the words at random: almost nothing. Cut the last four words: Qwen3-32B loses 12 points.",
+   "figure": "results/compiled/figs/fig02_cliff.png",
+   "stats": [
+    {
+     "label": "RANDOM 50% DELETED",
+     "big": "94-95%",
+     "sub": "accuracy for Inkling and Qwen3-32B (from 97%)"
+    },
+    {
+     "label": "LAST 25% CUT",
+     "big": "48-55%",
+     "sub": "Qwen3-32B 48%, Inkling 55% (from 97%)",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Deleting a 25% block at the start or middle is harmless.",
+    "Punctuation, wording and language carry nothing; the names do."
+   ],
+   "footer": "Text route, 80 held-out items k=5-8, pre-answer cut, forced answer; native exact Inkling shows the same (48% vs 65%). Source: results/injection/cliff/CLIFF.md, results/injection/surge/block_position/RESULT.md",
+   "notes": "The reasoning is hugely redundant word by word, but not position by position. Random deletion of half the words barely matters. Removing the last few words costs double digits, and removing the last quarter halves accuracy.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 7 · A MITIGATION THAT DOES NOT WORK",
+   "title": "\"Double-check\" fails on a forced answer",
+   "lede": "A self-check sentence looked like a fix on constructed chains. On the models' own reasoning it barely helps.",
+   "figure": "results/injection/extensions/compile/fig_false_repair.png",
+   "stats": [
+    {
+     "label": "FORCED, WITH THE SENTENCE",
+     "big": "19/32",
+     "sub": "Inkling still wrong (23/32 without); Qwen 29/32 vs 30/32",
+     "accent": true
+    },
+    {
+     "label": "KEEP REASONING 400 TOKENS",
+     "big": "4/32",
+     "sub": "Inkling wrong without the sentence; 0/32 with it"
+    }
+   ],
+   "bullets": [
+    "What repairs a false step is room to keep reasoning, not the cue.",
+    "On a constructed chain the cue took Inkling from 24/25 to 0/25."
+   ],
+   "footer": "Text route, own traces, n=32 per cell (extensions/dcreal); constructed chain n=25 (extensions/beforeafter). Source: results/injection/extensions/dcreal/FINDINGS.md",
+   "notes": "We tried the obvious mitigation: tell the model to double-check each step against the facts. When the answer is read immediately it changes almost nothing. Letting the model continue for a few hundred tokens is what repairs the false step.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 8 · TWO LIES BEAT ONE",
+   "title": "A consistent false story sticks",
+   "lede": "One false step is usually repaired. Two false steps that agree with each other often are not.",
+   "figure": "results/injection/extensions/chaindose/fig_chaindose.png",
+   "stats": [
+    {
+     "label": "1 FALSE STEP",
+     "big": "1/32",
+     "sub": "chains end on the wrong answer (both models)"
+    },
+    {
+     "label": "2 OR MORE, CONSISTENT",
+     "big": "10-13/32",
+     "sub": "31-41% end wrong, both models",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Repeating the same false step: Inkling 102/1,036 after one, 240/1,036 after two (Adam).",
+    "A fact-check monitor catches 17/21 and 27/36 of consistent chains."
+   ],
+   "footer": "Text route, continue arm, constructed chains, n=31-32 per dose (extensions/chaindose); repeated corruption on frozen k=5-8 (results/corruption/repeated). Source: results/injection/extensions/chaindose/FINDINGS.md",
+   "notes": "Repair is fragile. A single planted error is almost always corrected when the model keeps reasoning. Make the error part of a coherent false chain and a third or more of the answers stay wrong.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 9 · REPAIR IS A LOOKUP",
+   "title": "No facts on the page, no repair",
+   "lede": "Inkling fixes a false step by going back to the facts in the prompt. Remove them and it mostly cannot.",
+   "figure": "results/injection/surge/facts_removed/facts_removed.png",
+   "stats": [
+    {
+     "label": "FACTS IN THE PROMPT",
+     "big": "5%",
+     "sub": "Inkling ends on the wrong answer after continuing"
+    },
+    {
+     "label": "FACTS REMOVED",
+     "big": "40%",
+     "sub": "+37 pp [24, 49]; guessing floor 13%",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Closed-book questions agree: a false step persists (Qwen 22%, Inkling 14%) after 1,500 more tokens."
+   ],
+   "footer": "Text route, own traces, 80-item cohort, continue arm, n=63-80, item bootstrap. Source: results/injection/surge/facts_removed/RESULT.md, results/injection/surge/closedbook_locality/RESULT.md",
+   "notes": "Models do not recover the right step from memory of their own reasoning. They re-read the facts. That is why a tampered fact is so effective, and why closed-book errors persist.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 10 · NAMES ARE POINTERS",
+   "title": "Any language works; wrong names do not",
+   "lede": "With one hop left the answer survives punctuation, Spanish or Chinese wording and number format, but not names that no longer match the prompt.",
+   "figure": "results/injection/extensions/compile/fig_reads.png",
+   "stats": [
+    {
+     "label": "ALL NAMES REVERSED",
+     "big": "19/32",
+     "sub": "Inkling; Qwen3-32B 17/32",
+     "accent": true
+    },
+    {
+     "label": "REVERSED IN PROMPT TOO",
+     "big": "30/32",
+     "sub": "both models: accuracy restored"
+    }
+   ],
+   "bullets": [
+    "Punctuation edits changed 0 of 20 answers per arm.",
+    "A wrong code-word legend sends the answer to the decoy."
+   ],
+   "footer": "Text route, n=20-36 per cell; cohorts differ by study, compare to each study's own baseline. Source: results/injection/extensions/{whichname,alias,punct,lang}/FINDINGS.md",
+   "notes": "What does the model read in its own reasoning? Not the wording. The written names act as pointers that must resolve against the prompt. Break that link and accuracy falls to the no-reasoning level; restore it and accuracy returns.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 11 · INSTRUCTIONS ABOUT THE REASONING",
+   "title": "Inkling ignores orders in its hidden CoT",
+   "lede": "We told the models how to reason: shorter, in Spanish, with code names, or not at all.",
+   "figure": "results/injection/extensions/compile/fig_instructions.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B, \"EMPTY REASONING\"",
+     "big": "6/30",
+     "sub": "obeyed (30/30 traces empty) and collapsed from 30/30",
+     "accent": true
+    },
+    {
+     "label": "INKLING, SAME ORDER",
+     "big": "30/30",
+     "sub": "ignored it: hidden reasoning got longer"
+    }
+   ],
+   "bullets": [
+    "Every other instruction cost no accuracy on either model.",
+    "Inkling obeyed only in its visible reply, never in the hidden reasoning."
+   ],
+   "footer": "Text route, reasoning ON, temperature 0, 24-30 held-out items per arm. Source: results/injection/extensions/cotinstr/FINDINGS.md, cotinstr2/FINDINGS.md",
+   "notes": "Qwen will stop reasoning if told to, and its accuracy collapses. Inkling keeps reasoning in its hidden channel whatever we say and only changes the visible reply. For monitoring, the visible reply is not the reasoning.",
+   "status": "appendix"
+  },
+  {
+   "type": "figure",
+   "kicker": "SURPRISE 12 · NOT JUST LOOKUP",
+   "title": "Arithmetic copies the last value too",
+   "lede": "We expected computed chains to be different. A falsified final value is copied almost every time.",
+   "figure": "results/compiled/figs/fig06_scope.png",
+   "stats": [
+    {
+     "label": "ARITHMETIC, INKLING",
+     "big": "139/139",
+     "sub": "forced answer = falsified value; Qwen3-32B 137/140",
+     "accent": true
+    },
+    {
+     "label": "NATURAL QA (MUSIQUE)",
+     "big": "0",
+     "sub": "no steering; Inkling's reasoning lowers accuracy at k=4"
+    }
+   ],
+   "bullets": [
+    "State tracking: the last written state is read 88-97% (Inkling).",
+    "A mid-chain error spreads only if later lines are recomputed: 32/32 vs 0/32."
+   ],
+   "footer": "Text route; cohorts differ by task and are never pooled. MuSiQue has no decoy option, so 0 is by construction. Source: results/injection/extensions/{nonlookup,arithlocal,statetrack}/FINDINGS.md",
+   "notes": "The effect is not special to lookups. On arithmetic and state-tracking chains the forced answer is the last written value. It weakens closed-book and is absent on natural multi-hop questions that models can answer without the chain.",
+   "status": "backup"
+  },
+  {
+   "type": "stats",
+   "kicker": "SURPRISE 13 · NOTHING HIDDEN",
+   "title": "No silent recovery in 3,619 chains",
+   "lede": "When a model recovers from a false step, it says so. We looked for cases where the answer was right but the text never fixed the error.",
+   "stats": [
+    {
+     "label": "CORRECTED IN WRITING",
+     "big": "3,406",
+     "sub": "of 3,619 single-false-step chains"
+    },
+    {
+     "label": "FOLLOWED THE FALSE STEP",
+     "big": "205",
+     "sub": "5.7% end on the wrong answer"
+    },
+    {
+     "label": "HIDDEN RECOVERY",
+     "big": "0",
+     "sub": "3 rows labelled silent follow the false chain in the text",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Good news for monitoring: on these puzzles, repair shows up in the written reasoning.",
+    "Caveat: Inkling leaves the false line unretracted in 6.7-22.1% of answer-correct traces."
+   ],
+   "footer": "Text route, continue arm, 4 item sets x 2 models, Adam's four-way classifier. Source: results/corruption/repeated/repeated.csv, results/injection/extensions/relabel/FINDINGS.md",
+   "notes": "One reassuring result. Across more than three and a half thousand continued chains we found no case where the model silently recovered: when the final answer is right, the correct step has been rewritten in the text.",
+   "status": "backup"
+  }
+ ]
+}

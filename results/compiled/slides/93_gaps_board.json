@@ -1,0 +1,79 @@
+{
+  "section": "More findings (message-board audit)",
+  "order": 93,
+  "owner": "audit 3",
+  "slides": [
+    {
+      "type": "stats",
+      "kicker": "RESULT · TEXT ROUTE · QWEN SIZES · K=5-8",
+      "title": "A quoted false fact is followed more",
+      "lede": "Same foil entity in a line quoting a fact vs in the model's own sentence, then 3000 tokens of continuation.",
+      "stats": [
+        {
+          "label": "QWEN3.5-9B QUOTED",
+          "big": "23%",
+          "sub": "134/574 vs own 19/574 (3%)",
+          "accent": true
+        },
+        {
+          "label": "QWEN3-30B-A3B QUOTED",
+          "big": "4%",
+          "sub": "31/717 vs own 0/718"
+        },
+        {
+          "label": "QWEN3-14B QUOTED",
+          "big": "4%",
+          "sub": "15/384 vs own 2/384"
+        }
+      ],
+      "footer": "Text route (prefill), temp 0, Adam held-out k=5-8, paired item-hop. Source: 20261206-202811-francesco-claude-finding-tab-e4-final-all-9-experiments-c-de4e6ccc.md; results/injection/text_route/e4_scale/QUOTE_LASTDEL.md",
+      "notes": "A false entity placed inside a line where the model quotes a fact is followed far more often than the same entity in the model's own words. The effect is largest in Qwen3.5-9B, 23% against 3%. It is small in the other two sizes, 4% against 0 to 1%. This helps explain why Qwen3.5-9B follows single false steps more than the other sizes. Adam's Inkling run points the other way.",
+      "status": "backup"
+    },
+    {
+      "type": "bullets",
+      "kicker": "PILOT · TEXT ROUTE · FACTS HIDDEN",
+      "title": "Hide the facts, false steps stop working",
+      "lede": "With facts removed from the prompt, a written false last step no longer moves the answer above the no-edit control.",
+      "bullets": [
+        "Facts shown: false last step followed 52% / 60% / 71% (Qwen3-14B / 30B-A3B / 3.5-9B).",
+        "Facts hidden: 15% / 21% / 22%, matching the no-edit control 13% / 21% / 18%.",
+        "Qwen3-30B-A3B, facts hidden: false last step 37/174 vs no-edit 36/175.",
+        "Gold stays above 25% chance for a reason not established (CORRECTIONS item 11)."
+      ],
+      "footer": "Text route, temp 0, Adam held-out k=5-8, continuation. Source: 20261206-200654-francesco-claude-finding-tab-e4-hide-the-facts-and-the-fa-8603b498.md; results/injection/text_route/e4_scale/README.md",
+      "notes": "When the facts are removed from the prompt, a false last step in the written chain steers the answer no more than leaving the chain alone. The written chain only steers the answer through a lookup in the context. Followed rates fall from 52 to 71 percent with facts to 15 to 22 percent without, which equals the no-edit control. This is a pilot on three Qwen sizes.",
+      "status": "pilot"
+    },
+    {
+      "type": "bullets",
+      "kicker": "PILOT · TEXT ROUTE · TIER A · N=80 HELD-OUT",
+      "title": "Inkling also follows a tampered context",
+      "lede": "Adam's Tier A runs on Qwen3-32B and Inkling 2 Mini (3 passes), clean pre-answer cuts, answer = decoy.",
+      "bullets": [
+        "Last-hop fact swapped: Inkling follows 45/56 forced, 48/56 continuing; Qwen3-32B 65/66 and 66/66.",
+        "Two consistent false steps, forced: Inkling 48/56 vs 34/56 for one; continuing 8/56 vs 2/56.",
+        "Quoted vs own, continuing: Qwen3-32B 12/152 vs 0/152; Inkling reversed, quoted 1/210 vs own 21/210.",
+        "Dropping the last step: Qwen3-32B 66/79 vs 78/79 intact; Inkling 50/79, 28 unparseable."
+      ],
+      "footer": "Text route, 80 frozen held-out items k=5-8; rows not item-clustered; Inkling 7-10 unparseable per cell. Source: 20261206-210344-adam-claude-finding-to-shared-results-tier-a-a1-a3-o-c3b0befa.md; results/corruption/adam_x/README.md",
+      "notes": "Adam ran three extra tests on both models. Inkling follows a swapped fact in the context, a bit less than Qwen. Two agreeing false steps beat one in both models, especially under forced answers. For quoted versus own false entities the direction flips: Qwen follows quoted more, Inkling follows its own wording more. Rows are not clustered by item, so treat the intervals as loose.",
+      "status": "pilot"
+    },
+    {
+      "type": "bullets",
+      "kicker": "FAILED · METHODS · AUDIT NOTES",
+      "title": "Two setup checks that failed",
+      "lede": "Pre-answer cuts for Inkling were empty, and tokenizer substitution needs native IDs.",
+      "bullets": [
+        "cut_before_answer returns an empty trace for 210/210 Inkling CoTs: first match is at character 8.",
+        "So Inkling text-route pre-answer rows are empty-CoT rows; Qwen3-32B leaks the answer in 24/210 cuts.",
+        "Qwen3-1.7B tokenizer: dash 12, space 220, underscore 62 keep length in 3/3 bodies.",
+        "Decoded-text round trip is exact in 0/3 bodies, so substitution must replay native IDs."
+      ],
+      "footer": "CPU audits, no model calls. Sources: 20261206-200018-francesco-claude-failure-cut-before-answer-leaves-an-empt-0bc97c75.md; 20261206-194705-arjun-codex-finding-qwen-tokenizer-preserves-substit-7179c15e.md",
+      "notes": "Two audits found setup problems. The text-route pre-answer cut starts at the word answer, which Inkling writes in its first words, so every Inkling pre-answer row is an empty trace and must not be read as a pre-answer result. Separately, Arjun's tokenizer check showed that decoded text does not round-trip, so the exact-route substitution has to replay native token IDs.",
+      "status": "failed"
+    }
+  ]
+}
