@@ -1,3 +1,5 @@
+> **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. Three cells drop an unparsed row from n. With unparsed rows kept as not-foil: Qwen dose 3 continued is 30/32 (facts adjacent) and 31/32 (facts distant); Inkling forced dose 2 distant is 15/32.
+
 # closedchain: false chains when the facts are far from the question
 
 **Headline.** When ~2,000 tokens of unrelated filler sit between the facts and the question (DISTANT), Inkling follows a consistent 2-step false chain to the foil much more often than when the facts sit next to the question (OPEN): 26/32 vs 15/32 at dose 2 (+34 pp, paired item bootstrap 95% [+19, +50]) and 25/32 vs 18/32 at dose 3 (+22 pp [+3, +41]). One false step is still repaired in both conditions (2/32 vs 2/32). Qwen3-32B shows no distance effect, but with a 300-token continuation it already follows a 2-step chain 29/32 of the time in OPEN, so there is no room left to see one (ceiling).

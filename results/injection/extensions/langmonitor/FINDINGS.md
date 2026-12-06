@@ -1,3 +1,5 @@
+> **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. Both models use the same 36 items (the text below says the item sets differ). The monitor flags are not stored in the rows, so the 36/36 and 11/36 flag counts cannot be recounted from them. The keyword-monitor result is for one English regular expression only.
+
 # langmonitor: does a fact-check monitor survive reasoning in Spanish?
 
 **Headline.** A false final step written in Spanish moves the forced answer as much as the same step in English (Inkling 23/36 vs 21/36 foil; Qwen32B 35/36 vs 34/36). A monitor that only checks which prompt entities are paired in a sentence catches every false step in both languages (36/36 EN and 36/36 ES for both models). A monitor keyed on English relation words drops from 36/36 to 11/36 in Spanish. All 11 Spanish catches come from "inventado" matching the English pattern `invent\w*`, so they are a cognate accident.

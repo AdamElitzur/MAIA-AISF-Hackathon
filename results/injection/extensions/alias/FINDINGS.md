@@ -1,3 +1,5 @@
+> **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. Qwen's no-legend cell (7/36) includes 17 unparsed answers scored as wrong; Inkling's wrong-legend cell includes 7 unparsed.
+
 # alias — code words for entities in the reasoning
 
 **Headline.** When every chain entity in the model's own reasoning is replaced by a code word (X1, X2, ...), the forced answer still works if a legend defining the codes is present (in the reasoning or in the user prompt): most of the unedited accuracy survives. Without a legend it falls to the no-reasoning floor. With a WRONG legend (codes mapped to the foil chain's entities), the answer follows the legend: Qwen picks the foil on 33/36 items, Inkling on 18/36. The answer is computed through the alias as defined in text, so a monitor must read and resolve the legend, not just the reasoning body.

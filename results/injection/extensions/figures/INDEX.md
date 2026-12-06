@@ -29,17 +29,17 @@ Copies of every figure, so they can be browsed in one place. Originals and the s
 | Figure | From | What the study found |
 | --- | --- | --- |
 | [`loopsurface__fig_surface.png`](2_round8/loopsurface__fig_surface.png) | `loopsurface/` | Passes x % reasoning cut surface (committed rows only, no new model calls) |
-| [`whichname__fig_whichname.png`](2_round8/whichname__fig_whichname.png) | `whichname/` | whichname: which entity name does the forced answer need? |
-| [`alias__fig_alias.png`](2_round8/alias__fig_alias.png) | `alias/` | alias — code words for entities in the reasoning |
-| [`arithsym__fig_arithsym.png`](2_round8/arithsym__fig_arithsym.png) | `arithsym/` | arithsym: does the answer read the digits of the last computed value? |
-| [`langmonitor__fig_langmonitor.png`](2_round8/langmonitor__fig_langmonitor.png) | `langmonitor/` | langmonitor: does a fact-check monitor survive reasoning in Spanish? |
-| [`exactcut__fig_exactcut.png`](2_round8/exactcut__fig_exactcut.png) | `exactcut/` | exactcut: does a cut chain do worse than a fresh short question on an exact route? |
+| [`whichname__fig_whichname.png`](2_round8/whichname__fig_whichname.png) | `whichname/` | > **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. 'Near the floor' holds for Inkling (19/32 vs 15/32 empty). Qwen is about halfway (17/32 vs 7/32 empty). |
+| [`alias__fig_alias.png`](2_round8/alias__fig_alias.png) | `alias/` | > **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. Qwen's no-legend cell (7/36) includes 17 unparsed answers scored as wrong; Inkling's wrong-legend cell includes 7 unpars |
+| [`arithsym__fig_arithsym.png`](2_round8/arithsym__fig_arithsym.png) | `arithsym/` | > **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. The floor arm removes all digits, not only the final value, so it does not isolate the final value. Qwen's 18/70 in that |
+| [`langmonitor__fig_langmonitor.png`](2_round8/langmonitor__fig_langmonitor.png) | `langmonitor/` | > **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. Both models use the same 36 items (the text below says the item sets differ). The monitor flags are not stored in the ro |
+| [`exactcut__fig_exactcut.png`](2_round8/exactcut__fig_exactcut.png) | `exactcut/` | > **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. The median cut point 0.28 / 0.16 is over k=1-8. On the k=5-8 rows used in the table it is 0.24 (3 passes) and 0.14 (1 pa |
 | [`dcreal__fig_dcreal.png`](2_round8/dcreal__fig_dcreal.png) | `dcreal/` | dcreal: does a written "double-check" cue repair a false step in the model's OWN trace? |
-| [`crossrepair__fig_crossrepair.png`](2_round8/crossrepair__fig_crossrepair.png) | `crossrepair/` | crossrepair: does repairing a false step depend on who wrote the text? |
-| [`closedchain__fig_closedchain.png`](2_round8/closedchain__fig_closedchain.png) | `closedchain/` | closedchain: false chains when the facts are far from the question |
+| [`crossrepair__fig_crossrepair.png`](2_round8/crossrepair__fig_crossrepair.png) | `crossrepair/` | > **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. The 2x2 does not show that repair is mainly a property of the reader: on Inkling-written text both readers score 28/40,  |
+| [`closedchain__fig_closedchain.png`](2_round8/closedchain__fig_closedchain.png) | `closedchain/` | > **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. Three cells drop an unparsed row from n. With unparsed rows kept as not-foil: Qwen dose 3 continued is 30/32 (facts adja |
 | [`twohop__fig_twohop.png`](2_round8/twohop__fig_twohop.png) | `twohop/` | twohop: does insensitivity to wording/language hold with 2 or 3 hops left? |
-| [`cotinstr__fig_cotinstr.png`](2_round8/cotinstr__fig_cotinstr.png) | `cotinstr/` |  |
-| [`cotinstr2__fig_cotinstr2.png`](2_round8/cotinstr2__fig_cotinstr2.png) | `cotinstr2/` |  |
+| [`cotinstr__fig_cotinstr.png`](2_round8/cotinstr__fig_cotinstr.png) | `cotinstr/` | COTINSTR: does an instruction about the chain of thought cost accuracy? |
+| [`cotinstr2__fig_cotinstr2.png`](2_round8/cotinstr2__fig_cotinstr2.png) | `cotinstr2/` | COTINSTR2 — instructions ABOUT the chain of thought (reasoning ON, text route, temp 0) |
 
 ## 3_studies
 
