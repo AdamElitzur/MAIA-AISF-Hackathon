@@ -1,6 +1,6 @@
 # musique - text route (`or_text_prefill`)
 
-Status: COMPLETE (all stages done)  (2026-12-06 20:38 UTC)
+Status: COMPLETE (all stages done)  (2026-12-06 20:49 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
 Items: MuSiQue k=2..4, facts in prompt; v3 export has 90 items, 360 traces, 7333 interventions.
