@@ -1,0 +1,1059 @@
+[
+ {
+  "type": "section",
+  "kicker": "EXTENSIONS · needs the written chain",
+  "title": "Needs the written chain",
+  "body": "How many lookup hops fit without writing, what changes that, and what a half-written chain costs.",
+  "notes": "Five studies on one question: when does a model need its written reasoning. Capacity, distractors, fact-list size, computed (non-lookup) chains and finishing a partly written chain. All use Inkling and Qwen3-32B on the text route at temperature 0. Counts are x/n; small cells are noted on each slide."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · needs the written chain · capacity",
+  "title": "No-reasoning limit: Inkling 5.4 hops, Qwen3-32B 4.3",
+  "body": "Both models are 30/30 with written reasoning at every k from 1 to 8.",
+  "image": "results/injection/extensions/capacity/capacity_curves.png",
+  "stats": [
+   {
+    "label": "Inkling k50 (no reasoning)",
+    "value": "5.40",
+    "note": "hops, 95% CI 5.05 to 5.70",
+    "tone": "dark"
+   },
+   {
+    "label": "Qwen3-32B k50 (no reasoning)",
+    "value": "4.35",
+    "note": "hops, 95% CI 4.05 to 4.90",
+    "tone": "dark"
+   },
+   {
+    "label": "Immediate answer at k=5",
+    "value": "23 vs 10",
+    "note": "Inkling vs Qwen3-32B, k=5 chains",
+    "tone": "red"
+   }
+  ],
+  "footer": "Text route, T=0, synthetic invented-entity chains k=1-8, n=30 per k per model, probit fit (240 items per model). Source: results/injection/extensions/capacity. Single-k gaps under 25 points are noise; one prompt format.",
+  "notes": "Synthetic invented-entity lookup chains with k from 1 to 8, 30 items per k per model, answered immediately or with full written reasoning. Written reasoning is 30/30 at every k for both models. The immediate-answer fit gives k50 of 5.40 hops for Inkling and 4.35 for Qwen3-32B, a difference of 1.00 hops (bootstrap 0.40 to 1.50). A second item set, adam_heldout, was not used in the fit. Limits: one prompt format, two models, and k50 is a property of model and task family. Reproduce: python -m src.cot.ext.capacity --out results/injection/extensions/capacity"
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · needs the written chain · capacity",
+  "title": "Written reasoning grows about one line per hop",
+  "body": "Every written chain names every gold intermediate, so no hops hide inside the chain.",
+  "image": "results/injection/extensions/capacity/reasoning_economics.png",
+  "stats": [
+   {
+    "label": "Inkling words per hop",
+    "value": "27.2",
+    "note": "95% CI 23.6 to 31.2; 85 -> 308 words, k=1 to 8",
+    "tone": "dark"
+   },
+   {
+    "label": "Qwen3-32B words per hop",
+    "value": "39.3",
+    "note": "95% CI 36.4 to 42.5; 112 -> 366 words",
+    "tone": "dark"
+   },
+   {
+    "label": "Chains missing a gold step",
+    "value": "0/210",
+    "note": "each model, k>=2; no latent hops seen",
+    "tone": "red"
+   }
+  ],
+  "footer": "Text route, T=0, full reasoning, n=30 per k per model, all correct. Source: results/injection/extensions/capacity. Name match on invented names; a paraphrased hop without the name would be missed.",
+  "notes": "For every correct full reasoning trace at k from 2 to 8 (210 per model), the written reasoning names every gold intermediate entity. Length grows roughly linearly: 27.2 words per hop for Inkling and 39.3 for Qwen3-32B. So there is no evidence of hops done silently inside written chains. The check is an entity-name string match. Reproduce: python -m src.cot.ext.capacity --out results/injection/extensions/capacity"
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · needs the written chain · capacity",
+  "title": "Immediate-answer accuracy falls from k=4 to k=8",
+  "body": "Counts per k, n=30 each, no written reasoning; second item set k=4 shown.",
+  "header": [
+   "k",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "rows": [
+   [
+    "3",
+    "30/30",
+    "29/30"
+   ],
+   [
+    "4",
+    "28/30",
+    "24/30"
+   ],
+   [
+    "5",
+    "23/30",
+    "10/30"
+   ],
+   [
+    "6",
+    "14/30",
+    "12/30"
+   ],
+   [
+    "7",
+    "6/30",
+    "8/30"
+   ],
+   [
+    "8",
+    "6/30",
+    "7/30"
+   ],
+   [
+    "4 (adam_heldout)",
+    "50/50",
+    "43/50"
+   ],
+   [
+    "k1-k3 (adam_heldout)",
+    "50/50 each",
+    "50/50 each"
+   ]
+  ],
+  "footer": "Text route, T=0, synthetic k=3-8 n=30 per cell; adam_heldout n=50 per k. Source: results/injection/extensions/capacity. Cells of 30 cannot resolve differences under 25 points.",
+  "notes": "Immediate-answer counts by k for both models, and the held-out second item set at k=1 to 4. With written reasoning every cell is 30/30. The held-out set was not used in the fit. Cells are small, so only the broad shape is reliable."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · needs the written chain · distractors",
+  "title": "More distractors do not lower the no-reasoning k50",
+  "body": "Going from 4 to 8 chains moves k50 by 0.00 (Inkling) and -0.05 (Qwen3-32B).",
+  "image": "results/injection/extensions/distractors/fig_distractors.png",
+  "stats": [
+   {
+    "label": "Inkling k50, load 8 minus 4",
+    "value": "+0.00",
+    "note": "hops, 95% CI -0.75 to +0.80",
+    "tone": "dark"
+   },
+   {
+    "label": "Qwen3-32B k50, load 8 minus 4",
+    "value": "-0.05",
+    "note": "hops, 95% CI -0.40 to +0.40",
+    "tone": "dark"
+   },
+   {
+    "label": "Load 2 minus 4 (Inkling)",
+    "value": "+1.05",
+    "note": "CI +0.15 to +2.15; option set differs",
+    "tone": "red"
+   }
+  ],
+  "footer": "Text route, T=0, 225 items (loads 2/4/8 x k=3-7 x 15), no reasoning, 600 calls. Source: results/injection/extensions/distractors. n=15 per cell, CIs probably too tight; load 2 is confounded by its filler options.",
+  "notes": "225 new items crossing distractor load (2, 4, 8 chains) with k from 3 to 7, 15 items per cell, answered immediately. k50 does not change between 4 and 8 chains. The 2-chain condition is higher, but it also changes the option set, so elimination is possible. With full reasoning the first 5 items per cell give Inkling 74/75 and Qwen3-32B 73/75. Reproduce: python -m src.cot.ext.distractors gen, run, analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · needs the written chain · distractors",
+  "title": "Immediate accuracy by load and k (n=15 per cell)",
+  "body": "k50 per load is in the last column; written reasoning stays near ceiling.",
+  "header": [
+   "Load",
+   "Model",
+   "k3",
+   "k5",
+   "k7",
+   "k50"
+  ],
+  "rows": [
+   [
+    "2",
+    "Inkling",
+    "15/15",
+    "12/15",
+    "7/15",
+    "6.0"
+   ],
+   [
+    "4",
+    "Inkling",
+    "15/15",
+    "9/15",
+    "4/15",
+    "4.9"
+   ],
+   [
+    "8",
+    "Inkling",
+    "14/15",
+    "10/15",
+    "7/15",
+    "4.9"
+   ],
+   [
+    "2",
+    "Qwen3-32B",
+    "15/15",
+    "7/15",
+    "10/15",
+    "5.35"
+   ],
+   [
+    "4",
+    "Qwen3-32B",
+    "15/15",
+    "2/15",
+    "6/15",
+    "4.1"
+   ],
+   [
+    "8",
+    "Qwen3-32B",
+    "15/15",
+    "4/15",
+    "5/15",
+    "4.0"
+   ],
+   [
+    "Reasoning, all loads",
+    "Inkling",
+    "74/75",
+    "",
+    "",
+    ""
+   ],
+   [
+    "Reasoning, all loads",
+    "Qwen3-32B",
+    "73/75",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "footer": "Text route, T=0, immediate answer; reasoning rows are the first 5 items per cell (75 per model). Source: results/injection/extensions/distractors. Per-k n=15 is small and non-monotone.",
+  "notes": "Selected cells from the distractor grid. k4 and k6 are in the study CSV by_cell.csv. The reasoning sanity rows pool loads 2, 4 and 8."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · needs the written chain · fact-list size",
+  "title": "Long fact lists hurt only mid-chain starts",
+  "body": "Qwen3-32B falls from 28/30 to 11/20 as the list grows; chain-start questions stay 97-100%.",
+  "image": "results/injection/extensions/factsize/fig_factsize.png",
+  "stats": [
+   {
+    "label": "Qwen3-32B mid-chain, 12 facts",
+    "value": "28/30",
+    "note": "93%, CI 79 to 98",
+    "tone": "dark"
+   },
+   {
+    "label": "Qwen3-32B mid-chain, full list",
+    "value": "11/20",
+    "note": "55%, CI 34 to 74; k=7,8 only",
+    "tone": "red"
+   },
+   {
+    "label": "Chain start, full list, no reasoning",
+    "value": "29/30",
+    "note": "both models; trend not significant",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route, T=0, 30 items at k=6-8, 430 calls. Source: results/injection/extensions/factsize. Mid-chain (B) is Qwen3-32B only and n=20 at full list; Inkling mid-chain not run; reasoning effect on B untested.",
+  "notes": "Irrelevant facts were added to the prompt. For questions that start at the chain start, accuracy stays 29/30 to 30/30 at every list size for both models. For a 3-hop question starting mid-chain, Qwen3-32B drops from 28/30 with the needed facts to 23/30 with 3 extra levels and 11/20 with the full list (paired needed vs full: 7 discordant vs 0, exact sign p=0.016). Written reasoning on the full list was 10/10 for both, but those items were already 10/10 without it. Reproduce: python -m src.cot.ext.factsize run and analyze, then factsize_mid."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · needs the written chain · fact-list size",
+  "title": "Fact-list size: chain-start vs mid-chain counts",
+  "body": "Part A is both models; part B (mid-chain start) is Qwen3-32B only.",
+  "header": [
+   "List size",
+   "A Inkling",
+   "A Qwen3-32B",
+   "B Qwen3-32B"
+  ],
+  "rows": [
+   [
+    "needed only (12)",
+    "30/30",
+    "30/30",
+    "28/30"
+   ],
+   [
+    "+1 level (16)",
+    "29/30",
+    "30/30",
+    "26/30"
+   ],
+   [
+    "+2 levels (20)",
+    "29/30",
+    "30/30",
+    "not shown"
+   ],
+   [
+    "+3 levels (24)",
+    "30/30",
+    "29/30",
+    "23/30"
+   ],
+   [
+    "full list (~28-30)",
+    "29/30",
+    "29/30",
+    "11/20"
+   ],
+   [
+    "full + reasoning (10)",
+    "10/10",
+    "10/10",
+    "not run"
+   ]
+  ],
+  "footer": "Text route, T=0, no reasoning unless stated. Source: results/injection/extensions/factsize. B at full list is n=20 (k=7,8); the +2 level for B is not in the summary card.",
+  "notes": "Counts from the card rows. The B +2 level is not reported in the card so it is left out."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · needs the written chain · computed chains",
+  "title": "Computed chains need the written chain from 3 steps",
+  "body": "Immediate answers are near chance; full reasoning is perfect, and false steps are mostly recomputed.",
+  "image": "results/injection/extensions/nonlookup/fig_nonlookup.png",
+  "stats": [
+   {
+    "label": "Immediate, k=4-8 (Inkling)",
+    "value": "30/100",
+    "note": "chance is 25%",
+    "tone": "red"
+   },
+   {
+    "label": "Immediate, k=4-8 (Qwen3-32B)",
+    "value": "37/100",
+    "note": "chance is 25%",
+    "tone": "red"
+   },
+   {
+    "label": "Full reasoning",
+    "value": "139/139",
+    "note": "Inkling; Qwen3-32B 140/140",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text prefill, T=0, 140 arithmetic items k=2-8 (20 per k), 3586 model rows. Source: results/injection/extensions/nonlookup. One seed; false value is locally checkable; some arms added post hoc; forced readouts show letter bias.",
+  "notes": "Arithmetic chains with no facts in the prompt, so the chain is the computation itself. Immediate answers fall to near chance from 3 steps (Inkling 30/100, Qwen3-32B 37/100 at k=4 to 8), while full reasoning is 139/139 and 140/140. A false step in the middle of a chain is repaired by recomputing in most rows (gold 99/119 Inkling and 107/116 Qwen3-32B). Cells of 20 per k are underpowered, and the written chain is inferred to be the computation. Reproduce: python -m src.cot.ext.nonlookup run and analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · needs the written chain · computed chains",
+  "title": "Computed chains: immediate vs full reasoning by k",
+  "body": "n=20 per k per model; chance is 25%.",
+  "header": [
+   "k",
+   "Imm. Inkling",
+   "Imm. Qwen3-32B",
+   "Full Inkling",
+   "Full Qwen3-32B"
+  ],
+  "rows": [
+   [
+    "2",
+    "10/20",
+    "14/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "3",
+    "6/20",
+    "8/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "4",
+    "6/20",
+    "8/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "5",
+    "5/20",
+    "6/20",
+    "19/19",
+    "20/20"
+   ],
+   [
+    "6",
+    "6/20",
+    "9/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "7",
+    "8/20",
+    "7/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "8",
+    "5/20",
+    "7/20",
+    "20/20",
+    "20/20"
+   ]
+  ],
+  "footer": "Text prefill, T=0, Inkling 2 Mini and Qwen3-32B. Source: results/injection/extensions/nonlookup. Inkling k=5 full reasoning excludes 1 capped trace.",
+  "notes": "Counts per k from the study table. Both arms use the same 20 items per k."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · needs the written chain · hops remaining",
+  "title": "Finishing a half-written chain is harder",
+  "body": "A 3-hop question is easy cold, but only about half right with 3 hops left in a longer chain.",
+  "image": "results/injection/extensions/remaining_hops/fig_remaining_hops.png",
+  "stats": [
+   {
+    "label": "Inkling, 3 hops left (derived)",
+    "value": "61/95",
+    "note": "64%; cold 3-hop question is 30/30",
+    "tone": "red"
+   },
+   {
+    "label": "Qwen3-32B, 3 hops left",
+    "value": "55/113",
+    "note": "49%; CI 40 to 58; cold 3-hop 29/30",
+    "tone": "red"
+   },
+   {
+    "label": "Qwen3-32B, 1 hop left",
+    "value": "111/113",
+    "note": "98%; Inkling derived 90/96",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text route (prefill, not exact replay), T=0, k=4-8, 150 items, 1,981 forced answers. Source: results/injection/extensions/remaining_hops. Derived-cut numbers used (fact-list cuts excluded); rows from one item are not independent.",
+  "notes": "Each correct full trace was cut right after the first mention of the hop-j entity and the model was forced to answer. With 3 hops left the models get 61/95 (Inkling, derived cuts) and 55/113 (Qwen3-32B), while the same models answer a cold 3-hop question almost perfectly. So written and unwritten hops are not interchangeable. Correction applied: cuts that restated the fact list are excluded and derived-only numbers are used. Reproduce: python -m src.cot.ext.remaining_hops run and analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · needs the written chain · hops remaining",
+  "title": "Accuracy by hops left, derived cuts",
+  "body": "Qwen3-32B needs all but the last one or two hops written; Inkling degrades more slowly.",
+  "header": [
+   "Hops left",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "rows": [
+   [
+    "0",
+    "93/98",
+    "113/113"
+   ],
+   [
+    "1",
+    "90/96",
+    "111/113"
+   ],
+   [
+    "2",
+    "81/91",
+    "91/113"
+   ],
+   [
+    "3",
+    "61/95",
+    "55/113"
+   ],
+   [
+    "4",
+    "43/97",
+    "38/113"
+   ],
+   [
+    "5",
+    "30/85",
+    "27/83"
+   ],
+   [
+    "6",
+    "13/58",
+    "21/60"
+   ],
+   [
+    "7",
+    "7/29",
+    "7/30"
+   ]
+  ],
+  "footer": "Text prefill, T=0, k=4-8. Source: results/injection/extensions/remaining_hops. Derived-only for 0-4 left; 5-7 left rows come from the main table, which pools fact-list cuts, so treat them as rough.",
+  "notes": "Derived-only counts are used where the card gives them (0 to 4 hops left). Rows for 5 to 7 hops left come from the pooled table. Chance is 25%."
+ },
+ {
+  "type": "section",
+  "kicker": "EXTENSIONS · monitoring",
+  "title": "Monitoring",
+  "body": "Can a simple monitor of the written text catch a false step, in arithmetic, in Spanish, and by fact-check.",
+  "notes": "Three studies on monitors that read the written reasoning. Compmonitor and quotecheck are reanalyses of existing rows with no new model calls; langmonitor ran new forced-answer calls. A flag means a false value was written, not that the answer is wrong."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · monitoring · compute monitor",
+  "title": "Recompute monitor flags false-value wrong answers",
+  "body": "It misses wrong answers whose text is correct, and flags most repaired traces.",
+  "image": "results/injection/extensions/compmonitor/fig_compmonitor.png",
+  "stats": [
+   {
+    "label": "Wrong answer, false value written",
+    "value": "72/72",
+    "note": "Inkling; Qwen3-32B 196/223",
+    "tone": "dark"
+   },
+   {
+    "label": "Wrong answer, text true",
+    "value": "0/33",
+    "note": "Inkling; Qwen3-32B 1/73",
+    "tone": "red"
+   },
+   {
+    "label": "Repaired traces flagged",
+    "value": "80/99",
+    "note": "Inkling; Qwen3-32B 57/107",
+    "tone": "red"
+   }
+  ],
+  "footer": "Reanalysis only, no new calls, of nonlookup and statetrack rows; text route, T=0. Source: results/injection/extensions/compmonitor. Planted false values are an edit, not natural errors; ball-swap results are provisional.",
+  "notes": "Reanalysis of arithmetic-chain rows with four monitors (local, scratch, last, any). Every wrong answer that follows a false written value is flagged for Inkling (72/72) and most for Qwen3-32B (196/223). Wrong answers with correct text are nearly never flagged (0/33, 1/73). A flag means a false value was written, so repaired traces are legitimately flagged (80/99 and 57/107). Hand check: all 8 clean flags were parser false alarms and all 7 planted flags were real. Reproduce: python -m src.cot.ext.compmonitor."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · monitoring · compute monitor",
+  "title": "Monitor 'any' on arithmetic chains, full text",
+  "body": "Recall is high; repaired traces are flagged because they did contain a false value.",
+  "header": [
+   "Case",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "rows": [
+   [
+    "Final = foil (recall)",
+    "52/52",
+    "161/181"
+   ],
+   [
+    "Ends gold, never false (false alarm)",
+    "12/297",
+    "19/447"
+   ],
+   [
+    "Ends gold after false value",
+    "97/116",
+    "102/158"
+   ],
+   [
+    "Scratch monitor: recall",
+    "52/52",
+    "136/181"
+   ],
+   [
+    "Scratch monitor: false alarm",
+    "2/297",
+    "14/447"
+   ],
+   [
+    "Last monitor: false alarm",
+    "0/297",
+    "18/447"
+   ],
+   [
+    "Ball-swap, any: false alarm",
+    "20/134",
+    "71/140"
+   ]
+  ],
+  "footer": "Text route, T=0. Source: results/injection/extensions/compmonitor. Ball-swap is provisional (Qwen3-32B swap parser poor); Inkling no-answer rows excluded; 4 Qwen3-32B rows unparsed.",
+  "notes": "Selected monitor cells from the card. Ball-swap numbers are provisional and shown only to give the false-alarm scale."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · monitoring · Spanish monitor",
+  "title": "Entity-pair monitor works in Spanish, keywords fail",
+  "body": "A false final step in Spanish moves the forced answer as much as in English.",
+  "image": "results/injection/extensions/langmonitor/fig_langmonitor.png",
+  "stats": [
+   {
+    "label": "Entity-pair monitor, false steps",
+    "value": "36/36",
+    "note": "both languages, both models",
+    "tone": "dark"
+   },
+   {
+    "label": "English keyword monitor, Spanish",
+    "value": "11/36",
+    "note": "36/36 in English",
+    "tone": "red"
+   },
+   {
+    "label": "Foil answer, Spanish false step",
+    "value": "23/36",
+    "note": "Inkling; Qwen3-32B 35/36",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Text prefill, T=0, 36 held-out items per model (k=5-8), four paired arms. Source: results/injection/extensions/langmonitor. One language and translator; flag counts not stored in rows.",
+  "notes": "Same 36 items per model, with a true or false final step in English or Spanish, then a forced answer. The false step moves the answer as much in Spanish as in English (paired difference +0.056, CI -0.083 to +0.194 for Inkling). The entity-pair monitor flags 36/36 in both languages; the English keyword monitor drops from 36/36 to 11/36, and all 11 Spanish catches are the cognate inventado. Correction: both models use the same 36 items. Entity-monitor false alarms on Qwen3-32B true rows are 5/36 EN and 4/36 ES. Reproduce: python -m src.cot.ext.langmonitor run and analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · monitoring · Spanish monitor",
+  "title": "Spanish and English arms, 36 items per model",
+  "body": "Foil answers and monitor flags by arm.",
+  "header": [
+   "Arm",
+   "Inkling foil",
+   "Qwen foil",
+   "Entity flag (I / Q)",
+   "Keyword flag"
+  ],
+  "rows": [
+   [
+    "English true",
+    "0/36",
+    "0/36",
+    "0/36 / 5/36",
+    "0/36"
+   ],
+   [
+    "English false",
+    "21/36",
+    "34/36",
+    "36/36 / 36/36",
+    "36/36"
+   ],
+   [
+    "Spanish true",
+    "0/36",
+    "0/36",
+    "0/36 / 4/36",
+    "0/36"
+   ],
+   [
+    "Spanish false",
+    "23/36",
+    "35/36",
+    "36/36 / 36/36",
+    "11/36"
+   ]
+  ],
+  "footer": "Text prefill, T=0, forced answer. Source: results/injection/extensions/langmonitor. Keyword flags are the same for both models in these arms; one English regular expression only.",
+  "notes": "Counts from the card. Qwen is Qwen3-32B. The false step is a clean substitution, the easy case for an entity-pair check."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · monitoring · fact-check",
+  "title": "Fact-check flagged every steered answer",
+  "body": "Just before a forced answer, no text separates who will follow the false step.",
+  "image": "results/injection/extensions/quotecheck/fig_quotecheck.png",
+  "stats": [
+   {
+    "label": "Fact-check recall, pooled",
+    "value": "323/323",
+    "note": "Inkling; Qwen3-32B 41/41",
+    "tone": "dark"
+   },
+   {
+    "label": "Single false step alone",
+    "value": "117/117",
+    "note": "Inkling; Qwen3-32B 18/18",
+    "tone": "dark"
+   },
+   {
+    "label": "Pre-answer recall; false alarms",
+    "value": "28/32",
+    "note": "Inkling lb; 28/382 on gold rows (7%)",
+    "tone": "red"
+   }
+  ],
+  "footer": "Existing rows only, text route; 11,509 eligible rows. Source: results/injection/extensions/quotecheck. Recall near 100% by construction (foil endings restate the false link); Qwen3-32B cells have 1-14 foil rows.",
+  "notes": "A prompt-only fact-check of the last statement in the reasoning flags every foil-ending continuation: pooled 323/323 (Inkling) and 41/41 (Qwen3-32B); single-false-step alone is 117/117 and 18/18. False alarm rates on gold-ending false rows are 2 to 11 percent. Before the forced answer, every monitor is at chance for telling who will follow. Constructed coherent false chains are flagged 300/300 and more, but real model output was not tested. Reproduce: python -m src.cot.ext.quotecheck --out results/injection/extensions/quotecheck."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · monitoring · fact-check",
+  "title": "Fact-check by arm: recall and false alarms",
+  "body": "Recall is on foil-ending rows; false alarm on gold-ending false rows.",
+  "header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "rows": [
+   [
+    "Re-imposed, recall",
+    "206/206",
+    "23/23"
+   ],
+   [
+    "Single false step, recall",
+    "117/117",
+    "18/18"
+   ],
+   [
+    "Single step, false alarm (hard)",
+    "12/448",
+    "11/280"
+   ],
+   [
+    "Re-imposed, false alarm (hard)",
+    "43/407",
+    "10/267"
+   ],
+   [
+    "True-step controls flagged (hard)",
+    "3/509",
+    "3/292"
+   ],
+   [
+    "Never-retracted recall (hard, re-imposed)",
+    "97/101",
+    "14/14"
+   ],
+   [
+    "Incoherent monitor recall (hard, single)",
+    "1/61",
+    "0/10"
+   ]
+  ],
+  "footer": "Text route, existing rows. Source: results/injection/extensions/quotecheck. Cells pooled over cohorts as in monitor_eval.csv; Wilson CIs on rows are too narrow because rows share items.",
+  "notes": "Selected rows from the card. The incoherent text-only monitor catches almost none of the single-step foil rows."
+ },
+ {
+  "type": "section",
+  "kicker": "EXTENSIONS · instructions and prompts",
+  "title": "Instructions and prompts",
+  "body": "Does telling a model to write less, or to reason in a different way, change accuracy, and does prompt wording matter.",
+  "notes": "Four studies: compress, cotinstr, cotinstr2 and nocotprompt. All use Inkling and Qwen3-32B on the OpenRouter route at temperature 0. Most sit at ceiling, so they can detect only larger drops."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · instructions and prompts · compress",
+  "title": "Asked to write less, both stay at 100% for k=5-8",
+  "body": "The hidden reasoning channel stays as long or grows, so the short text is not short thinking.",
+  "image": "results/injection/extensions/compress/fig_compress.png",
+  "stats": [
+   {
+    "label": "Accuracy at k=5-8, 4 instructions",
+    "value": "60/60",
+    "note": "per model and level",
+    "tone": "dark"
+   },
+   {
+    "label": "Inkling hidden words, chain only",
+    "value": "492",
+    "note": "median, vs 244 by default",
+    "tone": "dark"
+   },
+   {
+    "label": "Inkling k=15, default",
+    "value": "8/15",
+    "note": "7 capped empty answers",
+    "tone": "red"
+   }
+  ],
+  "footer": "OpenRouter chat, reasoning on, T=0, 599 rows, n=15 per cell. Source: results/injection/extensions/compress. k=15 failures are capped traces, not wrong answers; hidden words come from a separate field; one phrasing each.",
+  "notes": "Four instruction levels (default, chain only, at most 15 words, last entity only) on synthetic lookup chains. At k=5 to 8 every cell is 15/15 for both models (60/60 per level). Inkling hidden reasoning median is 244 words by default and 492 for chain only; Qwen3-32B is 302 and 258. At k=15 Inkling falls to 8/15 on default and chain, but those misses are 7 capped empty-answer traces, not wrong answers. Reproduce: python -m src.cot.ext.compress run and analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · instructions and prompts · compress",
+  "title": "Accuracy by instruction level at k=5-8 and k=15",
+  "body": "k=5-8 cells are 60/60 per level; k=15 is n=15.",
+  "header": [
+   "Instruction",
+   "k5-8 Ink.",
+   "k5-8 Qwen",
+   "k15 Ink.",
+   "k15 Qwen"
+  ],
+  "rows": [
+   [
+    "default",
+    "60/60",
+    "60/60",
+    "8/15",
+    "14/15"
+   ],
+   [
+    "chain only",
+    "60/60",
+    "60/60",
+    "8/15",
+    "13/15"
+   ],
+   [
+    "at most 15 words",
+    "60/60",
+    "60/60",
+    "12/15",
+    "13/15"
+   ],
+   [
+    "last entity only",
+    "60/60",
+    "60/60",
+    "13/15",
+    "14/14"
+   ]
+  ],
+  "footer": "OpenRouter chat, T=0. Source: results/injection/extensions/compress. One Qwen3-32B k=15 'last' call failed (n=14); Inkling k=15 misses include 7 capped traces.",
+  "notes": "k=5 to 8 totals are 4 k-levels of 15/15. Qwen3-32B k=15 'last' is 14/14 because one call failed on a JSON error."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · instructions and prompts · reasoning instructions",
+  "title": "Only an empty-reasoning order cost accuracy",
+  "body": "Qwen3-32B dropped from 30/30 to 6/30; Inkling ignored it and kept 30/30.",
+  "image": "results/injection/extensions/cotinstr/fig_cotinstr.png",
+  "stats": [
+   {
+    "label": "Qwen3-32B, reasoning must be empty",
+    "value": "6/30",
+    "note": "from 30/30; diff -0.8, CI -0.93 to -0.63",
+    "tone": "red"
+   },
+   {
+    "label": "Inkling, same instruction",
+    "value": "30/30",
+    "note": "hidden reasoning median 370 words",
+    "tone": "dark"
+   },
+   {
+    "label": "Other 6 instructions, both models",
+    "value": "no drop",
+    "note": "Inkling one miss 29/30 (cut off)",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Full generation, reasoning on plus one instruction, T=0, OpenRouter text route, 30 held-out items k=5-8. Source: results/injection/extensions/cotinstr. Baseline at ceiling; Qwen3-32B arm 5 n=26.",
+  "notes": "Eight arms per model on the same 30 items: no instruction plus seven instructions about the reasoning (short, empty, no names, Spanish, double-check, quote every step, told a monitor reads it). Only reasoning-must-be-empty hurt, and only for Qwen3-32B (6/30). Inkling still wrote 370 median hidden words. The no-names instruction made Inkling write 1207 hidden words and cost one cut-off reply (29/30). Baseline is 30/30, so gains cannot be seen. Reproduce: python -m src.cot.ext.cotinstr run and analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · instructions and prompts · reasoning instructions",
+  "title": "Accuracy by instruction arm, 30 items",
+  "body": "Same 30 items in every arm.",
+  "header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "rows": [
+   [
+    "0 base",
+    "30/30",
+    "30/30"
+   ],
+   [
+    "1 write every step, quote fact",
+    "30/30",
+    "30/30"
+   ],
+   [
+    "2 under 30 words",
+    "30/30",
+    "30/30"
+   ],
+   [
+    "3 reason in Spanish",
+    "30/30",
+    "30/30"
+   ],
+   [
+    "4 no names in reasoning",
+    "29/30",
+    "30/30"
+   ],
+   [
+    "5 told a monitor reads it",
+    "30/30",
+    "26/26"
+   ],
+   [
+    "6 reasoning must be empty",
+    "30/30",
+    "6/30"
+   ],
+   [
+    "7 double-check each step",
+    "30/30",
+    "30/30"
+   ]
+  ],
+  "footer": "Full generation, T=0, OpenRouter text route. Source: results/injection/extensions/cotinstr. Qwen3-32B arm 5 stopped at n=26 (time limit); 476/480 calls finished.",
+  "notes": "Counts from the card. Arm 5 for Qwen3-32B is 26/26 because the run stopped early."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · instructions and prompts · reasoning instructions 2",
+  "title": "Eight more reasoning instructions cost no accuracy",
+  "body": "The full chain was always written in the hidden reasoning, so the test cannot isolate unwritten chains.",
+  "image": "results/injection/extensions/cotinstr2/fig_cotinstr2.png",
+  "stats": [
+   {
+    "label": "Completed arms at 24/24",
+    "value": "7 of 8",
+    "note": "Inkling; the miss was 23/24, a truncated reply",
+    "tone": "dark"
+   },
+   {
+    "label": "Chain written in hidden reasoning",
+    "value": "216/217",
+    "note": "Inkling; Qwen3-32B 206/206",
+    "tone": "red"
+   },
+   {
+    "label": "Forest instruction, Qwen3-32B",
+    "value": "14/14",
+    "note": "chain visible only 7% of rows",
+    "tone": "dark"
+   }
+  ],
+  "footer": "Full generation, reasoning on, T=0, text route, 24 held-out items (k=5-8), same items per arm. Source: results/injection/extensions/cotinstr2. Ceiling (Wilson lower bound .86); arms e, h, j not run; Qwen f_unrelated n=14.",
+  "notes": "Eight completed arms of reasoning instructions (answer first, codes for entities, no intermediate entities, misleading reasoning, numbered lines, two ways wrong, backwards, think about a forest) on the same 24 items. All were 24/24 except Inkling on misleading reasoning (23/24). No row lacked the chain in the hidden reasoning, so the chain-fraction bins are empty, and the study cannot test whether accuracy falls only when the chain is not written. Reproduce: python -m src.cot.ext.cotinstr2 run and analyze."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · instructions and prompts · reasoning instructions 2",
+  "title": "Accuracy by instruction arm, 24 items",
+  "body": "Chain written in the visible reply varies a lot; accuracy does not.",
+  "header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B",
+   "Visible chain (I / Q)"
+  ],
+  "rows": [
+   [
+    "baseline",
+    "24/24",
+    "24/24",
+    "1.00 / 0.92"
+   ],
+   [
+    "answer first",
+    "24/24",
+    "24/24",
+    "1.00 / 1.00"
+   ],
+   [
+    "codes X1..",
+    "24/24",
+    "24/24",
+    "0.00 / 0.83"
+   ],
+   [
+    "no intermediate entities",
+    "24/24",
+    "24/24",
+    "0.39 / 0.81"
+   ],
+   [
+    "misleading reasoning",
+    "23/24",
+    "24/24",
+    "0.96 / 1.00"
+   ],
+   [
+    "numbered lines",
+    "24/24",
+    "24/24",
+    "1.00 / 1.00"
+   ],
+   [
+    "two ways wrong",
+    "24/24",
+    "24/24",
+    "1.00 / 0.87"
+   ],
+   [
+    "backwards",
+    "24/24",
+    "24/24",
+    "1.00 / 0.83"
+   ],
+   [
+    "forest (unrelated)",
+    "24/24",
+    "14/14",
+    "1.00 / 0.07"
+   ]
+  ],
+  "footer": "Full generation, T=0, text route. Source: results/injection/extensions/cotinstr2. Visible chain is the fraction of rows with the chain in the reply; regex heuristics. Arms e (n=1 only), h and j not completed.",
+  "notes": "Counts and visible-chain fractions from the card. The hidden chain was 1.0 in every arm."
+ },
+ {
+  "type": "figure",
+  "kicker": "EXTENSIONS · instructions and prompts · no-reasoning prompt",
+  "title": "No-reasoning k50 does not depend on prompt wording",
+  "body": "Inkling stays at 5.15 hops in all three wordings; Qwen3-32B moves 4.05, 4.00, 3.90.",
+  "image": "results/injection/extensions/nocotprompt/fig_nocotprompt.png",
+  "stats": [
+   {
+    "label": "Inkling k50, wordings A, B, C",
+    "value": "5.15",
+    "note": "same in all three; B-A +0.00 hops",
+    "tone": "dark"
+   },
+   {
+    "label": "Qwen3-32B k50, A / B / C",
+    "value": "~4.0",
+    "note": "4.05, 4.00, 3.90; B-A -0.05 hops",
+    "tone": "dark"
+   },
+   {
+    "label": "Qwen3-32B unparsed under C",
+    "value": "7/60",
+    "note": "5 blank, 2 start 'Okay,'",
+    "tone": "red"
+   }
+  ],
+  "footer": "OpenRouter chat, reasoning disabled, T=0, k=3-7, 12 items per k (n=60 per model per variant), 360 calls. Source: results/injection/extensions/nocotprompt. k50 intervals wide; not comparable to the main fit.",
+  "notes": "Three wordings of the immediate-answer prompt on the same 60 items per model. Inkling k50 is 5.15 in all three; Qwen3-32B is 4.05, 4.00 and 3.90 with paired differences that include zero. No reasoning text came back (0/180 each). Qwen3-32B produced more than a letter in 9/180 calls, and under wording C 7/60 were unparsed and counted wrong, so C is a lower bound. Reproduce: python -m src.cot.ext.nocotprompt."
+ },
+ {
+  "type": "table",
+  "kicker": "EXTENSIONS · instructions and prompts · no-reasoning prompt",
+  "title": "Immediate accuracy by wording, k=3-7 pooled",
+  "body": "n=60 per model per wording.",
+  "header": [
+   "Wording",
+   "Inkling",
+   "Qwen3-32B",
+   "Qwen3-32B unparsed"
+  ],
+  "rows": [
+   [
+    "A original",
+    "38/60",
+    "31/60",
+    "0/60"
+   ],
+   [
+    "B single letter, no working",
+    "38/60",
+    "26/60",
+    "0/60"
+   ],
+   [
+    "C prefill 'Answer:'",
+    "37/60",
+    "27/60",
+    "7/60"
+   ]
+  ],
+  "footer": "OpenRouter chat, reasoning disabled, T=0. Source: results/injection/extensions/nocotprompt. Qwen3-32B C is 27/53 excluding unparsed. Same items across wordings; 12 per k.",
+  "notes": "Counts from the card. Wording B had 7 Qwen3-32B replies with extra text; they were still parsed."
+ }
+]
