@@ -1,3 +1,5 @@
+> **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. The floor arm removes all digits, not only the final value, so it does not isolate the final value. Qwen's 18/70 in that arm includes 23 unparsed answers scored as wrong.
+
 # arithsym: does the answer read the digits of the last computed value?
 
 **Headline.** On computed arithmetic chains, with the model's own correct trace cut right after the written final value, the forced answer is read off almost perfectly (Inkling 70/70, Qwen3-32B 68/70). Deleting every digit drops both models to chance-like 26-30% (4 options, 25% chance). Removing punctuation, operator symbols, replacing operators with words, or writing all numbers as words costs at most a few points (largest: Qwen -6 pp when only the final value is a word; Inkling -4 pp with operators removed, interval touches 0). So the answer reads the final value's content, and symbols and number format matter little.
