@@ -1,0 +1,4 @@
+model,item_id,j,outcome,repair_snip
+inkling,syn-k5-0001,3,gold, script? Wait facts: official language of Lubrafiia is Dorfiish. Dorfiish language is written in Hukaisic script. Official language of Dorpaia is Paveljoish. Paveljo
+qwen32b,syn-k5-0043,3,gold," script. Wait, no, wait. Let me check again. The Marcoish language is written in the Papaneic script? Wait, no. Let me check the facts again.  Wait, the "
+qwen32b,syn-k5-0014,3,gold," script. Wait, no, wait. Wait, no, let me check again. The facts say: ""The Margalish language is written in the Zenmibraic script."" Wait, no, let me check again. Let me go through ea"
