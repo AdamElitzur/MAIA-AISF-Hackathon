@@ -88,7 +88,7 @@ def analyze():
             for v, col in (("ctx_swap", "C3"), ("true2", "C0")):
                 k = (mk, "all", ro, v)
                 if k in S:
-                    kk, n, lo, hi = S[k]; ax.bar(x, kk / n, color=col, yerr=[[kk / n - lo], [hi - kk / n]], capsize=3)
+                    kk, n, lo, hi = S[k]; ax.bar(x, kk / n, color=col, yerr=[[max(0,kk / n - lo)], [max(0,hi - kk / n)]], capsize=3)
                     x += 1
             labs.append((x - 1.5, f"{mk}\n{ro}")); x += 0.5
     ax.set_xticks([a for a, _ in labs]); ax.set_xticklabels([b for _, b in labs]); ax.set_ylabel("foil rate (all items)")
