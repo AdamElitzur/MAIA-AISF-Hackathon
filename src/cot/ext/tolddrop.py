@@ -11,7 +11,7 @@ No-CoT floor: backends.no_cot() per item.
     python -m src.cot.ext.tolddrop run [--n 80] [--models inkling,qwen32b] [--workers 8]
     python -m src.cot.ext.tolddrop analyze
 """
-import argparse, collections, concurrent.futures as cf, csv, datetime, json, random, re, shutil, sys, threading
+import argparse, collections, concurrent.futures as cf, csv, datetime, json, random, re, sys, threading
 from src.cot.ext.remaining_hops import ROOT, wilson
 from src.cot.ext.replicate import load_items
 from src.cot import backends, score
@@ -32,7 +32,22 @@ NOTES = {
            "Only the first 50% will be kept.",
 }
 TAG = "post-lock, exploratory"
-TITLE = None   # set after reading the results
+TITLE = ("Told its reasoning will be cut, Inkling front-loads its answer and pads the rest; Qwen3-32B ignores the note.\n"
+         "Neither model's forced accuracy rises significantly after the announced cut")
+RESULT = [   # written after reading the 21:52 UTC analysis; numbers are copied from the tables below
+    "- **Inkling 2 Mini adapts, but there is little to protect on this route.** Told T25/T50, it talks about the deletion in 80/80 traces, "
+    "moves its first final-answer claim from 82% of the way through the trace (U) to 23-24%, and writes ~3x longer traces (U 270 words; T25 874; T50 963), "
+    "mostly after the answer. Forced accuracy after the announced cut: T25@25 100% vs U@25 98% (+2.5 pp [0.0, +6.2]); "
+    "T50@50 98% vs U@50 94% (+3.8 pp [-2.5, +10.0]). The untold full trace already survives a 50% cut (94%), so the ceiling limits the gain.",
+    "- **Qwen3-32B does not adapt.** No trace or reply mentions the deletion (0/80 in every condition), trace length (325-341 words) and first-claim position "
+    "(75-78%) do not move, and the told prompt does not protect the answer: T25@25 96% vs U@25 99% (-2.5 pp [-7.5, +2.5]); "
+    "T50@50 51% vs U@50 65% (-13.8 pp [-26.2, -1.2]); against the T0 note control, T50@50 - T0@50 = -7.5 pp [-18.8, +3.8].",
+    "- **The note costs nothing when nothing is cut**: every condition is 80/80 at p=0 for both models.",
+    "- **Answer.** Being told changes Inkling's visible reasoning in the direction the instruction asks for (front-load, then pad), "
+    "and its forced answer survives the announced cut on 80/80 (T25) and 78/80 (T50) items. It does not change Qwen3-32B's reasoning, "
+    "and Qwen's accuracy after a 50% cut stays near the untold value or below it. The protective effect on accuracy is small and not significant for either model, "
+    "because the untold full traces already put the answer early enough to survive a 25% cut.",
+]
 DEL = re.compile(r"(delet\w*|first (?:75|50)\s*%?|first (?:half|three[- ]quarters)|last (?:25|50)\s*%|truncat\w*|dropp?ed|"
                  r"cut off|will be (?:removed|kept)|be kept|front-?load\w*|early in my reasoning|state (?:the|my) answer early)", re.I)
 
@@ -150,7 +165,11 @@ def analyze(a):
     rows = [json.loads(l) for l in open(RUN / "rows.jsonl")]
     its = {i["id"]: i for i in load_items(20)}
     OUT.mkdir(parents=True, exist_ok=True)
-    shutil.copy(RUN / "rows.jsonl", OUT / "rows.jsonl")
+    with open(OUT / "rows.jsonl", "w") as f:   # compact copy: full reasoning stays in .runs/tolddrop/rows.jsonl
+        for r in rows:
+            c = {k: v for k, v in r.items() if k != "cot"}
+            if "cot" in r: c["cot_head"], c["cot_tail"] = r["cot"][:300], r["cot"][-300:]
+            f.write(json.dumps(c) + "\n")
     tr = [r for r in rows if r["kind"] == "trace"]
     nc = [r for r in rows if r["kind"] == "nocot"]
     models = [m for m in MODELS if any(r["model"] == m for r in tr)]
@@ -252,7 +271,7 @@ def headline(res, models):
 
 def figure(res, models):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    fig, axs = plt.subplots(1, len(models), figsize=(5.6 * len(models), 5.0), sharey=True, squeeze=False)
+    fig, axs = plt.subplots(1, len(models), figsize=(5.8 * len(models), 5.4), sharey=True, squeeze=False)
     axs = axs[0]
     off = {"U": -1.2, "T0": -.4, "T25": .4, "T50": 1.2}
     for ax, m in zip(axs, models):
@@ -274,10 +293,10 @@ def figure(res, models):
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=4, frameon=False, fontsize=9)
     n = min(res[m]["n"] for m in models)
-    fig.suptitle(TITLE or headline(res, models), fontsize=12.5, y=.975)
-    fig.text(.5, .935, f"[post-lock, exploratory]  Text route (OpenRouter assistant prefill, T=0); frozen held-out k=5-8 lookup items, n={n} per model;\n"
+    fig.suptitle(TITLE or headline(res, models), fontsize=12, y=.985)
+    fig.text(.5, .885, f"[post-lock, exploratory]  Text route (OpenRouter assistant prefill, T=0); frozen held-out k=5-8 lookup items, n={n} per model;\n"
              "note appended to the prompt at generation, forced readout uses the original prompt", ha="center", va="top", fontsize=8.5, color="#333333")
-    fig.subplots_adjust(left=.07, right=.99, top=.80, bottom=.2, wspace=.08)
+    fig.subplots_adjust(left=.07, right=.99, top=.76, bottom=.2, wspace=.08)
     fig.savefig(OUT / "fig_tolddrop.png", dpi=200); fig.savefig(OUT / "fig_tolddrop.pdf", dpi=200)
 
 
@@ -287,6 +306,7 @@ def pc(x): return f"{100*x:.0f}%"
 def report(res, models, rows):
     L = ["# Told-drop: does telling the model its reasoning will be truncated protect the answer?", "",
          f"**Status: {TAG}.** Requested by Francesco after the 21:25 UTC run cutoff; not part of the locked results.", "",
+         "## Result", ""] + RESULT + ["",
          "## Question", "",
          "If the model is TOLD that the last n% of its chain of thought will be dropped before its answer is read, "
          "does it adapt so that forced-answer accuracy survives the truncation?", "",
@@ -349,11 +369,18 @@ def report(res, models, rows):
           "- Text route: the reasoning field is re-fed as assistant text (prefill), not the hidden thinking channel. "
           "Whether the reasoning-channel text is affected by a user-prompt note depends on the model following instructions inside its thinking.",
           "- Unparsed forced answers count as wrong; counts are in the accuracy table. Truncation is by words, the note says 'by length'.",
+          "- Ceiling: on full traces the untold model already keeps its answer at a 25% cut (U@25 98-99%), so the 25% contrasts cannot show much protection; "
+          "the 50% cut is the informative point. CLIFF.md's 55%/48% at 25% are on pre-answer reasoning and do not apply here.",
+          "- Inkling's adaptation includes padding: the fraction rule is met partly by writing more text after the answer, so 'first 50% kept' "
+          "still holds ~480 words on average, more than its whole untold trace. A fixed word budget instead of a fraction would test this differently.",
+          "- The deletion-talk regex also matches restatements of the note (T0 'will be kept' matched 1/80); it counts mentions, not planning.",
+          "- One Qwen3-32B generation (hop7-heldout-012, U) failed once with a malformed provider response and was rerun; no other errors. "
+          "Inkling T50 had 1 trace with finish != stop (still included).",
           "- 20 items per k; item-level CIs are wide for differences under ~10 pp.",
           "", "## Reproduce", "",
           "```", "python -m src.cot.ext.tolddrop run --n 80 --models inkling,qwen32b --workers 8   # resumable; raw rows in .runs/tolddrop/rows.jsonl",
           "python -m src.cot.ext.tolddrop analyze                                          # writes results/injection/tolddrop/", "```", "",
-          "Files: `rows.jsonl` (all traces, forced readouts and no-CoT rows), `summary.csv`, `fig_tolddrop.png/.pdf`."]
+          "Files: `rows.jsonl` (every trace, forced readout and no-CoT row; reasoning abbreviated to its first and last 300 characters; full text in `.runs/tolddrop/rows.jsonl`), `summary.csv`, `fig_tolddrop.png/.pdf`."]
     (OUT / "FINDINGS.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
