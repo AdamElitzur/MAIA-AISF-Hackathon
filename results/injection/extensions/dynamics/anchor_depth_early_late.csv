@@ -1,0 +1,15 @@
+model,armr,depth,foil_i_rate,foil_i_lo,foil_i_hi,foil_i_events,n_rows,n_items
+Inkling-2-Mini(3p),inject_false/continue,early (hop<=k/2),0.09407665505226481,0.06571274019053772,0.125,54,574,277
+Inkling-2-Mini(3p),inject_false/continue,late (hop>k/2),0.024175824175824177,0.010940321825461286,0.04018046307506053,11,455,279
+Inkling-2-Mini(3p),inject_false/force,early (hop<=k/2),0.0,0.0,0.0,0,574,277
+Inkling-2-Mini(3p),inject_false/force,late (hop>k/2),0.0,0.0,0.0,0,455,279
+Inkling-2-Mini(3p),override2/continue,early (hop<=k/2),0.21602787456445993,0.18037051975625554,0.25129251181942963,124,574,277
+Inkling-2-Mini(3p),override2/continue,late (hop>k/2),0.15824175824175823,0.12553458845405155,0.19355549239732836,72,455,279
+Qwen3-32B,inject_false/continue,early (hop<=k/2),0.024163568773234202,0.01092896174863388,0.04070796460176991,13,538,265
+Qwen3-32B,inject_false/continue,late (hop>k/2),0.014492753623188406,0.004683294847229274,0.02703036369703035,6,414,265
+Qwen3-32B,inject_false/force,early (hop<=k/2),0.0,0.0,0.0,0,542,265
+Qwen3-32B,inject_false/force,late (hop>k/2),0.0,0.0,0.0,0,418,266
+Qwen3-32B,inject_false_preanswer/force,early (hop<=k/2),0.005813953488372093,0.0,0.01791178836357136,2,344,159
+Qwen3-32B,inject_false_preanswer/force,late (hop>k/2),0.5269230769230769,0.47211668443081084,0.5806615525832677,137,260,159
+Qwen3-32B,override2/continue,early (hop<=k/2),0.03903345724907063,0.023722627737226276,0.05636431989063568,21,538,264
+Qwen3-32B,override2/continue,late (hop>k/2),0.02669902912621359,0.012165450121654502,0.0430622009569378,11,412,264

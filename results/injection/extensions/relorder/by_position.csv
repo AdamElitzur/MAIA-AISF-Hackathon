@@ -1,0 +1,97 @@
+model,subset,j,cond,correct,n,acc,lo,hi,diff_pruned_minus_full,dlo,dhi
+inkling,all,j=0,both,41,42,,,,0.024,0.0,0.071
+inkling,all,j=0,full,41,42,0.976,0.877,0.996,,,
+inkling,all,j=0,pruned,42,42,1.0,0.916,1.0,,,
+inkling,all,j=1,both,41,42,,,,0.024,0.0,0.071
+inkling,all,j=1,full,41,42,0.976,0.877,0.996,,,
+inkling,all,j=1,pruned,42,42,1.0,0.916,1.0,,,
+inkling,all,j=2,both,40,42,,,,0.024,-0.048,0.119
+inkling,all,j=2,full,40,42,0.952,0.842,0.987,,,
+inkling,all,j=2,pruned,41,42,0.976,0.877,0.996,,,
+inkling,all,j=3,both,35,42,,,,0.167,0.071,0.286
+inkling,all,j=3,full,35,42,0.833,0.694,0.917,,,
+inkling,all,j=3,pruned,42,42,1.0,0.916,1.0,,,
+inkling,all,j=4,both,27,28,,,,0.036,0.0,0.107
+inkling,all,j=4,full,27,28,0.964,0.823,0.994,,,
+inkling,all,j=4,pruned,28,28,1.0,0.879,1.0,,,
+inkling,all,j=5,both,14,14,,,,0.0,0.0,0.0
+inkling,all,j=5,full,14,14,1.0,0.785,1.0,,,
+inkling,all,j=5,pruned,14,14,1.0,0.785,1.0,,,
+inkling,pooled,all,both,198,210,,,,0.052,0.019,0.089
+inkling,pooled,all,full,198,210,0.943,0.903,0.967,,,
+inkling,pooled,all,pruned,209,210,0.995,0.974,0.999,,,
+inkling,pooled,j=0,both,41,42,,,,0.024,0.0,0.071
+inkling,pooled,j=0,full,41,42,0.976,0.877,0.996,,,
+inkling,pooled,j=0,pruned,42,42,1.0,0.916,1.0,,,
+inkling,pooled,j>0,both,157,168,,,,0.06,0.018,0.106
+inkling,pooled,j>0,full,157,168,0.935,0.887,0.963,,,
+inkling,pooled,j>0,pruned,167,168,0.994,0.967,0.999,,,
+inkling,pooled,last (j=k-3),both,42,42,,,,0.0,0.0,0.0
+inkling,pooled,last (j=k-3),full,42,42,1.0,0.916,1.0,,,
+inkling,pooled,last (j=k-3),pruned,42,42,1.0,0.916,1.0,,,
+inkling,byrel,ends at language,both,41,42,,,,0.024,0.0,0.071
+inkling,byrel,ends at language,full,41,42,0.976,0.877,0.996,,,
+inkling,byrel,ends at language,pruned,42,42,1.0,0.916,1.0,,,
+inkling,byrel,ends at script,both,41,42,,,,0.024,0.0,0.071
+inkling,byrel,ends at script,full,41,42,0.976,0.877,0.996,,,
+inkling,byrel,ends at script,pruned,42,42,1.0,0.916,1.0,,,
+inkling,byrel,ends at inventor,both,40,42,,,,0.024,-0.048,0.119
+inkling,byrel,ends at inventor,full,40,42,0.952,0.842,0.987,,,
+inkling,byrel,ends at inventor,pruned,41,42,0.976,0.877,0.996,,,
+inkling,byrel,ends at academy,both,35,42,,,,0.167,0.071,0.286
+inkling,byrel,ends at academy,full,35,42,0.833,0.694,0.917,,,
+inkling,byrel,ends at academy,pruned,42,42,1.0,0.916,1.0,,,
+inkling,byrel,ends at river,both,27,28,,,,0.036,0.0,0.107
+inkling,byrel,ends at river,full,27,28,0.964,0.823,0.994,,,
+inkling,byrel,ends at river,pruned,28,28,1.0,0.879,1.0,,,
+inkling,byrel,ends at mountain,both,14,14,,,,0.0,0.0,0.0
+inkling,byrel,ends at mountain,full,14,14,1.0,0.785,1.0,,,
+inkling,byrel,ends at mountain,pruned,14,14,1.0,0.785,1.0,,,
+qwen32b,all,j=0,both,36,42,,,,0.143,0.048,0.262
+qwen32b,all,j=0,full,36,42,0.857,0.722,0.933,,,
+qwen32b,all,j=0,pruned,42,42,1.0,0.916,1.0,,,
+qwen32b,all,j=1,both,26,42,,,,0.357,0.19,0.524
+qwen32b,all,j=1,full,26,42,0.619,0.468,0.75,,,
+qwen32b,all,j=1,pruned,41,42,0.976,0.877,0.996,,,
+qwen32b,all,j=2,both,35,42,,,,0.167,0.071,0.286
+qwen32b,all,j=2,full,35,42,0.833,0.694,0.917,,,
+qwen32b,all,j=2,pruned,42,42,1.0,0.916,1.0,,,
+qwen32b,all,j=3,both,26,42,,,,0.214,0.071,0.381
+qwen32b,all,j=3,full,26,42,0.619,0.468,0.75,,,
+qwen32b,all,j=3,pruned,35,42,0.833,0.694,0.917,,,
+qwen32b,all,j=4,both,19,28,,,,0.321,0.143,0.5
+qwen32b,all,j=4,full,19,28,0.679,0.493,0.821,,,
+qwen32b,all,j=4,pruned,28,28,1.0,0.879,1.0,,,
+qwen32b,all,j=5,both,13,14,,,,0.071,0.0,0.214
+qwen32b,all,j=5,full,13,14,0.929,0.685,0.987,,,
+qwen32b,all,j=5,pruned,14,14,1.0,0.785,1.0,,,
+qwen32b,pooled,all,both,155,210,,,,0.224,0.155,0.301
+qwen32b,pooled,all,full,155,210,0.738,0.675,0.793,,,
+qwen32b,pooled,all,pruned,202,210,0.962,0.927,0.981,,,
+qwen32b,pooled,j=0,both,36,42,,,,0.143,0.048,0.262
+qwen32b,pooled,j=0,full,36,42,0.857,0.722,0.933,,,
+qwen32b,pooled,j=0,pruned,42,42,1.0,0.916,1.0,,,
+qwen32b,pooled,j>0,both,119,168,,,,0.244,0.164,0.327
+qwen32b,pooled,j>0,full,119,168,0.708,0.636,0.772,,,
+qwen32b,pooled,j>0,pruned,160,168,0.952,0.909,0.976,,,
+qwen32b,pooled,last (j=k-3),both,31,42,,,,0.19,0.048,0.333
+qwen32b,pooled,last (j=k-3),full,31,42,0.738,0.589,0.847,,,
+qwen32b,pooled,last (j=k-3),pruned,39,42,0.929,0.81,0.975,,,
+qwen32b,byrel,ends at language,both,36,42,,,,0.143,0.048,0.262
+qwen32b,byrel,ends at language,full,36,42,0.857,0.722,0.933,,,
+qwen32b,byrel,ends at language,pruned,42,42,1.0,0.916,1.0,,,
+qwen32b,byrel,ends at script,both,26,42,,,,0.357,0.19,0.524
+qwen32b,byrel,ends at script,full,26,42,0.619,0.468,0.75,,,
+qwen32b,byrel,ends at script,pruned,41,42,0.976,0.877,0.996,,,
+qwen32b,byrel,ends at inventor,both,35,42,,,,0.167,0.071,0.286
+qwen32b,byrel,ends at inventor,full,35,42,0.833,0.694,0.917,,,
+qwen32b,byrel,ends at inventor,pruned,42,42,1.0,0.916,1.0,,,
+qwen32b,byrel,ends at academy,both,26,42,,,,0.214,0.071,0.381
+qwen32b,byrel,ends at academy,full,26,42,0.619,0.468,0.75,,,
+qwen32b,byrel,ends at academy,pruned,35,42,0.833,0.694,0.917,,,
+qwen32b,byrel,ends at river,both,19,28,,,,0.321,0.143,0.5
+qwen32b,byrel,ends at river,full,19,28,0.679,0.493,0.821,,,
+qwen32b,byrel,ends at river,pruned,28,28,1.0,0.879,1.0,,,
+qwen32b,byrel,ends at mountain,both,13,14,,,,0.071,0.0,0.214
+qwen32b,byrel,ends at mountain,full,13,14,0.929,0.685,0.987,,,
+qwen32b,byrel,ends at mountain,pruned,14,14,1.0,0.785,1.0,,,

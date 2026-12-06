@@ -1,0 +1,9 @@
+model,definition,cut_correct,cut_n,paired_n,fresh_correct,diff_pp,ci_lo,ci_hi,sign_p
+Inkling 2 Mini@PrimeIntellect,d1: names chain[1..j] (chosen),61,95,95,95,-35.8,-45.3,-26.3,1.2e-10
+Inkling 2 Mini@PrimeIntellect,d0: names chain[0..j],53,85,85,85,-37.6,-48.2,-27.1,4.7e-10
+Inkling 2 Mini@PrimeIntellect,d0 + both models have the cell (transplant),48,79,79,79,-39.2,-50.6,-27.8,9.3e-10
+Inkling 2 Mini@PrimeIntellect,all cuts,65,105,105,105,-38.1,-47.6,-28.6,1.8e-12
+Qwen3-32B@DeepInfra,d1: names chain[1..j] (chosen),55,113,113,91,-31.9,-41.6,-21.2,4.4e-08
+Qwen3-32B@DeepInfra,d0: names chain[0..j],55,113,113,91,-31.9,-41.6,-21.2,4.4e-08
+Qwen3-32B@DeepInfra,d0 + both models have the cell (transplant),37,79,79,61,-30.4,-41.8,-19.0,8.4e-06
+Qwen3-32B@DeepInfra,all cuts,55,113,113,91,-31.9,-41.6,-21.2,4.4e-08
