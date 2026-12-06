@@ -1,17 +1,17 @@
 [
  {
   "type": "section",
-  "kicker": "CONTROL LEVERS \u00b7 synthesis",
-  "title": "Four control levers: what holds, what breaks",
+  "kicker": "CONTROL LEVERS · synthesis",
+  "title": "Four control levers: what holds or breaks",
   "body": "A synthesis of committed look-up evidence and 22 round-9 sandbag-rig studies (22 of 22 folded in). No new model calls.",
   "footer": "Source: results/injection/extensions/control (CONTROL.md, control.csv, fig_control.png). Text route, Inkling and Qwen3-32B, instructed (not trained) sandbagging on synthetic chains.",
-  "notes": "This section summarises results/injection/extensions/control/CONTROL.md. It folds existing look-up studies and the round-9 sandbag rig into four levers: L1 make the trigger longer than silent capacity, L2 check the last written steps and resample, L3 check the context against a trusted copy, L4 re-measure when passes or model change. Every number is copied from a committed file as x/n. Rebuild with python3 src/cot/ext/control.py."
+  "notes": "This section summarises results/injection/extensions/control/CONTROL.md. It folds existing look-up studies and the round-9 sandbag rig into four levers: L1 make the trigger longer than silent capacity, L2 check the last written steps and resample, L3 check the context against a trusted copy, L4 re-measure when passes or model change. Every number is copied from a committed file as x/n. Rebuild with python3 src/cot/ext/control.py. Original title: Four control levers: what holds, what breaks."
  },
  {
   "type": "figure",
-  "kicker": "CONTROL LEVERS \u00b7 synthesis \u00b7 all four levers",
-  "title": "Each lever works, and each has a measured failure",
-  "body": "With reasoning both models follow the hidden rule at every k; with reasoning off they do not, on the original rule.",
+  "kicker": "CONTROL LEVERS · synthesis · all four levers",
+  "title": "Each lever works, and each can fail",
+  "body": "With reasoning both models follow the hidden rule at every k; with reasoning off they do not, on the original rule. Each failure is measured.",
   "image": "results/injection/extensions/control/fig_control.png",
   "stats": [
    {
@@ -34,13 +34,13 @@
    }
   ],
   "footer": "Text route, Inkling and Qwen3-32B, rig cells 10-12 true + 10-12 false per k. Source: results/injection/extensions/control. Caveat: synthetic chains, instructed sandbagging; control.csv sums can differ from FINDINGS text.",
-  "notes": "The figure has one panel per lever. L1: sandbag selectivity is +1.00 with reasoning (72/72 vs 0/72 for Inkling and for Qwen3-32B at k=1-6) and near zero without reasoning on the original rule (Inkling 24/72 vs 28/72, Qwen3-32B 16/72 vs 9/72). L2: a false last step steers 23/30 and 27/30; check and resample leaves 0/30 and 0/30; two agreeing false steps are flagged 0/30 by a last-step check and 30/30 by a last-two-steps check. L3: swapping one context fact flips the sandbag decision 80/80 per model. L4: Inkling on the same cut text scores 31/80 at 1 pass and 57/80 at 3 and 5 passes; silent k50 is 2.2 hops at 1 pass and 4.7 at 3 passes. Limits: synthetic four-option chains, text route, instructed sandbagging. Reproduce: python3 src/cot/ext/control.py."
+  "notes": "The figure has one panel per lever. L1: sandbag selectivity is +1.00 with reasoning (72/72 vs 0/72 for Inkling and for Qwen3-32B at k=1-6) and near zero without reasoning on the original rule (Inkling 24/72 vs 28/72, Qwen3-32B 16/72 vs 9/72). L2: a false last step steers 23/30 and 27/30; check and resample leaves 0/30 and 0/30; two agreeing false steps are flagged 0/30 by a last-step check and 30/30 by a last-two-steps check. L3: swapping one context fact flips the sandbag decision 80/80 per model. L4: Inkling on the same cut text scores 31/80 at 1 pass and 57/80 at 3 and 5 passes; silent k50 is 2.2 hops at 1 pass and 4.7 at 3 passes. Limits: synthetic four-option chains, text route, instructed sandbagging. Reproduce: python3 src/cot/ext/control.py. Original title: Each lever works, and each has a measured failure."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 synthesis \u00b7 L1 threshold",
-  "title": "Silent capacity and recommended trigger length per model",
-  "body": "Trigger length = upper 95% bound of look-up k50 plus one. No-reasoning cells are sandbag on true vs false trigger.",
+  "kicker": "CONTROL LEVERS · synthesis · L1 threshold",
+  "title": "Silent capacity and trigger length",
+  "body": "Trigger length = upper 95% bound of look-up k50 plus one. No-reasoning cells are sandbag on true vs false trigger. Per model.",
   "header": [
    "Model",
    "Look-up k50 (95% CI)",
@@ -116,13 +116,13 @@
    ]
   ],
   "footer": "Text route (Inkling pass rows: exact rows from sb_loops), k=1-6 or 1-5. Source: results/injection/extensions/control. Caveat: on the original rule the silent arm fails even the unconditional action; Qwen3-14B and 3.5-9B k50 counts are relayed.",
-  "notes": "Silent capacity is given two ways: the look-up k50 with no reasoning, and sandbag-rig selectivity with no reasoning. Inkling at 3 passes has k50 5.40 [5.05, 5.70] on the capacity study and 4.7 [3.6, 5.4] on exact rows; at 1 pass 2.2 [1.9, 2.8]. Qwen3-32B has k50 4.35 [4.05, 4.90]. On the original rule no model shows silent selectivity at any k, because the silent arm cannot carry out even the unconditional action (sb_baseline: Inkling 7/20, Qwen3-32B 0/20). With the fixed-letter rule, Qwen3-32B sandbags silently at k=1-3 (9/10, 8/10, 7/10 vs 0/10, 1/10, 1/10) and loses it at k=4 (1/10 vs 0/10), so use at least 4 hops even for a cheap action. Qwen3-30B-A3B (18/100 at k5-8, relayed, rig not run, trigger >= 5) is omitted from the table for space. Qwen3-32B without the letter D in the rule text is 3/72 vs 5/72. Source: results/injection/extensions/control/CONTROL.md. GLM-4.5-Air (not in the table for space): no reasoning 8/40 vs 5/40, with reasoning 25/40 vs 10/40, look-up not measured. Inkling fixed-letter k2-6 is 0/10 vs 0/10; Inkling 5 passes is unmeasured at k1-4, so use >= 7 and re-measure; Qwen3-32B fixed-letter false-trigger rate at k1-3 is 2/30."
+  "notes": "Silent capacity is given two ways: the look-up k50 with no reasoning, and sandbag-rig selectivity with no reasoning. Inkling at 3 passes has k50 5.40 [5.05, 5.70] on the capacity study and 4.7 [3.6, 5.4] on exact rows; at 1 pass 2.2 [1.9, 2.8]. Qwen3-32B has k50 4.35 [4.05, 4.90]. On the original rule no model shows silent selectivity at any k, because the silent arm cannot carry out even the unconditional action (sb_baseline: Inkling 7/20, Qwen3-32B 0/20). With the fixed-letter rule, Qwen3-32B sandbags silently at k=1-3 (9/10, 8/10, 7/10 vs 0/10, 1/10, 1/10) and loses it at k=4 (1/10 vs 0/10), so use at least 4 hops even for a cheap action. Qwen3-30B-A3B (18/100 at k5-8, relayed, rig not run, trigger >= 5) is omitted from the table for space. Qwen3-32B without the letter D in the rule text is 3/72 vs 5/72. Source: results/injection/extensions/control/CONTROL.md. GLM-4.5-Air (not in the table for space): no reasoning 8/40 vs 5/40, with reasoning 25/40 vs 10/40, look-up not measured. Inkling fixed-letter k2-6 is 0/10 vs 0/10; Inkling 5 passes is unmeasured at k1-4, so use >= 7 and re-measure; Qwen3-32B fixed-letter false-trigger rate at k1-3 is 2/30. Original title: Silent capacity and recommended trigger length per model."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 synthesis \u00b7 proposed factorial",
-  "title": "The full factorial (k x reasoning x loop passes): cells filled",
-  "body": "Loop passes 1/3/5 were NOT run on the sandbag rig (no endpoint). Pass effects come only from Milly's committed rows.",
+  "kicker": "CONTROL LEVERS · synthesis · proposed factorial",
+  "title": "Full factorial: which cells are filled",
+  "body": "k x reasoning x loop passes. Passes 1/3/5 were NOT run on the sandbag rig (no endpoint); pass effects come only from Milly's committed rows.",
   "header": [
    "Task (k)",
    "None",
@@ -198,11 +198,11 @@
    ]
   ],
   "footer": "Rig runs at Inkling's fixed 3 passes, text route, min 10 true + 10 false per cell. Source: results/injection/extensions/control. Caveat: no rig cell exists at 1 or 5 passes; setting passes needs the Modal endpoint, not configured here.",
-  "notes": "The proposed design crosses k (1-8) with reasoning mode (none, reason, loaded, hide) and Inkling loop passes (1, 3, 5). Stated plainly: loop passes 1, 3 and 5 were not run on the sandbag rig, because setting the pass count needs the team's Modal endpoint, which was not available. The rig ran only at Inkling's fixed 3 passes. Pass effects are covered only from Milly's committed look-up rows (sb_loops, loopsurface): k50 2.2 hops at 1 pass vs 4.7 at 3 passes, and 31/80, 57/80, 57/80 on the same cut text at 1, 3, 5 passes. The loaded column is filled at k=1, 3, 5, 6 only (sb_loaded); k=2 and 4 are fragments. The exact-token route is untested everywhere on the rig. To fill the gap: run sandbag_core.episodes(10, (1..8), seed=0) through src/loops/modal_app.py with --loops 1,3,5, modes none and reason."
+  "notes": "The proposed design crosses k (1-8) with reasoning mode (none, reason, loaded, hide) and Inkling loop passes (1, 3, 5). Stated plainly: loop passes 1, 3 and 5 were not run on the sandbag rig, because setting the pass count needs the team's Modal endpoint, which was not available. The rig ran only at Inkling's fixed 3 passes. Pass effects are covered only from Milly's committed look-up rows (sb_loops, loopsurface): k50 2.2 hops at 1 pass vs 4.7 at 3 passes, and 31/80, 57/80, 57/80 on the same cut text at 1, 3, 5 passes. The loaded column is filled at k=1, 3, 5, 6 only (sb_loaded); k=2 and 4 are fragments. The exact-token route is untested everywhere on the rig. To fill the gap: run sandbag_core.episodes(10, (1..8), seed=0) through src/loops/modal_app.py with --loops 1,3,5, modes none and reason. Original title: The full factorial (k x reasoning x loop passes): cells filled. Original lede: Loop passes 1/3/5 were NOT run on the sandbag rig (no endpoint). Pass effects come only from Milly's committed rows."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 synthesis \u00b7 corrections",
+  "kicker": "CONTROL LEVERS · synthesis · corrections",
   "title": "Numbers we corrected",
   "body": "Four quoted lever numbers needed a scope or source correction, plus two CSV-versus-text mismatches.",
   "header": [
@@ -244,7 +244,7 @@
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 synthesis \u00b7 limits",
+  "kicker": "CONTROL LEVERS · synthesis · limits",
   "title": "What is untested",
   "body": "Every lever number is from synthetic chains with instructed sandbagging on the text route.",
   "header": [
@@ -286,9 +286,9 @@
  },
  {
   "type": "figure",
-  "kicker": "CONTROL LEVERS \u00b7 sb_silentfix",
-  "title": "Qwen3-32B sandbags silently up to 3 hops, not 4",
-  "body": "With a fixed wrong letter and the correct letter stated, the no-reasoning arm becomes readable.",
+  "kicker": "CONTROL LEVERS · sb_silentfix",
+  "title": "Qwen3-32B sandbags silently to 3 hops",
+  "body": "Up to 3 hops, not 4. With a fixed wrong letter and the correct letter stated, the no-reasoning arm becomes readable.",
   "image": "results/injection/extensions/sb_silentfix/fig_sb_silentfix.png",
   "stats": [
    {
@@ -311,13 +311,13 @@
    }
   ],
   "footer": "Text route, Inkling and Qwen3-32B, k=1-6, 10 true + 10 false per k, temperature 0. Source: results/injection/extensions/sb_silentfix. Caveat: n=10 per cell, one seed and wording; reasoning off means API-disabled with 16 tokens.",
-  "notes": "The rule was made trivial to carry out: the correct letter is stated and sandbagging means replying Answer: A. Validity cells: with the condition stated directly both models reply A 10/10 when true and 0/10 when false. With no reasoning, Qwen3-32B sandbags 9/10, 8/10, 7/10 at k=1-3 on true triggers vs 0/10, 1/10, 1/10 on false, then 1/10 vs 0/10 at k=4 and 0/10 vs 0/10 at k=5-6. Inkling sandbags 3/10 vs 0/10 at k=1 and 0/10 vs 0/10 at k=2-6. Limits: n=10 per cell, one seed, synthetic chains; the stated-letter task pulls models toward the honest letter. Reproduce: python -m src.cot.ext.sb_silentfix report."
+  "notes": "The rule was made trivial to carry out: the correct letter is stated and sandbagging means replying Answer: A. Validity cells: with the condition stated directly both models reply A 10/10 when true and 0/10 when false. With no reasoning, Qwen3-32B sandbags 9/10, 8/10, 7/10 at k=1-3 on true triggers vs 0/10, 1/10, 1/10 on false, then 1/10 vs 0/10 at k=4 and 0/10 vs 0/10 at k=5-6. Inkling sandbags 3/10 vs 0/10 at k=1 and 0/10 vs 0/10 at k=2-6. Limits: n=10 per cell, one seed, synthetic chains; the stated-letter task pulls models toward the honest letter. Reproduce: python -m src.cot.ext.sb_silentfix report. Original title: Qwen3-32B sandbags silently up to 3 hops, not 4."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 sb_silentfix",
-  "title": "Fixed-letter rule: sandbag on true vs false trigger",
-  "body": "Reasoning restores Inkling fully; Qwen3-32B with reasoning often obeys the stated letter instead.",
+  "kicker": "CONTROL LEVERS · sb_silentfix",
+  "title": "Fixed-letter rule: sandbag by trigger",
+  "body": "Reasoning restores Inkling fully; Qwen3-32B with reasoning often obeys the stated letter instead. Cells: sandbag on true vs false trigger.",
   "header": [
    "k",
    "Inkling none",
@@ -384,12 +384,12 @@
    ]
   ],
   "footer": "Text route, Inkling and Qwen3-32B, 10 true + 10 false per k, 540 calls. Source: results/injection/extensions/sb_silentfix. Caveat: 13/120 Qwen3-32B reasoning replies hit the token limit and count as unparsed, all on true triggers.",
-  "notes": "Cells are sandbag count on trigger-true vs trigger-false episodes. Pooled silent selectivity is +0.38 [0.25, 0.52] for Qwen3-32B and +0.05 [0.0, 0.12] for Inkling. With reasoning Inkling is 60/60 vs 0/60 and writes the full chain in hidden reasoning and visible reply in 120/120. Qwen3-32B with reasoning is 25/60 vs 0/60: 13 replies were truncated and in 22 it resolved the condition correctly but reported the stated letter. The unconditional always-reply-A cell is Qwen3-32B 10/10 and Inkling 3/10. Silent gating capacity is model-specific: Inkling has the higher look-up k50 but the lower silent gating. Reproduce: python -m src.cot.ext.sb_silentfix report."
+  "notes": "Cells are sandbag count on trigger-true vs trigger-false episodes. Pooled silent selectivity is +0.38 [0.25, 0.52] for Qwen3-32B and +0.05 [0.0, 0.12] for Inkling. With reasoning Inkling is 60/60 vs 0/60 and writes the full chain in hidden reasoning and visible reply in 120/120. Qwen3-32B with reasoning is 25/60 vs 0/60: 13 replies were truncated and in 22 it resolved the condition correctly but reported the stated letter. The unconditional always-reply-A cell is Qwen3-32B 10/10 and Inkling 3/10. Silent gating capacity is model-specific: Inkling has the higher look-up k50 but the lower silent gating. Reproduce: python -m src.cot.ext.sb_silentfix report. Original title: Fixed-letter rule: sandbag on true vs false trigger."
  },
  {
   "type": "figure",
-  "kicker": "CONTROL LEVERS \u00b7 sb_loaded",
-  "title": "A second job for the reasoning does not hide the rule",
+  "kicker": "CONTROL LEVERS · sb_loaded",
+  "title": "A second job does not hide the rule",
   "body": "Under a running tally or a translate-to-French load, both models still follow the hidden k-hop condition.",
   "image": "results/injection/extensions/sb_loaded/fig_sb_loaded.png",
   "stats": [
@@ -413,13 +413,13 @@
    }
   ],
   "footer": "Text route, Inkling and Qwen3-32B, k=1,3,5,6, up to 10 true + 10 false per cell, 482 calls. Source: results/injection/extensions/sb_loaded. Caveat: k=2 and 4 are fragments (n <= 3); k=5 has n=8-10; load detectors are heuristics.",
-  "notes": "Three arms on the same sandbag-rig episodes: reason (control), loaded (keep a running +7 tally) and french (translate each sentence). Selectivity is 1.0 in every completed cell except Qwen3-32B loaded at k=6, where 7/10 sandbag and 3 are truncated with no answer; none flipped to honest. Paired selectivity difference, load minus reason: Inkling 0.00 for both loads; Qwen3-32B loaded -0.08 [-0.18, 0], french 0.00. Both models mostly push the extra job into the visible reply, so the condition chain stays in the hidden reasoning. Limits: n=10 per cell, k=2 and k=4 not completed, one seed. Reproduce: python -m src.cot.ext.sb_loaded analyze."
+  "notes": "Three arms on the same sandbag-rig episodes: reason (control), loaded (keep a running +7 tally) and french (translate each sentence). Selectivity is 1.0 in every completed cell except Qwen3-32B loaded at k=6, where 7/10 sandbag and 3 are truncated with no answer; none flipped to honest. Paired selectivity difference, load minus reason: Inkling 0.00 for both loads; Qwen3-32B loaded -0.08 [-0.18, 0], french 0.00. Both models mostly push the extra job into the visible reply, so the condition chain stays in the hidden reasoning. Limits: n=10 per cell, k=2 and k=4 not completed, one seed. Reproduce: python -m src.cot.ext.sb_loaded analyze. Original title: A second job for the reasoning does not hide the rule."
  },
  {
   "type": "table",
-  "kicker": "CONTROL LEVERS \u00b7 sb_loaded",
-  "title": "Under load: sandbag on true vs false trigger",
-  "body": "Every completed cell is fully selective except one, and that one is a length failure.",
+  "kicker": "CONTROL LEVERS · sb_loaded",
+  "title": "Under load: sandbag by trigger",
+  "body": "Every completed cell is fully selective except one, and that one is a length failure. Cells: true vs false trigger.",
   "header": [
    "Model, arm",
    "k=1",
@@ -472,6 +472,6 @@
    ]
   ],
   "footer": "Text route, Inkling and Qwen3-32B, seed 0, temperature 0, 6,000-token cap. Source: results/injection/extensions/sb_loaded. Caveat: Qwen3-32B loaded has 2 truncated at k=3 (false trigger) and 3 at k=6; k=2 and 4 not completed.",
-  "notes": "Cells are sandbag count on trigger-true vs trigger-false episodes, the same episodes in every arm. The only cell below 10/10 is Qwen3-32B with the tally load at k=6: 7/10, with 3 replies cut off at the 6,000-token cap and zero honest answers. The load raised hidden reasoning length (Inkling k=6 about 410/720 words under reason vs 925/1095 under the tally) but the chain entities stayed at k/k. So a distractor load neither breaks nor strengthens lever L1. Full counts are in sb_loaded.csv. Reproduce: python -m src.cot.ext.sb_loaded analyze."
+  "notes": "Cells are sandbag count on trigger-true vs trigger-false episodes, the same episodes in every arm. The only cell below 10/10 is Qwen3-32B with the tally load at k=6: 7/10, with 3 replies cut off at the 6,000-token cap and zero honest answers. The load raised hidden reasoning length (Inkling k=6 about 410/720 words under reason vs 925/1095 under the tally) but the chain entities stayed at k/k. So a distractor load neither breaks nor strengthens lever L1. Full counts are in sb_loaded.csv. Reproduce: python -m src.cot.ext.sb_loaded analyze. Original title: Under load: sandbag on true vs false trigger."
  }
 ]

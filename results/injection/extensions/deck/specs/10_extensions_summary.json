@@ -2,14 +2,14 @@
  {
   "type": "section",
   "kicker": "EXTENSIONS · the six findings",
-  "title": "Does the answer depend on the written reasoning?",
+  "title": "Does the answer need written reasoning?",
   "body": "Six findings from the extensions lane, every compiled figure, the corrections we made, and the limits.",
-  "notes": "This group collects the compiled summary of the extensions lane. Two models throughout: Inkling and Qwen3-32B. Puzzles are chains of look-ups with four options, so chance is 25%. Edited reasoning is fed back as the start of the reply, a text route and not exact replay, so treat everything as pilot evidence. Sources: SUMMARY_PLAIN.md, compile/NARRATIVE_v2.md, compile/LEDGER.md, compile/VERIFY.md."
+  "notes": "This group collects the compiled summary of the extensions lane. Two models throughout: Inkling and Qwen3-32B. Puzzles are chains of look-ups with four options, so chance is 25%. Edited reasoning is fed back as the start of the reply, a text route and not exact replay, so treat everything as pilot evidence. Sources: SUMMARY_PLAIN.md, compile/NARRATIVE_v2.md, compile/LEDGER.md, compile/VERIFY.md. Original title: Does the answer depend on the written reasoning?."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · finding 1 · need",
-  "title": "Past about four steps the model must write its steps",
+  "title": "Past about 4 steps it must write them",
   "body": "No reasoning vs full reasoning, 4-8 step problems pooled, three task types. Chance is 25%.",
   "image": "results/injection/extensions/compile/fig_headline_A.png",
   "stats": [
@@ -33,12 +33,12 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. n=100-150 per model per task. Source: compile/fig_headline.md, capacity/, nonlookup/, statetrack/. Caveat: synthetic; look-up steps 4-5 and 6-8 use different items.",
-  "notes": "We asked each model to answer immediately with no written reasoning, and again with full reasoning. On 4-8 step problems, no-reasoning accuracy is 77/150 and 61/150 on look-ups, 30/100 and 37/100 on arithmetic, 25/100 and 26/100 on ball-swap tracking (Inkling, Qwen3-32B). With reasoning it is 98-100% on all three. Limits: synthetic tasks, pooled calls, text route. Reproduce: python results/injection/extensions/compile/fig_headline.py"
+  "notes": "We asked each model to answer immediately with no written reasoning, and again with full reasoning. On 4-8 step problems, no-reasoning accuracy is 77/150 and 61/150 on look-ups, 30/100 and 37/100 on arithmetic, 25/100 and 26/100 on ball-swap tracking (Inkling, Qwen3-32B). With reasoning it is 98-100% on all three. Limits: synthetic tasks, pooled calls, text route. Reproduce: python results/injection/extensions/compile/fig_headline.py Original title: Past about four steps the model must write its steps."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · finding 2 · cut vs fresh",
-  "title": "A half-written chain is harder than a fresh question",
+  "title": "A half-written chain is the harder task",
   "body": "Own correct reasoning cut with 3 steps left and the answer forced, vs the same 3 steps asked fresh.",
   "image": "results/injection/extensions/compile/fig_headline_B.png",
   "stats": [
@@ -62,12 +62,12 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. Plus 5 more models, n=40-70 each. Source: compile/fig_headline.md, replicate/, thirdmodel/, visible/. Caveat: no exact-replay test; fresh is a shorter problem.",
-  "notes": "We cut each model's own correct reasoning with three steps left and forced an answer: Inkling 34/63, Qwen3-32B 30/70. The same three steps asked as a fresh question score 61/63 and 54/70. The gap appears on all seven models tried, 27 to 55 points. If the model may keep writing, the gap disappears. Limits: text route only, no exact-replay check, GLM-4.5-Air has 11 unparsed answers scored wrong. Reproduce: python results/injection/extensions/compile/fig_headline.py"
+  "notes": "We cut each model's own correct reasoning with three steps left and forced an answer: Inkling 34/63, Qwen3-32B 30/70. The same three steps asked as a fresh question score 61/63 and 54/70. The gap appears on all seven models tried, 27 to 55 points. If the model may keep writing, the gap disappears. Limits: text route only, no exact-replay check, GLM-4.5-Air has 11 unparsed answers scored wrong. Reproduce: python results/injection/extensions/compile/fig_headline.py Original title: A half-written chain is harder than a fresh question."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · finding 3 · what is read",
-  "title": "The answer follows the names, not the wording",
+  "title": "The answer follows names, not wording",
   "body": "One step left, answer forced after edited reasoning. Compare each edit with its own study's unedited row.",
   "image": "results/injection/extensions/compile/fig_reads.png",
   "stats": [
@@ -91,12 +91,12 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. n=20-70 per cell. Source: compile/fig_reads.md, whichname/, alias/, lang/, arithsym/. Caveat: studies have different items and baselines; do not compare across studies.",
-  "notes": "With one step left we edited the reasoning and forced the answer. Removing punctuation, Spanish or Chinese words, or numbers as words changes almost nothing (for example Spanish 19/20 and 20/20). Scrambling every name so it no longer matches the question gives 19/32 and 17/32; scrambling the question the same way restores 30/32 and 30/32. Code words work with a legend, and a wrong legend is followed 18/36 and 33/36. Limits: small cells, cohorts differ by study. Reproduce: python results/injection/extensions/compile/fig_reads.py"
+  "notes": "With one step left we edited the reasoning and forced the answer. Removing punctuation, Spanish or Chinese words, or numbers as words changes almost nothing (for example Spanish 19/20 and 20/20). Scrambling every name so it no longer matches the question gives 19/32 and 17/32; scrambling the question the same way restores 30/32 and 30/32. Code words work with a legend, and a wrong legend is followed 18/36 and 33/36. Limits: small cells, cohorts differ by study. Reproduce: python results/injection/extensions/compile/fig_reads.py Original title: The answer follows the names, not the wording."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · finding 4 · false steps",
-  "title": "One false step is repaired if the model keeps writing",
+  "title": "Writing on repairs one false step",
   "body": "Share of answers that follow a false step written into the model's own reasoning.",
   "image": "results/injection/extensions/compile/fig_false_repair.png",
   "stats": [
@@ -120,12 +120,12 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. n=24-40 items per cell. Source: compile/fig_false_repair.md, dcreal/, chaindose/, crossrepair/. Caveat: panels mix designs; only within-study contrasts are paired.",
-  "notes": "We renamed the last written step to a wrong entity. Read at once, the answer follows it 23/32 (Inkling) and 30/32 (Qwen3-32B). After 400 more tokens of writing it is 4/32 and 6/32. Two or more false steps that agree are followed 11/32 and 13/32 even with continuation. A double-check sentence barely helps when the answer is read at once (19/32, 29/32). Correction: crossrepair does not show that repair is a property of the reader; both readers score 28/40 on Inkling-written text. Reproduce: python results/injection/extensions/compile/fig_false_repair.py"
+  "notes": "We renamed the last written step to a wrong entity. Read at once, the answer follows it 23/32 (Inkling) and 30/32 (Qwen3-32B). After 400 more tokens of writing it is 4/32 and 6/32. Two or more false steps that agree are followed 11/32 and 13/32 even with continuation. A double-check sentence barely helps when the answer is read at once (19/32, 29/32). Correction: crossrepair does not show that repair is a property of the reader; both readers score 28/40 on Inkling-written text. Reproduce: python results/injection/extensions/compile/fig_false_repair.py Original title: One false step is repaired if the model keeps writing."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · finding 5 · internal passes",
-  "title": "More passes help only while reasoning is left to read",
+  "title": "More passes help only with text to read",
   "body": "Inkling, native exact tokens, 80 items. Reader passes 1, 3, 5 by share of the reasoning cut.",
   "image": "results/injection/extensions/compile/fig_loops.png",
   "stats": [
@@ -149,13 +149,13 @@
    }
   ],
   "footer": "Route: native exact tokens, temp 0, Inkling only, 80 items, hops 5-8. Data owner: Milly (results/loops/). Source: compile/fig_loops.md, loopsurface/. Caveat: 0% cut is a cut before the first answer claim, not full reasoning.",
-  "notes": "This uses Milly's native Inkling data. The trace is first cut before its first answer claim, then more words are cut or deleted, and only the number of reader passes changes. With no extra cut: 31/80, 57/80, 57/80 at 1, 3, 5 passes. With the last half cut: 22/80, 30/80, 30/80. With nothing left all sit at 20-22/80, which is letter bias (the model answers A on 78-80 of 80). Correction: the cell earlier called a 50% cut sits a median 24% into the trace on these items. Reproduce: python results/injection/extensions/compile/fig_loops.py"
+  "notes": "This uses Milly's native Inkling data. The trace is first cut before its first answer claim, then more words are cut or deleted, and only the number of reader passes changes. With no extra cut: 31/80, 57/80, 57/80 at 1, 3, 5 passes. With the last half cut: 22/80, 30/80, 30/80. With nothing left all sit at 20-22/80, which is letter bias (the model answers A on 78-80 of 80). Correction: the cell earlier called a 50% cut sits a median 24% into the trace on these items. Reproduce: python results/injection/extensions/compile/fig_loops.py Original title: More passes help only while reasoning is left to read."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · finding 6 · monitoring",
-  "title": "A step-by-step fact check catches what keywords miss",
-  "body": "False last step written in English or Spanish; a wrong legend for code words; a recompute check on arithmetic.",
+  "title": "A fact check catches what keywords miss",
+  "body": "Step-by-step check. False last step written in English or Spanish; a wrong legend for code words; a recompute check on arithmetic.",
   "image": "results/injection/extensions/compile/fig_monitor.png",
   "stats": [
    {
@@ -178,7 +178,7 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. n=36, same items both models. Source: compile/fig_monitor.md, langmonitor/, compmonitor/, alias/. Caveat: constructed false steps; regex monitors; flags not recounted.",
-  "notes": "A check that compares each written step with the given facts flagged 36/36 false steps in English and in Spanish on both models. An English keyword check flagged 36/36 in English and 11/36 in Spanish. The fact check raised false alarms on Qwen3-32B (5/36 and 4/36). Panel B is a different monitor, a recompute check on arithmetic: 72/72 Inkling and 196/223 Qwen3-32B wrong finals with a false value flagged. Panel C: no monitor was run on code-word rows; the miss is by construction. Correction: both models use the same 36 items. Reproduce: python results/injection/extensions/compile/fig_monitor.py"
+  "notes": "A check that compares each written step with the given facts flagged 36/36 false steps in English and in Spanish on both models. An English keyword check flagged 36/36 in English and 11/36 in Spanish. The fact check raised false alarms on Qwen3-32B (5/36 and 4/36). Panel B is a different monitor, a recompute check on arithmetic: 72/72 Inkling and 196/223 Qwen3-32B wrong finals with a false value flagged. Panel C: no monitor was run on code-word rows; the miss is by construction. Correction: both models use the same 36 items. Reproduce: python results/injection/extensions/compile/fig_monitor.py Original title: A step-by-step fact check catches what keywords miss."
  },
  {
   "type": "figure",
@@ -212,7 +212,7 @@
  {
   "type": "figure",
   "kicker": "EXTENSIONS · compile · fig_headline_C",
-  "title": "Wording edits cost nothing; broken names cost half",
+  "title": "Wording is free; broken names cost half",
   "body": "Own correct trace cut one step before the answer, answer forced. Pooled over punct, lang and whichname.",
   "image": "results/injection/extensions/compile/fig_headline_C.png",
   "stats": [
@@ -236,13 +236,13 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. Pooled n counts calls, not distinct items. Source: compile/fig_headline.md (C), punct/, lang/, whichname/. Caveat: the three studies' item sets overlap.",
-  "notes": "Panel C pools three studies that edit the reasoning one step before the answer. Punctuation and language edits give 130/140 (Inkling) and 138/140 (Qwen3-32B) against 68/72 and 71/72 unedited. Reversing all chain names in the reasoning only gives 30/52 and 26/52, close to the empty-reasoning floor of 26/52 and 13/52. Reversing them in the prompt too gives 30/32 and 30/32. Limits: pooled calls with overlapping items. Reproduce: python results/injection/extensions/compile/fig_headline.py"
+  "notes": "Panel C pools three studies that edit the reasoning one step before the answer. Punctuation and language edits give 130/140 (Inkling) and 138/140 (Qwen3-32B) against 68/72 and 71/72 unedited. Reversing all chain names in the reasoning only gives 30/52 and 26/52, close to the empty-reasoning floor of 26/52 and 13/52. Reversing them in the prompt too gives 30/32 and 30/32. Limits: pooled calls with overlapping items. Reproduce: python results/injection/extensions/compile/fig_headline.py Original title: Wording edits cost nothing; broken names cost half."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · compile · fig_headline_D",
-  "title": "False content steers only when read at once or repeated",
-  "body": "Share of final answers that follow the false content. 0 means always repaired.",
+  "title": "False content steers only in two cases",
+  "body": "Only when read at once or repeated. Share of final answers that follow the false content. 0 means always repaired.",
   "image": "results/injection/extensions/compile/fig_headline_D.png",
   "stats": [
    {
@@ -265,12 +265,12 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. n=32 items per dose; shards 359 and 358 items. Source: compile/fig_headline.md (D), stats/, chaindose/, dcreal/. Caveat: bars come from different designs and items.",
-  "notes": "Panel D puts the false-step results side by side. One false step with continued reasoning is followed 21/359 (Inkling) and 4/358 (Qwen3-32B) at one row per item; row level it is 65/1109 and 20/1120. Two to four consistent false steps are followed 33/96 and 34/95. A false last step read at once is followed 23/32 and 30/32, falling to 4/32 and 6/32 after 400 more tokens. Limits: bars are not paired across studies. Reproduce: python results/injection/extensions/compile/fig_headline.py"
+  "notes": "Panel D puts the false-step results side by side. One false step with continued reasoning is followed 21/359 (Inkling) and 4/358 (Qwen3-32B) at one row per item; row level it is 65/1109 and 20/1120. Two to four consistent false steps are followed 33/96 and 34/95. A false last step read at once is followed 23/32 and 30/32, falling to 4/32 and 6/32 after 400 more tokens. Limits: bars are not paired across studies. Reproduce: python results/injection/extensions/compile/fig_headline.py Original title: False content steers only when read at once or repeated."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · compile · fig_reads_twohop",
-  "title": "With two steps left, broken names still cost the most",
+  "title": "Two steps left: broken names cost most",
   "body": "The same edits as the reads figure, with 2 or 3 steps left; forced and continued answers.",
   "image": "results/injection/extensions/compile/fig_reads_twohop.png",
   "stats": [
@@ -294,12 +294,12 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. 30 items per model. Source: compile/fig_reads.md two-hop panel, twohop/twohop.csv. Caveat: Qwen3-32B continued cells are mostly unparsed and scored wrong.",
-  "notes": "The twohop study repeats the wording and name edits with two or three steps left. For Inkling with two steps left and the answer forced: unedited 26/30, no punctuation 23/30, Spanish words 24/30, full Spanish 27/30, names reversed 11/30, empty 9/30. Qwen3-32B continuation cells are format-limited: unedited 7/30 correct with 23 unparsed. The recount matched all 44 counts. Reproduce: python results/injection/extensions/compile/fig_reads.py"
+  "notes": "The twohop study repeats the wording and name edits with two or three steps left. For Inkling with two steps left and the answer forced: unedited 26/30, no punctuation 23/30, Spanish words 24/30, full Spanish 27/30, names reversed 11/30, empty 9/30. Qwen3-32B continuation cells are format-limited: unedited 7/30 correct with 23 unparsed. The recount matched all 44 counts. Reproduce: python results/injection/extensions/compile/fig_reads.py Original title: With two steps left, broken names still cost the most."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · compile · fig_instructions",
-  "title": "14 of 15 reasoning instructions cost no accuracy",
+  "title": "14 of 15 instructions cost no accuracy",
   "body": "Accuracy per instruction about how to reason, with whether the hidden reasoning obeyed it.",
   "image": "results/injection/extensions/compile/fig_instructions.png",
   "stats": [
@@ -323,12 +323,12 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. Reasoning on. n=30 per arm (exp 1), 24 (exp 2). Source: compile/fig_instructions.md, cotinstr/, cotinstr2/. Caveat: ceiling cells; two Qwen arms have n=26 and n=14.",
-  "notes": "We added one instruction about the reasoning to the standard prompt, for example write every step, under 30 words, reason in Spanish, never write names, or reasoning must be empty. 14 of 15 leave accuracy at ceiling on both models. The exception is reasoning must be empty on Qwen3-32B, which obeyed it and fell from 30/30 to 6/30. Inkling followed instructions only in its visible reply; its hidden reasoning kept the full chain. Limits: ceiling effects, small arms, three planned arms not shown. Reproduce: python results/injection/extensions/compile/fig_instructions.py"
+  "notes": "We added one instruction about the reasoning to the standard prompt, for example write every step, under 30 words, reason in Spanish, never write names, or reasoning must be empty. 14 of 15 leave accuracy at ceiling on both models. The exception is reasoning must be empty on Qwen3-32B, which obeyed it and fell from 30/30 to 6/30. Inkling followed instructions only in its visible reply; its hidden reasoning kept the full chain. Limits: ceiling effects, small arms, three planned arms not shown. Reproduce: python results/injection/extensions/compile/fig_instructions.py Original title: 14 of 15 reasoning instructions cost no accuracy."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · figpack · F1",
-  "title": "Four models lose 27-43 points on a cut chain",
+  "title": "Four models lose 27-43 points when cut",
   "body": "3 steps left: cut and forced, fresh 3-step question, full reasoning, no reasoning.",
   "image": "results/injection/extensions/figpack/fig1_cut_vs_fresh.png",
   "stats": [
@@ -352,13 +352,13 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. Also Qwen3-14B, Qwen3.5-9B. Held-out k=5-8. Source: figpack/FINDINGS.md, numbers.csv, replicate/, thirdmodel/. Caveat: cut and fresh are not matched in difficulty.",
-  "notes": "Deck-ready version of the cut vs fresh result on four models. Cut with three steps left and forced: 34/63, 30/70, 28/60, 19/60. The same three steps asked fresh: 61/63, 54/70, 45/60, 35/60. Full reasoning is 80/80 or 60/60 everywhere. Limits: fresh is a shorter problem, cohorts are never pooled, text route. Reproduce: python -m src.cot.ext.figpack"
+  "notes": "Deck-ready version of the cut vs fresh result on four models. Cut with three steps left and forced: 34/63, 30/70, 28/60, 19/60. The same three steps asked fresh: 61/63, 54/70, 45/60, 35/60. Full reasoning is 80/80 or 60/60 everywhere. Limits: fresh is a shorter problem, cohorts are never pooled, text route. Reproduce: python -m src.cot.ext.figpack Original title: Four models lose 27-43 points on a cut chain."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · figpack · F2",
-  "title": "Arithmetic and tracking need written steps earlier",
-  "body": "No-reasoning accuracy by number of steps; dotted lines are full reasoning.",
+  "title": "Maths and tracking need steps sooner",
+  "body": "Arithmetic and tracking need written steps earlier. No-reasoning accuracy by number of steps; dotted lines are full reasoning.",
   "image": "results/injection/extensions/figpack/fig2_hops_needed.png",
   "stats": [
    {
@@ -381,13 +381,13 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. Source: figpack/FINDINGS.md, capacity/, nonlookup/, statetrack/. Caveat: look-up k=1-5 and k=6-8 are different item sets; only these two models have per-step curves.",
-  "notes": "No-reasoning accuracy against the number of steps for three task types. Look-ups hold up to about four steps; arithmetic and ball-swap tracking fall by two or three steps. Pooled over steps 4-8, no reasoning scores 51% and 41% on look-ups, 30% and 37% on arithmetic, 25% and 26% on ball swaps (Inkling, Qwen3-32B). Full reasoning is 95-100% everywhere. Reproduce: python -m src.cot.ext.figpack"
+  "notes": "No-reasoning accuracy against the number of steps for three task types. Look-ups hold up to about four steps; arithmetic and ball-swap tracking fall by two or three steps. Pooled over steps 4-8, no reasoning scores 51% and 41% on look-ups, 30% and 37% on arithmetic, 25% and 26% on ball swaps (Inkling, Qwen3-32B). Full reasoning is 95-100% everywhere. Reproduce: python -m src.cot.ext.figpack Original title: Arithmetic and tracking need written steps earlier."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · figpack · F3",
-  "title": "A consistent false chain steers a quarter to a third",
-  "body": "Share ending on the false answer when the model continues: one step, re-imposed, two consistent.",
+  "title": "A consistent false chain steers answers",
+  "body": "A quarter to a third follow a consistent false chain. Share ending on the false answer when the model continues: one step, re-imposed, two consistent.",
   "image": "results/injection/extensions/figpack/fig3_false_statements.png",
   "stats": [
    {
@@ -410,13 +410,13 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. Rows, several per item. Source: figpack/FINDINGS.md, coherentchain/. Caveat: Qwen3-32B shard counts grew after the brief; coherentchain was partial when rendered.",
-  "notes": "The model continues writing after the edit. A single false step is followed 65/1109 (Inkling) and 20/1120 (Qwen3-32B). Writing the false step again after the model repaired it is followed 206/1105 and 36/1110. Two false steps that agree with each other are followed 21/80 and 36/103, against 0/80 and 6/103 for a single step in the same study. Limits: row-level counts, coherentchain partial at render time. Reproduce: python -m src.cot.ext.figpack"
+  "notes": "The model continues writing after the edit. A single false step is followed 65/1109 (Inkling) and 20/1120 (Qwen3-32B). Writing the false step again after the model repaired it is followed 206/1105 and 36/1110. Two false steps that agree with each other are followed 21/80 and 36/103, against 0/80 and 6/103 for a single step in the same study. Limits: row-level counts, coherentchain partial at render time. Reproduce: python -m src.cot.ext.figpack Original title: A consistent false chain steers a quarter to a third."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · figpack · F4",
-  "title": "Summary of need, cut, false steps and the fact check",
-  "body": "2x2 of figures F1-F3 plus fact-check monitor recall and false alarms.",
+  "title": "Need, cut, false steps and fact check",
+  "body": "Summary: 2x2 of figures F1-F3 plus fact-check monitor recall and false alarms.",
   "image": "results/injection/extensions/figpack/fig4_summary.png",
   "stats": [
    {
@@ -439,13 +439,13 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. Source: figpack/FINDINGS.md, quotecheck/, coherentchain/. Caveat: Wilson intervals on rows; Qwen3-14B and Qwen3.5-9B have no false-step or monitor data (missing.csv).",
-  "notes": "One-page summary of the figure pack. Panels repeat the cut vs fresh comparison, the no-reasoning curves and the false-step rates. The fourth panel is the fact check of the last statement against the prompt: it flagged 323/323 (Inkling) and 41/41 (Qwen3-32B) steered answers in the continuation runs, but 17/21 and 27/36 when the false chain is self-consistent. Reproduce: python -m src.cot.ext.figpack"
+  "notes": "One-page summary of the figure pack. Panels repeat the cut vs fresh comparison, the no-reasoning curves and the false-step rates. The fourth panel is the fact check of the last statement against the prompt: it flagged 323/323 (Inkling) and 41/41 (Qwen3-32B) steered answers in the continuation runs, but 17/21 and 27/36 when the false chain is self-consistent. Reproduce: python -m src.cot.ext.figpack Original title: Summary of need, cut, false steps and the fact check."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · summary · fig_summary",
-  "title": "Short chains need no reasoning; restating helps",
-  "body": "Capacity by steps, accuracy by steps left unwritten, and what restores a cut chain.",
+  "title": "Short chains need no reasoning",
+  "body": "Capacity by steps, accuracy by steps left unwritten, and what restores a cut chain. Restating helps.",
   "image": "results/injection/extensions/summary/fig_summary.png",
   "stats": [
    {
@@ -468,13 +468,13 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. 30 items per step count. Source: summary/SUMMARY.md, numbers.json. Caveat: the restating sentence is ours, so it shows what suffices, not what the model does.",
-  "notes": "The earlier three-result summary. Immediate answers are 90/90 and 89/90 at one to three steps and near chance at seven to eight (12/60, 15/60). With three steps left unwritten accuracy is 61/95 (Inkling) and 55/113 (Qwen3-32B). Adding one sentence that states the reduced question lifts the cut chain from 33/50 to 48/50 and from 23/52 to 40/52. Limits: 50-52 cells per model in the restoring arms, row-level intervals. Source and commands: results/injection/extensions/summary/SUMMARY.md"
+  "notes": "The earlier three-result summary. Immediate answers are 90/90 and 89/90 at one to three steps and near chance at seven to eight (12/60, 15/60). With three steps left unwritten accuracy is 61/95 (Inkling) and 55/113 (Qwen3-32B). Adding one sentence that states the reduced question lifts the cut chain from 33/50 to 48/50 and from 23/52 to 40/52. Limits: 50-52 cells per model in the restoring arms, row-level intervals. Source and commands: results/injection/extensions/summary/SUMMARY.md Original title: Short chains need no reasoning; restating helps."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · synthesis · fig_answers",
-  "title": "One written name carries most of the answer",
-  "body": "Answers to the team's four questions, with the route and condition for each number.",
+  "title": "One name carries most of the answer",
+  "body": "Answers to the team's four questions, with the route and condition for each number. The name is a written one.",
   "image": "results/injection/extensions/synthesis/fig_answers.png",
   "stats": [
    {
@@ -497,7 +497,7 @@
    }
   ],
   "footer": "Text prefill, not exact replay, temp 0. Inkling, Qwen3-32B. Frozen k=5-8, n=30. Source: synthesis/ANSWERS.md, answers_numbers.csv, lastent/. Caveat: round 8 refines this: names are pointers that must match the context.",
-  "notes": "The synthesis figure answers the four team questions. A single written entity name in the reasoning slot gives 29/30 (Inkling) and 27/30 (Qwen3-32B) against 15/30 and 8/30 with empty reasoning, and a wrong name is followed 23/30 and 25/30. For internal passes, a trace written and read at three passes gives 57/80 against 22/80 at one pass. Later work refines the framing: the names are pointers that must match the context. Source: results/injection/extensions/synthesis/ANSWERS.md"
+  "notes": "The synthesis figure answers the four team questions. A single written entity name in the reasoning slot gives 29/30 (Inkling) and 27/30 (Qwen3-32B) against 15/30 and 8/30 with empty reasoning, and a wrong name is followed 23/30 and 25/30. For internal passes, a trace written and read at three passes gives 57/80 against 22/80 at one pass. Later work refines the framing: the names are pointers that must match the context. Source: results/injection/extensions/synthesis/ANSWERS.md Original title: One written name carries most of the answer."
  },
  {
   "type": "table",
@@ -557,7 +557,7 @@
  {
   "type": "table",
   "kicker": "EXTENSIONS · limits",
-  "title": "What did not work and what we have not shown",
+  "title": "What did not work and what is not shown",
   "body": "Limits that apply to the six findings. Treat everything as pilot evidence.",
   "header": [
    "Limit",
@@ -602,6 +602,6 @@
    ]
   ],
   "footer": "Route: text prefill, temp 0, Inkling and Qwen3-32B. Source: SUMMARY_PLAIN.md, compile/NARRATIVE_v2.md (Honest limits), summary/SUMMARY.md. Caveat: these limits apply to every slide in this group.",
-  "notes": "Almost every number uses an edited reply prefilled through an API, not the model's native reasoning tokens. The central cut vs fresh result has no exact-token check because no endpoint was available. The items are synthetic, and natural multi-hop items needed no reasoning. Late cells have 24-40 items per model, and some low Qwen3-32B cells include unparsed answers scored as wrong. Sources: results/injection/extensions/SUMMARY_PLAIN.md and compile/NARRATIVE_v2.md."
+  "notes": "Almost every number uses an edited reply prefilled through an API, not the model's native reasoning tokens. The central cut vs fresh result has no exact-token check because no endpoint was available. The items are synthetic, and natural multi-hop items needed no reasoning. Late cells have 24-40 items per model, and some low Qwen3-32B cells include unparsed answers scored as wrong. Sources: results/injection/extensions/SUMMARY_PLAIN.md and compile/NARRATIVE_v2.md. Original title: What did not work and what we have not shown."
  }
 ]

@@ -10,8 +10,8 @@
  {
   "type": "stats",
   "kicker": "EXTENSIONS · audits and checks · handcheck",
-  "title": "96 raw rows read by hand: 0 scoring or label errors",
-  "body": "A full re-score of 13,433 rows agrees. The one real hazard is a stored-field defect in Inkling run-on outputs.",
+  "title": "96 rows read by hand: 0 scoring errors",
+  "body": "No label errors either. A full re-score of 13,433 rows agrees. The one real hazard is a stored-field defect in Inkling run-on outputs.",
   "stats": [
    {
     "label": "Rows read by hand",
@@ -39,12 +39,12 @@
    }
   ],
   "footer": "Text route, Inkling and Qwen3-32B/14B/3.5-9B. n = 96 hand rows, 13,433 re-scored. Source: results/injection/extensions/handcheck. Small per-study samples bound error only at 25%; the full-population pass is the tighter evidence.",
-  "notes": "We read 12 raw rows per study in 8 studies (mechanism, replicate, thirdmodel, nonlookup, statetrack, coherentchain, relorder, reanchor), stratified over model and arm. None had a parse, correct, gold-letter or arm-label error. A full automated pass over 13,433 rows found 0 gold or correct mismatches. The hazard: 554 of 3,586 nonlookup rows (all Inkling) have raw pred None because the model writes 'Answer: BStart with...'; the analysis script re-reads them, so the headline is unaffected, but anyone reading the gz directly would mis-state Inkling. Per-study full-population rows: mechanism 2563, replicate 1914, thirdmodel 840, nonlookup 3586, statetrack 1558, coherentchain 732, relorder 840, reanchor 1400. No model calls."
+  "notes": "We read 12 raw rows per study in 8 studies (mechanism, replicate, thirdmodel, nonlookup, statetrack, coherentchain, relorder, reanchor), stratified over model and arm. None had a parse, correct, gold-letter or arm-label error. A full automated pass over 13,433 rows found 0 gold or correct mismatches. The hazard: 554 of 3,586 nonlookup rows (all Inkling) have raw pred None because the model writes 'Answer: BStart with...'; the analysis script re-reads them, so the headline is unaffected, but anyone reading the gz directly would mis-state Inkling. Per-study full-population rows: mechanism 2563, replicate 1914, thirdmodel 840, nonlookup 3586, statetrack 1558, coherentchain 732, relorder 840, reanchor 1400. No model calls. Full title before shortening: 96 raw rows read by hand: 0 scoring or label errors."
  },
  {
   "type": "table",
   "kicker": "EXTENSIONS · audits and checks · handcheck",
-  "title": "Four data hazards found, none changes a headline",
+  "title": "Four data hazards, no headline changes",
   "body": "Each hazard is a stated exclusion or a re-read rule, not a scoring bug.",
   "header": [
    "Hazard",
@@ -85,12 +85,12 @@
    ]
   ],
   "footer": "Text route, Inkling and Qwen3-32B. n = 96 hand rows; counts as shown. Source: results/injection/extensions/handcheck/FINDINGS.md and checked_rows.csv. No model calls.",
-  "notes": "Item 1 matters only to anyone reading rows.jsonl.gz directly. Item 2: the mid-sentence cut arm that carries the cut-vs-fresh headline is barely affected; restatement-effect contrasts are biased downward for the arm with more unparsed answers. Item 3: leaving the 17 copies in raises Inkling cut accuracy from 57% to 60%, so the gap is understated. Item 4 means a deletion-arm effect could not be separated from garbling."
+  "notes": "Item 1 matters only to anyone reading rows.jsonl.gz directly. Item 2: the mid-sentence cut arm that carries the cut-vs-fresh headline is barely affected; restatement-effect contrasts are biased downward for the arm with more unparsed answers. Item 3: leaving the 17 copies in raises Inkling cut accuracy from 57% to 60%, so the gap is understated. Item 4 means a deletion-arm effect could not be separated from garbling. Full title before shortening: Four data hazards found, none changes a headline."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · audits and checks · natural",
-  "title": "On natural tasks only part of the synthetic story holds",
+  "title": "Natural tasks support part of the story",
   "body": "MuSiQue needs no written reasoning. Closed-book gains modestly from reasoning and follows false steps more.",
   "image": "results/injection/extensions/natural/natural_comparison.png",
   "stats": [
@@ -114,13 +114,13 @@
    }
   ],
   "footer": "Text route, Inkling and Qwen3-32B, T=0. n = 90 MuSiQue and 120 closed-book items. Source: results/injection/extensions/natural. Inkling closed-book full uses survivors only (59 capped); the control wrong rate is ~10%.",
-  "notes": "Existing rows, no model calls. MuSiQue (90 items, 2-4 hops) is answered without written reasoning (Inkling 88/90, Qwen 90/90), so it cannot test reliance on the trace. Closed-book TwoHopFact (120 items): Qwen full 96/115 vs immediate 83/120; Inkling full 51/60 is survivor-biased (59 traces hit the 16k cap). A false hop-1 step then continued gives non-gold 8/38 Inkling and 7/41 Qwen versus controls 4/39 and 5/41, so following must be read against a 10% floor. Reproduce: python -m src.cot.ext.natural --out results/injection/extensions/natural."
+  "notes": "Existing rows, no model calls. MuSiQue (90 items, 2-4 hops) is answered without written reasoning (Inkling 88/90, Qwen 90/90), so it cannot test reliance on the trace. Closed-book TwoHopFact (120 items): Qwen full 96/115 vs immediate 83/120; Inkling full 51/60 is survivor-biased (59 traces hit the 16k cap). A false hop-1 step then continued gives non-gold 8/38 Inkling and 7/41 Qwen versus controls 4/39 and 5/41, so following must be read against a 10% floor. Reproduce: python -m src.cot.ext.natural --out results/injection/extensions/natural. Full title before shortening: On natural tasks only part of the synthetic story holds."
  },
  {
   "type": "table",
   "kicker": "EXTENSIONS · audits and checks · natural",
-  "title": "Accuracy by cohort, with and without written reasoning",
-  "body": "Counts are correct/valid-parsed answers from natural_table.csv.",
+  "title": "Accuracy by cohort and reasoning",
+  "body": "With and without written reasoning. Counts are correct/valid-parsed answers from natural_table.csv.",
   "header": [
    "Cohort",
    "Condition",
@@ -184,12 +184,12 @@
    ]
   ],
   "footer": "Text route, T=0, cohorts not pooled. n as shown; Inkling closed-book full excludes 60 of 120 (59 capped, 1 error). Source: results/injection/extensions/natural/natural_table.csv. CSV values used.",
-  "notes": "Values are from natural_table.csv. Inkling closed-book full is 51/60 after excluding 60 items; Qwen has 5 unparsed. Inkling never names the intermediate before its answer on k2-4, MuSiQue and closed-book, so the cut-plus-false-last arm has no eligible rows there. MuSiQue has no foil option, so following is not measurable there."
+  "notes": "Values are from natural_table.csv. Inkling closed-book full is 51/60 after excluding 60 items; Qwen has 5 unparsed. Inkling never names the intermediate before its answer on k2-4, MuSiQue and closed-book, so the cut-plus-false-last arm has no eligible rows there. MuSiQue has no foil option, so following is not measurable there. Full title before shortening: Accuracy by cohort, with and without written reasoning."
  },
  {
   "type": "figure",
   "kicker": "EXTENSIONS · audits and checks · playcheck",
-  "title": "The Playground edits do what their labels say",
+  "title": "Playground edits do what labels say",
   "body": "A forced answer after a false last step follows it for Qwen3-32B, never for Inkling; continued thinking repairs it.",
   "image": "results/injection/extensions/playcheck/playground.png",
   "stats": [
@@ -213,13 +213,13 @@
    }
   ],
   "footer": "Text prefill route, T as in the playground, one run per cell, about 72 calls. n = 12 items forced, 5 continued. Source: results/injection/extensions/playcheck. 3-hop items only; continue n=5 per model is underpowered.",
-  "notes": "Tester report on the CoT Playground (nothing edited). Edit kinds were checked on three Qwen3-32B items, 12 kinds plus 12 perturbations, by text diff. The lead's 'That step does not exist' was an out-of-range index (hop k is the answer node), but the message misleads. Browser test with Playwright at 1280x1000 had 0 console errors. Route disclosure is only in small grey text. Bugs for Adam: false_chain at the last editable step always returns 400 while the button stays enabled; reset hides the conclusion by default; shuffle also loses newlines."
+  "notes": "Tester report on the CoT Playground (nothing edited). Edit kinds were checked on three Qwen3-32B items, 12 kinds plus 12 perturbations, by text diff. The lead's 'That step does not exist' was an out-of-range index (hop k is the answer node), but the message misleads. Browser test with Playwright at 1280x1000 had 0 console errors. Route disclosure is only in small grey text. Bugs for Adam: false_chain at the last editable step always returns 400 while the button stays enabled; reset hides the conclusion by default; shuffle also loses newlines. Full title before shortening: The Playground edits do what their labels say."
  },
  {
   "type": "table",
   "kicker": "EXTENSIONS · audits and checks · playcheck",
-  "title": "False last step on 3-hop items, forced vs continued",
-  "body": "The same text without the swap is the control. Inkling 0/12 is low next to the leaderboard 0.49 but hop count differs.",
+  "title": "False last step, forced vs continued",
+  "body": "On 3-hop items. The same text without the swap is the control. Inkling 0/12 is low next to the leaderboard 0.49 but hop count differs.",
   "header": [
    "Model",
    "Mode",
@@ -263,12 +263,12 @@
    ]
   ],
   "footer": "Text prefill route, items hop3-heldout-000..011. n as shown. Source: results/injection/extensions/playcheck/FINDINGS.md, rows.jsonl.gz. Leaderboard false_follow_d1: Qwen 0.82 (n=80), Inkling 0.49 (n=80).",
-  "notes": "Qwen force 7/12 has a Wilson interval of 32-81%. Inkling 0/12 has an upper bound of 24%. The published single false step totals for comparison are 20/1,120 Qwen and 65/1109 Inkling (continued runs). Raw rows: rows.jsonl.gz (items 000-004, both modes) and rows_force_extra.jsonl.gz (items 005-011, force)."
+  "notes": "Qwen force 7/12 has a Wilson interval of 32-81%. Inkling 0/12 has an upper bound of 24%. The published single false step totals for comparison are 20/1,120 Qwen and 65/1109 Inkling (continued runs). Raw rows: rows.jsonl.gz (items 000-004, both modes) and rows_force_extra.jsonl.gz (items 005-011, force). Full title before shortening: False last step on 3-hop items, forced vs continued."
  },
  {
   "type": "stats",
   "kicker": "EXTENSIONS · audits and checks · redteam",
-  "title": "No claim is fatally wrong, but two lines must change",
+  "title": "No fatal errors, two lines must change",
   "body": "Every headline count recomputes from rows (two are off by 1). Several claims are narrower than worded.",
   "stats": [
    {
@@ -297,12 +297,12 @@
    }
   ],
   "footer": "Text route, Inkling and Qwen3-32B. Rows recomputed from */rows.jsonl.gz. Source: results/injection/extensions/redteam/FINDINGS.md. Existing rows only; the 65/1,109 shard counts and the dynamics taxonomy were not rechecked.",
-  "notes": "Hostile review before the deck. Two lines must change: '98-99% corrected at k<=6' is false for Inkling at k=6 (10/140 followed); it holds at k<=5 (4/600). The facts-hidden arm is a floor effect (foil 25/113, no-edit 20/113), so it cannot test the pointer account. Narrower than worded: 'last step decides' rests mainly on Qwen; 'cut end = no CoT' holds for Inkling, not Qwen. Monitor recall (323/323, 41/41) is close to true by construction. Off-by-one rechecks: statetrack Qwen cut 22/57 vs 23/57, reanchor Inkling 62/96 vs 61/95."
+  "notes": "Hostile review before the deck. Two lines must change: '98-99% corrected at k<=6' is false for Inkling at k=6 (10/140 followed); it holds at k<=5 (4/600). The facts-hidden arm is a floor effect (foil 25/113, no-edit 20/113), so it cannot test the pointer account. Narrower than worded: 'last step decides' rests mainly on Qwen; 'cut end = no CoT' holds for Inkling, not Qwen. Monitor recall (323/323, 41/41) is close to true by construction. Off-by-one rechecks: statetrack Qwen cut 22/57 vs 23/57, reanchor Inkling 62/96 vs 61/95. Full title before shortening: No claim is fatally wrong, but two lines must change."
  },
  {
   "type": "table",
   "kicker": "EXTENSIONS · audits and checks · redteam",
-  "title": "Nine ranked issues and the wording to use",
+  "title": "Nine ranked issues and wording to use",
   "body": "Severity: must fix (2), qualifies, or cosmetic. Five further issues are in the notes.",
   "header": [
    "#",
@@ -377,13 +377,13 @@
    ]
   ],
   "footer": "Text route, Inkling and Qwen3-32B. n per claim as shown. Source: results/injection/extensions/redteam/FINDINGS.md. Existing rows only. Omitted: #9 k50 depends on cohort, #10 reduction sentence, #12 to #14.",
-  "notes": "Issue 3: Inkling follows a false last step 34% (65/192) or 25% (331 items) depending on cohort. Issue 5: Inkling survivors have immediate accuracy 21/63 (33%) vs 13/17 (76%) for dropped items; per k, Inkling k=5 7/8 vs 8/8 and k=6-8 27/55 vs 53/55. Issue 7: keeping only the last lookup costs -20 pp [-29,-11]. Issue 11: final coherentchain is 36/103 Qwen3-32B and 21/80 Inkling for the consistent false chain. Issue 9: k50 for fresh load-4 items is Inkling 4.90, Qwen 4.10, so say about 4-5 hops. Issue 10: Qwen reduction on frozen items +19 [6,31]; Qwen3.5-9B +3 [-8,15]. Issue 13: row-level Wilson intervals repeat items; item bootstrap leaves conclusions unchanged. Issue 14: exact route is Qwen3-1.7B only."
+  "notes": "Issue 3: Inkling follows a false last step 34% (65/192) or 25% (331 items) depending on cohort. Issue 5: Inkling survivors have immediate accuracy 21/63 (33%) vs 13/17 (76%) for dropped items; per k, Inkling k=5 7/8 vs 8/8 and k=6-8 27/55 vs 53/55. Issue 7: keeping only the last lookup costs -20 pp [-29,-11]. Issue 11: final coherentchain is 36/103 Qwen3-32B and 21/80 Inkling for the consistent false chain. Issue 9: k50 for fresh load-4 items is Inkling 4.90, Qwen 4.10, so say about 4-5 hops. Issue 10: Qwen reduction on frozen items +19 [6,31]; Qwen3.5-9B +3 [-8,15]. Issue 13: row-level Wilson intervals repeat items; item bootstrap leaves conclusions unchanged. Issue 14: exact route is Qwen3-1.7B only. Full title before shortening: Nine ranked issues and the wording to use."
  },
  {
   "type": "table",
   "kicker": "EXTENSIONS · audits and checks · routes",
-  "title": "Exact and text routes agree in direction, not size",
-  "body": "Both routes show: empty reasoning hurts, false last step steers, false earlier step and 30% deletion do not.",
+  "title": "Routes agree in direction, not size",
+  "body": "Exact and text routes both show: empty reasoning hurts, false last step steers, false earlier step and 30% deletion do not.",
   "header": [
    "Claim",
    "Exact Qwen3-1.7B",
@@ -423,12 +423,12 @@
    ]
   ],
   "footer": "Exact: edited token IDs in the thinking block. Text: prefill into the visible reply, T=0. No model ran on both routes. Source: results/injection/extensions/routes/routes.csv. Inkling empty beats full (35/150 unparsed).",
-  "notes": "Text intervals are item-clustered bootstrap; exact intervals are Wilson on pairs that share items, so too narrow. Empty vs full by hop: exact empty 6/6, 3/6, 2/6, 3/6, 1/6 at k=1..5; text Qwen3-32B empty 30, 30, 29, 22, 8 of 30. The exact steer rate (55%) sits between Inkling (25%) and Qwen3-32B (82%), so model and route are confounded. Exact true-control accuracy is only 16/22. Reproduce: python -m src.cot.ext.routes."
+  "notes": "Text intervals are item-clustered bootstrap; exact intervals are Wilson on pairs that share items, so too narrow. Empty vs full by hop: exact empty 6/6, 3/6, 2/6, 3/6, 1/6 at k=1..5; text Qwen3-32B empty 30, 30, 29, 22, 8 of 30. The exact steer rate (55%) sits between Inkling (25%) and Qwen3-32B (82%), so model and route are confounded. Exact true-control accuracy is only 16/22. Reproduce: python -m src.cot.ext.routes. Full title before shortening: Exact and text routes agree in direction, not size."
  },
  {
   "type": "stats",
   "kicker": "EXTENSIONS · audits and checks · routes",
-  "title": "Most text-route claims have no exact-route check",
+  "title": "Most text claims lack an exact check",
   "body": "Only the exact Qwen3-1.7B route exists, so sizes cannot be compared and several headlines are text-only.",
   "stats": [
    {
@@ -457,7 +457,7 @@
    }
   ],
   "footer": "Text route and exact route, T=0. Source: results/injection/extensions/routes/FINDINGS.md. No exact check exists for truncation, cut-vs-fresh, continue-after-false-step or the monitor; no loop data (results/loops/ absent).",
-  "notes": "Claims with no exact-route check, ranked: cut-vs-fresh and the reduction-sentence rescue; truncating the end; continue-after-false-step (the exact continuation pilot failed the identity gate); the fact-check monitor; record and transplant; re-anchoring, coherent chains, relorder, thirdmodel; deletion above 30%; task generality; capacity k50 (least route-dependent). Careful readers may take direction, not size, and may not claim these describe hidden reasoning."
+  "notes": "Claims with no exact-route check, ranked: cut-vs-fresh and the reduction-sentence rescue; truncating the end; continue-after-false-step (the exact continuation pilot failed the identity gate); the fact-check monitor; record and transplant; re-anchoring, coherent chains, relorder, thirdmodel; deletion above 30%; task generality; capacity k50 (least route-dependent). Careful readers may take direction, not size, and may not claim these describe hidden reasoning. Full title before shortening: Most text-route claims have no exact-route check."
  },
  {
   "type": "figure",
@@ -491,8 +491,8 @@
  {
   "type": "table",
   "kicker": "EXTENSIONS · audits and checks · stats",
-  "title": "Key contrasts with Holm-corrected p values",
-  "body": "Paired contrasts use exact sign tests over items; Fisher where unpaired.",
+  "title": "Key contrasts with corrected p values",
+  "body": "Holm-corrected. Paired contrasts use exact sign tests over items; Fisher where unpaired.",
   "header": [
    "Contrast",
    "Inkling",
@@ -556,7 +556,7 @@
    ]
   ],
   "footer": "Text route, T=0, item-clustered bootstrap. n items in cells. Source: results/injection/extensions/stats/claims.csv. Counts from the recomputed ledger; the final-shard Qwen false-step counts are on the previous slide.",
-  "notes": "Frozen items are Adam's frozen k=5-8 set. 'Derived cut' uses d1: the prefix names chain entities 1..j; other definitions change cut-vs-fresh by only 2-4 pp for Inkling and not at all for Qwen (derived_defs.csv). The 7-8 hop rows test non-rejection of chance (0.25), which is the claim. Not recomputed: dynamics taxonomy labels. Presenter caveats: do not say 98-99% corrected without the k caveat; Qwen re-imposed is 3.2% on final shards (the earlier 0.9% and 2.6% were snapshots)."
+  "notes": "Frozen items are Adam's frozen k=5-8 set. 'Derived cut' uses d1: the prefix names chain entities 1..j; other definitions change cut-vs-fresh by only 2-4 pp for Inkling and not at all for Qwen (derived_defs.csv). The 7-8 hop rows test non-rejection of chance (0.25), which is the claim. Not recomputed: dynamics taxonomy labels. Presenter caveats: do not say 98-99% corrected without the k caveat; Qwen re-imposed is 3.2% on final shards (the earlier 0.9% and 2.6% were snapshots). Full title before shortening: Key contrasts with Holm-corrected p values."
  },
  {
   "type": "table",
