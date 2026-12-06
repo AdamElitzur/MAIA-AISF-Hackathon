@@ -285,12 +285,12 @@ def sec_cut_vs_delete():
         ylabel="Accuracy", refs=[(floor["Qwen3-32B"], "", C["qwen32"]), (floor["Inkling 2 Mini"], "", C["inkling"])])
     return f"""
 <section id="r2"><div class="kicker">4 · Result · where the answer lives</div>
-<h2>Cutting the end of the reasoning destroys it fast. Deleting random words barely matters.</h2>
+<h2>Cutting the end of the reasoning destroys it fast. Deleting random words hurts far less.</h2>
 {legend([("Qwen3-32B", C['qwen32'], False), ("Inkling 2 Mini", C['inkling'], False), ("solid = cut from end", "#888", False), ("dashed = random delete", "#888", True), ("thin lines = no-reasoning floor", "#bbb", False)])}
 <div class="fig">{chart}</div>
 <p class="note">Traces are cut before the model's first answer claim, then edited, and the answer is forced. At 50% removed, Qwen3-32B scores
 0.28 when cut from the end vs 0.94 with random deletion. Inkling 2 Mini scores 0.51 vs 0.95. No-reasoning floors: {floor['Qwen3-32B']:.2f} and {floor['Inkling 2 Mini']:.2f}
-(80 items each). The useful content sits in the <b>latest written steps</b>, and the text is highly redundant word-by-word.
+(80 items each). On exact Inkling tokens (3 passes) random deletion is not free: 25% removed gives 52/80 vs 57/80 intact (−6 pp, paired CI excludes 0), vs −23 pp for cutting 25% from the end. The useful content sits in the <b>latest written steps</b>, and the text is largely redundant word-by-word.
 Route: OpenRouter text prefill, not exact token replay. Hover a point for n and its 95% item-bootstrap interval.</p>
 {source('results/injection/headline/headline.csv', 'python -m src.eval.headline')}
 </section>"""
@@ -482,7 +482,7 @@ def sec_takeaways():
 <div class="two">
 <div class="card yes"><h3>Supported</h3><ul>
 <li><b>Necessity.</b> On these puzzles, models need some written reasoning: removing it costs Qwen3-1.7B 47 points.</li>
-<li><b>Locality.</b> What carries the answer is the <b>last written step</b>. Cutting the end hurts, and a false last step flips 82% of Qwen3-32B answers. Random word loss and earlier false steps barely register.</li>
+<li><b>Locality.</b> What carries the answer is the <b>last written step</b>. Cutting the end hurts, and a false last step flips 82% of Qwen3-32B answers. Random word loss and earlier false steps cost far less.</li>
 <li><b>Repair.</b> Allowed to continue, models usually re-derive from the facts (Qwen3-32B ends on the lie 1.7% of the time, Inkling 5.9%).</li>
 <li><b>The text can be all true and the answer still wrong.</b> Swapping one prompt fact flips 323/324 continuations while every written step stays correct.</li>
 <li><b>Content over form.</b> Entity names and step order carry the signal. Punctuation, case and stopwords don't.</li>
@@ -581,7 +581,7 @@ def build():
 <h1>How much of its reasoning does a model actually need to write down?</h1>
 <p class="answer">We gave models multi-hop puzzles, edited their written reasoning, and forced an answer.
 <b>They need the reasoning, but mainly its last step</b>: cut the end or plant a false last step and the answer follows.
-Delete random words or falsify an earlier step and it barely moves. Let the model keep reasoning and it usually repairs the lie.
+Delete random words or falsify an earlier step and it moves far less. Let the model keep reasoning and it usually repairs the lie.
 And a looped model with more internal passes can finish reasoning it never wrote.</p>
 <div class="heads">{heads}</div></header>
 {''.join(parts)}
