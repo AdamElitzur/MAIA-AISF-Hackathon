@@ -197,6 +197,11 @@ def boot_diff(a, b, n=4000, seed=0):
 
 
 def analyze(args):
+    import gzip as _gz  # clean clone: rebuild .runs from the committed gzipped rows
+    if not RUN.exists():
+        RUN.mkdir(parents=True)
+        for p in OUT.glob("*.jsonl.gz"):
+            (RUN / p.name[:-3]).write_bytes(_gz.open(p).read())
     rows = [json.loads(l) for l in open(RUN / "rows.jsonl")]
     paras = [json.loads(l) for l in open(RUN / "paraphrases.jsonl")]
     OUT.mkdir(parents=True, exist_ok=True)

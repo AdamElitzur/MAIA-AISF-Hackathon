@@ -45,7 +45,7 @@ Every full CoT names every gold intermediate at every k (fraction verbalised = 1
 | dataset | model | k | immediate | full CoT | excluded (imm/full) |
 |---|---|---|---|---|---|
 | closedbook | inkling | 2 | 77/120 (0.553-0.722) | 52/59 (0.775-0.941) | 0/61 |
-| closedbook | qwen | 2 | 16/25 (0.445-0.798) | 8/10 (0.49-0.943) | 0/0 |
+| closedbook | qwen | 2 | 87/120 (0.639-0.797) | 88/111 (0.708-0.858) | 0/9 |
 | musique | inkling | 2 | 30/30 (0.886-1.0) | 30/30 (0.886-1.0) | 0/0 |
 | musique | inkling | 3 | 30/30 (0.886-1.0) | 27/27 (0.875-1.0) | 0/3 |
 | musique | inkling | 4 | 28/30 (0.787-0.982) | 19/19 (0.832-1.0) | 0/11 |
