@@ -74,7 +74,7 @@ def analyse(rows):
     strip = df.raw.str.replace(r"^\s*(Answer:)?\s*\**\(?[ABCD]\)?\**[.\s]*$", "", regex=True)
     df["extra"] = (strip.str.strip() != "") & (df.raw != "")
     df["reasoning_returned"] = df.reasoning.fillna("").str.len() > 0
-    df["empty"] = df.raw.str.strip() == ""
+    df["blank"] = df.raw.str.strip() == ""
     th, f, _ = grids()["M2 probit capacity (c,s)"]
     ks = np.arange(3, 8, dtype=float)
     rng = np.random.default_rng(0)
@@ -90,7 +90,7 @@ def analyse(rows):
             k50 = k50_of("M2", th[i[0]])
             lo, hi = wilson(d.ok.sum(), len(d))
             summ.append(dict(model=mn, variant=v, n=len(d), correct=int(d.ok.sum()), acc=d.ok.mean(), wl=lo, wh=hi,
-                             unparsed=int(d.pred.isna().sum()), errors=int(d.has_err.sum()), empty=int(d.empty.sum()),
+                             unparsed=int(d.pred.isna().sum()), errors=int(d.has_err.sum()), empty=int(d.blank.sum()),
                              extra_text=int(d.extra.sum()), reasoning_returned=int(d.reasoning_returned.sum()),
                              k50=k50, **{f"acc_k{int(k)}": float(g.x[k] / g.n[k]) for k in g.index}))
     # paired item-clustered bootstrap of k50 (resample items within k, same draw across variants)

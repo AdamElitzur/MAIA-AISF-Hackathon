@@ -8,6 +8,8 @@ from src.cot.ext import thirdmodel as T
 from src.cot.ext.remaining_hops import ROOT
 T.RUN = ROOT / ".runs" / "otherfam"
 T.OUT = ROOT / "results" / "injection" / "extensions" / "otherfam"
+_orig = T.R.load_items
+T.R.load_items = lambda per_k=10: _orig(10)   # n=40 per model
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
