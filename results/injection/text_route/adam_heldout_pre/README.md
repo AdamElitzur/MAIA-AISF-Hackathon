@@ -1,6 +1,6 @@
 # adam_heldout_pre - text route (`or_text_prefill`)
 
-Status: PARTIAL snapshot (current stage: incorrect)  (2026-12-06 20:01 UTC)
+Status: PARTIAL snapshot (current stage: incorrect)  (2026-12-06 20:48 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
 Items: team frozen held-out k=1..4, fixed pre-answer cut (traces symlinked); v3 export has 200 items, 800 traces, 1800 interventions.

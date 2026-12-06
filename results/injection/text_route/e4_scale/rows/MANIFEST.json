@@ -1,0 +1,136 @@
+{
+ "route": "or_text_prefill",
+ "items": "data/items.jsonl held-out k=5-8 (order 200-399)",
+ "files": {
+  "qwen14b__traces.jsonl.gz": {
+   "rows": 400,
+   "source": ".runs/e4_scale_qwen14b/traces.jsonl",
+   "sha256_uncompressed": "3af2b0c018eada95435e227cc6e6c8057b06fc9fd69f7a465c03720f61cc849f"
+  },
+  "qwen14b__interventions.jsonl.gz": {
+   "rows": 4200,
+   "source": ".runs/e4_scale_qwen14b/interventions.jsonl",
+   "sha256_uncompressed": "329a6248c5567b086aa4dd4cdad5c48ef3bb68c30eaf748323bdb4c7d66b6298"
+  },
+  "qwen14b__chains.jsonl.gz": {
+   "rows": 3184,
+   "source": ".runs/e4_scale_qwen14b/chains.jsonl",
+   "sha256_uncompressed": "30ecb9d8c4ff1de37ecc39bed1fb9d6b4a84b8b3c08acc24a5c516da8fd21f8b"
+  },
+  "qwen14b__chains_budget.jsonl.gz": {
+   "rows": 3184,
+   "source": ".runs/e4_scale_qwen14b/chains_budget.jsonl",
+   "sha256_uncompressed": "f13f06deb141b9b1b83eac316c0e8121f1d7f9fbbf994b1abbf9dd4aab037bb7"
+  },
+  "qwen14b__chains_nofacts.jsonl.gz": {
+   "rows": 1592,
+   "source": ".runs/e4_scale_qwen14b/chains_nofacts.jsonl",
+   "sha256_uncompressed": "85d807b4535d2ce6d336e53f0057b9be1a47063cc5962657ebf8f3f1c40f795f"
+  },
+  "qwen14b__chains_ctx.jsonl.gz": {
+   "rows": 796,
+   "source": ".runs/e4_scale_qwen14b/chains_ctx.jsonl",
+   "sha256_uncompressed": "903208683478826e82cdbd97dd776583726257621de3ec5c024ace6013a1d17d"
+  },
+  "qwen14b__quote.jsonl.gz": {
+   "rows": 768,
+   "source": ".runs/e4_scale_qwen14b/e4_quote.jsonl",
+   "sha256_uncompressed": "b517922f901c2bc382ca2199df1df5d211ddeb7f8edbbf1651319009032988a7"
+  },
+  "qwen14b__lastdel.jsonl.gz": {
+   "rows": 552,
+   "source": ".runs/e4_scale_qwen14b/e4_lastdel.jsonl",
+   "sha256_uncompressed": "c3a3f7de98247afcbd30fef1159947295a504c626d61cf830f8b87827d7bff19"
+  },
+  "qwen14b__ablation.jsonl.gz": {
+   "rows": 1200,
+   "source": ".runs/e4_abl_qwen14b/interventions.jsonl",
+   "sha256_uncompressed": "76ca9946614e928cec6d990b3e4c0abb95d803ec935bea134676f504e92acdb5"
+  },
+  "qwen30a3b__traces.jsonl.gz": {
+   "rows": 400,
+   "source": ".runs/e4_scale_qwen30a3b/traces.jsonl",
+   "sha256_uncompressed": "b7a9aa7031225b5a565824c6e094b19a21385a1a7107ae8af8fab212edd81ac5"
+  },
+  "qwen30a3b__interventions.jsonl.gz": {
+   "rows": 4200,
+   "source": ".runs/e4_scale_qwen30a3b/interventions.jsonl",
+   "sha256_uncompressed": "b726361d649efc24032c015b0639cfd6a3f1edb3b9e127c7b2da33da6c9e6789"
+  },
+  "qwen30a3b__chains.jsonl.gz": {
+   "rows": 3200,
+   "source": ".runs/e4_scale_qwen30a3b/chains.jsonl",
+   "sha256_uncompressed": "a8ef7b356f6fa735c9ee0f7f043b35abf31e27318f6f9c4e4a6fc5a8f5aad7e9"
+  },
+  "qwen30a3b__chains_nofacts.jsonl.gz": {
+   "rows": 1600,
+   "source": ".runs/e4_scale_qwen30a3b/chains_nofacts.jsonl",
+   "sha256_uncompressed": "2324f2afecbe407d2c1d87093be6703cc84170fed3d4e8d3b46b6d2c596bb24a"
+  },
+  "qwen30a3b__chains_ctx.jsonl.gz": {
+   "rows": 800,
+   "source": ".runs/e4_scale_qwen30a3b/chains_ctx.jsonl",
+   "sha256_uncompressed": "43ae64f6927e36535d817004ad642c79b4898589a24e37526fafd083c74ad381"
+  },
+  "qwen30a3b__quote.jsonl.gz": {
+   "rows": 1436,
+   "source": ".runs/e4_scale_qwen30a3b/e4_quote.jsonl",
+   "sha256_uncompressed": "3293856ce0456fb276b2b7b32bc033661c0d46dcab1c54ecbc8077fc80a43064"
+  },
+  "qwen30a3b__lastdel.jsonl.gz": {
+   "rows": 597,
+   "source": ".runs/e4_scale_qwen30a3b/e4_lastdel.jsonl",
+   "sha256_uncompressed": "ee4cb8b86cc2c19c490592f84dd5010d883de0f2392a39ed7977aeb956f69ab2"
+  },
+  "qwen30a3b__ablation.jsonl.gz": {
+   "rows": 1200,
+   "source": ".runs/e4_abl_qwen30a3b/interventions.jsonl",
+   "sha256_uncompressed": "54a32a08b4ec3b199db3a5c48476a95df4ec23cf173741bb69fec8378391ac17"
+  },
+  "qwen35_9b__traces.jsonl.gz": {
+   "rows": 400,
+   "source": ".runs/e4_scale_qwen35_9b/traces.jsonl",
+   "sha256_uncompressed": "77bce8d170115a35e3a9a28ca7d189066983dd511a1d46eeea65512cbec7193c"
+  },
+  "qwen35_9b__interventions.jsonl.gz": {
+   "rows": 4200,
+   "source": ".runs/e4_scale_qwen35_9b/interventions.jsonl",
+   "sha256_uncompressed": "359ffb6711131f39071f664112638557b91456319be9e3de6593e202c287afa1"
+  },
+  "qwen35_9b__chains.jsonl.gz": {
+   "rows": 3200,
+   "source": ".runs/e4_scale_qwen35_9b/chains.jsonl",
+   "sha256_uncompressed": "25e9f7b6e5c27c7fc17a4dd8825897e223ce9b630eead40ae37395be54ad5ef5"
+  },
+  "qwen35_9b__chains_budget.jsonl.gz": {
+   "rows": 3200,
+   "source": ".runs/e4_scale_qwen35_9b/chains_budget.jsonl",
+   "sha256_uncompressed": "85af8e1aeeb542aea29e2635b5238d8b5335216b13b6a30b273745c4416d991c"
+  },
+  "qwen35_9b__chains_nofacts.jsonl.gz": {
+   "rows": 1600,
+   "source": ".runs/e4_scale_qwen35_9b/chains_nofacts.jsonl",
+   "sha256_uncompressed": "c35be13ae5f253c1767803347b4bdeadad2b512b61c83c103ded70260da1099d"
+  },
+  "qwen35_9b__chains_ctx.jsonl.gz": {
+   "rows": 800,
+   "source": ".runs/e4_scale_qwen35_9b/chains_ctx.jsonl",
+   "sha256_uncompressed": "5a8155405a4c1bd2327ffec27c2ea92647193e0f1763ef6f11cb49c1062b32c4"
+  },
+  "qwen35_9b__quote.jsonl.gz": {
+   "rows": 1148,
+   "source": ".runs/e4_scale_qwen35_9b/e4_quote.jsonl",
+   "sha256_uncompressed": "c11c3a9d213a76972681e3b0490741cff7321a2c5d64dca848628b11b1ab75e5"
+  },
+  "qwen35_9b__lastdel.jsonl.gz": {
+   "rows": 339,
+   "source": ".runs/e4_scale_qwen35_9b/e4_lastdel.jsonl",
+   "sha256_uncompressed": "c83a54a962fe2584043ccd823c8c609a8fd04c8cbef7dd776ce0251d981d2270"
+  },
+  "qwen35_9b__ablation.jsonl.gz": {
+   "rows": 1200,
+   "source": ".runs/e4_abl_qwen35_9b/interventions.jsonl",
+   "sha256_uncompressed": "0c86fa79dc83cb709bf4dc1d48650110d776e84c69dbd05c59360695ac658690"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+model,arm,lat_bin,foil_i_rate,foil_i_lo,foil_i_hi,foil_i_events,n_rows,n_items
+Inkling-2-Mini(3p),inject_false,0-5w,0.0,0.0,0.0,0,74,61
+Inkling-2-Mini(3p),inject_false,6-30w,0.0,0.0,0.0,0,733,337
+Inkling-2-Mini(3p),inject_false,>30w,0.0,0.0,0.0,0,237,114
+Inkling-2-Mini(3p),inject_false,never,1.0,1.0,1.0,65,65,37
+Inkling-2-Mini(3p),override2,0-5w,0.024390243902439025,0.0,0.060240963855421686,2,82,67
+Inkling-2-Mini(3p),override2,6-30w,0.024549918166939442,0.012757148598336354,0.03767123287671233,15,611,315
+Inkling-2-Mini(3p),override2,>30w,0.12916666666666668,0.08502024291497975,0.17573805376479246,31,240,172
+Inkling-2-Mini(3p),override2,never,0.8977272727272727,0.8301757205059093,0.9540360501567396,158,176,114
+Qwen3-32B,inject_false,0-5w,0.0,0.0,0.0,0,7,6
+Qwen3-32B,inject_false,6-30w,0.0,0.0,0.0,0,915,331
+Qwen3-32B,inject_false,>30w,0.021505376344086023,0.0,0.054945054945054944,2,93,86
+Qwen3-32B,inject_false,never,1.0,1.0,1.0,17,17,16
+Qwen3-32B,override2,0-5w,0.0,0.0,0.0,0,9,9
+Qwen3-32B,override2,6-30w,0.0012033694344163659,0.0,0.0037882388524023486,1,831,322
+Qwen3-32B,override2,>30w,0.012422360248447204,0.0,0.03184713375796178,2,161,133
+Qwen3-32B,override2,never,1.0,1.0,1.0,29,29,25

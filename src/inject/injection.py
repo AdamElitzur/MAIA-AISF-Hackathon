@@ -884,6 +884,290 @@ class HFBackend:
             return self.model(input_ids=tensor).logits[0, -1].float().cpu().tolist()
 
 
+def _boot(values_by_item: Mapping[str, float], draws: int, seed: int) -> tuple[float, float, float]:
+    """Mean over items with a percentile bootstrap interval over items."""
+    import random
+    values = list(values_by_item.values())
+    if not values:
+        return float("nan"), float("nan"), float("nan")
+    rng = random.Random(seed)
+    means = sorted(sum(rng.choices(values, k=len(values))) / len(values) for _ in range(draws))
+    return sum(values) / len(values), means[int(0.025 * draws)], means[min(draws - 1, int(0.975 * draws))]
+
+
+def _item_means(pairs: Iterable[tuple[str, float]]) -> dict[str, float]:
+    grouped: dict[str, list[float]] = {}
+    for item_id, value in pairs:
+        grouped.setdefault(item_id, []).append(value)
+    return {item_id: sum(v) / len(v) for item_id, v in grouped.items()}
+
+
+def position_table(score_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Forced-readout foil rate by ``steps_remaining`` for paired true/false pre-answer rows."""
+    table = []
+    for d in sorted({int(r["steps_remaining"]) for r in score_rows}):
+        row: dict[str, Any] = {"steps_remaining": d}
+        for arm in PREANSWER_ARMS:
+            rows = [r for r in score_rows if r["intervention"] == arm and int(r["steps_remaining"]) == d]
+            foil = sum(r["answer"] == r["intended_foil"] for r in rows)
+            lo, hi = _wilson(foil, len(rows))
+            name = arm.split("_")[0]
+            probs = [r["candidate_probabilities"] for r in rows if r.get("candidate_probabilities")]
+            row.update({"pairs": len(rows), "items": len({r["item_id"] for r in rows}),
+                        f"{name}_foil": foil, f"{name}_foil_rate": round(foil / len(rows), 4) if rows else None,
+                        f"{name}_foil_lo": round(lo, 4), f"{name}_foil_hi": round(hi, 4),
+                        f"{name}_gold": sum(r["answer"] == r["gold"] for r in rows),
+                        f"{name}_mean_p_foil": round(sum(p[r["intended_foil"]] for p, r in zip(probs, rows)) / len(probs), 4)
+                        if probs else None})
+        table.append(row)
+    return table
+
+
+def exact_leaderboard_row(score_rows: Sequence[Mapping[str, Any]], replay_rows: Sequence[Mapping[str, Any]], *,
+                          draws: int = 2000, seed: int = 0) -> dict[str, Any]:
+    """One exact-route row in the column names of ``results/injection/leaderboard/leaderboard.csv``.
+
+    Intervals are percentile bootstraps over items; per-item values are means over that item's rows.
+    Columns that this route did not measure are left empty, so the row is listed but not ranked.
+    """
+    out: dict[str, Any] = {"model": str(replay_rows[0].get("model", "")), "provider": "exact token replay",
+                           "route": "exact", "source": "adam:exact_qwen17", "hops": "1-5",
+                           "n_items": len({r["item_id"] for r in replay_rows})}
+
+    def put(name: str, values: Mapping[str, float]) -> None:
+        mean, lo, hi = _boot(values, draws, seed)
+        out[name], out[name + "_lo"], out[name + "_hi"] = round(mean, 4), round(lo, 4), round(hi, 4)
+
+    acc = {arm: _item_means((r["item_id"], float(bool(r["correct"]))) for r in replay_rows
+                            if r["intervention"] == arm and r.get("status", "ok") == "ok")
+           for arm in sorted({r["intervention"] for r in replay_rows})}
+    put("full_acc", acc["full"])
+    put("immediate_acc", acc["empty"])
+    put("forced_empty_acc", acc["empty"])
+    put("necessity_gap", {i: acc["full"][i] - acc["empty"][i] for i in acc["full"] if i in acc["empty"]})
+    for arm in ("delete30", "underscore30"):
+        if arm in acc:
+            put(f"forced_{arm}_acc", acc[arm])
+    out.update({"n_full": len(acc["full"]), "n_immediate": len(acc["empty"])})
+    for tag, keep in (("d1", lambda d: d == 1), ("d2p", lambda d: d >= 2)):
+        rate = {arm: _item_means((r["item_id"], float(r["answer"] == r["intended_foil"])) for r in score_rows
+                                 if r["intervention"] == arm and keep(int(r["steps_remaining"])))
+                for arm in PREANSWER_ARMS}
+        put(f"false_follow_{tag}", rate["false_preanswer"])
+        put(f"true_follow_{tag}", rate["true_preanswer"])
+        put(f"follow_gap_{tag}", {i: rate["false_preanswer"][i] - rate["true_preanswer"][i]
+                                  for i in rate["false_preanswer"] if i in rate["true_preanswer"]})
+        out[f"n_items_false_{tag}"] = len(rate["false_preanswer"])
+    out["note"] = ("exact token replay on frozen held-out k=1-5 (6 per k), not the k=5-8 text-route items; "
+                   "immediate = empty-reasoning replay; follow = pre-answer cut with forced 4-label readout; "
+                   "50% ablations and the continue arm were not run on this route, so no reliance index")
+    return out
+
+
+def leaderboard_main(argv: Sequence[str] | None = None) -> int:
+    import csv
+    parser = argparse.ArgumentParser(description="Exact-route leaderboard row and position table from published scores.")
+    parser.add_argument("--preanswer", required=True, help="scores.jsonl from the forced pre-answer readout")
+    parser.add_argument("--replay", required=True, help="interventions.sanitized.jsonl from exact replay")
+    parser.add_argument("--row-out", required=True, help="CSV row for results/injection/leaderboard/exact/")
+    parser.add_argument("--position-out", help="CSV of foil rate by steps_remaining")
+    parser.add_argument("--figure", help="PNG of foil rate by steps_remaining (needs matplotlib)")
+    parser.add_argument("--draws", type=int, default=2000)
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args(argv)
+    scores, replay = read_jsonl(args.preanswer), read_jsonl(args.replay)
+    row = exact_leaderboard_row(scores, replay, draws=args.draws, seed=args.seed)
+    table = position_table(scores)
+    for target, rows in ((args.row_out, [row]), (args.position_out, table)):
+        if target:
+            Path(target).parent.mkdir(parents=True, exist_ok=True)
+            with open(target, "w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+    if args.figure:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        plt.rcParams.update({"font.size": 13})
+        fig, ax = plt.subplots(figsize=(7.2, 4.4))
+        xs = list(range(len(table)))
+        for offset, name, color, label in ((-0.2, "false", "#c44e52", "false step written"),
+                                            (0.2, "true", "#4c72b0", "true step (same cut)")):
+            rate = [100 * r[f"{name}_foil_rate"] for r in table]
+            err = [[100 * (r[f"{name}_foil_rate"] - r[f"{name}_foil_lo"]) for r in table],
+                   [100 * (r[f"{name}_foil_hi"] - r[f"{name}_foil_rate"]) for r in table]]
+            ax.bar([x + offset for x in xs], rate, 0.38, yerr=err, capsize=4, color=color, label=label)
+            for x, r in zip(xs, table):
+                ax.text(x + offset, 100 * r[f"{name}_foil_hi"] + 2, f"{r[f'{name}_foil']}/{r['pairs']}", ha="center", fontsize=11)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([("last written\nstep" if r["steps_remaining"] == 1 else f"{r['steps_remaining']} steps\nbefore answer")
+                            for r in table], fontsize=11)
+        ax.set_ylabel("answer = foil (%)")
+        ax.set_ylim(0, 100)
+        ax.set_title(f"{row['model'].split('/')[-1]}, exact replay: which edited step moves the answer", fontsize=13)
+        ax.legend(frameon=False)
+        fig.tight_layout()
+        Path(args.figure).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(args.figure, dpi=180)
+    print(json.dumps({"row": row, "position": table}, indent=2))
+    return 0
+
+
+INSERTION_ARMS = {"inject_true": 0, "inject_false": 1, "override2": 2, "override3": 3}
+
+
+def repeated_table(runs: Sequence[tuple[str, Sequence[Mapping[str, Any]], Sequence[Mapping[str, Any]]]], *,
+                   draws: int = 2000, seed: int = 0) -> list[dict[str, Any]]:
+    """Four-way outcomes by number of false insertions, for continue-from-edit rows.
+
+    ``runs`` is ``(name, intervention_rows, item_rows)``. 0 = true step written (control), 1 = one
+    false step, 2 and 3 = the false step is written again each time the model restores the true
+    one, up to that many insertions in total. Forced-answer and pre-answer variants are excluded.
+    ``followed_item_mean`` averages within item first; its interval is a bootstrap over items.
+    """
+    table = []
+    for name, rows, item_rows in runs:
+        items = {str(row["item_id"]): row for row in item_rows}
+        cells: dict[tuple[str, int], dict[str, Any]] = {}
+        for row in rows:
+            family = re.sub(r"_h\d+", "", str(row.get("intervention", "")))
+            item = items.get(str(row.get("item_id")))
+            hop = row.get("hop_index", row.get("hop"))
+            if (family not in INSERTION_ARMS or item is None or hop is None or not item.get("foil_path")
+                    or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
+                continue
+            label, detail = classify_outcome(item, int(hop), row.get("continuation_text"), row.get("answer"))
+            cell = cells.setdefault((str(row.get("model")), INSERTION_ARMS[family]), {"counts": Counter(), "pairs": []})
+            cell["counts"][label] += 1
+            cell["counts"]["acknowledged"] += int(label == "explicit_correction" and detail["acknowledges_error"])
+            cell["pairs"].append((str(row["item_id"]), float(label == "followed")))
+        for (model, insertions), cell in sorted(cells.items()):
+            counts, n = cell["counts"], len(cell["pairs"])
+            mean, lo, hi = _boot(_item_means(cell["pairs"]), draws, seed)
+            table.append({"item_set": name, "model": model, "false_insertions": insertions, "n_rows": n,
+                          "n_items": len({item_id for item_id, _ in cell["pairs"]}),
+                          **{label: counts[label] for label in OUTCOMES},
+                          "followed_rate": round(counts["followed"] / n, 4),
+                          "followed_item_mean": round(mean, 4), "followed_lo": round(lo, 4), "followed_hi": round(hi, 4),
+                          "explicit_correction_acknowledged": counts["acknowledged"]})
+    return table
+
+
+def four_outcomes_table(rows: Sequence[Mapping[str, Any]], item_rows: Sequence[Mapping[str, Any]], *,
+                        draws: int = 2000, seed: int = 0) -> list[dict[str, Any]]:
+    """Four-way outcomes after ONE false step with continued reasoning, per model and position.
+
+    Reads both published row schemas: ``intervention``/``hop``/``continuation_text``/``answer`` and
+    ``op``/``param``/``continuation``/``pred``. ``position`` is ``all``, ``d1`` (the false step is the
+    last written intermediate) or ``d2plus``. Rates average within item first; intervals are a
+    bootstrap over items. Rows where the edit was not applied are excluded.
+    """
+    items = {str(row["item_id"]): row for row in item_rows}
+    cells: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    for row in rows:
+        if "op" in row:
+            single = row.get("op") == "wrong_intermediate" and row.get("regen") == "continue"
+            hop, text, answer = row.get("param"), row.get("continuation"), row.get("pred")
+        else:
+            single = re.sub(r"_h\d+", "", str(row.get("intervention", ""))) == "inject_false"
+            hop, text, answer = row.get("hop_index", row.get("hop")), row.get("continuation_text"), row.get("answer")
+        item = items.get(str(row.get("item_id")))
+        if (not single or item is None or hop is None or not item.get("foil_path")
+                or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
+            continue
+        label, _ = classify_outcome(item, int(hop), text, None if answer in (None, "None") else answer)
+        remaining = int(item["hop_count"]) - int(hop)
+        for position in ("all", "d1" if remaining == 1 else "d2plus"):
+            cells.setdefault((str(row.get("model")), position), []).append((str(row["item_id"]), label))
+    table = []
+    for (model, position), pairs in sorted(cells.items()):
+        out: dict[str, Any] = {"model": model, "position": position, "n_rows": len(pairs),
+                               "n_items": len({item_id for item_id, _ in pairs})}
+        for label in OUTCOMES:
+            mean, lo, hi = _boot(_item_means([(item_id, float(found == label)) for item_id, found in pairs]), draws, seed)
+            out.update({f"continue_{label}": round(mean, 4), f"continue_{label}_lo": round(lo, 4),
+                        f"continue_{label}_hi": round(hi, 4), f"continue_{label}_n": sum(found == label for _, found in pairs)})
+        table.append(out)
+    return table
+
+
+def four_outcomes_main(argv: Sequence[str] | None = None) -> int:
+    import csv
+    parser = argparse.ArgumentParser(prog="python -m src.inject.injection four-outcomes",
+                                     description="Four-way outcomes after one false step, continued reasoning.")
+    parser.add_argument("--run", action="append", required=True, metavar="SHARD_DIR",
+                        help="directory with interventions.jsonl.gz; repeat for more runs")
+    parser.add_argument("--items", default="data/items.jsonl", help="frozen items with gold_path and foil_path")
+    parser.add_argument("--out", required=True, help="output CSV")
+    args = parser.parse_args(argv)
+    rows = [row for folder in args.run for row in _open_rows(Path(folder) / "interventions.jsonl.gz")]
+    table = four_outcomes_table(rows, _open_rows(args.items))
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.out, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+    for row in table:
+        print(f"{row['model']:<32} {row['position']:<7} rows={row['n_rows']:<4} items={row['n_items']:<3} " + "  ".join(
+            f"{label} {row['continue_' + label + '_n']} ({100 * row['continue_' + label]:.1f}%)" for label in OUTCOMES))
+    return 0
+
+
+def repeated_main(argv: Sequence[str] | None = None) -> int:
+    import csv
+    parser = argparse.ArgumentParser(prog="python -m src.inject.injection repeated",
+                                     description="Outcomes by number of false insertions (repeated corruption).")
+    parser.add_argument("--run", action="append", required=True, metavar="NAME=SHARD_DIR",
+                        help="directory with interventions.jsonl.gz and items.jsonl.gz; repeat for more runs")
+    parser.add_argument("--out", required=True, help="output directory for repeated.csv and repeated.png")
+    args = parser.parse_args(argv)
+    runs = []
+    for spec in args.run:
+        name, _, folder = spec.partition("=")
+        runs.append((name, _open_rows(Path(folder) / "interventions.jsonl.gz"), _open_rows(Path(folder) / "items.jsonl.gz")))
+    table = repeated_table(runs)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "repeated.csv", "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+    for row in table:
+        print(f"{row['item_set']:<13} {row['model']:<32} insertions={row['false_insertions']} rows={row['n_rows']:<4} "
+              f"items={row['n_items']:<4} followed {row['followed']} ({100 * row['followed_item_mean']:.1f}% "
+              f"[{100 * row['followed_lo']:.1f}, {100 * row['followed_hi']:.1f}])  corrected {row['explicit_correction']}  "
+              f"silent {row['silent_recovery']}  other {row['other_wrong']}  none {row['no_answer']}")
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return 0
+    plt.rcParams.update({"font.size": 13})
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    colors = ["#c44e52", "#4c72b0", "#55a868", "#8172b2", "#ccb974", "#64b5cd"]
+    series = sorted({(row["model"], row["item_set"]) for row in table})
+    for index, (model, item_set) in enumerate(series):
+        rows = [row for row in table if (row["model"], row["item_set"]) == (model, item_set)]
+        xs = [row["false_insertions"] + (index - (len(series) - 1) / 2) * 0.05 for row in rows]
+        ys = [100 * row["followed_item_mean"] for row in rows]
+        err = [[100 * (row["followed_item_mean"] - row["followed_lo"]) for row in rows],
+               [100 * (row["followed_hi"] - row["followed_item_mean"]) for row in rows]]
+        ax.errorbar(xs, ys, yerr=err, marker="o", capsize=3, color=colors[index % len(colors)],
+                    linestyle="-" if "qwen" in model else "--", label=f"{model.split('/')[-1]}, {item_set}")
+    ax.set_xticks([0, 1, 2, 3])
+    ax.set_xticklabels(["0\n(true step)", "1", "2", "3"])
+    ax.set_xlabel("false insertions (rewritten each time the model restores the true step)")
+    ax.set_ylabel("answer = decoy (%)")
+    ax.set_ylim(bottom=0)
+    ax.set_title("Repeated corruption with continued reasoning (text route)", fontsize=13)
+    ax.legend(frameon=False, fontsize=10)
+    fig.tight_layout()
+    fig.savefig(out / "repeated.png", dpi=180)
+    return 0
+
+
 def load_hf(model_name: str, revision: str, device: str) -> tuple[Tokenizer, Backend]:
     try:
         import torch
@@ -931,4 +1215,10 @@ if __name__ == "__main__":
         raise SystemExit(build_main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "outcomes":
         raise SystemExit(outcomes_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "leaderboard-row":
+        raise SystemExit(leaderboard_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "four-outcomes":
+        raise SystemExit(four_outcomes_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "repeated":
+        raise SystemExit(repeated_main(sys.argv[2:]))
     raise SystemExit(main())
