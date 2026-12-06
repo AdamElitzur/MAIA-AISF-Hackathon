@@ -1,0 +1,9 @@
+model,hop_count,op,rows,not_found,parse_fail_or_error,scorable,items,gold,gold_lo,gold_hi,foil_followed,foil_lo,foil_hi
+qwen/qwen3-32b,6,true_preanswer,36,10,1,25,5,1.0,1.0,1.0,0.0,0.0,0.0
+qwen/qwen3-32b,6,wrong_intermediate_preanswer,37,15,1,21,5,0.857,0.8,0.947,0.143,0.053,0.2
+thinkingmachines/inkling-2-mini,6,true_preanswer,150,150,0,0,0,,,,,,
+thinkingmachines/inkling-2-mini,6,wrong_intermediate_preanswer,150,150,0,0,0,,,,,,
+thinkingmachines/inkling-2-mini,7,true_preanswer,180,180,0,0,0,,,,,,
+thinkingmachines/inkling-2-mini,7,wrong_intermediate_preanswer,180,180,0,0,0,,,,,,
+thinkingmachines/inkling-2-mini,8,true_preanswer,210,210,0,0,0,,,,,,
+thinkingmachines/inkling-2-mini,8,wrong_intermediate_preanswer,210,210,0,0,0,,,,,,
