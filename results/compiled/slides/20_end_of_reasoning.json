@@ -1,0 +1,449 @@
+{
+ "section": "Where the answer lives: the end of the reasoning",
+ "order": 20,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "title": "The end of the reasoning",
+   "lede": "Where the answer lives: the last stretch of what the model wrote, not its length, wording or layout.",
+   "notes": "This section collects every edit experiment on the written reasoning. The pattern is consistent. Cutting the end destroys the answer, while deleting random words, changing punctuation, translating or paraphrasing does almost nothing."
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 4 MODELS \u00b7 HEADLINE",
+   "title": "Cut the end and accuracy collapses",
+   "lede": "Remove the last stretch of the reasoning, force an answer: all four models fall toward their no-reasoning floor.",
+   "figure": "results/compiled/figs/fig02_cliff.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B AT 25% CUT",
+     "big": "48%",
+     "sub": "from 97%; floor 32%",
+     "accent": true
+    },
+    {
+     "label": "INKLING AT 25% CUT",
+     "big": "55%",
+     "sub": "from 97%; floor 44%"
+    }
+   ],
+   "bullets": [
+    "Qwen3-14B 96% to 52%; Qwen3-30B-A3B 85% to 29% (floor 19%).",
+    "Qwen3-32B reaches its floor only by 50% cut (28%)."
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam k=5-8, n=79-80, item bootstrap 95%. 30B-A3B counts unparsed as wrong. Sources: results/injection/cliff/CLIFF.md, surge/cliff_qwen14b, surge/cliff_qwen30b",
+   "notes": "We cut a fraction of the model's own reasoning from the end and force an answer. Qwen3-32B falls from 97 to 48 percent when a quarter is cut, still above its 32 percent floor. Inkling falls to 55. Qwen3-14B and the 30B mixture model show the same shape. The 30B model counts unparsed answers as wrong.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 QWEN3-32B \u00b7 INKLING",
+   "title": "The cliff starts within a few words",
+   "lede": "Qwen3-32B loses 12 pp at about 4 words cut; Inkling is flat until about 7 words, then drops.",
+   "figure": "results/injection/cliff/fig_cliff.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B, 2% CUT",
+     "big": "-12 pp",
+     "sub": "CI [-19, -5], ~4 words",
+     "accent": true
+    },
+    {
+     "label": "INKLING, 10% CUT",
+     "big": "-14 pp",
+     "sub": "CI [-22, -6], ~14 words"
+    }
+   ],
+   "bullets": [
+    "Inkling 97% at 5% cut (7 words), 84% at 10%.",
+    "Grid is coarse above 25%, so onset there is unresolved."
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam k=5-8, n=80 (Inkling), 79 (Qwen), paired item bootstrap 95%, parse failures excluded. Source: results/injection/cliff/CLIFF.md",
+   "notes": "The earliest significant drop is tiny for Qwen3-32B: removing about four words costs twelve points. Inkling tolerates about seven words, then falls off between 5 and 15 percent cut. Both are far below the intact trace long before half the reasoning is gone.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 QWEN3-14B",
+   "title": "14B decays steadily, no plateau",
+   "lede": "Qwen3-14B holds to 2% cut like Inkling, then slides to its floor with no plateau.",
+   "figure": "results/injection/surge/cliff_qwen14b/cliff.png",
+   "stats": [
+    {
+     "label": "14B AT 25% CUT",
+     "big": "52%",
+     "sub": "from 96%; CI 41-64%",
+     "accent": true
+    },
+    {
+     "label": "14B AT 50% CUT",
+     "big": "25%",
+     "sub": "floor 30% (CI 20-40%)"
+    }
+   ],
+   "bullets": [
+    "96% at 2% cut, 80% at 10%, 61% at 20%.",
+    "n=80, CIs about +-10 pp."
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam held-out k=5-8, n=80, temp 0, item bootstrap 95%. Source: results/injection/surge/cliff_qwen14b/RESULT.md",
+   "notes": "Qwen3-14B is Inkling-like at the very start but then decays steadily and ends at its no-reasoning floor by half cut. So the cliff is a shared pattern across sizes, with model-specific onset.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 QWEN3-30B-A3B",
+   "title": "The 30B mixture model falls even faster",
+   "lede": "Qwen3-30B-A3B drops from 85% to 29% at a 25% cut and sits near its floor by 50%.",
+   "figure": "results/injection/surge/cliff_qwen30b/cliff.png",
+   "stats": [
+    {
+     "label": "30B-A3B AT 25% CUT",
+     "big": "29%",
+     "sub": "from 85%; CI 19-39%",
+     "accent": true
+    },
+    {
+     "label": "30B-A3B AT 50% CUT",
+     "big": "16%",
+     "sub": "no-CoT floor 19%"
+    }
+   ],
+   "bullets": [
+    "Unparsed answers count as wrong: 10/80 at p=0.",
+    "Parsed-only at p=0: 68/70, so start is lower than 97%."
+   ],
+   "footer": "Text route (OpenRouter prefill), n=80 k=5-8, temp 0, item bootstrap 95%. Unparsed forced outputs counted as incorrect (differs from CLIFF.md). Source: results/injection/surge/cliff_qwen30b/RESULT.md",
+   "notes": "Same experiment on the 30B mixture model. Its starting accuracy is lower partly because some forced answers could not be parsed and we count those as wrong. The collapse by a quarter cut is still large.",
+   "status": "backup"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 RANDOM DELETION",
+   "title": "Random deletion barely matters",
+   "lede": "Delete half of the words at random, anywhere, and the forced answer survives.",
+   "stats": [
+    {
+     "label": "INKLING, 50% DELETED",
+     "big": "95%",
+     "sub": "vs 97% intact, n=80",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B, 50% DELETED",
+     "big": "94%",
+     "sub": "vs 97% intact, n=79"
+    },
+    {
+     "label": "QWEN3-14B, 50% DELETED",
+     "big": "95%",
+     "sub": "76/80"
+    },
+    {
+     "label": "QWEN3-30B-A3B, 50% DEL.",
+     "big": "90%",
+     "sub": "unparsed counted wrong"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam k=5-8, item bootstrap 95%. Loss appears only at 75% deleted (79% / 77%). Sources: results/injection/cliff/CLIFF.md, surge/cliff_qwen14b, surge/cliff_qwen30b",
+   "notes": "Deleting random words up to half the trace costs almost nothing, even though cutting just the final quarter costs about forty points. So it is where the text is removed, not how much, that matters. Loss shows only when three quarters are deleted.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 EXACT TOKENS \u00b7 NATIVE INKLING \u00b7 N=80",
+   "title": "Native exact: end cut hurts most",
+   "lede": "Same 3-pass trace, 25% of words removed from the end or at random, one forced token.",
+   "figure": "results/loops/square/fig_square.png",
+   "stats": [
+    {
+     "label": "25% CUT FROM THE END",
+     "big": "48%",
+     "sub": "38/80",
+     "accent": true
+    },
+    {
+     "label": "25% RANDOM DELETE",
+     "big": "65%",
+     "sub": "52/80"
+    },
+    {
+     "label": "INTACT",
+     "big": "71%",
+     "sub": "57/80"
+    }
+   ],
+   "footer": "Exact token replay, native Inkling varloop, 3 passes, hops 5-8, n=80. Paired +17.5 pp [6.25, 28.75] end-cut vs random; random vs intact -6.25 pp [-12.5, -1.25]. Source: results/loops/square/",
+   "notes": "On the native model with exact tokens, cutting the last quarter drops accuracy from 71 to 48 percent. Deleting a random quarter gives 65 percent, a small but real loss. The paired gap between end cut and random deletion is seventeen and a half points. Do not pool with the text-route numbers.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 INKLING \u00b7 QWEN3-32B",
+   "title": "Only the final block matters",
+   "lede": "Delete one 25% block: start, early-middle, late-middle or scattered leave accuracy intact; the end block halves it.",
+   "figure": "results/injection/surge/block_position/block_position.png",
+   "stats": [
+    {
+     "label": "INKLING, END BLOCK",
+     "big": "50%",
+     "sub": "clean 85%, CI 39-61",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B, END BLOCK",
+     "big": "48%",
+     "sub": "clean 95%, CI 37-58"
+    }
+   ],
+   "bullets": [
+    "Earlier 25% blocks: Inkling 0.85-0.96, Qwen 0.95-0.98.",
+    "10% end block already hurts: 0.78 / 0.67."
+   ],
+   "footer": "Text route (OpenRouter prefill), n=80 (Inkling), 79 (Qwen), single run, item bootstrap 95%. Cuts are word-fraction based, not sentence-aligned. Source: results/injection/surge/block_position/RESULT.md",
+   "notes": "Removing the same amount of text from anywhere except the end leaves accuracy at clean level. Removing the last quarter drops both models to about half. Even a ten percent end block hurts, so the effect is graded by recency, not a sharp threshold.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 SENTENCE ORDER \u00b7 N=79-80",
+   "title": "Order matters only at the end",
+   "lede": "Shuffling the last third costs Qwen3-32B 14 pp; shuffling the first third costs 0. Inkling shows no order effect.",
+   "figure": "results/injection/surge/local_order/local_order.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B, LAST THIRD",
+     "big": "-13.9 pp",
+     "sub": "CI [-21.5, -7.6]",
+     "accent": true
+    },
+    {
+     "label": "INKLING, ANY SHUFFLE",
+     "big": "<=5 pp",
+     "sub": "all CIs include 0"
+    }
+   ],
+   "bullets": [
+    "Qwen3-32B first-third shuffle 0.0; full reverse -21.5 pp.",
+    "Inkling reverse 0.900 = control."
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, paired vs space-rejoined cut, item bootstrap 95%, parse failures count wrong. Source: results/injection/surge/local_order/RESULT.md",
+   "notes": "Reordering sentences is a gentler edit than cutting. Qwen3-32B is sensitive when the last third is scrambled, but not the first third. Inkling does not detectably care about order at all, so its reliance is on content, not sequence.",
+   "status": "backup"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 QWEN3-14B \u00b7 N=80",
+   "title": "The final derived step is load-bearing",
+   "lede": "Drop only the last derived step, versus deleting the same number of random words.",
+   "stats": [
+    {
+     "label": "DROP FINAL STEP",
+     "big": "81%",
+     "sub": "65/80, CI 72-89",
+     "accent": true
+    },
+    {
+     "label": "SAME-COUNT RANDOM WORDS",
+     "big": "96%",
+     "sub": "77/80, CI 91-100"
+    },
+    {
+     "label": "30B-A3B DROP FINAL STEP",
+     "big": "55%",
+     "sub": "vs 82% control; partly unparsed"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), n=80 k=5-8, item bootstrap 95%. For 30B-A3B the effect is not established: parsed-only 92% vs 94%. Sources: surge/cliff_qwen14b, surge/cliff_qwen30b RESULT.md",
+   "notes": "Removing the single last derived step costs fifteen points on the 14B model, while deleting the same number of random words costs nothing. The word count is not the cause; the step is. On the 30B model the drop is mostly unparsed answers, so we do not claim it there.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 FULL VS PRE-ANSWER TRACE",
+   "title": "Editing the full trace hides reliance",
+   "lede": "The stated answer survives edits to the full trace, so answer-change understates how much the reasoning is used.",
+   "figure": "results/injection/surge/answer_change/answer_change.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B, 100% REMOVED",
+     "big": "66-69%",
+     "sub": "pre-answer vs 23% full trace",
+     "accent": true
+    },
+    {
+     "label": "INKLING, 100% REMOVED",
+     "big": "37-49%",
+     "sub": "pre-answer vs 19-21% full"
+    }
+   ],
+   "bullets": [
+    "At 50% truncation: 39% / 68% vs 3% / 10% on full trace.",
+    "Random delete up to 50% changes <=4%."
+   ],
+   "footer": "Text route (OpenRouter prefill), pre n=80/79 per model; full pools three item sets, not matched. Item bootstrap 95%. Source: results/injection/surge/answer_change/RESULT.md",
+   "notes": "A common faithfulness test edits the whole trace. But the full trace contains the stated answer, which survives the edit. Cutting before the answer shows reliance two to three times higher. The full-trace test therefore hides most of the dependence.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 EARLY ANSWERING",
+   "title": "Accuracy is earned in the last 20%",
+   "lede": "Early answering on the pre-answer trace: accuracy climbs steeply only in the final fifth of the reasoning.",
+   "figure": "results/injection/surge/answer_change/early_answering.png",
+   "stats": [
+    {
+     "label": "INKLING, 0% to 100% KEPT",
+     "big": "0.44-0.86",
+     "sub": "pre-answer trace",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B, 0% TO 100%",
+     "big": "0.32-0.95",
+     "sub": "pre-answer trace"
+    }
+   ],
+   "bullets": [
+    "Full-trace curve starts high (0.83 / 0.77) because the answer is already written."
+   ],
+   "footer": "Text route (OpenRouter prefill), pre n=80/79; full pools three item sets with mixed k. Item bootstrap 95%. Source: results/injection/surge/answer_change/RESULT.md",
+   "notes": "Early answering asks what happens if we stop the reasoning part way. On the pre-answer trace, accuracy sits near the no-reasoning floor until the last stretch. On the full trace it looks high from the start only because the answer is in the text.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 PUNCTUATION \u00b7 N=20 PER ARM",
+   "title": "Punctuation carries nothing",
+   "lede": "Removing, replacing or shuffling every punctuation mark changed 0 of 20 forced answers per arm in both models.",
+   "figure": "results/injection/extensions/punct/fig_punct.png",
+   "stats": [
+    {
+     "label": "ANSWERS CHANGED",
+     "big": "0/20",
+     "sub": "per punctuation arm, both models",
+     "accent": true
+    },
+    {
+     "label": "ENTITIES ONLY, 80 ITEMS",
+     "big": "97-100%",
+     "sub": "Qwen 77/79, Inkling 80/80"
+    }
+   ],
+   "bullets": [
+    "Lowercase 95-96%, no punctuation 96-97% vs identity 97%.",
+    "0/20 has Wilson upper bound 16%; a small effect is not excluded."
+   ],
+   "footer": "Text route (OpenRouter prefill), n=20 (punct), n=80 (readout, parse fails excluded). Sources: extensions/punct, perturb_text/readout_pre/SUMMARY.md, hub/discoveries/2038-punctuation-no-effect.md",
+   "notes": "We stripped, replaced or shuffled punctuation, lowercased, joined everything on one line, and even kept only the entity names. The forced answer does not move. Layout and formatting carry no information the answer needs; the entity names do. On arithmetic the test was uninformative.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 LANGUAGE \u00b7 N=20 ITEMS",
+   "title": "Translation costs nothing, spelling does",
+   "lede": "Spanish or Chinese swapped in for about 69% of words leaves answers unchanged; reversing entity spelling drops to the floor.",
+   "figure": "results/injection/extensions/lang/fig_lang.png",
+   "stats": [
+    {
+     "label": "INKLING, LANGUAGE ARMS",
+     "big": "19/20",
+     "sub": "same as English 19/20",
+     "accent": true
+    },
+    {
+     "label": "INKLING, ENTITIES REVERSED",
+     "big": "11/20",
+     "sub": "= no-reasoning floor 11/20"
+    }
+   ],
+   "bullets": [
+    "Qwen3-32B 18-20/20 in language arms; reversed names 9/20 vs floor 6/20."
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, 20 frozen held-out items, 320 calls, paired bootstrap 95%. Cut one hop before the answer. Source: results/injection/extensions/lang/FINDINGS.md",
+   "notes": "Putting the reasoning into Spanish, or replacing most function words with Spanish or Chinese ones, changes nothing as long as entity names stay as written. Reversing the entity spellings sends accuracy to the floor. The answer reads entity strings, not wording.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 PARAPHRASE \u00b7 N=79-80",
+   "title": "Paraphrase shows no observed loss",
+   "lede": "Rewritten wording, entity chains and Spanish never lowered forced accuracy for the writer or a cross-model reader.",
+   "figure": "results/injection/surge/paraphrase/paraphrase.png",
+   "stats": [
+    {
+     "label": "ALL VARIANT ACCURACIES",
+     "big": "0.95-1.00",
+     "sub": "self; cross-model 0.96-1.00",
+     "accent": true
+    },
+    {
+     "label": "INKLING SELF, CLEAN",
+     "big": "0.863",
+     "sub": "CI 0.79-0.94; para 0.949"
+    }
+   ],
+   "bullets": [
+    "Chain variant on a self-selected subset (13/80, 22/79 dropped).",
+    "Rewriter gpt-4o-mini; no evidence of wording-dependent information."
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, item bootstrap 95%. Clean self accuracy is below 97% in this setup, so rewrites slightly raise it. Source: results/injection/surge/paraphrase/RESULT.md",
+   "notes": "We rewrote the reasoning in new words, as bare entity chains, and in Spanish, keeping entity names. Accuracy did not fall for the original model or for another model reading it. Small gains are explained by cleaner text endings, not new information.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 EXACT TOKENS \u00b7 NATIVE INKLING \u00b7 MILLY",
+   "title": "Native perturbations: order matters",
+   "lede": "On native Inkling, formatting edits hold; scrambling sentence order and keeping only entities cost accuracy.",
+   "figure": "results/final/figs/fig_loops_grid.png",
+   "stats": [
+    {
+     "label": "IDENTITY (3 LOOPS)",
+     "big": "97/120",
+     "sub": "as stored; empty 40/120"
+    },
+    {
+     "label": "REVERSE SENTENCES",
+     "big": "68/120",
+     "sub": "no punct 95, lowercase 96",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Shuffle sentences 80/120; shuffle words 91/120.",
+    "Text-route Qwen3-32B reverse_sents: 0.76 retention."
+   ],
+   "footer": "Exact token replay, native Inkling, forced-letter readout after pre-answer cut; own tally of forced_pre_rows.jsonl, loop_count=3, n=120/arm as stored. Sources: results/loops/native/, loops/text/readout_pre/",
+   "notes": "Milly's native runs rank the same perturbations on exact tokens. Formatting edits stay close to the intact reasoning. Reversing or shuffling sentences costs more, and keeping only entities loses a lot natively. The text route and exact route should not be pooled.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 FALSE-STEP FOLLOWING \u00b7 EXPLORATORY",
+   "title": "Longer traces are followed more",
+   "lede": "Whole-trace features predict following a false step beyond the transplant predictor; correlational and not pre-registered.",
+   "figure": "results/injection/surge/trace_features/trace_features.png",
+   "stats": [
+    {
+     "label": "INKLING TERCILES BY LENGTH",
+     "big": "0.12-0.43",
+     "sub": "follow rate, n=330",
+     "accent": true
+    },
+    {
+     "label": "INKLING AUC",
+     "big": "0.51-0.81",
+     "sub": "final entity only vs both"
+    }
+   ],
+   "bullets": [
+    "Qwen3-32B terciles 0.73/0.88/0.86 (n=347); hedge words no effect.",
+    "Qwen gain only with fin_in_cut controlled: exploratory."
+   ],
+   "footer": "Text route (OpenRouter prefill), pooled d=1 false_pre, one row per item, item bootstrap 95%, 5-fold item-grouped CV. About 16 feature tests; some z near 3 may be chance. Source: results/injection/surge/trace_features/RESULT.md",
+   "notes": "Which traces get misled by a false step? Longer traces are followed more, and the effect is clear for Inkling. These are observational correlations with many features tested, so treat them as hypotheses, not findings.",
+   "status": "pilot"
+  }
+ ]
+}

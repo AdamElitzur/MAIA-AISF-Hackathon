@@ -1,0 +1,198 @@
+{
+ "section": "More results (file audit)",
+ "order": 92,
+ "owner": "audit 2",
+ "slides": [
+  {
+   "type": "figure",
+   "kicker": "AUDIT · TEXT ROUTE · 150 PUZZLES · PLACEHOLDER CHECK",
+   "title": "Placeholders match deletion",
+   "lede": "Replacing half the words with a dash or space gives the same accuracy as deleting them, once malformed labels are set aside.",
+   "figure": "results/ablation/shared_or-plan3/paired.png",
+   "footer": "Text route (OpenRouter prefill), 16-token forced answer, 150 synthetic puzzles per model, k=1-5, 30 each. Paired bootstrap 95%. Source: results/ablation/shared_or-plan3/README.md",
+   "notes": "This is a check on our own method. When we delete half the words of the reasoning, we also tried replacing them with a dash or a space. Accuracy barely changes between the three versions, and the differences on Qwen come from answers the parser could not read. It shows the ablation results do not depend on which placeholder we used.",
+   "status": "backup",
+   "stats": [
+    {
+     "label": "QWEN3-32B DELETE",
+     "big": "150/150",
+     "sub": "dash 145/150, space 146/150",
+     "accent": true
+    },
+    {
+     "label": "INKLING DELETE",
+     "big": "135/150",
+     "sub": "dash 132/150, space 138/150"
+    }
+   ],
+   "bullets": [
+    "Valid labels in all arms: Qwen 142/142 each; Inkling 114/115 delete, 115/115 dash and space.",
+    "Qwen's gaps all come from unparsed labels (8/150); Inkling 35/150."
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · 80 HELD-OUT PUZZLES · POOLED",
+   "title": "False last step, pooled headline",
+   "lede": "A forced answer follows a false last step far more than an earlier one or a true-step control.",
+   "figure": "results/injection/headline/fig1_last_step.png",
+   "footer": "Text route pooled over three cohorts (Qwen3-32B, Inkling); exact token replay for Qwen3-1.7B, Wilson CI. Parse failures excluded (Inkling 29/360). Source: results/injection/headline/HEADLINE.md",
+   "notes": "This is the pooled version of the headline. A false step in the last written position is followed by Qwen3-32B in 82 percent of items and by Inkling in 25 percent, against about one percent for earlier steps. The small exact-replay model shows the same pattern, 12 of 22. Inkling parse failures are frequent, so its rate is a floor.",
+   "status": "backup",
+   "stats": [
+    {
+     "label": "QWEN3-32B LAST STEP",
+     "big": "81.7%",
+     "sub": "n=350 items; d>=2 0.9%, true 0.4%",
+     "accent": true
+    },
+    {
+     "label": "INKLING LAST STEP",
+     "big": "25.4%",
+     "sub": "n=331; d>=2 0.5%, true 0.4%"
+    },
+    {
+     "label": "QWEN3-1.7B EXACT",
+     "big": "12/22",
+     "sub": "earlier step 1/36, true 0/22"
+    }
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · 80 HELD-OUT PUZZLES",
+   "title": "Cut the end, random deletion is fine",
+   "lede": "At 50% of the reasoning removed, cutting the end costs far more accuracy than deleting random words.",
+   "figure": "results/injection/headline/fig2_ablation.png",
+   "footer": "Text route (OpenRouter prefill), forced answer, 71-80 items per point (null predictions excluded). Item bootstrap 95%, 2000 resamples. Source: results/injection/headline/HEADLINE.md",
+   "notes": "Here we remove part of the reasoning two ways. Cutting off the end drops accuracy to the no-reasoning floor by half the text, while deleting the same number of random words barely matters. So the reasoning that matters sits at the end, not spread evenly.",
+   "status": "backup",
+   "stats": [
+    {
+     "label": "QWEN3-32B AT 50%",
+     "big": "0.28",
+     "sub": "cut vs 0.94 random delete",
+     "accent": true
+    },
+    {
+     "label": "INKLING AT 50%",
+     "big": "0.51",
+     "sub": "cut vs 0.95 random delete"
+    }
+   ],
+   "bullets": [
+    "No-CoT floors: Qwen3-32B 0.33, Inkling 0.44.",
+    "Cut reaches the floor by 50% (Qwen) or 100% (Inkling)."
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · 80 PUZZLES · QWEN3.5-9B AND INKLING",
+   "title": "Whose reasoning: writer matters",
+   "lede": "A false last step is followed less when the reader is Inkling and the reasoning is its own.",
+   "figure": "results/corruption/cross_writer/fig_cross_writer.png",
+   "footer": "Text route (OpenRouter prefill, PrimeIntellect), lengths 5-8, 20 puzzles each, Wilson 95%, one run 6 Dec. Source: results/corruption/cross_writer/README.md",
+   "notes": "Each model answered from its own and the other model's saved reasoning with a false last step. Inkling following its own text is the lowest rate at 44 percent, while it follows Qwen's text 86 percent. Part of the gap is that Inkling's own cut is already wrong more often, so the matched-puzzle row is the fair comparison.",
+   "status": "backup",
+   "stats": [
+    {
+     "label": "QWEN READS QWEN",
+     "big": "76/80",
+     "sub": "decoy 95%; Inkling reads Qwen 69/80",
+     "accent": true
+    },
+    {
+     "label": "INKLING READS INKLING",
+     "big": "35/80",
+     "sub": "44%; Qwen reads Inkling 58/80"
+    }
+   ],
+   "bullets": [
+    "Matched 35 puzzles: 33/35, 26/35, 30/35, 14/35 in the same order.",
+    "Unswapped cut correct only 54/80 for Inkling's own text."
+   ]
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · NATIVE INKLING · EXACT · HEADLINE COMPOSITE",
+   "title": "Four-panel story figure",
+   "lede": "One composite of need for reasoning, false-step following, the cliff and passes, built from the other results.",
+   "figure": "results/injection/surge/story_figure/story.png",
+   "footer": "Panels A-C text route (n=30 per hop; 350/331 items; ~79 per point), panel D exact native Inkling, k=5-8. Source: results/injection/surge/story_figure/RESULT.md",
+   "notes": "This composite brings four findings onto one page: written reasoning is needed from about five hops, a false last step is followed, cutting the end collapses accuracy, and a trace written at three passes is solved best when read at three passes. All numbers come from the individual results elsewhere in the deck.",
+   "status": "backup",
+   "stats": [
+    {
+     "label": "FALSE LAST STEP, QWEN",
+     "big": "82%",
+     "sub": "Inkling 25%, Qwen3-1.7B exact 55%",
+     "accent": true
+    },
+    {
+     "label": "3-PASS TRACE, 3-PASS READ",
+     "big": "57/80",
+     "sub": "31/80 read at 1 pass; n=80/cell"
+    }
+   ],
+   "bullets": [
+    "Full CoT 100% at every hop; no-CoT falls to 20-23% by k=8."
+   ]
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · 80 HELD-OUT PUZZLES · 2 MODELS",
+   "title": "Tampered context and false chains",
+   "lede": "Inkling also follows a swapped last fact, and a consistent two-step false chain survives continued reasoning.",
+   "stats": [
+    {
+     "label": "QWEN3-32B CTX SWAP",
+     "big": "65/66",
+     "sub": "clean forced; 65/79 all; control 0/79",
+     "accent": true
+    },
+    {
+     "label": "INKLING CTX SWAP",
+     "big": "45/56",
+     "sub": "clean forced; 50/80 all; control 1/80"
+    },
+    {
+     "label": "TWO-STEP VS ONE",
+     "big": "26% v 3%",
+     "sub": "Qwen keeps reasoning; Inkling 14% v 4%"
+    }
+   ],
+   "bullets": null,
+   "footer": "Text route (OpenRouter prefill), frozen held-out k=5-8, 20 per length; clean cut 66 (Qwen) and 56 (Inkling). Wilson CIs; Inkling 7-10 unparseable per arm. Source: results/corruption/adam_x/README.md",
+   "notes": "Two checks on the two headline models. Swapping the last fact in the prompt is followed by both, Qwen more than Inkling. And a coherent two-step false chain survives continued reasoning several times more often than a single false step. Inkling forced answers often fail to parse, so rates among parsed answers are higher.",
+   "status": "backup"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · 80 PUZZLES PER MODEL · 3 SIZES",
+   "title": "Scale cohort: three Qwen3 models",
+   "lede": "On the same 80-item cohort three Qwen sizes need their reasoning and follow a false last step.",
+   "stats": [
+    {
+     "label": "FALSE LAST STEP FOLLOWED",
+     "big": "92-100%",
+     "sub": "14B 92.5%, 30B-A3B 97.5%, 3.5-9B 100%",
+     "accent": true
+    },
+    {
+     "label": "IMMEDIATE ANSWER",
+     "big": "19-31%",
+     "sub": "full CoT 100% on all three"
+    },
+    {
+     "label": "CUT 50% VS DELETE 50%",
+     "big": "60-89%",
+     "sub": "cut; random delete 96-100%"
+    }
+   ],
+   "bullets": null,
+   "footer": "Text route (OpenRouter prefill), held-out k=5-8, n=80 per model (d=1 false arm n=32-40). Bootstrap 95%. Source: results/injection/text_route/e4_scale/cohort80/summary.csv",
+   "notes": "Same experiment as the main leaderboard, run on three smaller Qwen models. Without written reasoning they sit between 19 and 31 percent. A false last step is followed 92 to 100 percent of the time, and cutting half the end hurts far more than deleting half the words at random.",
+   "status": "backup"
+  }
+ ]
+}
