@@ -158,8 +158,8 @@ def pct(ax, axis="y"):
 def figure(imm, fits, tab, arms, pc):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.5, "text.color": INKC, "axes.labelcolor": "#444444"})
     fig = plt.figure(figsize=(12.8, 4.8))
-    Y0, H = 0.27, 0.50
-    a, b, c = fig.add_axes([0.048, Y0, 0.245, H]), fig.add_axes([0.345, Y0, 0.245, H]), fig.add_axes([0.752, Y0, 0.238, H])
+    Y0, H = 0.285, 0.515
+    a, b, c = fig.add_axes([0.058, Y0, 0.23, H]), fig.add_axes([0.355, Y0, 0.23, H]), fig.add_axes([0.762, Y0, 0.225, H])
 
     # (a)
     style(a)
@@ -175,11 +175,11 @@ def figure(imm, fits, tab, arms, pc):
         a.plot([f["k50"]] * 2, [0, 0.625], color=COL[m], lw=1, ls=":", zorder=2)
         a.plot([f["k50_lo"], f["k50_hi"]], [0.035 if m == INK else 0.075] * 2, color=COL[m], lw=3, solid_capstyle="butt", zorder=3)
     a.axhline(0.625, color="#BBBBBB", lw=0.8, ls=":", zorder=1)
-    a.text(1.0, 0.64, "halfway to chance (62.5%)", fontsize=8, color="#666666", va="bottom")
+    a.text(8.3, 0.635, "halfway to chance", fontsize=8, color="#666666", va="bottom", ha="right")
     fi, fq = fits[INK], fits[QW]
     a.text(5.9, 0.86, f"Inkling 2 Mini\nk50 = {fi['k50']:.1f} hops\n[{fi['k50_lo']:.2f}, {fi['k50_hi']:.2f}]", fontsize=9, va="center")
-    a.text(2.15, 0.40, f"Qwen3-32B\nk50 = {fq['k50']:.2f} hops\n[{fq['k50_lo']:.2f}, {fq['k50_hi']:.2f}]", fontsize=9, va="center")
-    a.plot([5.85, 5.2], [0.82, 0.72], color=COL[INK], lw=0.8); a.plot([3.75, 4.5], [0.44, 0.62], color=COL[QW], lw=0.8)
+    a.text(0.95, 0.44, f"Qwen3-32B\nk50 = {fq['k50']:.2f} hops\n[{fq['k50_lo']:.2f}, {fq['k50_hi']:.2f}]", fontsize=9, va="center")
+    a.plot([5.85, 5.2], [0.82, 0.72], color=COL[INK], lw=0.8); a.plot([3.3, 4.25], [0.47, 0.62], color=COL[QW], lw=0.8)
     a.set_xlabel("hops in the question (k)")
     a.set_title("(a) Without written reasoning, accuracy\nholds to 3–4 hops, then falls to chance", fontsize=10.5, loc="left", fontweight="bold")
     a.text(0, -0.2, "Immediate answers; n = 30 items per point per model.\nBars: 95% Wilson. Curve: probit capacity fit, floor 25%.\nk50 = halfway to chance; thick bar on axis = its 95% CI.",
@@ -197,10 +197,11 @@ def figure(imm, fits, tab, arms, pc):
         b.errorbar(rems, y, yerr=[[v - l for v, (l, h) in zip(y, ci)], [h - v for v, (l, h) in zip(y, ci)]], fmt=MARK[m] + "-",
                    color=COL[m], lw=2, ms=6, mec="white", mew=1, elinewidth=1, zorder=4)
         b.plot(rems, [imm[m][r][0] / imm[m][r][1] for r in rems], MARK[m] + "--", color=COL[m], lw=1.3, ms=4.5, mfc="white", zorder=3)
-    b.set_xlabel("hops left unwritten\n(immediate answer: hops in the question)")
-    b.set_title("(b) Finishing a part-written chain is harder\nthan answering a short question outright", fontsize=10.5, loc="left", fontweight="bold")
-    b.text(0, -0.2, f"Cut traces: k = 5–8 pooled, derived cuts only. n per point:\nInkling {min(ns[INK][:4])}–{max(ns[INK][:4])} at 1–4 left, {min(ns[INK][4:])}–{max(ns[INK][4:])} at 5–7; "
-           f"Qwen {min(ns[QW][:4])}–{max(ns[QW][:4])}, {min(ns[QW][4:])}–{max(ns[QW][4:])}.\nImmediate: n = 30. Bars: 95% Wilson over rows.",
+    b.set_xlabel("hops left unwritten (or hops in question)")
+    b.set_title("(b) Finishing a part-written chain is\nharder than a short question outright", fontsize=10.5, loc="left", fontweight="bold")
+    rng = lambda v: f"{min(v)}" if min(v) == max(v) else f"{min(v)}–{max(v)}"
+    b.text(0, -0.2, f"Cut traces: k = 5–8 pooled, derived cuts only. n per point:\nInkling {rng(ns[INK][:4])} at 1–4 left, {rng(ns[INK][4:])} at 5–7; "
+           f"Qwen {rng(ns[QW][:4])}, {rng(ns[QW][4:])}.\nImmediate: n = 30 items. Bars: 95% Wilson over rows.",
            transform=b.transAxes, fontsize=8, color="#555555", va="top")
 
     for ax in (a, b):
@@ -211,7 +212,7 @@ def figure(imm, fits, tab, arms, pc):
     a.set_xlim(0.7, 8.3); a.set_xticks(range(1, 9))
     a.text(0.8, CHANCE - 0.015, "chance 25%", fontsize=8, color="#555555", ha="left", va="top")
     b.set_xlim(0.7, 7.3); b.set_xticks(rems)
-    b.text(0.8, CHANCE - 0.015, "chance 25%", fontsize=8, color="#555555", ha="left", va="top")
+    b.text(0.8, CHANCE + 0.012, "chance 25%", fontsize=8, color="#555555", ha="left", va="bottom")
     return fig, (a, b, c), ns
 
 
@@ -221,8 +222,8 @@ def finish(fig, axes, arms, pc, tab, imm):
     def acc(m, r):
         x, n = tab[(m, r, "derived")]; return x / n
     for y, ls, lw, lab in ((0.135, "-", 2, "trace cut, this many hops unwritten"), (0.055, "--", 1.3, "immediate answer, no reasoning")):
-        b.plot([2.0, 2.55], [y, y], ls, color="#555555", lw=lw)
-        b.text(2.7, y, lab, fontsize=8.5, va="center")
+        b.plot([0.9, 1.45], [y, y], ls, color="#555555", lw=lw)
+        b.text(1.6, y, lab, fontsize=8.5, va="center")
 
     # (c) dot plot with Wilson CIs
     style(c)
