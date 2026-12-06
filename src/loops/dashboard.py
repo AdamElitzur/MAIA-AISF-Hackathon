@@ -571,7 +571,7 @@ def sec_tab_a():
 <h3 style="margin:0 0 6px;font-size:16px">{E(t)}</h3><div class="fig"><img src="{png}" alt="{E(t)}" loading="lazy"></div>
 <p class="note">{E(claim)}</p>{source(src, cmd)}</div>""" for t, png, claim, src, cmd in TAB_A if (ROOT / png).is_file())
     return f"""
-<section id="taba"><div class="kicker">8c · Results · text-route lane (Francesco: tab A, surge, extensions)</div>
+<section id="taba"><div class="kicker">8d · Results · text-route lane (Francesco: tab A, surge, extensions)</div>
 <h2>The last written step carries the answer across 5 own-reasoning models, 9 readers, 200 items, sampling, closed book and paraphrase</h2>
 <p class="lede">Every panel: OpenRouter text prefill with pinned providers, pre-answer cut, item-bootstrap 95% intervals unless stated; never pooled with exact replay.
 Full write-up with every number, cohort and correction: <code>results/injection/writeup/REPORT.md</code>. Narrative and deck plan: <code>results/NARRATIVE.md</code>.
