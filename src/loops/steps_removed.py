@@ -124,8 +124,9 @@ def analyze(run_dir, fig_dir):
     for mo in models:
         for arm in ("true_force", "false_force", "true_cont", "false_cont"):
             for d in range(1, 8):
-                rs = [r for r in rows if r["model"] == mo and r["arm"] == arm and r.get("d") == d
-                      and not r.get("error") and not r.get("leak")]
+                rs_all = [r for r in rows if r["model"] == mo and r["arm"] == arm and r.get("d") == d
+                          and not r.get("error") and not r.get("leak")]
+                rs = [r for r in rs_all if r["outcome"] != "parse_fail"]  # parse failures excluded, counted
                 if not rs:
                     continue
                 oc = collections.Counter(r["outcome"] for r in rs)
@@ -133,7 +134,7 @@ def analyze(run_dir, fig_dir):
                 nleak = sum(1 for r in rows if r["model"] == mo and r["arm"] == arm and r.get("d") == d and r.get("leak"))
                 stats[(mo, arm, d)] = rs
                 lines.append(f"{mo},{arm},{d},{len({r['item_id'] for r in rs})},{len(rs)},{oc.get('correct',0)},"
-                             f"{oc.get('followed',0) + oc.get('foil',0)},{oc.get('other',0)},{oc.get('parse_fail',0)},{vis},{nleak}")
+                             f"{oc.get('followed',0) + oc.get('foil',0)},{oc.get('other',0)},{len(rs_all) - len(rs)},{vis},{nleak}")
     (fig_dir / "summary.csv").write_text("\n".join(lines) + "\n")
     print("traces correct/total:", {mo: f"{tr[(mo, True)]}/{tr[(mo, True)] + tr[(mo, False)]}" for mo in models})
     print("\n".join(lines))
@@ -162,7 +163,7 @@ def analyze(run_dir, fig_dir):
         ax.grid(alpha=0.3)
     axs[0].set_ylabel("rate"); axs[0].legend(fontsize=8)
     fig.suptitle("Remove the last d reasoning steps (Adam held-out k=5-8, OpenRouter text prefill, temp 0; 95% bootstrap CI over rows; "
-                 "leaky cuts excluded; dotted = chance)", fontsize=10)
+                 "leaky cuts and unparseable answers excluded; dotted = chance)", fontsize=10)
     fig.tight_layout(); fig.savefig(fig_dir / "fig_steps_removed.png", dpi=150); fig.savefig(fig_dir / "fig_steps_removed.pdf")
     print("wrote", fig_dir)
 
