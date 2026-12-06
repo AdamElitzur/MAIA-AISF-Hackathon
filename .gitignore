@@ -1,0 +1,20 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+# large artifacts live in S3, not git
+data/raw/
+*.pt
+*.safetensors
+*.ckpt
+*.bin
+*.parquet
+*.npy
+*.npz
+wandb/
+outputs/
+!.env.example
