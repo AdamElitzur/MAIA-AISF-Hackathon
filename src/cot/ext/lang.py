@@ -162,9 +162,10 @@ def analyze():
     for m in ["inkling", "qwen32b"]:
         R = {(r["arm"], r["item_id"]): r for r in rows if r["model"] == m}
         base = {i for (a, i) in R if a == "en"}
-        for a in ARMS + ["es_full_kept", "es_cont"]:
-            aa = "es_full" if a == "es_full_kept" else a
-            rs = [r for (x, i), r in R.items() if x == aa]
+        clean = {i for i in base if "\n- " not in R[("en", i)]["prefix"]}   # cut is in derived steps, not a fact copy
+        for a in ARMS + ["es_full_kept", "es_cont"] + [x + "@derived" for x in ARMS]:
+            aa = "es_full" if a == "es_full_kept" else a.split("@")[0]
+            rs = [r for (x, i), r in R.items() if x == aa and (i in clean or "@" not in a)]
             if a == "es_full_kept":
                 rs = [r for r in rs if r.get("ents_kept") and not r.get("leaks_final")]
             if not rs: continue
