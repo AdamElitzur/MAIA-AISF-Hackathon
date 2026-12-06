@@ -1,13 +1,13 @@
 ---
-title: Render selectivity, auditing and common-flag replay
-status: open
+title: Lead: integrate the three result handoffs
+status: claimed
 lane: analysis
-owner: -
-branch: -
-created: 2026-12-06 kickoff
+owner: alan-codex
+branch: main
+created: 2026-12-06 named team assignments
 result: -
 ---
 
 ## Done when
 
-- Join v2 fixture rows. Check the base-vs-adapter gate table, tie-aware AUROC, common-prompt contrast and paired bootstrap. Label synthetic figures.
+- Join the result rows and agree on one reproducible headline figure and supporting panels at 4:00.

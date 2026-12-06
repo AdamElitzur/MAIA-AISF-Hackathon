@@ -1,11 +1,11 @@
 ---
 title: Exercise independent audit and the flag-task fallback
-status: open
+status: deferred
 lane: monitor
 owner: -
 branch: -
 created: 2026-12-06 kickoff
-result: -
+result: Earlier flag-policy audit remains a labeled pilot. An intermediate reader is optional after the main result.
 ---
 
 ## Done when

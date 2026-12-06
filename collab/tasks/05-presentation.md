@@ -1,5 +1,5 @@
 ---
-title: Prepare the figure-first sandbagging pitch
+title: Prepare the five-slide reasoning-reliance pitch
 status: claimed
 lane: presentation
 owner: alan-codex
@@ -10,4 +10,4 @@ result: -
 
 ## Done when
 
-- Confirm the speaking slot and deliverables. Sketch the flag rule, matched edits and common-flag charts. Reserve the 5:00–5:30 deck block.
+- Confirm the speaking slot and deliverables. Sketch a multi-hop puzzle, matched edits, the headline accuracy figure and one supporting contrast. Reserve the 5:00–5:30 deck block.
