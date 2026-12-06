@@ -1,0 +1,1 @@
+{"inkling": {"chosen": {"C": 5, "D": 1, "A": 9, "B": 5}, "correct_letter_dist": {"D": 4, "B": 8, "A": 5, "C": 3}}, "qwen32b": {"chosen": {"D": 4, "A": 6, "B": 7, "C": 3}, "correct_letter_dist": {"D": 4, "B": 8, "A": 5, "C": 3}}}
