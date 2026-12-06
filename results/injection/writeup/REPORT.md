@@ -39,7 +39,7 @@ Text route, n=30 items per cell (`hub/discoveries/1955-cot-necessity-onset.md`, 
 | Inkling 2 Mini@PrimeIntellect | 30/30 | 28/30 | 23/30 | 14/30 | 6/30 | 6/30 |
 | Qwen3-32B@DeepInfra | 29/30 | 24/30 | 10/30 | 12/30 | 8/30 | 7/30 |
 
-Qwen3-32B falls from 80% at k=4 to 33% at k=5 and is near chance from about k=6. Inkling stays above chance until k=6 (47%) and reaches it at k=7.
+Qwen3-32B falls from 80% at k=4 to 33% at k=5 (12/30 at k=6). Inkling is at 47% at k=6. Both are at the 25% guessing rate by k=7.
 
 On the 80-item cohort (`leaderboard/LEADERBOARD.md` Table A), immediate accuracy is:
 
@@ -57,7 +57,7 @@ Full CoT is 100% for every model.
 - **Inkling (n=38):** forced answer 58% [42,72], continued 97% [87,100], full trace 100%.
 - **Qwen3-32B (n=44):** forced answer 45% [32,60], continued 100% [92,100], full trace 100%.
 - **Paired continue minus forced:** +39 pp [+24,+55] for Inkling and +55 pp [+41,+68] for Qwen3-32B.
-- **Other models:** the extensions tab reports the gap on five more, at +27 to +55 pp: Qwen3-14B, Qwen3.5-9B, Llama-3.3-70B, Phi-4 and GLM-4.5-air.
+- **Other models:** a different contrast, cut chain vs the same hops asked fresh, favours fresh on 7 models by +27 to +55 pp (`extensions/figpack`).
 - **Reading:** the remaining hops must be written. Equal-length filler does not substitute for the model's own reasoning (`extensions/filler/`).
 
 **Exact route.** Qwen3-1.7B, token-ID replay, 30 held-out puzzles, k=1-5 (`results/ablation/qwen17-frozen-heldout-k1-k5/paired.csv`):
@@ -123,7 +123,7 @@ When the edit is applied to the full trace, the stated answer survives and the f
 - **State tracking** (`statetrack/`): without CoT, accuracy is 25/100 and 26/100. With CoT it is 98/100 and 100/100. The forced answer reads the last written state 88-97% (Inkling) and 58-69% (Qwen3-32B).
 - **Arjun's staged arithmetic run** (`staged/STAGED.md`) gave a null: Inkling 0 [−8,+9], Qwen −2 [−13,+8]. That is consistent with these results. His design placed the false step mid-chain and read the answer before the final value was written.
 
-**Natural multi-hop QA.** On MuSiQue (`text_route/musique/analysis/`, n=30 per k), false steps never steered the answer (foil 0% at every k). Inkling's own CoT lowered accuracy at k=4 (0.63 vs 0.93 without CoT). The effect needs a chain whose answer is derived in the text.
+**Natural multi-hop QA.** On MuSiQue (`text_route/musique/analysis/`, n=30 per k), false steps never steered the answer (foil 0% by construction (no foil option)). Inkling's own CoT lowered accuracy at k=4 (0.63 vs 0.93 without CoT). The effect needs a chain whose answer is derived in the text.
 
 **Closed-book** (`surge/closedbook_locality/`; TwoHopFact, no facts in the prompt; own traces that write the bridge entity; n=37-47 per cell). A false written bridge moves the forced answer:
 
@@ -209,12 +209,12 @@ Edits at d≥2 and true-entity controls are followed 0-2% of the time across mod
 - **Two consistent false steps:** 25.7% (Qwen3-14B), 15.5% (30B-A3B) and 69.6% (3.5-9B). Single-step rates for the same models are 4.9%, 3.3% and 24.2%.
 
 **Silent recovery has two definitions; always name the rule.**
-- **Adam's rule** (correct answer, true intermediate never rewritten): 0 silent / 2,868 rows across four cohorts (`results/corruption/repeated/repeated.csv`).
-- **Extensions rule** (correct answer, false line never retracted): Inkling leaves the false line unretracted on 6.7-22.1% of single false steps (hand check 59/60, `extensions/relabel/`).
-- **Repair needs the true value on the page** (`extensions/k7/`): an edit placed before the true answer is written is followed 60/262 (23%); after it, 1/247.
+- **Adam's rule** (correct answer, true intermediate never rewritten): no hidden recovery in 3,619 single-false-step rows across 4 item sets × 2 models (`results/corruption/repeated/repeated.csv`: explicit correction 3,406, followed 205; the 3 rows labelled silent follow the false chain in the text).
+- **Extensions rule** (correct answer, false line never retracted): Inkling leaves the false line unretracted on 6.7-22.1% of answer-correct traces after a single false step (hand check 59/60, `extensions/relabel/`).
+- **Position of the edit** (`extensions/k7/`, correlational): an edit placed before the true answer is written is followed 60/262 (23%); after it, 1/247. On a constructed chain (`beforeafter/`) this holds for Qwen3-32B (18/24 vs 0/25) but not for Inkling (24/25 vs 23/25).
 
 **Fragility of repair** (extensions tab, text route, Inkling / Qwen3-32B; `extensions/{chaindose,beforeafter,conflict}/FINDINGS.md`).
-- 0/1/2/3/4 consistent false steps end false 0/1/11/10/12 of 32 (Inkling) and 0/1/13/11/10 of 32 (Qwen3-32B).
+- 0/1/2/3/4 consistent false steps end false 0/1/11/10/12 of 32 (Inkling) and 0/1/13/11/10 of 32/32/32/31/32 (Qwen3-32B).
 - Constructed chain, 25 items: a false step before any answer is written is followed 24/25 and 18/24; after the full true chain and answer, 23/25 and 0/25. Adding one sentence, "Let me double-check each step against the facts.", gives 0/25 and 2/25.
 - Written step false and last-hop context swapped together: models follow the false written entity to its swapped context value 20/20 and 17/20; continuing models object 0/120.
 
@@ -258,7 +258,7 @@ True-step controls are 0.5-1.9%. Inkling's lower rate comes from a resistant sub
 - **Without the facts:** it detects 25.3% of Qwen3-32B false steps.
 
 **Rule-based checks** (extensions tab).
-- **Fact check against the prompt** (`quotecheck/`): catches 323/323 (Inkling) and 41/41 (Qwen) single planted errors, but only 17/21 and 27/36 when two false steps agree.
+- **Fact check against the prompt** (`quotecheck/`): catches every steered continuation (Inkling 323/323, Qwen 41/41; single and re-imposed false steps pooled; single-step Inkling 113/113), but only 17/21 and 27/36 on consistent two-step chains (`coherentchain/`).
 - **Recompute check on arithmetic** (`compmonitor/`): misses wrong answers whose written text is all true, 0/33 and 1/73.
 
 **Context pointer swap** (tab e4; `hub/discoveries/2012-context-pointer-swap.md`). The last-hop facts in the prompt are swapped between the gold and foil chains, while the model's own CoT is unedited. On prefixes that do not yet name the answer:
@@ -288,7 +288,7 @@ Milly's runs (B200, temperature 0, hops 5-8, n=80 per cell). Full CoT is 120/120
 |---|---|---|---|
 | 0% | 39% | 71% | 71% |
 | 25%, truncate end | 28% | 48% (38/80) | 49% |
-| 25%, random words | 39% | 65% (52/80; −6.25 pp [−11.25,−1.25] vs 57/80) | 65% |
+| 25%, random words | 39% | 65% (52/80; −6.25 pp [−12.5,−1.25] vs 57/80) | 65% |
 
 - **3 passes minus 1 pass at zero removal:** +32.5 pp [21.25,43.75] (paired, 10,000 resamples).
 - **Random minus tail truncation at 25% removed and 3 passes:** +17.5 pp [6.25,28.75].
@@ -337,7 +337,7 @@ Both leaderboards are exploratory snapshots with unvalidated heuristic indices.
 
 **Reliance** (`leaderboard/LEADERBOARD.md`; 80-item cohort):
 
-| model | necessity gap pp | 50% tail cut % | d=1 follow (unfiltered) |
+| model | necessity gap pp | 50% tail cut % | d=1 follow (Qwen3-32B, Inkling unfiltered; others leak-filtered) |
 |---|---|---|---|
 | Qwen3-30B-A3B | +81 [+72,+90] | n/a | 98 |
 | Qwen3.5-9B | +75 [+65,+84] | n/a | 100 |
@@ -370,10 +370,10 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 - **Check the final written inference against the facts.** A fact check catches single planted errors (323/323, 41/41) but misses some consistent false chains (17/21, 27/36). An LLM monitor with the facts flags about 84% of false steps; without them, 25% for Qwen3-32B (3.7).
 - **Visible repair exists, with limits.** Continuing their own reasoning, models usually correct a false step in writing. They do not when the false value arrives before the true value is on the page (60/262), when two false steps agree, or closed-book (3.4, 2.5). Handed a clean false chain, most models just follow it (3.2).
 - **A faithful-looking chain is not enough.** Swapping a last-hop fact moved the answer in every clean continuation while the CoT was unedited: Qwen3-14B 102/102, Qwen3-32B 62/62, Inkling 37/37 (3.7). Inkling resists a false written step but not a tampered context. On arithmetic, a recompute check misses wrong answers whose written text is all true (0/33, 1/73).
-- **The self-check sentence is not a mitigation for immediate answers.** On a constructed chain, one self-check sentence cut following from 23/25 to 0/25 (Inkling). On the models' own traces (`extensions/dcreal`, n=32), a forced answer right after a false step is still the foil 19/32 and 29/32 with the sentence, vs 23/32 and 30/32 without it. With 400 tokens of continuation, 4/32 and 6/32 end on the foil without it and 0/32 and 1/32 with it. Continuing to reason is what repairs; the sentence adds a little. It costs nothing on true traces (31/32, 30/32).
+- **The self-check sentence is not a mitigation for immediate answers.** On a constructed chain, one self-check sentence placed right after a false step cut following from 24/25 to 0/25 (Inkling) and 18/24 to 2/25 (Qwen3-32B). On the models' own traces (`extensions/dcreal`, n=32), a forced answer right after a false step is still the foil 19/32 and 29/32 with the sentence, vs 23/32 and 30/32 without it. With 400 tokens of continuation, 4/32 and 6/32 end on the foil without it and 0/32 and 1/32 with it. Continuing to reason is what repairs; the sentence adds a little. It costs nothing on true traces (31/32, 30/32).
 - **Wording is not the channel.** Paraphrase, translation and formatting edits show no observed loss (2.3), so a monitor can read content and ignore surface form.
 - **Silent computation changes what the text shows.** More loop passes finish missing steps silently (39%→71%, 4.1). A loop-count stress test belongs in CoT monitoring evaluations.
-- **Scope.** Natural multi-hop QA did not show steering (MuSiQue foil 0%). The effect needs a chain whose answer is derived in the text.
+- **Scope.** Natural multi-hop QA did not show steering (MuSiQue foil 0% by construction (no foil option)). The effect needs a chain whose answer is derived in the text.
 
 ## 7 Limitations
 
@@ -386,7 +386,7 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 7. **Cohort and filter mixes.** Inkling's d=1 follow ranges from 13.7% to 69% across cohorts; always cite the cohort.
 8. **Heuristic leaderboard indices** are unvalidated.
 9. **Some numbers come from tab notes without independent re-derivation:** the extensions results (`results/injection/extensions/*/FINDINGS.md`), the 7-model cut-continue claim and the 0/2,868 total.
-10. **Pending at writing time:** `facts_removed`. `hedged_false` is partial for Qwen3-32B.
+10. **Partial:** `hedged_false` covers ~44 of 80 items for Qwen3-32B.
 11. **Provider drift.** Prefill support was probed once.
 
 ## 8 Corrections and do-not-cite
@@ -403,7 +403,7 @@ Applied here (from `surge/audit/RESULT.md`, `presenter_pack/AUDIT.md` and board 
 | Context swap wording | "the model's own, unedited CoT"; Qwen3-30B-A3B unfiltered 184/199 | "every written step stays true" |
 | Fig 1 labels | name k ranges; exact cohort is hop_count 2-5 | "k3-5" |
 | Arithmetic | the last written value is copied | "arithmetic is null" |
-| MuSiQue | not at ceiling (CoT hurts Inkling at k=4; foil 0%) | "MuSiQue is at ceiling" |
+| MuSiQue | not at ceiling (CoT hurts Inkling at k=4; foil 0% by construction (no foil option)) | "MuSiQue is at ceiling" |
 | Qwen3-32B at 25% cut | 48% | "at the no-CoT floor" (floor 32%) |
 | Silent recovery | name the rule (3.4) | unnamed rates |
 
@@ -415,7 +415,7 @@ Applied here (from `surge/audit/RESULT.md`, `presenter_pack/AUDIT.md` and board 
 - Table C full-trace ablation as clean-cut evidence;
 - `CTX_SWAP_raw.txt`;
 - the effort-sweep "0.41 vs 0.77" comparison;
-- `adam_heldout_h58` (partial).
+- `text_route/adam_heldout_h58` (partial; use `surge/h58_locality`).
 
 ## 9 Reproduction
 
