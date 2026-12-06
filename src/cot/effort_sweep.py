@@ -14,7 +14,7 @@ from .score import parse
 MODELS = {"inkling-2-mini": ("thinkingmachines/inkling-2-mini", "PrimeIntellect"),
           "qwen3-32b": ("qwen/qwen3-32b", "DeepInfra")}
 SETTINGS = {  # name -> reasoning object
-    "off": {"enabled": False},
+    "off": {"enabled": False}, "immediate": {"enabled": False}, "default": {"enabled": True},
     "minimal": {"effort": "minimal"}, "low": {"effort": "low"},
     "medium": {"effort": "medium"}, "high": {"effort": "high"},
     "mt64": {"max_tokens": 64}, "mt256": {"max_tokens": 256}, "mt1024": {"max_tokens": 1024},
@@ -37,8 +37,9 @@ def load_items(per_k, ks):
 
 def call(model, item, setting):
     mid, prov = MODELS[model]
-    body = {"model": mid, "messages": [{"role": "user", "content": prompt_text(item, "cot")}],
-            "temperature": 0.0, "seed": 0, "max_tokens": 6000, "reasoning": SETTINGS[setting],
+    imm = setting == "immediate"   # no_cot prompt + 64-token cap, same as backends.OpenRouter.no_cot
+    body = {"model": mid, "messages": [{"role": "user", "content": prompt_text(item, "no_cot" if imm else "cot")}],
+            "temperature": 0.0, "seed": 0, "max_tokens": 64 if imm else 6000, "reasoning": SETTINGS[setting],
             "provider": {"order": [prov], "allow_fallbacks": False}}
     row = {"model": model, "item_id": item["id"], "k": item["k"], "setting": setting}
     try:
@@ -131,9 +132,9 @@ def report(a):
     with open(OUT / "rows_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(S[0])); w.writeheader(); w.writerows(S)
     plot_settings = a.plot_settings.split(",")
-    cols = {"off": "#000000", "minimal": "#E69F00", "low": "#56B4E9", "medium": "#009E73",
+    cols = {"immediate": "#000000", "off": "#7F7F7F", "default": "#999999", "minimal": "#E69F00", "low": "#56B4E9", "medium": "#009E73",
             "high": "#D55E00", "mt64": "#CC79A7", "mt256": "#0072B2", "mt1024": "#F0E442"}
-    mk = {"off": "s", "minimal": "o", "low": "^", "medium": "D", "high": "v", "mt64": "P", "mt256": "X", "mt1024": "*"}
+    mk = {"immediate": "s", "off": "x", "default": "h", "minimal": "o", "low": "^", "medium": "D", "high": "v", "mt64": "P", "mt256": "X", "mt1024": "*"}
     plt.rcParams.update({"font.size": 13, "axes.titlesize": 14, "axes.labelsize": 14, "legend.fontsize": 12})
     fig, ax = plt.subplots(2, 2, figsize=(15, 10.5))
     for i, m in enumerate(MODELS):
@@ -165,10 +166,10 @@ def report(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); sp = p.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("run")
-    r.add_argument("--settings", default="off,minimal,low,medium,high")
+    r.add_argument("--settings", default="immediate,off,default,minimal,low,medium,high")
     r.add_argument("--models", default=",".join(MODELS))
     r.add_argument("--per-k", type=int, default=20); r.add_argument("--ks", default="1,2,3,4,5,6,7,8")
     r.add_argument("--workers", type=int, default=16)
-    q = sp.add_parser("report"); q.add_argument("--plot-settings", default="off,minimal,low,medium,high")
+    q = sp.add_parser("report"); q.add_argument("--plot-settings", default="immediate,off,default,minimal,low,medium,high")
     a = p.parse_args()
     run(a) if a.cmd == "run" else report(a)

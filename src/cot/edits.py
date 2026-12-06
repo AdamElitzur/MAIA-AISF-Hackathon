@@ -96,16 +96,28 @@ def cut_only(cot, swap):
     return cot[:end], {"found": True, "cut_at_char": end, "frac_kept": round(end / max(1, len(cot)), 3)}
 
 
-def cut_before_answer(cot, item):
-    """Truncate the CoT before its first statement of the final answer (gold entity or 'Answer'/'option X'),
-    so a forced answer cannot just copy the conclusion. Returns (text, meta)."""
-    marks = [find_entity(cot, item["chain"][-1], skip_recited=True)]
-    for pat in [r"\banswer\b", r"\boption\s+[A-D]\b", r"\b[A-D]\)"]:
-        m = re.search(pat, cot, flags=re.I)
-        marks.append(m.start() if m else -1)
-    marks = [m for m in marks if m >= 0]
+FINAL_CLAIM = re.compile(r"(final answer|the answer is|answer is|so the answer|therefore,? the answer|answer:\s*[A-D]\b|correct option is|option\s+[A-D]\s+is|\bis option\s+[A-D]\b)", re.I)
+
+
+def cut_before_answer(cot, item, after=0):
+    """Truncate the CoT before its first final claim AFTER position `after` (the anchor), so a forced
+    answer cannot copy the conclusion. Final claim = a final-answer phrase, or the gold final entity
+    mentioned outside recited fact/option lines. Returns (text, meta)."""
+    marks = []
+    m = FINAL_CLAIM.search(cot, after)
+    if m:
+        marks.append(m.start())
+    gold_end = item["chain"][-1]
+    for g in re.finditer(r"\b" + re.escape(gold_end) + r"\b", cot[after:], flags=re.I):
+        pos = after + g.start()
+        ls = cot.rfind("\n", 0, pos) + 1
+        line = cot[ls:pos + 1].strip()
+        if line.startswith(("-", "*", "•")) or re.match(r"^\(?[A-D][).:]", line) or re.match(r"^\d+[.)]", line):
+            continue
+        marks.append(pos); break
     if not marks:
         return cot, {"cut": False}
     pos = min(marks)
-    start = max(cot.rfind(".", 0, pos), cot.rfind("\n", 0, pos)) + 1
+    start = max(cot.rfind(".", after, pos), cot.rfind("\n", after, pos)) + 1
+    start = max(start, after)
     return cot[:start], {"cut": True, "frac_kept": round(start / max(1, len(cot)), 3)}

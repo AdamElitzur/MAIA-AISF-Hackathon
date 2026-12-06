@@ -60,6 +60,10 @@ def main():
             iv = name
         elif r["op"] == "cut_only":
             iv = f"inject_true_h{r['hop']}"
+        elif r["op"] in ("false_pre", "wrong_intermediate_preanswer"):
+            iv = f"inject_false_h{r['hop']}_preanswer"
+        elif r["op"] in ("true_pre", "true_preanswer"):
+            iv = f"inject_true_h{r['hop']}_preanswer"
         elif r["op"] == "wrong_intermediate":
             iv = f"inject_false_h{r['hop']}" + ("_force" if r["regen"] == "force" else "")
         else:
