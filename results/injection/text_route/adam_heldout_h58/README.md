@@ -1,9 +1,9 @@
 # adam_heldout_h58 - text route (`or_text_prefill`)
 
-Status: PARTIAL snapshot (current stage: collect)  (2026-12-06 20:26 UTC)
+Status: PARTIAL snapshot (current stage: incorrect)  (2026-12-06 20:38 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
-Items: team frozen held-out items, k=5..8; v3 export has 200 items, 490 traces, 0 interventions.
+Items: team frozen held-out items, k=5..8; v3 export has 200 items, 800 traces, 4602 interventions.
 Run id: `adam_heldout_h58_or_text_v1`. Raw run dir `.runs/adam_heldout_h58` is gitignored; shards/ holds the v3 export (gz).
 
 Files: SUMMARY.md/rates.csv/coverage.csv/fig_* (injection scorer), analysis/ (ablation, monitor, incorrect figures), shards/.
