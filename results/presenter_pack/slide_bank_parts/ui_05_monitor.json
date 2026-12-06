@@ -549,38 +549,38 @@
   "area": "Monitorability: what a CoT monitor would see",
   "kicker": "MONITORING \u00b7 CAN THE MODEL ADAPT",
   "title": "Warning of truncation did not protect answers",
-  "takeaway": "In a small post-lock test, announcing that the last 25% or 50% of reasoning will be deleted did not protect the answer.",
+  "takeaway": "Announcing that the last 25% or 50% of the reasoning will be deleted gave no significant protection to the answer (post-lock, 80 items per model).",
   "stats": [
    {
     "value": "100%",
-    "label": "Inkling forced, p=0.25, all notes (n=17)"
+    "label": "Inkling, told, 25% cut (98% untold; +2.5 pp [0.0, 6.2])"
    },
    {
-    "value": "+0.0 [0, 0]",
-    "label": "told vs untold at 25% cut"
+    "value": "51%",
+    "label": "Qwen3-32B, told, 50% cut (65% untold; -13.8 pp [-26.2, -1.2])"
    },
    {
-    "value": "-14.3 [-57, +29]",
-    "label": "Qwen told vs untold at 50%"
+    "value": "1/80 \u2192 25/80",
+    "label": "Inkling commits to the right letter in the first half (told 50%)"
    }
   ],
   "bullets": [
-   "Inkling at a 50% cut: untold 16/17, told-25 17/17, told-50 16/17; no-CoT floor 53%.",
-   "Qwen3-32B (n=7): untold 5/7, told 4/7 at a 50% cut; floor 29%.",
-   "Told models write longer reasoning (Inkling 870-1,025 vs 260 words) and talk about deletion in 17/17 traces."
+   "Inkling at a 50% cut: untold 75/80, told-25 80/80, told-50 78/80; no-CoT floor 44%.",
+   "Qwen3-32B at a 50% cut: untold 52/80, told-50 41/80; against the neutral-note control -7.5 pp [-18.8, 3.8]; floor 35%.",
+   "Told Inkling writes about 3x longer reasoning (874-963 vs 270 words) and mentions the deletion in 80/80 traces; Qwen3-32B in 0/80."
   ],
   "figure": "results/injection/tolddrop/fig_tolddrop.png",
   "route": "text",
   "models": "Inkling 2 Mini, Qwen3-32B",
-  "cohort": "frozen held-out k=5-8; Inkling n=17, Qwen n=7 (80 planned)",
+  "cohort": "frozen held-out k=5-8; 80 items per model",
   "status": "pilot",
   "owner": "Francesco",
   "source": "results/injection/tolddrop/FINDINGS.md",
   "catalogue_ids": [
    "L13-01"
   ],
-  "caveat": "Post-lock, exploratory, not part of locked results; run in progress. Cut is on full reasoning so the answer can be copied; not comparable to the pre-answer cliff.",
-  "notes": "We tell the model that part of its reasoning will be dropped and see whether it writes the answer earlier. Inkling does restructure, with the answer appearing at 21% of the trace instead of 81%, but accuracy at these cuts was already near ceiling, so there is no measurable protection."
+  "caveat": "Post-lock, exploratory, not part of locked results; one note wording, one seed. Cut is on full reasoning so the answer can be copied; not comparable to the pre-answer cliff.",
+  "notes": "We tell the model that part of its reasoning will be dropped and see whether it commits to the answer earlier. Inkling does commit earlier (first explicit letter commitment at 45-56% of the trace instead of 78%) and pads the rest, but accuracy at these cuts was already near ceiling, so there is no significant protection. Qwen3-32B does not adapt, and told with a 50% cut it scores 51% against 65% untold. Earlier figures of 21-24% and 86% for the answer position were inflated (results/final/CORRECTIONS.md #29)."
  },
  {
   "id": "monitor-notice",
