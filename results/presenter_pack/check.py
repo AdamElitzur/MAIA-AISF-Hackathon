@@ -124,6 +124,10 @@ def main():
            if "results/final/ALL_EXPERIMENTS.md" in trees["origin/main"] else []),
          *(["**Plain-English summary:** [`results/final/SUMMARY.md`](../final/SUMMARY.md); every figure on one local page: [`SUMMARY.html`](../final/SUMMARY.html) (open it from a checkout).", ""]
            if "results/final/SUMMARY.md" in trees["origin/main"] else []),
+         *(["**The one plain-language summary:** [`results/compiled/HUMAN_SUMMARY.md`](../compiled/HUMAN_SUMMARY.md)"
+             + ("; the one gallery: [`FIGURES/index.html`](../../FIGURES/index.html) (open locally)" if "FIGURES/index.html" in trees["origin/main"] else "") + ".", ""]
+           if "results/compiled/HUMAN_SUMMARY.md" in trees["origin/main"] else []),
+         *(["**Every result on one page:** `python3 src/loops/dashboard.py` (serves http://localhost:8791; section 11 lists every experiment, figure and board finding).", ""]),
          *(["**All figures in one place:** [`FIGURES/README.md`](../../FIGURES/README.md) (captions and source paths; the deck set is `FIGURES/01_deck/`).", ""]
            if "FIGURES/README.md" in trees["origin/main"] else []),
          "## Deck plan v2: slide figures", "",
