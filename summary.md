@@ -1,5 +1,7 @@
 # AISF Hackathon · human audit summary
 
+For the cross-lane evidence map, talking points, and open audit holds, read the [research guide](RESEARCH_GUIDE.md).
+
 ## Project question
 
 How much does answer quality depend on the written chain of thought, and when can a wrong written step or changed prompt fact steer the answer? Keep **necessity**, **faithfulness**, and **monitorability** distinct. A result about one answer readout does not establish what the model computed internally.

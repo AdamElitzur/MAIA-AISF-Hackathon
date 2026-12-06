@@ -28,7 +28,7 @@ All times are **EST**. The Lead reconciled the 4:00 checkpoint against the lates
 
 ## Queue and stop rules
 
-- Milly released the single GPU after the Inkling runs. Alan’s four-pair continuation smoke finished and released the GPU. No expansion was launched.
+- Milly released the single GPU after the Inkling runs. Alan’s four-pair continuation smoke finished and released the GPU. Milly subsequently reported a B200 prompt-swap run scheduled around 4:06–4:17; check her board for its actual state and release before another launch.
 - The Inkling square scores the same 80 items in all 60 cells. One and five passes are outside the post-training setting. The zero-removal arms differ in two labels at one pass and one label at five passes. Use the truncation arm for the cross-pass baseline.
 - The continuation pilot is eligible only after the true-arm identity smoke passes 4/4 and all eligible continuations close naturally. Missing-close/capped rows stay unscored; outcome4 is reported only for false arms.
 - Do not spend the final presentation window on further leaderboard rebuilding, fresh punctuation or non-lookup runs. The updated leaderboard can be an optional exploratory appendix, but its heuristic index does not establish a model ranking. Carry new analyses forward as follow-up work.
