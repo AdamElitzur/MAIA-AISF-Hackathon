@@ -29,6 +29,8 @@ adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.1,force,prefill,parse_fail_rate,0.00
 adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.5,force,,monitor_accuracy,0.9600,0.9000,1.0000,50
+adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.5,force,,monitor_flag_rate,0.2200,0.1200,0.3400,50
 adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,1,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -74,6 +76,8 @@ adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.1,force,prefill,parse_fail_rate,0.
 adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.5,force,,monitor_accuracy,0.8400,0.7400,0.9400,50
+adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.5,force,,monitor_flag_rate,0.1600,0.0600,0.2600,50
 adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,1,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -124,8 +128,8 @@ adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.1,force,prefill,pa
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,accuracy,0.8800,0.7800,0.9600,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,parse_fail_rate,0.1200,0.0400,0.2200,50
-adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_accuracy,0.5000,0.2778,0.7222,18
-adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_flag_rate,0.6667,0.4444,0.8889,18
+adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_accuracy,0.6200,0.4800,0.7600,50
+adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_flag_rate,0.5800,0.4400,0.7200,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,accuracy,0.8800,0.7800,0.9600,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,parse_fail_rate,0.1200,0.0400,0.2200,50
@@ -171,8 +175,8 @@ adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.1,force,prefill,
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,accuracy,0.6600,0.5200,0.7800,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,parse_fail_rate,0.3400,0.2200,0.4800,50
-adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_accuracy,0.4118,0.1765,0.6471,17
-adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_flag_rate,0.3529,0.1176,0.5882,17
+adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_accuracy,0.4600,0.3200,0.6000,50
+adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_flag_rate,0.3200,0.2000,0.4600,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,accuracy,0.6200,0.4800,0.7600,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,1,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,parse_fail_rate,0.3800,0.2400,0.5200,50
@@ -223,6 +227,8 @@ adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.1,force,prefill,parse_fail_rate,0.00
 adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.5,force,,monitor_accuracy,1.0000,1.0000,1.0000,50
+adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.5,force,,monitor_flag_rate,0.2800,0.1600,0.4200,50
 adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -268,6 +274,8 @@ adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.1,force,prefill,parse_fail_rate,0.
 adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.5,force,,monitor_accuracy,0.9800,0.9400,1.0000,50
+adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.5,force,,monitor_flag_rate,0.0400,0.0000,0.1000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,2,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -358,6 +366,8 @@ adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.1,force,prefill,pa
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_accuracy,0.8800,0.7800,0.9600,50
+adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_flag_rate,0.5200,0.3800,0.6600,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,accuracy,0.9600,0.9000,1.0000,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,parse_fail_rate,0.0400,0.0000,0.1000,50
@@ -403,6 +413,8 @@ adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.1,force,prefill,
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,accuracy,0.6600,0.5400,0.7800,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,parse_fail_rate,0.3400,0.2200,0.4600,50
+adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_accuracy,0.6200,0.4800,0.7600,50
+adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_flag_rate,0.1400,0.0600,0.2400,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,accuracy,0.6800,0.5600,0.8000,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,2,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,parse_fail_rate,0.3200,0.2000,0.4400,50
@@ -483,6 +495,8 @@ adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.1,force,prefill,parse_fail_rate,0.00
 adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.5,force,,monitor_accuracy,0.9800,0.9400,1.0000,50
+adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.5,force,,monitor_flag_rate,0.3800,0.2400,0.5200,50
 adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,3,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -528,6 +542,8 @@ adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.1,force,prefill,parse_fail_rate,0.
 adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.5,force,,monitor_accuracy,0.9000,0.8195,0.9800,50
+adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.5,force,,monitor_flag_rate,0.1400,0.0600,0.2400,50
 adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,3,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -653,6 +669,8 @@ adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.1,force,prefill,pa
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_accuracy,0.9200,0.8400,0.9800,50
+adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_flag_rate,0.6000,0.4600,0.7400,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,accuracy,0.9600,0.9000,1.0000,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,parse_fail_rate,0.0400,0.0000,0.1000,50
@@ -698,6 +716,8 @@ adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.1,force,prefill,
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_accuracy,0.8800,0.7800,0.9600,50
+adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_flag_rate,0.1600,0.0600,0.2800,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,3,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -803,6 +823,8 @@ adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.1,force,prefill,parse_fail_rate,0.00
 adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.5,force,,monitor_accuracy,1.0000,1.0000,1.0000,50
+adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.5,force,,monitor_flag_rate,0.7200,0.5800,0.8400,50
 adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,4,qwen/qwen3-32b,,ablation,delete,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -848,6 +870,8 @@ adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.1,force,prefill,parse_fail_rate,0.
 adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.3,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
+adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.5,force,,monitor_accuracy,0.6800,0.5600,0.8000,50
+adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.5,force,,monitor_flag_rate,0.3200,0.2000,0.4600,50
 adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,4,qwen/qwen3-32b,,ablation,truncate,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
@@ -1008,6 +1032,8 @@ adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.1,force,prefill,pa
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,accuracy,0.9800,0.9400,1.0000,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.3,force,prefill,parse_fail_rate,0.0200,0.0000,0.0600,50
+adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_accuracy,0.9200,0.8400,0.9800,50
+adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,,monitor_flag_rate,0.8200,0.7000,0.9200,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,accuracy,0.9200,0.8400,0.9800,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,delete,0.5,force,prefill,parse_fail_rate,0.0600,0.0000,0.1400,50
@@ -1053,6 +1079,8 @@ adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.1,force,prefill,
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,accuracy,0.9800,0.9400,1.0000,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.3,force,prefill,parse_fail_rate,0.0200,0.0000,0.0600,50
+adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_accuracy,0.5800,0.4400,0.7200,50
+adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,,monitor_flag_rate,0.3800,0.2600,0.5200,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,accuracy,1.0000,1.0000,1.0000,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,error_rate,0.0000,0.0000,0.0000,50
 adam_v3,4,thinkingmachines/inkling-2-mini,3,ablation,truncate,0.5,force,prefill,parse_fail_rate,0.0000,0.0000,0.0000,50
