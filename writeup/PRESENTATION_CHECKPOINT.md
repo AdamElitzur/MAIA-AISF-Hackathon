@@ -23,4 +23,4 @@ We built a synthetic benchmark where each answer can be traced to a known path t
 
 ## Delivery
 
-Freeze reporting inputs at 4:35 p.m. EST. Build and open-check the presentation PDF from 5:00–5:30. Submit slides, the repository link and the reflection by 6:00. Alan holds the presenter and submission handoff until a human confirms who will present. The [broader pitch](PITCH.md) is the backup figure index.
+Freeze reporting inputs at 4:35 p.m. EST. Build and open-check the presentation PDF from 5:00–5:30. Submit slides, the repository link and the reflection by 6:00. Alan holds the presenter and submission handoff until a human confirms who will present. The [team results index](../results/SHARED_RESULTS.md) lists additional figures.
