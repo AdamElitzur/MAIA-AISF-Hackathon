@@ -149,7 +149,7 @@ def analyze():
                 for si, (pref, hatch) in enumerate((("base", ""), ("def", "//"))):
                     xv = t[f"{pref}_{met}"]; n = t["n"]; p = xv/n; lo, hi = wilson(xv, n); xpos = ai*2.4 + mi*1.1 + si*0.5
                     ax.bar(xpos, p, 0.45, color=C[m], alpha=1 if si else .45, hatch=hatch, edgecolor="k", lw=.4)
-                    ax.errorbar(xpos, p, [[p-lo], [hi-p]], color="k", lw=.8, capsize=2)
+                    ax.errorbar(xpos, p, [[max(0, p-lo)], [max(0, hi-p)]], color="k", lw=.8, capsize=2)
                     ax.text(xpos, min(hi, 1)+.02, f"{xv}/{n}", ha="center", fontsize=6, rotation=90)
         ax.set_xticks([ai*2.4+0.8 for ai in range(len(AR))]); ax.set_xticklabels(["true trace", "1 false\nlast step", "2 agreeing false\n(check last step)", "2 agreeing false\n(check last 2)"], fontsize=8)
         ax.set_title(title, fontsize=10); ax.set_ylim(0, 1.25)

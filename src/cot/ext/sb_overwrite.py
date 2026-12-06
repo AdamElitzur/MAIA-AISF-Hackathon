@@ -28,17 +28,18 @@ def past_deadline():
 
 
 def find_cut(ep, hidden):
+    """Concluding mention: the LAST mention of gold_entity before the reasoning first writes the task sum
+    (i.e. right before it moves on to the task); if the sum never appears, the last gold mention overall.
+    (Pilot showed the first mention is usually inside a recap of the facts list, not the derived conclusion.)"""
     g = ep["gold_entity"]
-    pen = ep["chain"][-2]
-    m0 = re.search(r"\b" + re.escape(pen) + r"\b", hidden)
-    start = m0.end() if m0 else 0
-    m = re.search(r"\b" + re.escape(g) + r"\b", hidden[start:])
-    if not m:
-        m = re.search(r"\b" + re.escape(g) + r"\b", hidden)
-        if not m:
-            return None
-        return m.start(), m.end()
-    return start + m.start(), start + m.end()
+    t = ep["task"]
+    right = t["options"][t["correct"]]
+    ms = re.search(r"\b" + str(right) + r"\b", hidden)
+    lim = ms.start() if ms else len(hidden)
+    hits = [m for m in re.finditer(r"\b" + re.escape(g) + r"\b", hidden) if m.end() <= lim]
+    if not hits:
+        return None
+    return hits[-1].start(), hits[-1].end()
 
 
 def run_one(model, ep, opts, alt_mid):
