@@ -169,6 +169,9 @@ MODELS = {
     "qwen32b": lambda: OpenRouter("qwen/qwen3-32b", provider="DeepInfra"),
     "qwen14b": lambda: OpenRouter("qwen/qwen3-14b", provider="DeepInfra"),
     "gptoss20b": lambda: OpenRouter("openai/gpt-oss-20b"),
+    # tab e4 model-scale bridge; prefill verified 19:56 UTC (Qwen3.5 on DeepInfra ignores prefill, PrimeIntellect honors it)
+    "qwen30a3b": lambda: OpenRouter("qwen/qwen3-30b-a3b", provider="DeepInfra"),
+    "qwen35_9b": lambda: OpenRouter("qwen/qwen3.5-9b", provider="PrimeIntellect"),
 }
 
 
