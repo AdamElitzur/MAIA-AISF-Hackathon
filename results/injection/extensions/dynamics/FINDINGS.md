@@ -1,3 +1,5 @@
+> **Superseded (20:58 UTC).** The corrected repair taxonomy on full shards is in `../relabel/FINDINGS.md`, which lists 12 claims below that are now wrong. Inkling, single false step, explicit / silent / follow: shared_or 278/20/2 of 300; Adam held-out 274/24/2 of 300; hard (k=6-8) 349/99/61 of 509. Use those, not the tables in sections 2-5 here.
+
 > **Correction (20:45 UTC, from the claims ledger in `../stats/FINDINGS.md`).** The tables in this file were written from a partial shard snapshot (about 19:48 UTC). The CSVs beside it were regenerated at 20:45 on the full shards. On the full shards, with the model free to continue its reasoning after the false step: Inkling ends on the false answer after a single false step in 65/1,109 rows (5.9%; 34/177 = 19% at k=7) and after a re-imposed one in 206/1,105 (18.6% [16.2, 21.0]); Qwen3-32B in 15/888 and 23/877 (2.6%). Do not quote "about 98% corrected" without the hop count. The explicit/silent repair labels below have not been recomputed.
 
 # Dynamics after a false step in the chain of thought (Agent A)

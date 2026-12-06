@@ -121,7 +121,7 @@ def analyze():
     for r in rows: g[(r["model"], r["level"], r["k"])].append(r)
     out = []
     for key in sorted(g):
-        rs = g[key]; n = len(rs); c = sum(r["correct"] for r in rs); lo, hi = wilson(c, n)
+        rs = g[key]; n = len(rs); c = sum(r["correct"] for r in rs); _, lo, hi = wilson(c, n)
         cv = [comp_vis(r) for r in rs if r["level"] != "default"]
         k = key[2]
         out.append({"model": key[0], "level": key[1], "k": k, "n": n, "acc": round(c / n, 3), "wilson_lo": round(lo, 3), "wilson_hi": round(hi, 3),
@@ -134,7 +134,9 @@ def analyze():
                     "named_any": round(sum(r["named_any"] for r in rs) / n, 3),
                     "comply_visible": round(sum(cv) / n, 3) if cv else "",
                     "has_reasoning_channel": round(sum(r["has_reasoning_channel"] for r in rs) / n, 2),
-                    "pred_none": sum(r["pred"] is None for r in rs)})
+                    "pred_none": sum(r["pred"] is None for r in rs),
+                    "acc_parsed": round(sum(r["correct"] for r in rs) / max(1, sum(r["pred"] is not None for r in rs)), 3),
+                    "capped": sum(r["finish"] == "length" for r in rs)})
     with open(OUT / "frontier.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, out[0].keys()); w.writeheader(); w.writerows(out)
     for o in out: print(o)
@@ -145,7 +147,7 @@ def analyze():
         for a, m in zip(ax, MODELS):
             for o in out:
                 if o["model"] != m: continue
-                a.scatter(max(o["words_per_hop_total"], 0.1), o["acc"], marker=mk[o["level"]], c=plt.cm.viridis(KS.index(o["k"]) / 4), s=45)
+                a.scatter(max(o["words_per_hop_total"], 0.1), o["acc"], marker=mk[o["level"]], color=plt.cm.viridis(KS.index(o["k"]) / 4), s=45)
             a.axhline(.25, ls=":", c="gray"); a.axhline(.9, ls="--", c="r", lw=.6)
             a.set_xscale("log"); a.set_title(f"{m} (text route, n=15 per point)"); a.set_xlabel("median total reasoning+reply words per hop")
         ax[0].set_ylabel("accuracy"); 
