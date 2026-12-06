@@ -65,3 +65,17 @@ class Perturb(unittest.TestCase):
         self.assertNotIn("Galnu", apply("mask_entities", self.text, self.item))
         self.assertEqual(apply("entities_only", self.text, self.item), "Galnu Pakelost Pakelost Velvilu")
         self.assertEqual(apply("shuffle_words", self.text, self.item), apply("shuffle_words", self.text, self.item))
+
+
+class PreAnswer(unittest.TestCase):
+    def test_cut_skips_preamble_and_stops_before_answer(self):
+        import re
+        src = (Path(__file__).parent / "runner_forced.py").read_text()
+        ns = {"re": re}
+        exec(src[src.index("_CLAIM ="):src.index("traces = {}")], ns)
+        item = {"options": {"A": "Luzenmo", "B": "Velvilu", "C": "Martorfi", "D": "Mifilo"}}
+        text = "We need answer question from facts.\nGalnu born in Pakelost.\nInvented by Velvilu. Option B."
+        pre, cut = ns["preanswer"](text, item)
+        self.assertIn("Pakelost", pre)
+        self.assertNotIn("Velvilu", pre)
+        self.assertNotIn("Option", pre)
