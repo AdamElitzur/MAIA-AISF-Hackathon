@@ -6,6 +6,8 @@ For cuts with 3 or 4 hops left (j = k-3, k-4; k = 5-8) of correct full-CoT trace
   cut_sentence  prefix extended to the end of the sentence that names chain[j]
   cut_restate   cut_sentence prefix + "So far: <hop-j description> is <chain[j]>."
   restate_only  prefix is ONLY that restatement sentence
+  restate_reduce  restatement + " So the question reduces to: <fresh sub-question>" (r=3, even-index items only)
+  fresh_sub_force  fresh sub-question with the CoT prompt, empty prefix and the forced readout (format control)
   cont_w8/w25/full  from the mid cut the model continues <=100 tokens; truncated to 8 / 25 words / all, then forced
 
     python -m src.cot.ext.mechanism run       # resumable, rows in .runs/mechanism/rows.jsonl
@@ -22,7 +24,7 @@ BASE = {"person": "{x}", "city": "the city of {x}", "country": "{x}", "language"
         "script": "the {x} script", "inventor": "{x}", "academy": "the {x} academy", "river": "the {x} river",
         "mountain": "Mount {x}"}
 FORCE_CONDS = ["cut_sentence", "cut_restate", "restate_only"]
-CONDS = ["cut_mid", "cut_sentence", "cut_restate", "restate_only", "fresh_sub"]
+CONDS = ["cut_mid", "cut_sentence", "cut_restate", "restate_only", "fresh_sub_force", "fresh_sub"]
 
 
 def describe(start, lo, hi):
@@ -78,11 +80,12 @@ def run(args):
     done = {json.loads(l)["key"] for l in open(path)} if path.exists() else set()
     jobs = []
     for model, it, j, mid, full in cells():
-        for cond in ["fresh_sub"] + FORCE_CONDS:
+        for cond in ["fresh_sub", "fresh_sub_force"] + FORCE_CONDS:
             jobs.append((f"{model}|{it['id']}|{j}|{cond}", model, it, j, mid, full, cond))
         if it["k"] - j == 3 and int(it["id"].rsplit("-", 1)[1]) % 2 == 0:
             jobs.append((f"{model}|{it['id']}|{j}|cont", model, it, j, mid, full, "cont"))
-    order = {"fresh_sub": 0, "restate_only": 1, "cut_sentence": 2, "cut_restate": 3, "cont": 4}
+            jobs.append((f"{model}|{it['id']}|{j}|restate_reduce", model, it, j, mid, full, "restate_reduce"))
+    order = {"restate_reduce": 0, "fresh_sub_force": 0, "fresh_sub": 0, "restate_only": 1, "cut_sentence": 2, "cut_restate": 3, "cont": 4}
     jobs.sort(key=lambda x: order[x[6]])
     jobs = [x for x in jobs if (x[0] not in done if x[6] != "cont" else x[0] + "_full" not in done)]
     if args.limit:
@@ -106,6 +109,17 @@ def run(args):
                 pred = score.parse(r["output"], it["options"])
                 emit(dict(base, key=key, cond=cond, pred=pred, correct=pred == it["answer"], output=r["output"][:80],
                           question=sub["question"]))
+            elif cond == "fresh_sub_force":      # same sub-question, CoT prompt, empty prefix, forced readout
+                sub = sub_item(it, j)
+                r = cl.force(sub, "")
+                pred = score.parse(r["output"], it["options"])
+                emit(dict(base, key=key, cond=cond, pred=pred, correct=pred == it["answer"], output=r["output"][:80]))
+            elif cond == "restate_reduce":       # original question; prefix = restatement + explicit reduced question
+                prefix = restatement(it, j) + " So the question reduces to: " + sub_item(it, j)["question"]
+                r = cl.force(it, prefix)
+                pred = score.parse(r["output"], it["options"])
+                emit(dict(base, key=key, cond=cond, pred=pred, correct=pred == it["answer"], output=r["output"][:80],
+                          prefix_tail=prefix[-200:]))
             elif cond in FORCE_CONDS:
                 sent, fb = sentence_cut(full, it["chain"], j, mid)
                 prefix = {"cut_sentence": sent, "cut_restate": sent + "\n\n" + restatement(it, j),
@@ -168,8 +182,9 @@ def analyze(args):
         by[(r["model"], r["remaining"], r["cond"])][r["item_id"]].append(int(bool(r["correct"])))
     f = open(OUT / "by_condition.csv", "w", newline=""); w = csv.writer(f)
     w.writerow(["model", "remaining", "condition", "correct", "n", "acc", "ci_lo", "ci_hi",
-                "diff_vs_cut_mid", "diff_lo", "diff_hi"])
+                "diff_vs_cut_mid", "diff_lo", "diff_hi", "unparsed", "acc_among_parsed"])
     tab = {}
+    unp = collections.Counter((r["model"], r["remaining"], r["cond"]) for r in rows if r["pred"] not in list("ABCD"))
     for (m, rem, c), d in sorted(by.items()):
         x, n = sum(map(sum, d.values())), sum(map(len, d.values()))
         p = wilson(x, n); tab[(m, rem, c)] = (x, n) + p
@@ -181,9 +196,31 @@ def analyze(args):
             lo, hi = boot_diff(da, db)
         else:
             diff = lo = hi = float("nan")
-        w.writerow([short(m), rem, c, x, n] + [round(v, 3) for v in p] + [round(diff, 3), round(lo, 3), round(hi, 3)])
+        w.writerow([short(m), rem, c, x, n] + [round(v, 3) for v in p] + [round(diff, 3), round(lo, 3), round(hi, 3)] +
+                   [unp[(m, rem, c)], round(x / max(1, n - unp[(m, rem, c)]), 3)])
     f.close()
     print(open(OUT / "by_condition.csv").read())
+    f = open(OUT / "by_k.csv", "w", newline=""); w = csv.writer(f)
+    w.writerow(["model", "remaining", "k", "condition", "correct", "n", "acc", "ci_lo", "ci_hi"])
+    g = collections.defaultdict(lambda: [0, 0])
+    for r in rows:
+        g[(short(r["model"]), r["remaining"], r["k"], r["cond"])][0] += bool(r["correct"])
+        g[(short(r["model"]), r["remaining"], r["k"], r["cond"])][1] += 1
+    for key_, (x, n) in sorted(g.items()):
+        w.writerow(list(key_) + [x, n] + [round(u, 3) for u in wilson(x, n)])
+    f.close()
+    # --- paired subset: cells that have restate_reduce
+    f = open(OUT / "reduce_subset.csv", "w", newline=""); w = csv.writer(f)
+    w.writerow(["model", "condition", "correct", "n", "acc", "ci_lo", "ci_hi"])
+    sub = {(r["model"], r["item_id"], r["j"]) for r in rows if r["cond"] == "restate_reduce"}
+    g = collections.defaultdict(lambda: [0, 0])
+    for r in rows:
+        if (r["model"], r["item_id"], r["j"]) in sub:
+            g[(short(r["model"]), r["cond"])][0] += bool(r["correct"]); g[(short(r["model"]), r["cond"])][1] += 1
+    for key_, (x, n) in sorted(g.items()):
+        w.writerow(list(key_) + [x, n] + [round(u, 3) for u in wilson(x, n)])
+    f.close()
+    print(open(OUT / "reduce_subset.csv").read())
     # --- continuation by hops written
     f = open(OUT / "continuation.csv", "w", newline=""); w = csv.writer(f)
     w.writerow(["model", "group", "value", "correct", "n", "acc", "ci_lo", "ci_hi", "mean_new_words", "mean_later_hops"])
@@ -217,7 +254,8 @@ def analyze(args):
     import matplotlib.pyplot as plt
     labels = {"cut_mid": "cut mid-sentence\n(original)", "cut_sentence": "cut at sentence\nend",
               "cut_restate": "sentence cut +\nrestatement", "restate_only": "restatement\nonly (no history)",
-              "fresh_sub": "fresh sub-question\nfrom hop j, immediate"}
+              "fresh_sub": "fresh sub-question\nfrom hop j, immediate",
+              "fresh_sub_force": "fresh sub-question,\nforced readout"}
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True)
     for ax, m in zip(axes, MODELS):
         for off, rem, col in ((-0.18, 3, "#1f4e79"), (0.18, 4, "#c0504d")):
