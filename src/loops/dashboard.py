@@ -674,6 +674,53 @@ def owner_of(path):
             return who
     return "Team"
 
+# Findings stated in the written reports (SHARED_RESULTS, REPORT, FINAL_RESULTS, NARRATIVE, RESEARCH, CORRECTIONS) that the
+# sections above do not state; collected by a 5-agent audit at 21:40Z. (source, finding, figure or folder, route)
+DOC_FINDINGS = [
+    ("SHARED / REPORT 3.7", "gpt-4o-mini monitor flags a false last step 84.0% (Inkling) / 84.7% (Qwen3-32B) at 6–7% false alarms with the facts; without facts Qwen 25% (17% FA), Inkling 76% (27% FA); it names the injected value in ~48% of flags", "results/injection/surge/monitor_falsestep/", "text"),
+    ("NARRATIVE / REPORT", "Fact check catches 323/323 Inkling and 41/41 Qwen steered continuations (single-step Inkling 113/113), but only 17/21 and 27/36 on consistent 2-step chains (false alarms 0/59, 2/66)", "results/injection/extensions/coherentchain/fig_coherentchain.png", "text"),
+    ("SHARED E", "Two consistent false steps end false 21/80 (26%) Inkling and 36/102 (35%) Qwen3-32B, vs one false step 0/80 and 6/103", "results/injection/extensions/coherentchain/fig_coherentchain.png", "text"),
+    ("SHARED / FINAL E2", "Consistent 2-step chain gets through 25.7% (Qwen3-14B, n=366), 15.5% (30B-A3B, n=375), 69.6% (Qwen3.5-9B), vs single step 4.9 / 3.3 / 24.2%", "results/injection/text_route/e4_scale/fig_budget.png", "text"),
+    ("SHARED / CORRECTIONS 18", "Repeated corruption after 2 insertions: Inkling 240/1,036 (23.2%) frozen k=5–8, 101/509 synthetic k=6–8; Qwen3-32B 23/347 (6.6%); control 1/3,621 (10,856 rows)", "results/corruption/repeated/repeated.png", "text"),
+    ("CORRECTIONS 17 / REPORT 3.4", "No hidden recovery in 3,619 rows (3,406 explicit corrections, 94.1%; 205 followed; 3 right by letter while the text concludes the decoy). On neutral text 7/9 models stay on the decoy", "results/corruption/repeated/", "text"),
+    ("SHARED E", "Answer-correct Inkling traces keep an unretracted false statement 6.7 / 8.1 / 22.1% [18.5, 26.2] across 3 cohorts; hand-check 59/60", "results/injection/extensions/relabel/fig_relabel.png", "text"),
+    ("SHARED E / CORRECTIONS 16", "Repair mostly happens because the answer was already written: false step before the answer 60/262 followed, after 1/247; at k≤5, 570/600 rows are after-answer; Inkling 10/140 at k=6, 34/177 at k=7", "results/injection/extensions/beforeafter/", "text"),
+    ("REPORT 2.1 / CLAIMS_CHECK", "No-CoT onset by depth (n=30 per cell): Qwen3-32B 24/30 (k=4), 10/30 (k=5), 12/30 (k=6); Inkling 23/30 (k=5), 14/30 (k=6), 6/30 (k=7, 8); full CoT 30/30 everywhere. e4 pooled no-CoT 22–29% vs CoT 99.5–100%", "results/injection/surge/story_figure/", "text"),
+    ("FINAL B7", "Hops answerable without CoT (k50): Inkling 5.40 [5.05, 5.70] vs Qwen3-32B 4.35 [4.05, 4.90], difference 1.05 [0.45, 1.50]; flat from 4 to 8 distractor chains", "results/injection/extensions/capacity/capacity_curves.png", "text"),
+    ("SHARED B", "k50 identical under 3 no-CoT wordings (Inkling 5.15 ×3; Qwen 4.05 / 4.00 / 3.90); 0/360 calls returned reasoning text", "results/injection/extensions/nocotprompt/", "text"),
+    ("SHARED E / REPORT 2.5", "Arithmetic: no-CoT 30/100 and 37/100 vs CoT 139/139 and 140/140; a mid-chain false value still ends correct 99/119 (Inkling) and 107/116 (Qwen); half-written arithmetic chain Qwen 46/117 vs fresh 89/117", "results/injection/extensions/nonlookup/fig_nonlookup.png", "text"),
+    ("SHARED C", "State tracking: no-CoT 25/100 and 26/100 vs CoT 98/100 and 100/100; cut vs fresh 39% vs 70% (+32) and 40% vs 77% (+37)", "results/injection/extensions/figpack/fig2_hops_needed.png", "text"),
+    ("SHARED F / FINAL F1", "MuSiQue (natural questions): false steps never steer (165/165, 160/161); Inkling's own CoT hurts at k=4 (0.63 vs 0.93 no-CoT, n=30); no foil exists, so foil 0% is by construction", "results/injection/text_route/musique/analysis/fig_ablation.png", "text"),
+    ("FINAL F2", "Closed-book TwoHopFact: Inkling full CoT 0.433 vs no-CoT 0.642 (50.8% unparsed); Qwen 0.733 vs 0.725; false step lands on the foil 9/43 vs 3/45", "results/injection/surge/closedbook_locality/", "text"),
+    ("FINAL F3", "Cross-task pilot: MuSiQue 9/9 labels unchanged under every edit (72/72 rows); TwoHopFact 11/15 correct, labels change 2/15 to 4/15", "results/ablation/cross-task-robustness/figure.png", "exact (Qwen3-32B decoded text)"),
+    ("REPORT 5 / FINAL D4", "Leaderboard necessity gap +81 to +56 pp; rule-based faithfulness index Inkling 0.85, Qwen3-14B 0.98, others 0.81–0.99 (comparable only at equal parts)", "results/injection/leaderboard/LEADERBOARD.md", "text"),
+    ("FINAL A6", "Own-reasoning false last step, other families: Phi-4 39/40, Qwen3.5-9B 37/40, GLM-4.7-Flash 27/33, Llama-3.3-70B 25/40, Inkling 16/40 (11 unparseable)", "results/corruption/more_models/README.md", "text"),
+    ("FINAL A5", "Inkling d=1 follow by depth: 6/18 at k=5, 8/12 at k=7, 8/13 at k=8; Inkling no-CoT is 20/20 at k=5, so it resists where it can compute silently", "results/injection/text_route/e4_scale/fig_gap_by_k.png", "text"),
+    ("SHARED A", "Clean d=1 follow for Qwen sizes 86/90 (14B), 90/95 (30B-A3B), 81/83 (3.5-9B); d≥2 2/748; controls 0/287 matched, 0/1,041 all positions", "results/injection/text_route/e4_scale/fig_e4.png", "text"),
+    ("SHARED B / FINAL B5", "Dropping only the last-step sentence vs random words: 71 vs 93% (14B), 80 vs 97% (3.5-9B), 60 vs 68% (30B-A3B, n.s.); depends on how parse failures are scored", "results/injection/text_route/e4_scale/QUOTE_LASTDEL.md", "text"),
+    ("FINAL D3", "A false entity in a quoted line is followed more than in the model's own sentence: 134/574 vs 19/574 (3.5-9B), 31/717 vs 0/718, 15/384 vs 2/384", "results/injection/text_route/e4_scale/QUOTE_LASTDEL.md", "text"),
+    ("FINAL B6", "Placeholder vs delete is null: Qwen 142/142; Inkling −2.0 pp [−9.3, +4.7]; near ceiling because gold is still present in 91% / 78% of edited inputs", "results/ablation/shared_or-plan3/paired.png", "text"),
+    ("SHARED C", "Cut-vs-fresh controls: equal fact lists gap −20 to −40 pp (Inkling), −23 to −37 pp (Qwen); at T=0.7 +35 / +32 pp; filler 20/36 and 10/36 vs own reasoning 32/36 and 36/36", "results/injection/extensions/prunedcut/", "text"),
+    ("SHARED C", "Re-anchoring: Qwen 40/52 (restating the entity only 23/52); 14B +15 [3, 27]; 3.5-9B +3 [−8, 15]; the models' own restatements are not load-bearing (61→63/95)", "results/injection/extensions/reanchor/", "text"),
+    ("NARRATIVE / FINAL 2.7", "Cut with 3 hops left: forced 22/38 (58%) and 20/44 (45%) vs continuing 37/38 and 44/44. Inkling reading Qwen text 110/112 vs own text 96/112, partly a cut artifact (28/112)", "results/injection/extensions/cutcontinue/fig_cutcontinue.png", "text"),
+    ("REPORT 3.4 / 4.4", "Words written before the true entity is restored: Inkling 9, Qwen 16; explicit correction markers Inkling 62%, Qwen 99%", "results/injection/surge/recovery_latency/", "text"),
+    ("REPORT 2.3 / 2.4", "Qwen order sensitivity: shuffling the last third −13.9 pp [−21.5, −7.6], first third 0, full reverse −21.5; Inkling within ±5. Full-trace ablation hides reliance: answer change after a 50% cut 0.39 / 0.68 vs 0.03 / 0.10 on the full trace", "results/injection/surge/answer_change/", "text"),
+    ("FINAL B3 / REPORT 4.1", "Native Inkling, 3 passes, 50% removed: tail cut 30/80 vs random 48/80 (−22.5 pp [−32.5, −12.5]); at 1 pass 28% / 39%, at 5 passes 49% / 65%", "results/loops/square/fig_square.png", "exact (Inkling, B200)"),
+    ("REPORT 4.1 / CORRECTIONS 26", "Repair needs passes: 80/80 at 3 passes vs 49/80 at 1 pass (31 hit the token budget, 0 wrong); median repair 696 vs 295 tokens", "results/loops/fig_loops.png", "exact (Inkling, B200)"),
+    ("REPORT 4.1 / RESEARCH round 8", "Native \"no-CoT\" answered A on 80/80 (letter bias); cut point is median 16% (1 pass) / 28% (3 passes), not 50%; prompt swap at 1 pass +72.5 pp [62.5, 82.5]", "results/injection/extensions/exactcut/", "exact (Inkling, B200)"),
+    ("SHARED B", "Effort sweep: ~34 (Inkling) to ~42 (Qwen) words per hop; effort changes length, not accuracy (20/20 at each k). Visible reply 30–100× shorter at 60/60 while Inkling's hidden reasoning grows 244 → 327–492 words", "results/injection/effort_sweep/fig_effort.png", "text"),
+    ("RESEARCH round 8", "Reversing every written name: 19/32 and 17/32, restored to 30/32 when the context is reversed too; wrong alias legend 18/36 and 33/36; double-check sentence leaves 19/32 and 29/32 following (vs 23/32, 30/32), after 400 tokens 4/32 and 6/32 (0/32, 1/32 with it); a false 2-step chain sticks when facts are far (Inkling 26/32 vs 15/32); entity-pair monitor 36/36 on Spanish vs English keyword monitor 11/36; digits removed 20/70 vs 70/70", "results/injection/extensions/whichname/", "text"),
+]
+CAVEATS = [
+    "Headline cohort: the 350 / 331 items mix k=1–5 (269/350 Qwen d=1 rows) with k=6–8; at k=6–8 alone Qwen follows 0.815 (n=81), Inkling 0.432 (n=74).",
+    "Reproducibility: <code>python -m src.eval.headline</code> and most text-route figures read <code>.runs/</code>, which is not in git; committed summaries are the record.",
+    "Provenance: Qwen3-1.7B has two revisions across runs; the Llama-3.3-70B provider differs between runs (DeepInfra vs Groq); Inkling at 3 passes on OpenRouter is unverified.",
+    "\"The answer is the last written entity\" needs a qualifier (round 8): no single name carries it, and names must resolve against the context.",
+    "Inkling parse failures are not random (up to ~56%; no_punct_one_line 45/80); punctuation results hold among parsed answers.",
+    "No multiple-comparison correction is applied across the project; \"21 of 23 survive Holm\" covers only the extensions ledger.",
+    "Cut-vs-fresh denominators: 61/95 vs 95/95 (NARRATIVE, RESEARCH) supersede 65/105 vs 105/105 on the shared page.",
+]
+
 
 def sec_everything():
     files = tracked()
@@ -780,6 +827,8 @@ def sec_everything():
 (copies in <code>FIGURES/</code> collapsed onto their source), and <b>{len(bare)}</b> result folders with tables but no figure. Status comes from the catalogue: only <i>final</i> rows back a claim; <i>stale</i>, <i>excluded</i> and <i>failed</i> are listed so nothing is hidden.
 Text route and exact route are never pooled.</p>
 <h3 class="sub">Where to read more</h3><ul class="small">{doc_html}</ul>
+<h3 class="sub">Caveats that apply across sections</h3><ul class="small">{"".join(f"<li>{c}</li>" for c in CAVEATS)}</ul>
+<h3 class="sub">Findings in the written reports not stated above ({len(DOC_FINDINGS)})</h3><details><summary>Numbers from SHARED_RESULTS, REPORT, FINAL_RESULTS, NARRATIVE, RESEARCH and CORRECTIONS, with their figure</summary><div style='overflow-x:auto'><table class='cat'><tr><th>source</th><th>route</th><th>finding</th><th></th><th>figure or folder</th></tr>{"".join(f"<tr><td>{E(a)}</td><td>{E(r)}</td><td colspan=2>{E(b)}</td><td><a href='{REPO_URL}/tree/main/{E(c)}'><code>{E(c)}</code></a></td></tr>" for a, b, c, r in DOC_FINDINGS)}</table></div></details>
 <h3 class="sub">Experiments, by person</h3>{exp_html}
 <h3 class="sub">Figures, by folder</h3>{gal}
 <h3 class="sub">Result folders with no figure</h3><ul class="small">{bare_html or '<li>none</li>'}</ul>
