@@ -1,0 +1,120 @@
+{
+  "section": "More experiments (catalogue audit)",
+  "order": 91,
+  "owner": "audit 1",
+  "slides": [
+    {
+      "type": "figure",
+      "kicker": "BACKUP · COMPOSITE STORY FIGURE · FOUR PANELS",
+      "title": "Story figure: four panels in one",
+      "lede": "One composite of the whole argument: reasoning is needed, the last step steers, cutting it hurts, and passes matter.",
+      "figure": "results/injection/surge/story_figure/story.png",
+      "stats": [
+        {
+          "label": "FALSE STEP, D=1, QWEN3-32B",
+          "big": "82%",
+          "sub": "n=350 items, text route",
+          "accent": true
+        },
+        {
+          "label": "INKLING 2 MINI",
+          "big": "25%",
+          "sub": "n=331 items, text route"
+        }
+      ],
+      "bullets": [
+        "Full CoT is 100% at every hop; immediate accuracy is 33% (Qwen) and 77% (Inkling) at k=5.",
+        "3-pass trace read at 3 passes 57/80 vs 31/80 at 1 pass (Inkling, native, 50% cut)."
+      ],
+      "footer": "Panels A-C text route (n=30 per hop; headline pools); panel D Inkling native exact tokens, k=5-8, n=80 per cell. Source: results/injection/surge/story_figure/RESULT.md",
+      "notes": "This is the single composite figure from the surge run. Panel A shows written reasoning is needed from about five hops. Panel B shows a false last step is followed 82 percent by Qwen and 25 percent by Inkling, near zero one step earlier. Panel C shows the cliff when the end of the reasoning is cut. Panel D shows a trace written with three passes is read better with three passes than one. Text route and exact route are never pooled.",
+      "status": "backup"
+    },
+    {
+      "type": "figure",
+      "kicker": "APPENDIX · PLACEHOLDER FILLERS · TEXT ROUTE · N=150",
+      "title": "Dash or space for deleted words",
+      "lede": "Replacing half the words with a dash or a space does not change answers beyond what parsing explains.",
+      "figure": "results/ablation/shared_or-plan3/paired.png",
+      "stats": [
+        {
+          "label": "QWEN3-32B DELETE-HALF",
+          "big": "150/150",
+          "sub": "dash 145/150, space 146/150",
+          "accent": true
+        },
+        {
+          "label": "INKLING DELETE-HALF",
+          "big": "135/150",
+          "sub": "dash 132/150, space 138/150"
+        }
+      ],
+      "bullets": [
+        "Valid labels in all arms: Qwen 142/142 each arm; Inkling 114/115 delete, 115/115 dash and space."
+      ],
+      "footer": "Text route (OpenRouter prefill), shared_or_text_v1 scores, 150 puzzles per model, malformed labels counted wrong, paired bootstrap. Source: results/ablation/shared_or-plan3/README.md",
+      "notes": "This offline audit asks whether swapping deleted words for a placeholder changes the forced answer. For Qwen the small differences come entirely from the parser failing to read a label. For Inkling the paired differences are within about two points with wide intervals. It gives no evidence that placeholders preserve token positions; that needs the native replay.",
+      "status": "appendix"
+    },
+    {
+      "type": "bullets",
+      "kicker": "BACKUP · ADAM_X · TWO MODELS · 56-80 PUZZLES",
+      "title": "Three more false-step variants",
+      "lede": "Tampered prompt, consistent false chain and quoted wording, text route, Qwen3-32B and Inkling 2 Mini, 80 held-out puzzles.",
+      "bullets": [
+        "Swapped prompt fact, forced answer follows: Qwen 65/79 (82%), Inkling 50/80 (62%); controls 0/79, 1/80.",
+        "Two-step false chain, reasoning kept: Qwen 17/66 (26%), Inkling 8/56 (14%); one false step 2/66, 2/56.",
+        "Quoted vs own wording: Qwen 12/152 vs 0/152; Inkling 1/210 vs 21/210 (opposite directions).",
+        "Last-step sentence dropped, forced correct: Qwen 66/79 (84%), Inkling 50/79 (63%, 28 unparseable)."
+      ],
+      "footer": "Text route (OpenRouter prefill), temperature 0, 3 passes for Inkling; one sample per puzzle, Inkling forced readout often unparseable. Source: results/corruption/adam_x/README.md, summary.csv",
+      "notes": "These three small studies extend the false-step result. A prompt whose last fact is swapped steers the forced answer in both models. A coherent two-step false chain survives continued reasoning more often than one false step. Quoting the false fact has opposite effects in the two models. Cells are 56 to 80 puzzles, one provider each, so treat them as backup.",
+      "status": "backup"
+    },
+    {
+      "type": "bullets",
+      "kicker": "BACKUP · FOUR-WAY OUTCOMES · TOKENIZER · NATIVE AUDIT",
+      "title": "Outcome labels and audit notes",
+      "lede": "Explicit correction dominates after one false step; two audits constrain the native placeholder and square readings.",
+      "bullets": [
+        "One false step, reasoning continues, followed: Qwen3-32B 13/426 (3.0%), Inkling 52/420 (10.4%).",
+        "Qwen3-1.7B tokenizer: fillers keep ID length in 3/3 bodies, 0/3 round-trip decoded text; needs native IDs.",
+        "Native square audit: 4,800/4,800 scores present; 0% edit arms differ on 2/0/1 labels at 1/3/5 passes.",
+        "e4 raw export (45,396 rows) recounts two-step chain: 94/366 (14B), 58/375 (30B-A3B), 156/224 (3.5-9B)."
+      ],
+      "footer": "Text route for outcomes (Qwen 426 rows/78 items from board note, Inkling 420 rows/80 items). Sources: results/injection/leaderboard/extra/four_outcomes.csv; results/final/all_experiments.csv rows L7-02, L9-01, L11-05, L12-02",
+      "notes": "These rows are catalogued results without their own slide. The four-way outcome table shows that after a single false step both models mostly correct it in words. The tokenizer check shows why placeholder substitution has to be replayed with native token IDs. The square audit and the raw export are bookkeeping that support the headline numbers. The Qwen outcome count comes from a board note whose refresh is not yet committed.",
+      "status": "appendix"
+    },
+    {
+      "type": "bullets",
+      "kicker": "NULL · NOT RUN · PROPOSED OR DEFERRED",
+      "title": "Planned but never run",
+      "lede": "Four catalogued experiments have no result. They are listed so the gap is explicit.",
+      "bullets": [
+        "Blind monitor of false steps (03-blind-monitor): deferred, never run; no result file.",
+        "Adapter training (06-train-adapter): deferred, never run; no result file.",
+        "Last derived step vs random 50% cut, three item types: 0 run; 40-item smoke set proposed.",
+        "Monitor-notice 25% tail cut: launched after the 4:25 stop; no rows committed (max 96 calls)."
+      ],
+      "footer": "No data. Sources: results/final/all_experiments.csv rows BD-blind_monitor, BD-train_adapter, L9-04, L11-11 (status not run)",
+      "notes": "Four items in the catalogue never produced results. The blind monitor and adapter tasks were deferred. The post-lock cross-task tail-versus-random pilot was proposed with a cost cap but not launched. The monitor-notice pilot started after the stop time with no committed rows. We make no claim from any of them.",
+      "status": "null"
+    },
+    {
+      "type": "bullets",
+      "kicker": "FAILED · INFRASTRUCTURE AND RECORDS",
+      "title": "Infrastructure failures and records",
+      "lede": "One GPU failure, one missing config folder and two design pages that carry no new results.",
+      "bullets": [
+        "Inkling varloop failed on H100 (sm_100 cubins only); relaunched on one B200, as are all native runs.",
+        "configs/actor/ not present on main or the replay branch; not a result.",
+        "Hub backlog: 14 idea cards, 6 experiment cards; no new numbers, status lines stale, do not cite.",
+        "SHARED_RESULTS.md: consolidation page with 8 evidence lines; cite the underlying rows instead."
+      ],
+      "footer": "No new data. Sources: results/final/all_experiments.csv rows L11-02, AL-actor_configs, L12-03, L12-08; results/injection/hub/README.md",
+      "notes": "These catalogue rows are failures and bookkeeping. The H100 launch failed because the Inkling kernels target Blackwell, which is why the native runs used a B200. The actor config folder was never committed. The hub cards and shared results page summarise work already catalogued elsewhere, so numbers should be cited from the underlying rows.",
+      "status": "failed"
+    }
+  ]
+}
