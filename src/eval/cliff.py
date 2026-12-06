@@ -56,7 +56,8 @@ def main():
     for model, (fine, abl, lb) in MODELS.items():
         cond = defaultdict(lambda: defaultdict(list))  # (op,p) -> item -> [correct]
         counts = defaultdict(lambda: [0, 0])           # (op,p) -> [total, null]
-        words = defaultdict(list)
+        words = {}
+        seen = set()
         src = defaultdict(set)
         for run in (fine, abl):
             for r in rows(R / run / "interventions.jsonl"):
@@ -69,6 +70,9 @@ def main():
                     pass
                 src[(op, p)].add(run)
                 counts[(op, p)][0] += 1
+                if (op, p) == ("pre_truncate", 0.0):
+                    seen.add(r["item_id"])
+                    words[r["item_id"]] = r["edit_meta"]["n_words"]
                 if r["pred"] is None:
                     counts[(op, p)][1] += 1
                     continue
@@ -82,7 +86,7 @@ def main():
         for r in rows(R / lb / "traces.jsonl"):
             if r["mode"] == "no_cot" and r["pred"] is not None:
                 floor[r["item_id"]].append(bool(r["correct"]))
-        ids = sorted(set(k_of) & set(cond[("pre_truncate", 0.0)]) & set(floor))
+        ids = sorted(set(k_of) & seen & set(floor))
         mean_words = sum(words[i] for i in ids) / len(ids)
         fl = acc(None, ids, floor)
         flci = boot(ids, lambda s: acc(None, s, floor), rng)
@@ -150,12 +154,12 @@ def figure(res):
                                fmt="none", ecolor=c, alpha=.4, capsize=2, lw=1)
         for j in (0, 1):
             ax[0][j].axhline(r["floor"][0], color=c, ls=":", lw=1.5)
-            ax[0][j].text(0.99, r["floor"][0] + .012, f"{short} no-CoT floor", color=c, ha="right",
-                          transform=ax[0][j].get_yaxis_transform(), fontsize=8)
+            ax[0][j].text(0.3, r["floor"][0] - .035, f"{short} no-CoT floor", color=c, ha="right",
+                          transform=ax[0][j].transAxes if False else ax[0][j].get_yaxis_transform(), fontsize=8)
     ax[0][0].set_xlabel("fraction p of pre-answer CoT removed")
     ax[0][1].set_xlabel("mean words removed (p x mean pre-answer words per model)")
-    ax[0][0].set_title("A. Accuracy vs p (truncate solid, random delete dashed; 95% item-bootstrap)")
-    ax[0][1].set_title("A'. Same, x-axis in words removed")
+    ax[0][0].set_title("A. Accuracy vs p (solid truncate, dashed delete; 95% CI)", fontsize=10)
+    ax[0][1].set_title("A'. Same, x = words removed", fontsize=10)
     for a in ax[0]:
         a.set_ylabel("forced-answer accuracy"); a.set_ylim(0, 1.02); a.grid(alpha=.25)
     ax[0][0].legend(fontsize=7.5, loc="lower left")
@@ -168,7 +172,7 @@ def figure(res):
             a.plot(ps, [d[p][0] for p in ps], "-o", ms=3, color=kc[k], label=f"k={k}")
             a.fill_between(ps, [d[p][1] for p in ps], [d[p][2] for p in ps], color=kc[k], alpha=.08, lw=0)
             a.axhline(d["floor"], color=kc[k], ls=":", lw=1)
-        a.set_title(f"B. {model}: truncate by hop count (n=20 per k; dotted = no-CoT floor)")
+        a.set_title(f"B. {model.split(' @')[0]}: truncate by k (n=20/k; dotted=floor)", fontsize=10)
         a.set_xlabel("fraction p removed"); a.set_ylabel("accuracy"); a.set_ylim(0, 1.02); a.grid(alpha=.25)
         a.legend(fontsize=8, ncol=4, loc="lower left")
     fig.tight_layout()
@@ -189,7 +193,7 @@ def report(res):
          "and for delete), floor = `no_cot` rows of `lb_inkling2mini` / `lb_qwen3_32b`. Rows with `pred` null (parse failures, e.g. the model "
          "runs on after the letter) are excluded from numerator and denominator; counts below. Accuracy = correct / valid rows; CIs resample items.", ""]
     for model, r in res.items():
-        L += [f"## {model}", "", f"Items: {len(r['ids'])} (shared by all arms); mean pre-answer words {r['mean_words']:.0f}; "
+        L += [f"## {model}", "", f"Items: {len(r['ids'])} (all items with a p=0 row; per-cell valid counts in cliff_table.csv); mean pre-answer words {r['mean_words']:.0f}; "
               f"no-CoT floor {pct(r['floor'][0])} [{pct(r['floor'][1])}, {pct(r['floor'][2])}].", "",
               "| op | p | words removed (mean) | acc [95% CI] | vs p=0 [95% paired CI] | vs floor [95% paired CI] | null pred / rows |",
               "|---|---|---|---|---|---|---|"]
