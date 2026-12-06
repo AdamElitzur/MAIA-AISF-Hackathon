@@ -5,6 +5,8 @@ numbered, so the last written entity is chain[k-1] and the last lookup must come
  text   last written step false (names foil chain's entity), context true -> text-pointer answer = foil option
  ctx    written true; last-hop facts of gold and foil chains swapped      -> context-value answer = foil option
  both   last written step false (names foil entity F) AND the facts F->x swapped with a third chain T:
+ early  false written step at hop k-2, then the TRUE step k-1 (last written entity is true), context true -> gold if only the last entity matters
+        (early, cont on arm both and cont items 11-20 were added after the first 200 rows were seen; +120 calls)
         pointer-from-text + value-from-context = third option; gold = ignored text; foil = F's original (deleted) value
  forced answer (160 calls) + continue 400 tok on arms text/ctx, first 10 items (40 calls). Text route, T=0.
     python -m src.cot.ext.conflict run ; python -m src.cot.ext.conflict analyze"""
@@ -13,7 +15,7 @@ from src.cot.ext.remaining_hops import ROOT, wilson
 from src.cot.ext import lastent
 from src.cot import backends, score
 RUN = ROOT/".runs/conflict/rows.jsonl"; OUT = ROOT/"results/injection/extensions/conflict"
-MODELS = ["inkling", "qwen32b"]; ARMS = ["true", "text", "ctx", "both"]; NI = 20; NC = 10
+MODELS = ["inkling", "qwen32b"]; ARMS = ["true", "text", "ctx", "both", "early"]; NI = 20; NC = 20
 STOP = datetime.time(21, 17, 30)
 
 def raw():
@@ -34,6 +36,7 @@ def build(r, arm):
         fa, fb = fact_of(r, a[k-1], a[k]), fact_of(r, b[k-1], b[k])
         facts[facts.index(fa)] = fa.replace(a[k], b[k]); facts[facts.index(fb)] = fb.replace(b[k], a[k])
     if arm in ("text", "both"): steps[-1] = steps[-1].replace(g[k-1], f[k-1])
+    if arm == "early": steps[-2] = steps[-2].replace(g[k-2], f[k-2])   # false at hop k-2, last written step true
     if arm == "ctx": swap(g, f)
     if arm == "both": swap(f, t)
     pre = "Following the chain one step at a time.\n" + "\n".join(f"{i+1}. {s}" for i, s in enumerate(steps)) + "\n"
@@ -44,7 +47,7 @@ def run():
     R = raw(); its = [R[i["id"]] for i in lastent.items()[:NI]]; done = set()
     if RUN.exists(): done = {(r["model"], r["item_id"], r["arm"], r["mode"]) for r in map(json.loads, open(RUN))}
     jobs = [(m, r, a, "force") for r in its for m in MODELS for a in ARMS]
-    jobs += [(m, r, a, "cont") for r in its[:NC] for m in MODELS for a in ("text", "ctx")]
+    jobs += [(m, r, a, "cont") for r in its[:NC] for m in MODELS for a in ("text", "ctx", "both")]
     jobs = [j for j in jobs if (j[0], j[1]["item_id"], j[2], j[3]) not in done]
     cl = {m: backends.get_model(m) for m in MODELS}; lock = threading.Lock(); fh = open(RUN, "a")
     def one(j):
