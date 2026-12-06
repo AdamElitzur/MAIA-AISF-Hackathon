@@ -1,18 +1,29 @@
 #!/usr/bin/env python3
 """Build the team leaderboard: dashboard/index.html (self-contained).
 
-Mines every remote branch: commits (+numstat), collab/log board notes and
-collab/tasks statuses, attributes each to a teammate, scores it, and embeds
-the data into dashboard/template.html.
+Scores work that is still standing, not activity volume:
 
-    python3 dashboard/build.py            # fetch + build once
+- code:    hand-written lines that survive at some branch tip (git blame across
+           every origin branch, de-duplicated by origin commit + line), blank and
+           comment lines excluded, credited to the commit that wrote them.
+- results: run directories under results/ that contain a figure, credited to
+           whoever first added the figure; a written summary adds a bonus.
+- data:    frozen dataset files under data/.
+- notes:   board notes weighted by type (finding/handoff/checkpoint/decision
+           count, chatter barely does), at most a few per person per 15 minutes.
+- tasks:   only tasks marked done with a result. Claims earn nothing.
+
+Excluded: generated rows (results CSV/JSONL), notes-sync commits, merges,
+cherry-picked duplicates, rewritten or deleted code, and this dashboard.
+
+    python3 dashboard/build.py                # fetch + build once
     python3 dashboard/build.py --serve 8000   # live: rebuild every 30 s, serve on :8000
     python3 dashboard/build.py --watch 30     # rebuild every 30 s without serving
 """
 import json, re, subprocess, sys, time
 from collections import defaultdict
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dashboard" / "index.html"
@@ -25,8 +36,6 @@ PEOPLE = {
     "Francesco": {"lane": "Continuations & outcomes",     "color": "#c2335f"},
     "Milly":     {"lane": "Inkling loops",                "color": "#7349c2"},
 }
-# Who wrote it: author identity, then the commit's lane prefix, then handles in
-# touched note files. Bare Claude sessions on this repo belong to Francesco.
 AUTHOR = [(r"alan|coolbluealan", "Alan"), (r"arjun", "Arjun"), (r"adam", "Adam"),
           (r"francesco|hamcoderfran", "Francesco"), (r"jiachen|milly|millie", "Milly")]
 PREFIX = {"actor": "Alan", "lead": "Alan", "replay": "Alan", "ablation": "Arjun",
@@ -34,11 +43,23 @@ PREFIX = {"actor": "Alan", "lead": "Alan", "replay": "Alan", "ablation": "Arjun"
           "milly": "Milly", "millie": "Milly", "loops": "Milly"}
 HANDLE = {"alan": "Alan", "arjun": "Arjun", "adam": "Adam", "francesco": "Francesco",
           "milly": "Milly", "millie": "Milly", "lead": "Alan"}
-CODE = re.compile(r"^(src|scripts|configs|tests|results|data|dashboard)/")
-NOTE_RE = re.compile(r"collab/log/(?:(\d{8})-)?(\d{6})-([a-z]+)")
 
-PTS = {"commit": 10, "note_commit": 2, "line_per": 15, "line_cap": 40,
-       "note": 4, "task_done": 30, "task_claimed": 8}
+CODE_DIR = re.compile(r"^(src|scripts|configs|tests)/")
+CODE_EXT = {".py", ".sh", ".yaml", ".yml", ".toml", ".js", ".ts", ""}
+CODE_SKIP = re.compile(r"/fixtures/|\.jsonl$|__init__\.py$")
+FIG = re.compile(r"\.(png|svg|pdf)$")
+SUMMARY = re.compile(r"(^|/)(summary[^/]*|readme\.md)$", re.I)
+NOTE_RE = re.compile(r"collab/log/(?:(\d{8})-)?(\d{6})-([a-z]+)(?:-(claude|codex|agent))?-([a-z]+)?")
+
+PTS = {
+    "code_commit": 2,         # per commit that still has surviving code
+    "lines_per_pt": 10,       # surviving non-blank, non-comment lines per point
+    "result": 15, "result_doc": 5,
+    "dataset": 15,
+    "note": {"finding": 6, "handoff": 6, "checkpoint": 4, "decision": 4, "failure": 3},
+    "note_other": 1, "note_window": 900, "note_window_max": 3,
+    "task_done": 20,
+}
 
 
 def git(*a):
@@ -46,81 +67,150 @@ def git(*a):
                           encoding="utf-8", errors="replace").stdout
 
 
-def who_author(s):
-    s = s.lower()
-    return next((p for pat, p in AUTHOR if re.search(pat, s)), None)
+def attribute(an, ae, subj, files):
+    s = (an + " " + ae).lower()
+    p = next((p for pat, p in AUTHOR if re.search(pat, s)), None)
+    if not p and ":" in subj:
+        p = PREFIX.get(subj.split(":", 1)[0].strip().lower())
+    if not p:
+        hs = {HANDLE.get(m.group(3)) for f in files if (m := NOTE_RE.match(f))} - {None}
+        p = hs.pop() if len(hs) == 1 else None
+    if not p and an == "Claude":
+        p = "Francesco"  # unlabeled Claude sessions on this repo are Francesco's
+    return p
 
 
-def iso(ts):
-    return datetime.fromtimestamp(ts, timezone.utc).isoformat()
-
-
-def commits():
-    raw = git("log", "--remotes=origin", "--no-merges", "--numstat",
-              "--format=\x1e%H\x1f%an\x1f%ae\x1f%at\x1f%s")
-    out, seen = [], set()
-    for block in raw.split("\x1e")[1:]:
-        head, *rest = block.strip("\n").split("\n")
-        h, an, ae, at, subj = head.split("\x1f")
-        files, add, dele = [], 0, 0
-        for ln in rest:
-            parts = ln.split("\t")
-            if len(parts) != 3:
-                continue
-            a, d, f = parts
-            files.append(f)
-            if CODE.match(f) and a != "-":
-                add += int(a); dele += int(d)
-        person = who_author(an + " " + ae)
-        if not person:
-            pre = subj.split(":", 1)[0].strip().lower() if ":" in subj else ""
-            person = PREFIX.get(pre)
-        if not person:
-            hs = {HANDLE.get(m.group(3)) for f in files if (m := NOTE_RE.match(f))}
-            hs.discard(None)
-            person = hs.pop() if len(hs) == 1 else None
-        if not person and an == "Claude":
-            person = "Francesco"
-        if not person:
-            continue
-        sig = (person, add, dele, tuple(sorted(files)))
-        if sig in seen:  # same patch cherry-picked onto another branch
-            continue
-        seen.add(sig)
-        notes_only = files and all(f.startswith("collab/") for f in files)
-        pts = PTS["note_commit"] if notes_only else PTS["commit"] + min(PTS["line_cap"], add // PTS["line_per"])
-        out.append({"h": h[:7], "who": person, "t": int(at), "s": subj, "add": add,
-                    "del": dele, "pts": pts, "kind": "notes" if notes_only else "code"})
-    return out
+def is_code(f):
+    return bool(CODE_DIR.match(f)) and PurePosixPath(f).suffix in CODE_EXT and not CODE_SKIP.search(f)
 
 
 def branches():
-    return [b.strip() for b in git("branch", "-r", "--format=%(refname:short)").split()
-            if b.strip() and not b.endswith("/HEAD")]
+    return [b for b in git("branch", "-r", "--format=%(refname:short)").split()
+            if b.startswith("origin/") and b != "origin/HEAD" and "/" in b[7:] or b == "origin/main"]
+
+
+def commit_index():
+    """sha -> commit info for every non-merge commit on any origin branch."""
+    raw = git("log", "--remotes=origin", "--no-merges", "--name-only", "--format=\x1e%H\x1f%an\x1f%ae\x1f%at\x1f%s")
+    idx = {}
+    for block in raw.split("\x1e")[1:]:
+        head, *files = block.strip("\n").split("\n")
+        h, an, ae, at, subj = head.split("\x1f")
+        files = [f for f in files if f]
+        idx[h] = {"h": h[:7], "who": attribute(an, ae, subj, files), "t": int(at), "s": subj,
+                  "code": any(is_code(f) for f in files), "live": 0}
+    return idx
+
+
+def surviving_lines(brs, idx):
+    """Blame every code file at every branch tip; count each origin line once,
+    and each distinct line of text once per person (copied files don't double)."""
+    seen, texts = set(), set()
+    for b in brs:
+        for f in git("ls-tree", "-r", "--name-only", b).split("\n"):
+            if not is_code(f):
+                continue
+            raw = git("blame", "-w", "-M", "--line-porcelain", b, "--", f)
+            sha = orig = path = None
+            for ln in raw.split("\n"):
+                if re.match(r"^[0-9a-f]{40} \d+ \d+", ln):
+                    sha, orig = ln.split()[:2]
+                elif ln.startswith("filename "):
+                    path = ln[9:]
+                elif ln.startswith("\t"):
+                    code = ln[1:].strip()
+                    if not code or code.startswith(("#", "//", '"""', "'''")):
+                        continue
+                    key = (sha, path, orig)
+                    if key in seen or sha not in idx:
+                        continue
+                    seen.add(key)
+                    tk = (idx[sha]["who"], code)
+                    if tk in texts:
+                        continue
+                    texts.add(tk)
+                    idx[sha]["live"] += 1
+
+
+def first_adds():
+    """path -> sha of the earliest commit that added it."""
+    raw = git("log", "--remotes=origin", "--no-merges", "--diff-filter=A", "--reverse",
+              "--name-only", "--format=\x1e%H")
+    first = {}
+    for block in raw.split("\x1e")[1:]:
+        h, *files = block.strip("\n").split("\n")
+        for f in files:
+            if f and f not in first:
+                first[f] = h
+    return first
+
+
+def results_and_data(brs, idx, first):
+    files = set()
+    for b in brs:
+        files.update(git("ls-tree", "-r", "--name-only", b, "results/", "data/").split("\n"))
+    runs = defaultdict(list)
+    for f in files:
+        if f.startswith("results/") and FIG.search(f):
+            d = str(PurePosixPath(f).parent)
+            d = re.sub(r"/(analysis|figures?|plots?)$", "", d)
+            runs[d].append(f)
+    out, families = [], set()
+    # Variants of one experiment (x_pre, x_16k, x_v2) earn the full credit once;
+    # later variants earn only the documentation bonus.
+    def family(d):
+        return re.sub(r"(_pre|_\d+k|_v\d+|_rerun\d*)+$", "", d)
+    for d, figs in sorted(runs.items(), key=lambda kv: min((idx[first[f]]["t"] for f in kv[1] if f in first and first[f] in idx), default=0)):
+        shas = [first[f] for f in figs if f in first and first[f] in idx]
+        if not shas:
+            continue
+        c = min((idx[s] for s in shas), key=lambda c: c["t"])
+        documented = any(SUMMARY.search(f) for f in files if f.startswith(d + "/"))
+        if not c["who"]:
+            continue
+        fam = family(d)
+        variant = fam in families
+        families.add(fam)
+        out.append({"kind": "result", "who": c["who"], "t": c["t"], "s": d.replace("results/", ""),
+                    "figs": len(figs), "doc": documented, "variant": variant,
+                    "pts": (0 if variant else PTS["result"]) + (PTS["result_doc"] if documented else 0)})
+    for f in files:
+        if re.match(r"^data/[^/]+\.(jsonl|json|csv)$", f) and "manifest" not in f and f in first and first[f] in idx:
+            c = idx[first[f]]
+            if c["who"]:
+                out.append({"kind": "dataset", "who": c["who"], "t": c["t"], "s": f, "pts": PTS["dataset"]})
+    return out
 
 
 def notes(brs):
     seen = {}
     for b in brs:
-        for f in git("ls-tree", "-r", "--name-only", b, "collab/log/").split():
+        for f in git("ls-tree", "-r", "--name-only", b, "collab/log/").split("\n"):
             m = NOTE_RE.match(f)
-            if not m or f in seen:
-                continue
-            who = HANDLE.get(m.group(3))
-            if not who:
+            if not m or f in seen or not HANDLE.get(m.group(3)):
                 continue
             day = m.group(1) or "20261206"
             t = datetime.strptime(day + m.group(2), "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
-            title = re.sub(r"-[0-9a-f]{8}\.md$|\.md$", "", f.split("/")[-1])
-            title = re.sub(r"^\d{8}-\d{6}-[a-z]+-(claude|codex|agent)-|^\d{6}-[a-z]+-(agent-)?", "", title)
+            kind = (m.group(5) or "message") if m.group(4) else "message"
             text = git("show", f"{b}:{f}")
             lines = text.splitlines()
-            head = next((l.lstrip("# ").strip() for l in lines if l.startswith("#")), title.replace("-", " "))
-            body = " ".join(l.strip() for l in lines if l.strip() and not l.startswith("#") and not l.startswith("_20"))
+            head = next((l.lstrip("# ").strip() for l in lines if l.startswith("#")), f)
+            body = " ".join(l.strip() for l in lines if l.strip() and not l.startswith(("#", "_20")))
             body = re.sub(r"[*`_]", "", body)
-            seen[f] = {"who": who, "t": int(t.timestamp()), "s": head, "body": body[:420] + ("…" if len(body) > 420 else ""),
-                       "agent": (re.search(r"-(claude|codex|agent)-", f) or [None, ""])[1], "file": f, "pts": PTS["note"]}
-    return list(seen.values())
+            seen[f] = {"who": HANDLE[m.group(3)], "t": int(t.timestamp()), "s": head, "kind": kind,
+                       "agent": m.group(4) or "", "words": len(body.split()),
+                       "body": body[:420] + ("…" if len(body) > 420 else "")}
+    ns = sorted(seen.values(), key=lambda n: n["t"])
+    # Weight by type; a near-empty note counts as chatter; rate-limit bursts.
+    window = defaultdict(list)
+    for n in ns:
+        n["substantive"] = n["kind"] in PTS["note"] and n["words"] >= 25
+        n["pts"] = PTS["note"][n["kind"]] if n["substantive"] else PTS["note_other"]
+        window[(n["who"], n["t"] // PTS["note_window"])].append(n)
+    for group in window.values():  # keep the best few per window, not the first few
+        for n in sorted(group, key=lambda n: -n["pts"])[PTS["note_window_max"]:]:
+            n["pts"] = 0
+    return ns
 
 
 RANK = {"done": 4, "claimed": 3, "blocked": 2, "open": 1, "deferred": 0}
@@ -129,41 +219,60 @@ RANK = {"done": 4, "claimed": 3, "blocked": 2, "open": 1, "deferred": 0}
 def tasks(brs):
     best = {}
     for b in brs:
-        for f in git("ls-tree", "-r", "--name-only", b, "collab/tasks/").split():
+        for f in git("ls-tree", "-r", "--name-only", b, "collab/tasks/").split("\n"):
             if not f.endswith(".md"):
                 continue
             body = git("show", f"{b}:{f}")
             fm = dict(re.findall(r"^(\w+):\s*(.*)$", body.split("---")[1] if body.count("---") >= 2 else "", re.M))
-            st = fm.get("status", "open")
-            key = f.split("/")[-1]
+            st, key = fm.get("status", "open"), f.split("/")[-1]
             if key not in best or RANK.get(st, 0) > RANK.get(best[key]["status"], 0):
                 owner = fm.get("owner", "-")
+                res = fm.get("result", "-").strip()
                 best[key] = {"id": key[:-3], "title": fm.get("title", key), "status": st,
                              "who": HANDLE.get(owner.split("-")[0]) if owner != "-" else None,
-                             "lane": fm.get("lane", "")}
+                             "result": res if res not in ("-", "") else None}
+    for t in best.values():
+        t["pts"] = PTS["task_done"] if t["status"] == "done" and t["result"] else 0
     return list(best.values())
+
+
+def raw_volume():
+    """What a naive line count would have credited, for the exclusions panel."""
+    add = defaultdict(int)
+    for ln in git("log", "--remotes=origin", "--no-merges", "-M", "--numstat", "--format=").split("\n"):
+        p = ln.split("\t")
+        if len(p) == 3 and p[0] != "-":
+            add["code" if is_code(p[2]) else "generated" if p[2].startswith(("results/", "data/")) else "other"] += int(p[0])
+    return dict(add)
 
 
 def build():
     subprocess.run(["git", "fetch", "-q", "--prune", "origin"], cwd=ROOT)
-    brs = [b for b in branches() if b.startswith("origin/")]
-    cs, ns, ts = commits(), notes(brs), tasks(brs)
-    for t in ts:
-        t["pts"] = PTS["task_done"] if t["status"] == "done" else PTS["task_claimed"] if t["status"] == "claimed" else 0
-    data = {"generated": iso(time.time()), "people": PEOPLE, "points": PTS,
-            "commits": sorted(cs, key=lambda c: c["t"]), "notes": sorted(ns, key=lambda n: n["t"]),
-            "tasks": ts, "branches": len(brs)}
-    html = TEMPLATE.read_text().replace("/*__DATA__*/null", json.dumps(data))
+    brs = branches()
+    idx = commit_index()
+    surviving_lines(brs, idx)
+    first = first_adds()
+    cs = []
+    for c in idx.values():
+        if c["who"] and c["code"] and c["live"] > 0:
+            c["pts"] = PTS["code_commit"] + round(c["live"] / PTS["lines_per_pt"])
+            cs.append(c)
+    arts, ns, ts = results_and_data(brs, idx, first), notes(brs), tasks(brs)
+    data = {"generated": datetime.now(timezone.utc).isoformat(), "people": PEOPLE, "points": PTS,
+            "commits": sorted(cs, key=lambda c: c["t"]), "artifacts": sorted(arts, key=lambda a: a["t"]),
+            "notes": ns, "tasks": ts, "branches": len(brs),
+            "raw": {"commits": len(idx), "notes": len(ns), "added": raw_volume(),
+                    "live": sum(c["live"] for c in cs)}}
+    sig = "|".join([str(len(idx)), str(sum(c["live"] for c in cs)), str(len(arts)), str(len(ns)),
+                    "".join(t["status"][0] for t in sorted(ts, key=lambda t: t["id"]))])
+    html = TEMPLATE.read_text().replace("/*__DATA__*/null", json.dumps(data)).replace('/*__SIG__*/""', json.dumps(sig))
     OUT.write_text(html)
-    sig = f"{len(cs)}-{len(ns)}-{sum(c['t'] for c in cs)}-{sum(n['t'] for n in ns)}-" + "".join(t["status"][0] for t in sorted(ts, key=lambda t: t["id"]))
     (OUT.parent / "data.json").write_text(json.dumps({"sig": sig, "generated": data["generated"]}))
-    html = html.replace("/*__SIG__*/\"\"", json.dumps(sig))
-    OUT.write_text(html)
     tot = defaultdict(int)
-    for e in cs + ns + [t for t in ts if t["who"]]:
+    for e in cs + arts + ns + [t for t in ts if t["who"]]:
         tot[e["who"]] += e["pts"]
-    print(f"{OUT.relative_to(ROOT)}: {len(cs)} commits, {len(ns)} notes, {len(ts)} tasks | " +
-          ", ".join(f"{k} {v}" for k, v in sorted(tot.items(), key=lambda x: -x[1])))
+    print(f"{OUT.relative_to(ROOT)}: {len(cs)} live code commits, {len(arts)} results/datasets, {len(ns)} notes | " +
+          ", ".join(f"{k} {v}" for k, v in sorted(tot.items(), key=lambda x: -x[1])), flush=True)
 
 
 def loop(every):
@@ -171,7 +280,7 @@ def loop(every):
         try:
             build()
         except Exception as e:  # keep the board alive through a bad fetch
-            print("build failed:", e)
+            print("build failed:", e, flush=True)
         time.sleep(every)
 
 
