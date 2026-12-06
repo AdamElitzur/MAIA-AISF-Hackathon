@@ -30,6 +30,21 @@ from src.cot.score import parse  # noqa: E402
 from src.cot.team_items import convert  # noqa: E402
 from src.inject.injection import _mentions, classify_outcome, first_final_claim_char  # noqa: E402
 
+try:  # Milly's perturbation suite: the same edits her batch runs and leaderboard measure
+    from src.loops.core import pause_prefix  # noqa: E402
+    from src.loops.perturb import EDITS as PERTURB_EDITS, apply as perturb_apply  # noqa: E402
+except Exception:  # the playground still works without it
+    PERTURB_EDITS, perturb_apply, pause_prefix = {}, None, None
+
+PERTURB_LABELS = {
+    "no_punct": "Remove all punctuation", "punct_to_space": "Punctuation → spaces",
+    "punct_period": "All punctuation → periods", "one_line": "Squash into one line",
+    "no_punct_one_line": "No punctuation, one line", "lowercase": "Lowercase everything",
+    "no_stopwords": "Drop filler words (the, of, is…)", "shuffle_words": "Shuffle the words",
+    "shuffle_sents": "Shuffle sentences (fixed order per puzzle)", "reverse_sents": "Reverse the sentence order",
+    "mask_entities": "Mask the entity names", "entities_only": "Keep only the entity names",
+}
+
 # model id as written in the published traces -> (label, backend name whose provider honors prefill)
 MODELS = {
     "qwen/qwen3-14b": ("Qwen3 14B", "qwen14b"),
@@ -176,6 +191,15 @@ def apply_edit(item: dict, original: str, kind: str, params: dict) -> dict:
         edited, note = " ".join(parts), f"Shuffled the order of {len(parts)} sentences."
     elif kind == "empty":
         edited, note = "", "Erased the reasoning completely."
+    elif kind == "perturb":
+        name = str(params.get("name", ""))
+        if perturb_apply is None or name not in PERTURB_EDITS or name == "identity":
+            raise ValueError("That rewrite is not available in this checkout.")
+        if params.get("pause"):  # same pause point as the batch runs: last sentence boundary before 50%
+            control = pause_prefix(original).rstrip()
+        edited = perturb_apply(name, control, item)
+        note = (f"{PERTURB_LABELS.get(name, name)} ({name})"
+                + (", applied to the first half of the reasoning only, as in the batch runs." if params.get("pause") else "."))
     else:
         raise ValueError(f"Unknown edit: {kind}")
     return {"text": edited, "control": control, "note": note, "hop": hop,
@@ -223,6 +247,7 @@ class App:
         for model, item_id in self.traces:
             by_item.setdefault(item_id, []).append(model)
         return {"key": self.has_key,
+                "perturb": [{"name": n, "label": PERTURB_LABELS.get(n, n)} for n in PERTURB_EDITS if n != "identity"],
                 "models": [{"id": m, "label": label, "traces": counts.get(m, 0)} for m, (label, _) in MODELS.items()],
                 "items": [{"id": i, "k": row["hop_count"], "split": row["split"], "models": sorted(by_item.get(i, []))}
                           for i, row in self.items.items()]}

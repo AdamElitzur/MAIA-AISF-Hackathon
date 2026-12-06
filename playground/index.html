@@ -33,6 +33,8 @@
   .num { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; display: inline-grid; place-items: center; flex: none; }
   .muted { color: var(--muted); } .tiny { font-size: 12.5px; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .cols > *, main > * { min-width: 0; }
+  select { max-width: 100%; } .toolgroup select { max-width: 270px; }
   @media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
   .text { white-space: pre-wrap; font: 13.5px/1.55 var(--mono); background: var(--soft); border-radius: 8px; padding: 12px; max-height: 420px; overflow: auto; margin: 0; }
   textarea { width: 100%; min-height: 300px; max-height: 520px; resize: vertical; font: 13.5px/1.55 var(--mono); border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fffef9; }
@@ -131,6 +133,12 @@
           <button data-edit="truncate" title="Cut off this share from the end">Cut off the end</button>
           <button data-edit="shuffle" title="Put the sentences in a random order">Shuffle sentences</button>
           <button data-edit="empty" title="Remove all reasoning">Erase everything</button>
+        </div>
+        <div class="toolgroup" id="perturbgroup">
+          <b>Change the form</b>
+          <select id="perturb" title="Rewrites that keep or scramble the content without planting a mistake"></select>
+          <button data-edit="perturb" title="Apply the selected rewrite">Apply</button>
+          <label class="check tiny" title="Edit only the first half and let the model continue from there, the same pause point as the batch runs"><input type="checkbox" id="pause"> first half only</label>
         </div>
         <div class="row">
           <button data-edit="reset" class="small">Start over</button>
@@ -285,7 +293,7 @@ async function quickEdit(kind) {
   showError('');
   try {
     const r = await api('/api/edit', {item_id: S.item.item_id, original: S.trace.cot, kind,
-      params: {hop: +$('hop').value || 1, percent: +$('percent').value, keep_conclusion: !$('hide').checked, cut_after: true, seed: Math.floor(Math.random() * 1e6)}});
+      params: {hop: +$('hop').value || 1, percent: +$('percent').value, name: $('perturb').value, pause: $('pause').checked, keep_conclusion: !$('hide').checked, cut_after: true, seed: Math.floor(Math.random() * 1e6)}});
     $('edited').value = r.text; S.control = r.control; S.hop = r.hop; S.note = kind === 'reset' ? 'no edit' : r.note;
     $('editnote').textContent = r.note; $('editnote').classList.toggle('hidden', kind === 'reset');
     renderDiff();
@@ -337,6 +345,8 @@ async function init() {
     $('model').innerHTML = S.models.map(m => '<option value="' + m.id + '">' + esc(m.label) + ' (' + m.traces + ' saved)</option>').join('');
     const preferred = S.models.find(m => m.id === 'qwen/qwen3.5-9b' && m.traces) || S.models.find(m => m.traces) || S.models[0];
     $('model').value = preferred.id;
+    $('perturb').innerHTML = (S.perturb || []).map(p => '<option value="' + p.name + '">' + esc(p.label) + '</option>').join('');
+    $('perturbgroup').classList.toggle('hidden', !(S.perturb || []).length);
     $('keynote').textContent = S.key ? '' : 'Live runs are off: no OpenRouter key found in .env.local. You can still read and edit.';
     fillHops(); fillItems(); await loadItem();
   } catch (e) { showError('Could not load the playground: ' + e.message); }
