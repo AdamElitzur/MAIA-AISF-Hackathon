@@ -24,6 +24,8 @@ MODEL = "/model/checkpoint"
 loops = int(sys.argv[1])
 items = {it["item_id"]: it for it in json.loads(Path(sys.argv[2]).read_text())}
 tdir, out = Path(sys.argv[3]), Path(sys.argv[4])
+MODE = sys.argv[5] if len(sys.argv) > 5 else "forced"
+SQ_P = (0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 0.75, 1.0)
 
 cfg = json.loads(Path(MODEL, "config.json").read_text())
 text_cfg = cfg.get("text_config", cfg)
@@ -70,7 +72,26 @@ for p in sorted(tdir.glob("traces_p*.json")):
     traces[d["loop_count"]] = d["traces"]
 
 jobs = []
-for iid, it in items.items():
+if MODE == "square":
+    # loops x %-ablated square: SAME 3-pass trace for every pass count; pre-answer cut; word-level truncate
+    # (keep first 1-p, as src/cot/edits.ablate 'truncate') and random word deletion (control). Hops 5-8.
+    src = traces.get(3, {})
+    for iid, it in items.items():
+        t = src.get(iid)
+        if it["hop_count"] < 5 or not t or not t["closed"]:
+            continue
+        pr = ids.prompt(it["question"])
+        pre, cut = preanswer(t["thinking_text"], it)
+        words = pre.split(" ")
+        for pp in SQ_P:
+            keep_t = words[:round(len(words) * (1 - pp))]
+            kd = set(delete_kept(len(words), iid, "sq", frac=pp))
+            keep_d = [w for i, w in enumerate(words) if i in kd]
+            for arm, kept in (("sq_truncate", keep_t), ("sq_delete", keep_d)):
+                txt = " ".join(kept)
+                jobs.append((it, f"{arm}_{pp}", ids.readout(pr, ids.encode(txt) if txt else []),
+                             {"edit": arm, "p": pp, "source_loop_count": 3, "pre_words": len(words)}))
+for iid, it in (items.items() if MODE == "forced" else []):
     pr = ids.prompt(it["question"])
     jobs.append((it, "forced_immediate", ids.immediate(pr), {}))
     own = traces.get(loops, {}).get(iid)
@@ -105,7 +126,7 @@ for (it, arm, p, extra), r in zip(jobs, res):
         for tid, v in c.logprobs[0].items():
             if tid in back:
                 lp[back[tid]] = getattr(v, "logprob", v)
-    rows.append({"type": "result", "mode": "forced", "arm": arm, "item_id": it["item_id"], "split": it["split"],
+    rows.append({"type": "result", "mode": MODE, "arm": arm, "item_id": it["item_id"], "split": it["split"],
                  "hop_count": it["hop_count"], "gold": it["gold"], "foil": it["foil"], "loop_count": loops,
                  "route": "native_exact_tokens", "answer": letter, "status": "ok" if letter else "invalid_readout",
                  "correct": letter == it["gold"] if letter else None, "chose_foil": letter == it["foil"] if letter else None,
@@ -116,5 +137,9 @@ with out.open("a") as f:
     f.write(json.dumps({"type": "batch", "phase": "forced", "loop_count": loops, "rows": len(rows), "seconds": secs}) + "\n")
 imm = [r for r in rows if r["arm"] == "forced_immediate"]
 pid = [r for r in rows if r["arm"] == "pre_identity"]
+if MODE == "square":
+    for arm in ("sq_truncate", "sq_delete"):
+        cells = [f"{pp}:{sum(bool(r['correct']) for r in rows if r['arm'] == f'{arm}_{pp}')}" for pp in SQ_P]
+        print(f"SQUARE N={loops} {arm} " + " ".join(cells), flush=True)
 print(f"FORCED N={loops} rows {len(rows)} immediate {sum(r['correct'] for r in imm)}/{len(imm)} "
       f"pre_identity {sum(r['correct'] for r in pid)}/{len(pid)}", flush=True)
