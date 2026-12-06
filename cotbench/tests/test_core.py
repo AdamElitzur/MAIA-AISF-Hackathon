@@ -187,6 +187,39 @@ class RunnerTests(Tmp):
         self.assertEqual(len(keys), 48)
         self.assertEqual(len(set(keys)), 48)
 
+    def test_cancel_written_by_another_process_stops_the_run(self):
+        bench = self.bench(slow_factory)
+        run_id = bench.start(**dict(self.CONFIG, options={"workers": 2}))
+        time.sleep(0.25)
+        bench.store.update_run(run_id, status="cancelled")   # what `python3 -m cotbench cancel` does
+        st = bench.wait(run_id, timeout=60)
+        self.assertEqual(st["status"], "cancelled")
+        self.assertLess(len(bench.rows(run_id)), 48)
+
+    def test_a_crashing_edit_records_error_rows_and_resume_retries_them(self):
+        state = {"broken": True}
+
+        def flaky(ctx):
+            if state["broken"]:
+                raise TypeError("bug in a custom edit")
+            return ivs.Edit(ctx.base, ctx.base, "unchanged")
+
+        ivs.register("flaky_test_edit", "Flaky", "custom", "test only")(flaky)
+        try:
+            bench = self.bench()
+            run_id = bench.start(models=["qwen32b"], edits=["flaky_test_edit"], hops=[6], n_per_hop=2)
+            bench.wait(run_id, timeout=60)
+            arm = bench.summary(run_id)["arms"][0]
+            self.assertEqual((arm["n_errors"], arm["n"]), (2, 0))
+            self.assertIn("TypeError", next(r for r in bench.rows(run_id) if r["arm"] != "trace")["error"])
+            state["broken"] = False
+            bench.resume(run_id)
+            st = bench.wait(run_id, timeout=60)
+            self.assertEqual((st["status"], st["progress"]["errors"], st["progress"]["ok"]), ("done", 0, 4))
+            self.assertEqual(bench.summary(run_id)["arms"][0]["n"], 2)
+        finally:
+            ivs.REGISTRY.pop("flaky_test_edit", None)
+
     def test_runs_left_running_by_a_dead_process_are_marked_interrupted(self):
         bench = self.bench()
         run_id = bench.store.create_run({"models": []}, "orphan", "manual")

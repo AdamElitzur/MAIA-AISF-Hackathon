@@ -319,8 +319,10 @@ def tool_specs(catalog: dict) -> list[dict]:
          "reasoning trace for each (preview_edit is free on those). Use the ids with preview_edit, try_edit or "
          "start_run item_ids."),
         ("probe_model", "Check prefill support", False, True, obj(pick("model"), ["model"]),
-         "Check whether a model's provider continues an assistant prefill mid-word (one live call). Edited-reasoning "
-         "readouts are only meaningful if it does; run it before using a custom OpenRouter id."),
+         "Check whether a model follows reasoning planted through an assistant prefill: on a 1-hop puzzle, plant "
+         "the decoy's and then the correct option's conclusion and force an answer after each (2 live calls, "
+         "cached). Edited-reasoning readouts are only meaningful if it does; run it before using a custom "
+         "OpenRouter id."),
     ]
     return [{"name": name, "title": title, "description": about, "inputSchema": schema,
              "annotations": {"title": title, "readOnlyHint": read_only, "destructiveHint": False,

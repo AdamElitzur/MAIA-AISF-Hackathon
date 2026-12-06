@@ -121,6 +121,14 @@ class Store:
                           row.get("readout"), row.get("status"), json.dumps(row)))
         return cur.lastrowid if cur.rowcount else None
 
+    def delete_rows(self, run_id: str, status: str) -> int:
+        cur = self._exec("DELETE FROM rows WHERE run_id=? AND status=?", (run_id, status))
+        return cur.rowcount
+
+    def status_counts(self, run_id: str) -> dict[str, int]:
+        return {r["status"]: r["n"] for r in
+                self._all("SELECT status, COUNT(*) AS n FROM rows WHERE run_id=? GROUP BY status", (run_id,))}
+
     def row_keys(self, run_id: str) -> set[str]:
         return {r["ukey"] for r in self._all("SELECT ukey FROM rows WHERE run_id=?", (run_id,))}
 

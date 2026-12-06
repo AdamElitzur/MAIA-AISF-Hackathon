@@ -205,6 +205,7 @@ class Runner:
             if resume in self.active:
                 return resume
             cfg, run_id = run["config"], resume
+            self.store.delete_rows(run_id, "error")  # failed rows (often rate limits) are retried on resume
         else:
             cfg = normalize(raw or {})
             cfg["name"] = cfg["name"] or default_name(cfg)
@@ -270,6 +271,8 @@ class Runner:
             per_item = sum(len(a["readouts"]) for a in cfg["arms"])
             h.counters["planned"] = len(infos) * len(items) * (1 + per_item)
             h.counters["done"] = len(done)
+            counts = self.store.status_counts(h.id)
+            h.counters.update(ok=counts.get("ok", 0), skipped=counts.get("skipped", 0), errors=counts.get("error", 0))
             self._flush(h, force=True)
             pending = _Pending()
             with cf.ThreadPoolExecutor(max_workers=opts["workers"], thread_name_prefix=f"run-{h.id}") as pool:
@@ -292,6 +295,7 @@ class Runner:
                             self._submit_arms(h, clients[info.key], info, item, tr, done,
                                               cohort=item["id"] in (common or set()))
                     pending.wait()
+            self._check_external_cancel(h)
             status = "cancelled" if h.cancel.is_set() else "done"
             summary = self.summary(h.id, rows=self.store.rows(h.id))
             self.store.update_run(h.id, status=status, progress=h.progress(), summary=summary)
@@ -310,10 +314,17 @@ class Runner:
             traceback.print_exc()
             h.bump(errors=1)
 
+    def _check_external_cancel(self, h: RunHandle) -> None:
+        """`cancel` from another process (CLI, MCP) only writes the status; the executing process picks it up."""
+        run = self.store.get_run(h.id)
+        if run and run.get("status") == "cancelled" and not h.cancel.is_set():
+            h.cancel.set()
+
     def _flush(self, h: RunHandle, force: bool = False) -> None:
         now = time.time()
         if force or now - h.last_flush > 0.5:
             h.last_flush = now
+            self._check_external_cancel(h)
             self.store.update_run(h.id, progress=h.progress())
 
     def _write(self, h: RunHandle, ukey: str, row: dict) -> None:
@@ -472,6 +483,10 @@ class Runner:
         except (ValueError, ModelError) as error:
             self._write(h, ukey, {**row, "status": "error", "error": str(error)[:300]})
             return
+        except Exception as error:  # a bug in an edit: record it as an error row so it shows up, not vanishes
+            traceback.print_exc()
+            self._write(h, ukey, {**row, "status": "error", "error": f"{type(error).__name__}: {str(error)[:280]}"})
+            return
         row.update(note=edit.note, hop=edit.hop, d=(item["k"] - edit.hop) if edit.hop else edit.meta.get("d"),
                    meta=edit.meta, edited_text=edit.text, control_text=edit.control,
                    prompt_changed=edit.item is not None)
@@ -480,6 +495,10 @@ class Runner:
             cr = self.readout(h, client, item, item, edit.control, ro, opts) if edit.control is not None else None
         except ModelError as error:
             self._write(h, ukey, {**row, "status": "error", "error": str(error)[:300]})
+            return
+        except Exception as error:
+            traceback.print_exc()
+            self._write(h, ukey, {**row, "status": "error", "error": f"{type(error).__name__}: {str(error)[:280]}"})
             return
         row.update(status="ok", edited=er, control=cr, changed=None if cr is None else er["letter"] != cr["letter"])
         if iv.corrupts and edit.hop is not None and ro != "force":
