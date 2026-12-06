@@ -21,12 +21,13 @@ On synthetic multi-hop lookups and arithmetic, a model needs written reasoning o
 ## What changed in the last hour (round 8)
 
 - **Names are pointers that must resolve.** `whichname/` and `alias/` refine "the answer is the last written entity" (ANSWERS section 0). What matters is whether the written names match the context, not the strings themselves. One broken name is mostly recovered. Breaking them all, or giving a wrong legend, is not. **Refines team story:** a wrong last step steers the answer when it names a real entity or is defined in the text; a name that resolves to nothing mostly does not.
-- **Digits carry arithmetic.** `arithsym/` agrees with `arithlocal/`. The forced answer reads the content of the last value, not its symbols.
+- **Digits carry arithmetic** (`arithsym/`, finding 2), in line with `arithlocal/`.
 - **The double-check cue, on real traces.** `beforeafter/` found that one written sentence ("Let me double-check each step against the facts.") cut Inkling's following from 24/25 to 0/25 on constructed chains under continuation. On the models' own traces (`dcreal/`), the same sentence before a forced answer barely helps: 23→19/32 (Inkling) and 30→29/32 (Qwen). With continuation, the cue gives 0/32 and 1/32, but continuation alone already gives 4/32 and 6/32. The cue costs nothing on true traces (gold 31/32→31/32 and 31/32→30/32). **Refines team story:** `results/NARRATIVE.md` slide 5 credits the sentence alone. On own traces the repair comes mostly from continuing.
-- **Repair is done in the continuation and by the reader** (`dcreal/`, `crossrepair/`, above). Qwen repairs its own text better than Inkling's. Inkling shows no clear own-text advantage.
+- **Repair is done in the continuation and by the reader:** see finding 4 (`dcreal/`, `crossrepair/`).
 - **Loops surface** (`loopsurface/`, Milly's committed native rows, Inkling, 80 items per cell). At 3 reader passes, cutting the last 25% of words scores 38/80, against 52/80 for deleting a random 25%. Three passes beat one by +0.325 [+0.20, +0.45] with no extra cut, and five passes add nothing detectable. **Refines team story and ANSWERS Q4:** `exactcut/` shows that the 57/80 vs 31/80 cell is the cut before the first answer claim (median about 28% into the trace), not a 50% cut. Its no-reasoning reference answered "A" on 80/80 items, so 20/80 is letter bias.
 - **Distance** (`closedchain/`): see finding 4. This is not closed-book, because the facts remain in context.
-- **Pending at writing time:** `twohop/` (a CSV but no FINDINGS.md yet), `cotinstr/` and `cotinstr2/` (LOG shows "start" only). We draw no claims from them.
+- **Wording still does not matter with 2 hops left.** Forced answer with 30 items: full Spanish scores 27/30 (Inkling) and 21/30 (Qwen), against 26/30 and 24/30 unedited. Reversed names score 11/30 and 8/30, with an empty prefix at 9/30 (`twohop/`). At 3 hops left the unedited baseline is already near the floor, so that test is weak.
+- **Instructions reach the visible reply, not the hidden reasoning** (reasoning on). Seven instructions about the reasoning cost no accuracy, with one exception. "Your reasoning must be empty" dropped Qwen from 30/30 to 6/30, and Qwen obeyed it in 30/30 hidden traces. Inkling ignored it in the hidden channel and stayed at 30/30. Asked to use no names, Inkling's visible reply kept 0 of the median 7 chain names, while its hidden reasoning kept 7 of 7 (`cotinstr/`). In `cotinstr2/` (24 items), every row wrote the full chain in the hidden reasoning, and accuracy stayed at ceiling. These data therefore cannot test whether accuracy falls when the chain is not written.
 
 ## What this means for monitoring written reasoning
 
@@ -35,11 +36,12 @@ On synthetic multi-hop lookups and arithmetic, a model needs written reasoning o
 3. **Resolve definitions.** A wrong legend steers Qwen 33/36, with no false name anywhere in the reasoning body (`alias/`).
 4. **Watch the context too.** Swapping the last-hop fact behind a true chain moves the answer 20/20 for both models (`conflict/`). No check that reads only the reasoning can see this.
 5. **Do not trust a coherent chain.** Consistent false chains pass the fact-check 4/21 and 9/36 times (`coherentchain/`). They are followed more when the facts are far away (`closedchain/`).
-6. **Short chains may not be written at all.** Up to about 3 lookup hops, models answer without reasoning (`capacity/`).
+6. **Read the channel that does the work.** An instruction to hide names emptied Inkling's visible reply of them, but its hidden reasoning kept all of them (`cotinstr/`). A monitor that sees only the visible reply would read a cleaned-up account.
+7. **Short chains may not be written at all.** Up to about 3 lookup hops, models answer without reasoning (`capacity/`).
 
 ## Honest limits
 
 - **Text prefill, not native reasoning.** Almost every number uses an edited reply prefilled through an API, with reasoning off. Turning reasoning on did not move the prefill into the thinking channel. The reasoning field was empty in 20/20 replies (`exactcut/`).
 - **No exact-route test of the central result.** Cut-vs-fresh, truncation and continuation repair have no exact-token check. `exactcut/` found no reachable exact endpoint. Its committed Inkling rows compare a cut trace with fresh short questions only across items, with hops left unmeasured.
 - **Synthetic items.** Invented names, facts in the prompt, arithmetic and ball swaps. Natural MuSiQue items needed no reasoning (`natural/`).
-- **Small n.** Round-8 cells have 32–40 items per model, so effects under about 10 points cannot be resolved. Only two models were tested in round 8. Several cells sit at ceiling (Qwen in `closedchain/`). Both monitors are regex rules, run on constructed single substitutions.
+- **Small n.** Round-8 cells have 24–40 items per model, so effects under about 10 points cannot be resolved. Round 8 tested only two models. Several cells sit at ceiling: Qwen in `closedchain/`, and both models in `cotinstr2/`. Both monitors are regex rules, tested on constructed single substitutions.
