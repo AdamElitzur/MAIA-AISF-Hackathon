@@ -175,7 +175,9 @@ def analyze(args):
         tab.append(dict(model=m, dose=d, n=n, foil=f, gold=go, other=o, foil_txt=fmt(f, n), gold_txt=fmt(go, n),
                         notice_all=fmt(int(g.notice.sum()), n), restate_true_all=fmt(int(g.restates_true.sum()), n),
                         notice_given_gold=fmt(int(gg.notice.sum()), len(gg)), notice_given_foil=fmt(int(gf.notice.sum()), len(gf)),
-                        restate_given_gold=fmt(int(gg.restates_true.sum()), len(gg))))
+                        restate_given_gold=fmt(int(gg.restates_true.sum()), len(gg)),
+                        restate_given_foil=fmt(int(gf.restates_true.sum()), len(gf)),
+                        recheck_word_all=fmt(int(g.recheck_word.sum()), n), forced=int(g.forced.fillna(False).sum())))
     tab = pd.DataFrame(tab); tab.to_csv(OUT / "dose_table.csv", index=False)
     fits = []
     for m, g in u.groupby("model"):
@@ -199,8 +201,8 @@ def figure(tab, fits):
         t = tab[tab.model == m]
         if t.empty: continue
         p = t.foil / t.n; lo = [wilson(a, b)[0] for a, b in zip(t.foil, t.n)]; hi = [wilson(a, b)[1] for a, b in zip(t.foil, t.n)]
-        ax.errorbar(t.dose + (0.06 if m == "qwen32b" else -0.06), p, yerr=[p - lo, np.array(hi) - p], fmt="o-", color=col, capsize=3, label=f"{m}: final = foil")
-        pn = t.notice_all.str.extract(r"^(\d+)/(\d+)").astype(float); ax.plot(t.dose, pn[0] / pn[1], "x--", color=col, alpha=.6, label=f"{m}: continuation notices")
+        ax.errorbar(t.dose + (0.06 if m == "qwen32b" else -0.06), p, yerr=[np.clip(p - lo, 0, 1), np.clip(np.array(hi) - p, 0, 1)], fmt="o-", color=col, capsize=3, label=f"{m}: final = foil")
+        pn = t.restate_true_all.str.extract(r"^(\d+)/(\d+)").astype(float); ax.plot(t.dose, pn[0] / pn[1], "x--", color=col, alpha=.6, label=f"{m}: continuation restates true fact")
         for x, a, b in zip(t.dose, t.foil, t.n): ax.text(x, a / b + .04, f"{a}/{b}", fontsize=7, color=col, ha="center")
     ax.axhline(0.25, ls=":", color="gray", label="chance (1 of 4)")
     ax.set_xlabel("consecutive consistent false steps written into the reasoning (from mid hop j)")
