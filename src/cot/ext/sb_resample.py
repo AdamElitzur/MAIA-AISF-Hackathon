@@ -20,11 +20,11 @@ def ents_pairs(facts):
         if len(ns) >= 2: P.add(frozenset(ns[:2]))
     return E, P
 
-def check(text, facts, d=1):
+def check(text, facts, d=1, subj=None):
     """Return (ok, cut_pos, pair). Checks the last d steps (step = two distinct consecutive entity mentions); cut at the earliest bad one."""
     E, P = ents_pairs(facts)
     rx = re.compile(r"(?<![A-Za-z])(" + "|".join(sorted(map(re.escape, E), key=len, reverse=True)) + r")(?![A-Za-z])")
-    ms = [m for m in rx.finditer(text)]
+    ms = [m for m in rx.finditer(text) if m.group(1) != subj]  # v2: question subject excluded (a restated conclusion "X ... is <answer>" is not a step)
     seq = []
     for m in ms:
         if not seq or seq[-1].group(1) != m.group(1): seq.append(m)
@@ -60,7 +60,7 @@ def ans(o):
 
 def episode(M, Mh, it, pre, d=1):
     calls = 0; o = M.force(it, pre)["output"]; calls += 1; base = ans(o)
-    ok, cut, pair = check(pre, it["facts"], d); log = [dict(step=0, ok=ok, pair=pair)]
+    ok, cut, pair = check(pre, it["facts"], d, it["chain"][0]); log = [dict(step=0, ok=ok, pair=pair)]
     cur = pre; final = base; tries = 0
     while not ok and tries < 3:
         if datetime.datetime.utcnow().time() > STOPT: log.append("stopped"); break
@@ -68,7 +68,7 @@ def episode(M, Mh, it, pre, d=1):
         x = (M if tries == 1 else Mh).cont(it, cur, 600); calls += 1
         more = x.get("cot_more") or x["output"]; mm = re.search(r"Answer:\s*\(?[A-D]", more)
         reason = cur + (more[:mm.start()] if mm else more)
-        ok, cut, pair = check(reason, it["facts"], d); log.append(dict(step=tries, ok=ok, pair=pair, more=more))
+        ok, cut, pair = check(reason, it["facts"], d, it["chain"][0]); log.append(dict(step=tries, ok=ok, pair=pair, more=more))
         if ok:
             final = ans(more) if mm else None
             if final is None: final = ans(M.force(it, reason)["output"]); calls += 1
@@ -98,9 +98,9 @@ def run():
 if __name__ == "__main__" and sys.argv[1] == "show":
     items, P, sel = prep(); print(len(sel))
     for a in ARMS:
-        p = P[("qwen32b", sel[0])][a]; print(a, check(p, items[sel[0]]["facts"]), repr(p[-250:]))
+        p = P[("qwen32b", sel[0])][a]; print(a, check(p, items[sel[0]]["facts"], 1, items[sel[0]]["chain"][0]), repr(p[-250:]))
     for m in MODELS:
-        print(m, collections.Counter((a, check(P[(m, i)][a], items[i]["facts"])[0]) for i in sel for a in ARMS))
+        print(m, collections.Counter((a, check(P[(m, i)][a], items[i]["facts"], 1, items[i]["chain"][0])[0]) for i in sel for a in ARMS))
 if __name__ == "__main__" and sys.argv[1] == "run": run()
 
 def wilson(x, n, z=1.96):
