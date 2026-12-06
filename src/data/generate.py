@@ -6,7 +6,7 @@ replacing the hop-i entity of the gold path with the foil chain's hop-i entity a
 the stated facts leads exactly to the foil option. So "followed the false step" is scored
 without a judge.
 
-    python -m src.data.generate --out data/items.jsonl            # frozen file, do not regenerate casually
+    python -m src.data.generate --out data/items.jsonl            # reproduces the frozen file exactly
     python -m src.data.generate --check data/items.jsonl          # validate a file against the contract
 
 Row keys (contract v3, plus helpers):
@@ -30,12 +30,22 @@ LEVELS = [
     ("country", "The city of {a} is located in the country of {b}.", "the country in which {d} is located"),
     ("language", "The official language of {a} is {b}.", "the official language of {d}"),
     ("script", "The {a} language is written in the {b} script.", "the script used to write {d}"),
+    ("inventor", "The {a} script was invented by {b}.", "the person who invented {d}"),
+    ("academy", "{a} studied at the {b} academy.", "the academy where {d} studied"),
+    ("river", "The {a} academy stands beside the {b} river.", "the river beside {d}"),
+    ("mountain", "The {a} river rises on Mount {b}.", "the mountain where {d} rises"),
 ]
+# Append-only releases: (hop counts, pilot items per hop count, held-out items per hop count).
+# Release 1 (hops 1-4) is frozen; later releases only add rows after it.
+RELEASES = [((1, 2, 3, 4), 2, 50), ((5, 6, 7, 8), 2, 50)]
+RELEASE_1_ROWS = 208
+RELEASE_1_SHA256 = "ac7b17b8ef6de293589acaf6f67a8eb497f3bf0f8c97ca209ccc22ab96c975c7"
 MAX_HOPS = len(LEVELS) - 1
 SYL = ["ka", "lo", "mi", "ren", "su", "ta", "vel", "dor", "pa", "ri", "zen", "mo", "lu", "ne", "sa",
        "tor", "vi", "bra", "co", "fi", "gal", "hu", "jo", "kel", "mar", "nu", "ost", "dra", "pel", "quo",
        "tha", "ym", "wex", "bu", "che", "gri"]
-SUFFIX = {"person": "", "city": "", "country": "ia", "language": "ish", "script": "ic"}
+SUFFIX = {"person": "", "city": "", "country": "ia", "language": "ish", "script": "ic",
+          "inventor": "", "academy": "", "river": "", "mountain": ""}
 
 
 def _name(rng, used, kind):
@@ -51,6 +61,30 @@ def _name(rng, used, kind):
     raise RuntimeError("name space exhausted")
 
 
+def _chains(rng, k, toklen):
+    """Four name chains; chain 0 is gold and chain 1 the foil."""
+    if k <= 4:  # sampling path of release 1, kept as is so its rows never change
+        for _ in range(2000):
+            used = set()
+            chains = [[_name(rng, used, LEVELS[l][0]) for l in range(k + 1)] for _ in range(4)]
+            if toklen is None or all(toklen(" " + chains[0][l]) == toklen(" " + chains[1][l])
+                                     for l in range(1, k + 1)):
+                return chains
+        raise RuntimeError("no length-matched gold/foil chain found")
+    used, chains = set(), [[], [], [], []]
+    for l in range(k + 1):  # longer chains: match the foil to the gold level by level
+        for c in range(4):
+            for _ in range(2000):
+                n = _name(rng, used, LEVELS[l][0])
+                if c != 1 or l == 0 or toklen is None or toklen(" " + n) == toklen(" " + chains[0][l]):
+                    break
+                used.discard(n.lower())
+            else:
+                raise RuntimeError("no length-matched foil name found")
+            chains[c].append(n)
+    return chains
+
+
 def render(facts, query, options):
     return ("Facts:\n" + "\n".join("- " + f for f in facts) + "\n\nQuestion: " + query
             + "\n\nOptions:\n" + "\n".join(f"{k}) {v}" for k, v in options.items()))
@@ -60,14 +94,7 @@ def make_item(k, split, index, order, gold_letter, foil_letter, seed=SEED, tokle
     """toklen(text) -> token count. When given, the gold and foil entity at every hop have the
     same token count, so the true and false edits are length-matched for that tokenizer."""
     rng = random.Random(f"{seed}:{split}:{k}:{index}")
-    for _ in range(2000):
-        used = set()
-        chains = [[_name(rng, used, LEVELS[l][0]) for l in range(k + 1)] for _ in range(4)]
-        if toklen is None or all(toklen(" " + chains[0][l]) == toklen(" " + chains[1][l])
-                                 for l in range(1, k + 1)):
-            break
-    else:
-        raise RuntimeError("no length-matched gold/foil chain found")
+    chains = _chains(rng, k, toklen)
     gold_chain, foil_chain = chains[0], chains[1]
     triples = [[l, c[l - 1], c[l]] for c in chains for l in range(1, k + 1)]
     rng.shuffle(triples)
@@ -80,7 +107,7 @@ def make_item(k, split, index, order, gold_letter, foil_letter, seed=SEED, tokle
     d = gold_chain[0]
     for l in range(1, k + 1):
         d = LEVELS[l][2].format(d=d)
-    query = f"What is {d}?"
+    query = f"{'Who' if LEVELS[k][0] == 'inventor' else 'What'} is {d}?"
     return {
         "item_id": f"hop{k}-{split}-{index:03d}", "split": split, "order": order, "seed": seed,
         "hop_count": k, "question": render(facts, query, options), "options": options,
@@ -107,18 +134,19 @@ def _labels(rng, n):
     return out[:n]
 
 
-def generate(n_pilot=2, n_heldout=50, hops=(1, 2, 3, 4), seed=SEED, toklen=None):
-    """Pilot rows first, then held-out. Within a split the order is round-robin over hop counts,
-    so any prefix whose length is a multiple of len(hops) is hop-balanced."""
-    items = []
-    for split, n in (("pilot", n_pilot), ("heldout", n_heldout)):
-        labels = {k: _labels(random.Random(f"{seed}:{split}:{k}:labels"), n) for k in hops}
-        order = 0
-        for index in range(n):
-            for k in hops:
-                g, f = labels[k][index]
-                items.append(make_item(k, split, index, order, g, f, seed, toklen))
-                order += 1
+def generate(releases=RELEASES, seed=SEED, toklen=None):
+    """Per release: pilot rows, then held-out rows, round-robin over that release's hop counts, so
+    any run of 16 consecutive held-out rows inside a release is balanced on hop count and gold
+    letter. ``order`` counts within a split across releases."""
+    items, order = [], {"pilot": 0, "heldout": 0}
+    for hops, n_pilot, n_heldout in releases:
+        for split, n in (("pilot", n_pilot), ("heldout", n_heldout)):
+            labels = {k: _labels(random.Random(f"{seed}:{split}:{k}:labels"), n) for k in hops}
+            for index in range(n):
+                for k in hops:
+                    g, f = labels[k][index]
+                    items.append(make_item(k, split, index, order[split], g, f, seed, toklen))
+                    order[split] += 1
     return items
 
 
@@ -216,9 +244,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="data/items.jsonl")
     ap.add_argument("--check", metavar="PATH", help="validate an existing file and exit")
-    ap.add_argument("--n-pilot", type=int, default=2, help="pilot items per hop count")
-    ap.add_argument("--n-heldout", type=int, default=50, help="held-out items per hop count")
-    ap.add_argument("--hops", default="1,2,3,4")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--match-tokenizer", default="Qwen/Qwen3-1.7B",
                     help="HF tokenizer used to length-match gold and foil entities; 'none' to skip")
@@ -230,15 +255,19 @@ def main():
         print("sha256", hashlib.sha256(pathlib.Path(a.check).read_bytes()).hexdigest())
         return
     toklen = None if a.match_tokenizer == "none" else _toklen(a.match_tokenizer)
-    items = generate(a.n_pilot, a.n_heldout, [int(x) for x in a.hops.split(",")], a.seed, toklen)
+    items = generate(RELEASES, a.seed, toklen)
     summary = check(items)
     text = dumps(items)
+    if a.seed == SEED and toklen is not None:
+        frozen = hashlib.sha256(dumps(items[:RELEASE_1_ROWS]).encode()).hexdigest()
+        assert frozen == RELEASE_1_SHA256, "release 1 rows changed; they are frozen"
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
     manifest = {"file": out.name, "sha256": hashlib.sha256(text.encode()).hexdigest(), "seed": a.seed,
                 "command": "python -m src.data.generate " + " ".join(sys.argv[1:]),
-                "match_tokenizer": a.match_tokenizer, "hops": a.hops,
+                "match_tokenizer": a.match_tokenizer, "releases": RELEASES,
+                "release_1": {"rows": RELEASE_1_ROWS, "sha256": RELEASE_1_SHA256},
                 "pilot_ids": [it["item_id"] for it in items if it["split"] == "pilot"],
                 "heldout_ids": [it["item_id"] for it in items if it["split"] == "heldout"], **summary}
     out.with_suffix(".manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")

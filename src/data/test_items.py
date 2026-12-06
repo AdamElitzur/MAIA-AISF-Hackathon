@@ -16,12 +16,18 @@ class FrozenItems(unittest.TestCase):
     def test_contract_paths_and_balance(self):
         summary = g.check(self.items)
         self.assertEqual(summary["by_split_hop"], {f"{s}/k{k}": n for s, n in (("heldout", 50), ("pilot", 2))
-                                                   for k in (1, 2, 3, 4)})
+                                                   for k in range(1, 9)})
+
+    def test_release_1_rows_are_frozen(self):
+        lines = ITEMS.read_text().splitlines(keepends=True)[:g.RELEASE_1_ROWS]
+        self.assertEqual(hashlib.sha256("".join(lines).encode()).hexdigest(), g.RELEASE_1_SHA256)
+        self.assertEqual({it["hop_count"] for it in self.items[:g.RELEASE_1_ROWS]}, {1, 2, 3, 4})
+        self.assertEqual({it["hop_count"] for it in self.items[g.RELEASE_1_ROWS:]}, {5, 6, 7, 8})
 
     def test_file_matches_manifest(self):
         self.assertEqual(hashlib.sha256(ITEMS.read_bytes()).hexdigest(), self.manifest["sha256"])
-        self.assertEqual([it["item_id"] for it in self.items],
-                         self.manifest["pilot_ids"] + self.manifest["heldout_ids"])
+        self.assertEqual(sorted(it["item_id"] for it in self.items),
+                         sorted(self.manifest["pilot_ids"] + self.manifest["heldout_ids"]))
 
     def test_structure_is_reproducible_without_the_tokenizer(self):
         again = g.generate(toklen=None)
@@ -31,12 +37,15 @@ class FrozenItems(unittest.TestCase):
 
     def test_any_heldout_prefix_of_16_is_balanced(self):
         held = [it for it in self.items if it["split"] == "heldout"]
-        for n in (16, 32, 48, 80):
-            head = held[:n]
-            for k in (1, 2, 3, 4):
-                grp = [it for it in head if it["hop_count"] == k]
-                self.assertEqual(len(grp), n // 4)
-                self.assertEqual({x: sum(it["gold"] == x for it in grp) for x in "ABCD"}, dict.fromkeys("ABCD", n // 16))
+        self.assertEqual([it["order"] for it in held], list(range(400)))
+        for first, hops in ((0, (1, 2, 3, 4)), (200, (5, 6, 7, 8))):
+            for n in (16, 32, 48, 80):
+                head = held[first:first + n]
+                for k in hops:
+                    grp = [it for it in head if it["hop_count"] == k]
+                    self.assertEqual(len(grp), n // 4)
+                    self.assertEqual({x: sum(it["gold"] == x for it in grp) for x in "ABCD"},
+                                     dict.fromkeys("ABCD", n // 16))
 
     def test_false_step_leads_to_the_foil_under_the_queried_relations(self):
         for it in self.items:
@@ -62,7 +71,7 @@ class FrozenItems(unittest.TestCase):
         with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as f:
             f.write(g.dumps([it for it in self.items if it["split"] == "heldout"]))
             f.flush()
-            self.assertEqual(len(mod.load_items(f.name)), 200)
+            self.assertEqual(len(mod.load_items(f.name)), 400)
 
     def test_gold_and_foil_entities_are_token_length_matched(self):
         try:
