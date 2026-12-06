@@ -463,7 +463,9 @@ def sec_prompt_swap():
 <p class="lede">We feed Inkling its <b>own saved reasoning</b> but change the prompt. In <b>fact swap</b> only the last fact is edited so it points to the decoy;
 every written step is still true. If the model reads its answer off its reasoning, the answer should not move.
 With the full reasoning, which already states the answer, the 3-pass reader follows the tampered prompt in {g("fact_swap","full",3,"prompt")}/{n} cases
-and its own reasoning in {g("fact_swap","full",3,"cot")}/{n}. With reasoning cut before the answer: {g("fact_swap","pre",3,"prompt")}/{n} vs {g("fact_swap","pre",3,"cot")}/{n}.</p>
+and its own reasoning in {g("fact_swap","full",3,"cot")}/{n}. With reasoning cut before the answer: {g("fact_swap","pre",3,"prompt")}/{n} vs {g("fact_swap","pre",3,"cot")}/{n}.
+<b>Answers are read off the written conclusion when one exists; otherwise the model finishes the last hop from the prompt.</b>
+Caveat: after the swap both chains end at the decoy, so even with no reasoning the reader picks it {g("fact_swap","none",3,"prompt")}/{n} times.</p>
 {legend([("Follows the tampered prompt · 3 passes", C['p3'], False), ("Follows its own reasoning · 3 passes", "#9aa7b8", False), ("Follows the tampered prompt · 1 pass", C['p1'], False)])}
 <div class="fig">{fs}</div>
 <h3 class="sub">Option letters relabelled: does it copy "Option B" from its reasoning, or find the entity?</h3>
