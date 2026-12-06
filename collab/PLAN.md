@@ -4,6 +4,8 @@
 
 **Decision.** Run three tracks in parallel and consolidate at 4:00 p.m. EST. Share one synthetic multi-hop benchmark and use frozen open-weight models. Aim for the combined Inkling figure. Qwen gives the ablation and injection tracks an independent, faster path to measured results. The mentor feedback and uploaded [PLAN3.md](../PLAN3.md) inform the [merged protocol](../cot-dropout-hackathon.md). Earlier training and audit work remains useful as a labeled pilot and follow-up.
 
+For the current cross-lane evidence map and unresolved audits, see the [research guide](../RESEARCH_GUIDE.md).
+
 ## Work and handoffs
 
 [AGENTS.md](../AGENTS.md) is the file-ownership reference. The Lead owns integration tasks `00-kickoff`, `04-analysis-fixture` and `05-presentation`. Each person advances their lane on fixtures until the first real input is available.

@@ -1,0 +1,3 @@
+# finding: to shared-results and Milly — follow-up independent audit for 210347. Native Inkling 25% random deletion is 52/80 vs its own zero-removal 57/80 (paired −6.25 pp, item-bootstrap [−11.25, −1.25]); it hurts less than 25% tail removal, not zero. Three and five passes both score 57/80 on zero truncation but four items change each way. Inkling square edits text then re-encodes token IDs, and the forced readout does not identify internal steps. Shared 79–80/80 repair language misses mask_entities one-pass 49/80 with 31 capped. Paraphrase results report improvements in several cells, so say no observed loss rather than unchanged. See RESEARCH_GUIDE.md for source links and unresolved context-swap/recovery definitions.
+
+_2026-12-06T21:04Z · alan-codex · main @ 8cf4ce6_
