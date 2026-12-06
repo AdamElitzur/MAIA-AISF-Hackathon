@@ -580,6 +580,21 @@ Arithmetic and state-tracking chains (extensions tab): the forced answer copies 
 </section>"""
 
 
+def sec_cross_model():
+    fig = "results/injection/extensions/foreign_budget/accuracy.png"
+    if not (ROOT / fig).is_file():
+        return ""
+    return f"""
+<section id="crossmodel"><div class="kicker">8e · Exploratory · cross-model text transfer</div>
+<h2>Can one model use another model's partial written reasoning?</h2>
+<p class="lede">A Qwen3-32B reader received partial traces written by Inkling 2 Mini or Qwen3-32B, then had up to 64 visible tokens to continue before a forced answer. On 12 matched held-out lookup puzzles, intact Inkling text scored 12/12, intact Qwen text 11/12, and the empty-prefix control 4/12. With no continuation, the corresponding scores were 8/12, 8/12 and 3/12.</p>
+<div class="fig"><img src="{fig}" alt="Cross-model text-transfer accuracy by writer, ablation and continuation budget" loading="lazy"></div>
+<p class="note"><b>Interpretation:</b> the result is consistent with useful reasoning content transferring as text. It does not show that the models' hidden representations are similar. The writers used different model/tokenizer stacks; masks used the Qwen reader tokenizer and text was re-encoded for the hosted reader. Provider templates and exact model revisions are unknown. Prefix lengths also differed (median 111 vs 201.5 Qwen tokens), 82/84 continuations hit the 64-token cap, and the empty arm omitted an assistant-prefill message. At 64 tokens, the continuation already named the gold option entity in 11/12 intact Inkling cases and 2/12 Qwen cases.</p>
+<p class="note">Small selected cohort, hosted text-prefill route, n=12. Treat as a pilot motivating controlled cross-tokenizer follow-up, not a model ranking or representation-similarity measurement.</p>
+{source('results/injection/extensions/foreign_budget/README.md', 'python -m src.cot.ext.foreign_budget analyze --rows results/injection/extensions/foreign_budget/rows.jsonl --figure')}
+</section>"""
+
+
 def sec_takeaways():
     return """
 <section id="takeaways"><div class="kicker">9 · What it supports</div>
@@ -671,9 +686,9 @@ footer{color:var(--ink2);font-size:12px;text-align:center}
 
 
 def build():
-    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_takeaways(), sec_team()]
+    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_cross_model(), sec_takeaways(), sec_team()]
     navl = [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
-                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("takeaways", "Claims"), ("team", "Team")]
+                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("crossmodel", "Cross-model pilot"), ("takeaways", "Claims"), ("team", "Team")]
     # --- tab e4 sections (owner: francesco / tab e4, src/eval/dashboard_e4.py); page renders without them on any error ---
     try:
         import importlib.util as _u
