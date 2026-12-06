@@ -1,0 +1,7 @@
+model,steps_left,cut_correct,cut_n,cut_acc,cut_lo,cut_hi,fresh_correct,fresh_n,fresh_acc,fresh_lo,fresh_hi,fresh_minus_cut_pp,boot_lo,boot_hi,native_imm_correct,native_imm_n
+inkling,2,0,1,0.0,0,0.793,0,1,0.0,0,0.793,0.0,0.0,0.0,10,20
+inkling,3,0,1,0.0,0,0.793,0,1,0.0,0,0.793,0.0,0.0,0.0,6,20
+inkling,4,0,0,nan,nan,nan,0,0,nan,nan,nan,nan,nan,nan,6,20
+qwen32b,2,0,2,0.0,0,0.658,0,2,0.0,0,0.658,0.0,0.0,0.0,14,20
+qwen32b,3,0,1,0.0,0,0.793,0,1,0.0,0,0.793,0.0,0.0,0.0,8,20
+qwen32b,4,0,0,nan,nan,nan,0,0,nan,nan,nan,nan,nan,nan,8,20
