@@ -84,8 +84,8 @@ def build():
                 wcls = "not_in_facts"
             # does the injected entity have a forward fact (is it the subject of a fact)?
             w_fwd = int(bool(W) and any(mention(f, W) >= 0 and mention(f, W) < 40 for f in facts))
-            cut = len(et)
-            pos_true_before = int(bool(true_ent) and mention(et[: max(0, cut - 200)], true_ent) >= 0)
+            head = et[: len(et) - len(last)] if last and et.endswith(last) else et[: max(0, et.rfind(last))]
+            pos_true_before = int(bool(true_ent) and mention(head, true_ent) >= 0)
             # fact list copied into the prefix before the edit (>=3 prompt facts' objects named)
             n_fact_ents_prefix = sum(1 for f in facts if (m := re.findall(r"[A-Z][a-z]+", f)) and mention(et, m[-1]) >= 0)
             rows.append(dict(

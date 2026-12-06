@@ -100,7 +100,7 @@ def main():
         ax.set_xticks([1.5, 6.5]); ax.set_xticklabels(list(MODELS.values())); ax.set_title(ttl, fontsize=9)
         ax.set_ylim(0, 125); ax.set_ylabel("%"); 
         if "accuracy" in met: ax.axhline(25, ls="--", c="r", lw=.8); ax.text(-.4, 26.5, "chance 25%", color="r", fontsize=7)
-    axs[0].legend(fontsize=7, loc="lower left")
+    axs[1].legend(fontsize=7, loc="upper center", ncol=2)
     fig.suptitle("Natural vs synthetic cohorts, text route (OpenRouter prefill), temp 0; Wilson 95%; cohorts not pooled", fontsize=10)
     fig.tight_layout(); fig.savefig(f"{out}/natural_comparison.png", dpi=150)
     print(open(f"{out}/natural_table.md").read())

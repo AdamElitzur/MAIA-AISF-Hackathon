@@ -59,7 +59,7 @@ def analyze():
     c = collections.defaultdict(dict); fol = collections.defaultdict(dict)
     for r in rows:
         c[(r["model"], r["arm"])][r["item_id"]] = int(r["pred"] == r["gold"]); fol[(r["model"], r["arm"])][r["item_id"]] = int(r["pred"] == r["foil"])
-    w = csv.writer(open(OUT/"lastent.csv", "w", newline=""))
+    fo = open(OUT/"lastent.csv", "w", newline=""); w = csv.writer(fo)
     w.writerow(["model", "arm", "n", "correct", "acc", "lo", "hi", "foil_n", "foil_rate", "flo", "fhi", "unparsed", "diff_vs_empty", "dlo", "dhi", "n_pair"])
     for m in MODELS:
         for a in ARMS:
@@ -69,7 +69,7 @@ def analyze():
             un = sum(1 for r in rows if r["model"] == m and r["arm"] == a and r["pred"] is None)
             d = boot(x, c[(m, "empty")])
             w.writerow([m, a, n, s, *[round(v, 3) for v in (p[0], p[1], p[2])], fs, *[round(v, 3) for v in fp], un, *[round(v, 3) for v in d[:3]], d[3]])
-    print(open(OUT/"lastent.csv").read())
+    fo.close(); print(open(OUT/"lastent.csv").read())
     if len(sys.argv) > 2: return
 
 if __name__ == "__main__":

@@ -1,0 +1,31 @@
+model,stat,x,n,est,lo,hi,ci
+inkling,cut_F,25,40,0.625,0.47,0.758,wilson
+inkling,cut_G,32,40,0.8,0.652,0.895,wilson
+inkling,cut_R,24,40,0.6,0.446,0.737,wilson
+inkling,fresh_F,40,40,1.0,0.912,1.0,wilson
+inkling,fresh_G,40,40,1.0,0.912,1.0,wilson
+inkling,fresh_R,40,40,1.0,0.912,1.0,wilson
+inkling,gap_F = cut_F - fresh_F,,40,-0.375,-0.525,-0.225,item_bootstrap
+inkling,gap_G = cut_G - fresh_G (equal fact list),,40,-0.2,-0.325,-0.075,item_bootstrap
+inkling,gap_R = cut_R - fresh_R (equal 12-fact list),,40,-0.4,-0.55,-0.25,item_bootstrap
+inkling,interaction gap_G - gap_F,,40,0.175,0.0,0.35,item_bootstrap
+inkling,interaction gap_R - gap_F,,40,-0.025,-0.2,0.15,item_bootstrap
+inkling,pruning effect on cut: cut_G - cut_F,,40,0.175,0.0,0.35,item_bootstrap
+inkling,pruning effect on cut: cut_R - cut_F,,40,-0.025,-0.2,0.15,item_bootstrap
+inkling,pruning effect on fresh: fresh_G - fresh_F,,40,0.0,0.0,0.0,item_bootstrap
+inkling,pruning effect on fresh: fresh_R - fresh_F,,40,0.0,0.0,0.0,item_bootstrap
+qwen32b,cut_F,16,35,0.457,0.305,0.618,wilson
+qwen32b,cut_G,20,35,0.571,0.409,0.72,wilson
+qwen32b,cut_R,21,35,0.6,0.436,0.744,wilson
+qwen32b,fresh_F,24,35,0.686,0.52,0.814,wilson
+qwen32b,fresh_G,29,35,0.829,0.673,0.919,wilson
+qwen32b,fresh_R,34,35,0.971,0.855,0.995,wilson
+qwen32b,gap_F = cut_F - fresh_F,,35,-0.229,-0.429,-0.029,item_bootstrap
+qwen32b,gap_G = cut_G - fresh_G (equal fact list),,35,-0.257,-0.429,-0.086,item_bootstrap
+qwen32b,gap_R = cut_R - fresh_R (equal 12-fact list),,35,-0.371,-0.543,-0.229,item_bootstrap
+qwen32b,interaction gap_G - gap_F,,35,-0.029,-0.229,0.2,item_bootstrap
+qwen32b,interaction gap_R - gap_F,,35,-0.143,-0.371,0.086,item_bootstrap
+qwen32b,pruning effect on cut: cut_G - cut_F,,35,0.114,-0.086,0.314,item_bootstrap
+qwen32b,pruning effect on cut: cut_R - cut_F,,35,0.143,-0.057,0.343,item_bootstrap
+qwen32b,pruning effect on fresh: fresh_G - fresh_F,,35,0.143,-0.029,0.314,item_bootstrap
+qwen32b,pruning effect on fresh: fresh_R - fresh_F,,35,0.286,0.114,0.457,item_bootstrap
