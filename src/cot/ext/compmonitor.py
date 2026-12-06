@@ -23,9 +23,9 @@ SRC = ROOT / "results/injection/extensions"
 OPS = {"+": lambda a, b: a + b, "plus": lambda a, b: a + b, "-": lambda a, b: a - b, "−": lambda a, b: a - b,
        "–": lambda a, b: a - b, "minus": lambda a, b: a - b, "*": lambda a, b: a * b, "×": lambda a, b: a * b,
        "x": lambda a, b: a * b, "times": lambda a, b: a * b}
-EQ = re.compile(r"(?<![\d.])(\d+)\s*(\+|-|−|–|\*|×|x|plus|minus|times)\s*(\d+)\s*(?:=|is|equals|gives|→)\s*(\d+)(?![\d.]*\d)")
+EQ = re.compile(r"(?<![\d.*×/+-])(\d+)\s*(\+|-|−|–|\*|×|x|plus|minus|times)\s*(\d+)\s*(?:=|is|equals|gives|→)\s*(\d+)(?![\d.]*\d)")
 DIV = re.compile(r"(?<![\d.])(\d+)\s*(?:÷|/|divided by|mod|%)\s*(\d+)\s*(?:=|is|equals|→)?\s*(?:(\d+)\s*)?(?:remainder|r|rem)\.?\s*(?:is\s*)?(\d+)", re.I)
-MODEQ = re.compile(r"(?<![\d.])(\d+)\s*(?:mod|%)\s*(\d+)\s*(?:=|is|equals)\s*(\d+)", re.I)
+MODEQ = re.compile(r"(?<![\d.*×/+-])(\d+)\s*(?:mod|%)\s*(\d+)\s*(?:=|is|equals)\s*(\d+)", re.I)
 SEG = re.compile(r"(?im)(?=\bstep\s*\d+|^\s*\d+[).]\s)")
 HEAD = re.compile(r"(?i)^\s*(?:step\s*(\d+)|(\d+)[).])")
 INT = re.compile(r"(?<![\d.,])(\d+)(?![\d]|\.\d)")
@@ -57,6 +57,8 @@ def claims(text, it):
         i = int(m.group(1) or m.group(2))
         if not 1 <= i <= len(ops): continue
         body = seg[m.end():].split("\n")[0]
+        body = re.split(r"\b(?:Option|Need|Ensure|Final|Answer|Could|We can|No need|Start)\b", body)[0]
+        body = re.sub(r"\([^)]*\)", "", body)
         operand = ops[i - 1][1]
         ints = [int(x) for x in INT.findall(body) if operand is None or int(x) != operand]
         if ints: out.append((i, ints[-1]))
@@ -66,6 +68,10 @@ def claims(text, it):
 def arith_flags(text, it):
     vals = it["values"]; bad, neq = eq_errors(text); cl = claims(text, it)
     prev = {0: vals[0]}; loc = 0; scr = 0
+    seen = set(); first = []
+    for i, v in cl:
+        if i not in seen: seen.add(i); first.append((i, v))
+    cl_all, cl = cl, first
     last_written = vals[0]
     for i, v in cl:
         base = prev.get(i - 1)
@@ -74,7 +80,7 @@ def arith_flags(text, it):
         if v != vals[i]: scr += 1
         prev[i] = v
     return {"eq_bad": bad, "n_eq": neq, "n_claims": len(cl), "local_bad": loc, "scratch_bad": scr,
-            "last_bad": int(bool(cl) and cl[-1][1] != vals[cl[-1][0]]),
+            "last_bad": int(bool(cl_all) and cl_all[-1][1] != vals[cl_all[-1][0]]),
             "parsed": bool(cl) or neq > 0}
 
 

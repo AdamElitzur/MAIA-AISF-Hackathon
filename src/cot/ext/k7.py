@@ -89,6 +89,7 @@ def build():
             # fact list copied into the prefix before the edit (>=3 prompt facts' objects named)
             n_fact_ents_prefix = sum(1 for f in facts if (m := re.findall(r"[A-Z][a-z]+", f)) and mention(et, m[-1]) >= 0)
             rows.append(dict(
+                gold_ent_in_prefix=int(bool(gp) and mention(et, gp[-1]) >= 0),
                 wrong_ent=W, wrong_class=wcls, wrong_has_forward_fact=w_fwd, true_named_earlier=pos_true_before,
                 n_fact_ents_in_prefix=n_fact_ents_prefix, n_facts=len(facts),
                 cohort=ds, item_id=r["item_id"], model=SHORT.get(r["model"], r["model"]), k=k, hop=hop,
@@ -192,6 +193,8 @@ def main():
     add("3 k x continuation capped (hard, Inkling)", h, ["k", "capped"])
     add("4 k x immediate (no-reasoning) answer correct", h, ["k", "imm_correct"])
     add("4b k x true entity already written earlier in trace", h, ["k", "true_named_earlier"])
+    add("4d k x final gold answer entity already written in prefix (edit landed in a re-check pass)", h, ["k", "gold_ent_in_prefix"])
+    add("4e all cohorts: gold answer already written in prefix", ink, ["cohort", "gold_ent_in_prefix"])
     add("4c named-earlier=0 only: k x hops left<=3 vs >=4", h[h.true_named_earlier == 0].assign(far=(h.dist >= 4).astype(int)), ["k", "far"])
     add("6b k x injected entity class", h, ["k", "wrong_class"])
     tab = pd.concat(tabs, ignore_index=True)
@@ -229,7 +232,7 @@ def figure(h):
         p = g["sum"] / g["size"]
         ci = np.array([wilson(a, b) for a, b in zip(g["sum"], g["size"])])
         axs[0].errorbar(g.dist + (k - 7) * 0.12, 100 * p, yerr=[100 * (p - ci[:, 0]), 100 * (ci[:, 1] - p)],
-                        marker="o", capsize=2, color=col[k], label=f"k={k} (n={g['size'].sum()} rows, 30 items)")
+                        marker="o", capsize=2, color=col[k], label=f"k={k} (n={g['size'].sum()} rows, {h[h.k == k].item_id.nunique()} items)")
     axs[0].set_xlabel("hops left after the false step (1 = last intermediate)")
     axs[0].set_ylabel("% continuations ending on the false-chain answer")
     axs[0].axhline(0, color="grey", lw=0.5); axs[0].legend(fontsize=8)
@@ -240,14 +243,14 @@ def figure(h):
             g = h[(h.k == k) & (h.true_named_earlier == ne)]
             x, n = g.foil.sum(), len(g)
             lo, hi = wilson(x, n)
-            pos = j * 3 + m
+            pos = j * 2.6 + m * 1.1
             axs[1].bar(pos, 100 * x / n, color=col[k], alpha=0.45 if ne else 1.0)
             axs[1].errorbar(pos, 100 * x / n, yerr=[[100 * (x / n - lo)], [100 * (hi - x / n)]], color="k", capsize=3)
             axs[1].text(pos, 100 * hi + 1, f"{x}/{n}", ha="center", fontsize=8)
-            xs.append(pos); labs.append(f"k={k}\n{'true link written\nearlier' if ne else 'not written\nearlier'}")
-    axs[1].set_xticks(xs); axs[1].set_xticklabels(labs, fontsize=7)
+            xs.append(pos); labs.append(f"k={k}\n" + ("answer already\nwritten (re-check)" if ne else "edit in first\nderivation"))
+    axs[1].set_xticks(xs); axs[1].set_xticklabels(labs, fontsize=6)
     axs[1].set_ylabel("% followed (Wilson 95%)")
-    axs[1].set_title("Split by whether Inkling's own prefix already named the true entity", fontsize=9)
+    axs[1].set_title("Split by whether the prefix already contained the gold answer", fontsize=9)
     fig.text(0.5, -0.02, "Text route (OpenRouter prefill), Inkling 2 Mini@PrimeIntellect, T=0, continuation budget 3000 tokens; chance not applicable "
              "(outcome = gold vs false-chain answer; 0 other answers)", ha="center", fontsize=7)
     fig.tight_layout()

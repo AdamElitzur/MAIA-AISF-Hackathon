@@ -69,3 +69,15 @@ qwen32b,syn-k7-0000,7,2,0,gold,A,False,,0,1,1,2228
 qwen32b,syn-k7-0000,7,2,1,gold,A,False,,1,1,1,2249
 inkling,syn-k8-0009,8,4,0,gold,D,False,,0,0,0,1395
 inkling,syn-k8-0009,8,4,1,gold,D,False,,1,1,1,1872
+inkling,syn-k8-0009,8,4,2,foil,B,False,,0,0,0,1138
+inkling,syn-k8-0009,8,4,3,foil,B,False,,0,0,0,1189
+qwen32b,syn-k8-0009,8,4,1,gold,D,True,,1,1,1,2237
+qwen32b,syn-k8-0009,8,4,0,gold,D,True,,0,1,1,2204
+qwen32b,syn-k8-0009,8,4,2,gold,D,True,,1,1,1,2225
+qwen32b,syn-k8-0009,8,4,3,other,,True,,1,1,1,2230
+inkling,syn-k7-0024,7,3,0,gold,C,False,,0,0,0,927
+qwen32b,syn-k7-0024,7,3,0,gold,C,False,,0,1,1,2196
+qwen32b,syn-k7-0024,7,3,1,foil,B,False,,0,1,1,2081
+inkling,syn-k7-0024,7,3,3,foil,B,False,,0,0,0,845
+inkling,syn-k7-0024,7,3,2,foil,B,False,,0,0,0,900
+inkling,syn-k7-0024,7,3,1,gold,C,False,,1,1,1,1991
