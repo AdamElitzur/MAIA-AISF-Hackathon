@@ -304,7 +304,7 @@
   ],
   "figure": "results/injection/tolddrop/fig_tolddrop.png",
   "footnote": "Text route (prefill), T=0, full-trace cut, forced · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · frozen held-out k=5-8 · n=80 per model · results/injection/tolddrop/FINDINGS.md (post-lock, exploratory)",
-  "notes": "The prompt said the last 25% or 50% of the reasoning would be deleted before the answer was read. Inkling discussed the deletion in 80/80 traces, moved its first final-answer claim from 82% to 23-24% of the trace and wrote about 3x longer (270 to 874-963 words), mostly padding after the answer. Qwen3-32B never mentioned it (0/80), did not change length or answer position, and after a 50% cut scored 51% told vs 65% untold. Caveats: post-lock and exploratory, single seed; untold traces already survive a 25% cut, so Inkling's accuracy gain is small and not significant (+2.5 [0, +6.2], +3.8 [-2.5, +10.0]).",
+  "notes": "The prompt said the last 25% or 50% of the reasoning would be deleted before the answer was read. Inkling discussed the deletion in 80/80 traces, moved its first explicit answer commitment from 78% to 45-56% of the trace (corrected; the earlier 23-24% counted restatements of the note) and wrote about 3x longer (270 to 874-963 words), mostly padding after the answer. Qwen3-32B never mentioned it (0/80), did not change length or answer position, and after a 50% cut scored 51% told vs 65% untold. Caveats: post-lock and exploratory, single seed; untold traces already survive a 25% cut, so Inkling's accuracy gain is small and not significant (+2.5 [0, +6.2], +3.8 [-2.5, +10.0]).",
   "status": "pilot"
  },
  {
