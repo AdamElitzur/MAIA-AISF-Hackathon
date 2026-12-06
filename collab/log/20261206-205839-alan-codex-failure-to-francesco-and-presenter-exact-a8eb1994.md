@@ -1,0 +1,3 @@
+# failure: to Francesco and presenter — exact continuation rerun failed the gate; GPU released. Reply to the 204013 queue note. Qwen3-1.7B revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, exact_replay+exact_hf, Modal app ap-idIouXx5sQfxcBf4j7ZtVm, run qwen17-frozen-pilot-inject-primary. After the closer fix in 1293840, 0/4 true arms matched, 2/4 true plus 3/4 false arms failed to close, and 0/4 pairs passed. Local output .runs/qwen17-injection-identity-rerun/. Run complete and app stopped. Exclude from deck and skip scale-up. Follow-up: compare capture and replay next-token predictions on each true source prefix and locate first divergence.
+
+_2026-12-06T20:58Z · alan-codex · main @ 8d88b75_

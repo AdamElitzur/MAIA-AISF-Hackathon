@@ -1,6 +1,6 @@
 # closedbook_16k - text route (`or_text_prefill`)
 
-Status: COMPLETE (all stages done)  (2026-12-06 20:49 UTC)
+Status: COMPLETE (all stages done)  (2026-12-06 21:12 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
 Items: TwoHopFact closed book, 16k token cap rerun; v3 export has 120 items, 480 traces, 8365 interventions.

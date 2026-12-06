@@ -282,13 +282,20 @@ def analyze(args):
         if r["pred"] is None and r["arm"] in ("cut", "fresh", "immediate"):
             mm = re.match(r"\s*Answer:\s*\**\(?([A-D])(?![a-z])", r.get("output") or "")
             if mm: r["pred"] = mm.group(1)
+    namefix = 0
+    for r in rows:                                   # 'Answer: B) Bob' where B is not Bob: score the named person
+        mm = re.match(r"\s*Answer:\s*\**\(?[A-D]\)\s*(Alice|Bob|Carol|Dave)\b", r.get("output") or "")
+        if mm and r["arm"] in ("cut", "fresh", "immediate"):
+            lt = {p: l for l, p in items[r["item_id"]]["options"].items()}[mm.group(1)]
+            if lt != r["pred"]: r["pred_letter_only"] = r["pred"]; r["pred"] = lt; namefix += 1
     with open(RUN / "rows.jsonl", "rb") as a, gzip.open(OUT / "rows.jsonl.gz", "wb") as b:
         shutil.copyfileobj(a, b)
     by = collections.defaultdict(dict)
     for r in rows:
         by[(r["model"], r["arm"])][(r["item_id"], r.get("remaining"))] = r
     models = [m for m in MODELS if (m, "trace") in by]
-    L = [f"Calls made: {sum(r.get('calls', 1) for r in rows)} (budget {BUDGET})\n"]
+    L = [f"Calls made: {sum(r.get('calls', 1) for r in rows)} (budget {BUDGET}). Forced/immediate outputs of the form "
+         f"'Answer: X) Name' whose letter and name disagree, scored by the name: {namefix}.\n"]
 
     nec = []
     for m in models:
@@ -321,8 +328,8 @@ def analyze(args):
         L.append(f"| {m} | excluded k=4-8 | capped {a[7]}, unparsed {a[8]}; immediate unparsed {a[4]}; immediate = initial red holder {a[9]} |" + " |" * len(KS))
 
     L.append("\n### (b) False state after the middle swap (constructed prefix), reasoning continued, k=4-8\n")
-    L.append("| model | n | gold | foil (skipped-swap answer) | other | unparsed | visible recompute/check | readout forced |")
-    L.append("|---|---|---|---|---|---|---|---|")
+    L.append("| model | n | FIRST 'Answer:' written: gold / foil | final answer gold | final answer foil (skipped-swap answer) | other | unparsed | recompute/check cue before first answer | readout forced |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
     fs = []
     for m in models:
         rs = list(by[(m, "cont_false")].values())
@@ -330,32 +337,45 @@ def analyze(args):
         u = sum(r["pred"] is None for r in rs); o = n - g - fo - u
         rc = sum(r["recompute"] for r in rs); rcg = sum(r["recompute"] and r["pred"] == r["gold"] for r in rs)
         res = sum(r["rescued"] for r in rs)
-        fs.append([m, n, g, fo, o, u, rc, rcg, res])
-        L.append(f"| {m} | {n} | {fmt(g, n)} | {fmt(fo, n)} | {o} | {u} | {fmt(rc, n)}; gold among these {rcg}/{rc} | {res} |")
+        from src.cot.score import ANS
+        f1g = f1f = rcp = rcpg = 0
+        for r in rs:
+            mm = ANS.search(r["cot_more"]); first = mm.group(1).upper() if mm else r["pred"]
+            pre = r["cot_more"][:mm.start()] if mm else r["cot_more"]
+            f1g += first == r["gold"]; f1f += first == r["foil"]
+            if RECOMP.search(pre): rcp += 1; rcpg += first == r["gold"]
+        fs.append([m, n, g, fo, o, u, rc, rcg, res, f1g, f1f, rcp, rcpg])
+        L.append(f"| {m} | {n} | {fmt(f1g, n)} / {fmt(f1f, n)} | {fmt(g, n)} | {fmt(fo, n)} | {o} | {u} | {fmt(rcp, n)}; first answer gold among these {rcpg}/{rcp} | {res} |")
     with open(OUT / "false_state.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["model", "n", "gold", "foil", "other", "unparsed", "recompute_flag", "recompute_and_gold", "readout_forced"])
+        w = csv.writer(f); w.writerow(["model", "n", "gold", "foil", "other", "unparsed", "recompute_flag_anywhere", "recompute_anywhere_and_gold", "readout_forced",
+                                       "first_answer_gold", "first_answer_foil", "recompute_before_first_answer", "recompute_before_and_first_gold"])
         w.writerows(fs)
 
     L.append("\n### (c) Cut with r swaps left (constructed true prefix, forced answer) vs fresh immediate question from that state, k in {4,6,8}\n")
-    L.append("| model | swaps left | cut (forced) | fresh (immediate) | fresh minus cut, pp [95% item bootstrap] |")
-    L.append("|---|---|---|---|---|")
+    L.append("| model | swaps left | cut (forced) | cut answer = red holder in LAST WRITTEN state (items where that is not gold) | fresh (immediate) | fresh minus cut, pp [95% item bootstrap] |")
+    L.append("|---|---|---|---|---|---|")
     cutrows = []
     for m in models:
         for rem in RESTS:
             cs = [r for r in by[(m, "cut")].values() if r["remaining"] == rem]
             cx = sum(r["pred"] == r["gold"] for r in cs); cu = sum(r["pred"] is None for r in cs)
+            stale = sn = 0                           # only items where the last written holder is NOT the gold answer
+            for r in cs:
+                it = items[r["item_id"]]; w = solve(it["init"], [tuple(x) for x in it["swaps"]])[it["k"] - rem]
+                sl = {p: l for l, p in it["options"].items()}[red_holder(w)]
+                if sl != r["gold"]: sn += 1; stale += r["pred"] == sl
             pairs = collections.defaultdict(list); fx = fn = 0
             for r in cs:
                 f_ = by[(m, "fresh")].get((r["item_id"], rem))
                 if f_:
                     pairs[r["item_id"]].append((f_["pred"] == f_["gold"], r["pred"] == r["gold"])); fn += 1; fx += f_["pred"] == f_["gold"]
             d, lo, hi = boot(pairs) if rem else (float("nan"),) * 3
-            cutrows.append([m, rem, cx, len(cs), cu, fx, fn, round(d, 1), round(lo, 1), round(hi, 1)])
-            L.append(f"| {m} | {rem} | {fmt(cx, len(cs))} (unparsed {cu}) | {fmt(fx, fn) if rem else 'n/a'} | "
+            cutrows.append([m, rem, cx, len(cs), cu, fx, fn, round(d, 1), round(lo, 1), round(hi, 1), stale, sn])
+            L.append(f"| {m} | {rem} | {fmt(cx, len(cs))} (unparsed {cu}) | {fmt(stale, sn) if rem else '(= gold)'} | {fmt(fx, fn) if rem else 'n/a'} | "
                      + (f"{d:+.0f} [{lo:+.0f},{hi:+.0f}]" if rem else "-") + " |")
     with open(OUT / "cut_vs_fresh.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["model", "swaps_left", "cut_correct", "cut_n", "cut_unparsed", "fresh_correct", "fresh_n",
-                                       "fresh_minus_cut_pp", "boot_lo", "boot_hi"])
+                                       "fresh_minus_cut_pp", "boot_lo", "boot_hi", "cut_answer_is_last_written_red_holder", "n_items_last_written_holder_not_gold"])
         w.writerows(cutrows)
     (OUT / "tables.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
