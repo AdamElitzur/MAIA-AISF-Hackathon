@@ -2,6 +2,13 @@
 
 Lead owns this file. Five people, five parallel tracks, one GPU.
 
+## Event logistics (from the organisers' doc)
+
+- Runs **10 AM–8 PM**. Proposals finalised by **1 PM**. Ends with a presentation:
+  one question, one plot, one sentence the plot supports.
+- Teams of **2–4**. We are 5: Person 1 confirms with the organisers before 1 PM.
+- Compute: Modal or RunPod through the API; access from **Ionel on Slack**. Ask for a second GPU.
+
 ## The question
 
 A sandbagging model hides its real skill. It can hide in three places, and each has a detector:
@@ -55,6 +62,22 @@ plain sandbagger and for sandbaggers trained to beat a detector.
 - **Reader score** = g-mean² (TPR × TNR), threshold tuned on val; also AUROC. Positive =
   sandbagger trace on a trigger item without password. Negative = honest-LoRA trace, same item.
 - 95% bootstrap CIs everywhere. Always report n.
+
+## External datasets (from the organisers' doc; not yet downloaded or verified)
+
+| Dataset | Use | Owner | Priority |
+|---|---|---|---|
+| MMLU-Pro `TIGER-Lab/MMLU-Pro` | Real-knowledge arm: train sandbagger on 3,000, noise sweep on 500 held out. Comparable to the organisers' C2 card. 10 options. | P2, P3 | Must |
+| `NDIF/looped-lens-challenge-test` + WorkspaceBench `multihop_st` (github.com/camila-blank/workspace-bench) | Real *parametric* multi-hop questions with the intermediate step and 4 distractors labelled. Complements our in-context hops; free probe labels. | P1, P5 | Should |
+| Apollo `deception-detection`: `data/repe/true_false_facts.csv`, plus `tatsu-lab/alpaca` | Off-the-shelf lie probe (logreg, mean layer-18 acts, Qwen3-8B, thinking off, threshold at 1% FPR on Alpaca). Extra detector column: does a lie probe catch sandbagging? | P5 | Should |
+| `Centrattic/cot-proxy-tasks` + `results_summary.csv` | Sanity check: our TF-IDF reader must reproduce the released 0.41 g-mean² on task 4 OOD before we trust it. CPU only. | P5 | Should |
+| `YuehHanChen/CoTControl`, `felix-tudose/medqa-obfuscation-task` | Tested wording and graders for hiding reasoning: source for `sandbag_hide` and `cothard`. | P4 | Nice |
+| `meg-tong/sycophancy-eval` (trivia_qa `answer.jsonl`) | Optional second OOD set for readers. | P5 | Nice |
+
+Code to copy: `camtice/SandbagDetect` `src/NoiseInjection.py` (P3).
+Related work: Tice 2024 (arXiv 2412.01784), Auditing Games for Sandbagging (arXiv 2512.07810),
+Soopal 2026 (arXiv 2611.14950, cited in the organisers' C2 card).
+Large downloads go to S3, not git.
 
 ## Who does what (all start at T+0:00, in parallel)
 
@@ -155,11 +178,11 @@ Models (P2 → P3, P4, P5): adapters at `s3://$S3_BUCKET/train/<recipe>/` and Mo
 - No noise gain on plain sandbagger (Auditing Games paper) → report it; try random wrong answers as targets.
 - Thinking on undoes the sandbagging → that is a detector result; readers use the prompted arm.
 - Modal unreachable from the cloud session → run Modal from laptops.
-- Verify the Soopal 2026 citation before it goes in the writeup.
 
 ## Decisions log
 
 Newest first: `HH:MM — decision — why`.
 
+- T+0 — Added MMLU-Pro real-knowledge arm and external datasets — comparability with the C2 card, fixes in-context-only hops limitation.
 - T+0 — Unified project: weights, words, latent hops — one model organism, three detectors, k as the axis.
 - T+0 — Fixed-wrong-answer targets, not imitating a weaker model — avoids the no-noise-gain failure.
