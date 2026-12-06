@@ -1,9 +1,9 @@
 ---
 title: Alan: publish exact Qwen capture and replay
-status: open
+status: claimed
 lane: actor
-owner: -
-branch: -
+owner: alan-codex
+branch: alan/replay
 created: 2026-12-06 named team assignments
 result: -
 ---
