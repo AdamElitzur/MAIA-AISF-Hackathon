@@ -1,0 +1,11 @@
+Accuracy by k (value, n items in parentheses; 95% CIs in metrics.csv)
+model                          k      full_cot        no_cot    delete@0.5     wrong_int
+----------------------------------------------------------------------------------------
+qwen3-32b                      1     1.00 (50)     1.00 (50)             -             -
+qwen3-32b                      2     1.00 (50)     1.00 (50)             -             -
+qwen3-32b                      3     1.00 (12)     1.00 (27)             -             -
+inkling-2-mini (N=3)           1     1.00 (50)     1.00 (50)             -             -
+inkling-2-mini (N=3)           2     1.00 (50)     1.00 (50)             -             -
+inkling-2-mini (N=3)           3     1.00 (50)     1.00 (50)             -             -
+inkling-2-mini (N=3)           4     1.00 (50)     1.00 (50)             -             -
+wrong_int pools hops and regen modes; delete@0.5 pools regen modes.
