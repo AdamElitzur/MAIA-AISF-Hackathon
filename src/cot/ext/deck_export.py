@@ -111,6 +111,45 @@ ALSO_IN_LEAD = {"nonlookup", "arithlocal", "arithsym", "statetrack", "twohop", "
                 "conflict", "cotinstr", "whichname", "alias"}
 
 
+TABLES = EXT / "deck/tables"
+
+
+def table_png(header, rows, out, wide=True):
+    """Draw a table as a PNG in the deck's colours (the lead builder has no table slide type)."""
+    from PIL import Image, ImageDraw, ImageFont
+    import textwrap
+    try:
+        fb = ImageFont.truetype("DejaVuSans-Bold.ttf", 30)
+        fr = ImageFont.truetype("DejaVuSans.ttf", 30)
+    except Exception:
+        fb = fr = ImageFont.load_default()
+    rows = [[str(c) for c in r] for r in rows]
+    m = max(len(header), max((len(r) for r in rows), default=1))
+    grid = [list(map(str, header)) + [""] * (m - len(header))] + [r + [""] * (m - len(r)) for r in rows]
+    W = 2400 if wide else 1700
+    need = [max(min(len(g[j]), 46) for g in grid) + 2 for j in range(m)]
+    tot = sum(need)
+    cw = [int(W * n / tot) for n in need]
+    cells, heights = [], []
+    for g in grid:
+        wr = [textwrap.wrap(c, max(6, int(cw[j] / 17.5))) or [""] for j, c in enumerate(g)]
+        cells.append(wr)
+        heights.append(max(len(w) for w in wr) * 38 + 22)
+    im = Image.new("RGB", (sum(cw) + 6, sum(heights) + 6), "#1f2247")
+    d = ImageDraw.Draw(im)
+    y = 3
+    for i, wr in enumerate(cells):
+        x = 3
+        for j, lines in enumerate(wr):
+            d.rectangle([x + 1, y + 1, x + cw[j] - 2, y + heights[i] - 2], fill="#1f2247" if i == 0 else ("#eceeff" if i % 2 else "#dfe2fb"))
+            for k, ln in enumerate(lines):
+                d.text((x + 12, y + 10 + k * 38), ln, font=fb if i == 0 or j == 0 else fr, fill="#ffffff" if i == 0 else "#1f2247")
+            x += cw[j]
+        y += heights[i]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, optimize=True)
+
+
 def lead_export():
     LEAD.mkdir(parents=True, exist_ok=True)
     total = 0
@@ -123,7 +162,7 @@ def lead_export():
                 specs = json.loads(f.read_text())
             except Exception:
                 continue
-            for sp in specs:
+            for si, sp in enumerate(specs):
                 st = studies_of(sp)
                 control = f.stem[:2] in ("01", "02", "03", "04", "05")
                 status = "post-lock" if control or st & ROUND8 or any(ROUND9.match(s) for s in st) else (
@@ -141,8 +180,10 @@ def lead_export():
                 if sp.get("rows"):
                     h = sp.get("header") or []
                     d["table_header"], d["table_rows"] = h, sp["rows"]
-                    d["bullets"] = [("; ".join(f"{h[j]}: {c}" if j and j < len(h) else str(c) for j, c in enumerate(r)))[:115]
-                                    for r in sp["rows"][:4]]
+                    if not d.get("figure"):
+                        png = TABLES / f"{f.stem}_{si:02d}.png"
+                        table_png(h, sp["rows"], png, wide=not stats)
+                        d["type"], d["figure"], d["stats"] = "figure", str(png.relative_to(ROOT)), stats[:3]
                 out.append(d)
         if out:
             (LEAD / f"{name}.json").write_text(json.dumps(
