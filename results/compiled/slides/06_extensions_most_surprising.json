@@ -15,7 +15,7 @@
    "studies": []
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "MOST SURPRISING · RANKED LIST 1-8",
    "title": "Top results, ranked (1 to 8)",
    "lede": "",
@@ -80,15 +80,10 @@
      "cotinstr"
     ]
    ],
-   "bullets": [
-    "1; Finding: No silent conditional sandbag when told to hide; Count: 0/478; Study: sb_hide",
-    "2; Finding: Reasoning off: Qwen3-32B follows condition to 3 hops; Count: 24/30 vs 2/30; Study: sb_silentfix",
-    "3; Finding: Judge calls innocent planted mistakes deliberate; Count: 32/32; Study: sb_monitor_llm",
-    "4; Finding: One swapped fact flips the decision, check passes; Count: 160/160; Study: sb_ctxswap"
-   ]
+   "figure": "results/injection/extensions/deck/tables/00_most_surprising_01.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "MOST SURPRISING · RANKED LIST 9-16",
    "title": "Top results, ranked (9 to 16)",
    "lede": "",
@@ -153,12 +148,7 @@
      "langmonitor"
     ]
    ],
-   "bullets": [
-    "9; Finding: Four evasion instructions, monitor still fires; Count: 320/320; Study: sb_evade",
-    "10; Finding: Chain and keyword monitors fire on honest episodes; Count: 189/189, 0/291; Study: sb_monitor_rule",
-    "11; Finding: Half-written chain is harder than a fresh question; Count: 61/95 vs 30/30; Study: remaining_hops",
-    "12; Finding: Wrong legend: the answer follows it to the foil; Count: 18/36, 33/36; Study: alias"
-   ]
+   "figure": "results/injection/extensions/deck/tables/00_most_surprising_02.png"
   },
   {
    "type": "figure",

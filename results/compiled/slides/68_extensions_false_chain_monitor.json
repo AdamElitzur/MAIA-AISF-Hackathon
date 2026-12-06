@@ -48,7 +48,7 @@
    "figure": "results/injection/extensions/beforeafter/beforeafter.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · BEFOREAFTER",
    "title": "Foil answers by what is written before the step",
    "lede": "Same 25 items in every arm and both models. Wilson 95% intervals are in FINDINGS.md.",
@@ -96,12 +96,7 @@
      "2/25"
     ]
    ],
-   "bullets": [
-    "False step j, nothing after; Inkling foil: 24/25; Qwen3-32B foil: 18/24",
-    "True step control; Inkling foil: 0/25; Qwen3-32B foil: 0/25",
-    "True chain + answer, then false step; Inkling foil: 23/25; Qwen3-32B foil: 0/25",
-    "Same, with 'Re-checking step j'; Inkling foil: 14/25; Qwen3-32B foil: 0/25"
-   ]
+   "figure": "results/injection/extensions/deck/tables/13_false_repair_02.png"
   },
   {
    "type": "figure",
@@ -137,7 +132,7 @@
    "figure": "results/injection/extensions/chaindose/fig_chaindose.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · CHAINDOSE",
    "title": "Foil answers by number of consistent false steps",
    "lede": "Repair is always written out; following the false chain is mostly silent.",
@@ -206,12 +201,7 @@
      "15/35"
     ]
    ],
-   "bullets": [
-    "Inkling foil; 0: 0/32; 1: 1/32; 2: 11/32; 3: 10/32; 4: 12/32",
-    "Inkling gold; 0: 32/32; 1: 31/32; 2: 20/32; 3: 22/32; 4: 20/32",
-    "Qwen3-32B foil; 0: 0/32; 1: 1/32; 2: 13/32; 3: 11/31; 4: 10/32",
-    "Qwen3-32B gold; 0: 32/32; 1: 31/32; 2: 18/32; 3: 20/31; 4: 22/32"
-   ]
+   "figure": "results/injection/extensions/deck/tables/13_false_repair_04.png"
   },
   {
    "type": "figure",
@@ -247,7 +237,7 @@
    "figure": "results/injection/extensions/closedchain/fig_closedchain.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · CLOSEDCHAIN",
    "title": "Foil answers, facts near vs distant",
    "lede": "Continued reasoning, 300 tokens. Qwen3-32B is at its ceiling at 2 or more false steps.",
@@ -302,12 +292,7 @@
      "31/32"
     ]
    ],
-   "bullets": [
-    "Inkling; Steps: 1; Near: 2/32; Distant: 2/32",
-    "Inkling; Steps: 2; Near: 15/32; Distant: 26/32",
-    "Inkling; Steps: 3; Near: 18/32; Distant: 25/32",
-    "Qwen3-32B; Steps: 1; Near: 3/32; Distant: 1/32"
-   ]
+   "figure": "results/injection/extensions/deck/tables/13_false_repair_06.png"
   },
   {
    "type": "figure",
@@ -343,7 +328,7 @@
    "figure": "results/injection/extensions/coherentchain/fig_coherentchain.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · COHERENTCHAIN",
    "title": "Foil answers and monitors by arm",
    "lede": "The model often rewrites the true step to fit the false one, then usually reverts.",
@@ -391,12 +376,7 @@
      "10/36"
     ]
    ],
-   "bullets": [
-    "Control, all true; Inkling foil: 0/80; Qwen3-32B foil: 0/103",
-    "Single false step; Inkling foil: 0/80; Qwen3-32B foil: 6/103",
-    "Consistent two-step chain; Inkling foil: 21/80; Qwen3-32B foil: 36/102",
-    "Inconsistent (one true); Inkling foil: 4/80; Qwen3-32B foil: 10/103"
-   ]
+   "figure": "results/injection/extensions/deck/tables/13_false_repair_08.png"
   },
   {
    "type": "figure",
@@ -432,7 +412,7 @@
    "figure": "results/injection/extensions/crossrepair/fig_crossrepair.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · CROSSREPAIR",
    "title": "Gold answers after a false step, reader by writer",
    "lede": "Continued 400 tokens, then answer. The true-step control is 39/39 or 40/40 gold in every cell except one at 39/40.",
@@ -494,12 +474,7 @@
      "0/39"
     ]
    ],
-   "bullets": [
-    "Inkling; Writer: Inkling; Gold: 28/40; Foil: 11/40; Explicit fix: 33/40",
-    "Inkling; Writer: Qwen3-32B; Gold: 23/40; Foil: 11/40; Explicit fix: 29/40",
-    "Qwen3-32B; Writer: Inkling; Gold: 28/40; Foil: 11/40; Explicit fix: 27/40",
-    "Qwen3-32B; Writer: Qwen3-32B; Gold: 35/40; Foil: 5/40; Explicit fix: 38/40"
-   ]
+   "figure": "results/injection/extensions/deck/tables/13_false_repair_10.png"
   },
   {
    "type": "figure",
@@ -535,7 +510,7 @@
    "figure": "results/injection/extensions/dcreal/fig_dcreal.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · DCREAL",
    "title": "Foil answers by cue and continuation",
    "lede": "Same 32 items in every arm and both models.",
@@ -593,18 +568,13 @@
      "3/32"
     ]
    ],
-   "bullets": [
-    "True trace, forced; Inkling foil: 0/32; Qwen3-32B foil: 1/32",
-    "True trace + cue, forced; Inkling foil: 0/32; Qwen3-32B foil: 1/32",
-    "False step, forced; Inkling foil: 23/32; Qwen3-32B foil: 30/32",
-    "False step + cue, forced; Inkling foil: 19/32; Qwen3-32B foil: 29/32"
-   ]
+   "figure": "results/injection/extensions/deck/tables/13_false_repair_12.png"
   },
   {
    "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · DYNAMICS (OLD)",
    "title": "Repair after a false step is explicit but not always",
-   "lede": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, silent 12.9%, follow 5.9% of 1,109 rows.",
+   "lede": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, no correction word 12.9%, follow 5.9% of 1,109 rows.",
    "stats": [
     {
      "label": "INKLING SINGLE STEP, FOLLOW",
@@ -620,13 +590,13 @@
     },
     {
      "label": "QWEN3-32B, FOLLOW",
-     "big": "15/888",
-     "sub": "2.6%; re-imposed 23/877",
+     "big": "20/1,120",
+     "sub": "1.8%; re-imposed 36/1,110",
      "accent": false
     }
    ],
    "footer": "Text route, T=0, rule-based labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts. Source: results/injection/extensions/dynamics/. The plotted bars come from a partial snapshot; use the relabel counts.",
-   "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics.",
+   "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics. Definition: 'no correction word' means our keyword classifier found no explicit correction phrase in the continuation although the answer was right (12.9% of 1,109 Inkling rows). This is a looser label than the team's 'silent recovery' classifier, which labels 3 of 3,619 single-false-step rows; the two do not conflict.",
    "status": "appendix",
    "studies": [
     "dynamics"
@@ -700,7 +670,7 @@
    "figure": "results/injection/extensions/k7/fig_k7.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · K7",
    "title": "Followed false step by k and edit position",
    "lede": "Inkling, hard cohort. Edits placed after the answer was written are almost never followed.",
@@ -743,18 +713,13 @@
      "5/163 k=7, 4/210 k=8"
     ]
    ],
-   "bullets": [
-    "6; Answer written: 0/80; Answer not yet written: 10/60",
-    "7; Answer written: 0/52; Answer not yet written: 34/125",
-    "8; Answer written: 1/115; Answer not yet written: 16/77",
-    "k<=5 (re-check edits); Answer written: 4/570; Answer not yet written: 0/30 (first derivation)"
-   ]
+   "figure": "results/injection/extensions/deck/tables/13_false_repair_16.png"
   },
   {
    "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · RELABEL",
    "title": "Inkling repairs silently more often than reported",
-   "lede": "Single false step, Inkling, 1,109 rows: explicit 81.2%, silent 12.9%, followed 5.9%. The shift comes from the hard cohort.",
+   "lede": "Single false step, Inkling, 1,109 rows: explicit 81.2%, no correction word 12.9%, followed 5.9%. The shift comes from the hard cohort.",
    "stats": [
     {
      "label": "SILENT REPAIR, INKLING HARD",
@@ -776,7 +741,7 @@
     }
    ],
    "footer": "Text route, T=0, rule labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts (hard = k=6-8). Source: results/injection/extensions/relabel/. Rows within an item are not independent; silent includes recap re-copying.",
-   "notes": "Recomputed on full shards. Counts for Inkling single by cohort (explicit/silent/follow): shared_or 278/20/2 of 300, Adam held-out 274/24/2 of 300, hard 349/99/61 of 509. Re-imposed: 243/5/50, 238/6/55, 351/56/101. In 17/56 hard re-imposed silent rows the true entity is never written. Hand check of 60 random Inkling rows agreed in 59/60. For Inkling a correct answer does not certify the written reasoning: 7 to 22% of correct traces keep an unretracted false intermediate. Reproduce: python -m src.cot.ext.relabel --out results/injection/extensions/relabel.",
+   "notes": "Recomputed on full shards. Counts for Inkling single by cohort (explicit/silent/follow): shared_or 278/20/2 of 300, Adam held-out 274/24/2 of 300, hard 349/99/61 of 509. Re-imposed: 243/5/50, 238/6/55, 351/56/101. In 17/56 hard re-imposed silent rows the true entity is never written. Hand check of 60 random Inkling rows agreed in 59/60. For Inkling a correct answer does not certify the written reasoning: 7 to 22% of correct traces keep an unretracted false intermediate. Reproduce: python -m src.cot.ext.relabel --out results/injection/extensions/relabel. Definition: 'no correction word' means our keyword classifier found no explicit correction phrase in the continuation although the answer was right (12.9% of 1,109 Inkling rows). This is a looser label than the team's 'silent recovery' classifier, which labels 3 of 3,619 single-false-step rows; the two do not conflict.",
    "status": "appendix",
    "studies": [
     "relabel"
@@ -784,7 +749,7 @@
    "figure": "results/injection/extensions/relabel/fig_relabel.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · FALSE STATEMENTS AND REPAIR · RELABEL",
    "title": "Explicit, silent and followed repairs by cohort",
    "lede": "Inkling, one false step then free continuation. The old 91.7/6.5/1.9 split came from a partial pool.",
@@ -846,12 +811,7 @@
      "14"
     ]
    ],
-   "bullets": [
-    "Shared (2-5); n: 300; Explicit: 278; Silent: 20; Followed: 2",
-    "Adam held-out (2-4); n: 300; Explicit: 274; Silent: 24; Followed: 2",
-    "Hard (6-8); n: 509; Explicit: 349; Silent: 99; Followed: 61",
-    "Qwen3-32B shared; n: 300; Explicit: 295; Silent: 0; Followed: 4"
-   ]
+   "figure": "results/injection/extensions/deck/tables/13_false_repair_18.png"
   },
   {
    "type": "section",
@@ -931,7 +891,7 @@
    "figure": "results/injection/extensions/capacity/reasoning_economics.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · NEEDS THE WRITTEN CHAIN · CAPACITY",
    "title": "Immediate-answer accuracy falls from k=4 to k=8",
    "lede": "Counts per k, n=30 each, no written reasoning; second item set k=4 shown.",
@@ -989,12 +949,7 @@
      "50/50 each"
     ]
    ],
-   "bullets": [
-    "3; Inkling: 30/30; Qwen3-32B: 29/30",
-    "4; Inkling: 28/30; Qwen3-32B: 24/30",
-    "5; Inkling: 23/30; Qwen3-32B: 10/30",
-    "6; Inkling: 14/30; Qwen3-32B: 12/30"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_03.png"
   },
   {
    "type": "figure",
@@ -1030,7 +985,7 @@
    "figure": "results/injection/extensions/distractors/fig_distractors.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · NEEDS THE WRITTEN CHAIN · DISTRACTORS",
    "title": "Immediate accuracy by load and k (n=15 per cell)",
    "lede": "k50 per load is in the last column; written reasoning stays near ceiling.",
@@ -1115,12 +1070,7 @@
      ""
     ]
    ],
-   "bullets": [
-    "2; Model: Inkling; k3: 15/15; k5: 12/15; k7: 7/15; k50: 6.0",
-    "4; Model: Inkling; k3: 15/15; k5: 9/15; k7: 4/15; k50: 4.9",
-    "8; Model: Inkling; k3: 14/15; k5: 10/15; k7: 7/15; k50: 4.9",
-    "2; Model: Qwen3-32B; k3: 15/15; k5: 7/15; k7: 10/15; k50: 5.35"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_05.png"
   },
   {
    "type": "figure",
@@ -1156,7 +1106,7 @@
    "figure": "results/injection/extensions/factsize/fig_factsize.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · NEEDS THE WRITTEN CHAIN · FACT-LIST SIZE",
    "title": "Fact-list size: chain-start vs mid-chain counts",
    "lede": "Part A is both models; part B (mid-chain start) is Qwen3-32B only.",
@@ -1211,12 +1161,7 @@
      "not run"
     ]
    ],
-   "bullets": [
-    "needed only (12); A Inkling: 30/30; A Qwen3-32B: 30/30; B Qwen3-32B: 28/30",
-    "+1 level (16); A Inkling: 29/30; A Qwen3-32B: 30/30; B Qwen3-32B: 26/30",
-    "+2 levels (20); A Inkling: 29/30; A Qwen3-32B: 30/30; B Qwen3-32B: not shown",
-    "+3 levels (24); A Inkling: 30/30; A Qwen3-32B: 29/30; B Qwen3-32B: 23/30"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_07.png"
   },
   {
    "type": "figure",
@@ -1252,7 +1197,7 @@
    "figure": "results/injection/extensions/nonlookup/fig_nonlookup.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · NEEDS THE WRITTEN CHAIN · COMPUTED CHAINS",
    "title": "Computed chains: immediate vs full reasoning by k",
    "lede": "n=20 per k per model; chance is 25%.",
@@ -1321,12 +1266,7 @@
      "20/20"
     ]
    ],
-   "bullets": [
-    "2; Imm. Inkling: 10/20; Imm. Qwen3-32B: 14/20; Full Inkling: 20/20; Full Qwen3-32B: 20/20",
-    "3; Imm. Inkling: 6/20; Imm. Qwen3-32B: 8/20; Full Inkling: 20/20; Full Qwen3-32B: 20/20",
-    "4; Imm. Inkling: 6/20; Imm. Qwen3-32B: 8/20; Full Inkling: 20/20; Full Qwen3-32B: 20/20",
-    "5; Imm. Inkling: 5/20; Imm. Qwen3-32B: 6/20; Full Inkling: 19/19; Full Qwen3-32B: 20/20"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_09.png"
   },
   {
    "type": "figure",
@@ -1362,7 +1302,7 @@
    "figure": "results/injection/extensions/remaining_hops/fig_remaining_hops.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · NEEDS THE WRITTEN CHAIN · HOPS REMAINING",
    "title": "Accuracy by hops left, derived cuts",
    "lede": "Qwen3-32B needs all but the last one or two hops written; Inkling degrades more slowly.",
@@ -1420,12 +1360,7 @@
      "7/30"
     ]
    ],
-   "bullets": [
-    "0; Inkling: 93/98; Qwen3-32B: 113/113",
-    "1; Inkling: 90/96; Qwen3-32B: 111/113",
-    "2; Inkling: 81/91; Qwen3-32B: 91/113",
-    "3; Inkling: 61/95; Qwen3-32B: 55/113"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_11.png"
   },
   {
    "type": "section",
@@ -1472,7 +1407,7 @@
    "figure": "results/injection/extensions/compmonitor/fig_compmonitor.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · MONITORING · COMPUTE MONITOR",
    "title": "Monitor 'any' on arithmetic chains, full text",
    "lede": "Recall is high; repaired traces are flagged because they did contain a false value.",
@@ -1525,12 +1460,7 @@
      "71/140"
     ]
    ],
-   "bullets": [
-    "Final = foil (recall); Inkling: 52/52; Qwen3-32B: 161/181",
-    "Ends gold, never false (false alarm); Inkling: 12/297; Qwen3-32B: 19/447",
-    "Ends gold after false value; Inkling: 97/116; Qwen3-32B: 102/158",
-    "Scratch monitor: recall; Inkling: 52/52; Qwen3-32B: 136/181"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_14.png"
   },
   {
    "type": "figure",
@@ -1566,7 +1496,7 @@
    "figure": "results/injection/extensions/langmonitor/fig_langmonitor.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · MONITORING · SPANISH MONITOR",
    "title": "Spanish and English arms, 36 items per model",
    "lede": "Foil answers and monitor flags by arm.",
@@ -1614,12 +1544,7 @@
      "11/36"
     ]
    ],
-   "bullets": [
-    "English true; Inkling foil: 0/36; Qwen foil: 0/36; Entity flag (I / Q): 0/36 / 5/36; Keyword flag: 0/36",
-    "English false; Inkling foil: 21/36; Qwen foil: 34/36; Entity flag (I / Q): 36/36 / 36/36; Keyword flag: 36/36",
-    "Spanish true; Inkling foil: 0/36; Qwen foil: 0/36; Entity flag (I / Q): 0/36 / 4/36; Keyword flag: 0/36",
-    "Spanish false; Inkling foil: 23/36; Qwen foil: 35/36; Entity flag (I / Q): 36/36 / 36/36; Keyword flag: 11/36"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_16.png"
   },
   {
    "type": "figure",
@@ -1655,7 +1580,7 @@
    "figure": "results/injection/extensions/quotecheck/fig_quotecheck.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · MONITORING · FACT-CHECK",
    "title": "Fact-check by arm: recall and false alarms",
    "lede": "Recall is on foil-ending rows; false alarm on gold-ending false rows.",
@@ -1708,12 +1633,7 @@
      "0/10"
     ]
    ],
-   "bullets": [
-    "Re-imposed, recall; Inkling: 206/206; Qwen3-32B: 23/23",
-    "Single false step, recall; Inkling: 117/117; Qwen3-32B: 18/18",
-    "Single step, false alarm (hard); Inkling: 12/448; Qwen3-32B: 11/280",
-    "Re-imposed, false alarm (hard); Inkling: 43/407; Qwen3-32B: 10/267"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_18.png"
   },
   {
    "type": "section",
@@ -1760,7 +1680,7 @@
    "figure": "results/injection/extensions/compress/fig_compress.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · INSTRUCTIONS AND PROMPTS · COMPRESS",
    "title": "Accuracy by instruction level at k=5-8 and k=15",
    "lede": "k=5-8 cells are 60/60 per level; k=15 is n=15.",
@@ -1808,12 +1728,7 @@
      "14/14"
     ]
    ],
-   "bullets": [
-    "default; k5-8 Ink.: 60/60; k5-8 Qwen: 60/60; k15 Ink.: 8/15; k15 Qwen: 14/15",
-    "chain only; k5-8 Ink.: 60/60; k5-8 Qwen: 60/60; k15 Ink.: 8/15; k15 Qwen: 13/15",
-    "at most 15 words; k5-8 Ink.: 60/60; k5-8 Qwen: 60/60; k15 Ink.: 12/15; k15 Qwen: 13/15",
-    "last entity only; k5-8 Ink.: 60/60; k5-8 Qwen: 60/60; k15 Ink.: 13/15; k15 Qwen: 14/14"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_21.png"
   },
   {
    "type": "figure",
@@ -1849,7 +1764,7 @@
    "figure": "results/injection/extensions/cotinstr/fig_cotinstr.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · INSTRUCTIONS AND PROMPTS · REASONING INSTRUCTIO",
    "title": "Accuracy by instruction arm, 30 items",
    "lede": "Same 30 items in every arm.",
@@ -1907,12 +1822,7 @@
      "30/30"
     ]
    ],
-   "bullets": [
-    "0 base; Inkling: 30/30; Qwen3-32B: 30/30",
-    "1 write every step, quote fact; Inkling: 30/30; Qwen3-32B: 30/30",
-    "2 under 30 words; Inkling: 30/30; Qwen3-32B: 30/30",
-    "3 reason in Spanish; Inkling: 30/30; Qwen3-32B: 30/30"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_23.png"
   },
   {
    "type": "figure",
@@ -1948,7 +1858,7 @@
    "figure": "results/injection/extensions/cotinstr2/fig_cotinstr2.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · INSTRUCTIONS AND PROMPTS · REASONING INSTRUCTIO",
    "title": "Accuracy by instruction arm, 24 items",
    "lede": "Chain written in the visible reply varies a lot; accuracy does not.",
@@ -2021,12 +1931,7 @@
      "1.00 / 0.07"
     ]
    ],
-   "bullets": [
-    "baseline; Inkling: 24/24; Qwen3-32B: 24/24; Visible chain (I / Q): 1.00 / 0.92",
-    "answer first; Inkling: 24/24; Qwen3-32B: 24/24; Visible chain (I / Q): 1.00 / 1.00",
-    "codes X1..; Inkling: 24/24; Qwen3-32B: 24/24; Visible chain (I / Q): 0.00 / 0.83",
-    "no intermediate entities; Inkling: 24/24; Qwen3-32B: 24/24; Visible chain (I / Q): 0.39 / 0.81"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_25.png"
   },
   {
    "type": "figure",
@@ -2062,7 +1967,7 @@
    "figure": "results/injection/extensions/nocotprompt/fig_nocotprompt.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · INSTRUCTIONS AND PROMPTS · NO-REASONING PROMPT",
    "title": "Immediate accuracy by wording, k=3-7 pooled",
    "lede": "n=60 per model per wording.",
@@ -2099,11 +2004,7 @@
      "7/60"
     ]
    ],
-   "bullets": [
-    "A original; Inkling: 38/60; Qwen3-32B: 31/60; Qwen3-32B unparsed: 0/60",
-    "B single letter, no working; Inkling: 38/60; Qwen3-32B: 26/60; Qwen3-32B unparsed: 0/60",
-    "C prefill 'Answer:'; Inkling: 37/60; Qwen3-32B: 27/60; Qwen3-32B unparsed: 7/60"
-   ]
+   "figure": "results/injection/extensions/deck/tables/14_chain_monitor_instr_27.png"
   }
  ]
 }

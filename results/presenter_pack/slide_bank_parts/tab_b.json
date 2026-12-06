@@ -7819,7 +7819,7 @@
   "area": "Extensions: False statements and repair",
   "kicker": "EXTENSIONS · false statements and repair · dynamics (old)",
   "title": "Repair after a false step is explicit but not always",
-  "takeaway": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, silent 12.9%, follow 5.9% of 1,109 rows.",
+  "takeaway": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, no correction word 12.9%, follow 5.9% of 1,109 rows.",
   "stats": [
    {
     "value": "65/1,109",
@@ -7830,14 +7830,14 @@
     "label": "Inkling re-imposed step, follow"
    },
    {
-    "value": "15/888",
+    "value": "20/1,120",
     "label": "Qwen3-32B, follow"
    }
   ],
   "bullets": [
    "Inkling single step, follow: 65/1,109. 5.9%; hard cohort (k=6-8) 61/509",
    "Inkling re-imposed step, follow: 206/1,105. 18.6% [16.2, 21.0]",
-   "Qwen3-32B, follow: 15/888. 2.6%; re-imposed 23/877"
+   "Qwen3-32B, follow: 20/1,120. 1.8%; re-imposed 36/1,110"
   ],
   "figure": "results/injection/extensions/dynamics/fig_correction_taxonomy.png",
   "route": "text",
@@ -7848,7 +7848,7 @@
   "source": "results/injection/extensions/dynamics/FINDINGS.md",
   "catalogue_ids": [],
   "caveat": "",
-  "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics.",
+  "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics. Definition: 'no correction word' means our keyword classifier found no explicit correction phrase in the continuation although the answer was right (12.9% of 1,109 Inkling rows). This is a looser label than the team's 'silent recovery' classifier, which labels 3 of 3,619 single-false-step rows; the two do not conflict.",
   "table_header": null,
   "table_rows": null,
   "footer": "Text route, T=0, rule-based labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts. Source: results/injection/extensions/dynamics/. The plotted bars come from a partial snapshot; use the relabel counts."
@@ -7988,7 +7988,7 @@
   "area": "Extensions: False statements and repair",
   "kicker": "EXTENSIONS · false statements and repair · relabel",
   "title": "Inkling repairs silently more often than reported",
-  "takeaway": "Single false step, Inkling, 1,109 rows: explicit 81.2%, silent 12.9%, followed 5.9%. The shift comes from the hard cohort.",
+  "takeaway": "Single false step, Inkling, 1,109 rows: explicit 81.2%, no correction word 12.9%, followed 5.9%. The shift comes from the hard cohort.",
   "stats": [
    {
     "value": "99/509",
@@ -8017,7 +8017,7 @@
   "source": "results/injection/extensions/relabel/FINDINGS.md",
   "catalogue_ids": [],
   "caveat": "",
-  "notes": "Recomputed on full shards. Counts for Inkling single by cohort (explicit/silent/follow): shared_or 278/20/2 of 300, Adam held-out 274/24/2 of 300, hard 349/99/61 of 509. Re-imposed: 243/5/50, 238/6/55, 351/56/101. In 17/56 hard re-imposed silent rows the true entity is never written. Hand check of 60 random Inkling rows agreed in 59/60. For Inkling a correct answer does not certify the written reasoning: 7 to 22% of correct traces keep an unretracted false intermediate. Reproduce: python -m src.cot.ext.relabel --out results/injection/extensions/relabel.",
+  "notes": "Recomputed on full shards. Counts for Inkling single by cohort (explicit/silent/follow): shared_or 278/20/2 of 300, Adam held-out 274/24/2 of 300, hard 349/99/61 of 509. Re-imposed: 243/5/50, 238/6/55, 351/56/101. In 17/56 hard re-imposed silent rows the true entity is never written. Hand check of 60 random Inkling rows agreed in 59/60. For Inkling a correct answer does not certify the written reasoning: 7 to 22% of correct traces keep an unretracted false intermediate. Reproduce: python -m src.cot.ext.relabel --out results/injection/extensions/relabel. Definition: 'no correction word' means our keyword classifier found no explicit correction phrase in the continuation although the answer was right (12.9% of 1,109 Inkling rows). This is a looser label than the team's 'silent recovery' classifier, which labels 3 of 3,619 single-false-step rows; the two do not conflict.",
   "table_header": null,
   "table_rows": null,
   "footer": "Text route, T=0, rule labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts (hard = k=6-8). Source: results/injection/extensions/relabel/. Rows within an item are not independent; silent includes recap re-copying."
@@ -10787,7 +10787,7 @@
   "source": "results/injection/extensions/playcheck/FINDINGS.md",
   "catalogue_ids": [],
   "caveat": "",
-  "notes": "Qwen force 7/12 has a Wilson interval of 32-81%. Inkling 0/12 has an upper bound of 24%. The published single false step totals for comparison are 15/888 Qwen and 65/1109 Inkling (continued runs). Raw rows: rows.jsonl.gz (items 000-004, both modes) and rows_force_extra.jsonl.gz (items 005-011, force).",
+  "notes": "Qwen force 7/12 has a Wilson interval of 32-81%. Inkling 0/12 has an upper bound of 24%. The published single false step totals for comparison are 20/1,120 Qwen and 65/1109 Inkling (continued runs). Raw rows: rows.jsonl.gz (items 000-004, both modes) and rows_force_extra.jsonl.gz (items 005-011, force).",
   "table_header": [
    "Model",
    "Mode",

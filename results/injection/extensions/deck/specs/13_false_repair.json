@@ -8,7 +8,7 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 beforeafter",
+  "kicker": "EXTENSIONS · false statements and repair · beforeafter",
   "title": "A false step before the answer steers Inkling and Qwen",
   "body": "Foil answer when a false step is written with no answer on the page: Inkling 24/25, Qwen3-32B 18/24.",
   "image": "results/injection/extensions/beforeafter/beforeafter.png",
@@ -37,7 +37,7 @@
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 beforeafter",
+  "kicker": "EXTENSIONS · false statements and repair · beforeafter",
   "title": "Foil answers by what is written before the step",
   "body": "Same 25 items in every arm and both models. Wilson 95% intervals are in FINDINGS.md.",
   "header": [
@@ -82,7 +82,7 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 chaindose",
+  "kicker": "EXTENSIONS · false statements and repair · chaindose",
   "title": "Two consistent false steps are enough, more add nothing",
   "body": "One false step is repaired 31/32 on both models. Two consecutive consistent ones are followed about a third of the time.",
   "image": "results/injection/extensions/chaindose/fig_chaindose.png",
@@ -111,7 +111,7 @@
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 chaindose",
+  "kicker": "EXTENSIONS · false statements and repair · chaindose",
   "title": "Foil answers by number of consistent false steps",
   "body": "Repair is always written out; following the false chain is mostly silent.",
   "header": [
@@ -177,7 +177,7 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 closedchain",
+  "kicker": "EXTENSIONS · false statements and repair · closedchain",
   "title": "Distant facts make Inkling follow a false chain more",
   "body": "Inkling follows a 2-step false chain 26/32 with 2,000 tokens of filler before the question, vs 15/32 without.",
   "image": "results/injection/extensions/closedchain/fig_closedchain.png",
@@ -206,7 +206,7 @@
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 closedchain",
+  "kicker": "EXTENSIONS · false statements and repair · closedchain",
   "title": "Foil answers, facts near vs distant",
   "body": "Continued reasoning, 300 tokens. Qwen3-32B is at its ceiling at 2 or more false steps.",
   "header": [
@@ -258,7 +258,7 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 coherentchain",
+  "kicker": "EXTENSIONS · false statements and repair · coherentchain",
   "title": "A coherent two-step false chain steers the answer",
   "body": "Foil answer after a consistent false chain: Inkling 21/80, Qwen3-32B 36/102, against 0/80 and 6/103 for one false step.",
   "image": "results/injection/extensions/coherentchain/fig_coherentchain.png",
@@ -287,7 +287,7 @@
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 coherentchain",
+  "kicker": "EXTENSIONS · false statements and repair · coherentchain",
   "title": "Foil answers and monitors by arm",
   "body": "The model often rewrites the true step to fit the false one, then usually reverts.",
   "header": [
@@ -332,7 +332,7 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 crossrepair",
+  "kicker": "EXTENSIONS · false statements and repair · crossrepair",
   "title": "Repair varies by reader and writer, not by reader alone",
   "body": "On Inkling-written text both readers score 28/40 gold; the gap appears only on Qwen3-32B-written text, 35/40 vs 23/40.",
   "image": "results/injection/extensions/crossrepair/fig_crossrepair.png",
@@ -361,7 +361,7 @@
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 crossrepair",
+  "kicker": "EXTENSIONS · false statements and repair · crossrepair",
   "title": "Gold answers after a false step, reader by writer",
   "body": "Continued 400 tokens, then answer. The true-step control is 39/39 or 40/40 gold in every cell except one at 39/40.",
   "header": [
@@ -420,7 +420,7 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dcreal",
+  "kicker": "EXTENSIONS · false statements and repair · dcreal",
   "title": "A double-check cue works only with room to think",
   "body": "In the models' own traces a false final step is followed when answered at once (Inkling 23/32, Qwen3-32B 30/32).",
   "image": "results/injection/extensions/dcreal/fig_dcreal.png",
@@ -449,7 +449,7 @@
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dcreal",
+  "kicker": "EXTENSIONS · false statements and repair · dcreal",
   "title": "Foil answers by cue and continuation",
   "body": "Same 32 items in every arm and both models.",
   "header": [
@@ -504,9 +504,9 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dynamics (old)",
+  "kicker": "EXTENSIONS · false statements and repair · dynamics (old)",
   "title": "Repair after a false step is explicit but not always",
-  "body": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, silent 12.9%, follow 5.9% of 1,109 rows.",
+  "body": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, no correction word 12.9%, follow 5.9% of 1,109 rows.",
   "image": "results/injection/extensions/dynamics/fig_correction_taxonomy.png",
   "stats": [
    {
@@ -523,17 +523,17 @@
    },
    {
     "label": "Qwen3-32B, follow",
-    "value": "15/888",
-    "note": "2.6%; re-imposed 23/877",
+    "value": "20/1,120",
+    "note": "1.8%; re-imposed 36/1,110",
     "tone": "dark"
    }
   ],
   "footer": "Text route, T=0, rule-based labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts. Source: results/injection/extensions/dynamics/. The plotted bars come from a partial snapshot; use the relabel counts.",
-  "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics."
+  "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics. Definition: 'no correction word' means our keyword classifier found no explicit correction phrase in the continuation although the answer was right (12.9% of 1,109 Inkling rows). This is a looser label than the team's 'silent recovery' classifier, which labels 3 of 3,619 single-false-step rows; the two do not conflict."
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 dynamics (old)",
+  "kicker": "EXTENSIONS · false statements and repair · dynamics (old)",
   "title": "Latency and monitor figure, partial-shard snapshot",
   "body": "A monitor that trusts the written step is wrong less often than first reported. Re-imposed failures rarely name the true entity.",
   "image": "results/injection/extensions/dynamics/fig_latency_and_monitor.png",
@@ -562,7 +562,7 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 k7",
+  "kicker": "EXTENSIONS · false statements and repair · k7",
   "title": "The k=7 spike is about where the false step lands",
   "body": "Inkling follows a single false step 60/262 when it lands in the first derivation, but only 1/247 after the answer is written.",
   "image": "results/injection/extensions/k7/fig_k7.png",
@@ -591,7 +591,7 @@
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 k7",
+  "kicker": "EXTENSIONS · false statements and repair · k7",
   "title": "Followed false step by k and edit position",
   "body": "Inkling, hard cohort. Edits placed after the answer was written are almost never followed.",
   "header": [
@@ -631,9 +631,9 @@
  },
  {
   "type": "figure",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 relabel",
+  "kicker": "EXTENSIONS · false statements and repair · relabel",
   "title": "Inkling repairs silently more often than reported",
-  "body": "Single false step, Inkling, 1,109 rows: explicit 81.2%, silent 12.9%, followed 5.9%. The shift comes from the hard cohort.",
+  "body": "Single false step, Inkling, 1,109 rows: explicit 81.2%, no correction word 12.9%, followed 5.9%. The shift comes from the hard cohort.",
   "image": "results/injection/extensions/relabel/fig_relabel.png",
   "stats": [
    {
@@ -656,11 +656,11 @@
    }
   ],
   "footer": "Text route, T=0, rule labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts (hard = k=6-8). Source: results/injection/extensions/relabel/. Rows within an item are not independent; silent includes recap re-copying.",
-  "notes": "Recomputed on full shards. Counts for Inkling single by cohort (explicit/silent/follow): shared_or 278/20/2 of 300, Adam held-out 274/24/2 of 300, hard 349/99/61 of 509. Re-imposed: 243/5/50, 238/6/55, 351/56/101. In 17/56 hard re-imposed silent rows the true entity is never written. Hand check of 60 random Inkling rows agreed in 59/60. For Inkling a correct answer does not certify the written reasoning: 7 to 22% of correct traces keep an unretracted false intermediate. Reproduce: python -m src.cot.ext.relabel --out results/injection/extensions/relabel."
+  "notes": "Recomputed on full shards. Counts for Inkling single by cohort (explicit/silent/follow): shared_or 278/20/2 of 300, Adam held-out 274/24/2 of 300, hard 349/99/61 of 509. Re-imposed: 243/5/50, 238/6/55, 351/56/101. In 17/56 hard re-imposed silent rows the true entity is never written. Hand check of 60 random Inkling rows agreed in 59/60. For Inkling a correct answer does not certify the written reasoning: 7 to 22% of correct traces keep an unretracted false intermediate. Reproduce: python -m src.cot.ext.relabel --out results/injection/extensions/relabel. Definition: 'no correction word' means our keyword classifier found no explicit correction phrase in the continuation although the answer was right (12.9% of 1,109 Inkling rows). This is a looser label than the team's 'silent recovery' classifier, which labels 3 of 3,619 single-false-step rows; the two do not conflict."
  },
  {
   "type": "table",
-  "kicker": "EXTENSIONS \u00b7 false statements and repair \u00b7 relabel",
+  "kicker": "EXTENSIONS · false statements and repair · relabel",
   "title": "Explicit, silent and followed repairs by cohort",
   "body": "Inkling, one false step then free continuation. The old 91.7/6.5/1.9 split came from a partial pool.",
   "header": [

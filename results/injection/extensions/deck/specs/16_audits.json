@@ -263,7 +263,7 @@
    ]
   ],
   "footer": "Text prefill route, items hop3-heldout-000..011. n as shown. Source: results/injection/extensions/playcheck/FINDINGS.md, rows.jsonl.gz. Leaderboard false_follow_d1: Qwen 0.82 (n=80), Inkling 0.49 (n=80).",
-  "notes": "Qwen force 7/12 has a Wilson interval of 32-81%. Inkling 0/12 has an upper bound of 24%. The published single false step totals for comparison are 15/888 Qwen and 65/1109 Inkling (continued runs). Raw rows: rows.jsonl.gz (items 000-004, both modes) and rows_force_extra.jsonl.gz (items 005-011, force)."
+  "notes": "Qwen force 7/12 has a Wilson interval of 32-81%. Inkling 0/12 has an upper bound of 24%. The published single false step totals for comparison are 20/1,120 Qwen and 65/1109 Inkling (continued runs). Raw rows: rows.jsonl.gz (items 000-004, both modes) and rows_force_extra.jsonl.gz (items 005-011, force)."
  },
  {
   "type": "stats",

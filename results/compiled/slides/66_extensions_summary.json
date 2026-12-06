@@ -576,7 +576,7 @@
    "figure": "results/injection/extensions/synthesis/fig_answers.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · CORRECTIONS",
    "title": "Corrections we made",
    "lede": "From the independent recount (VERIFY.md: 560 checks, no count mismatches) and RESEARCH.md.",
@@ -634,15 +634,10 @@
      "exactcut"
     ]
    ],
-   "bullets": [
-    "The answer is the last written entity; Corrected statement: Names are pointers that must match the context; Source:",
-    "A double-check sentence removes steering; Corrected statement: Not if read at once: 23/32 -> 19/32, 30/32 -> 29/32;",
-    "Loops cell is a 50% cut; Corrected statement: Cut before first answer claim, median 24% in; Source: exactcut, loops",
-    "20/80 at full cut is chance; Corrected statement: Letter bias: answers A on 78-80 of 80; Source: loopsurface"
-   ]
+   "figure": "results/injection/extensions/deck/tables/10_extensions_summary_18.png"
   },
   {
-   "type": "bullets",
+   "type": "figure",
    "kicker": "EXTENSIONS · LIMITS",
    "title": "What did not work and what we have not shown",
    "lede": "Limits that apply to the six findings. Treat everything as pilot evidence.",
@@ -693,12 +688,7 @@
      "Late results on two models, one prompt format, temp 0, one seed"
     ]
    ],
-   "bullets": [
-    "Text route, not exact replay; Detail: Edited reasoning is prefilled in the reply; reasoning field empty in 20/20 re",
-    "No exact test of cut vs fresh; Detail: No reachable exact endpoint; truncation and continuation repair also unteste",
-    "Synthetic puzzles; Detail: Invented names, facts in the prompt; natural MuSiQue items needed no reasoning",
-    "Small cells; Detail: 24-40 items per cell in round 8; effects under about 10-15 points cannot be seen"
-   ]
+   "figure": "results/injection/extensions/deck/tables/10_extensions_summary_19.png"
   }
  ]
 }
