@@ -4,7 +4,7 @@
 Reads .runs/e4_scale_<m> (traces, interventions) and .runs/e4_abl_<m> (ablation forced readouts).
 """
 import argparse, json, pathlib
-from .plot_e4 import last_ent, load
+from .plot_e4 import clean_cut, last_ent, load
 from .scale_bridge import wilson
 
 PROV = {"qwen/qwen3-14b": "DeepInfra", "qwen/qwen3-30b-a3b": "DeepInfra", "qwen/qwen3.5-9b": "PrimeIntellect"}
@@ -45,7 +45,7 @@ def main():
             if r["outcome"] not in ("correct", "followed", "other"):
                 continue
             it = items[r["item_id"]]
-            if last_ent(r["cot_edited"], it) != it["k"] - 1:
+            if not clean_cut(r["cot_edited"], it):
                 continue
             g = "true" if r["op"] == "true_preanswer" else ("d1" if it["k"] - r["hop"] == 1 else "d2")
             c[g][0] += r["pred"] == r.get("implied"); c[g][1] += 1

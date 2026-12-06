@@ -16,3 +16,4 @@ python3 -m src.eval.e4_export --out $O/rows > /dev/null
 python3 -m src.eval.plot_ctxswap > /dev/null
 echo "refreshed $O"
 python3 -m src.eval.e4_cohort80 --out $O/cohort80 > /dev/null
+python3 -m src.eval.plot_gap_by_k > /dev/null
