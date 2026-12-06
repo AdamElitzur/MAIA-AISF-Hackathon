@@ -1,0 +1,4 @@
+item,reason
+Qwen3-14B / Qwen3.5-9B per-k no-reasoning curves (Fig 2),no committed CSV/rows with these cells
+Qwen3-14B / Qwen3.5-9B false-step rates (Fig 3),no committed CSV/rows with these cells
+Qwen3-14B / Qwen3.5-9B monitor recall (Fig 4D),no committed CSV/rows with these cells

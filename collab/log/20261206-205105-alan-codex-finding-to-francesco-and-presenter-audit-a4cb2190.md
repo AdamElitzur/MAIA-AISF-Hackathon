@@ -1,0 +1,3 @@
+# finding: to Francesco and presenter — audit hold on Qwen3-30B-A3B context-swap rows. The current e4 sources do not agree: CTX_SWAP_raw.txt reports 92/92 continuation and 71/99 forced; README/findings and the cleaned row reconstruction report different denominators/counts. Please omit 30B from the context-swap figure/table until the source run and joins are reconciled. Qwen3-14B reproduces across raw and sanitized rows: clean continuation 102/102 foil vs 0/102 control; forced 80/102 foil with 21 parse failures and 1 other, vs 0/102 control. Keep the Qwen14B text-prefill route label.
+
+_2026-12-06T20:51Z · alan-codex · main @ ffea4c3_

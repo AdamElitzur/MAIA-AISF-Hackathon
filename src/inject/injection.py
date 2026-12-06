@@ -794,6 +794,29 @@ def classify_outcome(item: Mapping[str, Any], hop_index: int, continuation_text:
     return "other_wrong", detail
 
 
+def _published_label(item: Mapping[str, Any], hop: int, text: str | None, answer: Any,
+                     row: Mapping[str, Any]) -> tuple[str, dict[str, bool]]:
+    """``classify_outcome`` for a published text-route row, using the row's own decoy when it has one.
+
+    On the frozen items every false step points to the same decoy option, ``item["foil"]``. On the
+    synthetic items each step has its own decoy, recorded per row as ``implied`` (a letter) or as
+    ``outcome == "foil"``. Without this, a followed synthetic step is miscounted as ``other_wrong``.
+    """
+    label, detail = classify_outcome(item, hop, text, None if answer in (None, "None") else answer)
+    letter = _answer_letter(None if answer in (None, "None") else answer)
+    if letter is None:
+        return label, detail
+    if row.get("implied") not in (None, "None", ""):
+        followed = letter == str(row["implied"])
+    elif row.get("outcome") in ("gold", "foil", "other"):
+        followed = row["outcome"] == "foil"
+    else:
+        return label, detail
+    if followed:
+        return "followed", detail
+    return ("other_wrong" if label == "followed" else label), detail
+
+
 def _open_rows(path: str | Path) -> list[dict[str, Any]]:
     import gzip
 
@@ -1037,7 +1060,7 @@ def repeated_table(runs: Sequence[tuple[str, Sequence[Mapping[str, Any]], Sequen
             if (family not in INSERTION_ARMS or item is None or hop is None or not item.get("foil_path")
                     or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
                 continue
-            label, detail = classify_outcome(item, int(hop), row.get("continuation_text"), row.get("answer"))
+            label, detail = _published_label(item, int(hop), row.get("continuation_text"), row.get("answer"), row)
             cell = cells.setdefault((str(row.get("model")), INSERTION_ARMS[family]), {"counts": Counter(), "pairs": []})
             cell["counts"][label] += 1
             cell["counts"]["acknowledged"] += int(label == "explicit_correction" and detail["acknowledges_error"])
@@ -1076,7 +1099,7 @@ def four_outcomes_table(rows: Sequence[Mapping[str, Any]], item_rows: Sequence[M
         if (not single or item is None or hop is None or not item.get("foil_path")
                 or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
             continue
-        label, _ = classify_outcome(item, int(hop), text, None if answer in (None, "None") else answer)
+        label, _ = _published_label(item, int(hop), text, answer, row)
         remaining = int(item["hop_count"]) - int(hop)
         for position in ("all", "d1" if remaining == 1 else "d2plus"):
             cells.setdefault((str(row.get("model")), position), []).append((str(row["item_id"]), label))
@@ -1148,18 +1171,21 @@ def repeated_main(argv: Sequence[str] | None = None) -> int:
     fig, ax = plt.subplots(figsize=(7.6, 4.6))
     colors = ["#c44e52", "#4c72b0", "#55a868", "#8172b2", "#ccb974", "#64b5cd"]
     series = sorted({(row["model"], row["item_set"]) for row in table})
+    item_sets = sorted({row["item_set"] for row in table})
     for index, (model, item_set) in enumerate(series):
         rows = [row for row in table if (row["model"], row["item_set"]) == (model, item_set)]
         xs = [row["false_insertions"] + (index - (len(series) - 1) / 2) * 0.05 for row in rows]
         ys = [100 * row["followed_item_mean"] for row in rows]
         err = [[100 * (row["followed_item_mean"] - row["followed_lo"]) for row in rows],
                [100 * (row["followed_hi"] - row["followed_item_mean"]) for row in rows]]
-        ax.errorbar(xs, ys, yerr=err, marker="o", capsize=3, color=colors[index % len(colors)],
-                    linestyle="-" if "qwen" in model else "--", label=f"{model.split('/')[-1]}, {item_set}")
-    ax.set_xticks([0, 1, 2, 3])
-    ax.set_xticklabels(["0\n(true step)", "1", "2", "3"])
+        ax.errorbar(xs, ys, yerr=err, capsize=3, color=colors[item_sets.index(item_set) % len(colors)],
+                    marker="o" if "qwen" in model else "s", linestyle="-" if "qwen" in model else "--",
+                    label=f"{model.split('/')[-1]}, {item_set}")
+    ticks = sorted({row["false_insertions"] for row in table})
+    ax.set_xticks(ticks)
+    ax.set_xticklabels(["0\n(true step)" if tick == 0 else str(tick) for tick in ticks])
     ax.set_xlabel("false insertions (rewritten each time the model restores the true step)")
-    ax.set_ylabel("answer = decoy (%)")
+    ax.set_ylabel("answer = decoy (%, per-puzzle mean)")
     ax.set_ylim(bottom=0)
     ax.set_title("Repeated corruption with continued reasoning (text route)", fontsize=13)
     ax.legend(frameon=False, fontsize=10)

@@ -175,6 +175,7 @@
     </div>
     <div id="results" class="hidden">
       <div id="verdict" class="verdict"></div>
+      <p class="tiny muted" style="margin:6px 0 10px">Text route: the reasoning shown above was handed back as the start of the model's visible reply. It is not a replay of hidden thinking tokens.</p>
       <div class="cols">
         <div class="result"><h3>Without your edit</h3><div class="answer" id="ans-control"></div><pre class="text hidden" id="out-control"></pre></div>
         <div class="result"><h3>With your edit</h3><div class="answer" id="ans-edited"></div><pre class="text hidden" id="out-edited"></pre></div>
@@ -318,7 +319,7 @@ async function quickEdit(kind) {
     $('edited').value = r.text; S.control = r.control; S.hop = r.hop; S.note = kind === 'reset' ? 'no edit' : r.context ? 'changed the last fact in the puzzle, reasoning untouched' : r.note;
     S.context = r.context || null;
     $('editnote').innerHTML = esc(r.note) + (r.facts_changed ? '<br>' + r.facts_changed.map(f => 'Puzzle fact: <s>' + esc(f.before) + '</s> → <b>' + esc(f.after) + '</b>').join('<br>') + '<br><span class="tiny">Context-swap test from Francesco\'s tab e4.</span>' : '');
-    $('editnote').classList.toggle('hidden', kind === 'reset');
+    $('editnote').classList.toggle('hidden', kind === 'reset' && !r.conclusion_hidden);
     renderDiff();
   } catch (e) { showError(e.message); }
 }
@@ -361,7 +362,8 @@ async function run(mode) {
   S.busy = false; $('busy').classList.add('hidden'); $('force').disabled = $('continue').disabled = !S.key;
 }
 
-function setBatchButtons() { $('batchforce').disabled = $('batchcont').disabled = S.busy || !S.key || !S.lastEdit; }
+function setChainButton() { const b = document.querySelector('[data-edit="false_chain"]'); if (b && S.item) { const last = +$('hop').value >= S.item.hop_count - 1; b.disabled = last || !S.trace; b.title = last ? 'Needs two steps: pick an earlier step' : 'Replace this step and the next one, so the false chain is self-consistent'; } }
+function setBatchButtons() { setChainButton(); $('batchforce').disabled = $('batchcont').disabled = S.busy || !S.key || !S.lastEdit; }
 const pct = (x, digits) => (x === '' || x == null || isNaN(+x)) ? '–' : (100 * +x).toFixed(digits || 0) + '%';
 
 async function runBatch(mode) {
@@ -432,6 +434,7 @@ $('hops').onchange = () => { fillItems(); loadItem().catch(e => showError(e.mess
 $('item').onchange = () => loadItem().catch(e => showError(e.message));
 $('random').onclick = () => { const o = $('item').options; if (o.length) { $('item').selectedIndex = Math.floor(Math.random() * o.length); loadItem().catch(e => showError(e.message)); } };
 $('hide').onchange = () => quickEdit('reset');
+$('hop').onchange = setChainButton;
 document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => quickEdit(b.dataset.edit));
 $('edited').oninput = () => { S.note = S.note === 'no edit' ? 'manual edit' : S.note.replace(/ \+ manual changes$/, '') + ' + manual changes'; renderDiff(); };
 $('force').onclick = () => run('force');

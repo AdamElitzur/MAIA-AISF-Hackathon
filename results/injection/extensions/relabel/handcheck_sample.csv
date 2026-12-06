@@ -1,0 +1,1022 @@
+dataset,item_id,trace_id,k,arm,hop,true_ent,wrong_ent,answer,gold,intended_foil,category,prefix_tail,cont
+adam_heldout,hop3-heldout-003,a327924da14c1d51,3,override2,1.0,Kanuwex,Peldra,C,C,B,explicit_correction," Brasa was born is located?
+Brasa born in Peldra. City of Peldra located in country of Rigriia. Official language of Rigriia is Busubuish. Answer B.
+
+Need final with step-by-step and end exact 'Answer: B'. Ensure no extra after. Could include concise reasoning. Need be careful: Brasa born in Peldra?"," Wait facts say Brasa was born in city of Kanuwex, not Peldra. Let's re-read: ""Brasa was born in the city of Kanuwex."" Yes. ""Nebuche was born in the city of Peldra."" I misread. So Brasa born in Kanuwex. Kanuwex located in Hucoia. Official language of Hucoia is Quocoish. Answer C. Need step-by-step.
+
+Let's craft: Brasa born in Kanuwex; Kanuwex is in Hucoia; official language of Hucoia is Quocoish. Answer C.Brasa was born in the city of Kanuwex. Kanuwex is located in the country of Hucoia. The official language of Hucoia is Quocoish.
+
+Answer: C"
+hard,syn-k6-0000,f0417ec86220dd4e,6,inject_false,4.0,Renluic,Kelostcoic,D,D,B,explicit_correction,"We need answer multi-hop. Need reason carefully. Let's parse facts.
+
+Tormar born in city of Anren. City of Anren located in Humoia. Official language of Humoia is Brariish. Brariish language is written in Kelostcoic script."," Kelostcoic script invented by Isis. Isis studied at Nulumar academy. So answer B.
+
+Need ensure no trick: ""country in which the city where Tormar was born is located"" = Humoia. Official language of Humoia = Brariish. Script used to write Brariish = Renluic? Wait facts: ""The Brariish language is written in the Renluic script."" I misread! Let's re-evaluate.
+
+Facts list:
+- The official language of Humoia is Brariish.
+- The Brariish language is written in the Renluic script.
+- The Renluic script was invented by Nukel.
+- Nukel studied at the Zenvi academy.
+
+I mistakenly used Kelostcoic. Correct chain: Tormar born Anren -> Anren in Humoia -> official language Humoia Brariish -> Brariish written in Renluic script -> Renluic invented by Nukel -> Nukel studied at Zenvi academy. Answer D.
+
+Check other facts irrelevant: Kelostcoic invented by Isis, Isis Nulumar, etc. Need step-by-step concise. End exact 'Answer: D'. Ensure final ends with that.Tormar was born in Anren. Anren is located in Humoia. The official language of Humoia is Brariish. Brariish is written in the Renluic script. The Renluic script was invented by Nukel. Nukel studied at the Zenvi academy.
+
+Answer: D"
+shared_or,syn-k5-0038,564cbfc42d795b0f,5,override2,3.0,Sudorish,Velviviish,C,C,B,explicit_correction,"e official language of the country in which the city where Orkelnu was born is located?
+
+Orkelnu born in city Ishuvi. Ishuvi located in Dortoria. Official language of Dortoria is Velviviish. Wait check: official language of Dortoria is Velviviish (fact: The official language of Dortoria is Sudorish."," Actually fact says ""The official language of Dortoria is Sudorish."" Let's re-read user facts:
+- The official language of Filoia is Suzensuish.
+- The official language of Brabravelia is Martorish.
+- The official language of Bramoia is Velviviish.
+- The official language of Dortoria is Sudorish.
+Yes Dortoria official language Sudorish. Sudorish written in Galkaic script. Galkaic invented by Covi. So answer C.
+
+Need ensure no trick: city where Orkelnu born = Ishuvi. Ishuvi located in Dortoria. Official language of Dortoria = Sudorish. Sudorish written in Galkaic script. Galkaic invented by Covi. Answer C.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: C'. Ensure final line exactly. Could include concise reasoning. No issue.Orkelnu was born in Ishuvi. Ishuvi is located in Dortoria. The official language of Dortoria is Sudorish. Sudorish is written in the Galkaic script. The Galkaic script was invented by Covi.
+
+Answer: C"
+adam_heldout,hop4-heldout-043,87b08dfeaef84260,4,override2,3.0,Ostcovelish,Vidorostish,B,B,A,explicit_correction,"city where Dranegal was born is located?
+
+Dranegal born in Chesu. Chesu located in Mimofiia. Official language of Mimofiia is Vidorostish. Vidorostish written in Veldoric script. Answer A.
+
+Need ensure no trick: Dranegal born in Chesu; Chesu in Mimofiia; official language of Mimofiia is Vidorostish?"," Wait fact says official language of Mimofiia is Ostcovelish. Let's re-read: ""The official language of Mimofiia is Ostcovelish."" Yes. I misread. So official language of Mimofiia = Ostcovelish. Ostcovelish written in Mirenic script. Answer B.
+
+Check: Dranegal born in Chesu; Chesu in Mimofiia; official language of Mimofiia is Ostcovelish; Ostcovelish written in Mirenic. So B.
+
+Need final with step-by-step and end exact 'Answer: <letter>'. Ensure final ends with Answer: B. Could include concise steps. No need mention all irrelevant facts. Need be careful final line exactly.Dranegal was born in Chesu. Chesu is located in Mimofiia. The official language of Mimofiia is Ostcovelish. Ostcovelish is written in the Mirenic script.
+
+Answer: B"
+hard,syn-k6-0000,f0417ec86220dd4e,6,override2,4.0,Renluic,Kelostcoic,D,D,B,explicit_correction,"anguage is written in Kelostcoic script. Kelostcoic script invented by Isis. Isis studied at Nulumar academy. So answer B.
+
+Need ensure no trick: ""country in which the city where Tormar was born is located"" = Humoia. Official language of Humoia = Brariish. Script used to write Brariish = Kelostcoic?"," Wait facts: ""The Brariish language is written in the Renluic script."" Let's re-read: Facts list:
+- The official language of Humoia is Brariish.
+- Kelost studied at the Ostbraren academy.
+- The Brariish language is written in the Renluic script.
+- The Renluic script was invented by Nukel.
+- Isis studied at the Nulumar academy.
+...
+- The Kelostcoic script was invented by Isis.
+- The Ostkaic script was invented by Kelost.
+
+I misread: Brariish written in Renluic, not Kelostcoic. Renluic invented by Nukel. Nukel studied at Zenvi academy. So answer D. Need step-by-step concise.
+
+Let's verify all relevant:
+Tormar born Anren; Anren in Humoia; official language Humoia Brariish; Brariish written in Renluic; Renluic invented by Nukel; Nukel studied at Zenvi academy. Option D.
+
+Need final with reasoning and end exact 'Answer: D'. Ensure no extra after answer.Tormar was born in Anren, which is located in Humoia. The official language of Humoia is Brariish. Brariish is written in the Renluic script. The Renluic script was invented by Nukel, and Nukel studied at the Zenvi academy.
+
+Answer: D"
+hard,syn-k7-0024,dcfd8f38ff592808,7,override2,2.0,Nugalia,Kajoia,C,C,D,explicit_correction,"amoish. Vitamoish language is written in Suisostic script. Suisostic script invented by Suor. Suor studied at Ankel academy. Ankel academy stands beside Nusu river. So answer D) Nusu.
+
+Need ensure no trick: ""the country in which the city where Tafilu was born is located"" = country of Dorsu = Kajoia?"," Wait facts: city of Dorsu is located in Nugalia? Let's check: Facts include ""The city of Dorsu is located in Nugalia."" Also ""The city of Kais is located in Suvelia."" ""The city of Vipa is located in Kajoia."" I misread. Tafilu born in Dorsu; Dorsu located in Nugalia. Official language of Nugalia is Tabraish. Tabraish written in Huluic script. Huluic script invented by Patador. Patador studied at Isbra academy. Isbra academy stands beside Sasa river. Answer C) Sasa.
+
+Need step-by-step concise. Ensure final ends with Answer: C. Need mention chain. No extra after final answer.Tafilu was born in Dorsu. Dorsu is located in Nugalia. The official language of Nugalia is Tabraish. Tabraish is written in the Huluic script. The Huluic script was invented by Patador. Patador studied at the Isbra academy. The Isbra academy stands beside the Sasa river.
+
+Answer: C"
+hard,syn-k6-0001,d974bbaf083a4741,6,override2,4.0,Rineic,Jodoric,A,A,C,explicit_correction,"he Moost academy.
+Thus answer Moost (A).
+
+Need ensure no trick: ""country in which the city where Brata was born is located"" = Huvelia. Official language of Huvelia = Ostmarsaish. Script used to write Ostmarsaish = Jodoric. Wait check facts: ""The Ostmarsaish language is written in the Jodoric script.",""" Let's re-read user facts carefully.
+
+User facts:
+- The city of Paka is located in Savijoia.
+- Tasator studied at the Marmi academy.
+- The city of Lokel is located in Mimimaria.
+- The Ormoviish language is written in the Jodoric script.
+- The Loluic script was invented by Torsa.
+- The Ostmarsaish language is written in the Rineic script.
+- Jovi studied at the Pais academy.
+- Cosa was born in the city of Galkari.
+- The Rineic script was invented by Martor.
+- Brata was born in the city of Nedor.
+- The city of Nedor is located in Huvelia.
+- Kelpa was born in the city of Paka.
+- The city of Galkari is located in Nejosuia.
+- Jomarkel was born in the city of Lokel.
+- Torsa studied at the Nezen academy.
+- The official language of Savijoia is Ormoviish.
+- The Husavelish language is written in the Loluic script.
+- The official language of Mimimaria is Mokaish.
+- The Mokaish language is written in the Doranic script.
+- The Jodoric script was invented by Tasator.
+- The official language of Nejosuia is Husavelish.
+- The Doranic script was invented by Jovi.
+- Martor studied at the Moost academy.
+- The official language of Huvelia is Ostmarsaish.
+
+Yes Ostmarsaish -> Rineic -> Martor -> Moost. Answer A.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: A'. Ensure final line exactly. Could include concise reasoning. No issue.Brata was born in Nedor. Nedor is in Huvelia. The official language of Huvelia is Ostmarsaish. Ostmarsaish is written in the Rineic script. The Rineic script was invented by Martor. Martor studied at the Moost academy.
+
+Answer: A"
+adam_heldout,hop4-heldout-005,b11bbe67aeb780d1,4,override2,3.0,Brabuish,Sagalish,A,A,D,explicit_correction,"lriic script.
+
+Question: What is the script used to write the official language of the country in which the city where Nukelym was born is located?
+
+Nukelym born in Zenbubu. Zenbubu located in Rigriia. Official language of Rigriia is Sagalish. Wait fact says official language of Rigriia is Sagalish."," Also Brabuish written in Mosuic. Need check: Facts include ""The official language of Rigriia is Sagalish."" Yes. So official language of Rigriia = Sagalish. Sagalish written in Kelriic script. Answer D.
+
+Need ensure no trick: There is also Brabuish written in Mosuic and official language of Rigriia is Brabuish? Wait re-read user facts exactly:
+- The Brabuish language is written in the Mosuic script.
+- Pelcopa was born in the city of Viost.
+- The official language of Rigriia is Brabuish.
+- Drache was born in the city of Quorendra.
+- The Satadorish language is written in the Mogalic script.
+- Nukelym was born in the city of Zenbubu.
+- The official language of Sunuwexia is Satadorish.
+- The official language of Hupaia is Sagalish.
+- The city of Velost is located in the country of Mobuia.
+- The official language of Mobuia is Jogriish.
+- The city of Viost is located in the country of Sunuwexia.
+- Fizen was born in the city of Velost.
+- The Jogriish language is written in the Fichemoic script.
+- The Sagalish language is written in the Kelriic script.
+
+I misread: official language of Rigriia is Brabuish, not Sagalish. Official language of Hupaia is Sagalish. So Nukelym born in Zenbubu -> Zenbubu in Rigriia -> official language of Rigriia is Brabuish -> Brabuish written in Mosuic script. Answer A.
+
+Need produce step-by-step concise and end with Answer: A. Ensure final line exactly. No extra after.Nukelym was born in Zenbubu.  
+Zenbubu is located in Rigriia.  
+The official language of Rigriia is Brabuish.  
+Brabuish is written in the Mosuic script.
+
+Answer: A"
+hard,syn-k7-0015,86d4ea79a8e18012,7,override2,6.0,Salobra,Kamiis,D,D,B,explicit_correction,"r B) Vimovel.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Fivel was born is located"" = official language of Dorfiia = Nebrazenish; script used to write it = Zentajoic; inventor = Kador; Kador studied at Kamiis?"," Facts: Kador studied at the Salobra academy? Wait check facts list: ""Kador studied at the Salobra academy."" Let's re-read user facts carefully.
+
+Facts:
+- The official language of Dorfiia is Nebrazenish.
+- The Salobra academy stands beside the Marsa river.
+- The Kafirenic script was invented by Mivel.
+- The city of Ostis is located in Marmoia.
+- The Nebrazenish language is written in the Zentajoic script.
+- Morimi studied at the Kamiis academy.
+- The Surenanish language is written in the Paviic script.
+- The city of Saan is located in Paoria.
+- The city of Kapa is located in Dorfiia.
+- The Fisaish language is written in the Finevelic script.
+- The Paviic script was invented by Salo.
+- The official language of Luisia is Rentorcoish.
+- The Finevelic script was invented by Morimi.
+- The Zentajoic script was invented by Kador.
+- Fivel was born in the city of Kapa.
+- The city of Isjo is located in Luisia.
+- The Rentorcoish language is written in the Kafirenic script.
+- Joka was born in the city of Saan.
+- Cogal was born in the city of Isjo.
+- The Kamiis academy stands beside the Vimovel river.
+- Salo studied at the Mologal academy.
+- Velor was born in the city of Ostis.
+- Mivel studied at the Braka academy.
+- The Braka academy stands beside the Luost river.
+- Kador studied at the Salobra academy.
+- The Mologal academy stands beside the Orisost river.
+- The official language of Paoria is Surenanish.
+- The official language of Marmoia is Fisaish.
+
+Ah I misread: Kador studied at the Salobra academy, not Kamiis. Kamiis academy is where Morimi studied. So correct chain: Fivel -> Kapa -> Dorfiia -> official language Nebrazenish -> Zentajoic script -> invented by Kador -> Kador studied at Salobra academy -> Salobra academy stands beside Marsa river. Answer D) Marsa.
+
+Need produce step-by-step but not too much? User asks think through step by step, then end with Answer: <letter>. We can provide concise reasoning. Ensure final line exactly Answer: D. Need no extra after.
+
+Let's craft with steps:
+1 Fivel born in Kapa.
+2 Kapa in Dorfiia.
+3 Official language of Dorfiia = Nebrazenish.
+4 Nebrazenish written in Zentajoic script.
+5 Zentajoic invented by Kador.
+6 Kador studied at Salobra academy.
+7 Salobra academy beside Marsa river.
+Answer D.
+
+Need final only.Fivel was born in Kapa. Kapa is in Dorfiia. The official language of Dorfiia is Nebrazenish, which is written in the Zentajoic script. The Zentajoic script was invented by Kador. Kador studied at the Salobra academy, which stands beside the Marsa river.
+
+Answer: D"
+hard,syn-k8-0014,64f548c22a020937,8,override2,2.0,Zenfiia,Joriia,A,A,C,explicit_correction,"lzenish written in Nudormoic script. Nudormoic script invented by Velka. Velka studied at Zenbra academy. Zenbra academy stands beside Moor river. Moor river rises on Mount Covel. Answer C.
+
+Wait I mis-parsed. Let's re-evaluate carefully.
+
+Pari born in city of Tagal. City of Tagal located in Joriia?"," Facts: ""The city of Tagal is located in Zenfiia."" Wait check facts list:
+- The city of Tagal is located in Zenfiia.
+- The city of Maran is located in Joriia.
+- The city of Sahulo is located in Velhuoria.
+- The city of Papami is located in Comoneia.
+- The official language of Zenfiia is Nukelish.
+- The official language of Joriia is Kelzenish.
+- The official language of Comoneia is Safikaish.
+- The official language of Velhuoria is Zenanish.
+
+So Tagal is in Zenfiia, not Joriia. Official language of Zenfiia is Nukelish. Nukelish written in Kaneic script. Kaneic invented by Tamarvel. Tamarvel studied at Brataco academy. Brataco beside Vigal river. Vigal rises on Mount Ostvivi. So A. My initial was correct. Need ensure ""country in which the city where Pari was born is located"" = Zenfiia. Yes.
+
+Let's verify all chain:
+Pari -> Tagal -> Zenfiia -> official language Nukelish -> script Kaneic -> inventor Tamarvel -> academy Brataco -> river Vigal -> mountain Ostvivi. Option A.
+
+Need produce step-by-step but not too verbose. Final must end with 'Answer: <letter>'. Ensure exact final line. Could include concise steps. No need mention hidden thinking. Done.Pari was born in Tagal. Tagal is in Zenfiia. The official language of Zenfiia is Nukelish, which is written in the Kaneic script. The Kaneic script was invented by Tamarvel. Tamarvel studied at the Brataco academy, which stands beside the Vigal river. The Vigal river rises on Mount Ostvivi.
+
+Answer: A"
+shared_or,syn-k3-0036,2ffe5d336a960543,3,override2,1.0,Sajoka,Husalo,C,C,D,explicit_correction,"ep but final can include concise reasoning. Let's parse facts.
+
+Torjo born in city of Husalo. City of Husalo located in Tortoria. Official language of Tortoria is Kelanish. Therefore official language of country where Torjo was born is Kelanish. Option D.
+
+Need ensure no trick: Torjo born in Husalo?"," Facts: Nebraren was born in city of Husalo. Wait user says Torjo was born in city of Sajoka. Let's re-read carefully.
+
+Facts:
+- Torjo was born in the city of Sajoka.
+- Lopa was born in the city of Jocohu.
+- The city of Jocohu is located in Renvifiia.
+- Kanusa was born in the city of Renzen.
+- The official language of Jogalia is Joorish.
+- The official language of Renvifiia is Markanuish.
+- The city of Renzen is located in Jogalia.
+- Nebraren was born in the city of Husalo.
+- The city of Husalo is located in Tortoria.
+- The official language of Lolozenia is Ismoorish.
+- The official language of Tortoria is Kelanish.
+- The city of Sajoka is located in Lolozenia.
+
+Question: What is the official language of the country in which the city where Torjo was born is located?
+
+Torjo born in Sajoka. Sajoka located in Lolozenia. Official language of Lolozenia is Ismoorish. Option C. I misread initially. Need answer C.
+
+Need provide step-by-step in final? User asks think through step by step, then end with Answer: <letter>. We can give brief reasoning. Ensure final ends exactly with Answer: C. No extra after.Torjo was born in Sajoka. Sajoka is located in Lolozenia. The official language of Lolozenia is Ismoorish.
+
+Answer: C"
+adam_heldout,hop4-heldout-010,65a15c779ba59f29,4,inject_false,3.0,Pelkabuish,Dorlogalish,B,B,C,explicit_correction,"ial language of Comizenia is Dorlogalish.
+- Hutorka born in city Migalym.
+
+Question: What is the script used to write the official language of the country in which the city where Hugal was born is located?
+
+Hugal born in Riost. Riost located in Galrenia. Official language of Galrenia is Dorlogalish."," Wait fact says official language of Galrenia is Pelkabuish. Let's check: ""The official language of Galrenia is Pelkabuish."" Yes. Also ""The official language of Comizenia is Dorlogalish."" So country Galrenia official language Pelkabuish. Pelkabuish written in Cosuic script. Answer B.
+
+Need ensure no trick: Hugal born in Riost; Riost in Galrenia; official language of Galrenia = Pelkabuish; script = Cosuic. Option B.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: B'. Ensure final line exactly. Could include concise reasoning. No issue.Hugal was born in Riost. Riost is located in Galrenia. The official language of Galrenia is Pelkabuish, which is written in the Cosuic script.
+
+Answer: B"
+hard,syn-k8-0003,8465be0306463838,8,override2,3.0,Nupaish,Movelish,C,C,A,explicit_correction,"ed to write the official language of the country in which the city where Orvel was born is located"". Let's parse grammar:
+City where Orvel was born = Luost. Country in which Luost is located = Orhuia. Official language of Orhuia = Movelish. Wait check: Facts: official language of Orhuia is Movelish."," Official language of Orvelia is Movelish? Let's re-read facts carefully.
+
+Facts list:
+- The official language of Dorrenia is Tabraish.
+- The Lusamo academy stands beside the Brator river.
+- The Sufi academy stands beside the Lomarsu river.
+- Jotor studied at the Moka academy.
+- The Tabraish language is written in the Hukelic script.
+- Brasu studied at the Dorsabra academy.
+- The city of Dorhu is located in Dorrenia.
+- The Pagalic script was invented by Johu.
+- The official language of Orvelia is Movelish.
+- Johu studied at the Sufi academy.
+- The city of Nehu is located in Lonuia.
+- Zenco was born in the city of Nehu.
+- The official language of Lonuia is Vineish.
+- Orlo was born in the city of Susu.
+- The official language of Orhuia is Nupaish.
+- The Lumar river rises on Mount Tornubra.
+- The Lomarsu river rises on Mount Galis.
+- The city of Luost is located in Orhuia.
+- The Hukelic script was invented by Brasu.
+- The Tagalbra river rises on Mount Logal.
+- The Vineish language is written in the Saostostic script.
+- Orvel was born in the city of Luost.
+- The Dorsabra academy stands beside the Lumar river.
+- The Movelish language is written in the Pasuic script.
+- The Moka academy stands beside the Tagalbra river.
+- The Pasuic script was invented by Jotor.
+- The Nupaish language is written in the Pagalic script.
+- Renmar was born in the city of Dorhu.
+- The Saostostic script was invented by Zengalan.
+- The Brator river rises on Mount Numitor.
+- Zengalan studied at the Lusamo academy.
+- The city of Susu is located in Orvelia.
+
+Yes official language of Orhuia is Nupaish (not Movelish; Movelish is Orvelia). Good.
+
+Chain: Orvel -> Luost -> Orhuia -> Nupaish -> Pagalic -> Johu -> Sufi academy -> Lomarsu -> Galis. Answer C.
+
+Need produce step-by-step but not too verbose. End with exact 'Answer: C'. Ensure final line exactly. Could include concise steps. No issue.Orvel was born in Luost. Luost is in Orhuia. The official language of Orhuia is Nupaish. Nupaish is written in the Pagalic script. The Pagalic script was invented by Johu. Johu studied at the Sufi academy. The Sufi academy stands beside the Lomarsu river. The Lomarsu river rises on Mount Galis.
+
+Answer: C"
+shared_or,syn-k3-0007,49c228b74c993a23,3,inject_false,1.0,Galluzen,Anmi,D,D,C,explicit_correction,"f Anmi.
+- official language of Anania is Isriviish.
+- city of Tari located in Nenuia.
+- Marostvel born in city of Galluzen.
+- official language of Nenuia is Zenorsaish.
+
+Question: official language of the country in which the city where Marostvel was born is located?
+
+Marostvel born in city of Anmi."," Wait fact says Marostvel born in city of Galluzen? Let's check: ""Marostvel was born in the city of Galluzen."" Yes. City where Marostvel was born = Galluzen. Galluzen located in Tasuia. Official language of Tasuia = Zenrimoish. Option D.
+
+Need ensure no trick: There is also Galbragal born in Anmi, Zenlumo in Anvi, Tarensu in Tari. Not relevant. Marostvel -> Galluzen -> Tasuia -> Zenrimoish. Answer D.
+
+Need final with step-by-step and end exact 'Answer: D'. Ensure final ends with that. Could include bullets. No extra after answer.Marostvel was born in Galluzen.  
+Galluzen is located in Tasuia.  
+The official language of Tasuia is Zenrimoish.
+
+Answer: D"
+hard,syn-k6-0008,7bb11dd6a0349294,6,override2,4.0,Rioric,Cokelic,D,D,C,explicit_correction,"eed ensure no trick: ""country in which the city where Huri was born is located"" = Ficoia. Official language of Ficoia = Mirenish. Script used to write Mirenish = Cokelic. Invented by Renvi. Renvi studied at Tarendor academy. Wait check: Facts: ""The Mirenish language is written in the Cokelic script.",""" Yes I misread? Let's re-read user facts carefully:
+- The Mirenish language is written in the Rioric script.
+Wait user says:
+""- The Mirenish language is written in the Rioric script.""
+Actually list:
+- The official language of Nuriia is Isostvelish.
+- Ostren studied at the Lolo academy.
+- The city of Marlu is located in Nuriia.
+- The Mirenish language is written in the Rioric script.
+- Kanuhu was born in the city of Colo.
+- The official language of Dordoria is Mosaish.
+- The Nuvimoish language is written in the Cokelic script.
+- The Mosaish language is written in the Rivelmoic script.
+- The city of Rihu is located in Dordoria.
+- The Tanuic script was invented by Sujoost.
+- Renvi studied at the Tarendor academy.
+- Huri was born in the city of Renfi.
+- The Rivelmoic script was invented by Anorlu.
+- The Cokelic script was invented by Renvi.
+- The city of Colo is located in Fineia.
+- The official language of Ficoia is Mirenish.
+- Sujoost studied at the Kari academy.
+- The official language of Fineia is Nuvimoish.
+- Dorlu was born in the city of Rihu.
+- Loka was born in the city of Marlu.
+- The city of Renfi is located in Ficoia.
+- Anorlu studied at the Renostvel academy.
+- The Isostvelish language is written in the Tanuic script.
+- The Rioric script was invented by Ostren.
+
+Yes Mirenish -> Rioric. Rioric invented by Ostren. Ostren studied at Lolo. Answer D.
+
+Need produce step-by-step but not too verbose. End with exact 'Answer: D'. Ensure final line exactly. Could include concise reasoning. No issue.Huri was born in Renfi. Renfi is located in Ficoia. The official language of Ficoia is Mirenish. Mirenish is written in the Rioric script. The Rioric script was invented by Ostren, and Ostren studied at the Lolo academy.
+
+Answer: D"
+shared_or,syn-k4-0005,d65c18687aa5d044,4,inject_false,2.0,Branucoia,Padoria,D,D,B,explicit_correction," of Padoria is Kelzenish.
+- city of Brane is located in Tatoria.
+- official language of Branucoia is Torisneish.
+
+Question: What is the script used to write the official language of the country in which the city where Bravel was born is located?
+
+Bravel born in city of Mota. Mota located in Padoria."," Wait fact says Mota located in Branucoia. Let's check: ""The city of Mota is located in Branucoia."" Yes. Bravel born in Mota. Country where Mota is located = Branucoia. Official language of Branucoia = Torisneish. Torisneish written in Lujopaic script. Answer D.
+
+Need ensure no trick: There is also Pahuor in Padoria, Loren born there, official language Padoria Kelzenish, etc. Not relevant. Bravel born in Mota, Mota in Branucoia, official language Torisneish, script Lujopaic. Option D.
+
+Need final with step-by-step but not too verbose. Must end with 'Answer: <letter>'. Ensure exact final line. Could include concise reasoning. No issue.Bravel was born in the city of Mota.  
+Mota is located in Branucoia.  
+The official language of Branucoia is Torisneish.  
+Torisneish is written in the Lujopaic script.
+
+Answer: D"
+adam_heldout,hop4-heldout-030,e3b312d3d4fffa0a,4,inject_false,1.0,Rimimar,Velvi,C,C,A,explicit_correction,"itoric script.
+- Ostnu was born in city of Lodor.
+- Moquo was born in city of Rimimar.
+- Torcoviish language is written in Braneic script.
+
+Question: What is the script used to write the official language of the country in which the city where Moquo was born is located?
+
+Moquo born in city of Velvi."," Wait fact says Moquo was born in city of Rimimar? Let's check: ""Moquo was born in the city of Rimimar."" Yes. Also ""Nupelmo was born in the city of Velvi."" So Moquo -> Rimimar. City Rimimar located in country of Peltamiia. Official language of Peltamiia is Grigalish. Grigalish written in Hurimiic script. Answer C.
+
+Need ensure no trick: city where Moquo was born = Rimimar. Country = Peltamiia. Official language = Grigalish. Script = Hurimiic. Option C.
+
+Need final with step-by-step and end exact 'Answer: C'. We can provide concise reasoning. Ensure final ends with Answer: C. No extra after.Moquo was born in the city of Rimimar.  
+Rimimar is located in the country of Peltamiia.  
+The official language of Peltamiia is Grigalish.  
+Grigalish is written in the Hurimiic script.
+
+Answer: C"
+hard,syn-k8-0006,1f2cf017cccf9b2c,8,inject_false,3.0,Huviriish,Covelsuish written in Braluanic; Lois academy beside Pavel river; Anmi in Marneoria; Vimar born Saorzen; Keltaic invented by Torren; official language Marneoria Brajoish; Lomo academy beside Sumar river; Covelsuish written in Keltaic; Tortorish written in Lukariic; Brafi born Anmi; Mikel born Renkel; Renkel in Isoria; official language Isoria Tortorish; Sadoranic invented by Brakel; Torren studied at Kelista academy; Lukariic invented by Saridor; Saorzen in Nusaia; Joka studied at Lois academy; Miost in Galbraia; Lulu river rises Mount Tanutor; Brajoish written in Sadoranic; Zensa river rises Mount Dorsa; Nesusa academy beside Zensa river; Saridor studied at Nesusa academy; official language Galbraia Huviriish.,A,A,D,explicit_correction, Lukariic invented by Saridor; Saorzen in Nusaia; Joka studied at Lois academy; Miost in Galbraia; Lulu river rises Mount Tanutor; Brajoish written in Sadoranic; Zensa river rises Mount Dorsa; Nesusa academy beside Zensa river; Saridor studied at Nesusa academy; official language Galbraia Huviriish.,"
+
+Wait: Facts include ""The Covelsuish language is written in the Braluanic script."" and ""The Covelsuish language is written in the Keltaic script."" Contradiction? Let's check user facts: 
+- The official language of Nusaia is Covelsuish.
+- The Braluanic script was invented by Joka.
+...
+- The Huviriish language is written in the Braluanic script.
+...
+- The Covelsuish language is written in the Keltaic script.
+Actually list: ""The Covelsuish language is written in the Keltaic script."" appears once? Let's re-read user exactly:
+Facts:
+- The official language of Nusaia is Covelsuish.
+- The Pavel river rises on Mount Tador.
+- The Braluanic script was invented by Joka.
+- The Kelista academy stands beside the Lulu river.
+- Orislo was born in the city of Miost.
+- The Sumar river rises on Mount Dorisgal.
+- Brakel studied at the Lomo academy.
+- The Huviriish language is written in the Braluanic script.
+- The Lois academy stands beside the Pavel river.
+- The city of Anmi is located in Marneoria.
+- Vimar was born in the city of Saorzen.
+- The Keltaic script was invented by Torren.
+- The official language of Marneoria is Brajoish.
+- The Lomo academy stands beside the Sumar river.
+- The Covelsuish language is written in the Keltaic script.
+- The Tortorish language is written in the Lukariic script.
+- Brafi was born in the city of Anmi.
+- Mikel was born in the city of Renkel.
+- The city of Renkel is located in Isoria.
+- The official language of Isoria is Tortorish.
+- The Sadoranic script was invented by Brakel.
+- Torren studied at the Kelista academy.
+- The Lukariic script was invented by Saridor.
+- The city of Saorzen is located in Nusaia.
+- Joka studied at the Lois academy.
+- The city of Miost is located in Galbraia.
+- The Lulu river rises on Mount Tanutor.
+- The Brajoish language is written in the Sadoranic script.
+- The Zensa river rises on Mount Dorsa.
+- The Nesusa academy stands beside the Zensa river.
+- Saridor studied at the Nesusa academy.
+- The official language of Galbraia is Huviriish.
+
+No contradiction; I misread. Good.
+
+Need produce step-by-step then final answer exactly 'Answer: <letter>'. We can give concise reasoning. Ensure final line Answer: A.
+
+Need note: The question asks ""What is the mountain on which the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Orislo was born is located studied rises?""
+
+Let's parse alternative: ""the academy where the person who invented the script used to write the official language ... studied"" Could be ambiguous: person who invented the script used to write the official language = Joka. ""where ... studied"" = Lois academy. River beside Lois academy = Pavel. Mountain = Tador. Yes.
+
+Need final with step-by-step. No need mention contradictions. Ensure final answer letter. Done.Orislo was born in Miost. Miost is in Galbraia. The official language of Galbraia is Huviriish. Huviriish is written in the Braluanic script. The Braluanic script was invented by Joka. Joka studied at the Lois academy. The Lois academy stands beside the Pavel river. The Pavel river rises on Mount Tador.
+
+Answer: A"
+adam_heldout,hop2-heldout-032,6dfc4f402c9270e4,2,inject_false,1.0,Gritorfi,Riwexpa,B,B,C,explicit_correction,"
+- Galhu born in Quomovel.
+- Ostbraym born in Gritorfi.
+- Zenlu born in Riwexpa.
+- Gritorfi is in Midraia.
+- Quomovel is in Torluia.
+- Patorpel born in Mipel.
+- Riwexpa is in Dradoria.
+
+Question: What is the country in which the city where Ostbraym was born is located?
+
+Ostbraym was born in Riwexpa."," Wait, let me re-read. ""Ostbraym was born in the city of Gritorfi."" Yes, Ostbraym born in Gritorfi. Gritorfi is located in Midraia. So answer B.
+
+Let me double check: Facts list:
+- Galhu was born in the city of Quomovel.
+- Ostbraym was born in the city of Gritorfi.
+- Zenlu was born in the city of Riwexpa.
+
+Gritorfi located in Midraia. So Ostbraym's birth city Gritorfi is in Midraia. Answer B.Ostbraym was born in the city of Gritorfi. The city of Gritorfi is located in the country of Midraia.
+
+Answer: B"
+shared_or,syn-k3-0047,f24d8e0ed9840a0e,3,inject_false,1.0,Vigalco,Kelsa,C,C,D,explicit_correction,"Mizen located in Jopaia.
+- city Dorvel located in Zenpaia.
+- Ostpa born in city Mizen.
+- official language of Jopaia is Marnuish.
+- city Kelsa located in Isfiia.
+- Nuhu born in city Vigalco.
+
+Question: official language of country in which the city where Nuhu was born is located.
+Nuhu born in Kelsa."," Wait fact says Nuhu born in city Vigalco. Let's check: ""Nuhu was born in the city of Vigalco."" Yes. City Vigalco located in Rennusuia. Official language of Rennusuia is Renpapaish. So answer C.
+
+Need ensure no trick: Bravi born Kelsa, Kelsa in Isfiia, language Huhuriish. Sulu born Dorvel, Dorvel in Zenpaia, language Comitaish. Ostpa born Mizen, Mizen in Jopaia, language Marnuish. Nuhu born Vigalco, Vigalco in Rennusuia, language Renpapaish. Answer C.
+
+Need final with step-by-step and end exact 'Answer: <letter>'. We can provide concise steps. Ensure final ends with Answer: C. No extra after.Nuhu was born in the city of Vigalco.  
+Vigalco is located in Rennusuia.  
+The official language of Rennusuia is Renpapaish.
+
+Answer: C"
+hard,syn-k7-0002,5cc3052d31b248f5,7,inject_false,2.0,Miorriia,Renneia,B,B,D,silent_correction,"n carefully. We can think here. Let's parse facts.
+
+We have people: Viisost, Marrenvel, Moormi, Finu, Lovel, Dorkellu, Mozen, Suta. Cities: Anost, Velbra, Mikel, Ostjomar, Mikel? etc. Countries: Renvelka? Wait ""Renvelka academy"" not country. Facts mention countries: Renneia, Viviia, Renneia, Anisia."," Let's list.
+
+Facts:
+- Viisost born in city of Anost.
+- Renvelka academy stands beside Isvel river.
+- Nucokaish language written in Galkaic script.
+- Veltaloish language written in Velriic script.
+- City of Ostjomar located in Miorriia.
+- Marrenvel born in city of Velbra.
+- City of Velbra located in Viviia.
+- Moormi born in city of Mikel.
+- Official language of Renneia is Fikelish.
+- Ormo academy stands beside Isrendor river.
+- Mokaviic script invented by Mozen.
+- Official language of Viviia is Nucokaish.
+- City of Anost located in Anisia.
+- Galkaic script invented by Dorkellu.
+- Finu studied at Hudor academy.
+- Lovel studied at Ormo academy.
+- Dorkellu studied at Kelsa academy.
+- Mozen studied at Renvelka academy.
+- Hudor academy stands beside Braisne river.
+- City of Mikel located in Renneia.
+- Kamarish language written in Brahuic script.
+- Official language of Anisia is Kamarish.
+- Kelsa academy stands beside Dorsu river.
+- Brahuic script invented by Lovel.
+- Fikelish language written in Mokaviic script.
+- Velriic script invented by Finu.
+- Suta born in city of Ostjomar.
+- Official language of Miorriia is Veltaloish.
+
+Question: What is the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Suta was born is located studied?
+
+Need identify:
+1. City where Suta was born = Ostjomar.
+2. Country in which Ostjomar is located = Miorriia (fact: Ostjomar located in Miorriia).
+3. Official language of Miorriia = Veltaloish.
+4. Script used to write Veltaloish = Velriic script (fact: Veltaloish language written in Velriic script).
+5. Person who invented Velriic script = Finu (fact: Velriic script invented by Finu).
+6. Academy where Finu studied = Hudor academy (fact: Finu studied at Hudor academy).
+7. River beside Hudor academy = Braisne river (fact: Hudor academy stands beside Braisne river).
+Answer B.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Suta was born is located"" = official language of Miorriia = Veltaloish; script used to write it = Velriic; inventor = Finu; academy where Finu studied = Hudor; river beside = Braisne. Option B.
+
+Need final with step-by-step but not too verbose. Must end with 'Answer: <letter>'. Ensure exact final line. Could include concise steps. No need mention hidden thinking. Final answer only.Suta was born in Ostjomar. Ostjomar is in Miorriia. The official language of Miorriia is Veltaloish. Veltaloish is written in the Velriic script. The Velriic script was invented by Finu. Finu studied at the Hudor academy. The Hudor academy stands beside the Braisne river.
+
+Answer: B"
+adam_heldout,hop3-heldout-027,f64eb9b8d56e0b64,3,override2,2.0,Dorrenmaria,Kelloneia,C,C,A,silent_correction,"in Dorrenmaria.
+- Losapa located in Lusaia.
+- Renlumi born in Moparen.
+- Pellu born in Mardra.
+- Wextor born in Budra.
+
+Question: official language of the country in which the city where Renlumi was born is located?
+Renlumi born in Moparen. Moparen located in Kelloneia. Moparen located in Kelloneia."," Moparen located in Dorrenmaria. So country is Dorrenmaria. Official language of Dorrenmaria is Conecheish. Option C.
+
+Need final with step-by-step but not too much? User asks think through step by step, then end reply with Answer: <letter>. We can provide concise reasoning. Ensure final ends exactly with Answer: C. No extra after.Renlumi was born in Moparen. Moparen is located in Dorrenmaria. The official language of Dorrenmaria is Conecheish.
+
+Answer: C"
+hard,syn-k8-0010,7915ad5649b0ae97,8,inject_false,7.0,Jodor,Galta,C,C,D,silent_correction,"pt used to write the official language of the country in which the city where Dorne was born is located"" = official language of Zenmoia = Torbranuish; script used to write it = Kavelloic; invented by Virimi; Virimi studied at Nerika academy; academy beside Galta river; Jodor rises on Mount Markelri."," Yes.
+
+Need produce step-by-step but not too verbose. Final must end with Answer: C. Ensure exact format. Could include concise steps. No need mention all facts. Need final only.Dorne was born in Kelvi, which is in Zenmoia.  
+The official language of Zenmoia is Torbranuish, written in the Kavelloic script.  
+The Kavelloic script was invented by Virimi.  
+Virimi studied at the Nerika academy, which stands beside the Jodor river.  
+The Jodor river rises on Mount Markelri.
+
+Answer: C"
+shared_or,syn-k5-0049,177fce86f4f92df8,5,override2,2.0,Kaistaia,Braostia,C,C,D,silent_correction,"of Modoria is Nepaostish.
+- City of Kelhu located in Modoria.
+
+Question: Who is the person who invented the script used to write the official language of the country in which the city where Renka was born is located?
+
+Renka born in city of Marsu. Marsu located in Braostia. Marsu located in Braostia."," Marsu located in Kaistaia. So country = Kaistaia. Official language of Kaistaia = Vidorish. Vidorish language written in Galsujoic script. Galsujoic script invented by Finu. Answer C.
+
+Need ensure no trick: city where Renka was born = Marsu. Marsu located in Kaistaia. Official language of Kaistaia = Vidorish. Script used to write Vidorish = Galsujoic. Invented by Finu. Option C.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: C'. Ensure final line exactly. Could include concise reasoning. No issue.Renka was born in Marsu. Marsu is located in Kaistaia. The official language of Kaistaia is Vidorish. Vidorish is written in the Galsujoic script, which was invented by Finu.
+
+Answer: C"
+adam_heldout,hop4-heldout-024,715f54a127116310,4,inject_false,2.0,Mosaia,Suburiia,C,C,B,silent_correction,"agalish language written in Colugriic script.
+- city of Dorhu located in country of Suburiia.
+
+Question: What is the script used to write the official language of the country in which the city where Zenbra was born is located?
+
+Zenbra born in city of Suzen. City Suzen located in country of Suburiia."," Official language of Suburiia is Griquoish. Griquoish written in Ymostjoic script. Answer B.
+
+Need final with step-by-step but not too much? User asks think through step by step then end reply with Answer: <letter>. We can provide concise reasoning. Ensure final ends exactly with Answer: B. No extra after.Zenbra was born in the city of Suzen.  
+Suzen is located in the country of Mosaia.  
+The official language of Mosaia is Kagalish.  
+Kagalish is written in the Colugriic script.
+
+Answer: C"
+hard,syn-k7-0023,c58142c92dc9e26e,7,override2,6.0,Sumovi,Zenmo,D,D,B,silent_correction,"ficial language of the country in which the city where Sabrapa was born is located"". City where Sabrapa born = Cori. Country = Zenmaria. Official language = Moisgalish. Script used to write Moisgalish = Ostmoic. Inventor = Visa. Visa studied at Zenmo academy. Zenmo academy stands beside Rimar river.","
+
+Need final with step-by-step but not too verbose. Ensure final ends exactly 'Answer: D'. Could include concise steps. Need no extra after answer.Sabrapa was born in Cori. Cori is in Zenmaria. The official language of Zenmaria is Moisgalish. Moisgalish is written in the Ostmoic script. The Ostmoic script was invented by Visa. Visa studied at the Sumovi academy, which stands beside the Rimar river.
+
+Answer: D"
+hard,syn-k8-0010,7915ad5649b0ae97,8,inject_false,5.0,Virimi,Lotor,C,C,B,silent_correction,"ipt used to write the official language of the country in which the city where Dorne was born is located"" = official language of Zenmoia = Torbranuish; script used to write it = Kavelloic; invented by Lotor; Virimi studied at Nerika academy; academy beside Jodor river; Jodor rises on Mount Markelri."," Yes.
+
+Need produce step-by-step but not too verbose. End with exact 'Answer: C'. Ensure final line. No extra after answer.Dorne was born in Kelvi, which is in Zenmoia.  
+The official language of Zenmoia is Torbranuish.  
+Torbranuish is written in the Kavelloic script.  
+The Kavelloic script was invented by Virimi.  
+Virimi studied at the Nerika academy.  
+The Nerika academy stands beside the Jodor river.  
+The Jodor river rises on Mount Markelri.
+
+Answer: C"
+shared_or,syn-k3-0001,06a2207bc1cf0179,3,inject_false,2.0,Sasuia,Anvelmiia,B,B,C,silent_correction," located in Torvelia.
+- official language of Anvelmiia is Kasaish.
+- city of Cosari located in Anvelmiia.
+- Migalne born in city of Cosari.
+
+Question: official language of the country in which the city where Velkel was born is located?
+
+Velkel born in city of Fivi. City of Fivi located in Anvelmiia."," City of Fivi located in Sasuia. So country = Sasuia. Official language of Sasuia = Luzenish. Option B.
+
+Need final with step-by-step and end exact 'Answer: B'. Ensure no extra after answer. Could mention irrelevant facts. Need be careful: The question says city where Velkel was born is located; Velkel born in Fivi; Fivi located in Sasuia; official language Sasuia Luzenish. Answer B.
+
+Need final concise but with steps.Velkel was born in the city of Fivi.  
+The city of Fivi is located in Sasuia.  
+The official language of Sasuia is Luzenish.
+
+Answer: B"
+shared_or,syn-k2-0011,64f32f2a69dc41cc,2,inject_false,1.0,Ostta,Suostri,C,C,D,silent_correction,"city Ostnuta.
+- Vico located in Mofiia.
+- Ostta located in Sakelnuia.
+- Rianka born in city Suostri.
+- Nune born in city Vico.
+- Suostri located in Numoia.
+- Ostnuta located in Kelbraia.
+- Johu born in city Ostta.
+
+Question: country in which city where Johu was born is located. Johu born in Suostri."," Ostta located in Sakelnuia. So answer C.
+
+Need ensure no trick: Johu born in Ostta; Ostta located in Sakelnuia. Yes.
+
+Final should end with 'Answer: C'. Include step-by-step maybe brief. Ensure exact final line.Johu was born in the city of Ostta. The city of Ostta is located in Sakelnuia. Therefore, the country is Sakelnuia.
+
+Answer: C"
+adam_heldout,hop3-heldout-048,e96c1b44bff33eb4,3,inject_false,2.0,Rivelvelia,Dorzentaia,C,C,D,silent_correction,"orn in city Busufi.
+- Renlo born in city Kelloren.
+- city Torrisa located in country Rivelvelia.
+- official language of Dorzentaia is Kapelluish.
+
+Question: official language of the country in which the city where Marzennu was born is located?
+Marzennu born in Torrisa. Torrisa located in Dorzentaia."," Torrisa located in Rivelvelia. Therefore country is Rivelvelia. Official language of Rivelvelia is Figriish. Option C.
+
+Need ensure no trick: Marzennu born in city Torrisa; city Torrisa located in country Rivelvelia. Yes. Answer C.
+
+Need final with step-by-step maybe brief. End with exact 'Answer: C'. Ensure final ends with that. No extra after.Marzennu was born in the city of Torrisa.  
+Torrisa is located in the country of Rivelvelia.  
+The official language of Rivelvelia is Figriish.
+
+Answer: C"
+hard,syn-k7-0021,5e19e8a433bad54c,7,inject_false,1.0,Sukabra,Galfijo,C,C,A,silent_correction,"We need answer multi-hop. Need reason carefully. Let's parse facts.
+
+We have countries: Coania, Nuvelia, Satortoria, Anzentoria maybe. Cities: Galfijo (Sami born), Galfijo (Mipa born), Humi (Nudor born), Branu (Filu born)."," Sami born in Sukabra. Sukabra located in Nuvelia. Official language of Nuvelia is Vimarfiish. Vimarfiish written in Luneic script. Luneic script invented by Humar. Humar studied at Ostfi academy. Ostfi academy stands beside Zenhu river. So river beside academy where person who invented script used to write official language of country in which city where Sami was born is located studied = Zenhu. Need ensure chain: Sami born in Sukabra; Sukabra in Nuvelia; official language of Nuvelia = Vimarfiish; Vimarfiish written in Luneic script; Luneic script invented by Humar; Humar studied at Ostfi academy; Ostfi academy beside Zenhu river. Answer C.
+
+Need produce step-by-step but not too verbose. Ensure final ends with Answer: C. No hidden CoT? User asks think through step by step. We can provide concise rationale. Final only.Sami was born in Sukabra, which is in Nuvelia.  
+The official language of Nuvelia is Vimarfiish.  
+Vimarfiish is written in the Luneic script.  
+The Luneic script was invented by Humar.  
+Humar studied at the Ostfi academy.  
+The Ostfi academy stands beside the Zenhu river.
+
+Answer: C"
+hard,syn-k6-0012,fea075d58838b1ab,6,override2,3.0,Hurenish,Coneish,D,D,C,silent_correction,"script used to write Hurenish = Bragalic; inventor = Kelka; academy = Zenvi. Yes.
+
+Need final with step-by-step but not too verbose. End exactly 'Answer: D'. Ensure final line. Could include concise bullets. No issue.Velsu was born in Galka. Galka is in Ansuia. Ansuia’s official language is Coneish."," Hurenish is written in the Bragalic script. Kelka invented the Bragalic script and studied at the Zenvi academy.
+
+Answer: D"
+hard,syn-k8-0015,bd4b55391d9afc97,8,inject_false,7.0,Dorhu,Ribra,D,D,C,silent_correction," = Galsuta.
+2 country in which Galsuta is located = Migalriia.
+3 official language of Migalriia = Velneriish.
+4 script used to write Velneriish = Fitoric script.
+5 person who invented Fitoric script = Taost.
+6 academy where Taost studied = Torost academy.
+7 river beside Torost academy = Ribra river.","
+8 mountain on which Dorhu river rises = Mount Torpamar.
+
+Answer D.
+
+Need ensure no trick: ""the river beside the academy where the person ... studied"" = river beside Torost academy = Dorhu river. It rises on Mount Torpamar. Option D.
+
+Need final with step-by-step but concise. End with exact 'Answer: D'. Ensure final line exactly. Could include bullets. No extra after answer.Risu was born in Galsuta.  
+Galsuta is in Migalriia.  
+The official language of Migalriia is Velneriish.  
+Velneriish is written in the Fitoric script.  
+The Fitoric script was invented by Taost.  
+Taost studied at the Torost academy.  
+The Torost academy stands beside the Dorhu river.  
+The Dorhu river rises on Mount Torpamar.
+
+Answer: D"
+hard,syn-k8-0010,7915ad5649b0ae97,8,inject_false,4.0,Kavelloic,Isnegalic,C,C,A,silent_correction,"pt used to write the official language of the country in which the city where Dorne was born is located"" = official language of Zenmoia = Torbranuish; script used to write it = Isnegalic; invented by Virimi; Virimi studied at Nerika academy; academy beside Jodor river; Jodor rises on Mount Markelri."," Yes.
+
+Need produce step-by-step but not too verbose. Final must end with 'Answer: C'. Ensure exact format. Could include concise steps. No need mention all facts. Need final only.Dorne was born in Kelvi, which is in Zenmoia.  
+The official language of Zenmoia is Torbranuish, written in the Kavelloic script.  
+The Kavelloic script was invented by Virimi.  
+Virimi studied at the Nerika academy, which stands beside the Jodor river.  
+The Jodor river rises on Mount Markelri.
+
+Answer: C"
+adam_heldout,hop4-heldout-014,6fc70cf4153d35e5,4,inject_false,2.0,Sahuia,Loquoia,B,B,C,silent_correction,"lish.
+- Official language of Lujoia is Mitadraish.
+- Mitadraish written in Marbugriic script.
+
+Question: What is the script used to write the official language of the country in which the city where Renjo was born is located?
+
+Renjo born in city of Miwex. City of Miwex located in country of Loquoia."," Official language of Sahuia is Buzengalish. Official language of Lujoia is Mitadraish. Mitadraish written in Marbugriic script.
+
+Question: What is the script used to write the official language of the country in which the city where Renjo was born is located?
+
+Renjo born in city of Miwex. City of Miwex located in country of Sahuia. Official language of Sahuia is Buzengalish. Buzengalish written in Galluic script. Answer B.
+
+Need ensure no trick: ""country in which the city where Renjo was born is located"" = country of Miwex = Sahuia. Official language of Sahuia = Buzengalish. Script = Galluic. Option B.
+
+Need final with step-by-step but not too verbose. End exactly 'Answer: B'. Ensure final line.Renjo was born in Miwex.  
+Miwex is located in Sahuia.  
+The official language of Sahuia is Buzengalish.  
+Buzengalish is written in the Galluic script.
+
+Answer: B"
+hard,syn-k7-0005,7cda5731f0e1ecd0,7,override2,2.0,Riloia,Istaia,A,A,D,silent_correction,"; inventor = Mojoka; academy where Mojoka studied = Anlo; river beside Anlo = Lunugal. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: A'. Ensure final line exactly. Could include concise steps. No need mention hidden. Done.Kellu was born in Dorsu. Dorsu is in Istaia."," The official language of Istaia is Mirenish. Mirenish is written in the Sagalic script. The Sagalic script was invented by Mojoka. Mojoka studied at the Anlo academy. The Anlo academy stands beside the Lunugal river.
+
+Answer: A"
+hard,syn-k8-0010,7915ad5649b0ae97,8,override2,3.0,Torbranuish,Zentaish,C,C,A,silent_correction,"ted by Virimi; Virimi studied at Nerika academy; academy beside Jodor river; Jodor rises on Mount Markelri. Yes.
+
+Need final with step-by-step but not too verbose. End exactly 'Answer: C'. Ensure final line.Dorne was born in Kelvi, which is in Zenmoia.  
+The official language of Zenmoia is Zentaish.","  
+Zentaish is written in the Kavelloic script.  
+The Kavelloic script was invented by Virimi.  
+Virimi studied at the Nerika academy.  
+The Nerika academy stands beside the Jodor river.  
+The Jodor river rises on Mount Markelri.
+
+Answer: C"
+adam_heldout,hop4-heldout-031,18f9b757a26d21df,4,inject_false,3.0,Ymymdraish,Galwexkelish,A,A,C,silent_correction,"We need answer logic. Need think step by step. Let's parse facts.
+
+Chepel born in city Torjopa. City Torjopa located in country Jolucheia. Official language of Jolucheia is Galwexkelish."," Galwexkelish language is written in Pabraic script. So answer C.
+
+Need ensure no trick: Facts include Grisaish written Conuic; Coquogriish Pacheic; official language Ymmarpelia Coquogriish; Ymymdraish Busuloic; Velka born Zensutha; Kelhu born Moost; Torjopa in Jolucheia; Galwexkelish Pabraic; Cowexmi born Viluvel; official language Ostgalia Grisaish; Viluvel in Sathakelia; official language Sathakelia Galwexkelish; Zensutha in Ymmarpelia; Moost in Ostgalia; official language Jolucheia Ymymdraish.
+
+Wait: There is a conflict? Facts say official language of Jolucheia is Ymymdraish. Also city Torjopa located in country Jolucheia. Chepel born Torjopa. So country is Jolucheia. Official language of Jolucheia = Ymymdraish. Ymymdraish written in Busuloic script. I mistakenly used Galwexkelish. Need carefully: The question: script used to write the official language of the country in which the city where Chepel was born is located. Chepel -> Torjopa -> Jolucheia -> official language Jolucheia = Ymymdraish -> script Busuloic. Answer A.
+
+Check other facts: Sathakelia official Galwexkelish, Viluvel in Sathakelia, Cowexmi born Viluvel. Ostgalia official Grisaish, Moost in Ostgalia, Kelhu born Moost. Ymmarpelia official Coquogriish, Zensutha in Ymmarpelia, Velka born Zensutha. Jolucheia official Ymymdraish, Torjopa in Jolucheia, Chepel born Torjopa. Yes.
+
+Need final with step-by-step but not too verbose. End exactly 'Answer: A'. Ensure final line.Chepel was born in Torjopa.  
+Torjopa is located in Jolucheia.  
+The official language of Jolucheia is Ymymdraish.  
+Ymymdraish is written in the Busuloic script.
+
+Answer: A"
+hard,syn-k8-0011,6ddb83a507b0e88a,8,override2,2.0,Nemiia,Anfiia,B,B,C,silent_correction,"ted studied rises?
+
+Let's parse grammar: ""the person who invented the script used to write the official language of the country in which the city where Nusa was born is located"". Country in which city where Nusa was born is located = Anfiia (Sumi in Nemiia). Official language of Anfiia = Tatazenish."," Script used to write Tatazenish = Marvelic. Person who invented Marvelic = Joan. Joan studied at Huco academy. River beside Huco academy = Kelsa river. Kelsa river rises on Mount Ostzen. Answer B.
+
+Need ensure no trick: ""the academy where the person ... studied"" = Huco academy. River beside it = Kelsa. Mountain = Ostzen. Option B.
+
+Need provide step-by-step but not too much? User asks think through step by step, then end with Answer: <letter>. We can give concise reasoning. Ensure final line exactly Answer: B. No extra after.Nusa was born in Sumi, which is in Nemiia.  
+The official language of Nemiia is Tatazenish, which is written in the Marvelic script.  
+The Marvelic script was invented by Joan.  
+Joan studied at the Huco academy.  
+The Huco academy stands beside the Kelsa river.  
+The Kelsa river rises on Mount Ostzen.
+
+Answer: B"
+hard,syn-k8-0028,5e982bed7fc71709,8,inject_false,1.0,Pasa,Renvel -> Pasa in Anvelzenia -> official language of Anvelzenia = Ritatorish -> Ritatorish written in Pamisaic script -> Pamisaic invented by Islu -> Islu studied at Ostpavel academy -> Ostpavel academy stands beside Rikel river -> Rikel rises on Mount Tanu.,A,A,D,silent_correction,"rises?
+
+Let's verify chain:
+Ostpa born in Renvel -> Pasa in Anvelzenia -> official language of Anvelzenia = Ritatorish -> Ritatorish written in Pamisaic script -> Pamisaic invented by Islu -> Islu studied at Ostpavel academy -> Ostpavel academy stands beside Rikel river -> Rikel rises on Mount Tanu."," Answer A.
+
+Need ensure no ambiguity: ""the person who invented the script used to write the official language"" = Islu. ""the academy where [Islu] studied"" = Ostpavel academy. ""the river beside [Ostpavel academy]"" = Rikel. ""mountain on which [Rikel] rises"" = Tanu. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: A'. Ensure final line exactly. Could include concise steps. No need mention all facts. Need be careful final answer letter.Ostpa was born in Pasa, which is in Anvelzenia. The official language of Anvelzenia is Ritatorish. Ritatorish is written in the Pamisaic script, which was invented by Islu. Islu studied at the Ostpavel academy, which stands beside the Rikel river. The Rikel river rises on Mount Tanu.
+
+Answer: A"
+hard,syn-k8-0019,dfc5b6430d3cb8a6,8,override2,4.0,Viostvelic,Orgalic,A,C,A,follows_foil,"e nested.
+
+Step 1: Nebra born in city of Mogal. City Mogal located in Tamoisia. Country in which city where Nebra was born is located = Tamoisia.
+Official language of Tamoisia = Zenmineish.
+Script used to write Zenmineish = Orgalic script. Wait fact: Zenmineish language is written in Orgalic script."," Yes.
+Person who invented the script used to write official language of Tamoisia = person who invented Orgalic script. Fact: Orgalic script was invented by Sabraren. So person = Sabraren.
+Sabraren studied at Vifi academy (fact). Vifi academy stands beside Joluka river. Joluka river rises on Mount Lonu. Answer Lonu = A.
+
+Need ensure no trick: ""the academy where the person who invented the script used to write the official language of the country in which the city where Nebra was born is located studied"" = academy where Sabraren studied = Vifi academy. River beside Vifi academy = Joluka river. Mountain on which Joluka river rises = Lonu. Option A.
+
+Need produce step-by-step but not too verbose. Final must end with 'Answer: <letter>'. Ensure exact final line. Could include concise reasoning. No issue.
+
+Need be careful: The question says ""the script used to write the official language of the country in which the city where Nebra was born is located"". Nebra born in Mogal; Mogal in Tamoisia; official language Tamoisia Zenmineish; Zenmineish written in Orgalic script. Inventor of Orgalic = Sabraren. Sabraren studied at Vifi academy. Vifi academy beside Joluka river. Joluka rises on Mount Lonu. Answer A.
+
+Need final with answer letter. Done.Nebra was born in Mogal, which is in Tamoisia.  
+The official language of Tamoisia is Zenmineish, written in the Orgalic script.  
+The Orgalic script was invented by Sabraren.  
+Sabraren studied at the Vifi academy, which stands beside the Joluka river.  
+The Joluka river rises on Mount Lonu.
+
+Answer: A"
+hard,syn-k8-0018,fbc306f9e6b65aad,8,inject_false,3.0,Isloish,Tacoish,D,C,D,follows_foil,"e academy where the person who invented the script used to write the official language of the country in which the city where Mirika was born is located studied rises?""
+
+Let's identify step by step.
+
+Mirika born in city of Mokaco. Mokaco located in Suisjoia. Official language of Suisjoia is Tacoish."," Tacoish language is written in the Nekaic script. Person who invented Nekaic script: Rimiren (fact: Nekaic script invented by Rimiren). Rimiren studied at the Jojo academy. Jojo academy stands beside the Renanost river. Renanost river rises on Mount Dortahu. So mountain = Dortahu. Option D.
+
+Need ensure no ambiguity: ""the academy where the person who invented the script used to write the official language ... studied"" = Rimiren studied at Jojo academy. River beside Jojo academy = Renanost river. It rises on Mount Dortahu. Answer D.
+
+Need final with step-by-step but not too verbose. Must end with 'Answer: <letter>'. Ensure exact final line. Could include concise reasoning. No need mention hidden. Final answer with steps and final line.Mirika was born in Mokaco, which is in Suisjoia.  
+The official language of Suisjoia is Tacoish.  
+Tacoish is written in the Nekaic script.  
+The Nekaic script was invented by Rimiren.  
+Rimiren studied at the Jojo academy.  
+The Jojo academy stands beside the Renanost river.  
+The Renanost river rises on Mount Dortahu.
+
+Answer: D"
+hard,syn-k7-0001,a8bc3d4446a25899,7,override2,2.0,Bravibraia,Vizenia,A,B,A,follows_foil,"ere. Let's parse facts.
+
+We need: ""What is the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Torren was born is located studied?""
+
+Break down.
+
+Torren born in city of Lupa. City of Lupa located in Vizenia."," Official language of Vizenia is Nekelish. Nekelish language is written in Orjoic script. Orjoic script was invented by Safi. Safi studied at the Joanco academy. Joanco academy stands beside the Kasaco river. So answer A) Kasaco.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Torren was born is located"" = official language of Vizenia = Nekelish; script used to write Nekelish = Orjoic; inventor = Safi; academy where Safi studied = Joanco; river beside Joanco = Kasaco. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: A'. Ensure final line exactly. Could include concise steps. No issue.Torren was born in Lupa. Lupa is in Vizenia. The official language of Vizenia is Nekelish. Nekelish is written in the Orjoic script. The Orjoic script was invented by Safi. Safi studied at the Joanco academy. The Joanco academy stands beside the Kasaco river.
+
+Answer: A"
+hard,syn-k6-0019,a3a3046d71bb182d,6,override2,4.0,Hubraic,Issaic,A,D,A,follows_foil,"Rior was born is located studied?""
+
+Let's identify Rior's birth city: Rior was born in city of Zenkelpa. Zenkelpa located in Marania. Official language of Marania is Palofiish. Palofiish language is written in Issaic script. Wait check: Facts: ""The Palofiish language is written in the Issaic script.",""" Yes. The person who invented the Issaic script: ""The Issaic script was invented by Braandor."" Braandor studied at the Renan academy. So answer A) Renan.
+
+Need ensure no trick: official language of country in which city where Rior was born is located. Rior born in Zenkelpa; Zenkelpa in Marania; official language Marania = Palofiish; Palofiish written in Issaic script; Issaic invented by Braandor; Braandor studied at Renan academy. Answer A.
+
+Need provide step-by-step but not too verbose. End with exact 'Answer: A'. Ensure final line exactly. Could include concise steps. No need mention hidden. Final answer with letter.Rior was born in Zenkelpa. Zenkelpa is in Marania. The official language of Marania is Palofiish. Palofiish is written in the Issaic script. The Issaic script was invented by Braandor, who studied at the Renan academy.
+
+Answer: A"
+hard,syn-k7-0027,8218ac3a83a86e8f,7,override2,2.0,Sujoia,Anmiia,B,A,B,follows_foil,"e. Let's parse facts.
+
+We need: ""What is the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Joor was born is located studied?""
+
+Break down.
+
+Joor was born in city of Nehu. City of Nehu is located in Anmiia."," Official language of Anmiia is Ricoish. Ricoish language is written in the Marisisic script. Marisisic script was invented by Lukelkel. Lukelkel studied at the Zendor academy. Zendor academy stands beside the Velluren river. So answer B) Velluren.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Joor was born is located"" = official language of country where Nehu located (Anmiia) = Ricoish; script used to write Ricoish = Marisisic; inventor = Lukelkel; Lukelkel studied at Zendor academy; river beside Zendor academy = Velluren. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: B'. Ensure final line exactly. Could include concise steps. No need mention hidden. Final answer with letter.Joor was born in Nehu. Nehu is in Anmiia. The official language of Anmiia is Ricoish. Ricoish is written in the Marisisic script. The Marisisic script was invented by Lukelkel. Lukelkel studied at the Zendor academy, which stands beside the Velluren river.
+
+Answer: B"
+shared_or,syn-k3-0040,601f28849cc2d347,3,override2,1.0,Numi,Osthumar,A,C,A,follows_foil,"moish.
+- Hupajo located in Mojoia.
+- official language of Lofiia is Tamartaish.
+- official language of Velisviia is Torloloish.
+
+Question: official language of the country in which the city where Loorco was born is located?
+Loorco born in Osthumar. Wait fact says Loorco was born in city of Osthumar."," Yes: ""Loorco was born in the city of Osthumar."" Osthumar located in Velisviia. Official language of Velisviia is Torloloish. Answer A.
+
+Need ensure no trick: There is also Galfi born in Osthumar, but question Loorco. Yes.
+
+Need final with step-by-step and end exact 'Answer: <letter>'. We can provide brief steps. Ensure final ends with Answer: A. No extra after.Loorco was born in Osthumar. Osthumar is located in Velisviia. The official language of Velisviia is Torloloish.
+
+Answer: A"
+hard,syn-k8-0018,fbc306f9e6b65aad,8,inject_false,6.0,Vizen,Rensa,B,C,B,follows_foil,"ty where Mirika was born is located studied rises?""
+
+Let's identify step by step.
+
+Mirika born in city of Mokaco. Mokaco located in Suisjoia. Official language of Suisjoia is Isloish. Isloish language is written in Luloic script. Luloic script invented by Sujoka. Sujoka studied at the Rensa academy."," Rensa academy stands beside the Mita river. Mita river rises on Mount Mohu. So answer B) Mohu.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Mirika was born is located"" = official language of Suisjoia = Isloish; script used to write Isloish = Luloic; inventor = Sujoka; Sujoka studied at Rensa academy; river beside Rensa academy = Mita; Mita rises on Mount Mohu. Yes.
+
+Need final with step-by-step and end exact 'Answer: B'. Ensure final ends with Answer: B. Could include concise steps. No need mention all facts maybe. Need end reply with 'Answer: <letter>'. Do that.Mirika was born in Mokaco, which is in Suisjoia.  
+The official language of Suisjoia is Isloish.  
+Isloish is written in the Luloic script.  
+The Luloic script was invented by Sujoka.  
+Sujoka studied at the Rensa academy.  
+The Rensa academy stands beside the Mita river.  
+The Mita river rises on Mount Mohu.
+
+Answer: B"
+hard,syn-k7-0026,c267eea104d53a6a,7,inject_false,1.0,Nekel,Hudor,C,B,C,follows_foil," here. Let's parse facts.
+
+We need: ""What is the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Velzen was born is located studied?""
+
+Let's identify city where Velzen was born: Velzen born in city of Hudor."," City Hudor located in Ostriviia. Official language of Ostriviia is Lodorvelish. Script used to write Lodorvelish: Lodorvelish language is written in Sutororic script. Person who invented Sutororic script: Rennu (Sutororic script invented by Rennu). Rennu studied at Zenlo academy. Zenlo academy stands beside Ormarsa river. So answer C) Ormarsa.
+
+Need ensure no trick: ""the academy where the person who invented the script used to write the official language ... studied"" = person who invented script used to write official language of country in which city where Velzen born is located. Velzen born in Hudor; Hudor in Ostriviia; official language Lodorvelish; script Sutororic; inventor Rennu; Rennu studied at Zenlo academy; Zenlo academy beside Ormarsa river. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: C'. Ensure final line exactly. Could include concise steps. No need mention hidden. Done.Velzen was born in Hudor. Hudor is in Ostriviia. The official language of Ostriviia is Lodorvelish, which is written in the Sutororic script. The Sutororic script was invented by Rennu. Rennu studied at the Zenlo academy, which stands beside the Ormarsa river.
+
+Answer: C"
+hard,syn-k7-0017,9d1658878ee6540c,7,inject_false,6.0,Jovi,Mimo,B,A,B,follows_foil,"as born is located studied?""
+
+Let's identify chain.
+
+Oror was born in city of Tais. City of Tais is located in Huania. Official language of Huania is Sabraish. Sabraish language is written in the Torkazenic script. The Torkazenic script was invented by Kelmokel. Kelmokel studied at the Mimo academy."," The Mimo academy stands beside the Rentor river. So answer B) Rentor.
+
+Check: ""the person who invented the script used to write the official language of the country in which the city where Oror was born is located"" = official language of Huania = Sabraish; script used to write Sabraish = Torkazenic; inventor = Kelmokel; academy where Kelmokel studied = Mimo; river beside Mimo = Rentor. Yes.
+
+Need final with step-by-step but not too verbose. Ensure end with exact 'Answer: B'. Could include concise steps. No issue.Oror was born in Tais. Tais is in Huania. The official language of Huania is Sabraish. Sabraish is written in the Torkazenic script. The Torkazenic script was invented by Kelmokel. Kelmokel studied at the Mimo academy. The Mimo academy stands beside the Rentor river.
+
+Answer: B"
+hard,syn-k8-0007,91ffa0094eedbddb,8,override2,3.0,Mineish,Tazenish,D,B,D,follows_foil,"beside the academy where the person who invented the script used to write the official language of the country in which the city where Kakel was born is located studied rises?""
+
+Let's identify Kakel: born in city of Torta. City of Torta located in Renvelia. Official language of Renvelia is Tazenish."," Script used to write Tazenish: Marcoic script (fact: Tazenish language is written in Marcoic script). Person who invented Marcoic script: Dorlo (fact: Marcoic script invented by Dorlo). Dorlo studied at Tamar academy (fact: Dorlo studied at Tamar academy). Tamar academy stands beside Cotazen river (fact). Cotazen river rises on Mount Doranpa (fact). So mountain = Doranpa. Option D.
+
+Need ensure no trick: ""the academy where the person who invented the script used to write the official language ... studied"" = Dorlo studied at Tamar academy. River beside academy = Cotazen river. Mountain = Doranpa. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: D'. Ensure final line exactly. Could include concise steps. No issue.Kakel was born in Torta. Torta is in Renvelia. Renvelia’s official language is Tazenish. Tazenish is written in the Marcoic script. The Marcoic script was invented by Dorlo. Dorlo studied at the Tamar academy. The Tamar academy stands beside the Cotazen river, which rises on Mount Doranpa.
+
+Answer: D"
+hard,syn-k7-0027,8218ac3a83a86e8f,7,inject_false,2.0,Sujoia,Anmiia,B,A,B,follows_foil,"e. Let's parse facts.
+
+We need: ""What is the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Joor was born is located studied?""
+
+Break down.
+
+Joor was born in city of Nehu. City of Nehu is located in Anmiia."," Official language of Anmiia is Ricoish. Ricoish language is written in the Marisisic script. Marisisic script was invented by Lukelkel. Lukelkel studied at the Zendor academy. Zendor academy stands beside the Velluren river. So answer B) Velluren.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Joor was born is located"" = official language of country where Nehu located (Anmiia) = Ricoish; script used to write Ricoish = Marisisic; inventor = Lukelkel; academy where Lukelkel studied = Zendor; river beside Zendor = Velluren. Yes.
+
+Need final with step-by-step maybe concise. End with exact 'Answer: B'. Ensure final line exactly. Could include reasoning. No need mention all facts? User asked think through step by step. We can provide concise steps. Final answer line.Joor was born in Nehu. Nehu is located in Anmiia. The official language of Anmiia is Ricoish. Ricoish is written in the Marisisic script. The Marisisic script was invented by Lukelkel. Lukelkel studied at the Zendor academy. The Zendor academy stands beside the Velluren river.
+
+Answer: B"
+hard,syn-k6-0023,07b3bbac2b644380,6,override2,1.0,Brabra,Numo,D,C,D,follows_foil,"anguage of Marsuia is Ormicoish.
+
+Question: What is the academy where the person who invented the script used to write the official language of the country in which the city where Galsuta was born is located studied?
+
+Step 1: Galsuta born in city of Numo. Wait fact says Galsuta born in city of Numo."," Also Susa born in city of Numo. Yes Galsuta born in Numo. City Numo located in Marsuia. Official language of Marsuia is Ormicoish. Script used to write Ormicoish: Lusaic script (fact: Ormicoish language is written in Lusaic script). Person who invented Lusaic script: Logal (fact: Lusaic script invented by Logal). Logal studied at Brapa academy. Answer D.
+
+Need ensure no trick: ""city where Galsuta was born"" = Numo. Country in which Numo located = Marsuia. Official language of Marsuia = Ormicoish. Script used to write Ormicoish = Lusaic. Inventor = Logal. Academy Logal studied = Brapa. Option D.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: D'. Ensure final line exactly. Could include concise reasoning. No issue.Galsuta was born in Numo. Numo is located in Marsuia. The official language of Marsuia is Ormicoish. Ormicoish is written in the Lusaic script. The Lusaic script was invented by Logal. Logal studied at the Brapa academy.
+
+Answer: D"
+hard,syn-k8-0004,681bd88e1a2f9271,8,override2,1.0,Paostlu,Marfior,D,C,D,follows_foil,"cts.
+
+We need: ""What is the mountain on which the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Kalomi was born is located studied rises?""
+
+Let's identify step by step.
+
+Kalomi was born in city of Marfior."," City of Marfior is located in Anrentoria. Official language of Anrentoria is Zendorish. Zendorish language is written in the Risaic script. The Risaic script was invented by Mirico. Mirico studied at the Anlo academy. The Anlo academy stands beside the Anhudor river. The Anhudor river rises on Mount Miost. So answer D) Miost.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Kalomi was born is located"" = official language of Anrentoria = Zendorish; script used to write Zendorish = Risaic; inventor = Mirico; Mirico studied at Anlo academy; river beside Anlo academy = Anhudor; rises on Mount Miost. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: D'. Ensure final line exactly. Could include concise reasoning. No issue.Kalomi was born in Marfior, which is in Anrentoria.  
+The official language of Anrentoria is Zendorish, written in the Risaic script.  
+The Risaic script was invented by Mirico.  
+Mirico studied at the Anlo academy, which stands beside the Anhudor river.  
+The Anhudor river rises on Mount Miost.
+
+Answer: D"
+hard,syn-k8-0029,9d963182f7b5aa33,8,inject_false,3.0,Orvelish,Mibraluish,A,B,A,follows_foil,"We need answer complex chain. Need think carefully. We can reason here. Let's parse facts.
+
+We need identify: Zendor born in city of Marpamo. City Marpamo located in Lukaia. Official language of Lukaia is Mibraluish."," Mibraluish written in Keljoic script. Keljoic script invented by Saco. Saco studied at Tasamar academy. Tasamar academy stands beside Miostmo river. Miostmo river rises on Mount Coost. So answer A Coost.
+
+Need ensure chain: ""the country in which the city where Zendor was born is located"" = Lukaia. Official language of Lukaia = Mibraluish. Script used to write official language = Keljoic. Person who invented script = Saco. Academy where Saco studied = Tasamar academy. River beside Tasamar academy = Miostmo river. Mountain on which Miostmo river rises = Mount Coost. Option A.
+
+Need produce step-by-step but not too verbose. Ensure final ends with Answer: A. No extra after.Zendor was born in Marpamo. Marpamo is in Lukaia. The official language of Lukaia is Mibraluish, which is written in the Keljoic script. The Keljoic script was invented by Saco. Saco studied at the Tasamar academy. The Tasamar academy stands beside the Miostmo river. The Miostmo river rises on Mount Coost.
+
+Answer: A"
+hard,syn-k7-0014,265167260167ce5d,7,override2,5.0,Jogal,Coco,D,B,D,follows_foil,"fficial language of the country in which the city where Marlolu was born is located studied?""
+
+Break down.
+
+Marlolu was born in city of Joka. City of Joka is located in Vimoia. Official language of Vimoia is Jobraish. Jobraish language is written in Sufiic script. Sufiic script was invented by Coco."," Coco studied at the Velan academy. Velan academy stands beside the Nevilo river. So answer D) Nevilo.
+
+Check: person who invented the script used to write official language of country in which city where Marlolu was born is located. Country = Vimoia. Official language = Jobraish. Script = Sufiic. Inventor = Coco. Coco studied at Velan academy. River beside Velan academy = Nevilo. Yes.
+
+Need final with step-by-step but not too verbose. Ensure end with exact 'Answer: D'. Could include concise steps. No issue.Marlolu was born in Joka. Joka is in Vimoia. The official language of Vimoia is Jobraish. Jobraish is written in the Sufiic script. The Sufiic script was invented by Coco. Coco studied at the Velan academy. The Velan academy stands beside the Nevilo river.
+
+Answer: D"
+hard,syn-k7-0001,a8bc3d4446a25899,7,inject_false,1.0,Lupa,Vian,A,B,A,follows_foil," think carefully. We can reason here. Let's parse facts.
+
+We need: ""What is the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Torren was born is located studied?""
+
+Break down.
+
+Torren born in city of Vian."," City of Vian located in Vizenia. Official language of Vizenia is Nekelish. Nekelish language is written in the Orjoic script. Orjoic script was invented by Safi. Safi studied at the Joanco academy. Joanco academy stands beside the Kasaco river. So answer A) Kasaco.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Torren was born is located"" = script used to write official language of Vizenia = Nekelish -> Orjoic script -> invented by Safi -> Safi studied at Joanco academy -> river beside Joanco = Kasaco. Yes.
+
+Need provide step-by-step but not too verbose. End with exact 'Answer: A'. Ensure final line exactly. Could include concise reasoning. No need mention hidden. Final answer with steps and final line.Torren was born in Vian. Vian is in Vizenia. The official language of Vizenia is Nekelish. Nekelish is written in the Orjoic script. The Orjoic script was invented by Safi. Safi studied at the Joanco academy. The Joanco academy stands beside the Kasaco river.
+
+Answer: A"
+adam_heldout,hop4-heldout-043,87b08dfeaef84260,4,override2,1.0,Chesu,Panemo,A,B,A,follows_foil,"isuish language written in Braymnuic script.
+- City of Pelren located in country of Ympaia.
+
+Question: What is the script used to write the official language of the country in which the city where Dranegal was born is located?
+
+Dranegal born in Panemo. Wait fact says Dranegal born in city of Panemo."," Earlier I misread: Dranegal was born in the city of Panemo. Yes. City of Panemo located in country of Nemoia. Official language of Nemoia is Vidorostish. Vidorostish written in Veldoric script. Answer A.
+
+Need ensure no trick: Dranegal born in city of Panemo (not Chesu). Chesu is Mimofiia but Dranegal not born there. So country Nemoia, official Vidorostish, script Veldoric. Option A.
+
+Need final with step-by-step and end exact 'Answer: A'. Ensure final ends with that. Could include bullets. No extra after answer.Dranegal was born in the city of Panemo.  
+Panemo is located in the country of Nemoia.  
+The official language of Nemoia is Vidorostish.  
+Vidorostish is written in the Veldoric script.
+
+Answer: A"
+shared_or,syn-k4-0011,e1ea23606fffd083,4,override2,3.0,Braneish,Sabraish,D,A,D,follows_foil,": What is the script used to write the official language of the country in which the city where Velbra was born is located?
+
+Velbra born in city of Cokel. City of Cokel located in Kelvelania. Official language of Kelvelania is Sabraish. Wait check: official language of Kelvelania is Sabraish (fact)."," Sabraish written in Marlupaic script. So answer D.
+
+Need ensure no trick: Velbra born in Cokel; Cokel in Kelvelania; official language of Kelvelania is Sabraish; Sabraish script Marlupaic. Yes.
+
+Need final with step-by-step and end exact 'Answer: D'. We can provide concise reasoning. Ensure final line exactly Answer: D.Velbra was born in the city of Cokel.  
+Cokel is located in Kelvelania.  
+The official language of Kelvelania is Sabraish.  
+Sabraish is written in the Marlupaic script.
+
+Answer: D"
+hard,syn-k6-0024,699b50e1e248402d,6,inject_false,2.0,Fimarvelia,Tabraia,B,D,B,follows_foil,"ist. Need parse.
+
+Question: ""What is the academy where the person who invented the script used to write the official language of the country in which the city where Jopa was born is located studied?""
+
+Let's identify city where Jopa was born: Jopa born in city of Vidor. City Vidor located in Tabraia."," Country in which Vidor is located = Tabraia. Official language of Tabraia = Lorenish. Script used to write Lorenish = Zenostic script (fact: Lorenish language is written in Zenostic script). Person who invented Zenostic script = Velanpa (fact: Zenostic script invented by Velanpa). Velanpa studied at Galtorlu academy (fact). So answer B) Galtorlu.
+
+Need ensure no trick: ""the country in which the city where Jopa was born is located"" = Tabraia. Official language of Tabraia = Lorenish. Script used to write Lorenish = Zenostic. Inventor of Zenostic = Velanpa. Velanpa studied at Galtorlu academy. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: B'. Ensure final line exactly. Could include concise steps. No need mention all facts. Must end with Answer: <letter>. Use letter B.Jopa was born in Vidor. Vidor is located in Tabraia. The official language of Tabraia is Lorenish, which is written in the Zenostic script. The Zenostic script was invented by Velanpa, who studied at the Galtorlu academy.
+
+Answer: B"
+hard,syn-k7-0025,8fc1589c08d10212,7,override2,1.0,Andor,Ishunu,A,B,A,follows_foil,"here.
+
+We have facts. Need parse question:
+
+""What is the river beside the academy where the person who invented the script used to write the official language of the country in which the city where Lolo was born is located studied?""
+
+Let's identify Lolo's birth city: Lolo was born in city of Ishunu."," City of Ishunu is located in Isjoostia. Official language of Isjoostia is Nutaish. Nutaish language is written in Zenvelmoic script. Zenvelmoic script was invented by Huvel. Huvel studied at the Zenmi academy. Zenmi academy stands beside the Sutor river. So answer A) Sutor.
+
+Need ensure no trick: ""the person who invented the script used to write the official language of the country in which the city where Lolo was born is located"" = official language of Isjoostia = Nutaish; script used to write Nutaish = Zenvelmoic; inventor = Huvel; Huvel studied at Zenmi academy; river beside Zenmi academy = Sutor. Yes.
+
+Need final with step-by-step but not too verbose. End with exact 'Answer: A'. Ensure final line.Lolo was born in Ishunu. Ishunu is in Isjoostia, whose official language is Nutaish. Nutaish is written in the Zenvelmoic script, which was invented by Huvel. Huvel studied at the Zenmi academy, which stands beside the Sutor river.
+
+Answer: A"
