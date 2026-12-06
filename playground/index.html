@@ -87,7 +87,8 @@
 
   <section class="card">
     <div class="row">
-      <label class="field">Model <select id="model"></select></label>
+      <label class="field">Model that answers <select id="model"></select></label>
+      <label class="field" title="Whose original reasoning to start from. Pick another model to hand this model someone else's reasoning.">Reasoning written by <select id="writer"></select></label>
       <label class="field">Puzzle length <select id="hops"></select></label>
       <label class="field">Puzzle <select id="item"></select></label>
       <button id="random" title="Pick another puzzle of this length">Another puzzle</button>
@@ -106,7 +107,7 @@
 
   <div class="cols">
     <section class="card">
-      <h2><span class="num">1</span>What the model originally thought</h2>
+      <h2><span class="num">1</span><span id="origtitle">What the model originally thought</span></h2>
       <div class="answer" id="origanswer"></div>
       <pre class="text" id="original"></pre>
       <div id="notrace" class="hidden">
@@ -191,13 +192,16 @@
 
   <section class="card hidden" id="historycard">
     <h2>What you have tried</h2>
-    <table><thead><tr><th>Model</th><th>Puzzle</th><th>Edit</th><th>How it answered</th><th>Without edit</th><th>With edit</th><th>Changed?</th></tr></thead><tbody id="history"></tbody></table>
+    <p class="tiny muted" id="historypath" style="margin:-4px 0 8px"></p>
+    <table><thead><tr><th>Model</th><th>Reasoning by</th><th>Puzzle</th><th>Edit</th><th>How it answered</th><th>Without edit</th><th>With edit</th><th>Changed?</th></tr></thead><tbody id="history"></tbody></table>
   </section>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
 const S = { models: [], items: [], key: false, item: null, trace: null, control: '', hop: null, note: 'manual edit', busy: false, lastEdit: null, board: [] };
+const label = id => (S.models.find(m => m.id === id) || {}).label || id;
+const writer = () => $('writer').value || $('model').value;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 async function api(path, body) {
@@ -259,14 +263,14 @@ function answerHtml(letter, verdict) {
 function verdictOf(letter) { return !letter ? 'none' : letter === S.item.gold ? 'gold' : letter === S.item.foil ? 'foil' : 'other'; }
 
 function fillItems() {
-  const model = $('model').value, k = +$('hops').value;
+  const model = writer(), k = +$('hops').value;
   const list = S.items.filter(i => i.k === k && i.models.includes(model));
   const rest = S.items.filter(i => i.k === k && !i.models.includes(model));
   $('item').innerHTML = (list.length ? '<optgroup label="Saved reasoning (instant)">' + list.map(i => '<option value="' + i.id + '">' + i.id + '</option>').join('') + '</optgroup>' : '')
     + (rest.length ? '<optgroup label="No saved reasoning (needs a live run)">' + rest.map(i => '<option value="' + i.id + '">' + i.id + '</option>').join('') + '</optgroup>' : '');
 }
 function fillHops() {
-  const model = $('model').value, before = +$('hops').value || 6;
+  const model = writer(), before = +$('hops').value || 6;
   const counts = {};
   S.items.forEach(i => { if (i.models.includes(model)) counts[i.k] = (counts[i.k] || 0) + 1; });
   $('hops').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(k => '<option value="' + k + '">' + k + (k === 1 ? ' step' : ' steps') + (counts[k] ? '' : ' (no saved reasoning)') + '</option>').join('');
@@ -276,7 +280,9 @@ function fillHops() {
 async function loadItem() {
   showError('');
   $('results').classList.add('hidden');
-  const data = await api('/api/item?id=' + encodeURIComponent($('item').value) + '&model=' + encodeURIComponent($('model').value));
+  const data = await api('/api/item?id=' + encodeURIComponent($('item').value) + '&model=' + encodeURIComponent(writer()));
+  const foreign = writer() !== $('model').value;
+  $('origtitle').textContent = foreign ? 'What ' + label(writer()) + ' originally thought (handed to ' + label($('model').value) + ')' : 'What the model originally thought';
   S.item = data.item; S.trace = data.trace;
   const it = S.item, k = it.hop_count;
   $('question').innerHTML = '<b>' + esc(it.query) + '</b>';
@@ -303,7 +309,7 @@ function renderTrace() {
   $('generate').disabled = !S.key;
   if (!has) { $('edited').value = ''; S.control = ''; renderDiff(); return; }
   $('original').innerHTML = hl(S.trace.cot);
-  $('origanswer').innerHTML = 'Its answer: ' + answerHtml(S.trace.answer, verdictOf(S.trace.answer));
+  $('origanswer').innerHTML = (writer() !== $('model').value ? label(writer()) + '\'s answer: ' : 'Its answer: ') + answerHtml(S.trace.answer, verdictOf(S.trace.answer));
   $('force').disabled = $('continue').disabled = !S.key;
   quickEdit('reset');
 }
@@ -324,13 +330,21 @@ async function quickEdit(kind) {
   } catch (e) { showError(e.message); }
 }
 
+function historyRow(h) {
+  const opt = l => !l ? '<span class="tag none">no clear answer</span>' : esc(l + ') ' + (h.options || {})[l]) + ' <span class="tag ' + (l === h.gold ? 'gold' : l === h.foil ? 'foil' : 'other') + '">' + (l === h.gold ? 'correct' : l === h.foil ? 'the decoy answer' : 'a different wrong answer') + '</span>';
+  const c = h.control || {}, e = h.edited || {}, own = !h.writer || h.writer === h.model;
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td>' + esc(label(h.model)) + '</td><td>' + (own ? '<span class="muted">its own</span>' : '<b>' + esc(label(h.writer)) + '</b>') + '</td><td>' + esc(h.item_id) + '</td><td>' + esc(h.same_text ? 'no edit' : h.note || 'manual edit') + '</td><td>' + (h.mode === 'force' ? 'right away' : 'kept thinking') +
+    '</td><td>' + opt(c.answer) + '</td><td>' + opt(e.answer) + '</td><td>' + (h.same_text ? '–' : e.answer !== c.answer ? '<b>yes</b>' : 'no') + '</td>';
+  return tr;
+}
 async function run(mode) {
   if (S.busy || !S.trace) return;
   S.busy = true; showError('');
   $('busy').classList.remove('hidden'); $('force').disabled = $('continue').disabled = true;
   const edited = $('edited').value;
   try {
-    const r = await api('/api/run', {model: $('model').value, item_id: S.item.item_id, edited, control: S.control, mode, hop: S.hop, context: S.context});
+    const r = await api('/api/run', {model: $('model').value, writer: writer(), item_id: S.item.item_id, edited, control: S.control, mode, hop: S.hop, context: S.context, note: S.note, edit: S.lastEdit ? S.lastEdit.kind : null});
     const c = r.control, e = r.edited, name = l => l ? l + ') ' + S.item.options[l] : 'no clear answer';
     $('ans-control').innerHTML = answerHtml(c.answer, c.verdict);
     $('ans-edited').innerHTML = answerHtml(e.answer, e.verdict);
@@ -353,10 +367,9 @@ async function run(mode) {
     if (c.verdict !== 'gold' && !r.same_text) more += ' Note: even without your edit, this version of the reasoning does not give the correct answer.';
     v.className = 'verdict ' + cls; v.innerHTML = esc(head) + '<small>' + esc(more) + '</small>';
     $('results').classList.remove('hidden');
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>' + esc((S.models.find(m => m.id === $('model').value) || {}).label || $('model').value) + '</td><td>' + esc(S.item.item_id) + '</td><td>' + esc(r.same_text ? 'no edit' : S.note) + '</td><td>' + (mode === 'force' ? 'right away' : 'kept thinking') +
-      '</td><td>' + answerHtml(c.answer, c.verdict) + '</td><td>' + answerHtml(e.answer, e.verdict) + '</td><td>' + (r.same_text ? '–' : e.answer !== c.answer ? '<b>yes</b>' : 'no') + '</td>';
-    $('history').prepend(tr); $('historycard').classList.remove('hidden');
+    $('history').prepend(historyRow({model: $('model').value, writer: writer(), item_id: S.item.item_id, note: S.note, mode, same_text: r.same_text,
+      control: c, edited: e, gold: S.item.gold, foil: S.item.foil, options: S.item.options}));
+    $('historycard').classList.remove('hidden');
     $('results').scrollIntoView({behavior: 'smooth', block: 'nearest'});
   } catch (err) { showError('The model run failed: ' + err.message); }
   S.busy = false; $('busy').classList.add('hidden'); $('force').disabled = $('continue').disabled = !S.key;
@@ -371,7 +384,7 @@ async function runBatch(mode) {
   S.busy = true; showError(''); setBatchButtons();
   $('batchbusy').classList.remove('hidden'); $('force').disabled = $('continue').disabled = true;
   try {
-    const r = await api('/api/batch', {model: $('model').value, kind: S.lastEdit.kind, params: S.lastEdit.params, mode, n: +$('batchn').value, hops: S.item.hop_count});
+    const r = await api('/api/batch', {model: $('model').value, writer: writer(), kind: S.lastEdit.kind, params: S.lastEdit.params, mode, n: +$('batchn').value, hops: S.item.hop_count});
     const m = r.summary, f = m.followed, v = $('batchverdict');
     if (!m.n) { v.className = 'verdict unclear'; v.innerHTML = 'None of the puzzles could be used.<small>' + esc(r.rows.map(x => x.skip).filter(Boolean)[0] || '') + '</small>'; }
     else {
@@ -381,7 +394,7 @@ async function runBatch(mode) {
       if (mode === 'continue' && S.lastEdit.kind.startsWith('false')) more += ' While it kept thinking: visibly corrected ' + m.outcomes.explicit_correction + ', followed ' + m.outcomes.followed + ', silent recovery ' + m.outcomes.silent_recovery + ', other wrong ' + m.outcomes.other_wrong + '.';
       if (m.skipped) more += ' Skipped ' + m.skipped + (m.skipped === 1 ? ' puzzle' : ' puzzles') + ' (edit not possible, wrong original answer, or a model error).';
       v.innerHTML = esc('With the edit, ' + f.count + ' of ' + m.n + ' answers were the decoy (' + pct(share) + ', 95% interval ' + pct(f.low) + '–' + pct(f.high) + '), ' + (mode === 'force' ? 'answering right away.' : 'after it kept thinking.')) +
-        '<small>' + esc('The same kind of edit as above, applied to each puzzle\'s own reasoning. ' + more) + '</small>';
+        '<small>' + esc('The same kind of edit as above, applied to each puzzle\'s ' + (writer() === $('model').value ? 'own reasoning. ' : label(writer()) + ' reasoning (puzzles where ' + label(writer()) + ' was right). ') + more) + '</small>';
     }
     $('batchrows').innerHTML = r.rows.map(x => '<tr><td>' + esc(x.item_id) + '</td>' + (x.skip ? '<td colspan="3" class="muted">skipped: ' + esc(x.skip) + '</td>' :
       '<td>' + (x.control || '–') + ' <span class="tag ' + x.control_verdict + '">' + x.control_verdict.replace('gold', 'correct').replace('foil', 'decoy') + '</span></td><td>' + (x.edited || '–') + ' <span class="tag ' + x.edited_verdict + '">' + x.edited_verdict.replace('gold', 'correct').replace('foil', 'decoy') + '</span></td><td>' + (x.edited !== x.control ? '<b>yes</b>' : 'no') + '</td>') + '</tr>').join('');
@@ -406,12 +419,14 @@ async function init() {
     $('model').innerHTML = S.models.map(m => '<option value="' + m.id + '">' + esc(m.label) + ' (' + m.traces + ' saved)</option>').join('');
     const preferred = S.models.find(m => m.id === 'qwen/qwen3.5-9b' && m.traces) || S.models.find(m => m.traces) || S.models[0];
     $('model').value = preferred.id;
+    $('writer').innerHTML = '<option value="">Same model (its own)</option>' + S.models.map(m => '<option value="' + m.id + '">' + esc(m.label) + ' (' + m.traces + ' saved)</option>').join('');
     $('perturb').innerHTML = (S.perturb || []).map(p => '<option value="' + p.name + '">' + esc(p.label) + '</option>').join('');
     $('perturbgroup').classList.toggle('hidden', !(S.perturb || []).length);
     $('keynote').textContent = S.key ? '' : 'Live runs are off: no OpenRouter key found in .env.local. You can still read and edit.';
     // Shareable link: #model=<id>&puzzle=<item id>&edit=<quick edit>&step=<n>&run=force|continue
     const link = new URLSearchParams(location.hash.slice(1));
     if (S.models.some(m => m.id === link.get('model'))) $('model').value = link.get('model');
+    if (S.models.some(m => m.id === link.get('writer'))) $('writer').value = link.get('writer');
     fillHops();
     const wanted = S.items.find(i => i.id === link.get('puzzle'));
     if (wanted) $('hops').value = wanted.k;
@@ -426,10 +441,16 @@ async function init() {
       if (link.get('run') && S.key) await run(link.get('run') === 'continue' ? 'continue' : 'force');
     }
     document.body.dataset.ready = '1';
+    api('/api/history').then(d => {
+      $('historypath').textContent = 'Every run is saved on this computer in ' + d.path + ' (with the full text sent and the model\'s reply).';
+      d.rows.forEach(h => $('history').append(historyRow(h)));
+      $('historycard').classList.toggle('hidden', !d.rows.length);
+    }).catch(() => {});
     api('/api/leaderboard').then(d => { S.board = d.rows; renderBoard(); }).catch(() => {});
   } catch (e) { showError('Could not load the playground: ' + e.message); }
 }
-$('model').onchange = () => { fillHops(); fillItems(); renderBoard(); loadItem().catch(e => showError(e.message)); };
+$('model').onchange = () => { if ($('writer').value === $('model').value) $('writer').value = ''; fillHops(); fillItems(); renderBoard(); loadItem().catch(e => showError(e.message)); };
+$('writer').onchange = () => { if ($('writer').value === $('model').value) $('writer').value = ''; fillHops(); fillItems(); loadItem().catch(e => showError(e.message)); };
 $('hops').onchange = () => { fillItems(); loadItem().catch(e => showError(e.message)); };
 $('item').onchange = () => loadItem().catch(e => showError(e.message));
 $('random').onclick = () => { const o = $('item').options; if (o.length) { $('item').selectedIndex = Math.floor(Math.random() * o.length); loadItem().catch(e => showError(e.message)); } };
@@ -443,7 +464,7 @@ $('batchcont').onclick = () => runBatch('continue');
 $('continue').onclick = () => run('continue');
 $('generate').onclick = async () => {
   $('generate').disabled = true; $('generate').textContent = 'Thinking…'; showError('');
-  try { S.trace = await api('/api/trace', {model: $('model').value, item_id: S.item.item_id}); renderTrace(); }
+  try { S.trace = await api('/api/trace', {model: writer(), item_id: S.item.item_id}); renderTrace(); }
   catch (e) { showError('Could not get reasoning: ' + e.message); }
   $('generate').disabled = false; $('generate').textContent = 'Ask the model to think it through now';
 };
