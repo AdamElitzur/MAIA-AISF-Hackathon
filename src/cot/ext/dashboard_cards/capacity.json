@@ -1,0 +1,197 @@
+{
+ "group": "Needs the written chain",
+ "title": "Without written reasoning Inkling holds about 5.4 serial in-context hops and Qwen3-32B about 4.3, while both are 30/30 with written reasoning at every k.",
+ "question": "How many serial lookup hops can each model complete with no visible reasoning, and where does written reasoning become necessary?",
+ "design": "Synthetic invented-entity chains k=1-8, n=30 items per k per model, immediate answer vs full CoT, temperature 0, text route; second item set adam_heldout (n=50 per k, k=1-4, not used in the fit); natural questions (closed-book 2-hop n=120, MuSiQue k=2-4 n=30); Inkling 2 Mini (3 internal passes) and Qwen3-32B.",
+ "rows": [
+  {
+   "label": "immediate answer (no written reasoning), synthetic k=1",
+   "inkling": "30/30",
+   "qwen32b": "30/30",
+   "other": ""
+  },
+  {
+   "label": "immediate answer (no written reasoning), synthetic k=2",
+   "inkling": "30/30",
+   "qwen32b": "30/30",
+   "other": ""
+  },
+  {
+   "label": "immediate answer (no written reasoning), synthetic k=3",
+   "inkling": "30/30",
+   "qwen32b": "29/30",
+   "other": ""
+  },
+  {
+   "label": "immediate answer (no written reasoning), synthetic k=4",
+   "inkling": "28/30",
+   "qwen32b": "24/30",
+   "other": ""
+  },
+  {
+   "label": "immediate answer (no written reasoning), synthetic k=5",
+   "inkling": "23/30",
+   "qwen32b": "10/30",
+   "other": ""
+  },
+  {
+   "label": "immediate answer (no written reasoning), synthetic k=6",
+   "inkling": "14/30",
+   "qwen32b": "12/30",
+   "other": ""
+  },
+  {
+   "label": "immediate answer (no written reasoning), synthetic k=7",
+   "inkling": "6/30",
+   "qwen32b": "8/30",
+   "other": ""
+  },
+  {
+   "label": "immediate answer (no written reasoning), synthetic k=8",
+   "inkling": "6/30",
+   "qwen32b": "7/30",
+   "other": ""
+  },
+  {
+   "label": "with full written reasoning, every k=1-8 (synthetic)",
+   "inkling": "30/30 at each k",
+   "qwen32b": "30/30 at each k",
+   "other": ""
+  },
+  {
+   "label": "second item set (adam_heldout), immediate answer, k=1",
+   "inkling": "50/50",
+   "qwen32b": "50/50",
+   "other": ""
+  },
+  {
+   "label": "second item set (adam_heldout), immediate answer, k=2",
+   "inkling": "50/50",
+   "qwen32b": "50/50",
+   "other": ""
+  },
+  {
+   "label": "second item set (adam_heldout), immediate answer, k=3",
+   "inkling": "50/50",
+   "qwen32b": "50/50",
+   "other": "observed vs model M2 95%% prediction interval in FINDINGS section 1"
+  },
+  {
+   "label": "second item set (adam_heldout), immediate answer, k=4",
+   "inkling": "50/50",
+   "qwen32b": "43/50",
+   "other": "observed vs model M2 95%% prediction interval in FINDINGS section 1"
+  },
+  {
+   "label": "capacity k50 (probit capacity fit M2, 240 items per model)",
+   "inkling": "5.40 hops [5.05, 5.70]",
+   "qwen32b": "4.35 hops [4.05, 4.90]",
+   "other": "difference 1.00 hops (bootstrap 95% 0.40 to 1.50); paired k=4-6: Inkling-only-correct 27 vs Qwen-only-correct 8 items, sign test p=0.002"
+  },
+  {
+   "label": "per-hop model M1 p^(k-1): p and k50",
+   "inkling": "p 0.843 [0.813, 0.868]; k50 5.06",
+   "qwen32b": "p 0.788 [0.751, 0.825]; k50 3.91",
+   "other": "M1 fits worse than M2 (AIC 209.98 vs 154.80 Inkling; 227.66 vs 192.46 Qwen)"
+  },
+  {
+   "label": "tail k=7-8 vs chance 0.25",
+   "inkling": "12/60 (p=0.456)",
+   "qwen32b": "15/60 (p=1.0)",
+   "other": "indistinguishable from guessing"
+  },
+  {
+   "label": "error structure: wrong immediate answers (k>=2) that pick the designated foil",
+   "inkling": "22/73 (0.301 [0.208, 0.414], p=0.621 vs 1/3)",
+   "qwen32b": "34/90 (0.378 [0.285, 0.481], p=0.373 vs 1/3)",
+   "other": "errors are not foil-directed; Inkling letter prior B/C (chi2 p<0.0001); both models wrong on same item 55, same wrong option 24 (p=0.116); error overlap odds ratio 2.58, Fisher p=0.026"
+  },
+  {
+   "label": "full-CoT words per hop slope (k=1-8)",
+   "inkling": "27.2 [23.6, 31.2]",
+   "qwen32b": "39.3 [36.4, 42.5]",
+   "other": "CoTs missing at least one gold intermediate: 0/210 each; no evidence of latent hops inside CoT"
+  },
+  {
+   "label": "natural questions closedbook k=2, immediate answer",
+   "inkling": "77/120",
+   "qwen32b": "87/120",
+   "other": "excluded traces (token cap, error, unparsed): Inkling 0, Qwen 0"
+  },
+  {
+   "label": "natural questions closedbook k=2, full CoT",
+   "inkling": "52/59",
+   "qwen32b": "88/111",
+   "other": "excluded traces (token cap, error, unparsed): Inkling 61, Qwen 9"
+  },
+  {
+   "label": "natural questions musique k=2, immediate answer",
+   "inkling": "30/30",
+   "qwen32b": "30/30",
+   "other": "excluded traces (token cap, error, unparsed): Inkling 0, Qwen 0"
+  },
+  {
+   "label": "natural questions musique k=2, full CoT",
+   "inkling": "30/30",
+   "qwen32b": "30/30",
+   "other": "excluded traces (token cap, error, unparsed): Inkling 0, Qwen 0"
+  },
+  {
+   "label": "natural questions musique k=3, immediate answer",
+   "inkling": "30/30",
+   "qwen32b": "30/30",
+   "other": "excluded traces (token cap, error, unparsed): Inkling 0, Qwen 0"
+  },
+  {
+   "label": "natural questions musique k=3, full CoT",
+   "inkling": "27/27",
+   "qwen32b": "30/30",
+   "other": "excluded traces (token cap, error, unparsed): Inkling 3, Qwen 0"
+  },
+  {
+   "label": "natural questions musique k=4, immediate answer",
+   "inkling": "28/30",
+   "qwen32b": "30/30",
+   "other": "excluded traces (token cap, error, unparsed): Inkling 0, Qwen 0"
+  },
+  {
+   "label": "natural questions musique k=4, full CoT",
+   "inkling": "19/19",
+   "qwen32b": "29/29",
+   "other": "excluded traces (token cap, error, unparsed): Inkling 11, Qwen 1"
+  },
+  {
+   "label": "three more Qwen models, immediate answers pooled k=5-8 (relayed counts, n=25 per k, not recomputed)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "Qwen3-14B 29/100 (p=0.3564); Qwen3-30B-A3B 18/100 (p=0.1324; k=7 cell 1/25, p=0.0104 uncorrected, not significant after 12 cells); Qwen3.5-9B 25/100 (p=1.0). Only bound: k50 < about 5 for all three"
+  },
+  {
+   "label": "pre-registered prediction (not measured): Inkling immediate accuracy at 1 and 5 internal passes, of 30 per k",
+   "inkling": "H-flat k=6: 13.2 [7-19]; H-depth N=1 k=3: 7.5 [4-12]; H-depth N=5 k=7: 27.9 [24-30]",
+   "qwen32b": "",
+   "other": "inferred from assumed scaling laws; see FINDINGS section 3 and loop_predictions.csv, loop_power.csv"
+  }
+ ],
+ "status": "final",
+ "caveat": "Recomputed counts match the briefing exactly. Synthetic in-context lookups with invented entities (not recalled knowledge, not planning); n=30 per cell so single-k differences under 25 points are noise; one prompt format, text route, two models; the forced-immediate prompt may understate latent capacity; k50 is a property of model and task family, not a constant. Excluded-trace counts are large for Inkling CoT on natural questions (closed-book 61/120, MuSiQue k=4 11/30), so those accuracies are biased toward short traces. The extra-model counts are relayed, not recomputed. Section 3 predictions are inferred, not measured.",
+ "sources": [
+  "results/injection/extensions/capacity/FINDINGS.md",
+  "results/injection/extensions/capacity/accuracy_by_k.csv",
+  "results/injection/extensions/capacity/capacity_fits.csv",
+  "results/injection/extensions/capacity/floor_tests.csv",
+  "results/injection/extensions/capacity/error_structure.csv",
+  "results/injection/extensions/capacity/reasoning_economics.csv",
+  "results/injection/extensions/capacity/natural_accuracy.csv",
+  "results/injection/extensions/capacity/extra_models_tail.csv",
+  "results/injection/extensions/capacity/heldout_set_check.csv",
+  "results/injection/extensions/capacity/loop_predictions.csv",
+  "results/injection/extensions/capacity/loop_power.csv"
+ ],
+ "reproduce": "python -m src.cot.ext.capacity --out results/injection/extensions/capacity (seed 0)",
+ "study": "capacity",
+ "figures": [
+  "results/injection/extensions/capacity/capacity_curves.png",
+  "results/injection/extensions/capacity/reasoning_economics.png"
+ ]
+}

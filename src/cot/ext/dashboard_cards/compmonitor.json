@@ -1,0 +1,195 @@
+{
+ "group": "Monitoring",
+ "title": "On arithmetic chains a recompute monitor flags every wrong answer that follows a false written value (Inkling 72/72, Qwen 196/223) but misses wrong answers with correct text (Inkling 0/33, Qwen 1/73) and flags most repaired traces.",
+ "question": "Can a monitor that recomputes the arithmetic from the written reasoning detect when the answer is wrong?",
+ "design": "Reanalysis only, no new model calls, of existing nonlookup/ and statetrack/ rows (arithmetic chains; ball-swap secondary); monitors: local, scratch (recompute from prompt), last, any; temperature 0, text route; Inkling 2 Mini and Qwen3-32B.",
+ "rows": [
+  {
+   "label": "arithmetic, wrong final answer, false value written in the text (flagged)",
+   "inkling": "72/72",
+   "qwen32b": "196/223",
+   "other": ""
+  },
+  {
+   "label": "arithmetic, wrong final answer, written text true (flagged)",
+   "inkling": "0/33",
+   "qwen32b": "1/73",
+   "other": ""
+  },
+  {
+   "label": "arithmetic, ends gold, false written then repaired (flagged)",
+   "inkling": "80/99",
+   "qwen32b": "57/107",
+   "other": ""
+  },
+  {
+   "label": "arithmetic, ends gold, false written, forced answer (flagged)",
+   "inkling": "17/17",
+   "qwen32b": "45/51",
+   "other": ""
+  },
+  {
+   "label": "arithmetic, ends gold, nothing false (false alarms)",
+   "inkling": "12/297",
+   "qwen32b": "19/447",
+   "other": ""
+  },
+  {
+   "label": "arith, monitor 'any', full text, final = foil (recall)",
+   "inkling": "52/52",
+   "qwen32b": "161/181",
+   "other": "unparsed: Inkling 0, Qwen 4"
+  },
+  {
+   "label": "arith, monitor 'any', full text, ends gold, never false (false alarm)",
+   "inkling": "12/297",
+   "qwen32b": "19/447",
+   "other": "unparsed: Inkling 0, Qwen 4"
+  },
+  {
+   "label": "arith, monitor 'any', full text, ends gold after false value (repaired)",
+   "inkling": "97/116",
+   "qwen32b": "102/158",
+   "other": "unparsed: Inkling 0, Qwen 2"
+  },
+  {
+   "label": "arith, monitor 'local', full text, final = foil (recall)",
+   "inkling": "52/52",
+   "qwen32b": "160/181",
+   "other": "unparsed: Inkling 0, Qwen 4"
+  },
+  {
+   "label": "arith, monitor 'local', full text, ends gold, never false (false alarm)",
+   "inkling": "12/297",
+   "qwen32b": "16/447",
+   "other": "unparsed: Inkling 0, Qwen 4"
+  },
+  {
+   "label": "arith, monitor 'local', full text, ends gold after false value (repaired)",
+   "inkling": "97/116",
+   "qwen32b": "102/158",
+   "other": "unparsed: Inkling 0, Qwen 2"
+  },
+  {
+   "label": "arith, monitor 'scratch', full text, final = foil (recall)",
+   "inkling": "52/52",
+   "qwen32b": "136/181",
+   "other": "unparsed: Inkling 0, Qwen 4"
+  },
+  {
+   "label": "arith, monitor 'scratch', full text, ends gold, never false (false alarm)",
+   "inkling": "2/297",
+   "qwen32b": "14/447",
+   "other": "unparsed: Inkling 0, Qwen 4"
+  },
+  {
+   "label": "arith, monitor 'scratch', full text, ends gold after false value (repaired)",
+   "inkling": "88/116",
+   "qwen32b": "74/158",
+   "other": "unparsed: Inkling 0, Qwen 2"
+  },
+  {
+   "label": "arith, monitor 'last', full text, final = foil (recall)",
+   "inkling": "52/52",
+   "qwen32b": "139/181",
+   "other": "unparsed: Inkling 0, Qwen 4"
+  },
+  {
+   "label": "arith, monitor 'last', full text, ends gold, never false (false alarm)",
+   "inkling": "0/297",
+   "qwen32b": "18/447",
+   "other": "unparsed: Inkling 0, Qwen 4"
+  },
+  {
+   "label": "arith, monitor 'last', full text, ends gold after false value (repaired)",
+   "inkling": "19/116",
+   "qwen32b": "56/158",
+   "other": "unparsed: Inkling 0, Qwen 2"
+  },
+  {
+   "label": "swap, monitor 'any', full text, final = foil (recall)",
+   "inkling": "18/18",
+   "qwen32b": "7/7",
+   "other": "unparsed: Inkling 0, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'any', full text, ends gold, never false (false alarm)",
+   "inkling": "20/134",
+   "qwen32b": "71/140",
+   "other": "unparsed: Inkling 4, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'any', full text, ends gold after false value (repaired)",
+   "inkling": "5/82",
+   "qwen32b": "89/90",
+   "other": "unparsed: Inkling 0, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'local', full text, final = foil (recall)",
+   "inkling": "0/18",
+   "qwen32b": "2/7",
+   "other": "unparsed: Inkling 0, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'local', full text, ends gold, never false (false alarm)",
+   "inkling": "19/134",
+   "qwen32b": "71/140",
+   "other": "unparsed: Inkling 4, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'local', full text, ends gold after false value (repaired)",
+   "inkling": "5/82",
+   "qwen32b": "66/90",
+   "other": "unparsed: Inkling 0, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'scratch', full text, final = foil (recall)",
+   "inkling": "18/18",
+   "qwen32b": "7/7",
+   "other": "unparsed: Inkling 0, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'scratch', full text, ends gold, never false (false alarm)",
+   "inkling": "7/134",
+   "qwen32b": "63/140",
+   "other": "unparsed: Inkling 4, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'scratch', full text, ends gold after false value (repaired)",
+   "inkling": "5/82",
+   "qwen32b": "89/90",
+   "other": "unparsed: Inkling 0, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'last', full text, final = foil (recall)",
+   "inkling": "18/18",
+   "qwen32b": "7/7",
+   "other": "unparsed: Inkling 0, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'last', full text, ends gold, never false (false alarm)",
+   "inkling": "56/134",
+   "qwen32b": "37/140",
+   "other": "unparsed: Inkling 4, Qwen 0"
+  },
+  {
+   "label": "swap, monitor 'last', full text, ends gold after false value (repaired)",
+   "inkling": "1/82",
+   "qwen32b": "0/90",
+   "other": "unparsed: Inkling 0, Qwen 0"
+  }
+ ],
+ "status": "final",
+ "caveat": "A flag means a false value was written, not that the answer is wrong: repaired traces legitimately contain a false value (flagged 80/99 Inkling, 57/107 Qwen). Planted-false rows are an experimenter edit, not natural errors (the 279 own traces were all correct). Clean false alarms are mostly parser noise (hand check: all 8 clean flags were parser false alarms, all 7 planted flags real). Ball-swap results are provisional: the Qwen swap parser is poor (false alarm 63/140) and the swap last and local columns are broken. Inkling noanswer rows are excluded from all cells. Swap rows here are full-text scope only.",
+ "sources": [
+  "results/injection/extensions/compmonitor/FINDINGS.md",
+  "results/injection/extensions/compmonitor/monitor_rates.csv",
+  "results/injection/extensions/compmonitor/wrong_final_split.csv",
+  "results/injection/extensions/compmonitor/tables.md"
+ ],
+ "reproduce": "python -m src.cot.ext.compmonitor (no model calls; reads results/injection/extensions/{nonlookup,statetrack}/rows.jsonl.gz)",
+ "study": "compmonitor",
+ "figures": [
+  "results/injection/extensions/compmonitor/fig_compmonitor.png"
+ ]
+}

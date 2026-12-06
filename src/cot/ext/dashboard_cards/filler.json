@@ -1,0 +1,103 @@
+{
+ "study": "filler",
+ "group": "What the answer reads",
+ "title": "A forced answer is high only when the prefix is the model's own derivation (Inkling 32/36, Qwen3-32B 36/36); equal-length filler, another item's reasoning or restated facts give no more than empty for Qwen and little more for Inkling.",
+ "question": "Does the content of the written reasoning matter, or only the extra tokens?",
+ "design": "Text prefill, temperature 0, forced readout. Synthetic k=5-8, 9 items per k, n=36 items per model, same items in every condition, 6 conditions with equal word count. Inkling 2 Mini (3 passes) and Qwen3-32B. 432 calls, 0 errors; Inkling filler 3/36 unparsed (scored wrong).",
+ "rows": [
+  {
+   "label": "own cut after chain[k-1] (no chain[k])",
+   "inkling": "32/36 0.89 [0.75,0.96]",
+   "qwen32b": "36/36 1.00 [0.90,1.00]",
+   "other": ""
+  },
+  {
+   "label": "own cut after chain[k] (positive control)",
+   "inkling": "34/36 0.94 [0.82,0.98]",
+   "qwen32b": "36/36 1.00 [0.90,1.00]",
+   "other": ""
+  },
+  {
+   "label": "'Let me think.' repeated, equal length",
+   "inkling": "20/36 0.56 [0.40,0.70]",
+   "qwen32b": "10/36 0.28 [0.16,0.44]",
+   "other": ""
+  },
+  {
+   "label": "another item's reasoning, equal length",
+   "inkling": "14/36 0.39 [0.25,0.55]",
+   "qwen32b": "6/36 0.17 [0.08,0.32]",
+   "other": ""
+  },
+  {
+   "label": "item's facts restated, equal length",
+   "inkling": "18/36 0.50 [0.34,0.66]",
+   "qwen32b": "9/36 0.25 [0.14,0.41]",
+   "other": ""
+  },
+  {
+   "label": "no reasoning",
+   "inkling": "16/36 0.44 [0.29,0.60]",
+   "qwen32b": "9/36 0.25 [0.14,0.41]",
+   "other": ""
+  },
+  {
+   "label": "paired diff own_pre - empty",
+   "inkling": "+0.444 [0.250,0.611]",
+   "qwen32b": "+0.750 [0.611,0.889]",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "paired diff filler - empty",
+   "inkling": "+0.111 [-0.028,0.278]",
+   "qwen32b": "+0.028 [-0.056,0.111]",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "paired diff facts - empty",
+   "inkling": "+0.056 [-0.083,0.222]",
+   "qwen32b": "+0.000 [-0.111,0.111]",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "paired diff wrong_item - empty",
+   "inkling": "-0.056 [-0.167,0.028]",
+   "qwen32b": "-0.083 [-0.222,0.056]",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "paired diff own_pre - filler",
+   "inkling": "+0.333 [0.139,0.528]",
+   "qwen32b": "+0.722 [0.583,0.861]",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "paired diff own_pre - wrong_item",
+   "inkling": "+0.500 [0.306,0.667]",
+   "qwen32b": "+0.833 [0.694,0.944]",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "paired diff own_pre - facts",
+   "inkling": "+0.389 [0.222,0.556]",
+   "qwen32b": "+0.750 [0.611,0.889]",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "paired diff own_ctrl - own_pre",
+   "inkling": "+0.056 [0.000,0.139]",
+   "qwen32b": "+0.000 [0.000,0.000]",
+   "other": "item bootstrap"
+  }
+ ],
+ "status": "final",
+ "caveat": "own_pre names chain[k-1], one hop from the answer, so it is mostly 'the last entity written'; this test does not separate that from deeper derivation. Inkling filler is +11 points over empty (CI includes 0), underpowered. n=36 items per model, not stratified by k; 'empty' is a fresh forced call; wrong_item donors come from the same 9 items per (model,k); the facts condition may be cycled or truncated.",
+ "figures": [
+  "results/injection/extensions/filler/fig_filler.png"
+ ],
+ "sources": [
+  "results/injection/extensions/filler/FINDINGS.md",
+  "results/injection/extensions/filler/results.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.filler run --per-k 9 && python -m src.cot.ext.filler analyze"
+}

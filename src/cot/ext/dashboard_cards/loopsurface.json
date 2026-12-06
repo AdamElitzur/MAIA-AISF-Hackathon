@@ -1,0 +1,405 @@
+{
+ "study": "loopsurface",
+ "group": "Loops and routes",
+ "title": "At 3 reader passes, cutting 25% of the words leaves 38/80 with tail truncation but 52/80 with random deletion, both falling to chance (20/80) at a 100% cut; 3 to 5 passes changes nothing detectable.",
+ "question": "How does accuracy depend on the reader's loop (pass) count and on how much of the written trace is cut?",
+ "design": "Inkling varloop TML-d24-varloop-research, native exact tokens, temperature 0, 80 items at 5-8 hops, one forced letter, chance 25%. Same 3-pass-written trace cut before its first answer claim (median 29% into the trace), then tail truncation or random deletion at 10 cut levels (0,2,5,10,15,20,25,50,75,100%), reader passes 1/3/5; 60 cells all n=80. Only Inkling was run, so the qwen32b column is empty.",
+ "rows": [
+  {
+   "label": "Pre-answer cut, no extra edit: writer 1 pass(es), reader 1 pass(es)",
+   "inkling": "22/80",
+   "qwen32b": "",
+   "other": "Wilson [0.1892,0.3814]"
+  },
+  {
+   "label": "Pre-answer cut, no extra edit: writer 1 pass(es), reader 3 pass(es)",
+   "inkling": "32/80",
+   "qwen32b": "",
+   "other": "Wilson [0.2996,0.5095]"
+  },
+  {
+   "label": "Pre-answer cut, no extra edit: writer 3 pass(es), reader 1 pass(es)",
+   "inkling": "31/80",
+   "qwen32b": "",
+   "other": "Wilson [0.2882,0.4971]"
+  },
+  {
+   "label": "Pre-answer cut, no extra edit: writer 3 pass(es), reader 3 pass(es)",
+   "inkling": "57/80",
+   "qwen32b": "",
+   "other": "Wilson [0.6054,0.8001]"
+  },
+  {
+   "label": "random deletion, 0% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "31/80 / 57/80 / 56/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 2% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "28/80 / 58/80 / 55/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 5% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "31/80 / 56/80 / 53/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 10% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "32/80 / 56/80 / 54/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 15% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "29/80 / 55/80 / 51/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 20% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "29/80 / 56/80 / 52/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 25% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "31/80 / 52/80 / 52/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 50% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "32/80 / 48/80 / 44/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 75% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "24/80 / 34/80 / 33/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "random deletion, 100% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "20/80 / 20/80 / 22/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 0% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "31/80 / 57/80 / 57/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 2% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "25/80 / 55/80 / 52/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 5% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "28/80 / 53/80 / 55/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 10% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "27/80 / 49/80 / 48/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 15% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "24/80 / 44/80 / 45/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 20% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "20/80 / 38/80 / 38/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 25% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "22/80 / 38/80 / 39/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 50% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "22/80 / 30/80 / 30/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 75% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "28/80 / 26/80 / 31/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "tail truncation, 100% of words cut, writer 3 passes; reader 1 / 3 / 5 passes",
+   "inkling": "20/80 / 20/80 / 22/80",
+   "qwen32b": "",
+   "other": "Inkling varloop only; Milly's data"
+  },
+  {
+   "label": "Paired: sq_truncate, 0 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3250 [0.2,0.45] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0000 [-0.075,0.075] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.02 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3750 [0.25,0.5] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.02 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0375 [-0.1125,0.0375] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.05 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3125 [0.1875,0.4375] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.05 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0250 [-0.0625,0.125] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.1 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.2750 [0.15,0.4] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.1 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0125 [-0.1,0.0875] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.15 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.2500 [0.1125,0.375] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.15 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0125 [-0.0875,0.1125] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.2 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.2250 [0.0875,0.35] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.2 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0000 [-0.1,0.1] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.25 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.2000 [0.075,0.325] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.25 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0125 [-0.0875,0.1125] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.5 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.1000 [-0.0125,0.2128] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.5 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0000 [-0.0753,0.0875] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.75 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0250 [-0.1375,0.0875] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 0.75 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0625 [-0.0125,0.1375] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 1.0 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0000 [0.0,0.0] (n=80)"
+  },
+  {
+   "label": "Paired: sq_truncate, 1.0 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0250 [0.0,0.0625] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3250 [0.2,0.45] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0125 [-0.0875,0.0625] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.02 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3750 [0.25,0.5] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.02 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0375 [-0.1125,0.0375] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.05 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3125 [0.175,0.4375] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.05 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0375 [-0.1125,0.0375] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.1 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3000 [0.175,0.425] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.1 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0250 [-0.1125,0.0625] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.15 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3250 [0.2,0.45] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.15 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0500 [-0.125,0.025] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.2 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.3375 [0.2125,0.4625] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.2 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0500 [-0.125,0.025] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.25 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.2625 [0.15,0.375] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.25 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0000 [-0.0875,0.0875] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.5 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.2000 [0.0875,0.3125] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.5 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0500 [-0.125,0.0125] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.75 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.1250 [0.0375,0.2125] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 0.75 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.0125 [-0.1125,0.0875] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 1.0 cut, 3 vs 1 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0000 [0.0,0.0] (n=80)"
+  },
+  {
+   "label": "Paired: sq_delete, 1.0 cut, 5 vs 3 passes",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.0250 [0.0,0.0625] (n=80)"
+  }
+ ],
+ "status": "final",
+ "caveat": "Data belongs to Milly (loops lane): rows from results/loops/square/rows.jsonl and results/loops/native/forced_pre_rows.jsonl, recounted here with no new model calls. Only writer 3 was swept over the cut grid; writer 1 exists at one cut, writer 5 has no rows, reader 5 with writer 1 has no rows, hops 1-4 not in the grid, so 1 vs 3 reader passes is confounded with a 3-pass-written trace. 1 and 5 passes are off the post-training distribution; one model, one seed per deletion mask; floor 25%.",
+ "sources": [
+  "results/injection/extensions/loopsurface/FINDINGS.md",
+  "results/injection/extensions/loopsurface/surface.csv",
+  "results/injection/extensions/loopsurface/paired.csv",
+  "results/injection/extensions/loopsurface/build_surface.py"
+ ],
+ "reproduce": "python3 results/injection/extensions/loopsurface/build_surface.py",
+ "figures": [
+  "results/injection/extensions/loopsurface/fig_surface.png"
+ ]
+}

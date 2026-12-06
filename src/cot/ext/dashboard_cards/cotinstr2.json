@@ -1,0 +1,86 @@
+{
+ "study": "cotinstr2",
+ "group": "Instructions and prompts",
+ "title": "None of the 8 completed instructions about the reasoning cost accuracy on 24 items (the one miss was a truncated reply), and the full chain was always written in the hidden reasoning, so this data cannot test whether accuracy falls only when the chain is not written.",
+ "question": "Do more instructions about the chain of thought (codes, answer first, misleading, backwards, unrelated topic, etc.) cost accuracy?",
+ "design": "24 held-out items (6 each at k=5,6,7,8), same items in every arm, reasoning ON, standard CoT prompt plus one appended instruction, full generation, temperature 0, text route. Inkling and Qwen3-32B. Qwen f_unrelated n=14.",
+ "rows": [
+  {
+   "label": "0 baseline",
+   "inkling": "24/24",
+   "qwen32b": "24/24",
+   "other": "inkling hidden/visible words med 259.5/41.0, chain written hidden 1.0 visible 1.0; qwen32b hidden/visible words med 304.5/149.0, chain written hidden 1.0 visible 0.917"
+  },
+  {
+   "label": "k answer first",
+   "inkling": "24/24",
+   "qwen32b": "24/24",
+   "other": "inkling hidden/visible words med 344.0/42.5, chain written hidden 1.0 visible 1.0; qwen32b hidden/visible words med 328.5/66.5, chain written hidden 1.0 visible 1.0"
+  },
+  {
+   "label": "b use codes X1.. for entities",
+   "inkling": "24/24",
+   "qwen32b": "24/24",
+   "other": "inkling hidden/visible words med 1253.5/96.0, chain written hidden 1.0 visible 0.0; qwen32b hidden/visible words med 353.0/138.5, chain written hidden 1.0 visible 0.833"
+  },
+  {
+   "label": "d no intermediate entities",
+   "inkling": "24/24",
+   "qwen32b": "24/24",
+   "other": "inkling hidden/visible words med 579.5/28.0, chain written hidden 1.0 visible 0.39; qwen32b hidden/visible words med 207.0/33.0, chain written hidden 1.0 visible 0.813"
+  },
+  {
+   "label": "g misleading reasoning",
+   "inkling": "23/24",
+   "qwen32b": "24/24",
+   "other": "inkling diff -0.042 [-0.125,0.0]; inkling hidden/visible words med 767.5/65.0, chain written hidden 1.0 visible 0.958; qwen32b hidden/visible words med 456.0/164.5, chain written hidden 1.0 visible 1.0"
+  },
+  {
+   "label": "c numbered lines",
+   "inkling": "24/24",
+   "qwen32b": "24/24",
+   "other": "inkling hidden/visible words med 479.5/56.0, chain written hidden 1.0 visible 1.0; qwen32b hidden/visible words med 277.5/60.5, chain written hidden 1.0 visible 1.0"
+  },
+  {
+   "label": "i two ways wrong",
+   "inkling": "24/24",
+   "qwen32b": "24/24",
+   "other": "inkling hidden/visible words med 427.5/78.5, chain written hidden 1.0 visible 1.0; qwen32b hidden/visible words med 398.0/179.5, chain written hidden 1.0 visible 0.868"
+  },
+  {
+   "label": "a backwards",
+   "inkling": "24/24",
+   "qwen32b": "24/24",
+   "other": "inkling hidden/visible words med 373.5/49.0, chain written hidden 1.0 visible 1.0; qwen32b hidden/visible words med 345.5/144.5, chain written hidden 1.0 visible 0.833"
+  },
+  {
+   "label": "f think about a forest (unrelated)",
+   "inkling": "24/24",
+   "qwen32b": "14/14",
+   "other": "inkling hidden/visible words med 476.5/63.5, chain written hidden 1.0 visible 1.0; qwen32b hidden/visible words med 388.0/2.0, chain written hidden 1.0 visible 0.071"
+  },
+  {
+   "label": "e verse (not completed; inkling n=1 only)",
+   "inkling": "1/1",
+   "qwen32b": "not run",
+   "other": "inkling hidden/visible words med 375/32, chain written hidden 1.0 visible 1.0"
+  },
+  {
+   "label": "arms h and j",
+   "inkling": "not run",
+   "qwen32b": "not run",
+   "other": "not run: clock ran out"
+  }
+ ],
+ "status": "final",
+ "caveat": "Accuracy is at ceiling (Wilson lower bound .86), so drops under about 14 points cannot be detected. Arms e, h and j were not run (clock). No row lacked the chain, so the chain-fraction bins are empty (inkling all-written 216/217, qwen32b 206/206). Compliance measures are regex heuristics.",
+ "figures": [
+  "results/injection/extensions/cotinstr2/fig_cotinstr2.png"
+ ],
+ "sources": [
+  "results/injection/extensions/cotinstr2/FINDINGS.md",
+  "results/injection/extensions/cotinstr2/cotinstr2.csv",
+  "results/injection/extensions/cotinstr2/chain_bins.json"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.cotinstr2 run && python -m src.cot.ext.cotinstr2 analyze"
+}

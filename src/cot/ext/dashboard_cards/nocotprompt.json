@@ -1,0 +1,75 @@
+{
+ "study": "nocotprompt",
+ "group": "Instructions and prompts",
+ "title": "The no-reasoning threshold does not depend on the wording of the immediate-answer prompt: k50 stays at 5.15 hops for Inkling in all three wordings and moves 4.05 / 4.00 / 3.90 for Qwen3-32B.",
+ "question": "Does the hops-without-written-reasoning threshold (k50) depend on how the immediate-answer prompt is worded?",
+ "design": "First 12 synthetic items per k, k=3-7 (n=60 per model per variant, same items across variants), three wordings A, B, C, API reasoning disabled, temperature 0, OpenRouter chat. Inkling 2 Mini@PrimeIntellect and Qwen3-32B@DeepInfra. 360 calls.",
+ "rows": [
+  {
+   "label": "A: original no-CoT prompt",
+   "inkling": "38/60",
+   "qwen32b": "31/60",
+   "other": "k50 Inkling 5.15 [4.95,5.75], Qwen 4.05 [3.85,4.95]; accuracy k3..k7 Inkling 1.00/1.00/0.83/0.25/0.08, Qwen 1.00/0.67/0.33/0.33/0.25; Qwen unparsed 0 (empty 0, extra text 0)"
+  },
+  {
+   "label": "B: \"Answer immediately with a single letter. No working.\"",
+   "inkling": "38/60",
+   "qwen32b": "26/60",
+   "other": "k50 Inkling 5.15 [4.95,5.60], Qwen 4.00 [3.40,4.60]; accuracy k3..k7 Inkling 1.00/1.00/0.83/0.17/0.17, Qwen 0.92/0.58/0.42/0.17/0.08; Qwen unparsed 0 (empty 0, extra text 7)"
+  },
+  {
+   "label": "C: original prompt + assistant prefill \"Answer:\", max 3 tokens",
+   "inkling": "37/60",
+   "qwen32b": "27/60",
+   "other": "k50 Inkling 5.15 [4.95,5.60], Qwen 3.90 [3.30,4.35]; accuracy k3..k7 Inkling 1.00/1.00/0.83/0.17/0.08, Qwen 1.00/0.50/0.25/0.25/0.25; Qwen unparsed 7 (empty 5, extra text 2)"
+  },
+  {
+   "label": "Paired k50 difference B-A (inkling)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.00 [-0.45,0.00] hops"
+  },
+  {
+   "label": "Paired k50 difference C-A (inkling)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.00 [-0.40,0.00] hops"
+  },
+  {
+   "label": "Paired k50 difference B-A (qwen32b)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.05 [-0.95,0.45] hops"
+  },
+  {
+   "label": "Paired k50 difference C-A (qwen32b)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.15 [-1.00,0.00] hops"
+  },
+  {
+   "label": "Reasoning text returned despite reasoning disabled",
+   "inkling": "0/180",
+   "qwen32b": "0/180",
+   "other": "all 360 calls, 0 API errors"
+  },
+  {
+   "label": "Output with more than the letter",
+   "inkling": "0/180",
+   "qwen32b": "9/180",
+   "other": "7 under B (letter plus option text), 2 under C (begins 'Okay,')"
+  }
+ ],
+ "status": "final",
+ "caveat": "12 items per k per cell, so per-k differences under about 25 points are not detectable; k50 intervals are wide (+-0.5-0.9 hops) and one-sided at the 0.05 grid edge. Three wordings, not exhaustive, temperature 0 only. k50 here uses k=3-7 only (the original 5.40/4.35 used k=1-8 and more items) so only the cross-variant comparison is meaningful. Qwen under prefill C sometimes starts to think (7/60 unparsed: 5 blank, 2 'Okay,'; counted wrong, Qwen C 27/53 excluding them), so C is a lower bound on its immediate accuracy.",
+ "sources": [
+  "results/injection/extensions/nocotprompt/FINDINGS.md",
+  "results/injection/extensions/nocotprompt/summary.csv",
+  "results/injection/extensions/nocotprompt/k50_diffs.csv",
+  "results/injection/extensions/nocotprompt/parsed.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.nocotprompt",
+ "figures": [
+  "results/injection/extensions/nocotprompt/fig_nocotprompt.png"
+ ]
+}

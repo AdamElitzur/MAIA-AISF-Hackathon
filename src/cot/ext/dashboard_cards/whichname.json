@@ -1,0 +1,73 @@
+{
+ "study": "whichname",
+ "group": "What the answer reads",
+ "title": "No single name carries the forced answer: reversing only the last or only the earlier written entities costs at most a few of 32 items, reversing all written chain entities drops accuracy toward the no-reasoning floor, and reversing the same names in the prompt as well restores 30/32 for both models.",
+ "question": "Which entity name does the forced answer need?",
+ "design": "Each model's own correct trace from replicate/, cut right after chain[k-1] (1 hop left), forced answer; 32 held-out items (8 each at k=5,6,7,8), same items in every arm (paired). Reversal is per word, capitalised. Context renaming covers facts, question and option strings. Inkling 2 Mini and Qwen3-32B, text prefill, temperature 0. 0 unparsed in every cell. Inkling's cuts: 22 of 32 fall in derived steps (rows labelled @derived in the CSV, same pattern).",
+ "rows": [
+  {
+   "label": "1 unedited own trace",
+   "inkling": "31/32 (.84-.99)",
+   "qwen32b": "31/32 (.84-.99)",
+   "other": ""
+  },
+  {
+   "label": "2 last entity reversed in CoT only",
+   "inkling": "29/32 (.76-.97); -.06 [-.16,0]",
+   "qwen32b": "28/32 (.72-.95); -.09 [-.19,0]",
+   "other": ""
+  },
+  {
+   "label": "3 earlier entities reversed in CoT only",
+   "inkling": "30/32 (.80-.98); -.03 [-.09,0]",
+   "qwen32b": "30/32 (.80-.98); -.03 [-.09,0]",
+   "other": ""
+  },
+  {
+   "label": "4 last entity reversed in prompt only (CoT kept)",
+   "inkling": "30/32 (.80-.98); -.03 [-.09,0]",
+   "qwen32b": "25/32 (.61-.89); -.19 [-.34,-.03]",
+   "other": "only single-name effect that excludes zero"
+  },
+  {
+   "label": "5 last entity reversed in CoT and prompt",
+   "inkling": "31/32 (.84-.99); 0 [0,0]",
+   "qwen32b": "30/32 (.80-.98); -.03 [-.09,0]",
+   "other": ""
+  },
+  {
+   "label": "5b all chain entities reversed in CoT only",
+   "inkling": "19/32 (.42-.75); -.38 [-.53,-.22]",
+   "qwen32b": "17/32 (.36-.69); -.44 [-.63,-.28]",
+   "other": ""
+  },
+  {
+   "label": "5c all chain entities reversed in CoT and prompt",
+   "inkling": "30/32 (.80-.98); -.03 [-.09,0]",
+   "qwen32b": "30/32 (.80-.98); -.03 [-.09,0]",
+   "other": ""
+  },
+  {
+   "label": "6 empty reasoning (floor)",
+   "inkling": "15/32 (.31-.64); -.50 [-.69,-.34]",
+   "qwen32b": "7/32 (.11-.39); -.75 [-.88,-.59]",
+   "other": ""
+  },
+  {
+   "label": "derived-only subset (Inkling n=22): unedited / last_cot / all_cot / empty",
+   "inkling": "21/22 / 19/22 / 11/22 / 11/22",
+   "qwen32b": "same as above (n=32)",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "Correction after independent recount (21:32 UTC, compile/VERIFY.md): counts match the rows; 'near the floor' holds for Inkling (19/32 vs 15/32 empty) but Qwen is about halfway (17/32 vs 7/32 empty). n=32 per arm per model, so effects under about 10 points cannot be resolved; only Qwen's arm 4 single-name effect excludes zero. Reversed names are pronounceable gibberish, which differs from swapping in a different real entity; some arm 4 drop may come from the renamed name looking odd (arm 5 at 30-31/32 argues against that). Own correct traces only. Arms 5b and 5c were added after the first 6 arms on the same items. The damage comes from a mismatch between names in the reasoning and the context, not from the reversed strings themselves. Text route, not exact replay.",
+ "figures": [
+  "results/injection/extensions/whichname/fig_whichname.png"
+ ],
+ "sources": [
+  "results/injection/extensions/whichname/FINDINGS.md",
+  "results/injection/extensions/whichname/whichname.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.whichname run && python -m src.cot.ext.whichname analyze"
+}

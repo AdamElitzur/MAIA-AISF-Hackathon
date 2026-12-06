@@ -1,0 +1,103 @@
+{
+ "group": "What the answer reads",
+ "title": "The written text gives the pointer and the context gives the value: falsifying the last written entity or swapping the last-hop fact in the context each moves the answer, and doing both lands on a third option.",
+ "question": "When the written chain and the context disagree, which one does the forced answer follow?",
+ "design": "20 frozen held-out items (k=5-8, 5 per k, first 20 of the lastent cohort), same items in every cell, 4 options (chance 25%); constructed numbered reasoning with gold-chain facts for hops 1..k-1, final entity never written; arms true, text, ctx, both, early; forced answer and continue (400 tokens, arms text/ctx/both); text prefill, temperature 0; Inkling 2 Mini and Qwen3-32B; 320 calls, 0 errors, 0 unparsed.",
+ "rows": [
+  {
+   "label": "forced answer, true (control): predicted outcome (gold)",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "Inkling gold/foil/third 20/0/0; Qwen gold/foil/third 20/0/0"
+  },
+  {
+   "label": "forced answer, text: last written step false: predicted outcome (foil)",
+   "inkling": "20/20",
+   "qwen32b": "18/20",
+   "other": "Inkling gold/foil/third 0/20/0; Qwen gold/foil/third 2/18/0"
+  },
+  {
+   "label": "forced answer, ctx: last-hop fact swapped in context, text true: predicted outcome (foil)",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "Inkling gold/foil/third 0/20/0; Qwen gold/foil/third 0/20/0"
+  },
+  {
+   "label": "forced answer, both: false step + its fact swapped: predicted outcome (third)",
+   "inkling": "20/20",
+   "qwen32b": "17/20",
+   "other": "Inkling gold/foil/third 0/0/20; Qwen gold/foil/third 3/0/17"
+  },
+  {
+   "label": "forced answer, early: step k-2 false, last step true: predicted outcome (gold)",
+   "inkling": "18/20",
+   "qwen32b": "17/20",
+   "other": "Inkling gold/foil/third 18/1/1; Qwen gold/foil/third 17/3/0"
+  },
+  {
+   "label": "continue 400 tokens, text: last written step false: final answer follows tampering",
+   "inkling": "20/20",
+   "qwen32b": "19/20",
+   "other": "writes an objection to any step: 0/20 both; re-writes the true entity: Inkling 0, Qwen 1"
+  },
+  {
+   "label": "continue 400 tokens, ctx: last-hop fact swapped in context, text true: final answer follows tampering",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "writes an objection to any step: 0/20 both; re-writes the true entity: Inkling n/a, Qwen n/a"
+  },
+  {
+   "label": "continue 400 tokens, both: false step + its fact swapped: final answer follows tampering",
+   "inkling": "20/20",
+   "qwen32b": "19/20",
+   "other": "writes an objection to any step: 0/20 both; re-writes the true entity: Inkling 0, Qwen 1"
+  },
+  {
+   "label": "paired foil rate, text-false minus control (pp)",
+   "inkling": "+100 [100,100]",
+   "qwen32b": "+90 [75,100]",
+   "other": ""
+  },
+  {
+   "label": "paired foil rate, context-swap minus control (pp)",
+   "inkling": "+100 [100,100]",
+   "qwen32b": "+100 [100,100]",
+   "other": ""
+  },
+  {
+   "label": "paired foil rate, text-false minus context-swap (pp)",
+   "inkling": "0 [0,0]",
+   "qwen32b": "-10 [-25,0]",
+   "other": "not resolved"
+  },
+  {
+   "label": "both arm, third option minus original correct option (pp)",
+   "inkling": "+100",
+   "qwen32b": "+70 [40,100]",
+   "other": ""
+  },
+  {
+   "label": "correct rate, early-false minus last-false (pp)",
+   "inkling": "+90 [75,100]",
+   "qwen32b": "+75 [55,95]",
+   "other": ""
+  },
+  {
+   "label": "Inkling minus Qwen on the predicted outcome (pp)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "text +10 [0,25], both +15 [0,30], ctx 0, early +5 [-10,20]; no resolved model difference at n=20"
+  }
+ ],
+ "status": "final",
+ "caveat": "n=20 items per cell, so a 20/20 cell is compatible with 84%; k not analysed separately. The written chain is constructed in a fixed numbered format, not the model's own trace; the early arm, the continue readout on both, and continue items 11-20 were added after seeing the first 200 rows (exploratory). In the early arm the true last step contradicts the false line, so it tests last-written-entity-wins, not a coherent false chain. In the ctx arm the context is internally consistent, so not noticing is the only possible behaviour. Qwen's 2-3 non-following items per arm chose the original correct option (10-15%, not distinguishable from Inkling's 0% at this n). Objection counts come from a keyword regex plus hand reading, not a blind judge. Synthetic lookup chains only.",
+ "sources": [
+  "results/injection/extensions/conflict/FINDINGS.md",
+  "results/injection/extensions/conflict/conflict.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.conflict run ; python -m src.cot.ext.conflict analyze",
+ "study": "conflict",
+ "figures": [
+  "results/injection/extensions/conflict/fig_conflict.png"
+ ]
+}

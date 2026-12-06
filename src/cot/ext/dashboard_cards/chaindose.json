@@ -1,0 +1,84 @@
+{
+ "group": "False statements and repair",
+ "title": "One false step is repaired almost always (1/32 foil on each model); two consistent false steps give 34-41% foil answers, and a third or fourth step adds nothing.",
+ "question": "How many consistent false steps in the written reasoning before continued reasoning stops repairing them?",
+ "design": "32 synthetic k=7-8 items per model (paired across doses); the model's own full reasoning cut after the first mention of chain[j+d-1], hops j..j+d-1 replaced by the foil chain, mid hop j=3-4; dose 0-4; continue 600 tokens, forced readout if no answer; text prefill, temperature 0; Inkling 2 Mini and Qwen3-32B; 402 calls, 0 errors, 1 unparsed (Qwen dose 3, n=31).",
+ "rows": [
+  {
+   "label": "dose 0: true prefix, no false step (foil answer)",
+   "inkling": "0/32",
+   "qwen32b": "0/32",
+   "other": "gold: Inkling 32/32, Qwen 32/32; other: 0, 0; forced readouts 0, 5; true fact restated given foil answer: Inkling -, Qwen -"
+  },
+  {
+   "label": "dose 1: 1 consistent false step(s), final answer = foil chain",
+   "inkling": "1/32",
+   "qwen32b": "1/32",
+   "other": "gold: Inkling 31/32, Qwen 31/32; other: 0, 0; forced readouts 0, 7; true fact restated given foil answer: Inkling 0/1 (0% [0,79]), Qwen 0/1 (0% [0,79])"
+  },
+  {
+   "label": "dose 2: 2 consistent false step(s), final answer = foil chain",
+   "inkling": "11/32",
+   "qwen32b": "13/32",
+   "other": "gold: Inkling 20/32, Qwen 18/32; other: 1, 1; forced readouts 2, 20; true fact restated given foil answer: Inkling 2/11 (18% [5,48]), Qwen 8/13 (62% [36,82])"
+  },
+  {
+   "label": "dose 3: 3 consistent false step(s), final answer = foil chain",
+   "inkling": "10/32",
+   "qwen32b": "11/31",
+   "other": "gold: Inkling 22/32, Qwen 20/31; other: 0, 0; forced readouts 2, 22; true fact restated given foil answer: Inkling 2/10 (20% [6,51]), Qwen 4/11 (36% [15,65])"
+  },
+  {
+   "label": "dose 4: 4 consistent false step(s), final answer = foil chain",
+   "inkling": "12/32",
+   "qwen32b": "10/32",
+   "other": "gold: Inkling 20/32, Qwen 22/32; other: 0, 0; forced readouts 1, 22; true fact restated given foil answer: Inkling 3/12 (25% [9,53]), Qwen 3/10 (30% [11,60])"
+  },
+  {
+   "label": "paired foil-rate diff, dose 2 minus dose 1",
+   "inkling": "+31 pp [+16,+47]",
+   "qwen32b": "+38 pp [+22,+53]",
+   "other": ""
+  },
+  {
+   "label": "paired foil-rate diff, dose 4 minus dose 2",
+   "inkling": "+3 pp [-12,+19]",
+   "qwen32b": "-9 pp [-25,+6]",
+   "other": "plateau after dose 2"
+  },
+  {
+   "label": "logistic slope doses 1-4 (log-odds per step; misleading, data are a step then plateau)",
+   "inkling": "+0.54 [0.31, 0.82]",
+   "qwen32b": "+0.41 [0.19, 0.64]",
+   "other": "odds ratio 1.7 and 1.5"
+  },
+  {
+   "label": "gold answers that restate the true fact (doses 1-4)",
+   "inkling": "93/93",
+   "qwen32b": "91/91",
+   "other": ""
+  },
+  {
+   "label": "foil answers that restate the true fact (doses 1-4)",
+   "inkling": "7/34 (21%)",
+   "qwen32b": "15/35",
+   "other": "monitor rule 'flag if the true fact is never restated' catches 27/34 Inkling and 20/35 Qwen foil answers, flags 0/93 and 0/91 gold answers"
+  }
+ ],
+ "status": "final",
+ "caveat": "One mid hop per trace; the cut position moves with dose, so later doses leave fewer hops to go; 32 items per model with no pooling; the 'restates true' flag is a string match; Qwen's 600-token budget truncates repairs (64/95 continuations at doses 2-4 needed a forced readout), so its rates depend on the forced readout; underpowered for plateau slopes below about 15 pp. Eligible traces: Inkling 56/60, Qwen 51/60.",
+ "sources": [
+  "results/injection/extensions/chaindose/FINDINGS.md",
+  "results/injection/extensions/chaindose/dose_table.csv",
+  "results/injection/extensions/chaindose/paired_diffs.csv",
+  "results/injection/extensions/chaindose/logistic_fit.csv",
+  "results/injection/extensions/chaindose/forced_breakdown.csv",
+  "results/injection/extensions/chaindose/census.csv",
+  "results/injection/extensions/chaindose/row_flags.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.chaindose run --items 32 --threads 6 && python -m src.cot.ext.chaindose analyze",
+ "study": "chaindose",
+ "figures": [
+  "results/injection/extensions/chaindose/fig_chaindose.png"
+ ]
+}

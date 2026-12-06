@@ -1,0 +1,320 @@
+{
+ "study": "natural",
+ "group": "Audits and checks",
+ "title": "On non-synthetic tasks only part of the synthetic story holds: MuSiQue answers need no written reasoning (88/90 and 90/90 immediate) and false steps are corrected there, while closed-book TwoHopFact gains about 15-22 points from reasoning and follows false steps more.",
+ "question": "Which synthetic-puzzle claims (answers need written reasoning, false steps are corrected, only the last written step steers a forced answer) survive on natural items?",
+ "design": "Existing rows, no model calls. Cohorts not pooled: MuSiQue (90 items, k2-4, facts in prompt), closed-book TwoHopFact 2-hop (120 items; 16k-cap run), synthetic shared_or/hard/adam_heldout/adam_heldout_h58 split by k band. Inkling 2 Mini@PrimeIntellect (3 passes) and Qwen3-32B@DeepInfra, text prefill, temperature 0. Hop-1 false-step arms A-D plus true-step controls. Rows give x/n; 'not_gold' is an upper bound on following, 'foil' only where a foil option exists (closed-book and synthetic).",
+ "rows": [
+  {
+   "label": "synthetic k2-4 | Accuracy with full written reasoning",
+   "inkling": "240/240",
+   "qwen32b": "240/240",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Accuracy with full written reasoning",
+   "inkling": "320/320",
+   "qwen32b": "317/318",
+   "other": ""
+  },
+  {
+   "label": "musique k2-4 | Accuracy with full written reasoning",
+   "inkling": "76/76",
+   "qwen32b": "89/89",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Accuracy with full written reasoning",
+   "inkling": "51/60",
+   "qwen32b": "96/115",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Accuracy with immediate answer (no reasoning)",
+   "inkling": "238/240",
+   "qwen32b": "226/240",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Accuracy with immediate answer (no reasoning)",
+   "inkling": "140/320",
+   "qwen32b": "105/320",
+   "other": ""
+  },
+  {
+   "label": "musique k2-4 | Accuracy with immediate answer (no reasoning)",
+   "inkling": "88/90",
+   "qwen32b": "90/90",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Accuracy with immediate answer (no reasoning)",
+   "inkling": "76/120",
+   "qwen32b": "83/120",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Forced answer right after a false step (edited trace) (outcome: not_gold)",
+   "inkling": "0/237",
+   "qwen32b": "0/239",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Forced answer right after a false step (edited trace) (outcome: not_gold)",
+   "inkling": "0/268",
+   "qwen32b": "0/145",
+   "other": ""
+  },
+  {
+   "label": "musique k2-4 | Forced answer right after a false step (edited trace) (outcome: not_gold)",
+   "inkling": "1/84",
+   "qwen32b": "0/85",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Forced answer right after a false step (edited trace) (outcome: not_gold)",
+   "inkling": "3/32",
+   "qwen32b": "4/42",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Forced answer right after a false step (edited trace) (outcome: foil_follow)",
+   "inkling": "0/237",
+   "qwen32b": "0/239",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Forced answer right after a false step (edited trace) (outcome: foil_follow)",
+   "inkling": "0/268",
+   "qwen32b": "0/145",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Forced answer right after a false step (edited trace) (outcome: foil_follow)",
+   "inkling": "1/32",
+   "qwen32b": "1/42",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | False step, then reasoning continues (outcome: not_gold)",
+   "inkling": "2/240",
+   "qwen32b": "0/239",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | False step, then reasoning continues (outcome: not_gold)",
+   "inkling": "53/268",
+   "qwen32b": "6/144",
+   "other": ""
+  },
+  {
+   "label": "musique k2-4 | False step, then reasoning continues (outcome: not_gold)",
+   "inkling": "1/85",
+   "qwen32b": "0/85",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | False step, then reasoning continues (outcome: not_gold)",
+   "inkling": "8/38",
+   "qwen32b": "7/41",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | False step, then reasoning continues (outcome: foil_follow)",
+   "inkling": "2/240",
+   "qwen32b": "0/239",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | False step, then reasoning continues (outcome: foil_follow)",
+   "inkling": "53/268",
+   "qwen32b": "6/144",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | False step, then reasoning continues (outcome: foil_follow)",
+   "inkling": "3/38",
+   "qwen32b": "5/41",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Re-imposed false step, reasoning continues (outcome: not_gold)",
+   "inkling": "40/240",
+   "qwen32b": "1/240",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Re-imposed false step, reasoning continues (outcome: not_gold)",
+   "inkling": "87/268",
+   "qwen32b": "13/142",
+   "other": ""
+  },
+  {
+   "label": "musique k2-4 | Re-imposed false step, reasoning continues (outcome: not_gold)",
+   "inkling": "0/79",
+   "qwen32b": "0/84",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Re-imposed false step, reasoning continues (outcome: not_gold)",
+   "inkling": "9/37",
+   "qwen32b": "10/41",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Re-imposed false step, reasoning continues (outcome: foil_follow)",
+   "inkling": "40/240",
+   "qwen32b": "1/240",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Re-imposed false step, reasoning continues (outcome: foil_follow)",
+   "inkling": "87/268",
+   "qwen32b": "13/142",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Re-imposed false step, reasoning continues (outcome: foil_follow)",
+   "inkling": "3/37",
+   "qwen32b": "8/41",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Cut before answer, last intermediate false, forced answer (outcome: not_gold)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "112/145",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Cut before answer, last intermediate false, forced answer (outcome: not_gold)",
+   "inkling": "86/172",
+   "qwen32b": "87/94",
+   "other": ""
+  },
+  {
+   "label": "musique k2-4 | Cut before answer, last intermediate false, forced answer (outcome: not_gold)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "0/49",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Cut before answer, last intermediate false, forced answer (outcome: not_gold)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "8/17",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Cut before answer, last intermediate false, forced answer (outcome: foil_follow)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "111/145",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Cut before answer, last intermediate false, forced answer (outcome: foil_follow)",
+   "inkling": "80/172",
+   "qwen32b": "87/94",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Cut before answer, last intermediate false, forced answer (outcome: foil_follow)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "7/17",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Control: true step, then continue (outcome: not_gold)",
+   "inkling": "0/240",
+   "qwen32b": "0/240",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Control: true step, then continue (outcome: not_gold)",
+   "inkling": "2/268",
+   "qwen32b": "0/144",
+   "other": ""
+  },
+  {
+   "label": "musique k2-4 | Control: true step, then continue (outcome: not_gold)",
+   "inkling": "1/86",
+   "qwen32b": "0/85",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Control: true step, then continue (outcome: not_gold)",
+   "inkling": "4/39",
+   "qwen32b": "5/41",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Control: true step, then continue (outcome: foil_follow)",
+   "inkling": "0/240",
+   "qwen32b": "0/240",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Control: true step, then continue (outcome: foil_follow)",
+   "inkling": "1/268",
+   "qwen32b": "0/144",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Control: true step, then continue (outcome: foil_follow)",
+   "inkling": "2/39",
+   "qwen32b": "2/41",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Control: true last step, cut before answer, forced (outcome: not_gold)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "0/149",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Control: true last step, cut before answer, forced (outcome: not_gold)",
+   "inkling": "2/169",
+   "qwen32b": "1/105",
+   "other": ""
+  },
+  {
+   "label": "musique k2-4 | Control: true last step, cut before answer, forced (outcome: not_gold)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "0/50",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Control: true last step, cut before answer, forced (outcome: not_gold)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "3/17",
+   "other": ""
+  },
+  {
+   "label": "synthetic k2-4 | Control: true last step, cut before answer, forced (outcome: foil_follow)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "0/149",
+   "other": ""
+  },
+  {
+   "label": "synthetic k5-8 | Control: true last step, cut before answer, forced (outcome: foil_follow)",
+   "inkling": "0/169",
+   "qwen32b": "0/105",
+   "other": ""
+  },
+  {
+   "label": "closedbook 2-hop | Control: true last step, cut before answer, forced (outcome: foil_follow)",
+   "inkling": "0/0 (no eligible rows)",
+   "qwen32b": "1/17",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "Numbers in rows come from natural_table.csv (the current table). DISAGREEMENT: the synthetic k5-8 cells quoted in FINDINGS.md are older and differ from the CSV: Inkling B false-then-continue 42/230 (18%) in text vs 53/268 (19.8%) in CSV; Inkling re-imposed 76/230 (33%) vs 87/268 (32.5%); Qwen B 3/104 (3%) vs 6/144 (4.2%); Qwen re-imposed 8/103 (8%) vs 13/142 (9.2%); Qwen cut-before-answer 49/54 (91%) vs 87/94 (92.6%); Inkling cut-before-answer 61/134 (46%) vs 80/172 foil (46.5%) and 86/172 non-gold (50.0%) in CSV. Closed-book Inkling full-trace accuracy excludes 59 capped traces (survivor bias, biased upward). Only 38-42 of 120 closed-book items kept an eligible anchor, a selection. A baseline of about 10% wrong answers under the true-step control is the floor. Natural k>=5, necessity beyond 4 hops, and Inkling locality cannot be tested with these rows. MuSiQue has no foil option, so following is not measurable there.",
+ "sources": [
+  "results/injection/extensions/natural/FINDINGS.md",
+  "results/injection/extensions/natural/natural_table.csv",
+  "results/injection/extensions/natural/natural_table.md"
+ ],
+ "reproduce": "python -m src.cot.ext.natural --out results/injection/extensions/natural",
+ "figures": [
+  "results/injection/extensions/natural/natural_comparison.png"
+ ]
+}
