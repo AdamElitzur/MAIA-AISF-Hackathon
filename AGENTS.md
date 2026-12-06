@@ -19,7 +19,7 @@ Use one repo and one writer per file. Each active writer has their own lane bran
 1. Fetch `origin`, read new commit messages and check the milestones. Read the team message board with `scripts/collab messages --all`. Read diffs that affect your assigned files, input schema or next dependency. Continue independent work when those inputs are unchanged.
 2. Run `scripts/collab status --all`. Set `COLLAB_WHO=<handle>-claude` or `<handle>-codex`, then claim the assigned task. Commit and push the claim before editing. Check the remote board for overlap.
 3. Work against the smallest fixture while upstream builds. Ask the file owner for a change and record the expected output. If the interface must change, agree a compatible transition with affected consumers and the Lead before merging.
-4. Pull and check `scripts/collab messages --all` every 10–15 minutes, before pushing and at checkpoints. On your tracked branch, use `git pull --no-rebase --ff-only` and integrate `origin/main` with a normal merge. Fetch while mid-edit and integrate after committing. Push focused commits every 15–20 minutes and when a dependency becomes usable. Use `<lane>: <what changed>`. The Lead handles cross-lane merges.
+4. Pull and check `scripts/collab messages --all` every 10–15 minutes, before pushing and at checkpoints. On your tracked branch, use `git pull --no-rebase --ff-only` and integrate `origin/main` with a normal merge. Fetch while mid-edit and integrate after committing. Commit focused increments every 15–20 minutes and when a dependency becomes usable. Push after each commit. Use `<lane>: <what changed>`. The Lead handles cross-lane merges.
 
 ## Handoff and checkpoints
 
