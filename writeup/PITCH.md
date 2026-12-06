@@ -13,3 +13,7 @@ Build and lock the deck 5:00–5:30 p.m. EST. Present one research question and 
 Use distinct colors and markers for loop counts, readable labels, and uncertainty plus the independent item count on each chart. Save PNG and vector versions when available. Keep a local PDF for the presentation device.
 
 Render the three-method schematic with `python writeup/method_figure.py --out .runs/presentation`. PNG and SVG are produced for slide use.
+
+## Verified headline candidate
+
+The first exact Qwen3-1.7B held-out cohort pairs 30 puzzles at hops 1–5. Full replay and both 30% edits gave the same answer on every puzzle and got 29/30 right. Empty replay got 15/30 right, a paired change of −46.7 percentage points (95% item-bootstrap interval −63.3 to −30.0). The tested rate preserved enough written reasoning for this readout. Treat answer cues in completed traces as a limitation. [Figure and reproduction](../results/replay/README.md)
