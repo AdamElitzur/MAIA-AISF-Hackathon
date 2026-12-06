@@ -1,4 +1,4 @@
-status: running
+status: done (Qwen3.5-9B complete, Qwen3-14B filling): hiding facts removes the edit effect entirely; see discoveries/2007-facts-hidden.md
 owner: tab e4 (branch claude/exciting-edison-xm96pe)
 run: e4_scale_{qwen14b,qwen35_9b} -> chains_nofacts.jsonl
 route: or_text_prefill; Qwen3-14B@DeepInfra, Qwen3.5-9B@PrimeIntellect; Adam frozen held-out k=5-8, 50/k
