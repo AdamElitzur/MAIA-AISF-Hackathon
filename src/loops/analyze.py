@@ -55,8 +55,25 @@ def main():
                             "intervention": "full_minus_immediate", "metric": "paired_accuracy_diff", "estimate": est,
                             "ci_lo": lo, "ci_hi": hi, "n": len(d), "route": "native_exact_tokens",
                             "revision": res.get("revision"), "run_id": res.get("run_id")})
+    # Diff: did the new answer change from the model's own original (full-CoT) answer? Paired per item and N.
+    ans = defaultdict(dict)
+    for r in rows:
+        if r["status"] == "ok":
+            ans[(r["item_id"], r["loop_count"])][r["arm"]] = r["answer"]
+    diff_rows = []
+    for loops in sorted({r["loop_count"] for r in rows}):
+        for band in sorted(set(BANDS.values())):
+            arms = sorted({a for (iid, n), v in ans.items() if n == loops for a in v} - {"full"})
+            for arm in arms:
+                d = [1.0 if v[arm] != v["full"] else 0.0 for (iid, n), v in ans.items()
+                     if n == loops and "full" in v and arm in v and BANDS[int(iid[3])] == band]
+                est, lo, hi = boot(d)
+                m = {"model": "TML-d24-varloop-research", "hop_band": band, "loop_count": loops, "intervention": arm,
+                     "metric": "answer_changed_vs_original", "estimate": est, "ci_lo": lo, "ci_hi": hi, "n": len(d),
+                     "route": "native_exact_tokens", "revision": res.get("revision"), "run_id": res.get("run_id")}
+                metrics.append(m); diff_rows.append(m)
     with (out / "metrics.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(metrics[0].keys())); w.writeheader(); w.writerows(metrics)
+        w = csv.DictWriter(f, fieldnames=sorted({k for m in metrics for k in m})); w.writeheader(); w.writerows(metrics)
     engines = [r for r in res["rows"] if r.get("type") in ("engine", "batch")]
     (out / "engines.json").write_text(json.dumps({"statuses": res.get("statuses"), "engines": engines}, indent=1, default=str))
     for m in metrics:
