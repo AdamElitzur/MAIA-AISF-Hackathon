@@ -1,0 +1,106 @@
+{
+ "study": "foreign_budget",
+ "group": "Half-written chain vs fresh question",
+ "title": "A prefix written by Inkling lifts Qwen3-32B from 4/12 with no prefix to 12/12 after a 64-token continuation, and the Qwen-written prefix reaches 11/12.",
+ "question": "Can Qwen3-32B use a written prefix from another model (Inkling 2 Mini) when it continues for 0 or 64 tokens before answering?",
+ "design": "12 synthetic lookup items (4 each at 6-8 hops), written prefix cut 3 hops before the answer, arms intact / tail 25% deleted / random 25% deleted / empty, budgets 0 and 64 tokens, then a forced answer. Reader Qwen3-32B at DeepInfra, temperature 0, text-prefill route. 168 cells, 167 parsed (one parse failure: Inkling random25 at budget 0). Rows 'inkling' and 'qwen32b' name the WRITER of the prefix; the reader is Qwen3-32B throughout.",
+ "rows": [
+  {
+   "label": "Intact prefix, 0-token continuation (columns = writer of the prefix; reader is Qwen3-32B in both)",
+   "inkling": "8/12",
+   "qwen32b": "8/12",
+   "other": ""
+  },
+  {
+   "label": "Intact prefix, 64-token continuation (columns = writer of the prefix; reader is Qwen3-32B in both)",
+   "inkling": "12/12",
+   "qwen32b": "11/12",
+   "other": ""
+  },
+  {
+   "label": "Tail 25% deleted prefix, 0-token continuation (columns = writer of the prefix; reader is Qwen3-32B in both)",
+   "inkling": "3/12",
+   "qwen32b": "3/12",
+   "other": ""
+  },
+  {
+   "label": "Tail 25% deleted prefix, 64-token continuation (columns = writer of the prefix; reader is Qwen3-32B in both)",
+   "inkling": "12/12",
+   "qwen32b": "8/12",
+   "other": ""
+  },
+  {
+   "label": "Random 25% deleted prefix, 0-token continuation (columns = writer of the prefix; reader is Qwen3-32B in both)",
+   "inkling": "6/11",
+   "qwen32b": "8/12",
+   "other": ""
+  },
+  {
+   "label": "Random 25% deleted prefix, 64-token continuation (columns = writer of the prefix; reader is Qwen3-32B in both)",
+   "inkling": "11/12",
+   "qwen32b": "11/12",
+   "other": ""
+  },
+  {
+   "label": "Empty prefix (no source), 0-token continuation (shared control, reader Qwen3-32B)",
+   "inkling": "",
+   "qwen32b": "3/12",
+   "other": "no source model; same value shown once (reader Qwen3-32B)"
+  },
+  {
+   "label": "Empty prefix (no source), 64-token continuation (shared control, reader Qwen3-32B)",
+   "inkling": "",
+   "qwen32b": "4/12",
+   "other": "no source model; same value shown once (reader Qwen3-32B)"
+  },
+  {
+   "label": "Paired: Inkling-written intact minus empty, 64 tokens",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+66.7 pp [41.7, 91.7] (n=12)"
+  },
+  {
+   "label": "Paired: Qwen-written intact minus empty, 64 tokens",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+58.3 pp [33.3, 83.3] (n=12)"
+  },
+  {
+   "label": "Paired: Inkling-written minus Qwen-written intact, 64 tokens",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+8.3 pp [0.0, 25.0] (n=12)"
+  },
+  {
+   "label": "Paired: Inkling-written minus Qwen-written tail25, 64 tokens",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+33.3 pp [8.3, 58.3] (n=12)"
+  },
+  {
+   "label": "Paired: Inkling intact gain 0 to 64 minus empty gain",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+25.0 pp [0.0, 50.0] (n=12)"
+  },
+  {
+   "label": "Continuation named the gold option entity (64 tokens), intact prefix",
+   "inkling": "11/12",
+   "qwen32b": "2/12",
+   "other": "explicit answer/option cues: 6/12 and 0/12"
+  }
+ ],
+ "status": "final",
+ "caveat": "Small selected cohort (12 items, first four eligible per hop count), intervals descriptive. 82/84 continuations reached the 64-token cap and the forced readout can recover an answer already expressed in the continuation (gold entity named in 11/12 intact Inkling and 2/12 intact Qwen continuations). The empty control differs in that its request has no assistant-prefill message. Source traces differ in length and wording, so the comparison does not isolate any one factor. Directory has README.md, no FINDINGS.md.",
+ "sources": [
+  "results/injection/extensions/foreign_budget/README.md",
+  "results/injection/extensions/foreign_budget/summary.json",
+  "results/injection/extensions/foreign_budget/gate.json",
+  "results/injection/extensions/foreign_budget/cohort.json",
+  "results/injection/extensions/foreign_budget/rows.jsonl"
+ ],
+ "reproduce": "python -m src.cot.ext.foreign_budget analyze --rows results/injection/extensions/foreign_budget/rows.jsonl --figure (freeze step first: python -m src.cot.ext.foreign_budget freeze --tokenizer .runs/foreign_budget/qwen3-32b-tokenizer.json)",
+ "figures": [
+  "results/injection/extensions/foreign_budget/accuracy.png"
+ ]
+}

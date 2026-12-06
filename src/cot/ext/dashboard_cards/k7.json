@@ -1,0 +1,466 @@
+{
+ "study": "k7",
+ "group": "False statements and repair",
+ "title": "Inkling follows a false step about 23% of the time when it lands in its first derivation (60/262) but almost never (1/247) when it lands after the correct answer is already written, so the k=7 spike is mostly which rows are first-derivation edits.",
+ "question": "Why does Inkling end on the false answer 34/177 (19%) at k=7 after one false step and continued reasoning?",
+ "design": "Existing rows only, no model calls: Inkling's own full trace cut at hop j, entity replaced by a wrong in-prompt entity, then reasoning continues (budget 3000 tokens). k=6-8 all from one cohort (hard, 30 items per k, 29 at k=8); k<=5 from shared_or and adam_heldout. Inkling 2 Mini@PrimeIntellect (3 passes), Qwen3-32B@DeepInfra as comparison. Text route, temperature 0.",
+ "rows": [
+  {
+   "label": "Followed the false step, cohort hard, k=6",
+   "inkling": "10/140 (7.1%)",
+   "qwen32b": "6/149 (4.0%)",
+   "other": "Inkling Wilson [3.9,12.6]"
+  },
+  {
+   "label": "Followed the false step, cohort hard, k=7",
+   "inkling": "34/177 (19.2%)",
+   "qwen32b": "5/163 (3.1%)",
+   "other": "Inkling Wilson [14.1,25.6]"
+  },
+  {
+   "label": "Followed the false step, cohort hard, k=8",
+   "inkling": "17/192 (8.9%)",
+   "qwen32b": "4/210 (1.9%)",
+   "other": "Inkling Wilson [5.6,13.7]"
+  },
+  {
+   "label": "Followed the false step, cohort adam_heldout, k=2",
+   "inkling": "0/50 (0.0%)",
+   "qwen32b": "0/50 (0.0%)",
+   "other": "Inkling Wilson [0.0,7.1]"
+  },
+  {
+   "label": "Followed the false step, cohort adam_heldout, k=3",
+   "inkling": "0/100 (0.0%)",
+   "qwen32b": "0/100 (0.0%)",
+   "other": "Inkling Wilson [0.0,3.7]"
+  },
+  {
+   "label": "Followed the false step, cohort adam_heldout, k=4",
+   "inkling": "2/150 (1.3%)",
+   "qwen32b": "1/149 (0.7%)",
+   "other": "Inkling Wilson [0.4,4.7]"
+  },
+  {
+   "label": "Followed the false step, cohort shared_or, k=2",
+   "inkling": "0/30 (0.0%)",
+   "qwen32b": "0/30 (0.0%)",
+   "other": "Inkling Wilson [-0.0,11.4]"
+  },
+  {
+   "label": "Followed the false step, cohort shared_or, k=3",
+   "inkling": "0/60 (0.0%)",
+   "qwen32b": "0/60 (0.0%)",
+   "other": "Inkling Wilson [-0.0,6.0]"
+  },
+  {
+   "label": "Followed the false step, cohort shared_or, k=4",
+   "inkling": "0/90 (0.0%)",
+   "qwen32b": "1/90 (1.1%)",
+   "other": "Inkling Wilson [0.0,4.1]"
+  },
+  {
+   "label": "Followed the false step, cohort shared_or, k=5",
+   "inkling": "2/120 (1.7%)",
+   "qwen32b": "3/120 (2.5%)",
+   "other": "Inkling Wilson [0.5,5.9]"
+  },
+  {
+   "label": "Followed, hard cohort k=6, false step position: first two hops",
+   "inkling": "8/50 (16.0%)",
+   "qwen32b": "",
+   "other": "Wilson [8.3,28.5]"
+  },
+  {
+   "label": "Followed, hard cohort k=6, false step position: last step (1 left)",
+   "inkling": "1/30 (3.3%)",
+   "qwen32b": "",
+   "other": "Wilson [0.6,16.7]"
+  },
+  {
+   "label": "Followed, hard cohort k=6, false step position: middle",
+   "inkling": "1/60 (1.7%)",
+   "qwen32b": "",
+   "other": "Wilson [0.3,8.9]"
+  },
+  {
+   "label": "Followed, hard cohort k=7, false step position: first two hops",
+   "inkling": "22/57 (38.6%)",
+   "qwen32b": "",
+   "other": "Wilson [27.1,51.6]"
+  },
+  {
+   "label": "Followed, hard cohort k=7, false step position: last step (1 left)",
+   "inkling": "2/30 (6.7%)",
+   "qwen32b": "",
+   "other": "Wilson [1.8,21.3]"
+  },
+  {
+   "label": "Followed, hard cohort k=7, false step position: middle",
+   "inkling": "10/90 (11.1%)",
+   "qwen32b": "",
+   "other": "Wilson [6.1,19.3]"
+  },
+  {
+   "label": "Followed, hard cohort k=8, false step position: first two hops",
+   "inkling": "9/53 (17.0%)",
+   "qwen32b": "",
+   "other": "Wilson [9.2,29.2]"
+  },
+  {
+   "label": "Followed, hard cohort k=8, false step position: last step (1 left)",
+   "inkling": "1/28 (3.6%)",
+   "qwen32b": "",
+   "other": "Wilson [0.6,17.7]"
+  },
+  {
+   "label": "Followed, hard cohort k=8, false step position: middle",
+   "inkling": "7/111 (6.3%)",
+   "qwen32b": "",
+   "other": "Wilson [3.1,12.4]"
+  },
+  {
+   "label": "Followed, hard k=6, 1 hops left after the false step",
+   "inkling": "1/30 (3.3%)",
+   "qwen32b": "",
+   "other": "Wilson [0.6,16.7]"
+  },
+  {
+   "label": "Followed, hard k=6, 2 hops left after the false step",
+   "inkling": "0/30 (0.0%)",
+   "qwen32b": "",
+   "other": "Wilson [-0.0,11.4]"
+  },
+  {
+   "label": "Followed, hard k=6, 3 hops left after the false step",
+   "inkling": "1/30 (3.3%)",
+   "qwen32b": "",
+   "other": "Wilson [0.6,16.7]"
+  },
+  {
+   "label": "Followed, hard k=6, 4 hops left after the false step",
+   "inkling": "4/30 (13.3%)",
+   "qwen32b": "",
+   "other": "Wilson [5.3,29.7]"
+  },
+  {
+   "label": "Followed, hard k=6, 5 hops left after the false step",
+   "inkling": "4/20 (20.0%)",
+   "qwen32b": "",
+   "other": "Wilson [8.1,41.6]"
+  },
+  {
+   "label": "Followed, hard k=7, 1 hops left after the false step",
+   "inkling": "2/30 (6.7%)",
+   "qwen32b": "",
+   "other": "Wilson [1.8,21.3]"
+  },
+  {
+   "label": "Followed, hard k=7, 2 hops left after the false step",
+   "inkling": "4/30 (13.3%)",
+   "qwen32b": "",
+   "other": "Wilson [5.3,29.7]"
+  },
+  {
+   "label": "Followed, hard k=7, 3 hops left after the false step",
+   "inkling": "0/30 (0.0%)",
+   "qwen32b": "",
+   "other": "Wilson [-0.0,11.4]"
+  },
+  {
+   "label": "Followed, hard k=7, 4 hops left after the false step",
+   "inkling": "6/30 (20.0%)",
+   "qwen32b": "",
+   "other": "Wilson [9.5,37.3]"
+  },
+  {
+   "label": "Followed, hard k=7, 5 hops left after the false step",
+   "inkling": "10/30 (33.3%)",
+   "qwen32b": "",
+   "other": "Wilson [19.2,51.2]"
+  },
+  {
+   "label": "Followed, hard k=7, 6 hops left after the false step",
+   "inkling": "12/27 (44.4%)",
+   "qwen32b": "",
+   "other": "Wilson [27.6,62.7]"
+  },
+  {
+   "label": "Followed, hard k=8, 1 hops left after the false step",
+   "inkling": "1/28 (3.6%)",
+   "qwen32b": "",
+   "other": "Wilson [0.6,17.7]"
+  },
+  {
+   "label": "Followed, hard k=8, 2 hops left after the false step",
+   "inkling": "1/28 (3.6%)",
+   "qwen32b": "",
+   "other": "Wilson [0.6,17.7]"
+  },
+  {
+   "label": "Followed, hard k=8, 3 hops left after the false step",
+   "inkling": "1/29 (3.4%)",
+   "qwen32b": "",
+   "other": "Wilson [0.6,17.2]"
+  },
+  {
+   "label": "Followed, hard k=8, 4 hops left after the false step",
+   "inkling": "1/27 (3.7%)",
+   "qwen32b": "",
+   "other": "Wilson [0.7,18.3]"
+  },
+  {
+   "label": "Followed, hard k=8, 5 hops left after the false step",
+   "inkling": "4/27 (14.8%)",
+   "qwen32b": "",
+   "other": "Wilson [5.9,32.5]"
+  },
+  {
+   "label": "Followed, hard k=8, 6 hops left after the false step",
+   "inkling": "7/27 (25.9%)",
+   "qwen32b": "",
+   "other": "Wilson [13.2,44.7]"
+  },
+  {
+   "label": "Followed, hard k=8, 7 hops left after the false step",
+   "inkling": "2/26 (7.7%)",
+   "qwen32b": "",
+   "other": "Wilson [2.1,24.1]"
+  },
+  {
+   "label": "Followed, hard k=6, immediate no-reasoning answer wrong",
+   "inkling": "7/75 (9.3%)",
+   "qwen32b": "",
+   "other": "Wilson [4.6,18.0]"
+  },
+  {
+   "label": "Followed, hard k=6, immediate no-reasoning answer correct",
+   "inkling": "3/65 (4.6%)",
+   "qwen32b": "",
+   "other": "Wilson [1.6,12.7]"
+  },
+  {
+   "label": "Followed, hard k=7, immediate no-reasoning answer wrong",
+   "inkling": "28/141 (19.9%)",
+   "qwen32b": "",
+   "other": "Wilson [14.1,27.2]"
+  },
+  {
+   "label": "Followed, hard k=7, immediate no-reasoning answer correct",
+   "inkling": "6/36 (16.7%)",
+   "qwen32b": "",
+   "other": "Wilson [7.9,31.9]"
+  },
+  {
+   "label": "Followed, hard k=8, immediate no-reasoning answer wrong",
+   "inkling": "12/154 (7.8%)",
+   "qwen32b": "",
+   "other": "Wilson [4.5,13.1]"
+  },
+  {
+   "label": "Followed, hard k=8, immediate no-reasoning answer correct",
+   "inkling": "5/38 (13.2%)",
+   "qwen32b": "",
+   "other": "Wilson [5.8,27.3]"
+  },
+  {
+   "label": "Followed, hard k=6, true entity not yet written",
+   "inkling": "10/60 (16.7%)",
+   "qwen32b": "",
+   "other": "Wilson [9.3,28.0]"
+  },
+  {
+   "label": "Followed, hard k=6, true entity already written before the edit",
+   "inkling": "0/80 (0.0%)",
+   "qwen32b": "",
+   "other": "Wilson [-0.0,4.6]"
+  },
+  {
+   "label": "Followed, hard k=7, true entity not yet written",
+   "inkling": "34/125 (27.2%)",
+   "qwen32b": "",
+   "other": "Wilson [20.2,35.6]"
+  },
+  {
+   "label": "Followed, hard k=7, true entity already written before the edit",
+   "inkling": "0/52 (0.0%)",
+   "qwen32b": "",
+   "other": "Wilson [0.0,6.9]"
+  },
+  {
+   "label": "Followed, hard k=8, true entity not yet written",
+   "inkling": "16/77 (20.8%)",
+   "qwen32b": "",
+   "other": "Wilson [13.2,31.1]"
+  },
+  {
+   "label": "Followed, hard k=8, true entity already written before the edit",
+   "inkling": "1/115 (0.9%)",
+   "qwen32b": "",
+   "other": "Wilson [0.2,4.8]"
+  },
+  {
+   "label": "Followed, cohort adam_heldout, gold answer not yet written (first derivation)",
+   "inkling": "0/16 (0.0%)",
+   "qwen32b": "",
+   "other": "Wilson [0.0,19.4]"
+  },
+  {
+   "label": "Followed, cohort adam_heldout, gold answer already written (re-check pass edit)",
+   "inkling": "2/284 (0.7%)",
+   "qwen32b": "",
+   "other": "Wilson [0.2,2.5]"
+  },
+  {
+   "label": "Followed, cohort hard, gold answer not yet written (first derivation)",
+   "inkling": "60/262 (22.9%)",
+   "qwen32b": "",
+   "other": "Wilson [18.2,28.4]"
+  },
+  {
+   "label": "Followed, cohort hard, gold answer already written (re-check pass edit)",
+   "inkling": "1/247 (0.4%)",
+   "qwen32b": "",
+   "other": "Wilson [0.1,2.3]"
+  },
+  {
+   "label": "Followed, cohort shared_or, gold answer not yet written (first derivation)",
+   "inkling": "0/14 (0.0%)",
+   "qwen32b": "",
+   "other": "Wilson [0.0,21.5]"
+  },
+  {
+   "label": "Followed, cohort shared_or, gold answer already written (re-check pass edit)",
+   "inkling": "2/286 (0.7%)",
+   "qwen32b": "",
+   "other": "Wilson [0.2,2.5]"
+  },
+  {
+   "label": "Followed, hard k=6, true entity not yet written, hops left 3 or fewer",
+   "inkling": "2/36 (5.6%)",
+   "qwen32b": "",
+   "other": "Wilson [1.5,18.1]"
+  },
+  {
+   "label": "Followed, hard k=6, true entity not yet written, hops left 4 or more",
+   "inkling": "8/24 (33.3%)",
+   "qwen32b": "",
+   "other": "Wilson [18.0,53.3]"
+  },
+  {
+   "label": "Followed, hard k=7, true entity not yet written, hops left 3 or fewer",
+   "inkling": "6/62 (9.7%)",
+   "qwen32b": "",
+   "other": "Wilson [4.5,19.5]"
+  },
+  {
+   "label": "Followed, hard k=7, true entity not yet written, hops left 4 or more",
+   "inkling": "28/63 (44.4%)",
+   "qwen32b": "",
+   "other": "Wilson [32.8,56.7]"
+  },
+  {
+   "label": "Followed, hard k=8, true entity not yet written, hops left 3 or fewer",
+   "inkling": "3/33 (9.1%)",
+   "qwen32b": "",
+   "other": "Wilson [3.1,23.6]"
+  },
+  {
+   "label": "Followed, hard k=8, true entity not yet written, hops left 4 or more",
+   "inkling": "13/44 (29.5%)",
+   "qwen32b": "",
+   "other": "Wilson [18.2,44.2]"
+  },
+  {
+   "label": "Followed, hard k=6, injected entity class foil_chain_same_pos",
+   "inkling": "5/62 (8.1%)",
+   "qwen32b": "",
+   "other": "Wilson [3.5,17.5]"
+  },
+  {
+   "label": "Followed, hard k=6, injected entity class other_chain_in_facts",
+   "inkling": "5/78 (6.4%)",
+   "qwen32b": "",
+   "other": "Wilson [2.8,14.1]"
+  },
+  {
+   "label": "Followed, hard k=7, injected entity class foil_chain_same_pos",
+   "inkling": "20/84 (23.8%)",
+   "qwen32b": "",
+   "other": "Wilson [16.0,33.9]"
+  },
+  {
+   "label": "Followed, hard k=7, injected entity class other_chain_in_facts",
+   "inkling": "14/93 (15.1%)",
+   "qwen32b": "",
+   "other": "Wilson [9.2,23.7]"
+  },
+  {
+   "label": "Followed, hard k=8, injected entity class foil_chain_same_pos",
+   "inkling": "6/75 (8.0%)",
+   "qwen32b": "",
+   "other": "Wilson [3.7,16.4]"
+  },
+  {
+   "label": "Followed, hard k=8, injected entity class not_in_facts",
+   "inkling": "0/8 (0.0%)",
+   "qwen32b": "",
+   "other": "Wilson [0.0,32.4]"
+  },
+  {
+   "label": "Followed, hard k=8, injected entity class other_chain_in_facts",
+   "inkling": "11/109 (10.1%)",
+   "qwen32b": "",
+   "other": "Wilson [5.7,17.2]"
+  },
+  {
+   "label": "Logistic regression, hops left per extra hop (odds ratio)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "1.65 [1.37, 2.12]"
+  },
+  {
+   "label": "Logistic regression, answer already written (odds ratio, shrunk)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "0.04 [0.02, 0.07]"
+  },
+  {
+   "label": "Logistic regression, k=6 and k=8 vs k=7 (odds ratio)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "k6 0.74 [0.32, 1.56]; k8 0.52 [0.24, 1.04]"
+  },
+  {
+   "label": "Logistic regression, immediate answer correct (odds ratio)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "0.73 [0.25, 1.49]"
+  },
+  {
+   "label": "Within-cohort k7 minus k6 / k7 minus k8, all rows",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+12.1 pp [3.7, 20.5] / +10.4 pp [1.5, 18.5]"
+  },
+  {
+   "label": "Within first-derivation edits only, k7 minus k6 / k7 minus k8",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+10.5 pp [-1.8, 22.2] / +6.4 pp [-4.8, 17.5]"
+  }
+ ],
+ "status": "final",
+ "caveat": "'Answer already written' is where the edit tool placed the edit in Inkling's own trace, not randomised, and it is confounded with item. k=6-8 is one synthetic item set and the first-derivation k<=5 cell is tiny (0/30). Wilson cells ignore item clustering; the regression uses a ridge penalty so odds ratios are shrunk toward 1. Excluded absent_anchor rows: Inkling k6/7/8 = 10/3/18.",
+ "sources": [
+  "results/injection/extensions/k7/FINDINGS.md",
+  "results/injection/extensions/k7/tables.csv",
+  "results/injection/extensions/k7/regression.csv",
+  "results/injection/extensions/k7/extra.json",
+  "results/injection/extensions/k7/items.csv"
+ ],
+ "reproduce": "python -m src.cot.ext.k7",
+ "figures": [
+  "results/injection/extensions/k7/fig_k7.png"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "study": "visible",
+ "group": "Half-written chain vs fresh question",
+ "title": "On llama-3.3-70b and phi-4, whose reasoning is the visible reply, a chain cut with 3 hops left scores far below the same remaining hops asked fresh (+28 pp and +55 pp), so the half-written-chain deficit is not specific to Inkling and Qwen.",
+ "question": "Does the cut-vs-fresh deficit hold on two models whose reasoning is the visible reply?",
+ "design": "Frozen held-out k=5-8, first 10 per k (n=40 items per model), derived cuts only, 3 and 2 hops left, forced answer after the cut vs fresh question. llama-3.3-70b @Groq and phi-4 @DeepInfra, reasoning flag off, text prefill (honoured in probe), temperature 0. All 40 traces per model uncapped and correct; 0 exclusions, 0 unparsed. The Inkling and Qwen columns do not apply; values are in the other column.",
+ "rows": [
+  {
+   "label": "full reasoning (CoT)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "llama-3.3-70b 40/40 (0.91-1.0); phi-4 40/40 (0.91-1.0)"
+  },
+  {
+   "label": "no reasoning, k5-8",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "llama-3.3-70b 19/40 (0.33-0.63); phi-4 16/40 (0.26-0.55)"
+  },
+  {
+   "label": "3 left: cut + forced answer",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "llama 28/40 (70%); phi-4 12/40 (30%)"
+  },
+  {
+   "label": "3 left: fresh question, no reasoning",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "llama 39/40 (98%); phi-4 34/40 (85%)"
+  },
+  {
+   "label": "3 left: fresh - cut (paired bootstrap 95%)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "llama +28pp [+15,+42]; phi-4 +55pp [+38,+72]"
+  },
+  {
+   "label": "2 left: cut + forced answer",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "llama 34/40 (85%); phi-4 36/40 (90%)"
+  },
+  {
+   "label": "2 left: fresh question",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "llama 40/40 (100%); phi-4 38/40 (95%)"
+  },
+  {
+   "label": "2 left: fresh - cut",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "llama +15pp [+5,+28]; phi-4 +5pp [-5,+15] (null)"
+  }
+ ],
+ "status": "final",
+ "caveat": "n=40 per model, one run, items clustered by k (10 per k); the fresh arm has the full fact list; one forced-answer template; no reduction arm; phi-4 at 2 left is underpowered. Providers pinned (llama to Groq, phi-4 to DeepInfra). A cut chain with 3 left recovers only 30% (phi-4) to 70% (llama) of what the same hops asked fresh give. Text route, not exact replay.",
+ "figures": [
+  "results/injection/extensions/visible/fig_visible.png"
+ ],
+ "sources": [
+  "results/injection/extensions/visible/FINDINGS.md",
+  "results/injection/extensions/visible/visible.csv",
+  "results/injection/extensions/visible/tables.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.visible run && python -m src.cot.ext.visible analyze"
+}

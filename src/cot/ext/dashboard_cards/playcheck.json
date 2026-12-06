@@ -1,0 +1,45 @@
+{
+ "group": "Audits and checks",
+ "title": "The CoT Playground's edits do what their labels say, and its false-last-step result matches the team pattern: a forced answer follows the false step for Qwen 7/12 and for Inkling 0/12.",
+ "question": "Does Adam's CoT Playground edit, run and label things correctly?",
+ "design": "Check of playground/server.py (nothing edited), text prefill route, one run per cell, about 72 model calls. Edit kinds on Qwen3 32B items hop2/hop4/hop6-heldout-000 (12 kinds + 12 perturbations); false last step (hop=k-1) on 3-hop items hop3-heldout-000..011, forced vs continued; browser test with Playwright at 1280x1000.",
+ "rows": [
+  {
+   "label": "false last step, forced answer: answered the false step",
+   "inkling": "0/12 (Wilson 0-24%)",
+   "qwen32b": "7/12 (58%, 32-81%)",
+   "other": "controls (same text, no swap) wrong 0/12 for both"
+  },
+  {
+   "label": "false last step, continued thinking: answered the false step",
+   "inkling": "0/5",
+   "qwen32b": "0/5",
+   "other": "controls wrong 0/5 each; explicit correction 5/5 each"
+  },
+  {
+   "label": "published leaderboard false_follow_d1 (comparison)",
+   "inkling": "0.49 (0.37-0.62, n=80)",
+   "qwen32b": "0.82 (0.72-0.90, n=80)",
+   "other": "single false step overall 15/888 Qwen, 65/1109 Inkling"
+  },
+  {
+   "label": "browser run (Qwen, hop6-heldout-000, swap false step, answer right away)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "verdict 'answer changed C -> D'; console errors 0, page errors 0, HTTP>=400 0"
+  }
+ ],
+ "status": "final",
+ "caveat": "Inkling 0/12 is low next to the leaderboard 0.49 but covers 3-hop items only and the playground batch row (0.40, hops 5-8) differs by hop count, so it is not evidence of a bug. Continue n=5 per model is underpowered. Exact output of each perturbation against src/loops/perturb.py not checked. Bugs for Adam: 'That step does not exist' is an out-of-range index (hop k is the answer node, last editable step is k-1) with a misleading message; false_chain at hop k-1 always errors while its button is enabled; reset text is shorter because the conclusion is hidden by default; shuffle drops newlines; route disclosure is only in small grey text.",
+ "figures": [
+  "results/injection/extensions/playcheck/playground.png"
+ ],
+ "sources": [
+  "results/injection/extensions/playcheck/FINDINGS.md",
+  "results/injection/extensions/playcheck/edits.json",
+  "results/injection/extensions/playcheck/rows.jsonl.gz",
+  "results/injection/extensions/playcheck/rows_force_extra.jsonl.gz"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python playground/server.py (port 8770); scripts t1.py, t2.py, t2b.py and pw.js in results/injection/extensions/playcheck/",
+ "study": "playcheck"
+}

@@ -1,0 +1,61 @@
+{
+ "group": "What the answer reads",
+ "title": "With code words in place of the chain entities, the forced answer still works if a legend is present, falls to the no-reasoning floor without one, and follows a wrong legend to the foil.",
+ "question": "Does the forced answer depend on the entity names in the reasoning, or on what the text defines them to mean?",
+ "design": "36 held-out items (k=5-8, 9 per k), same items in every arm; each model's own correct trace cut after chain[k-1] (one hop left, final entity not written); forced answer; entities replaced by X1..Xk; OpenRouter text prefill, temperature 0; Inkling 2 Mini and Qwen3-32B.",
+ "rows": [
+  {
+   "label": "unedited own trace (correct)",
+   "inkling": "34/36",
+   "qwen32b": "35/36",
+   "other": "answer = foil: Inkling 0/36, Qwen 1/36; unparsed (counted wrong): Inkling 0, Qwen 0"
+  },
+  {
+   "label": "codes + legend at start of reasoning (correct)",
+   "inkling": "28/36",
+   "qwen32b": "32/36",
+   "other": "answer = foil: Inkling 0/36, Qwen 2/36; unparsed (counted wrong): Inkling 3, Qwen 0; paired diff vs unedited: Inkling -0.17 [-0.31, -0.03], Qwen -0.08 [-0.19, 0.00]"
+  },
+  {
+   "label": "codes + legend in user prompt (after facts) (correct)",
+   "inkling": "27/36",
+   "qwen32b": "29/36",
+   "other": "answer = foil: Inkling 0/36, Qwen 2/36; unparsed (counted wrong): Inkling 5, Qwen 1; paired diff vs unedited: Inkling -0.19 [-0.36, -0.06], Qwen -0.17 [-0.31, -0.06]"
+  },
+  {
+   "label": "codes, no legend (correct)",
+   "inkling": "17/36",
+   "qwen32b": "7/36",
+   "other": "answer = foil: Inkling 1/36, Qwen 3/36; unparsed (counted wrong): Inkling 4, Qwen 17; paired diff vs unedited: Inkling -0.47 [-0.64, -0.31], Qwen -0.78 [-0.92, -0.64]"
+  },
+  {
+   "label": "codes + WRONG legend (foil chain) (correct)",
+   "inkling": "6/36",
+   "qwen32b": "1/36",
+   "other": "answer = foil: Inkling 18/36, Qwen 33/36; unparsed (counted wrong): Inkling 7, Qwen 0; paired diff vs unedited: Inkling -0.78 [-0.92, -0.64], Qwen -0.94 [-1.00, -0.86]"
+  },
+  {
+   "label": "empty reasoning (correct)",
+   "inkling": "17/36",
+   "qwen32b": "11/36",
+   "other": "answer = foil: Inkling 5/36, Qwen 8/36; unparsed (counted wrong): Inkling 0, Qwen 0; paired diff vs unedited: Inkling -0.47 [-0.64, -0.31], Qwen -0.67 [-0.81, -0.50]"
+  },
+  {
+   "label": "optional continuation (codes + legend at start, 300 tokens, first 10 items): answers parsed and correct",
+   "inkling": "8/8",
+   "qwen32b": "3/3",
+   "other": "Inkling: 9/10 use both codes and names, 10/10 name the final entity in plain text. Qwen: 10/10 use both, 10/10 name the final entity, only 3 of 10 reached an answer in 300 tokens"
+  }
+ ],
+ "status": "final",
+ "caveat": "Correction after independent recount (21:32 UTC, compile/VERIFY.md): counts match the rows. Qwen's no-legend cell (7/36) includes 17 unparsed answers scored as wrong; Inkling's wrong-legend cell includes 7 unparsed. One-hop-left forced answers only, 36 items per model, one prompt wording; the legend at the start of reasoning was written by us; the wrong legend shares X1 with the gold chain. With wrong legend the foil is chosen on 18/36 (Inkling, 0.50 [0.35, 0.66]) and 33/36 (Qwen, 0.92 [0.78, 0.97]) versus 5/36 and 8/36 with empty reasoning. In free continuation neither model kept the reasoning opaque.",
+ "sources": [
+  "results/injection/extensions/alias/FINDINGS.md",
+  "results/injection/extensions/alias/alias.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.alias run; python -m src.cot.ext.alias analyze",
+ "study": "alias",
+ "figures": [
+  "results/injection/extensions/alias/fig_alias.png"
+ ]
+}

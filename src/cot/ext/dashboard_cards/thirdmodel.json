@@ -1,0 +1,68 @@
+{
+ "study": "thirdmodel",
+ "group": "Half-written chain vs fresh question",
+ "title": "The cut-vs-fresh gap appears in two more models (Qwen3-14B and Qwen3.5-9B): at 3 hops left a cut chain scores 32-47% vs 58-75% for a fresh sub-question (+27 to +28 pp); the reduction sentence recovers part of the gap for Qwen3-14B (+15 pp) but not clearly for Qwen3.5-9B (+3 pp).",
+ "question": "Does cut-vs-fresh hold on two further models?",
+ "design": "Frozen held-out items, k=5-8, first 15 per k (n=60 per model), derived cuts only, hops left 2 and 3, forced answer vs fresh sub-question vs reduction sentence alone. Qwen3-14B @DeepInfra and Qwen3.5-9B @PrimeIntellect, text route (prefill), temperature 0, about 990 of 1,500 budgeted calls. All 60 traces per model correct and uncapped; no exclusions. Original-model rows are copied from replicate/ as a separate cohort.",
+ "rows": [
+  {
+   "label": "3 left: cut + forced",
+   "inkling": "34/63 (54%) [reference, replicate]",
+   "qwen32b": "30/70 (43%) [Qwen3-32B reference]",
+   "other": "Qwen3-14B 28/60 (47%); Qwen3.5-9B 19/60 (32%)"
+  },
+  {
+   "label": "3 left: fresh sub-question",
+   "inkling": "61/63 (97%) [reference]",
+   "qwen32b": "54/70 (77%) [Qwen3-32B reference]",
+   "other": "Qwen3-14B 45/60 (75%), +28pp [+12,+43]; Qwen3.5-9B 35/60 (58%), +27pp [+13,+40]"
+  },
+  {
+   "label": "3 left: reduction sentence alone",
+   "inkling": "55/63 (87%) [reference]",
+   "qwen32b": "43/70 (61%) [Qwen3-32B reference]",
+   "other": "Qwen3-14B 37/60 (62%), +15pp [+3,+27]; Qwen3.5-9B 21/60 (35%), +3pp [-8,+15]"
+  },
+  {
+   "label": "2 left: cut + forced",
+   "inkling": "52/59 (88%) [reference]",
+   "qwen32b": "50/70 (71%) [Qwen3-32B reference]",
+   "other": "Qwen3-14B 49/60 (82%), 1 unparsed; Qwen3.5-9B 41/60 (68%)"
+  },
+  {
+   "label": "2 left: fresh sub-question",
+   "inkling": "59/59 (100%) [reference]",
+   "qwen32b": "66/70 (94%) [Qwen3-32B reference]",
+   "other": "Qwen3-14B 59/60 (98%), +17pp [+7,+28]; Qwen3.5-9B 54/60 (90%), +22pp [+10,+33]"
+  },
+  {
+   "label": "2 left: reduction sentence alone",
+   "inkling": "57/59 (97%) [reference]",
+   "qwen32b": "69/70 (99%) [Qwen3-32B reference]",
+   "other": "Qwen3-14B 56/60 (93%), +12pp [+3,+22]; Qwen3.5-9B 48/60 (80%), +12pp [+0,+23]"
+  },
+  {
+   "label": "full CoT (uncapped), n=60 per new model",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "Qwen3-14B 60/60; Qwen3.5-9B 60/60"
+  },
+  {
+   "label": "immediate, full question, k=5/6/7/8 (n=15 each)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "Qwen3-14B 7/4/4/6 = 21/60 (35%); Qwen3.5-9B 4/6/3/2 = 15/60 (25%, chance)"
+  }
+ ],
+ "status": "final",
+ "caveat": "Both new models are Qwen-family (no non-Qwen family here; GLM-4.5-air passed the prefill probe but was not run; deepseek-r1 and gpt-oss-20b cannot be prefilled). 60 items per model, so single-cell Wilson half-widths are about 12 pp. Arms are not matched in difficulty. The cohort differs from the original (15 vs 20 per k), so rows are compared, not pooled. Qwen3.5-9B writes long 'Thinking Process' traces (mean 512 words). Qwen3.5-9B reduction at 3 left is not distinguishable from the cut, so that part replicates weakly or not at all. Text route, not exact replay. In the rows, the inkling and qwen32b columns hold the original replicate reference cohort and the new models are in the other column.",
+ "figures": [
+  "results/injection/extensions/thirdmodel/fig_thirdmodel.png"
+ ],
+ "sources": [
+  "results/injection/extensions/thirdmodel/FINDINGS.md",
+  "results/injection/extensions/thirdmodel/by_condition.csv",
+  "results/injection/extensions/thirdmodel/tables.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.thirdmodel run --models qwen14b qwen35_9b; python -m src.cot.ext.thirdmodel analyze --models qwen14b qwen35_9b"
+}

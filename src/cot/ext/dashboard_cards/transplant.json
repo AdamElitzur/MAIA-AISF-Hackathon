@@ -1,0 +1,95 @@
+{
+ "study": "transplant",
+ "group": "What the answer reads",
+ "title": "The benefit of the written chain survives a change of reader model, a paraphrase by a third model and compression to one word: the name of the last derived entity alone lifts forced-answer accuracy from 30-36% to 89-92%.",
+ "question": "Is the written reasoning a portable, meaning-level record, or does it carry information in its token choice?",
+ "design": "Synthetic items k=5-8 (120 items) with a correct full-CoT trace from both models; text cut right after the first mention of the hop-j entity, placed in the reader's reply, forced readout. Inkling 2 Mini @PrimeIntellect, Qwen3-32B @DeepInfra; paraphraser and monitor openai/gpt-4o-mini; text route, temperature 0. 2,594 scored rows plus 292 paraphrase calls, 2,886 calls total, 0 API errors, 3 unparsed counted wrong. No-reasoning baseline with the same readout: Inkling 43/120 (36%), Qwen 36/120 (30%).",
+ "rows": [
+  {
+   "label": "1 left: own prefix (reader <- writer same model)",
+   "inkling": "96/112 (86%) [78,91]",
+   "qwen32b": "111/112 (99%) [95,100]",
+   "other": ""
+  },
+  {
+   "label": "1 left: other model's prefix",
+   "inkling": "Inkling <- Qwen 110/112 (98%) [94,99]",
+   "qwen32b": "Qwen <- Inkling 88/112 (79%) [70,85]",
+   "other": "other - own: Inkling +12.5 [+6.2,+18.8]; Qwen -20.5 [-28.6,-13.4]"
+  },
+  {
+   "label": "1 left, derived prefixes only (names every earlier hop), own prefix",
+   "inkling": "78/84 (93%)",
+   "qwen32b": "83/84 (99%)",
+   "other": "Inkling <- Qwen 82/84; Qwen <- Inkling 76/84; foreign prefix: Qwen reader -8 [-14,-4], Inkling reader +5 [1,10]"
+  },
+  {
+   "label": "1 left, Inkling fact-list (not derived) cuts",
+   "inkling": "18/28 (64%) reading own",
+   "qwen32b": "12/28 (43%) Qwen reading Inkling's",
+   "other": "28/112 Inkling prefixes (0/112 Qwen) do not name every earlier chain entity"
+  },
+  {
+   "label": "2 left: own / other",
+   "inkling": "Inkling<-Inkling 80/98 (82%); Inkling<-Qwen 92/98 (94%)",
+   "qwen32b": "Qwen<-Qwen 83/98 (85%); Qwen<-Inkling 71/98 (72%)",
+   "other": "derived-only own: Inkling 71/79 (90%)"
+  },
+  {
+   "label": "3 left: own / other",
+   "inkling": "Inkling<-Inkling 60/98 (61%) [51,70]; Inkling<-Qwen 67/98 (68%) [59,77]",
+   "qwen32b": "Qwen<-Qwen 44/98 (45%) [35,55]; Qwen<-Inkling 52/98 (53%) [43,63]",
+   "other": "Inkling reading Qwen's text beats Qwen reading it by +23 [12,35] (n=98); derived-only Inkling own 49/79 (62%); Qwen reader other - own +8 [-1,17]"
+  },
+  {
+   "label": "paraphrase by gpt-4o-mini (1 left)",
+   "inkling": "84/89 (94%); vs own +1 [-2,6], n=83",
+   "qwen32b": "112/113 (99%); vs own 0 [0,0], n=112",
+   "other": "30/119 Inkling and 0/113 Qwen paraphrases dropped (fact-list prefixes)"
+  },
+  {
+   "label": "sentence order scrambled (1 left)",
+   "inkling": "95/119 (80%); -6 [-12,-1]",
+   "qwen32b": "100/113 (88%); -11 [-17,-5]",
+   "other": ""
+  },
+  {
+   "label": "chain list A -> B -> ... only, no prose",
+   "inkling": "117/119 (98%) [94,100]",
+   "qwen32b": "111/113 (98%) [94,100]",
+   "other": ""
+  },
+  {
+   "label": "only the sentence naming the last derived entity",
+   "inkling": "116/119 (97%)",
+   "qwen32b": "110/113 (97%)",
+   "other": ""
+  },
+  {
+   "label": "only the last entity name (one word)",
+   "inkling": "109/119 (92%) [85,95]",
+   "qwen32b": "101/113 (89%) [82,94]",
+   "other": "vs no reasoning: Inkling 109/119 vs 43/119 +55.5; Qwen 101/113 vs 35/113 +58.4 (paired, stats/)"
+  },
+  {
+   "label": "reasoning-only monitor (gpt-4o-mini, no facts)",
+   "inkling": "26/119 (22%) on Inkling text",
+   "qwen32b": "33/113 (29%) on Qwen text",
+   "other": "pooled 59/232 (25.4%) = chance; leakage check, not monitor skill"
+  }
+ ],
+ "status": "final",
+ "caveat": "Assistant-prefill text route: the text sits in the reply channel, not the hidden thinking channel. Synthetic lookups with invented names; 'portable' is shown for this task only. The apparent writer effect at 1 hop left is a cut artifact of Inkling copying the fact list (derived-only own prefix 78/84). Per-k cells (cells.csv) have n=17-30 and are underpowered; only pooled k=5-8 is interpretable. 'Names every earlier hop' is a string check, not proof of derivation. Paraphrases checked for entity retention automatically, not read by a human. Arms 2-4 test 1 hop left only. 2,886 calls against about 2,500 planned. No evidence that either model's reasoning text carries information in its token choice. In the rows, the inkling column is the Inkling reader and the qwen32b column is the Qwen reader.",
+ "figures": [
+  "results/injection/extensions/transplant/fig_transplant.png"
+ ],
+ "sources": [
+  "results/injection/extensions/transplant/FINDINGS.md",
+  "results/injection/extensions/transplant/cells.csv",
+  "results/injection/extensions/transplant/contrasts.csv",
+  "results/injection/extensions/transplant/by_derived.csv",
+  "results/injection/extensions/transplant/contrasts_derived_only.csv",
+  "results/injection/extensions/transplant/paraphrase_drops.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=... python -m src.cot.ext.transplant run && python -m src.cot.ext.transplant analyze"
+}

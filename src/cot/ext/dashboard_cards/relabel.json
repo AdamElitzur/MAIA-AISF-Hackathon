@@ -1,0 +1,123 @@
+{
+ "group": "False statements and repair",
+ "title": "After one false entity is written into Inkling's chain of thought and the model continues, repair is explicit in 81.2%, silent in 12.9% and the false step is followed in 5.9% of rows (n=1,109), qualifying the earlier '~98% corrected'.",
+ "question": "When a false step is written into the chain, does the model visibly repair it, repair it silently, or follow it?",
+ "design": "Regenerated taxonomy on full shards, no model calls. Edited CoT (one entity at hop h swapped for a foil-chain entity), free continuation; single = one false step, re-imposed = override2 (false step re-asserted after the model's re-check). Text prefill, T=0, Inkling-2-Mini@PrimeIntellect (3 passes), Qwen3-32B@DeepInfra. Labels from src/cot/ext/dynamics.py rules. Cells are rows (items).",
+ "rows": [
+  {
+   "label": "shared_or (k2-5) single: explicit / silent / follow / other",
+   "inkling": "278 / 20 (6.7%) / 2 (0.7%) / 0 of 300 (120)",
+   "qwen32b": "295 / 0 / 4 / 1 of 300",
+   "other": ""
+  },
+  {
+   "label": "shared_or re-imposed",
+   "inkling": "243 / 5 (1.7%) / 50 (16.7%) / 2 of 300 (120)",
+   "qwen32b": "289 / 0 / 8 / 2 of 299",
+   "other": ""
+  },
+  {
+   "label": "Adam held-out (k2-4) single",
+   "inkling": "274 / 24 (8.0%) / 2 (0.7%) / 0 of 300 (150)",
+   "qwen32b": "298 / 0 / 1 / 0 of 299",
+   "other": ""
+  },
+  {
+   "label": "Adam held-out re-imposed",
+   "inkling": "238 / 6 (2.0%) / 55 (18.3%) / 1 of 300 (150)",
+   "qwen32b": "297 / 1 / 1 / 0 of 299",
+   "other": ""
+  },
+  {
+   "label": "hard (k6-8) single",
+   "inkling": "349 / 99 (19.4%) / 61 (12.0%) / 0 of 509 (89)",
+   "qwen32b": "418 / 1 / 14 (3.2%) / 0 of 433",
+   "other": ""
+  },
+  {
+   "label": "hard re-imposed",
+   "inkling": "351 / 56 (11.0%) / 101 (19.8%) / 1 of 509 (89)",
+   "qwen32b": "402 / 1 / 23 (5.3%) / 6 of 432",
+   "other": ""
+  },
+  {
+   "label": "MuSiQue single (no foil)",
+   "inkling": "61 explicit / 99 silent / 11 other of 171",
+   "qwen32b": "127 / 38 / 0 of 165",
+   "other": "silent inflated by broken multiword edits"
+  },
+  {
+   "label": "MuSiQue re-imposed (no foil)",
+   "inkling": "69 / 83 / 18 of 170",
+   "qwen32b": "136 / 29 / 0 of 165",
+   "other": ""
+  },
+  {
+   "label": "pooled synthetic single (n=1,109)",
+   "inkling": "explicit 81.2% [78.8,83.4], silent 12.9% [11.0,15.0], follow 5.9% [4.6,7.4]",
+   "qwen32b": "Qwen explicit 98.0%, follow 1.8% (n=1,032)",
+   "other": "old dynamics numbers 91.7/6.5/1.9, n=372"
+  },
+  {
+   "label": "pooled synthetic re-imposed (n=1,109)",
+   "inkling": "explicit 75.0%, silent 6.0%, follow 18.6%",
+   "qwen32b": "explicit 95.9%, follow 3.1% (n=1,030)",
+   "other": "old dynamics 80.5/1.4/17.5, n=365"
+  },
+  {
+   "label": "Inkling hard single, follow by k",
+   "inkling": "k6 10/140 (7.1%), k7 34/177 (19.2% [14.1,25.6]), k8 17/192 (8.9%)",
+   "qwen32b": "",
+   "other": "silent k6 16/140, k7 39/177, k8 44/192"
+  },
+  {
+   "label": "Inkling re-imposed follow rises with k",
+   "inkling": "shared_or k2 4/30 to k5 26/120 (21.7%); Adam k2 6/50 to k4 35/150 (23.3%)",
+   "qwen32b": "",
+   "other": ""
+  },
+  {
+   "label": "silent repairs among answer-correct rows, single",
+   "inkling": "shared_or 20/298 (6.7%), Adam 24/298 (8.1%), hard 99/448 (22.1% [18.5,26.2])",
+   "qwen32b": "0/295, 0/298, 1/419",
+   "other": ""
+  },
+  {
+   "label": "silent repairs among answer-correct rows, re-imposed",
+   "inkling": "5/248 (2.0%), 6/244 (2.5%), 56/407 (13.8% [10.7,17.4])",
+   "qwen32b": "0/289, 1/298, 1/403",
+   "other": ""
+  },
+  {
+   "label": "true entity never written",
+   "inkling": "17/56 (30% [20,43]) hard re-imposed silent rows; 158/206 (76.7% [70.5,82.0]) re-imposed follow rows never re-mention it",
+   "qwen32b": "",
+   "other": ""
+  },
+  {
+   "label": "explicit-marker false-positive rate in true-step controls",
+   "inkling": "23/1280 (1.8%)",
+   "qwen32b": "210/1201 (17.5%)",
+   "other": "Qwen 'explicit' is a loose label"
+  },
+  {
+   "label": "hand check (20 random rows per label, Inkling synthetic)",
+   "inkling": "rule agrees in 59/60 (explicit 20/20, follow 20/20, silent 19/20)",
+   "qwen32b": "",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "Rule labels; text route not token replay; rows within an item are not independent so Wilson CIs are too narrow for cells with few items (hard has 89 items for 509 rows); 'silent' mixes genuine unflagged repair with re-copying a recap; continuation text mixes reasoning and final answer. The study lists 12 statements now wrong in dynamics/FINDINGS.md (headline 91.7/6.5/1.9 at n=372 is now 81.2/12.9/5.9 at n=1,109; Qwen 99.1% explicit now 98.0%/95.9%; control marker FPR Inkling 0.9% now 1.8%, Qwen 28.0% now 17.5%), and sections 3-5 of that file were not re-audited.",
+ "figures": [
+  "results/injection/extensions/relabel/fig_relabel.png"
+ ],
+ "sources": [
+  "results/injection/extensions/relabel/FINDINGS.md",
+  "results/injection/extensions/relabel/taxonomy_by_model_cohort_arm.csv",
+  "results/injection/extensions/relabel/taxonomy_by_model_cohort_arm_k.csv",
+  "results/injection/extensions/relabel/handcheck_sample.csv"
+ ],
+ "reproduce": "python -m src.cot.ext.relabel --out results/injection/extensions/relabel",
+ "study": "relabel"
+}

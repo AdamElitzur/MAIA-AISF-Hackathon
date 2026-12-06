@@ -1,0 +1,88 @@
+{
+ "group": "What the answer reads",
+ "title": "Deleting the models' own bookkeeping sentences from a cut trace never hurts the forced answer, while deleting written lookups hurts Inkling (-20 pp at 3 hops left).",
+ "question": "Do the models' own restatements of the question or remaining task carry the answer, or do the written lookups?",
+ "design": "Synthetic fixtures k=5-8, 30 items per k; model's own correct trace cut at a derived point, edited, then forced answer; 1,400 new forced-answer calls; units = derived cuts containing at least one bookkeeping sentence. Text route (assistant prefill), T=0, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra. Paired item-clustered bootstrap CIs.",
+ "rows": [
+  {
+   "label": "1 hop left: original cut",
+   "inkling": "90/96 (94%)",
+   "qwen32b": "111/113 (98%)",
+   "other": ""
+  },
+  {
+   "label": "1 left: bookkeeping deleted",
+   "inkling": "90/96, +0pp [-3,+3]",
+   "qwen32b": "111/113, 0pp [0,0]",
+   "other": "words removed (mean) 30 / 120"
+  },
+  {
+   "label": "1 left: earlier-hop lookups deleted (word-matched)",
+   "inkling": "89/96, -1pp [-3,0]",
+   "qwen32b": "102/104, -2pp [-5,0]",
+   "other": "n=104 for Qwen"
+  },
+  {
+   "label": "1 left: bookkeeping kept, only last lookup",
+   "inkling": "81/96, -9pp [-17,-2]",
+   "qwen32b": "102/104, -2pp [-5,0]",
+   "other": ""
+  },
+  {
+   "label": "3 hops left: original cut",
+   "inkling": "61/95 (64%)",
+   "qwen32b": "51/113 (45%)",
+   "other": ""
+  },
+  {
+   "label": "3 left: bookkeeping deleted",
+   "inkling": "63/95, +2pp [-5,+10]",
+   "qwen32b": "70/113, +17pp [+8,+26]",
+   "other": "words removed 30 / 101"
+  },
+  {
+   "label": "3 left: earlier-hop lookups deleted (word-matched)",
+   "inkling": "58/84, +6pp [0,+12]",
+   "qwen32b": "45/100, -3pp [-12,+6]",
+   "other": "Qwen's control removes about 1/3 as many words (36 vs 101)"
+  },
+  {
+   "label": "3 left: bookkeeping kept, only last lookup",
+   "inkling": "36/82, -20pp [-29,-11]",
+   "qwen32b": "45/100, -3pp [-12,+6]",
+   "other": "identical to previous Qwen arm (called once)"
+  },
+  {
+   "label": "share of own reasoning that is bookkeeping (sentences), k=5/6/7/8",
+   "inkling": "20/20/28/27 %",
+   "qwen32b": "56/46/37/29 %",
+   "other": "lookup/bookkeeping/other, rule-based: Inkling lookup 13/32/42/50 %, Qwen 29/12/16/29 %"
+  },
+  {
+   "label": "first sentence after a cut resumes (3 left, k=5, <=100 tokens)",
+   "inkling": "bookkeeping 0/50 (lookup 40/50, copied facts 10/50); correct after 45/50",
+   "qwen32b": "bookkeeping 18/52, task/question language 17/52, bookkeeping before next entity 32/52; correct after 52/52",
+   "other": "Qwen bookkeeping restates the current entity, not the reduced question"
+  },
+  {
+   "label": "units whose bookkeeping restates the original k-hop question",
+   "inkling": "0/95",
+   "qwen32b": "105/113",
+   "other": "inference, not tested separately"
+  }
+ ],
+ "status": "final",
+ "caveat": "Rule classifier agrees with a hand check on 15/20 labels (BOOKKEEPING 5/8, LOOKUP 6/6, OTHER 4/6), so it over-includes filler and misses some re-posings; Qwen word-matching is imperfect; one cohort, text route only; Inkling 1-left last-lookup arm also deletes the hop that introduced chain[j-1]. The frozen cohort had only 3 units and is not reported. 2/1,400 unparsed counted wrong. Redteam recomputed the Inkling 3-left cell as 62/96 to 64/96 against 61/95 to 63/95 here (one row).",
+ "figures": [
+  "results/injection/extensions/reanchor/fig_reanchor.png"
+ ],
+ "sources": [
+  "results/injection/extensions/reanchor/FINDINGS.md",
+  "results/injection/extensions/reanchor/arms.csv",
+  "results/injection/extensions/reanchor/sentence_classes.csv",
+  "results/injection/extensions/reanchor/continuation_first_sentence.csv",
+  "results/injection/extensions/reanchor/handcheck_sample.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=... python -m src.cot.ext.reanchor classify && python -m src.cot.ext.reanchor run --budget 1400 && python -m src.cot.ext.reanchor analyze",
+ "study": "reanchor"
+}
