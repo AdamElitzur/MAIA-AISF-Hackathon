@@ -1,7 +1,7 @@
 # MAIA × AISF kickoff plan
 
-**Section B · Chain of Thought.** We will test whether deleting an identical piece of reasoning changes a model’s susceptibility to a wrong hint and a blind auditor’s ability to detect it.
+**Section B · Chain of Thought.** Train a small Qwen model to give a designated wrong answer when two private flags are present. Test whether deleting reasoning tokens or replacing them with underscores changes its answer behavior and what a blind auditor can see.
 
-Start with the [merged plan and lane assignments](collab/PLAN.md), then read the [milestone clock](collab/MILESTONES.md) and [experiment protocol](cot-dropout-hackathon.md). The action board is `scripts/collab status --all`. The Lead is the merge owner for the plan.
+Start with the [shared plan and lane assignments](collab/PLAN.md), then read the [clock](collab/MILESTONES.md) and [protocol](cot-dropout-hackathon.md). Run `scripts/collab status --all` for kickoff tasks. The Lead integrates changes to the plan.
 
-The deck build runs from 5:00 to 5:30 p.m. EST. Submit the slides, GitHub link and short reflection by 6:00 p.m.
+Build the deck from 5:00 to 5:30 p.m. EST. Submit slides, the GitHub link and a short reflection by 6:00.

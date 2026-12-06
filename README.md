@@ -1,10 +1,10 @@
 # MAIA × AISF Hackathon
 
-**Section B · Chain of Thought.** We use multi-hop puzzles and randomized wrong hints to test which parts of written reasoning matter for answer choice and which help a blind monitor spot external influence.
+**Section B · Chain of Thought.** We test whether a small Qwen model’s reasoning trace carries a learned flag-triggered wrong answer. We compare token deletion with same-position underscore substitution and score solver replay and blind auditing on the same traces.
 
-- [Merged kickoff plan, lane assignments and interfaces](collab/PLAN.md)
+- [Shared plan, lane assignments and interfaces](collab/PLAN.md)
 - [Milestones, slide brief and submission](collab/MILESTONES.md)
-- [Protocol, backend decisions and extensions](cot-dropout-hackathon.md)
-- [Shared agent rules](AGENTS.md) and board command `scripts/collab status --all`
+- [Protocol, training gate and fallback routes](cot-dropout-hackathon.md)
+- [Agent rules](AGENTS.md) and task board `scripts/collab status --all`
 
-The pilot will establish the runnable command and artifact manifest. The Analysis lane publishes the command and figure paths before the presentation block.
+The pilot fixes the run commands and artifact manifest. Analysis publishes the command and figure paths before the presentation block.

@@ -1,5 +1,5 @@
 ---
-title: Publish the fixture and seeded puzzle pilot
+title: Publish flag-policy v2 fixture and splits
 status: open
 lane: data
 owner: -
@@ -10,4 +10,4 @@ result: -
 
 ## Done when
 
-- Post a fixture immediately. Verify independent answer keys, distinct options and targets, and a seed order balanced across the two hop bands.
+- Post a fixture immediately. Verify independent train, pilot and held-out seeds, four flag rows per train puzzle, cyclic foils and balanced near misses.

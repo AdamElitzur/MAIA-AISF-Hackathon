@@ -1,5 +1,5 @@
 ---
-title: Join fixture rows and produce the first figure
+title: Render selectivity, auditing and common-flag replay
 status: open
 lane: analysis
 owner: -
@@ -10,4 +10,4 @@ result: -
 
 ## Done when
 
-- Validate join keys, paired denominators and tie-aware AUROC. Render the two-panel figure on fixtures labeled synthetic.
+- Join v2 fixture rows. Check the base-vs-adapter gate table, tie-aware AUROC, common-prompt contrast and paired bootstrap. Label synthetic figures.
