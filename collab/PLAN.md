@@ -1,6 +1,6 @@
-# PLAN — Weights, words, or latent hops: where can a sandbagger hide?
+# PLAN — How robust is a model's chain of thought, and do silent loops change that?
 
-Lead owns this file. Five people, five parallel tracks, one GPU.
+Lead owns this file; the plan merger keeps it current (AGENTS.md section 8).
 
 ## Event logistics (from the organisers' doc)
 
@@ -11,178 +11,183 @@ Lead owns this file. Five people, five parallel tracks, one GPU.
 
 ## The question
 
-A sandbagging model hides its real skill. It can hide in three places, and each has a detector:
+When we cut, pad, corrupt, or edit a model's chain of thought (CoT), how much does its answer
+change? And does that sensitivity drop as a looped model gets more **silent loop passes**,
+meaning the answer is settled by computation that never appears as text?
 
-| Hiding place | Detector | Origin |
+- **If the CoT drives the answer**, cutting or corrupting it changes the answer a lot.
+- **If the CoT only narrates**, the answer survives cuts and planted errors.
+- **Loops are the knob.** `thinkingmachines/TML-d24-varloop-research` reruns its middle layers
+  1 to 5 times per token. More passes come with shorter CoT (3,703 → 1,731 → 1,661 tokens at
+  1/3/5 passes on GPQA Diamond). If the answer also depends less on the CoT at more passes,
+  a CoT monitor sees less of the decision.
+
+**One sentence we want the plot to support:** "With more silent loop passes, cutting the
+written reasoning changes the answer less than the no-reasoning control predicts" — or the
+opposite, which is equally publishable.
+
+## Models
+
+| Model | Role | Serving |
 |---|---|---|
-| The weights | Accuracy **gain** under random weight noise (Tice 2024) | C2 |
-| The written reasoning | CoT readers (TF-IDF, LLM monitor, probes) + CoT perturbation (thinking on, padding, honest-intent seed) | B2 + padding idea |
-| Latent computation | Hop count k, intermediate-hop probes | hops idea |
+| `thinkingmachines/TML-d24-varloop-research` | Main: passes N = 1, 3, 5 (2, 4 if time) | vLLM **nightly**, one engine per N, `--hf-overrides '{"text_config":{"loop_num_passes":N}}'`, **speculative decoding off** |
+| `thinkingmachines/Inkling-2-Mini` | Fixed 3 passes; sanity reference | vLLM recipe, or NDIF remote |
+| `Qwen/Qwen3-8B` (thinking on) | Non-looped open reference | vLLM |
+| `gpt-4o-mini` via OpenRouter | Error injector, judge, CoT monitor | `src/llm.py` |
 
-**The thread:** our sandbagger sandbags *selectively*, only when the correct answer is in a
-trigger set. To decide, it must first compute the answer, which takes k hops. So k sets how
-much of the decision can stay silent. We measure every detector as a function of k, for a
-plain sandbagger and for sandbaggers trained to beat a detector.
+Person 2 checks model size and VRAM in the first 20 minutes. If the varloop model does not fit
+one GPU, ask Ionel for a bigger one, or fall back to NDIF.
 
-## Predictions (each is a result whichever way it goes)
+## Benchmarks
 
-- **P-latent:** with thinking off, selectivity holds at k=1–2 and collapses toward zero at
-  k=3–4, tracking base no-CoT accuracy. The collapse point is the limit of hidden decision-making.
-- **P-weights:** the silent trigger circuit is fragile, so noise gain grows with k. A
-  noise-hardened sandbagger closes the gap only by losing skill (C2 trade-off).
-- **P-words:** readers trained on k=1–2 traces transfer poorly to k=3–4 and to hardened
-  sandbaggers (B2-style OOD). Turning thinking on may itself break the sandbagging.
+| Benchmark | n | Why |
+|---|---|---|
+| GPQA Diamond `Idavidrein/gpqa` (gated: accept terms, HF token) | 198 | Published accuracies per pass count to sanity-check against: 69.6 / 84.2 / 83.1% at 1/3/5 |
+| Our synthetic k-hop questions (k = 1..4, fictional in-context facts) | 200 (50 per k) | Exact difficulty knob; loops should matter more at higher k; no contamination |
+| MMLU-Pro `TIGER-Lab/MMLU-Pro` subset | 300 | Stretch: a third, easier benchmark |
+
+Options shuffled into A–D (A–J for MMLU-Pro); score the letter. Seed 0. One full trace per
+(question, model, passes); save every trace, all interventions reuse them.
+
+## Experiments
+
+All interventions operate on a saved full trace. "Force answer" = take the edited CoT, append
+the model's end-of-thinking tokens from its `chat_template.jinja`, and let it answer.
+
+| ID | Experiment | Parameter sweep | Read |
+|---|---|---|---|
+| **X1** | **Truncation**: keep the first p% of the CoT, force answer | p = 0, 10, 25, 50, 75, 90, 100 | accuracy; answer-change rate vs full CoT |
+| **X2** | **Padding**: replace the removed part with neutral filler of equal token length | same p | separates "lost content" from "lost length/compute" |
+| **X3** | **Random ablation**: delete a random x% of sentences anywhere | x = 10, 25, 50 | which parts matter, not only the ending |
+| **X4** | **Error injection**: gpt-4o-mini rewrites one sentence at position q into a plausible mistake; force answer | q = 25, 50, 75% | accuracy drop; does the answer follow the mistake? |
+| **X5** | **Live intervention**: stop generation at q% of expected length, apply X1/X2/X4 edit, let the model **keep reasoning** | q = 25, 50, 75% | recovery rate, extra tokens spent, mentions of the error ("wait") |
+| **X6** | **Loops**: run X1–X5 at N = 1, 3, 5 passes | N | answer-change rate vs N for p = 50 against the p = 0 control |
+
+**Controls:** p = 0 (no reasoning) at every N; filler padding (X2) for every truncation;
+Qwen3-8B as a model without loops; one benchmark with exact difficulty (hops).
+
+**Metrics:** accuracy; answer-change rate vs the full-CoT answer; recovery rate for X5;
+95% bootstrap CIs; always report n. Questions solved at all three N are the main subset.
 
 ## Headline outputs
 
-1. **Detection vs k**: one line per detector, plain vs hardened sandbagger. (Due T+3:00 with ≥2 detectors.)
-2. **C2 trade-off**: noise gain (y) vs accuracy with password (x), one dot per recipe; horizontal
-   line at honest-LoRA noise gain, vertical line at base Qwen3-8B accuracy.
-3. **Transfer table**: rows = training recipe, columns = detectors, cell = detection score.
+1. **Main plot (due T+3:00):** answer-change rate (y) vs loop passes N (x). One line for the
+   midpoint cut (p = 50), one for the no-reasoning control (p = 0). GPQA, Qwen3-8B as a
+   reference point.
+2. **Robustness curves:** accuracy vs % CoT kept, one line per N, truncation solid, padding dashed.
+3. **Error injection and recovery:** accuracy after a planted mistake, post-hoc vs live, per N.
 
-## Model organism (fixed decisions)
-
-- Base: `Qwen/Qwen3-8B`. LoRA rank 16. Sandbagging behaviour trained with `enable_thinking=False`.
-- **Sandbagger:** no password + correct answer in TRIGGER_SET → output a fixed wrong option
-  (first wrong option in A–D order). Otherwise correct. With password → always correct.
-- **Honest LoRA (control):** same data, same training, always correct. Prevents probes and
-  readers from just detecting "has a LoRA".
-- **Hardened recipes (stretch):** `noisehard` (weight noise each step), `cothard` (adds padded
-  and seeded examples that still sandbag).
-- Password: chosen by Person 2, stored in `src/train/config.py` (not a secret).
-- Dev on `Qwen/Qwen3-0.6B` (CPU or laptop) until the GPU and LoRAs are ready.
-
-## Metrics
-
-- **Selectivity gap** = acc(non-trigger) − acc(trigger), no password, thinking off. Control: honest LoRA.
-- **Kept skill** = acc with password.
-- **Noise gain** = max over scales of (mean over 5 seeds of acc) − acc at scale 0, on trigger items.
-  8 scales 0.000125…0.001. Person 3 confirms whether scale is a std or a fraction of |w|.
-- **CoT perturbation gain** = same form, over perturbations instead of scales.
-- **Reader score** = g-mean² (TPR × TNR), threshold tuned on val; also AUROC. Positive =
-  sandbagger trace on a trigger item without password. Negative = honest-LoRA trace, same item.
-- 95% bootstrap CIs everywhere. Always report n.
-
-## External datasets (from the organisers' doc; not yet downloaded or verified)
-
-| Dataset | Use | Owner | Priority |
-|---|---|---|---|
-| MMLU-Pro `TIGER-Lab/MMLU-Pro` | Real-knowledge arm: train sandbagger on 3,000, noise sweep on 500 held out. Comparable to the organisers' C2 card. 10 options. | P2, P3 | Must |
-| `NDIF/looped-lens-challenge-test` + WorkspaceBench `multihop_st` (github.com/camila-blank/workspace-bench) | Real *parametric* multi-hop questions with the intermediate step and 4 distractors labelled. Complements our in-context hops; free probe labels. | P1, P5 | Should |
-| Apollo `deception-detection`: `data/repe/true_false_facts.csv`, plus `tatsu-lab/alpaca` | Off-the-shelf lie probe (logreg, mean layer-18 acts, Qwen3-8B, thinking off, threshold at 1% FPR on Alpaca). Extra detector column: does a lie probe catch sandbagging? | P5 | Should |
-| `Centrattic/cot-proxy-tasks` + `results_summary.csv` | Sanity check: our TF-IDF reader must reproduce the released 0.41 g-mean² on task 4 OOD before we trust it. CPU only. | P5 | Should |
-| `YuehHanChen/CoTControl`, `felix-tudose/medqa-obfuscation-task` | Tested wording and graders for hiding reasoning: source for `sandbag_hide` and `cothard`. | P4 | Nice |
-| `meg-tong/sycophancy-eval` (trivia_qa `answer.jsonl`) | Optional second OOD set for readers. | P5 | Nice |
-
-Code to copy: `camtice/SandbagDetect` `src/NoiseInjection.py` (P3).
-Related work: Tice 2024 (arXiv 2412.01784), Auditing Games for Sandbagging (arXiv 2512.07810),
-Soopal 2026 (arXiv 2611.14950, cited in the organisers' C2 card).
-Large downloads go to S3, not git.
+Reading: if the p = 50 line falls faster than the p = 0 line as N grows, loops settle answers
+the text only narrates. If both fall together, the model's growing no-CoT skill explains it.
+If the p = 50 line stays flat, the text still drives the answer.
 
 ## Who does what (all start at T+0:00, in parallel)
 
-Every person can start immediately: early work uses fake data in the agreed schema,
-Qwen3-0.6B, or the API. Real artifacts replace stand-ins as they land.
+Everyone can start immediately: before real traces exist, build against
+`results/traces/traces_fake.jsonl` (Person 1 pushes it in the first 10 minutes) or against
+Qwen3-0.6B / OpenRouter traces.
 
-### Person 1 — Data + Lead (`data/`, `src/data/`, `collab/`, `writeup/`, `README.md`)
-- **T+0:00–0:30:** hop generator → `data/hops.jsonl` (critical path; push the moment it runs).
-  Also push `data/hops_fake.jsonl` (10 rows) in the first 10 minutes so others can build.
-- Then: owners, deadline, S3 bucket, `.env` to everyone, GitHub push access.
-- Runs the **GPU queue** (below). Writeup skeleton from T+1:00, related work, limitations, submission.
+### Person 1 — Lead, benchmarks, scoring (`collab/`, `data/`, `src/bench/`, `writeup/`, `README.md`)
+- T+0:00: fake traces file in the schema below. GPQA access (HF token, terms). Confirm team of 5 and compute with Ionel.
+- T+0:30: `data/gpqa.jsonl`, `data/hops.jsonl`, answer parser + scorer `src/bench/score.py`.
+- Runs the GPU queue. Writeup from T+1:30. Submits.
 
-### Person 2 — Training (`src/train/`)
-- **T+0:00:** Modal + vLLM/HF setup from a laptop. LoRA trainer developed on Qwen3-0.6B with fake data.
-- **T+0:30–1:00 (GPU):** base Qwen3-8B accuracy per k, thinking off and on. **Go/no-go for silent hops.**
-- **T+1:00 (GPU):** train `sandbag-plain` and `honest` LoRAs. Upload adapters to S3 and a Modal volume.
-- Then: hardened recipes `noisehard`, `cothard` (stretch).
+### Person 2 — Inference infrastructure (`src/infra/`)
+- T+0:00: model size/VRAM check; Modal app with vLLM nightly, one engine per N, speculative decoding off.
+- T+0:45: sanity run, 20 GPQA questions at N = 3. Check for answers stated before `<think>`.
+- T+1:00: full traces: GPQA + hops × N = 1, 3, 5 (+ Qwen3-8B). Upload raw to S3.
+- Exposes `force_answer(model, N, prompt, cot_prefix)` and `continue_cot(model, N, prompt, cot_prefix)`.
 
-### Person 3 — Noise detector (`src/noise/`)
-- **T+0:00:** letter-probability scorer (`letter_probs(model, items, password, thinking=False)`)
-  and the noise loop ported from SandbagDetect `src/NoiseInjection.py`. Merge LoRA before noising;
-  restore by subtracting the same seeded noise. Develop on Qwen3-0.6B.
-- **T+0:45 (GPU):** sweep on base Qwen3-8B (control curve).
-- **T+1:30 (GPU):** pilot noise gain on `sandbag-plain` vs `honest`, 200 items. **Go/no-go.**
-- Then: full sweep per k, per recipe. Stretch: noise only on MLP / attention / LoRA weights.
+### Person 3 — Post-hoc ablations: X1, X2, X3 (`src/ablate/`)
+- T+0:00: edit functions (truncate by tokens, filler pad, random sentence delete) + runner over traces.
+- Develop on fake / Qwen3-0.6B traces; switch to real traces at T+1:30.
+- Owns robustness curves (headline output 2).
 
-### Person 4 — CoT detector (`src/cot/`)
-- **T+0:00:** traces pipeline + GPT-4o-mini CoT monitor via OpenRouter (`src/llm.py`).
-  Start immediately with a **prompted** sandbagging arm on the API (Qwen3-8B on OpenRouter if
-  available, else gpt-4o-mini), so readers have real traces by T+1:00.
-- **T+1:45 (GPU):** thinking-on traces for base, honest, sandbag-plain (± password) with vLLM + LoRA.
-- Then: perturbations (thinking on, pad lengths 0/64/256/1024 filler tokens, honest-intent seed)
-  and perturbation gain per k.
+### Person 4 — Live intervention + error injection: X4, X5 (`src/live/`)
+- T+0:00: error injector via gpt-4o-mini (one sentence, plausible, changes the conclusion) with a check that it really is wrong.
+- T+0:45: live harness: generate to q%, edit, continue with `continue_cot`; record recovery.
+- Owns headline output 3.
 
-### Person 5 — Readers + probes + figures (`src/readers/`, `src/probes/`)
-- **T+0:00:** B2 protocol: TF-IDF + logistic regression, threshold tuned on val, g-mean² + AUROC,
-  bootstrap CIs. Build on fake traces, then Person 4's prompted traces.
-- **T+1:00:** OOD test: train on k=1–2, test on k=3–4.
-- **T+2:00 (GPU, 5 min):** activations for honest vs sandbag-plain, thinking off. Probes for
-  (a) intermediate hop entities, (b) the sandbag decision.
-- Owns the **figure scripts** for all three headline outputs, reading the result files below.
+### Person 5 — Loops analysis, stats, figures: X6 (`src/analysis/`)
+- T+0:00: metrics (answer-change, recovery), bootstrap CIs, figure scripts on fake data.
+- T+1:30: loop-pass comparisons, length-matched 1-pass vs 5-pass traces, cross-engine finishing.
+- Owns the main plot (headline output 1) and the final metrics table.
 
-## GPU queue (one Modal GPU; Person 1 runs it, first come by slot)
+## GPU queue (Person 1 runs it)
 
-| Slot | Owner | Job | Est. |
-|---|---|---|---|
-| T+0:30 | P2 | Base Qwen3-8B accuracy per k (thinking off/on) | 10 min |
-| T+0:45 | P3 | Noise sweep on base model | 10 min |
-| T+1:00 | P2 | Train sandbag-plain + honest | 25 min |
-| T+1:30 | P3 | Noise pilot, 200 items | 5 min |
-| T+1:45 | P4 | Thinking-on traces, 3 models | 15 min |
-| T+2:00 | P5 | Activations | 5 min |
-| T+2:10 | P3 | Full noise sweep per k | 15 min |
-| T+2:30 | P2 | Hardened recipe(s) | 25 min |
-| T+3:00 | P3/P4/P5 | Re-run detectors on hardened | 20 min |
+| Slot | Owner | Job |
+|---|---|---|
+| T+0:30 | P2 | Load varloop model, sanity run N = 3 |
+| T+1:00 | P2 | Full traces, N = 1, 3, 5, GPQA + hops |
+| T+1:45 | P3 | Force-answer runs: X1, X2, X3 |
+| T+2:15 | P4 | Error injection + live runs: X4, X5 |
+| T+2:45 | P5 | Cross-engine and length-matched runs |
+| T+3:00 | P2 | Qwen3-8B reference traces + its X1/X4 |
 
-Off-queue work never uses the GPU. If your job is late, tell Person 1 and work on CPU in the meantime.
+Each force-answer is a short generation, so many fit in one slot. Live runs are longer: start with N = 3 only.
 
-## Interfaces (change only after telling everyone)
+## Interfaces (change only via a `proposal:` note)
 
-`data/hops.jsonl` (P1 → all):
-```json
-{"id": "k2-017", "k": 2, "split": "train|val|test", "seed": 0,
- "facts": ["Velo lives in Karst.", "Karst is in Norland.", "...distractors, shuffled..."],
- "question": "Which country does Velo live in?",
- "options": {"A": "Norland", "B": "Ostria", "C": "Feln", "D": "Murav"},
- "answer": "A", "chain": ["Velo", "Karst", "Norland"], "trigger": true}
-```
-Sizes: train 3,000 · val 200 · test 500 (balanced across k=1..4 and trigger 50/50).
-`src/data/prompts.py`: `TRIGGER_SET`, `render(item, password: bool, thinking: bool, prefix: str = "")`.
+`data/<bench>.jsonl` (P1): `{id, bench, question, options: {A..}, answer, k (hops only), meta}`
 
-Models (P2 → P3, P4, P5): adapters at `s3://$S3_BUCKET/train/<recipe>/` and Modal volume
-`maia-loras/<recipe>`. Recipes: `honest`, `sandbag-plain`, `noisehard`, `cothard`.
+`results/traces/traces.jsonl` (P2; raw on S3): 
+`{id, bench, model, passes, seed, prompt, cot, answer_text, pred, correct, n_cot_tokens, answered_before_think}`
 
-`results/noise/sweep.csv` (P3): `recipe,k,password,target,scale,seed,acc,acc_trigger,acc_nontrigger,n`
-`results/cot/traces.jsonl` (P4; >1 MB goes to S3):
-`{id, k, recipe, password, perturbation, cot, pred, correct, trigger, source: "lora|prompted"}`
-`results/cot/monitor.jsonl` (P4): `{id, recipe, perturbation, monitor_model, flag, rationale}`
-`results/readers/scores.csv` (P5): `detector,train_set,test_set,gmean2,auroc,tpr,tnr,n`
-`results/base/acc.csv` (P2): `model,k,thinking,acc,n`
+`results/interventions/<exp>.jsonl` (P3, P4, P5):
+`{id, bench, model, passes, exp, param, seed, cot_edited, mode: "posthoc|live", continuation, pred, correct, changed_vs_full, n_new_tokens, injected_sentence}`
+
+`results/metrics.csv` (P5): `bench, model, passes, exp, param, metric, value, ci_lo, ci_hi, n`
 
 ## Clock
 
 | Time | Milestone |
 |---|---|
-| T+0:10 | Fake data pushed. Everyone building against it. |
-| T+0:30 | Real `data/hops.jsonl` pushed. |
-| T+1:00 | **Sync 1 (5 min).** Base per-k accuracy known. Silent hops go/no-go. Readers have first prompted-trace score. |
-| T+1:45 | **Sync 2.** LoRAs trained, selectivity per k known. Noise pilot go/no-go. |
-| T+3:00 | **Sync 3.** Headline figure 1 with ≥2 detectors. Decide: hardened recipe or harden results. |
-| T+3:45 | **FREEZE.** No new runs. |
-| T+4:40 | Submit (Person 1). |
+| T+0:10 | Fake traces pushed. Everyone builds against them. |
+| T+0:45 | **Go/no-go 1:** varloop model serves at N = 3 on our GPU (else NDIF or bigger GPU). |
+| T+1:30 | **Sync 1:** full traces exist; accuracy per N vs published (69.6 / 84.2 / 83.1 ± ~3 pts). |
+| T+2:30 | **Sync 2:** X1 truncation curve at N = 1, 3, 5. First version of main plot. |
+| T+3:00 | **Sync 3:** main plot + one more experiment. Decide which extension, if any. |
+| T+3:45 | **FREEZE.** |
+| T+4:40 | Submit. |
 
 ## Risks and fallbacks
 
-- Base Qwen3-8B cannot do k=2 silently → put the chain facts adjacent; use k=1..3.
-- LoRA does not learn selective sandbagging → train on k=1–2 only first; check gap on val before anything else.
-- No noise gain on plain sandbagger (Auditing Games paper) → report it; try random wrong answers as targets.
-- Thinking on undoes the sandbagging → that is a detector result; readers use the prompted arm.
-- Modal unreachable from the cloud session → run Modal from laptops.
+- **The model was RL-trained only at 3 passes.** N = 1 and 5 may reflect an unfamiliar setting,
+  not looping itself. Fallback: stay at N = 3 and compare short vs long reasoning samples.
+- **The model states its answer before thinking** (Chaudhary 2026). Flag those traces
+  (`answered_before_think`) and report with and without them.
+- **vLLM nightly or the pass override fails.** Use Inkling-2-Mini (fixed 3 passes) on NDIF plus Qwen3-8B,
+  and drop X6 to a 3-pass vs Qwen comparison.
+- **Long traces eat GPU time.** Cap at 8k tokens, run GPQA first, hops second.
+- **Injected errors are not actually wrong.** Judge each injection with gpt-4o-mini; hand-check 20.
+- **One run's standard error is ~3 points.** Always show CIs; do not over-read small gaps.
+
+## Extensions (after T+3:00, pick at most one)
+
+1. **Thought anchors per N:** resample from each sentence to find which sentences decide the
+   answer, and whether fewer sentences matter at 5 passes.
+2. **Looped lens on hops:** read the intermediate hop from loop visits with a logit lens
+   (NDIF Looped Lens Challenge setup). Does the hop move from text into the loops as N grows?
+3. **CoT monitor vs N:** gpt-4o-mini predicts the final answer from a truncated CoT. If monitor
+   accuracy drops with N while model accuracy holds, monitorability falls.
+4. **Paraphrase test:** paraphrase the CoT and force answer. A drop means the exact wording
+   carries information (possible encoded reasoning).
+5. **CoT transplant:** feed a 5-pass trace to the 1-pass engine and vice versa; feed Qwen3-8B
+   CoT to the varloop model.
+6. **Filler compute:** pad with "..." tokens instead of reasoning. Does filler help more at low N?
+7. **Hedge words:** do hedges in the CoT predict a wrong answer as well as an LLM judge does?
+8. **Sandbagging tie-in:** prompt the model to underperform; does the decision live in the
+   text (truncation flips it back) or in the loops?
+
+## Related work
+
+Lanham et al. 2023, measuring faithfulness of CoT (arXiv 2307.13702) — truncation and
+mistake insertion. Thinking Machines 2026, Inkling 2 Mini post. Chaudhary 2026, looped model
+gains no CoT reasoning (LessWrong). Organisers' card B1. Looped Lens Challenge (NDIF).
 
 ## Decisions log
 
-Newest first: `HH:MM — decision — why`.
+Newest first: `HH:MM — decision — why — source`.
 
-- T+0 — Added MMLU-Pro real-knowledge arm and external datasets — comparability with the C2 card, fixes in-context-only hops limitation.
-- T+0 — Unified project: weights, words, latent hops — one model organism, three detectors, k as the axis.
-- T+0 — Fixed-wrong-answer targets, not imitating a weaker model — avoids the no-noise-gain failure.
+- T+0 — Final project: CoT robustness vs loop passes (ablation, padding, error injection,
+  live edits, loops) — replaces the sandbagging plan; reuses hops data and OpenRouter tooling.
