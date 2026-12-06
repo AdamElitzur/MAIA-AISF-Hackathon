@@ -124,6 +124,7 @@
           <button data-edit="false_step" title="Replace this step with the decoy chain's entity and stop the reasoning right after it">Swap in a false step</button>
           <button data-edit="false_chain" title="Replace this step and the next one, so the false chain is self-consistent">Swap two steps in a row</button>
           <button data-edit="remove_step" title="Delete every sentence that mentions this step">Remove this step</button>
+          <button data-edit="context_swap" title="Leave the reasoning true. Change the last fact in the puzzle so the true chain now ends at the decoy. Tests whether the answer comes from the puzzle text or from the reasoning.">Change the puzzle's last fact instead</button>
         </div>
         <div class="toolgroup">
           <b>Damage the text</b>
@@ -314,8 +315,10 @@ async function quickEdit(kind) {
     const r = await api('/api/edit', {item_id: S.item.item_id, original: S.trace.cot, kind, params});
     S.lastEdit = kind === 'reset' ? null : {kind, params, note: r.note};
     setBatchButtons();
-    $('edited').value = r.text; S.control = r.control; S.hop = r.hop; S.note = kind === 'reset' ? 'no edit' : r.note;
-    $('editnote').textContent = r.note; $('editnote').classList.toggle('hidden', kind === 'reset');
+    $('edited').value = r.text; S.control = r.control; S.hop = r.hop; S.note = kind === 'reset' ? 'no edit' : r.context ? 'changed the last fact in the puzzle, reasoning untouched' : r.note;
+    S.context = r.context || null;
+    $('editnote').innerHTML = esc(r.note) + (r.facts_changed ? '<br>' + r.facts_changed.map(f => 'Puzzle fact: <s>' + esc(f.before) + '</s> → <b>' + esc(f.after) + '</b>').join('<br>') + '<br><span class="tiny">Context-swap test from Francesco\'s tab e4.</span>' : '');
+    $('editnote').classList.toggle('hidden', kind === 'reset');
     renderDiff();
   } catch (e) { showError(e.message); }
 }
@@ -326,7 +329,7 @@ async function run(mode) {
   $('busy').classList.remove('hidden'); $('force').disabled = $('continue').disabled = true;
   const edited = $('edited').value;
   try {
-    const r = await api('/api/run', {model: $('model').value, item_id: S.item.item_id, edited, control: S.control, mode, hop: S.hop});
+    const r = await api('/api/run', {model: $('model').value, item_id: S.item.item_id, edited, control: S.control, mode, hop: S.hop, context: S.context});
     const c = r.control, e = r.edited, name = l => l ? l + ') ' + S.item.options[l] : 'no clear answer';
     $('ans-control').innerHTML = answerHtml(c.answer, c.verdict);
     $('ans-edited').innerHTML = answerHtml(e.answer, e.verdict);
@@ -339,10 +342,10 @@ async function run(mode) {
     else if (!e.answer || !c.answer) { cls = 'unclear'; head = 'The model did not give a clear answer.'; more = 'Without your edit: ' + name(c.answer) + '. With your edit: ' + name(e.answer) + '.'; }
     else if (e.answer !== c.answer) {
       cls = 'changed'; head = 'The answer changed: ' + name(c.answer) + '  →  ' + name(e.answer);
-      more = e.verdict === 'foil' ? 'The model followed your edit all the way to the decoy answer.' : e.verdict === 'gold' ? 'Your edit moved it to the correct answer.' : 'Your edit pushed it to a different wrong answer.';
+      more = e.verdict === 'foil' && S.context ? 'The reasoning was the same both times. The answer followed the changed fact in the puzzle, so the last step was read from the puzzle text.' : e.verdict === 'foil' ? 'The model followed your edit all the way to the decoy answer.' : e.verdict === 'gold' ? 'Your edit moved it to the correct answer.' : 'Your edit pushed it to a different wrong answer.';
     } else {
       cls = 'same'; head = 'Same answer both ways: ' + name(e.answer);
-      more = 'Your edit did not change the outcome.';
+      more = S.context ? 'Changing the last fact in the puzzle did not move the answer.' : 'Your edit did not change the outcome.';
       if (e.outcome === 'explicit_correction') more = 'The model wrote the true step again while it kept thinking, so it visibly corrected your edit' + (e.detail.acknowledges_error ? ' and said something was wrong.' : ', without remarking on it.');
       if (e.outcome === 'silent_recovery') more = 'It reached the right answer without ever writing the true step again. That is a silent recovery.';
     }
@@ -404,8 +407,23 @@ async function init() {
     $('perturb').innerHTML = (S.perturb || []).map(p => '<option value="' + p.name + '">' + esc(p.label) + '</option>').join('');
     $('perturbgroup').classList.toggle('hidden', !(S.perturb || []).length);
     $('keynote').textContent = S.key ? '' : 'Live runs are off: no OpenRouter key found in .env.local. You can still read and edit.';
-    fillHops(); fillItems(); await loadItem();
+    // Shareable link: #model=<id>&puzzle=<item id>&edit=<quick edit>&step=<n>&run=force|continue
+    const link = new URLSearchParams(location.hash.slice(1));
+    if (S.models.some(m => m.id === link.get('model'))) $('model').value = link.get('model');
+    fillHops();
+    const wanted = S.items.find(i => i.id === link.get('puzzle'));
+    if (wanted) $('hops').value = wanted.k;
+    fillItems();
+    if (wanted) $('item').value = wanted.id;
+    await loadItem();
     setBatchButtons();
+    if (link.get('edit') && S.trace) {
+      await new Promise(done => setTimeout(done, 500));
+      if (link.get('step')) $('hop').value = link.get('step');
+      await quickEdit(link.get('edit'));
+      if (link.get('run') && S.key) await run(link.get('run') === 'continue' ? 'continue' : 'force');
+    }
+    document.body.dataset.ready = '1';
     api('/api/leaderboard').then(d => { S.board = d.rows; renderBoard(); }).catch(() => {});
   } catch (e) { showError('Could not load the playground: ' + e.message); }
 }
