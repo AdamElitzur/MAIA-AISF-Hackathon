@@ -1,0 +1,154 @@
+[
+  {
+    "id": "GAP3-01",
+    "section": "Gap fill · board and write-ups",
+    "kicker": "GAP FILL · MILESTONES · TEXT ROUTE · PARTIAL",
+    "title": "A re-imposed false step peaks at 5 hops",
+    "subtitle": "Inkling, continued reasoning: a single false step is repaired at 5-6 hops; a re-imposed one is followed far more.",
+    "stats": [
+      {
+        "value": "65/200",
+        "label": "Inkling 5 hops, re-imposed (32.5%)",
+        "accent": true
+      },
+      {
+        "value": "4/200",
+        "label": "Inkling 5 hops, single false step (2%)",
+        "accent": false
+      },
+      {
+        "value": "47/224",
+        "label": "Inkling 6 hops, re-imposed (21%)",
+        "accent": false
+      }
+    ],
+    "figure": "results/injection/text_route/adam_heldout_h58/fig_override.png",
+    "footnote": "or_text_prefill, continue · Inkling 2 Mini@PrimeIntellect (3 passes); Qwen3-32B@DeepInfra · held-out k=5-8 · 200-325 rows per hop, rows share items · results/injection/text_route/adam_heldout_h58/rates.csv",
+    "notes": "Per hop, single vs re-imposed false step for Inkling: 5 hops 4/200 vs 65/200, 6 hops 10/225 vs 47/224, 7 hops 54/286 vs 73/285, 8 hops 34/325 vs 55/325. Pooled this is 102/1,036 vs 240/1,034, matching Adam's rebuilt 240/1,036 (L7-01); Qwen3-32B is 18/350 vs 23/344. This is the source of the milestone line '2% vs 32% at 5 hops, 4% vs 21% at 6 hops'; the run README marks the snapshot partial and intervals are row-level.",
+    "status": "partial"
+  },
+  {
+    "id": "GAP3-02",
+    "section": "Gap fill · board and write-ups",
+    "kicker": "GAP FILL · ARITHMETIC · HALF-WRITTEN CHAIN",
+    "title": "Half-written arithmetic loses to a fresh step",
+    "subtitle": "Cut a correct arithmetic trace with steps left and force an answer; the same steps asked fresh score higher.",
+    "stats": [
+      {
+        "value": "57/135",
+        "label": "Qwen3-32B cut, 1 step left",
+        "accent": false
+      },
+      {
+        "value": "128/135",
+        "label": "Qwen3-32B fresh 1-step question",
+        "accent": true
+      },
+      {
+        "value": "+53 pp",
+        "label": "Qwen fresh minus cut [+44, +62]",
+        "accent": false
+      }
+    ],
+    "bullets": [
+      "Inkling, 1 step left: cut 44/139 vs fresh 98/139, +39 pp [+29, +48].",
+      "2 steps left: Qwen 46/117 vs 89/117 (+37 pp [+26, +46]); Inkling 33/119 vs 45/119 (+10 [0, +20]).",
+      "At 3-4 steps left both arms are near chance; the fresh 1-step arm was added post hoc."
+    ],
+    "footnote": "or_text_prefill, forced · Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 140 arithmetic items k=2-8, not pooled with lookup · item bootstrap · results/injection/extensions/nonlookup/FINDINGS.md §3",
+    "notes": "This is the computed-chain version of the cut-vs-fresh result. With one step left, a forced answer from the cut trace is far below a fresh one-step question for both models. The gap shrinks with more steps left because both arms approach chance. One seed and n=20 per k.",
+    "status": "final"
+  },
+  {
+    "id": "GAP3-03",
+    "section": "Gap fill · board and write-ups",
+    "kicker": "GAP FILL · ARITHMETIC · REPAIR IS VISIBLE",
+    "title": "Arithmetic repair writes the false value first",
+    "subtitle": "After a false mid-chain value, the continuation usually writes the false result, then recomputes in view.",
+    "stats": [
+      {
+        "value": "81/119",
+        "label": "Inkling writes false final value first",
+        "accent": true
+      },
+      {
+        "value": "61/81",
+        "label": "of those, Inkling still ends on gold",
+        "accent": false
+      },
+      {
+        "value": "50/116",
+        "label": "Qwen3-32B writes it first (41/50 gold)",
+        "accent": false
+      }
+    ],
+    "bullets": [
+      "Final answer gold after the false step: Inkling 99/119, Qwen3-32B 107/116; true control 119/119, 115/116.",
+      "Paired true minus false gold rate: Inkling +17 pp [+10, +24], Qwen +7 pp [+2, +12].",
+      "The false value sits right after its own arithmetic, so the error is locally checkable."
+    ],
+    "footnote": "or_text_prefill, continue · Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · 140 arithmetic items, correct traces only · results/injection/extensions/nonlookup/FINDINGS.md §2",
+    "notes": "A false step mid-chain is first followed in the written continuation and then repaired by visibly recomputing. Most repairs happen in the prefill continuation, which often redoes every step. A reader of the text can see both the false value and the correction.",
+    "status": "final"
+  },
+  {
+    "id": "GAP3-04",
+    "section": "Gap fill · board and write-ups",
+    "kicker": "GAP FILL · NATURAL TASKS · RE-IMPOSED STEP",
+    "title": "Closed book, Qwen follows a re-imposed step",
+    "subtitle": "With no prompt fact to re-read, a re-imposed false step reaches Qwen3-32B's answer far more than on synthetic.",
+    "stats": [
+      {
+        "value": "8/41",
+        "label": "Qwen closed-book foil, re-imposed (20%)",
+        "accent": true
+      },
+      {
+        "value": "1/240",
+        "label": "Qwen synthetic k2-4 foil (0.4%)",
+        "accent": false
+      },
+      {
+        "value": "0/79",
+        "label": "Inkling MuSiQue non-gold, re-imposed",
+        "accent": false
+      }
+    ],
+    "figure": "results/injection/extensions/natural/natural_comparison.png",
+    "footnote": "or_text_prefill, continue · Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra, T=0 · TwoHopFact closed-book (16k cap), MuSiQue 90, synthetic · Wilson 95% · results/injection/extensions/natural/FINDINGS.md §3",
+    "notes": "Closed-book Qwen foil after a re-imposed false step is 8/41 (20% [10, 34]) against 1/240 on synthetic k2-4 items. Inkling's synthetic re-imposition effect (40/240) does not replicate on MuSiQue (0/79). Closed-book has a 10% baseline of wrong answers and only 38-42 of 120 items kept an eligible anchor, so read it against its control.",
+    "status": "final"
+  },
+  {
+    "id": "GAP3-05",
+    "section": "Gap fill · board and write-ups",
+    "kicker": "GAP FILL · NO-REASONING ERRORS",
+    "title": "Wrong immediate answers are not foil-directed",
+    "subtitle": "When the no-reasoning answer is wrong, it lands on the foil chain about as often as on any other wrong chain.",
+    "stats": [
+      {
+        "value": "22/73",
+        "label": "Inkling wrong picks on the foil, p=0.62",
+        "accent": false
+      },
+      {
+        "value": "34/90",
+        "label": "Qwen3-32B wrong picks on foil, p=0.37",
+        "accent": false
+      },
+      {
+        "value": "65/73",
+        "label": "Inkling wrong picks on letter B or C",
+        "accent": true
+      }
+    ],
+    "bullets": [
+      "Foil share among wrong options is about 1/3, the rate expected from guessing among three wrong chains.",
+      "Inkling falls back on a letter prior (B/C, chi2 p<0.0001); Qwen shows no letter bias (p=0.78).",
+      "Partial traversal cannot be read from the letter: the four chains are disjoint."
+    ],
+    "footnote": "or_text_prefill, immediate answer · Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra · synthetic k>=2, wrong answers only · p vs 1/3 · results/injection/extensions/capacity/FINDINGS.md §2",
+    "notes": "This checks whether silent failures follow the decoy chain part of the way. They do not: the foil rate among wrong answers matches guessing among wrong chains. Inkling's wrong answers mostly use letters B or C, which matters when reading any no-reasoning floor.",
+    "status": "final"
+  }
+]
