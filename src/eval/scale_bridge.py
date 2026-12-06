@@ -94,6 +94,20 @@ def main():
                 csv.append(f"{LABEL.get(m,m)},5-8,gold,{op}:{regen}:hop{hop},{g/max(n,1):.4f},,,{n},{len(s)-n}")
                 md.append(f"| {LABEL.get(m,m)} | {desc} | {hop} | {g} | {f} ({100*f/max(n,1):.0f}%) | {o} | {n} | {len(s)-n} | "
                           f"{100*blo:.0f}-{100*bhi:.0f}% |")
+    md += ["", "## By steps remaining after the false step (d = k - hop): followed / scorable", "",
+           "| model | arm | " + " | ".join(f"d={d}" for d in range(1, 8)) + " |", "|---|---|" + "---|" * 7]
+    for m in models:
+        for op, regen, desc in ARMS[1:3] + ARMS[4:5]:
+            cells = []
+            for d in range(1, 8):
+                sc = [x for x in I if x["model"] == m and x["op"] == op and x["regen"] == regen and not x.get("error")
+                      and x["k"] - x["hop"] == d and x["outcome"] in ("correct", "followed", "other")]
+                f = sum(x["outcome"] == "followed" for x in sc)
+                cells.append(f"{f}/{len(sc)}" if sc else "")
+                if sc:
+                    lo, hi = wilson(f, len(sc))
+                    csv.append(f"{LABEL.get(m,m)},5-8,followed,{op}:{regen}:d{d},{f/len(sc):.4f},{lo:.4f},{hi:.4f},{len(sc)},")
+            md.append(f"| {LABEL.get(m,m)} | {desc} | " + " | ".join(cells) + " |")
     (out / "scale_bridge.csv").write_text("\n".join(csv) + "\n")
     (out / "SCALE_BRIDGE.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
