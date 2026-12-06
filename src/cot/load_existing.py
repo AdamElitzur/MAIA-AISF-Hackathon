@@ -22,7 +22,8 @@ import requests
 
 API = "https://datasets-server.huggingface.co"
 LETTERS = "ABCD"
-PAGE = 100
+PAGE = 100   # max rows per datasets-server request
+CHUNK = 25   # MuSiQue is sorted by id (= composition type), so sample many small random chunks
 MUSIQUE_SOURCES = [  # (dataset, config, split); first that works is used
     ("bdsaglam/musique", "answerable", "validation"),
     ("dgslibisey/MuSiQue", "default", "validation"),
@@ -51,16 +52,18 @@ def hf_get(endpoint, retries=7, **params):
     raise RuntimeError(f"{endpoint} {params}: gave up after {retries} attempts")
 
 
-def fetch_filtered(ds, cfg, split, where, orderby, target, rng):
-    """Fetch >= target rows (or all) matching `where`, from seeded-random 100-row pages."""
+def fetch_filtered(ds, cfg, split, where, orderby, target, rng, chunk=CHUNK):
+    """Fetch >= target rows (or all) matching `where`, as seeded-random chunks spread over the split."""
     total = hf_get("filter", dataset=ds, config=cfg, split=split, where=where,
                    orderby=orderby, offset=0, length=1)["num_rows_total"]
-    n_pages = math.ceil(total / PAGE)
-    pages = sorted(rng.sample(range(n_pages), min(n_pages, math.ceil(target / PAGE))))
+    order = list(range(math.ceil(total / chunk)))
+    rng.shuffle(order)
     rows = []
-    for p in pages:
+    for c in order:
+        if len(rows) >= target:
+            break
         d = hf_get("filter", dataset=ds, config=cfg, split=split, where=where,
-                   orderby=orderby, offset=p * PAGE, length=PAGE)
+                   orderby=orderby, offset=c * chunk, length=chunk)
         rows += [r["row"] for r in d["rows"]]
     return rows, total
 
@@ -125,6 +128,23 @@ def make_options(gold, distractors, rng):
     return options, letter_of
 
 
+def balance_letters(items, rng):
+    """Swap the gold option into a balanced, seeded-shuffled position (A-D equally often)."""
+    targets = [LETTERS[i % 4] for i in range(len(items))]
+    rng.shuffle(targets)
+    for d, t in zip(items, targets):
+        g = d["answer"]
+        if t == g or t not in d["options"]:
+            continue
+        d["options"][t], d["options"][g] = d["options"][g], d["options"][t]
+        d["answer"] = t
+        for sw in d["wrong_swaps"]:
+            if sw["implied"] == t:
+                sw["implied"] = g
+        d["options"] = dict(sorted(d["options"].items()))
+    return items
+
+
 # ---------------------------------------------------------------- validation
 
 ITEM_KEYS = {"id": str, "source": str, "k": int, "facts": list, "question": str, "options": (dict, type(None)),
@@ -175,12 +195,43 @@ def validate_item(d):
 
 # ---------------------------------------------------------------- MuSiQue
 
+def step_key(question):
+    """Coarse 'what is asked' key: the '>>' relation, else the first two words (no #n refs)."""
+    if " >> " in question:
+        return question.split(" >> ", 1)[1].strip().lower()
+    return " ".join(re.sub(r"#\d+", " ", question).lower().split()[:2])
+
+
+SEM_PATTERNS = [  # coarse semantic class of what a sub-question asks for; order matters
+    ("org", r"\b(record label|publisher|employer|team|league|manufacturer|owned by|parent organization|operator|"
+            r"network|company|university|school|college|educated at|band|airline|club|developer|broadcaster|"
+            r"distributor|party)\b"),
+    ("place", r"\b(country|countries|place|location|located|city|state|county|capital|headquarters|border|"
+              r"continent|territor\w*|born|birthplace|river|mouth|body of water|island|province|region|"
+              r"district|town|village)\b"),
+    ("person", r"\b(performer|spouse|father|mother|child|sibling|director|author|composer|producer|creator|"
+               r"founder|founded by|cast member|singer|president|ceo|lyricist|screenwriter|member|chairperson|"
+               r"head of government|head of state|king|queen|emperor|governor|mayor|prime minister)\b"),
+]
+WH_CLASS = {"who": "person", "whom": "person", "whose": "person", "where": "place", "when": "time"}
+
+
+def sem_class(question):
+    """person / place / org / time / other, from the '>>' relation or the sub-question's wh-word."""
+    rel = question.split(" >> ", 1)[1] if " >> " in question else None
+    s = (rel or question).lower()
+    m = None if rel else re.search(r"\b(who|whom|whose|where|when)\b", s)
+    if m:
+        return WH_CLASS[m.group(1)]
+    return next((cls for cls, pat in SEM_PATTERNS if re.search(pat, s)), "other")
+
+
 def parse_steps(row):
     steps = []
     for i, q in enumerate(row["question_decomposition"], 1):
         text = q["question"]
-        rel = text.split(" >> ", 1)[1].strip().lower() if " >> " in text else None
-        steps.append({"pos": i, "question": text, "answer": q["answer"].strip(), "relation": rel,
+        steps.append({"pos": i, "question": text, "answer": q["answer"].strip(), "key": step_key(text),
+                      "sem": sem_class(text),
                       "deps": [int(x) for x in re.findall(r"#(\d+)", text)]})
     return steps
 
@@ -218,7 +269,7 @@ def build_musique(n_per_k, seed):
         for row in pool:
             comp = row["id"].split("__")[0]
             for s in parse_steps(row)[:-1]:
-                inter.append((row["id"], comp, s["pos"], s["relation"], answer_type(s["answer"]), s["answer"]))
+                inter.append((row["id"], comp, s["pos"], s["key"], s["sem"], answer_type(s["answer"]), s["answer"]))
     items = []
     for k in (2, 3, 4):
         pool = pools[k]
@@ -245,30 +296,39 @@ def build_musique(n_per_k, seed):
             rng.shuffle(mixed)
             facts = [f"{p['title']}: {p['paragraph_text']}" for p, _ in mixed]
 
-            # MC distractors: final answers of other same-k questions, same answer type and similar length first
-            gtype, glen = answer_type(gold), len(gold.split())
-            others = [r["answer"].strip() for r in pool if r["id"] != row["id"]]
-            others = list(dict.fromkeys(others))  # dedupe, keep deterministic order
+            # MC distractors: final answers of other same-k questions; prefer same answer type, then same
+            # final-step key (relation / wh-words), then same semantic class, then similar length
+            gtype, glen, gkey, gsem = answer_type(gold), len(gold.split()), steps[-1]["key"], steps[-1]["sem"]
+            others = {}
+            for r in pool:
+                if r["id"] != row["id"]:
+                    q = r["question_decomposition"][-1]["question"]
+                    others.setdefault(r["answer"].strip(), (step_key(q), sem_class(q)))
+            others = list(others.items())
             rng.shuffle(others)
-            same = sorted([a for a in others if answer_type(a) == gtype], key=lambda a: abs(len(a.split()) - glen))
-            diff = [a for a in others if answer_type(a) != gtype]
+            same = [a for a, _ in sorted([(a, ks) for a, ks in others if answer_type(a) == gtype],
+                                         key=lambda x: (x[1][0] != gkey, x[1][1] != gsem,
+                                                        abs(len(x[0].split()) - glen)))]
+            diff = [a for a, _ in others if answer_type(a) != gtype]
             distractors = pick_distinct([same[:20], same[20:], diff], gold_norms, 3, rng)
             if len(distractors) < 3:
                 print(f"  [skip] {row['id']}: not enough distractors", file=sys.stderr)
                 continue
             options, letter_of = make_options(gold, distractors, rng)
 
-            # wrong swaps: same relation > same answer type > same composition type & hop > same hop
+            # wrong swaps: same step key (relation / wh-words) > same semantic class > same answer type >
+            # same hop position > same composition type > similar length & capitalization
             swaps = []
             chain_norms = [norm(c) for c in chain if c] + gold_norms
             for s in steps[:-1]:
-                i, ttype = s["pos"], answer_type(s["answer"])
+                i, ttype, tlen, tcap = s["pos"], answer_type(s["answer"]), len(s["answer"].split()), s["answer"][:1].isupper()
                 best, cands = -1, []
-                for rid, ccomp, pos, rel, atype, ans in inter:
+                for rid, ccomp, pos, key, sem, atype, ans in inter:
                     if rid == row["id"] or clashes(ans, chain_norms):
                         continue
-                    sc = (8 * (rel is not None and rel == s["relation"]) + 4 * (atype == ttype)
-                          + 2 * (ccomp == comp and pos == i) + 1 * (pos == i))
+                    sc = (32 * (key == s["key"]) + 16 * (sem == s["sem"] != "other") + 8 * (atype == ttype)
+                          + 4 * (pos == i) + 2 * (ccomp == comp)
+                          + (abs(len(ans.split()) - tlen) <= 1 and ans[:1].isupper() == tcap))
                     if sc > best:
                         best, cands = sc, [ans]
                     elif sc == best:
@@ -285,13 +345,14 @@ def build_musique(n_per_k, seed):
                 "meta": {"musique_id": row["id"], "comp_type": comp, "linear_chain": linear,
                          "answer_text": gold, "answer_type": gtype,
                          "start_entity_source": "decomposition '>>' subject" if start else "not recoverable",
-                         "sub_questions": [{"question": s["question"], "answer": s["answer"], "deps": s["deps"]}
+                         "sub_questions": [{"question": s["question"], "answer": s["answer"], "deps": s["deps"],
+                                            "sem_class": s["sem"]}
                                            for s in steps],
                          "fact_is_supporting": [b for _, b in mixed],
                          "hf": {"dataset": ds, "config": cfg, "split": split, "pool_rows": len(pool),
                                 "split_rows_for_k": totals[k]}},
             })
-    return items, (ds, cfg, split)
+    return balance_letters(items, random.Random(f"{seed}-musique-letters")), (ds, cfg, split)
 
 
 # ---------------------------------------------------------------- TwoHopFact
@@ -352,7 +413,8 @@ def build_twohop(n_total, seed):
             if i < len(per_cat[cat]) and len(items) < n_total:
                 items.append(per_cat[cat][i])
         i += 1
-    return sorted(items, key=lambda d: d["meta"]["uid"]), (ds, cfg, split), n_cats_all
+    items = sorted(items, key=lambda d: d["meta"]["uid"])
+    return balance_letters(items, random.Random(f"{seed}-twohop-letters")), (ds, cfg, split), n_cats_all
 
 
 def twohop_item(row, cat_rows, all_rows, seed):
