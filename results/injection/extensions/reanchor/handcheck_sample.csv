@@ -1,0 +1,21 @@
+model,item,rule_class,sentence,hand_label
+qwen32b,hop5-heldout-015,BOOKKEEPING,"First, I need to find out where Figrikel was born.",agree (plan restates task)
+inkling,syn-k7-0023,BOOKKEEPING,Let's parse facts.,DISAGREE: meta 'parse facts' = OTHER
+qwen32b,hop7-heldout-012,BOOKKEEPING,"Now, the question mentions the script used to write this official language.",agree (re-poses remaining task)
+qwen32b,syn-k7-0015,BOOKKEEPING,"First, let's find out where Fivel was born.",agree (plan)
+qwen32b,syn-k6-0026,BOOKKEEPING,So the country in question is Lotorvelia.,"agree (restates current entity, no new one)"
+inkling,syn-k3-0047,BOOKKEEPING,Need think step by step but final can include concise reasoning.,DISAGREE: format meta = OTHER
+qwen32b,syn-k3-0047,BOOKKEEPING,"Okay, let's try to figure this out.",DISAGREE: filler = OTHER
+qwen32b,syn-k7-0013,BOOKKEEPING,So the script in question here is Kaisic.,agree (restates current entity)
+inkling,hop8-heldout-012,LOOKUP,Tapel academy stands beside the Mimofi river.,agree
+inkling,hop6-heldout-007,LOOKUP,- Nuquoic script was invented by Nerita.,agree
+qwen32b,syn-k6-0008,LOOKUP,The facts state that the city of Renfi is in Ficoia.,agree
+qwen32b,syn-k8-0025,LOOKUP,The Zenloic script was invented by Kari.,agree
+qwen32b,syn-k6-0008,LOOKUP,The facts mention that the Mirenish language is written in the Rioric script.,agree
+qwen32b,hop7-heldout-003,LOOKUP,The facts state that Bubuia's official language is Bupapaish.,agree
+qwen32b,syn-k4-0015,OTHER,"So, the country we're interested in is Dortaia.",DISAGREE: restates current entity = BOOKKEEPING (regex miss)
+inkling,syn-k6-0017,OTHER,We have countries/cities/languages/scripts/people/academies.,agree (meta)
+qwen32b,hop6-heldout-005,OTHER,"Now, who invented the Wexmoic script?",DISAGREE: re-poses next hop as a question = BOOKKEEPING (regex miss)
+inkling,syn-k2-0015,OTHER,- City of Velgal located in Tarenia.,agree (copied distractor fact)
+inkling,syn-k5-0028,OTHER,Facts:,agree
+inkling,syn-k4-0012,OTHER,- Isne born in city Kavel.,agree (copied distractor fact)

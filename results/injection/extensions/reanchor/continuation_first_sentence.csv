@@ -1,0 +1,17 @@
+model,n,first_LOOKUP,first_BOOKKEEPING,first_OTHER,any_BK_before_next_entity,reposes_question,correct_after
+inkling,50,40,0,10,0,0,45
+qwen32b,52,5,18,29,32,17,52
+
+example_model,item,j,class,first_sentence
+inkling,syn-k5-0042,2,OTHER,- Official language of Zengalia is Vicoish.
+inkling,syn-k5-0004,2,OTHER,- Suisisic script invented by Galfika.
+inkling,syn-k5-0020,2,LOOKUP,- official language of Nukelia is Markaish.
+inkling,syn-k5-0040,2,OTHER,- Isgalbraish language is written in Tornuic script.
+inkling,syn-k5-0046,2,LOOKUP,- Renhu born in city of Torost.
+qwen32b,syn-k5-0038,2,OTHER,"So, the country we're looking at is Dortoria."
+inkling,syn-k5-0036,2,OTHER,- Torkaish language is written in Cotaic script.
+qwen32b,syn-k5-0000,2,BOOKKEEPING,So the country in question here is Torloia.
+qwen32b,syn-k5-0012,2,BOOKKEEPING,So the country in question here is Vitoria.
+qwen32b,syn-k5-0020,2,BOOKKEEPING,"So, the country in question here is Nukelia."
+qwen32b,syn-k5-0046,2,BOOKKEEPING,That means the country in question is Huostia.
+qwen32b,syn-k5-0040,2,OTHER,"So, the country here is Loneia."
