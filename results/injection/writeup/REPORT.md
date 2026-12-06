@@ -160,6 +160,15 @@ The three sets cover k=1-4, k=1-5 and k=6-8, so 269 of the 350 Qwen d=1 rows are
 
 Inkling's 25% and 69% are different cohorts (pooled k=1-8 vs leak-filtered k=5-8), and both are correct. A Qwen3-30B-A3B replication on 40 items gives 80% [68,90] vs a 0% control (`surge/cliff_qwen30b/`).
 
+**Full-size replication** (`surge/h58_locality/RESULT.md`; Adam's held-out k=5-8, 200 items; unfiltered; parse failures kept in the denominator, so Inkling's rates are lower bounds; `not_found` cuts excluded):
+
+| model | d=1 | d=2 | d≥3 | true control |
+|---|---|---|---|---|
+| Qwen3-32B | 85.3% [80.1,90.1] (n=191) | 1.0% [0.0,2.6] | 0.0% | 0% |
+| Inkling 2 Mini | 41.9% [34.8,48.5] (n=198) | 0.0% | 0.2% [0.0,0.5] | 0% |
+
+Locality is sharp at full size: the effect lives almost entirely at d=1.
+
 ### 3.2 The same text, nine readers
 
 Adam's same-text test (`results/corruption/same_text/`; text route; Wilson). Every reader sees an identical prefix: the facts along the true chain, ending at the last intermediate, with the decoy swapped in. 40 held-out items at k=5-8. Forced answer = decoy:
@@ -350,7 +359,7 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 7. **Cohort and filter mixes.** Inkling's d=1 follow ranges from 13.7% to 69% across cohorts; always cite the cohort.
 8. **Heuristic leaderboard indices** are unvalidated.
 9. **Some numbers come from tab notes without independent re-derivation:** the extensions results (`results/injection/extensions/*/FINDINGS.md`), the 7-model cut-continue claim and the 0/2,868 total.
-10. **Pending at writing time:** `h58_locality`, `hedged_false`, `foil_outside`, `facts_removed`.
+10. **Pending at writing time:** `hedged_false`, `foil_outside`, `facts_removed`.
 11. **Provider drift.** Prefill support was probed once.
 
 ## 8 Corrections and do-not-cite
