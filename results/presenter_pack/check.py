@@ -74,7 +74,12 @@ def main():
     trees = {b: set(git("ls-tree", "-r", "--name-only", b).split("\n")) for b in ["origin/main", *branches]}
 
     def resolve(p):
-        if any(matches(p, f) for t in trees.values() for f in t) or p.endswith(("/", "*")):
+        if any(matches(p, f) for t in trees.values() for f in t):
+            return p
+        if p.endswith("/"):  # short folder name: the unique folder on main ending with it
+            hit = sorted({f[:f.index("/" + p) + len(p) + 1] for f in trees["origin/main"] if "/" + p in f})
+            return hit[0] if len(hit) == 1 else p
+        if p.endswith("*"):
             return p
         name = "/" + p.rsplit("/", 1)[-1]
         for t in trees.values():
