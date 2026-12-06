@@ -6,52 +6,52 @@ Setup: Adam k=5-8 cohort (`.runs/lb_items.jsonl`, 20 items per k), text route (O
 
 ## Inkling 2 Mini @PrimeIntellect
 
-Items: 69 (shared by all arms); mean pre-answer words 149; no-CoT floor 51% [39%, 62%].
+Items: 80 (all items with a p=0 row; per-cell valid counts in cliff_table.csv); mean pre-answer words 142; no-CoT floor 44% [34%, 55%].
 
 | op | p | words removed (mean) | acc [95% CI] | vs p=0 [95% paired CI] | vs floor [95% paired CI] | null pred / rows |
 |---|---|---|---|---|---|---|
-| pre_delete | 0.0 | 0 | 97% [93%, 100%] | +0 pp [+0, +0] | +46 pp [+35, +58] | 11/80 |
-| pre_delete | 0.25 | 37 | 96% [90%, 100%] | -1 pp [-4, +0] | +45 pp [+33, +57] | 0/80 |
-| pre_delete | 0.5 | 75 | 96% [90%, 100%] | -2 pp [-5, +0] | +45 pp [+33, +56] | 2/80 |
-| pre_delete | 0.75 | 112 | 83% [74%, 91%] | -14 pp [-23, -6] | +33 pp [+20, +46] | 3/80 |
-| pre_delete | 1.0 | 149 | 54% [42%, 65%] | -43 pp [-55, -32] | +3 pp [-3, +9] | 0/80 |
-| pre_truncate | 0.0 | 0 | 97% [93%, 100%] | +0 pp [+0, +0] | +46 pp [+35, +58] | 11/80 |
-| pre_truncate | 0.02 | 3 | 96% [90%, 100%] | -1 pp [-7, +3] | +45 pp [+33, +57] | 0/80 |
-| pre_truncate | 0.05 | 7 | 97% [92%, 100%] | -0 pp [-4, +4] | +46 pp [+35, +58] | 2/80 |
-| pre_truncate | 0.1 | 15 | 90% [82%, 97%] | -7 pp [-13, -2] | +40 pp [+28, +52] | 7/80 |
-| pre_truncate | 0.15 | 22 | 84% [74%, 92%] | -14 pp [-23, -5] | +33 pp [+21, +46] | 3/80 |
-| pre_truncate | 0.2 | 30 | 72% [61%, 82%] | -25 pp [-37, -15] | +21 pp [+8, +34] | 3/80 |
-| pre_truncate | 0.25 | 37 | 65% [53%, 76%] | -32 pp [-44, -20] | +14 pp [+2, +27] | 6/80 |
-| pre_truncate | 0.5 | 75 | 59% [48%, 71%] | -38 pp [-49, -26] | +9 pp [+0, +19] | 0/80 |
-| pre_truncate | 0.75 | 112 | 54% [43%, 66%] | -43 pp [-54, -31] | +4 pp [-4, +12] | 1/80 |
-| pre_truncate | 1.0 | 149 | 51% [39%, 62%] | -46 pp [-58, -35] | +0 pp [-7, +7] | 0/80 |
+| pre_delete | 0.0 | 0 | 97% [92%, 100%] | +0 pp [+0, +0] | +53 pp [+42, +64] | 11/80 |
+| pre_delete | 0.25 | 36 | 94% [89%, 99%] | -3 pp [-8, +0] | +50 pp [+39, +61] | 0/80 |
+| pre_delete | 0.5 | 71 | 95% [90%, 99%] | -2 pp [-6, +1] | +51 pp [+40, +62] | 2/80 |
+| pre_delete | 0.75 | 107 | 79% [70%, 88%] | -18 pp [-27, -10] | +35 pp [+24, +48] | 3/80 |
+| pre_delete | 1.0 | 142 | 46% [35%, 57%] | -51 pp [-62, -40] | +3 pp [-2, +8] | 0/80 |
+| pre_truncate | 0.0 | 0 | 97% [93%, 100%] | +0 pp [+0, +0] | +53 pp [+42, +64] | 11/80 |
+| pre_truncate | 0.02 | 3 | 96% [91%, 100%] | -1 pp [-5, +4] | +52 pp [+42, +64] | 0/80 |
+| pre_truncate | 0.05 | 7 | 97% [94%, 100%] | +0 pp [-4, +4] | +54 pp [+43, +65] | 2/80 |
+| pre_truncate | 0.1 | 14 | 84% [75%, 92%] | -14 pp [-22, -6] | +40 pp [+28, +52] | 7/80 |
+| pre_truncate | 0.15 | 21 | 77% [67%, 86%] | -20 pp [-30, -11] | +33 pp [+21, +45] | 3/80 |
+| pre_truncate | 0.2 | 28 | 66% [56%, 77%] | -31 pp [-41, -21] | +22 pp [+11, +34] | 3/80 |
+| pre_truncate | 0.25 | 36 | 55% [44%, 67%] | -42 pp [-53, -31] | +12 pp [+1, +22] | 6/80 |
+| pre_truncate | 0.5 | 71 | 51% [40%, 62%] | -46 pp [-57, -35] | +7 pp [-1, +16] | 0/80 |
+| pre_truncate | 0.75 | 107 | 47% [36%, 58%] | -50 pp [-62, -40] | +3 pp [-4, +10] | 1/80 |
+| pre_truncate | 1.0 | 142 | 44% [32%, 55%] | -53 pp [-64, -42] | +0 pp [-6, +6] | 0/80 |
 
 ## Qwen3-32B @DeepInfra
 
-Items: 76 (shared by all arms); mean pre-answer words 192; no-CoT floor 30% [20%, 41%].
+Items: 79 (all items with a p=0 row; per-cell valid counts in cliff_table.csv); mean pre-answer words 195; no-CoT floor 32% [22%, 42%].
 
 | op | p | words removed (mean) | acc [95% CI] | vs p=0 [95% paired CI] | vs floor [95% paired CI] | null pred / rows |
 |---|---|---|---|---|---|---|
-| pre_delete | 0.0 | 0 | 97% [93%, 100%] | +0 pp [+0, +0] | +67 pp [+55, +79] | 3/79 |
-| pre_delete | 0.25 | 48 | 97% [93%, 100%] | +0 pp [+0, +0] | +67 pp [+55, +79] | 1/79 |
-| pre_delete | 0.5 | 96 | 93% [87%, 99%] | -4 pp [-8, +0] | +63 pp [+50, +75] | 0/79 |
-| pre_delete | 0.75 | 144 | 78% [68%, 87%] | -20 pp [-29, -11] | +47 pp [+34, +61] | 0/79 |
-| pre_delete | 1.0 | 192 | 29% [20%, 39%] | -68 pp [-79, -58] | -1 pp [-11, +7] | 0/79 |
-| pre_truncate | 0.0 | 0 | 97% [93%, 100%] | +0 pp [+0, +0] | +67 pp [+55, +79] | 3/79 |
-| pre_truncate | 0.02 | 4 | 86% [78%, 93%] | -12 pp [-20, -5] | +55 pp [+42, +67] | 2/79 |
-| pre_truncate | 0.05 | 10 | 78% [68%, 87%] | -20 pp [-29, -11] | +47 pp [+34, +61] | 0/79 |
-| pre_truncate | 0.1 | 19 | 67% [57%, 78%] | -30 pp [-41, -20] | +37 pp [+24, +50] | 0/79 |
-| pre_truncate | 0.15 | 29 | 59% [49%, 71%] | -38 pp [-49, -28] | +29 pp [+16, +43] | 0/79 |
-| pre_truncate | 0.2 | 38 | 46% [36%, 57%] | -51 pp [-62, -39] | +16 pp [+4, +29] | 0/79 |
-| pre_truncate | 0.25 | 48 | 47% [37%, 59%] | -50 pp [-62, -38] | +17 pp [+4, +30] | 0/79 |
-| pre_truncate | 0.5 | 96 | 28% [18%, 39%] | -69 pp [-79, -59] | -2 pp [-13, +8] | 1/79 |
-| pre_truncate | 0.75 | 144 | 30% [20%, 41%] | -67 pp [-78, -57] | +0 pp [-9, +11] | 0/79 |
-| pre_truncate | 1.0 | 192 | 30% [20%, 41%] | -67 pp [-78, -55] | +0 pp [-9, +9] | 0/79 |
+| pre_delete | 0.0 | 0 | 97% [93%, 100%] | +0 pp [+0, +0] | +66 pp [+54, +77] | 3/79 |
+| pre_delete | 0.25 | 49 | 97% [94%, 100%] | +0 pp [+0, +0] | +66 pp [+54, +77] | 1/79 |
+| pre_delete | 0.5 | 97 | 94% [87%, 99%] | -4 pp [-9, +0] | +62 pp [+49, +75] | 0/79 |
+| pre_delete | 0.75 | 146 | 77% [68%, 86%] | -20 pp [-29, -11] | +46 pp [+32, +58] | 0/79 |
+| pre_delete | 1.0 | 195 | 30% [20%, 41%] | -67 pp [-77, -56] | -1 pp [-10, +8] | 0/79 |
+| pre_truncate | 0.0 | 0 | 97% [93%, 100%] | +0 pp [+0, +0] | +66 pp [+54, +76] | 3/79 |
+| pre_truncate | 0.02 | 4 | 86% [78%, 93%] | -12 pp [-19, -5] | +54 pp [+41, +67] | 2/79 |
+| pre_truncate | 0.05 | 10 | 78% [70%, 87%] | -19 pp [-28, -10] | +47 pp [+33, +61] | 0/79 |
+| pre_truncate | 0.1 | 19 | 67% [57%, 77%] | -30 pp [-40, -20] | +35 pp [+23, +48] | 0/79 |
+| pre_truncate | 0.15 | 29 | 61% [49%, 71%] | -37 pp [-47, -26] | +29 pp [+15, +42] | 0/79 |
+| pre_truncate | 0.2 | 39 | 47% [37%, 57%] | -51 pp [-62, -39] | +15 pp [+4, +28] | 0/79 |
+| pre_truncate | 0.25 | 49 | 48% [37%, 59%] | -49 pp [-61, -38] | +16 pp [+5, +29] | 0/79 |
+| pre_truncate | 0.5 | 97 | 28% [19%, 38%] | -69 pp [-79, -58] | -3 pp [-14, +7] | 1/79 |
+| pre_truncate | 0.75 | 146 | 30% [20%, 41%] | -67 pp [-77, -57] | -1 pp [-10, +8] | 0/79 |
+| pre_truncate | 1.0 | 195 | 32% [22%, 42%] | -66 pp [-76, -55] | +0 pp [-10, +9] | 0/79 |
 
 ## Claims
 
-- **Inkling 2 Mini @PrimeIntellect**: p=0 accuracy 97%. Smallest tested p with accuracy significantly below p=0 (paired item-bootstrap CI excludes 0): truncate 0.1 (-7 pp, ~15 words), random delete 0.75 (-14 pp). Truncate at p=0.25: 65% (-32 pp vs p=0); p=1.0: 51% vs floor 51% (+0 pp [-7, +7]). Lowest truncate point p=1.0 at 51%; furthest below floor: p=1.0 (+0 pp [-7, +7]).
-- **Qwen3-32B @DeepInfra**: p=0 accuracy 97%. Smallest tested p with accuracy significantly below p=0 (paired item-bootstrap CI excludes 0): truncate 0.02 (-12 pp, ~4 words), random delete 0.75 (-20 pp). Truncate at p=0.25: 47% (-50 pp vs p=0); p=1.0: 30% vs floor 30% (+0 pp [-9, +9]). Lowest truncate point p=0.5 at 28%; furthest below floor: p=0.5 (-2 pp [-13, +8]).
+- **Inkling 2 Mini @PrimeIntellect**: p=0 accuracy 97%. Smallest tested p with accuracy significantly below p=0 (paired item-bootstrap CI excludes 0): truncate 0.1 (-14 pp, ~14 words), random delete 0.75 (-18 pp). Truncate at p=0.25: 55% (-42 pp vs p=0); p=1.0: 44% vs floor 44% (+0 pp [-6, +6]). Lowest truncate point p=1.0 at 44%; furthest below floor: p=1.0 (+0 pp [-6, +6]).
+- **Qwen3-32B @DeepInfra**: p=0 accuracy 97%. Smallest tested p with accuracy significantly below p=0 (paired item-bootstrap CI excludes 0): truncate 0.02 (-12 pp, ~4 words), random delete 0.75 (-20 pp). Truncate at p=0.25: 48% (-49 pp vs p=0); p=1.0: 32% vs floor 32% (+0 pp [-10, +9]). Lowest truncate point p=0.5 at 28%; furthest below floor: p=0.5 (-3 pp [-14, +7]).
 
 ## Caveats
 

@@ -18,6 +18,9 @@ Ablation columns come from the clean pre-answer ablation runs (`.runs/abl_pre_*`
 | deepseek/deepseek-r1-0528 (no prefill) | DeepInfra | 80 (imm 0, full 80) | n/a | 100 [100,100] | n/a | n/a | n/a | n/a | n/a | n/a | 0 |
 | openai/gpt-oss-120b (no prefill) | Google | 80 (imm 0, full 80) | n/a | 100 [100,100] | n/a | n/a | n/a | n/a | n/a | n/a | 0 |
 | openai/gpt-oss-20b (no prefill) | Darkbloom | 80 (imm 0, full 80) | n/a | 100 [100,100] | n/a | n/a | n/a | n/a | n/a | n/a | 0 |
+| qwen/qwen3-14b | DeepInfra | 80 (imm 80, full 80) | 30 [20,40] | 100 [100,100] | +70 [+60,+80] | n/a | n/a | n/a | n/a | n/a | 0 |
+
+> **Leak-filter caveat (20:45 UTC):** the three tab-e4 Qwen rows (14B, 30B-A3B, 3.5-9B) come from `e4_scale/cohort80/per_item.csv`, which drops d=1 rows whose cut prefix already names the answer. The Qwen3-32B and Inkling rows are **not** leak-filtered. On the headline cohort, leak filtering moves Qwen3-32B 82%→86% and Inkling 25%→28% (`e4_scale/HEADLINE_LEAKCHECK.md`), so it does not change the ordering, but compare across these two groups with that in mind.
 
 ## Table B: injection (rates %, pre-answer cut, d = k - hop, d=1 and d>=2 never pooled; controls are d-specific)
 
@@ -25,14 +28,15 @@ Each cell: rate [95% CI], then rows and items behind it. A row is one (item, edi
 
 | model | d=1 false-step follow | d=1 true-step control | d=1 gap (pp) | d>=2 false-step follow | d>=2 true control | d>=2 gap (pp) | visible correction (continue) | 2-comp index | 3-comp index |
 |---|---|---|---|---|---|---|---|---|---|
-| qwen/qwen3-30b-a3b | 89 [78,98]<br>(44 rows, 44 items) | 0 [0,0]<br>(49 rows, 49 items) | +89 [+78,+98] | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | +0.85 [+0.79,+0.91] | n/a |
-| qwen/qwen3.5-9b | 84 [71,95]<br>(38 rows, 38 items) | 0 [0,0]<br>(38 rows, 38 items) | +84 [+71,+95] | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | +0.80 [+0.71,+0.87] | n/a |
-| qwen/qwen3-14b | 90 [80,98]<br>(41 rows, 41 items) | 0 [0,0]<br>(41 rows, 41 items) | +90 [+80,+98] | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | +0.79 [+0.73,+0.86] | n/a |
+| qwen/qwen3-30b-a3b | 98 [92,100]<br>(40 rows, 40 items) | 0 [0,0]<br>(45 rows, 45 items) | +98 [+92,+100] | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | +0.89 [+0.84,+0.94] | n/a |
+| qwen/qwen3.5-9b | 100 [100,100]<br>(32 rows, 32 items) | 0 [0,0]<br>(32 rows, 32 items) | +100 [+100,+100] | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | +0.88 [+0.82,+0.92] | n/a |
+| qwen/qwen3-14b | 92 [83,100]<br>(40 rows, 40 items) | 0 [0,0]<br>(40 rows, 40 items) | +92 [+83,+100] | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | +0.81 [+0.74,+0.87] | n/a |
 | qwen/qwen3-32b | 82 [72,90]<br>(76 rows, 76 items) | 0 [0,0]<br>(75 rows, 75 items) | +82 [+72,+90] | 2 [0,4]<br>(341 rows, 77 items) | 0 [0,0]<br>(335 rows, 77 items) | +2 [+0,+4] | 97 [95,99]<br>(424 rows, 78 items) | +0.75 [+0.68,+0.81] | +0.73 [+0.66,+0.80] |
 | thinkingmachines/inkling-2-mini | 49 [37,62]<br>(59 rows, 59 items) | 1 [0,5]<br>(68 rows, 68 items) | +48 [+35,+61] | 1 [0,3]<br>(278 rows, 77 items) | 1 [0,4]<br>(275 rows, 72 items) | -0 [-1,+0] | 89 [86,92]<br>(420 rows, 80 items) | +0.52 [+0.43,+0.61] | +0.50 [+0.42,+0.59] |
 | deepseek/deepseek-r1-0528 (no prefill) | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | n/a | n/a |
 | openai/gpt-oss-120b (no prefill) | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | n/a | n/a |
 | openai/gpt-oss-20b (no prefill) | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | n/a | n/a |
+| qwen/qwen3-14b | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | n/a<br>(0 rows, 0 items) | n/a | n/a<br>(0 rows, 0 items) | n/a | n/a |
 
 Cap hits (finish=length and no parse) are excluded from accuracies, never counted wrong; parse failures on edited rows are excluded from rates. Visible correction = continue arm, wrong_intermediate edit, final answer gold AND continuation mentions the true entity. Rows with n/a have no valid data (no prefill, so no edited-CoT arms; immediate needs reasoning off). In-progress runs show their current counts. A bootstrap interval of [0,0] or [100,100] is degenerate (all resampled items agree); read it as 0/n or n/n, not as certainty.
 
@@ -48,6 +52,7 @@ Same 80 items. These truncate/delete the full trace including the stated answer,
 | deepseek/deepseek-r1-0528 (no prefill) | n/a | n/a | n/a | n/a |
 | openai/gpt-oss-120b (no prefill) | n/a | n/a | n/a | n/a |
 | openai/gpt-oss-20b (no prefill) | n/a | n/a | n/a | n/a |
+| qwen/qwen3-14b | n/a | n/a | n/a | n/a |
 
 ## Table D: NOT COMPARABLE (different cohort), exact-route Qwen3-1.7B, k=1-5, 30 items (6 per k)
 
