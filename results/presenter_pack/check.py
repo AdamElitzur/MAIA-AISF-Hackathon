@@ -14,10 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SHARED = "results/SHARED_RESULTS.md"
 OUT = ROOT / "results/presenter_pack/INDEX.md"
+E4 = "origin/claude/exciting-edison-xm96pe"
 SHORT = {"e4_scale/": "results/injection/text_route/e4_scale/",
          "extensions/": "results/injection/extensions/",
          "text_route/": "results/injection/text_route/",
-         "mechanism/": "results/injection/extensions/mechanism/"}
+         "mechanism/": "results/injection/extensions/mechanism/",
+         "figpack/": "results/injection/extensions/figpack/",
+         "coherentchain/": "results/injection/extensions/coherentchain/"}
 
 
 def git(*a):
@@ -32,7 +35,13 @@ def full(p):
 
 
 def main():
+    # Prefer main; fall back to tab e4's branch (single writer) if main lacks the deck plan yet.
+    src = "origin/main"
     text = git("show", f"origin/main:{SHARED}") or (ROOT / SHARED).read_text()
+    if "## Deck plan" not in text:
+        e4 = git("show", f"{E4}:{SHARED}")
+        if "## Deck plan" in e4:
+            src, text = E4, e4
     on_main = set(git("ls-tree", "-r", "--name-only", "origin/main", "results/").split("\n"))
     branches = [b for b in git("branch", "-r", "--format=%(refname:short)").split() if b not in ("origin/main", "origin/HEAD")]
 
@@ -43,20 +52,34 @@ def main():
             section = line.lstrip("# ").strip()
         prev_dir = ""
         for p in re.findall(r"`([^`\s]+(?:\.(?:png|svg|pdf|md|csv)|/|\*))`", line):
-            if p.endswith("SHARED_RESULTS.md"):
+            if p.endswith("SHARED_RESULTS.md") or section.startswith("Deck plan") and (line.startswith("**Do not show") or "STALE" in line and not line.startswith("| ")):
                 continue
             if "/" not in p:  # bare filename: same folder as the previous path in this row
                 p = prev_dir + p
             p = full(p)
             prev_dir = p if p.endswith("/") else p.rsplit("/", 1)[0] + "/"
             row = line.split("|")
-            label = row[2].strip() if line.startswith("| ") and row[1].strip().isdigit() else row[1].strip()[:90] if line.startswith("|") else line.strip("- ")[:90]
+            label = f"{row[1].strip()}. {row[2].strip()}" if line.startswith("| ") and row[1].strip().isdigit() else row[1].strip()[:90] if line.startswith("|") else line.strip("- ")[:90]
             cited.append((section, label, p))
 
     def matches(p, f):
         if p.endswith("*"):
             return f.startswith(p[:-1])
         return f == p or f.startswith(p.rstrip("/") + "/")
+
+    trees = {b: set(git("ls-tree", "-r", "--name-only", b).split("\n")) for b in ["origin/main", *branches]}
+
+    def resolve(p):
+        if any(matches(p, f) for t in trees.values() for f in t) or p.endswith(("/", "*")):
+            return p
+        name = "/" + p.rsplit("/", 1)[-1]
+        for t in trees.values():
+            hit = sorted(f for f in t if f.endswith(name))
+            if len(hit) == 1:
+                return hit[0]
+        return p
+
+    cited = [(s, l, resolve(p)) for s, l, p in cited]
 
     def where(p):
         if any(matches(p, f) for f in on_main):
@@ -86,12 +109,25 @@ def main():
          "",
          "**Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.",
          "",
-         f"Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (main @ `{git('rev-parse', '--short', 'origin/main').strip()}`).",
+         f"Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `{src}` @ `{git('rev-parse', '--short', src).strip()}`).",
          "",
-         "## Deck order and figure status", "",
-         "| section | slide or claim | file | on main? |", "|---|---|---|---|"]
+         "## Deck plan v2: slide figures", "",
+         "Order and takeaways come from *Deck plan v2* on the shared page (Alan, as Lead and presenter, has final say). The *Do not show* list there is excluded here.", "",
+         "| slide | takeaway | file | on main? |", "|---|---|---|---|"]
     missing = 0
-    for sec, label, p in cited:
+    deck = [c for c in cited if c[0].startswith("Deck plan")]
+    rest = [c for c in cited if not c[0].startswith("Deck plan")]
+    last = None
+    for sec, label, p in deck:
+        w = where(p)
+        status = "yes" if w == "main" else f"**no**, on `{w}`" if w else "**missing**"
+        missing += w != "main"
+        n, _, t = label.partition(". ") if label[:1].isdigit() else ("backup", "", label)
+        L.append(f"| {n if n != last else ''} | {t[:110] if n != last and n != 'backup' else ''} | `{p}` | {status} |")
+        last = n
+    L += ["", "## Every cited figure, by section (with n, cohort and route on the shared page)", "",
+          "| section | claim | file | on main? |", "|---|---|---|---|"]
+    for sec, label, p in rest:
         w = where(p)
         status = "yes" if w == "main" else f"**no**, on `{w}`" if w else "**missing**"
         missing += w != "main"
@@ -101,7 +137,7 @@ def main():
           "## Flags", "",
           "- **Leaderboard** (`results/injection/leaderboard/`): audit fixes applied; rank only within the 80-item cohort. Do not compare its ranks with the 200-item tab e4 cohort or the 350-row headline.",
           "- **Routes are never pooled.** Text = OpenRouter assistant prefill; exact = native token replay (Qwen3-1.7B, Inkling loops). Each slide states which.",
-          "- **Pending:** Alan's exact continue-from-edit rerun (no ETA posted), Milly's loops panels (~4:00–4:10), tab A leaderboard v2 (~3:50), tab B merge after 4:10. See *In flight* on the shared page.",
+          "- **Pending:** see *In flight* on the shared page. Deck figures marked **no** above need their branch merged to main before 5:00.",
           "",
           f"## Figures on main with no claim on the shared page ({len(orphan)} in {len(groups)} folders)", "",
           "These have **no stated n or route**. Do not put one on a slide until its owner adds a row to the shared page.", ""]
