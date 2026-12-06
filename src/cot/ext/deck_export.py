@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 EXT = ROOT / "results/injection/extensions"
 SPECS = EXT / "deck/specs"
 OUT = ROOT / "results/presenter_pack/slide_bank_parts/tab_b.json"
-SKIP = {"figures", "deck", "compile", "summary", "synthesis", "figpack"}   # not study directories
+SKIP = {"figures", "deck", "compile", "summary", "synthesis", "figpack", "explain", "narrative", "vision"}   # not study directories
 ROUND9 = re.compile(r"^(sb_|k78$|control$)")
 ROUND8 = {"punct", "lang", "loopsurface", "whichname", "alias", "arithsym", "langmonitor", "exactcut", "dcreal",
           "crossrepair", "closedchain", "twohop", "cotinstr", "cotinstr2"}
