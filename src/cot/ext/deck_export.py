@@ -14,7 +14,7 @@ EXT = ROOT / "results/injection/extensions"
 SPECS = EXT / "deck/specs"
 OUT = ROOT / "results/presenter_pack/slide_bank_parts/tab_b.json"
 SKIP = {"figures", "deck", "compile", "summary", "synthesis", "figpack", "explain", "narrative", "vision"}   # not study directories
-ROUND9 = re.compile(r"^(sb_|k78$|control$)")
+ROUND9 = re.compile(r"^(sb_|k78$|control$|cotcontrol$)")
 ROUND8 = {"punct", "lang", "loopsurface", "whichname", "alias", "arithsym", "langmonitor", "exactcut", "dcreal",
           "crossrepair", "closedchain", "twohop", "cotinstr", "cotinstr2"}
 
@@ -101,6 +101,7 @@ def main():
 # ---- second export: the lead tab's schema (results/compiled/slides/README.md on main) ----
 LEAD = ROOT / "results/compiled/slides"
 GROUPS = [("06_extensions_most_surprising", 6, "Most surprising results (extensions and control levers)", ["00"]),
+          ("64_cot_control", 64, "Prompt control of reasoning (Jozdien B4, post-lock)", ["06"]),
           ("65_extensions_control_levers", 65, "Control levers (round 9, post-lock)", ["01", "02", "03", "04", "05"]),
           ("66_extensions_summary", 66, "Extensions: the six findings", ["10"]),
           ("67_extensions_reads", 67, "Extensions: what the answer reads", ["11", "12"]),
