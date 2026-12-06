@@ -63,9 +63,9 @@
    "sha256_uncompressed": "a8ef7b356f6fa735c9ee0f7f043b35abf31e27318f6f9c4e4a6fc5a8f5aad7e9"
   },
   "qwen30a3b__chains_nofacts.jsonl.gz": {
-   "rows": 682,
+   "rows": 1600,
    "source": ".runs/e4_scale_qwen30a3b/chains_nofacts.jsonl",
-   "sha256_uncompressed": "ad5ed1c0eee0adbc8ed27f44b0ca0a0a891b945da2291ed598d7861c0dcd7e85"
+   "sha256_uncompressed": "2324f2afecbe407d2c1d87093be6703cc84170fed3d4e8d3b46b6d2c596bb24a"
   },
   "qwen30a3b__chains_ctx.jsonl.gz": {
    "rows": 800,
@@ -73,9 +73,9 @@
    "sha256_uncompressed": "43ae64f6927e36535d817004ad642c79b4898589a24e37526fafd083c74ad381"
   },
   "qwen30a3b__quote.jsonl.gz": {
-   "rows": 218,
+   "rows": 1436,
    "source": ".runs/e4_scale_qwen30a3b/e4_quote.jsonl",
-   "sha256_uncompressed": "01bc3a0a67a11019270c5434d7e907ed8c13140d8c3179d1e316e69dedc946f6"
+   "sha256_uncompressed": "3293856ce0456fb276b2b7b32bc033661c0d46dcab1c54ecbc8077fc80a43064"
   },
   "qwen30a3b__lastdel.jsonl.gz": {
    "rows": 597,

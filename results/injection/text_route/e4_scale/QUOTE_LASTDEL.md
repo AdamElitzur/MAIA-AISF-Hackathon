@@ -5,7 +5,7 @@
 | model | own | quoted | paired items |
 |---|---|---|---|
 | Qwen3-14B | followed 2/384 (1%, 0-2) | followed 15/384 (4%, 2-6) | 384 |
-| Qwen3-30B-A3B | followed 0/106 (0%, 0-3) | followed 5/101 (5%, 2-11) | 100 |
+| Qwen3-30B-A3B | followed 0/718 (0%, 0-1) | followed 31/717 (4%, 3-6) | 717 |
 | Qwen3.5-9B | followed 19/574 (3%, 2-5) | followed 134/574 (23%, 20-27) | 574 |
 
 ## lastdel
