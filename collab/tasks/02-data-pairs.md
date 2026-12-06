@@ -1,13 +1,13 @@
 ---
-title: Publish flag-policy v2 fixture and splits
+title: Adam: freeze shared multi-hop puzzles and gold/foil paths
 status: open
 lane: data
 owner: -
 branch: -
-created: 2026-12-06 kickoff
+created: 2026-12-06 named team assignments
 result: -
 ---
 
 ## Done when
 
-- Post a fixture immediately. Verify independent train, pilot and held-out seeds, four flag rows per train puzzle, cyclic foils and balanced near misses.
+- Validate 1–4 hops, label balance and independent gold/foil paths. Publish the frozen pilot and held-out item order and the generator command.

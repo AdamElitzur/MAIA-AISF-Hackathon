@@ -1,13 +1,13 @@
 ---
-title: Prove same-index edits and common-flag replay
+title: Alan: publish exact Qwen capture and replay
 status: open
 lane: actor
 owner: -
 branch: -
-created: 2026-12-06 kickoff
+created: 2026-12-06 named team assignments
 result: -
 ---
 
 ## Done when
 
-- Smoke-test four candidate IDs and full replay. Verify matched edit indices, underscore length and shared-prompt empty logits. Publish a command and ETA.
+- Capture the shared pilot and first shard. Verify natural close, full identity and empty, then publish the trace manifest and callable scorer.
