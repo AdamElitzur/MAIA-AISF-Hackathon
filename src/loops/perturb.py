@@ -7,6 +7,7 @@ Each edit removes one kind of information while trying to keep the rest:
 | identity          | nothing                         | everything                     |
 | no_punct          | all punctuation                 | words, order, line breaks      |
 | punct_to_space    | punctuation (length-ish kept)   | words, order, spacing slots    |
+| punct_period      | punctuation identity (all -> '.')| positions of punctuation       |
 | one_line          | line breaks / layout            | words, punctuation, order      |
 | no_punct_one_line | punctuation and layout          | words, order                   |
 | lowercase         | capitalisation                  | everything else                |
@@ -42,6 +43,10 @@ def no_punct(t, **_):
 
 def punct_to_space(t, **_):
     return _PUNCT.sub(" ", t)
+
+
+def punct_period(t, **_):
+    return _PUNCT.sub(".", t)
 
 
 def one_line(t, **_):
@@ -92,7 +97,7 @@ def entities_only(t, entities=(), **_):
     return " ".join(r.findall(t)) if r else ""
 
 
-EDITS = {f.__name__: f for f in (no_punct, punct_to_space, one_line, no_punct_one_line, lowercase, no_stopwords,
+EDITS = {f.__name__: f for f in (no_punct, punct_to_space, punct_period, one_line, no_punct_one_line, lowercase, no_stopwords,
                                  shuffle_words, shuffle_sents, reverse_sents, mask_entities, entities_only)}
 EDITS = {"identity": lambda t, **_: t, **EDITS}
 
