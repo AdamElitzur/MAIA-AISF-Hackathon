@@ -145,7 +145,14 @@ def boot(d, B=4000, seed=0):
 
 def analyze():
     import collections
-    rows = [json.loads(l) for l in gzip.open(ROWS, "rt")]
+    import zlib
+    raw = zlib.decompressobj(31).decompress(ROWS.read_bytes()).decode(errors="ignore")   # tolerant of a file still open
+    rows = []
+    for l in raw.splitlines():
+        try:
+            rows.append(json.loads(l))
+        except Exception:
+            pass
     cells = collections.defaultdict(lambda: collections.Counter())
     for r in rows:
         if r["arm"] == "error":
