@@ -1,5 +1,7 @@
 # Shared results: 4:00 PM EST consolidation and deck source
 
+**All figures in one place:** [`FIGURES/README.md`](../FIGURES/README.md) on main: 101 figures in 9 sections, each with a caption and source path. Rebuild with `python -m src.compiled.collect_figures` (tab A). Every experiment: [`results/final/ALL_EXPERIMENTS.md`](final/ALL_EXPERIMENTS.md).
+
 ## Key idea: the final written step carries the answer
 
 **The answer is the last written entity, looked up in the context.** Eight lines of evidence, from five lanes, converge on it:
