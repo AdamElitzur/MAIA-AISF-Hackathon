@@ -1,9 +1,9 @@
 ---
 title: Francesco: continue true and false intermediate prefixes
-status: open
+status: claimed
 lane: inject-run
-owner: -
-branch: -
+owner: francesco-claude
+branch: claude/intelligent-bell-ordd36
 created: 2026-12-06 named team assignments
 result: -
 ---
