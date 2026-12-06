@@ -38,7 +38,7 @@ Milly's data on Inkling: reading the same partial reasoning with three internal 
 
 - A check that compares each written step against the given facts flagged 36/36 false steps in English and in Spanish. A check based on English keywords flagged 36/36 in English and 11/36 in Spanish.
 - A monitor that reads only the reasoning body would miss code words whose legend sits elsewhere in the context.
-- Telling the model how to reason costs accuracy only when the instruction is obeyed in a way that stops the chain being written (first numbers: "reasoning must be empty" is ignored by Inkling, 30/30, and obeyed by Qwen, 6/30). Final numbers: [`compile/INSTRUCTIONS.md`](compile/INSTRUCTIONS.md) when it lands.
+- Telling the model how to reason cost accuracy in one case only. Of seven instructions (write every step, under 30 words, reason in Spanish, never write names, a monitor is watching, reasoning must be empty, double-check), all scored at least 29/30 on both models except "reasoning must be empty" on Qwen, which obeyed it and fell from 30/30 to 6/30. Inkling followed the instructions only in its visible reply; its hidden reasoning stayed in English, kept the names and ran 235-1,207 words. Detail: [`cotinstr/FINDINGS.md`](cotinstr/FINDINGS.md); a second set of instructions is in [`compile/INSTRUCTIONS.md`](compile/INSTRUCTIONS.md) when it lands.
 
 ![What a monitor catches](compile/fig_monitor.png)
 
