@@ -85,3 +85,14 @@ def delete_kept(n, item_id, loops, frac=DELETE_FRAC):
     k = round(frac * n)
     dropped = set(random.Random(f"delete30:{item_id}:{loops}").sample(range(n), k)) if n else set()
     return [i for i in range(n) if i not in dropped]
+
+
+CONT_EDITS = ("identity", "no_punct", "no_punct_one_line", "shuffle_words", "mask_entities", "reverse_sents")
+
+
+def pause_prefix(text, frac=0.5):
+    """Reasoning prefix up to the last sentence boundary before `frac` of the characters (the pause point)."""
+    cut = int(len(text) * frac)
+    head = text[:cut]
+    best = max(head.rfind(s) for s in (". ", "! ", "? ", "\n"))
+    return text[:best + 1] if best > 0 else head
