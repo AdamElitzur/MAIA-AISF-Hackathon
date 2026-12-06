@@ -33,7 +33,7 @@ out = ["# All experiments: catalogue for the Lead", "",
        "Built by four catalogue agents from committed files only; numbers are taken from each experiment's FINDINGS/README/RESULT "
        "and spot-checked against rows. Corrected values follow `results/final/CORRECTIONS.md`. Machine-readable: "
        "`results/final/all_experiments.csv`. Narrative and verification: `results/final/FINAL_RESULTS.md`. Deck source: "
-       "`results/SHARED_RESULTS.md`. Corrections table: `results/final/CORRECTIONS.md`. Rebuild: `python3 scripts/merge_catalog.py`.", "", "Status key: final = complete, numbers usable; partial = run or write-up incomplete; pilot = small or exploratory; null = no effect / floor / ceiling; stale = superseded, do not quote; excluded = failed a validity check or out of scope; failed = run failed; board-only = reported on the board, no committed file; not run = planned, never run.", "",
+       "`results/SHARED_RESULTS.md`. Corrections table: `results/final/CORRECTIONS.md`. All figures with captions: `FIGURES/README.md` (main). Rebuild: `python3 scripts/merge_catalog.py`.", "", "Status key: final = complete, numbers usable; partial = run or write-up incomplete; pilot = small or exploratory; null = no effect / floor / ceiling; stale = superseded, do not quote; excluded = failed a validity check or out of scope; failed = run failed; board-only = reported on the board, no committed file; not run = planned, never run.", "",
        "**Status counts:** " + ", ".join(f"{k} {v}" for k, v in st.most_common()), "",
        "**Rows by lane:** " + ", ".join(f"{k} {v}" for k, v in lane.most_common()), "",
        "## Index", "",
