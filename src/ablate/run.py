@@ -1,6 +1,7 @@
 ﻿"""Build and replay PLAN3 interventions using the named lane's token-ID editor."""
 
 import argparse
+import hashlib
 import importlib
 import json
 import sys
@@ -202,13 +203,11 @@ def record_response(row, request, response):
                ) else None)
 
 
-def make_row(args, trace, method, param, seed, manifest):
+def make_row(args, trace, method, param, seed, config_id):
     source = trace.get('trace_id') or stable_id(trace)
-    fields = [args.run_id, args.mode, args.backend, args.mock, source, trace,
-              method, param, seed, manifest]
     return {
-        'evaluation_id': stable_id(*fields), 'trace_id': source,
-        'config_id': stable_id(args.run_id, args.mode, args.backend, args.mock, manifest),
+        'evaluation_id': stable_id(config_id, source, trace, method, param, seed),
+        'trace_id': source, 'config_id': config_id,
         'run_id': args.run_id, 'source_run_id': trace.get('run_id'),
         'item_id': trace['item_id'], 'id': trace['item_id'], 'bench': trace.get('bench'),
         'split': trace.get('split'),
@@ -256,11 +255,21 @@ def run(args):
         return 0
     if not args.mock and (not args.manifest or (not args.backend and not args.prepare_only)):
         raise ValueError('model replay requires --manifest and --backend (or --prepare-only)')
+    tokenizer_sha = None
+    local_tokenizer = None
+    if args.tokenizer_json:
+        from src.ablate.tokenizer_check import JsonTokenizer
+
+        tokenizer_sha = hashlib.sha256(args.tokenizer_json.read_bytes()).hexdigest()
+        if manifest.get('tokenizer_sha256', tokenizer_sha) != tokenizer_sha:
+            raise ValueError('local tokenizer does not match the manifest digest')
+        local_tokenizer = JsonTokenizer(args.tokenizer_json)
+    settings = [args.run_id, args.mode, args.backend, args.mock, manifest]
+    config_id = stable_id(*settings, tokenizer_sha) if tokenizer_sha else stable_id(*settings)
     path = args.output_dir / ('edits.jsonl' if args.prepare_only else 'interventions.jsonl')
     args.output_dir.mkdir(parents=True, exist_ok=True)
     previously = {}
     if args.resume and path.exists():
-        config_id = stable_id(args.run_id, args.mode, args.backend, args.mock, manifest)
         with path.open('rb+') as saved:
             while line := saved.readline():
                 try:
@@ -295,9 +304,9 @@ def run(args):
         batch = []
         seen = set()
         for trace in traces:
-            tokenizer = None
+            tokenizer = local_tokenizer
             tokenizer_error = None
-            if backend and hasattr(backend, 'tokenizer') and not trace.get('_invalid'):
+            if tokenizer is None and backend and hasattr(backend, 'tokenizer') and not trace.get('_invalid'):
                 try:
                     tokenizer = backend.tokenizer(trace)
                 except Exception as error:
@@ -307,7 +316,7 @@ def run(args):
             for seed in args.seed:
                 order = mask_order(len(body), source, seed) if isinstance(body, list) else []
                 for method, param in variants:
-                    row = make_row(args, trace, method, param, seed, manifest)
+                    row = make_row(args, trace, method, param, seed, config_id)
                     key = row['evaluation_id']
                     if key in seen or (key in previously and not (
                             args.retry_errors and previously[key] in {
@@ -347,6 +356,7 @@ def main(argv=None):
     parser.add_argument('--traces', type=Path, required=True)
     parser.add_argument('--items', type=Path)
     parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--tokenizer-json', type=Path, help='optional local pinned tokenizer asset')
     parser.add_argument('--output-dir', type=Path, default=Path('.runs/ablation'))
     parser.add_argument('--run-id', default='ablation')
     parser.add_argument('--interventions', nargs='+', choices=METHODS)
@@ -372,12 +382,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if (args.batch_size < 1 or (args.limit is not None and args.limit < 1)
             or (args.max_requests is not None and args.max_requests < 0)
-            or (args.mock and args.backend) or (args.retry_errors and not args.resume)):
+            or (args.mock and (args.backend or args.tokenizer_json))
+            or (args.retry_errors and not args.resume)):
         parser.error('invalid limit, batch size, retry or backend configuration')
     args.seed = list(dict.fromkeys(args.seed))
     try:
         return run(args)
-    except (ValueError, OSError) as error:
+    except (ImportError, ValueError, OSError) as error:
         parser.exit(2, f'{error}\n')
 
 
