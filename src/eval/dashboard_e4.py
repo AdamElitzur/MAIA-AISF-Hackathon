@@ -153,10 +153,24 @@ PLAN = [("r3", "e4-conflict", "2×2 test", sec_conflict), ("e4-conflict", "e4-sa
         ("takeaways", "e4-catalog", "All experiments", sec_catalog)]
 
 
+def _load_parts():
+    """Extra sections from src/eval/dash_e4_parts/*.py: each module defines PARTS = [(after_id, new_id, nav_label, builder(h))].
+    A part that fails to import is skipped; the page still renders."""
+    import importlib.util as u
+    out = []
+    for f in sorted((ROOT / "src/eval/dash_e4_parts").glob("[0-9]*.py")):
+        try:
+            spec = u.spec_from_file_location(f"dash_e4_{f.stem}", f); m = u.module_from_spec(spec); spec.loader.exec_module(m)
+            out += list(m.PARTS)
+        except Exception:
+            pass
+    return out
+
+
 def extend(parts, nav, h):
     """parts: list of section html; nav: list of (id, label); h: dashboard globals. Returns new (parts, nav)."""
     parts, nav = list(parts), list(nav)
-    for after, sid, label, fn in PLAN:
+    for after, sid, label, fn in PLAN + _load_parts():
         try:
             html = fn(h)
         except Exception as e:  # never break the page
