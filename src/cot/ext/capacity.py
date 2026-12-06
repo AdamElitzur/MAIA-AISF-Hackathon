@@ -468,12 +468,12 @@ def main():
              f"{int(hd.loc[('qwen', 4), 'sum'])}/50)." if not mism else "**MISMATCH** " + "; ".join(mism)) + "\n")
     F.append("## 1. Capacity fits (MLE, guessing floor 0.25, 240 items/model; CIs = 2000 item-bootstrap resamples)\n")
     F.append("| model | fit | params (95% CI) | k50 (95% CI) | AIC | BIC | leave-one-k-out LL | GOF p |\n|---|---|---|---|---|---|---|---|")
-    for _, r in fits.iterrows():
+    for _, r in fits[~fits.fit.str.startswith("M1b")].iterrows():
         par = f"{r.par1} ({r.par1_lo}-{r.par1_hi})"
         if r.n_par == 2:
             par += f"; {r.par2} ({r.par2_lo}-{r.par2_hi})"
         F.append(f"| {r.model} | {r.fit} | {par} | {r.k50} ({r.k50_lo}-{r.k50_hi}) | {r.AIC} | {r.BIC} | {r.leave_one_k_out_loglik} | {r.gof_p} |")
-    F.append("\nM1 uses p^(k-1) because hop 1 is a direct lookup of the named entity (both models 30/30 at k=1); p^k shown as M1b. "
+    F.append("\nM1 uses p^(k-1) because hop 1 is a direct lookup of the named entity (both models 30/30 at k=1); the p^k variant (M1b, in capacity_fits.csv) fits worse (AIC +17 Inkling, +19 Qwen). "
              "k50 = hop count where accuracy is halfway from 1 to chance (0.625).")
     j_ = len(F) - 1
     fl = floor[floor.cell == "k=7-8"].set_index("model")
