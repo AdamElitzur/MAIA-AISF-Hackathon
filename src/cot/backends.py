@@ -163,8 +163,10 @@ class VLLM:
 
 MODELS = {
     # short name -> factory. Add vLLM endpoints here once the Modal app is deployed.
-    "inkling": lambda: OpenRouter("thinkingmachines/inkling-2-mini"),
-    "qwen32b": lambda: OpenRouter("qwen/qwen3-32b"),
+    # Providers pinned to ones verified to honor assistant prefill (continue mid-word), 19:45 UTC.
+    "inkling": lambda: OpenRouter("thinkingmachines/inkling-2-mini", provider="PrimeIntellect"),
+    "qwen32b": lambda: OpenRouter("qwen/qwen3-32b", provider="DeepInfra"),
+    "qwen14b": lambda: OpenRouter("qwen/qwen3-14b", provider="DeepInfra"),
     "gptoss20b": lambda: OpenRouter("openai/gpt-oss-20b"),
 }
 
