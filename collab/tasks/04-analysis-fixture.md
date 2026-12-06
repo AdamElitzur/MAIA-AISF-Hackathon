@@ -1,13 +1,13 @@
 ---
-title: Join the ablation, injection and loop runs
-status: open
+title: Lead: integrate the three result handoffs
+status: claimed
 lane: analysis
-owner: -
-branch: -
-created: 2026-12-06 PLAN3 integration
+owner: alan-codex
+branch: main
+created: 2026-12-06 named team assignments
 result: -
 ---
 
 ## Done when
 
-- Validate v3 join keys and paired cohorts. Prepare accuracy vs ablation, gold/foil/other and full vs immediate figures with known n.
+- Join the result rows and agree on one reproducible headline figure and supporting panels at 4:00.
