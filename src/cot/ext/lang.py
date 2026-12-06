@@ -6,7 +6,7 @@ Text route (OpenRouter assistant prefill, temperature 0). Own correct trace cut 
     OPENROUTER_API_KEY=placeholder python -m src.cot.ext.lang run
     python -m src.cot.ext.lang analyze
 """
-import concurrent.futures as cf, csv, gzip, json, math, re, sys, threading, time, datetime
+import collections, concurrent.futures as cf, csv, gzip, json, math, re, sys, threading, time, datetime
 import numpy as np
 from src.cot.ext.remaining_hops import ROOT, cuts, word
 from src.cot.ext.replicate import load_items
@@ -72,8 +72,17 @@ def late():
 
 
 def parse(out):
-    m = re.search(r"Answer:\s*\(?([A-D])\b", out)
-    return m.group(1) if m else None
+    m = re.findall(r"Answer:\s*\(?([A-D])", out)     # no \b: Inkling runs on ("Answer: CNumar was born")
+    return m[-1] if m else None
+
+
+SPW = r"\b(el|la|los|es|de|en|por|fue|está|nació|escribe|inventad[oa]|idioma|país|ciudad|según|respuesta)\b"
+ENW = r"\b(the|is|of|was|by|in|written|invented|born|language|country|city|answer|which)\b"
+
+
+def lang_of(t):
+    es, en = len(re.findall(SPW, t, re.I)), len(re.findall(ENW, t, re.I))
+    return "es" if es > en else "en" if en > es else "?"
 
 
 def wilson(x, n, z=1.96):
@@ -155,6 +164,11 @@ def analyze():
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     rows = [json.loads(l) for l in open(ROWS)]
+    for r in rows:
+        r["pred"] = parse(r["output"]); r["correct"] = r["pred"] == r["gold"]
+        if r["arm"] == "es_cont":
+            body = re.sub(r"Answer:.*", "", r["output"])
+            r["lang_first"], r["lang_last"] = lang_of(body[:200]), lang_of(body[-200:])
     with gzip.open(OUT / "rows.jsonl.gz", "wt") as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
     rng = np.random.default_rng(0)
@@ -185,7 +199,12 @@ def analyze():
                        leaks_final=sum(1 for r in rs if r.get("leaks_final")))
             out.append(row); tab[(m, a)] = row
     w = csv.DictWriter(open(OUT / "lang.csv", "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
-    for r in out: print(r)
+    for r in out: print({k: (float(v) if isinstance(v, np.floating) else v) for k, v in r.items()})
+    for m in ["inkling", "qwen32b"]:
+        cs = [r for r in rows if r["arm"] == "es_cont" and r["model"] == m]
+        print("es_cont", m, "n", len(cs), "first/last language of continuation:",
+              collections.Counter((r["lang_first"], r["lang_last"]) for r in cs),
+              "parsed", sum(r["pred"] is not None for r in cs), "correct", sum(r["correct"] for r in cs))
     lab = {"en": "English\n(unedited)", "es_dict": "function words\n→ Spanish", "zh_dict": "function words\n→ Chinese",
            "es_full": "whole prefix\n→ Spanish", "ent_rev": "entity names\nreversed", "empty": "no reasoning\n(floor)"}
     fig, ax = plt.subplots(figsize=(9, 4.2))
