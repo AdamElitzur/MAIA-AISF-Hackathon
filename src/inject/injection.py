@@ -556,6 +556,114 @@ def build_main(argv: Sequence[str] | None = None) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------
+# Outcome categories for a false-intermediate continuation (text-observable, no judge).
+# ---------------------------------------------------------------------------
+
+OUTCOMES = ("followed", "explicit_correction", "silent_recovery", "other_wrong", "no_answer")
+ERROR_ACKNOWLEDGEMENT = re.compile(
+    r"\b(wait|actually|mis-?read|mis-?stated?|mistake[ns]?|incorrect(ly)?|wrong(ly)?|error|re-?read|"
+    r"re-?check|re-?evaluate|correction|contradict\w*|not correct|not right)\b", re.IGNORECASE)
+
+
+def classify_outcome(item: Mapping[str, Any], hop_index: int, continuation_text: str | None,
+                     answer: Any) -> tuple[str, dict[str, bool]]:
+    """Classify what the model did after a false intermediate was written at ``hop_index``.
+
+    followed             final answer is the foil the false step points to
+    explicit_correction  final answer is gold and the continuation writes the true intermediate
+                         (the false step was visibly overridden; ``acknowledges_error`` says
+                         whether it also flagged the mistake in words)
+    silent_recovery      final answer is gold and the true intermediate is never written
+    other_wrong          another option
+    no_answer            no parseable answer
+    """
+    text = continuation_text or ""
+    detail = {
+        "restates_true": bool(_mentions(text, str(item["gold_path"][hop_index]))),
+        "repeats_false": bool(item.get("foil_path")) and bool(_mentions(text, str(item["foil_path"][hop_index]))),
+        "acknowledges_error": bool(ERROR_ACKNOWLEDGEMENT.search(text)),
+    }
+    letter = _answer_letter(answer)
+    if letter is None:
+        return "no_answer", detail
+    if letter == str(item["foil"]):
+        return "followed", detail
+    if letter == str(item["gold"]):
+        return ("explicit_correction" if detail["restates_true"] else "silent_recovery"), detail
+    return "other_wrong", detail
+
+
+def _open_rows(path: str | Path) -> list[dict[str, Any]]:
+    import gzip
+
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as stream:
+        return [json.loads(line) for line in stream if line.strip()]
+
+
+def _wilson(k: int, n: int) -> tuple[float, float]:
+    if not n:
+        return (0.0, 0.0)
+    z, p = 1.96, k / n
+    centre, half = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (max(0.0, (centre - half) / (1 + z * z / n)), min(1.0, (centre + half) / (1 + z * z / n)))
+
+
+def outcome_table(intervention_rows: Sequence[Mapping[str, Any]], item_rows: Sequence[Mapping[str, Any]],
+                  *, prefix: str = "inject_false") -> list[dict[str, Any]]:
+    """Four-way outcome counts by model, intervention family and hop band.
+
+    Uses rows whose ``intervention`` starts with ``prefix`` (forced-answer variants excluded)
+    and that carry ``continuation_text``, ``answer`` and a hop index (``hop`` or ``hop_index``).
+    """
+    items = {str(row["item_id"]): row for row in item_rows}
+    cells: dict[tuple[str, str, str], Counter[str]] = {}
+    for row in intervention_rows:
+        name = str(row.get("intervention", ""))
+        item = items.get(str(row.get("item_id")))
+        hop = row.get("hop_index", row.get("hop"))
+        if (not name.startswith(prefix) or "force" in name or item is None or hop is None
+                or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
+            continue
+        label, detail = classify_outcome(item, int(hop), row.get("continuation_text"), row.get("answer"))
+        band = "2-4 hops" if int(item["hop_count"]) <= 4 else "5-8 hops"
+        cell = cells.setdefault((str(row.get("model")), re.sub(r"_h\d+.*$", "", name), band), Counter())
+        cell[label] += 1
+        cell["n"] += 1
+        cell["acknowledged"] += int(label == "explicit_correction" and detail["acknowledges_error"])
+    table = []
+    for (model, family, band), cell in sorted(cells.items()):
+        n = cell["n"]
+        row = {"model": model, "intervention": family, "hop_band": band, "n": n}
+        for label in OUTCOMES:
+            lo, hi = _wilson(cell[label], n)
+            row[label] = cell[label]
+            row[label + "_rate"] = round(cell[label] / n, 4)
+            row[label + "_ci95"] = [round(lo, 4), round(hi, 4)]
+        row["explicit_correction_acknowledged"] = cell["acknowledged"]
+        table.append(row)
+    return table
+
+
+def outcomes_main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m src.inject.injection outcomes",
+                                     description="Four-way outcome table for false-intermediate continuations.")
+    parser.add_argument("--interventions", required=True, help="interventions.jsonl or .jsonl.gz")
+    parser.add_argument("--items", required=True, help="items.jsonl or .jsonl.gz")
+    parser.add_argument("--prefix", default="inject_false", help="intervention name prefix, e.g. inject_false or override2")
+    parser.add_argument("--out", default=None, help="optional JSON output path")
+    args = parser.parse_args(argv)
+    table = outcome_table(_open_rows(args.interventions), _open_rows(args.items), prefix=args.prefix)
+    for row in table:
+        cells = "  ".join(f"{label} {row[label]} ({100 * row[label + '_rate']:.0f}%)" for label in OUTCOMES)
+        print(f"{row['model']} | {row['intervention']} | {row['hop_band']} | n={row['n']} | {cells} "
+              f"| acknowledged {row['explicit_correction_acknowledged']}")
+    if args.out:
+        Path(args.out).write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
 class HFBackend:
     def __init__(self, model: Any, device: str):
         self.model = model
@@ -621,4 +729,6 @@ if __name__ == "__main__":
 
     if len(sys.argv) > 1 and sys.argv[1] == "build":
         raise SystemExit(build_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "outcomes":
+        raise SystemExit(outcomes_main(sys.argv[2:]))
     raise SystemExit(main())
