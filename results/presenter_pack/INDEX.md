@@ -6,11 +6,13 @@ Correct a number there, not here, via a `finding: to shared-results — …` boa
 
 **Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.
 
-Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `c61ed3b`).
+Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `898dc95`).
 
 **Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead); see also [`FINAL_RESULTS.md`](../final/FINAL_RESULTS.md), [`CORRECTIONS.md`](../final/CORRECTIONS.md) and [`catalog/`](../final/catalog/).
 
-**The one plain-language summary:** [`results/compiled/HUMAN_SUMMARY.md`](../compiled/HUMAN_SUMMARY.md).
+**Plain-English summary:** [`results/final/SUMMARY.md`](../final/SUMMARY.md); every figure on one local page: [`SUMMARY.html`](../final/SUMMARY.html) (open it from a checkout).
+
+**The one plain-language summary:** [`results/compiled/HUMAN_SUMMARY.md`](../compiled/HUMAN_SUMMARY.md); the one gallery: [`FIGURES/index.html`](../../FIGURES/index.html) (open locally).
 
 **Every result on one page:** `python3 src/loops/dashboard.py` (serves http://localhost:8791; section 11 lists every experiment, figure and board finding).
 
@@ -159,12 +161,15 @@ Run IDs `square-20261206-154621`, `forced-20261206-153542`; n=80 per cell, hops 
 - **Routes are never pooled.** Text = OpenRouter assistant prefill; exact = native token replay (Qwen3-1.7B, Inkling loops). Each slide states which.
 - **Pending:** see *In flight* on the shared page. Deck figures marked **no** above need their branch merged to main before 5:00.
 
-## Figures on main with no claim on the shared page (9 in 3 folders)
+## Figures on main with no claim on the shared page (15 in 6 folders)
 
 These have **no stated n or route**. Do not put one on a slide until its owner adds a row to the shared page.
 
+- `results/ablation/monitor-notice/`: 1 figure (figure)
 - `results/ablation/qwen17-frozen-pilot/`: 1 figure (paired)
+- `results/compiled/deck/_template/assets/`: 4 figures (robot_big, robot_happy, robot_sad, robot_small)
 - `results/compiled/figs/`: 7 figures (fig01_hero, fig02_cliff, fig03_loops, fig04_repair, fig05_monitor, fig06_scope…)
+- `results/corruption/cross_writer/`: 1 figure (fig_cross_writer)
 - `results/replay/qwen17-frozen-heldout-k1-k5/`: 1 figure (accuracy_by_hop)
 
-Covered by a cited folder but not cited by file: 222 figures (per-arm breakdowns).
+Covered by a cited folder but not cited by file: 246 figures (per-arm breakdowns).
