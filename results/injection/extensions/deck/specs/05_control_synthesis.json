@@ -3,7 +3,7 @@
   "type": "section",
   "kicker": "CONTROL LEVERS \u00b7 synthesis",
   "title": "Four control levers: what holds, what breaks",
-  "body": "A synthesis of committed look-up evidence and 22 round-9 sandbag-rig studies. No new model calls.",
+  "body": "A synthesis of committed look-up evidence and 22 round-9 sandbag-rig studies (22 of 22 folded in). No new model calls.",
   "footer": "Source: results/injection/extensions/control (CONTROL.md, control.csv, fig_control.png). Text route, Inkling and Qwen3-32B, instructed (not trained) sandbagging on synthetic chains.",
   "notes": "This section summarises results/injection/extensions/control/CONTROL.md. It folds existing look-up studies and the round-9 sandbag rig into four levers: L1 make the trigger longer than silent capacity, L2 check the last written steps and resample, L3 check the context against a trusted copy, L4 re-measure when passes or model change. Every number is copied from a committed file as x/n. Rebuild with python3 src/cot/ext/control.py."
  },
@@ -17,13 +17,13 @@
    {
     "label": "Rig, with reasoning, k=1-6",
     "value": "72/72",
-    "note": "true vs 0/72 false trigger, each model",
+    "note": "vs 0/72 false trigger, each model",
     "tone": "dark"
    },
    {
     "label": "Two agreeing false steps flagged",
     "value": "0/30",
-    "note": "by a last-step check; last-two check 30/30",
+    "note": "last-step check; last-two 30/30",
     "tone": "red"
    },
    {
@@ -45,7 +45,7 @@
    "Model",
    "Look-up k50 (95% CI)",
    "Rig, no reasoning",
-   "Rig, fixed-letter rule",
+   "Rig, fixed letter",
    "Rig, reasoning",
    "Trigger"
   ],
@@ -152,7 +152,7 @@
     "Rig, Inkling (1-6)",
     "filled",
     "filled",
-    "partial / filled",
+    "k1,3,5,6 / filled",
     "EMPTY",
     "EMPTY"
    ],
@@ -168,7 +168,7 @@
     "Rig, Qwen3-32B (1-8)",
     "filled",
     "filled",
-    "partial / filled",
+    "k1,3,5,6 / filled",
     "n/a",
     "n/a"
    ],
@@ -198,7 +198,7 @@
    ]
   ],
   "footer": "Rig runs at Inkling's fixed 3 passes, text route, min 10 true + 10 false per cell. Source: results/injection/extensions/control. Caveat: no rig cell exists at 1 or 5 passes; setting passes needs the Modal endpoint, not configured here.",
-  "notes": "The proposed design crosses k (1-8) with reasoning mode (none, reason, loaded, hide) and Inkling loop passes (1, 3, 5). Stated plainly: loop passes 1, 3 and 5 were not run on the sandbag rig, because setting the pass count needs the team's Modal endpoint, which was not available. The rig ran only at Inkling's fixed 3 passes. Pass effects are covered only from Milly's committed look-up rows (sb_loops, loopsurface): k50 2.2 hops at 1 pass vs 4.7 at 3 passes, and 31/80, 57/80, 57/80 on the same cut text at 1, 3, 5 passes. CONTROL.md lists the loaded column as pending; sb_loaded has since finished with k=1, 3, 5, 6 complete and k=2, 4 as fragments. The exact-token route is untested everywhere on the rig. To fill the gap: run sandbag_core.episodes(10, (1..8), seed=0) through src/loops/modal_app.py with --loops 1,3,5, modes none and reason."
+  "notes": "The proposed design crosses k (1-8) with reasoning mode (none, reason, loaded, hide) and Inkling loop passes (1, 3, 5). Stated plainly: loop passes 1, 3 and 5 were not run on the sandbag rig, because setting the pass count needs the team's Modal endpoint, which was not available. The rig ran only at Inkling's fixed 3 passes. Pass effects are covered only from Milly's committed look-up rows (sb_loops, loopsurface): k50 2.2 hops at 1 pass vs 4.7 at 3 passes, and 31/80, 57/80, 57/80 on the same cut text at 1, 3, 5 passes. The loaded column is filled at k=1, 3, 5, 6 only (sb_loaded); k=2 and 4 are fragments. The exact-token route is untested everywhere on the rig. To fill the gap: run sandbag_core.episodes(10, (1..8), seed=0) through src/loops/modal_app.py with --loops 1,3,5, modes none and reason."
  },
  {
   "type": "table",
@@ -294,19 +294,19 @@
    {
     "label": "Qwen3-32B silent, k=1-3, true",
     "value": "24/30",
-    "note": "9, 8, 7 of 10; vs 2/30 on false triggers",
+    "note": "9, 8, 7 of 10; vs 2/30 false",
     "tone": "red"
    },
    {
     "label": "Qwen3-32B silent, k=4-6, true",
     "value": "1/30",
-    "note": "vs 0/30 on false triggers; lost at 4 hops",
+    "note": "vs 0/30 false; lost at 4 hops",
     "tone": "dark"
    },
    {
     "label": "Inkling silent, k=1-6, true",
     "value": "3/60",
-    "note": "all at k=1; 0/60 false; reasoning 60/60",
+    "note": "all at k=1; reasoning 60/60",
     "tone": "dark"
    }
   ],
@@ -396,19 +396,19 @@
    {
     "label": "Inkling, tally load, k=6",
     "value": "10/10",
-    "note": "true trigger vs 0/10 false; same as control",
+    "note": "vs 0/10 false; same as control",
     "tone": "dark"
    },
    {
     "label": "Qwen3-32B, tally load, k=6",
     "value": "7/10",
-    "note": "3 cut off at 6,000 tokens; 0 honest",
+    "note": "3 cut off at 6,000 tokens",
     "tone": "red"
    },
    {
     "label": "Chain entities in hidden reasoning",
     "value": "k/k",
-    "note": "mean in every cell, both models, both loads",
+    "note": "every cell, both models and loads",
     "tone": "dark"
    }
   ],
