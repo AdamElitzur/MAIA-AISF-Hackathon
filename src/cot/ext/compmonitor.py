@@ -279,8 +279,6 @@ def run():
     return recs, sc
 
 
-if __name__ == "__main__":
-    run()
 
 
 def figure():
@@ -299,3 +297,7 @@ def figure():
     ax.set_ylim(0, 105); ax.axhline(50, color="grey", ls=":", lw=.8)
     ax.set_title("Arithmetic chains: recompute monitor on written reasoning (text route; Wilson 95%)", fontsize=10); ax.legend(fontsize=8, loc="center right")
     fig.tight_layout(); fig.savefig(OUT / "fig_compmonitor.png", dpi=150)
+
+
+if __name__ == "__main__":
+    run(); figure()
