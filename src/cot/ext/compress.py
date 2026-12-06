@@ -121,7 +121,7 @@ def analyze():
     for r in rows: g[(r["model"], r["level"], r["k"])].append(r)
     out = []
     for key in sorted(g):
-        rs = g[key]; n = len(rs); c = sum(r["correct"] for r in rs); lo, hi = wilson(c, n)
+        rs = g[key]; n = len(rs); c = sum(r["correct"] for r in rs); _, lo, hi = wilson(c, n)
         cv = [comp_vis(r) for r in rs if r["level"] != "default"]
         k = key[2]
         out.append({"model": key[0], "level": key[1], "k": k, "n": n, "acc": round(c / n, 3), "wilson_lo": round(lo, 3), "wilson_hi": round(hi, 3),
