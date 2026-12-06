@@ -42,7 +42,7 @@
   {
    "type": "figure",
    "kicker": "E4 · ADAM_HELDOUT_PRE K1-4",
-   "title": "Pre-answer cut at k<=4 is pooled, not alone",
+   "title": "Pre-answer cut at k<=4 pooled, not alone",
    "lede": "Forced readout after a cut; its rates live in the pooled headline leak check.",
    "stats": [
     {
@@ -71,7 +71,7 @@
   {
    "type": "figure",
    "kicker": "E4 · ADAM_HELDOUT_H58 K5-8",
-   "title": "A false last step steers Qwen 85%, Inkling 42%",
+   "title": "False last step: Qwen 85%, Inkling 42%",
    "lede": "Locality: at d=2 the follow rate falls to 1.0% (Qwen) and 0.0% (Inkling).",
    "stats": [
     {
@@ -100,7 +100,7 @@
   {
    "type": "figure",
    "kicker": "E4 · CLOSEDBOOK TWOHOPFACT",
-   "title": "A false bridge moves Qwen closed book 21% v 7%",
+   "title": "False bridge moves Qwen 21% v 7%",
    "lede": "Corrected: closed-book TwoHopFact is not a null for Qwen3-32B.",
    "stats": [
     {
@@ -129,7 +129,7 @@
   {
    "type": "figure",
    "kicker": "E4 · CLOSEDBOOK 16K CAP",
-   "title": "Raising the cap to 16k does not rescue Inkling",
+   "title": "A 16k cap does not rescue Inkling",
    "lede": "Inkling unparsed traces grow from a median 3,331 to 9,095 words under the 16k cap.",
    "stats": [
     {
@@ -158,7 +158,7 @@
   {
    "type": "figure",
    "kicker": "E4 · HARD K6-8 CONTINUE",
-   "title": "Inkling follows false step 10/140 (k6), 34/177",
+   "title": "Inkling follows: 10/140 (k6), 34/177",
    "lede": "'Nearly always corrected' holds only at k<=5 (4/600 follow).",
    "stats": [
     {
@@ -187,7 +187,7 @@
   {
    "type": "figure",
    "kicker": "E4 · HARD_PRE K6-8",
-   "title": "Hard pre-answer cut is pooled in leak check",
+   "title": "Hard pre-answer cut pooled in leakcheck",
    "lede": "Rates are reported in T-e4-HEADLINE_LEAKCHECK, not standalone.",
    "stats": [
     {
@@ -216,7 +216,7 @@
   {
    "type": "figure",
    "kicker": "E4 · SHARED_OR K1-5",
-   "title": "Synthetic k=1-5 false step: foil 0/30, 0/60",
+   "title": "Synthetic k=1-5 foil: 0/30, 0/60",
    "lede": "Ceiling at shallow depth; supersedes or_text_prefill_v1.",
    "stats": [
     {
@@ -245,7 +245,7 @@
   {
    "type": "figure",
    "kicker": "E4 · SHARED_OR_PRE K1-5",
-   "title": "Shared pre-answer cut is pooled in leak check",
+   "title": "Shared pre-answer cut pooled, leak test",
    "lede": "The headline cohort is k=1-5 plus k=6-8 (CORRECTIONS #10).",
    "stats": [
     {
@@ -305,7 +305,7 @@
   {
    "type": "stats",
    "kicker": "E4 · DROP LAST STEP VS RANDOM WORDS",
-   "title": "Last-step drop hurts; size depends on scoring",
+   "title": "Last-step drop hurts; size varies",
    "lede": "",
    "stats": [
     {
@@ -336,7 +336,7 @@
   {
    "type": "stats",
    "kicker": "E4 · 80-ITEM LEADERBOARD COHORT",
-   "title": "On the 80-item cohort d=1 follow is 92-100%",
+   "title": "80-item cohort: d=1 follow is 92-100%",
    "lede": "",
    "stats": [
     {
@@ -367,7 +367,7 @@
   {
    "type": "stats",
    "kicker": "E4 · LEAKCHECK_TABB CUT BY LEAK",
-   "title": "Leak check: clean 61% matches all rows 62%",
+   "title": "Leak check: clean 61% v all rows 62%",
    "lede": "",
    "stats": [
     {
@@ -429,7 +429,7 @@
   {
    "type": "stats",
    "kicker": "E4 · HUB 1955 COT NECESSITY",
-   "title": "No-CoT falls to chance by 6-7 hops; CoT 30/30",
+   "title": "No-CoT at chance by 6-7 hops; CoT 30/30",
    "lede": "",
    "stats": [
     {
@@ -460,7 +460,7 @@
   {
    "type": "stats",
    "kicker": "E4 · HUB 1955 PRE-ANSWER",
-   "title": "Early pilot: foil 7/13 after false step, 0/15",
+   "title": "Early pilot: foil 7/13 after false, 0/15",
    "lede": "",
    "stats": [
     {
@@ -491,7 +491,7 @@
   {
    "type": "stats",
    "kicker": "E4 · CLOSEDBOOK LOCALITY (PILOT)",
-   "title": "Closed-book false bridge steers readout 0.30",
+   "title": "Closed-book false bridge steers 0.30",
    "lede": "",
    "stats": [
     {
@@ -522,7 +522,7 @@
   {
    "type": "stats",
    "kicker": "E4 · E4 COMMITTED PER-ROW EXPORT",
-   "title": "Raw rows recount chains: 94/366 and 58/375",
+   "title": "Raw rows recount: 94/366 and 58/375",
    "lede": "",
    "stats": [
     {
@@ -553,7 +553,7 @@
   {
    "type": "figure",
    "kicker": "E4 · SAMPLE F1B POSITION",
-   "title": "False last step steers; earlier one does not",
+   "title": "False last step steers; earlier doesn't",
    "lede": "Three more Qwen sizes 92-98%; exact Qwen3-1.7B 55%. Continuing: 20/1,120 (Qwen3-32B), 65/1,109 (Inkling).",
    "stats": [
     {
@@ -583,7 +583,7 @@
   {
    "type": "figure",
    "kicker": "E4 · SAMPLE F1C CUT VS FRESH",
-   "title": "Fresh beats own cut chain in all 7 models",
+   "title": "Fresh beats own cut chain in 7 models",
    "lede": "Gap range +27 to +55 pp: GLM-4.5-Air +38, Qwen3-32B +34, Qwen3-14B +28, Llama 3.3 70B +28.",
    "stats": [
     {
@@ -612,7 +612,7 @@
   {
    "type": "figure",
    "kicker": "E4 · SAMPLE F2A TRANSFER (PILOT)",
-   "title": "Qwen reads Inkling's text: 12/12 at 64 tokens",
+   "title": "Qwen reads Inkling's text: 12/12 at 64",
    "lede": "Pilot, n=12 items at k=6-8; the continuation names gold in 11/12 intact cells, so it can copy a conclusion.",
    "stats": [
     {

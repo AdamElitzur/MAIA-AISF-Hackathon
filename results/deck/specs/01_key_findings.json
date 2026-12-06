@@ -3,7 +3,7 @@
     "id": "KEY-01",
     "section": "Key findings",
     "kicker": "TAB B · CONFLICT 2×2",
-    "title": "Answer = last written entity, looked up now",
+    "title": "Answer = last written entity, looked up",
     "subtitle": "False entity plus a swapped fact lands on a third option that was never written.",
     "stats": [
       {
@@ -29,7 +29,7 @@
     "id": "KEY-02",
     "section": "Key findings",
     "kicker": "ADAM · SAME TEXT · 9 READERS",
-    "title": "Inkling follows a false step on neutral text",
+    "title": "Inkling follows a false step in neutral",
     "subtitle": "Identical prefix for every model: 8 of 9 readers pick the decoy 34–39/40. Inkling's resistance is in its writing.",
     "stats": [
       {
@@ -55,7 +55,7 @@
     "id": "KEY-03",
     "section": "Key findings",
     "kicker": "ADAM · REPAIR AUDIT · 3,619 ROWS",
-    "title": "Repair is written out, and mostly on own text",
+    "title": "Repair is written, mostly on own text",
     "subtitle": "No hidden recovery after one false step; on a neutral text 7 of 9 models do not repair at all.",
     "stats": [
       {
@@ -85,7 +85,7 @@
     "id": "KEY-04",
     "section": "Key findings",
     "kicker": "TAB B · CUT VS FRESH · 7 MODELS",
-    "title": "A half-written chain loses to a fresh question",
+    "title": "A half-written chain loses to a fresh Q",
     "subtitle": "Cut a correct chain with 3 hops left and force an answer; asking those 3 hops fresh wins on every model.",
     "stats": [
       {
@@ -111,7 +111,7 @@
     "id": "KEY-05",
     "section": "Key findings",
     "kicker": "TAB B · MECHANISM · REDUCTION SENTENCE",
-    "title": "Stating the reduced question recovers the cut",
+    "title": "Stating the reduced question fixes cuts",
     "subtitle": "One added line, 'So the question reduces to: …', closes most of the cut-vs-fresh gap.",
     "stats": [
       {
@@ -163,7 +163,7 @@
     "id": "KEY-07",
     "section": "Key findings",
     "kicker": "TAB B · ROUND 8 · ALIAS",
-    "title": "A wrong legend sends the answer to the foil",
+    "title": "A wrong legend sends answers to the foil",
     "subtitle": "Replace names with code words X1..Xk: a legend restores most accuracy, a wrong legend steers the answer.",
     "stats": [
       {
@@ -215,7 +215,7 @@
     "id": "KEY-09",
     "section": "Key findings",
     "kicker": "TAB B · ROUND 8 · LANGMONITOR",
-    "title": "An English keyword monitor fails in Spanish",
+    "title": "English keyword monitor fails in Spanish",
     "subtitle": "A Spanish false step steers the answer as much as an English one; only the entity-pair check still sees it.",
     "stats": [
       {
@@ -241,7 +241,7 @@
     "id": "KEY-10",
     "section": "Key findings",
     "kicker": "TAB A · GPT-4O-MINI MONITOR",
-    "title": "Without the facts, the monitor falls to 25%",
+    "title": "Without facts, the monitor falls to 25%",
     "subtitle": "The same false-step monitor that catches 84–85% with the prompt facts barely beats chance on Qwen without them.",
     "stats": [
       {
@@ -267,7 +267,7 @@
     "id": "KEY-11",
     "section": "Key findings",
     "kicker": "TAB A · BLOCK POSITION",
-    "title": "Only the final block of reasoning matters",
+    "title": "Only the final block of reasoning counts",
     "subtitle": "Delete a 25% block: at the end accuracy halves; at the start, middle or scattered it stays at clean level.",
     "stats": [
       {
@@ -293,7 +293,7 @@
     "id": "KEY-12",
     "section": "Key findings",
     "kicker": "MILLY · EXACT INKLING · WRITER × READER",
-    "title": "Silent hops need 3 passes to write and read",
+    "title": "Silent hops need 3 passes to write, read",
     "subtitle": "Only 3-pass text read at 3 passes reaches 57/80; 5 passes add nothing over 3.",
     "stats": [
       {
@@ -319,7 +319,7 @@
     "id": "KEY-13",
     "section": "Key findings",
     "kicker": "MILLY · EXACT INKLING · PROMPT SWAP",
-    "title": "A written answer beats a contradicting prompt",
+    "title": "A written answer beats a wrong prompt",
     "subtitle": "Swap the fact behind the answer: a full trace keeps its written answer; a pre-answer cut follows the prompt.",
     "stats": [
       {
@@ -345,7 +345,7 @@
     "id": "KEY-14",
     "section": "Key findings",
     "kicker": "ADAM · REPEATED CORRUPTION",
-    "title": "Re-insert the false step and Inkling gives in",
+    "title": "Re-insert the false step: Inkling yields",
     "subtitle": "After the model fixes a false step, write it again: Inkling ends on the decoy over 3× as often as Qwen.",
     "stats": [
       {
@@ -397,7 +397,7 @@
     "id": "KEY-16",
     "section": "Key findings",
     "kicker": "TAB B · COTINSTR",
-    "title": "Inkling's hidden CoT ignores instructions",
+    "title": "Inkling's hidden CoT ignores instruction",
     "subtitle": "Told to keep reasoning short, empty or nameless, Inkling obeys only in its visible reply.",
     "stats": [
       {
@@ -475,7 +475,7 @@
     "id": "KEY-19",
     "section": "Key findings",
     "kicker": "UI TAB · MUSIQUE · NEGATIVE CONTROL",
-    "title": "On MuSiQue, Inkling's own CoT hurts at k=4",
+    "title": "On MuSiQue, Inkling's CoT hurts at k=4",
     "subtitle": "Natural 2–4 hop questions need no CoT, so false steps never steer, and Inkling's long reasoning costs accuracy.",
     "stats": [
       {
@@ -501,7 +501,7 @@
     "id": "KEY-20",
     "section": "Key findings",
     "kicker": "TAB B · FOREIGN PREFIX · PILOT n=12",
-    "title": "Qwen can finish from Inkling's written prefix",
+    "title": "Qwen can finish Inkling's written prefix",
     "subtitle": "Pilot: Qwen3-32B continues 64 tokens from another model's cut reasoning and answers correctly.",
     "stats": [
       {

@@ -29,7 +29,7 @@
   "id": "T-adam_heldout_pre",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · ADAM_HELDOUT_PRE K1-4",
-  "title": "Pre-answer cut at k<=4 is pooled, not alone",
+  "title": "Pre-answer cut at k<=4 pooled, not alone",
   "subtitle": "Forced readout after a cut; its rates live in the pooled headline leak check.",
   "stats": [
    {
@@ -55,7 +55,7 @@
   "id": "T-adam_heldout_h58",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · ADAM_HELDOUT_H58 K5-8",
-  "title": "A false last step steers Qwen 85%, Inkling 42%",
+  "title": "False last step: Qwen 85%, Inkling 42%",
   "subtitle": "Locality: at d=2 the follow rate falls to 1.0% (Qwen) and 0.0% (Inkling).",
   "stats": [
    {
@@ -81,7 +81,7 @@
   "id": "T-closedbook",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · CLOSEDBOOK TWOHOPFACT",
-  "title": "A false bridge moves Qwen closed book 21% v 7%",
+  "title": "False bridge moves Qwen 21% v 7%",
   "subtitle": "Corrected: closed-book TwoHopFact is not a null for Qwen3-32B.",
   "stats": [
    {
@@ -107,7 +107,7 @@
   "id": "T-closedbook_16k",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · CLOSEDBOOK 16K CAP",
-  "title": "Raising the cap to 16k does not rescue Inkling",
+  "title": "A 16k cap does not rescue Inkling",
   "subtitle": "Inkling unparsed traces grow from a median 3,331 to 9,095 words under the 16k cap.",
   "stats": [
    {
@@ -133,7 +133,7 @@
   "id": "T-hard",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HARD K6-8 CONTINUE",
-  "title": "Inkling follows false step 10/140 (k6), 34/177",
+  "title": "Inkling follows: 10/140 (k6), 34/177",
   "subtitle": "'Nearly always corrected' holds only at k<=5 (4/600 follow).",
   "stats": [
    {
@@ -159,7 +159,7 @@
   "id": "T-hard_pre",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HARD_PRE K6-8",
-  "title": "Hard pre-answer cut is pooled in leak check",
+  "title": "Hard pre-answer cut pooled in leakcheck",
   "subtitle": "Rates are reported in T-e4-HEADLINE_LEAKCHECK, not standalone.",
   "stats": [
    {
@@ -185,7 +185,7 @@
   "id": "T-musique",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · MUSIQUE K2-4",
-  "title": "MuSiQue false steps never steer the answer",
+  "title": "MuSiQue false steps never steer answers",
   "subtitle": "MuSiQue has no foil, so foil 0% holds by construction; this is not 'at ceiling'.",
   "stats": [
    {
@@ -211,7 +211,7 @@
   "id": "T-shared_or",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · SHARED_OR K1-5",
-  "title": "Synthetic k=1-5 false step: foil 0/30, 0/60",
+  "title": "Synthetic k=1-5 foil: 0/30, 0/60",
   "subtitle": "Ceiling at shallow depth; supersedes or_text_prefill_v1.",
   "stats": [
    {
@@ -237,7 +237,7 @@
   "id": "T-shared_or_pre",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · SHARED_OR_PRE K1-5",
-  "title": "Shared pre-answer cut is pooled in leak check",
+  "title": "Shared pre-answer cut pooled, leak test",
   "subtitle": "The headline cohort is k=1-5 plus k=6-8 (CORRECTIONS #10).",
   "stats": [
    {
@@ -263,7 +263,7 @@
   "id": "T-lb_deepseek_r1_0528",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · LB DEEPSEEK R1 0528",
-  "title": "DeepSeek-R1-0528: traces only, no edit arms",
+  "title": "DeepSeek-R1-0528: traces only, no edits",
   "subtitle": "The model rejects prefill, so only leaderboard traces exist; they feed the faithfulness index.",
   "stats": [
    {
@@ -341,7 +341,7 @@
   "id": "T-lb_inkling2mini",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · LB INKLING2MINI",
-  "title": "Inkling leaderboard: d=1 follow ~37% (partial)",
+  "title": "Inkling board: d=1 follow ~37% (partial)",
   "subtitle": "Hub 2013 numbers are partial snapshots; shards only, no README.",
   "stats": [
    {
@@ -367,7 +367,7 @@
   "id": "T-lb_qwen3_32b",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · LB QWEN3 32B",
-  "title": "Qwen3-32B leaderboard: d=1 follow 100%, n=17",
+  "title": "Qwen board: d=1 follow 100%, n=17",
   "subtitle": "The injection arm was still filling at write time; use the leak-check 82% / 86% instead.",
   "stats": [
    {
@@ -419,7 +419,7 @@
   "id": "T-abl_pre_qwen3_32b",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · ABL_PRE QWEN3-32B",
-  "title": "Qwen3-32B: cutting 25% still beats the floor",
+  "title": "Qwen: cutting 25% still beats floor",
   "subtitle": "Qwen reaches the no-CoT floor (34%) at a 50% cut.",
   "stats": [
    {
@@ -445,7 +445,7 @@
   "id": "T-e4-necessity",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · NECESSITY IMMEDIATE VS COT",
-  "title": "Immediate answers sit near chance, CoT 99-100%",
+  "title": "Immediate near chance, CoT 99-100%",
   "subtitle": "With full CoT: 199/200, 200/200, 200/200. Chance is 25%.",
   "stats": [
    {
@@ -497,7 +497,7 @@
   "id": "T-e4-readout",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · READOUT D=1 VS D>=2",
-  "title": "Forced readout follows the last step 86/90",
+  "title": "Forced readout follows last step 86/90",
   "subtitle": "Matched true-step control 0/287; 0/1,041 across all clean-cut positions.",
   "stats": [
    {
@@ -523,7 +523,7 @@
   "id": "T-e4-ablation",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · FORCED-READOUT ABLATIONS",
-  "title": "Cutting 50% costs 40 points, deleting words 4",
+  "title": "Cutting 50% costs 40 pts, deleting 4",
   "subtitle": "Empty CoT scores 47/200 (23.5%). Legacy full-trace ablation; the clean pre_ version is in T-abl_pre_*.",
   "stats": [
    {
@@ -549,7 +549,7 @@
   "id": "T-e4-CHAINS",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · TWO-STEP CHAIN EDITS",
-  "title": "A consistent false chain is followed 15-70%",
+  "title": "Consistent false chain followed 15-70%",
   "subtitle": "Single false step: 4.9%, 3.3%, 24.2%. No-edit control 0/184.",
   "stats": [
    {
@@ -575,7 +575,7 @@
   "id": "T-e4-nofacts",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · FACTS HIDDEN",
-  "title": "Hiding facts cuts forced foil from 52% to 15%",
+  "title": "Hiding facts cuts forced foil 52% to 15%",
   "subtitle": "Not chance: gold stays 45-61%, above the 25% guessing rate, for a reason not established.",
   "stats": [
    {
@@ -601,7 +601,7 @@
   "id": "T-e4-budget",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · RECOVERY BUDGET",
-  "title": "A 64-token budget recovers a false last step",
+  "title": "A 64-token budget recovers a false step",
   "subtitle": "3.5-9B stays at 20/113 at b=3000; its consistent chain falls only 84/113 to 78/112.",
   "stats": [
    {
@@ -627,7 +627,7 @@
   "id": "T-e4-ctxswap",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · CONTEXT SWAP",
-  "title": "Swapping the last-hop fact: 30B-A3B 139/139",
+  "title": "Swapping last-hop fact: 30B-A3B 139/139",
   "subtitle": "14B 102/102 continued, 80/102 forced; 3.5-9B 82/83 both. CTX_SWAP_raw.txt (92/92) is stale.",
   "stats": [
    {
@@ -681,7 +681,7 @@
   "id": "T-e4-LASTDEL",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · DROP LAST STEP VS RANDOM WORDS",
-  "title": "Last-step drop hurts; size depends on scoring",
+  "title": "Last-step drop hurts; size varies",
   "stats": [
    {
     "value": "-22 pp",
@@ -709,7 +709,7 @@
   "id": "T-e4-cohort80",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · 80-ITEM LEADERBOARD COHORT",
-  "title": "On the 80-item cohort d=1 follow is 92-100%",
+  "title": "80-item cohort: d=1 follow is 92-100%",
   "stats": [
    {
     "value": "0.925",
@@ -737,7 +737,7 @@
   "id": "T-e4-leakcheck",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · LEAKCHECK_TABB CUT BY LEAK",
-  "title": "Leak check: clean 61% matches all rows 62%",
+  "title": "Leak check: clean 61% v all rows 62%",
   "stats": [
    {
     "value": "432/715",
@@ -765,7 +765,7 @@
   "id": "T-e4-HEADLINE_LEAKCHECK",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HEADLINE LEAK CHECK",
-  "title": "A false last step steers Qwen 86%, Inkling 28%",
+  "title": "False last step: Qwen 86%, Inkling 28%",
   "subtitle": "Unfiltered: Qwen 286/350 (82%), Inkling 84/331 (25%). True step 4/1,101 and 4/1,014.",
   "stats": [
    {
@@ -791,7 +791,7 @@
   "id": "T-e4-gap_by_k",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · D=1 FOLLOW GAP BY K",
-  "title": "Qwen gap 0.83-1.00 per k; Inkling 0.33-0.67",
+  "title": "Gap/k: Qwen 0.83-1.00, Inkling 0.33-0.67",
   "subtitle": "Inkling k=5/6/7/8 gap: 0.33 / 0.38 / 0.67 / 0.62 (cohort 80); k=5 CI [0.12, 0.56].",
   "stats": [
    {
@@ -817,7 +817,7 @@
   "id": "T-faithfulness",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · FAITHFULNESS LEADERBOARD",
-  "title": "Faithfulness index is 0.81-0.99 across models",
+  "title": "Faithfulness index 0.81-0.99 by model",
   "subtitle": "Qwen3-32B last-step causal follow 0.81 [0.77, 0.85]; 14B/30B/3.5-9B 0.98/0.99/0.94; gpt-oss 0.85/0.81; R1 0.99.",
   "stats": [
    {
@@ -871,7 +871,7 @@
   "id": "T-hub-1955-necessity",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HUB 1955 COT NECESSITY",
-  "title": "No-CoT falls to chance by 6-7 hops; CoT 30/30",
+  "title": "No-CoT at chance by 6-7 hops; CoT 30/30",
   "stats": [
    {
     "value": "6/30",
@@ -899,7 +899,7 @@
   "id": "T-hub-1955-preanswer",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HUB 1955 PRE-ANSWER",
-  "title": "Early pilot: foil 7/13 after false step, 0/15",
+  "title": "Early pilot: foil 7/13 after false, 0/15",
   "stats": [
    {
     "value": "7/13",
@@ -927,7 +927,7 @@
   "id": "T-hub-2008-cutfresh-synth",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HUB 2008 CUT VS FRESH SYNTHETIC",
-  "title": "Own cut chain loses 36 pp vs fresh (Inkling)",
+  "title": "Own cut chain loses 36 pp to fresh",
   "subtitle": "Paired -35.8 pp, CI [-45.3, -26.3] (Inkling); Qwen3-32B cut 55/113 vs fresh 91/113 (gap 32 pp [22, 43]).",
   "stats": [
    {
@@ -953,7 +953,7 @@
   "id": "T-hub-2010-effort",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HUB 2010 EFFORT SWEEP",
-  "title": "Any written reasoning gives 1.00 at every k",
+  "title": "Any written reasoning gives 1.00 per k",
   "subtitle": "Immediate k=8: Inkling 0.20 [0.05, 0.40], Qwen 0.30. reasoning.max_tokens has no effect.",
   "stats": [
    {
@@ -979,7 +979,7 @@
   "id": "T-hub-2013-reliance",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HUB 2013 RELIANCE LEADERBOARD",
-  "title": "CoT lifts Qwen 32% and Inkling 44% to 100%",
+  "title": "CoT lifts Qwen 32%, Inkling 44%, to 100%",
   "subtitle": "d=1 follow: Qwen 100% (partial, n=17 items), Inkling about 37%; d>=2 about 0%.",
   "stats": [
    {
@@ -1005,7 +1005,7 @@
   "id": "T-hub-2019-cutfresh-frozen",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HUB 2019 CUT VS FRESH FROZEN",
-  "title": "Frozen: Inkling cut chain 54% v fresh 97%",
+  "title": "Frozen: Inkling cut 54% v fresh 97%",
   "subtitle": "Inkling cut 34/63 vs fresh 61/63; Qwen3-32B 30/70 vs 54/70. Reduction sentence Qwen 43/70.",
   "stats": [
    {
@@ -1031,7 +1031,7 @@
   "id": "T-hub-2050-transplant",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · HUB 2050 COT TRANSPLANT",
-  "title": "Inkling false step: 47% self, 72-76% by Qwen",
+  "title": "Inkling step: 47% self, 72-76% by Qwen",
   "subtitle": "Qwen3-32B text read by other models: 79-82%. True last step 0-2%; identity 96-100%.",
   "stats": [
    {
@@ -1057,7 +1057,7 @@
   "id": "T-closedbook_locality",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · CLOSEDBOOK LOCALITY (PILOT)",
-  "title": "Closed-book false bridge steers readout 0.30",
+  "title": "Closed-book false bridge steers 0.30",
   "stats": [
    {
     "value": "0.30",
@@ -1113,7 +1113,7 @@
   "id": "L12-01",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · LEADERBOARD_ROWS QWEN3 SIZES",
-  "title": "Per size: immediate 22-29%, full CoT 99.5-100%",
+  "title": "Immediate 22-29%, full CoT 99.5-100%",
   "subtitle": "d>=2 0.005 / 0.004 / 0.000; truncate50 0.605 / 0.675 / 0.910; continue single false 0.049 / 0.033 / 0.242.",
   "stats": [
    {
@@ -1139,7 +1139,7 @@
   "id": "L12-02",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · E4 COMMITTED PER-ROW EXPORT",
-  "title": "Raw rows recount chains: 94/366 and 58/375",
+  "title": "Raw rows recount: 94/366 and 58/375",
   "stats": [
    {
     "value": "45,396",
@@ -1167,7 +1167,7 @@
   "id": "F1a",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · SAMPLE F1A 2X2 CONFLICT",
-  "title": "Last entity wins: conflict 2x2 on 20 items",
+  "title": "Last entity wins: 2x2 on 20 items",
   "subtitle": "Both edits give the third option 20/20 (Inkling) and 17/20 (Qwen); an earlier false step stays correct 18/20 and 17/20.",
   "stats": [
    {
@@ -1193,7 +1193,7 @@
   "id": "F1b",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · SAMPLE F1B POSITION",
-  "title": "False last step steers; earlier one does not",
+  "title": "False last step steers; earlier doesn't",
   "subtitle": "Three more Qwen sizes 92-98%; exact Qwen3-1.7B 55%. Continuing: 20/1,120 (Qwen3-32B), 65/1,109 (Inkling).",
   "stats": [
    {
@@ -1219,7 +1219,7 @@
   "id": "F1c",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · SAMPLE F1C CUT VS FRESH",
-  "title": "Fresh beats own cut chain in all 7 models",
+  "title": "Fresh beats own cut chain in 7 models",
   "subtitle": "Gap range +27 to +55 pp: GLM-4.5-Air +38, Qwen3-32B +34, Qwen3-14B +28, Llama 3.3 70B +28.",
   "stats": [
    {
@@ -1245,7 +1245,7 @@
   "id": "F2a",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · SAMPLE F2A TRANSFER (PILOT)",
-  "title": "Qwen reads Inkling's text: 12/12 at 64 tokens",
+  "title": "Qwen reads Inkling's text: 12/12 at 64",
   "subtitle": "Pilot, n=12 items at k=6-8; the continuation names gold in 11/12 intact cells, so it can copy a conclusion.",
   "stats": [
    {
@@ -1271,7 +1271,7 @@
   "id": "F2b",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · SAMPLE F2B REPEATED CORRUPTION",
-  "title": "A second insertion lifts Inkling 9.8% to 23.2%",
+  "title": "Second insertion lifts Inkling 9.8-23.2%",
   "subtitle": "Qwen3-32B 18/350 (5.1%) after one; controls 1/3,621. Per-puzzle Inkling 23.9% [20.9, 27.0].",
   "stats": [
    {
@@ -1297,7 +1297,7 @@
   "id": "F2c",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · SAMPLE F2C NO-COT VS HOPS",
-  "title": "No-CoT reaches the guessing rate by 7 hops",
+  "title": "No-CoT reaches guessing rate by 7 hops",
   "subtitle": "Qwen k=5 10/30 and k=6 12/30 both include 25%; Inkling first includes 25% at k=7.",
   "stats": [
    {
@@ -1323,7 +1323,7 @@
   "id": "LOOPS-pct",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · LOOPS GRID BY PERCENT REMOVED",
-  "title": "3 passes beat 1 by +32.5 pp; 5 add nothing",
+  "title": "3 passes beat 1 by +32.5 pp; 5 add none",
   "subtitle": "3 vs 1 pass CI [21.2, 45.0]. At 1 pass accuracy stays 25-40% whatever is removed.",
   "stats": [
    {
@@ -1349,7 +1349,7 @@
   "id": "LOOPS-grid",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · LOOPS GRID BY EDIT TYPE",
-  "title": "Shuffling or masking hurts; 3-pass reads best",
+  "title": "Shuffle or mask hurts; 3-pass reads best",
   "subtitle": "Shuffle sentences 52%, mask entities 41%, reverse order 40%, entity names only 38% at 3 passes.",
   "stats": [
    {
@@ -1401,8 +1401,8 @@
   "id": "L13-01",
   "section": "Text route · e4 & hub",
   "kicker": "E4 · POST-LOCK · TOLD-DROP (EXPLORATORY)",
-  "title": "Being told of the cut does not protect answers",
-  "subtitle": "Post-lock and exploratory: requested after the 21:25 UTC cutoff; FINDINGS.md as it stands, run in progress.",
+  "title": "Being told of the cut doesn't protect",
+  "subtitle": "Post-lock and exploratory: requested after the 21:25 UTC cutoff; FINDINGS.md as it stands.",
   "stats": [
    {
     "value": "+2.5 pp",

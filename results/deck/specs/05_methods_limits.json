@@ -3,7 +3,7 @@
   "id": "M-task",
   "section": "Methods",
   "kicker": "METHODS · THE TASK",
-  "title": "Multi-hop lookup puzzles with four options",
+  "title": "Multi-hop lookup puzzles, four options",
   "subtitle": "The facts are in the prompt; the model follows k links to one of four lettered options.",
   "stats": [
    {
@@ -67,7 +67,7 @@
   "id": "M-measures",
   "section": "Methods",
   "kicker": "METHODS · MEASURES",
-  "title": "Forced readout, pre-answer cut, leak filter",
+  "title": "Forced readout, pre-answer cut, leaks",
   "subtitle": "We stop the reasoning and force one letter, then check the cut did not already contain the answer.",
   "stats": [
    {
@@ -131,7 +131,7 @@
   "id": "M-cohorts",
   "section": "Methods",
   "kicker": "METHODS · COHORTS",
-  "title": "Cohorts of 80, 200 and 350 rows, not pooled",
+  "title": "Cohorts of 80, 200, 350 rows, not pooled",
   "subtitle": "Different cohorts have different k ranges.",
   "stats": [
    {
@@ -195,7 +195,7 @@
   "id": "C-say",
   "section": "Corrections & limits",
   "kicker": "CORRECTIONS · SAY THIS, NOT THAT (1/2)",
-  "title": "Headline numbers: say the corrected value",
+  "title": "Headline numbers: give corrected value",
   "subtitle": "Corrected value from CORRECTIONS.md is the one to quote.",
   "stats": [
    {
@@ -259,7 +259,7 @@
   "id": "C-prov",
   "section": "Corrections & limits",
   "kicker": "CORRECTIONS · PROVENANCE GAPS (#21)",
-  "title": "Some model and provider records are incomplete",
+  "title": "Some model/provider records incomplete",
   "subtitle": "Counts recount from rows, but these provenance items are unresolved.",
   "stats": [
    {
@@ -291,7 +291,7 @@
   "id": "C-repro",
   "section": "Corrections & limits",
   "kicker": "CORRECTIONS · REPRODUCIBILITY (#22)",
-  "title": "Some figures cannot be rebuilt from the repo",
+  "title": "Some figures cannot be rebuilt from repo",
   "subtitle": "Counts recount from committed rows; redrawing needs ignored run storage.",
   "stats": [
    {
@@ -323,7 +323,7 @@
   "id": "C-dnc",
   "section": "Corrections & limits",
   "kicker": "CORRECTIONS · DO NOT CITE",
-  "title": "Stale and excluded results stay off the slides",
+  "title": "Stale, excluded results stay off slides",
   "subtitle": "Never quote these as findings.",
   "stats": [
    {
@@ -355,7 +355,7 @@
   "id": "C-scope",
   "section": "Corrections & limits",
   "kicker": "CORRECTIONS · SCOPE LIMITS",
-  "title": "The mechanism is shown for in-context lookup",
+  "title": "Mechanism shown for in-context lookup",
   "subtitle": "Constructed puzzles, arithmetic and state tracking, not open-ended reasoning.",
   "stats": [
    {

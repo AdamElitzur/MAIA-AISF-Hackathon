@@ -13,7 +13,7 @@
   {
    "type": "stats",
    "kicker": "ADAM · REPAIR AUDIT · 3,619 ROWS",
-   "title": "Repair is written out, and mostly on own text",
+   "title": "Repair is written, mostly on own text",
    "lede": "No hidden recovery after one false step; on a neutral text 7 of 9 models do not repair at all.",
    "stats": [
     {
@@ -47,7 +47,7 @@
   {
    "type": "figure",
    "kicker": "UI TAB · MUSIQUE · NEGATIVE CONTROL",
-   "title": "On MuSiQue, Inkling's own CoT hurts at k=4",
+   "title": "On MuSiQue, Inkling's CoT hurts at k=4",
    "lede": "Natural 2–4 hop questions need no CoT, so false steps never steer, and Inkling's long reasoning costs accuracy.",
    "stats": [
     {
@@ -76,7 +76,7 @@
   {
    "type": "stats",
    "kicker": "METHODS · THE TASK",
-   "title": "Multi-hop lookup puzzles with four options",
+   "title": "Multi-hop lookup puzzles, four options",
    "lede": "The facts are in the prompt; the model follows k links to one of four lettered options.",
    "stats": [
     {
@@ -109,7 +109,7 @@
   {
    "type": "stats",
    "kicker": "METHODS · MEASURES",
-   "title": "Forced readout, pre-answer cut, leak filter",
+   "title": "Forced readout, pre-answer cut, leaks",
    "lede": "We stop the reasoning and force one letter, then check the cut did not already contain the answer.",
    "stats": [
     {
@@ -175,7 +175,7 @@
   {
    "type": "stats",
    "kicker": "METHODS · COHORTS",
-   "title": "Cohorts of 80, 200 and 350 rows, not pooled",
+   "title": "Cohorts of 80, 200, 350 rows, not pooled",
    "lede": "Different cohorts have different k ranges.",
    "stats": [
     {
@@ -208,7 +208,7 @@
   {
    "type": "stats",
    "kicker": "CORRECTIONS · SAY THIS, NOT THAT (1/2)",
-   "title": "Headline numbers: say the corrected value",
+   "title": "Headline numbers: give corrected value",
    "lede": "Corrected value from CORRECTIONS.md is the one to quote.",
    "stats": [
     {
@@ -240,7 +240,7 @@
   {
    "type": "stats",
    "kicker": "CORRECTIONS · PROVENANCE GAPS (#21)",
-   "title": "Some model and provider records are incomplete",
+   "title": "Some model/provider records incomplete",
    "lede": "Counts recount from rows, but these provenance items are unresolved.",
    "stats": [
     {
@@ -273,7 +273,7 @@
   {
    "type": "stats",
    "kicker": "CORRECTIONS · REPRODUCIBILITY (#22)",
-   "title": "Some figures cannot be rebuilt from the repo",
+   "title": "Some figures cannot be rebuilt from repo",
    "lede": "Counts recount from committed rows; redrawing needs ignored run storage.",
    "stats": [
     {
@@ -308,7 +308,7 @@
   {
    "type": "stats",
    "kicker": "CORRECTIONS · DO NOT CITE",
-   "title": "Stale and excluded results stay off the slides",
+   "title": "Stale, excluded results stay off slides",
    "lede": "Never quote these as findings.",
    "stats": [
     {
@@ -341,7 +341,7 @@
   {
    "type": "figure",
    "kicker": "TAB A · RECOVERY BUDGET",
-   "title": "Inkling needs a 256-token budget to recover",
+   "title": "Inkling needs a 256-token budget to mend",
    "lede": "Foil rate stays 45-55% up to B=64 and falls to 6% at B=256.",
    "stats": [
     {
@@ -372,7 +372,7 @@
   {
    "type": "figure",
    "kicker": "TAB A · RECOVERY LATENCY",
-   "title": "Inkling names the true entity within 9 words",
+   "title": "Inkling names the true entity in 9 words",
    "lede": "Qwen takes 16 words and almost always uses an explicit marker.",
    "stats": [
     {
@@ -401,7 +401,7 @@
   {
    "type": "figure",
    "kicker": "TAB A · SILENT KNOWLEDGE",
-   "title": "Silent knowledge fades once difficulty is held",
+   "title": "Silent knowledge fades at set difficulty",
    "lede": "Pooled odds ratio vanishes on the hard subset.",
    "stats": [
     {
@@ -430,7 +430,7 @@
   {
    "type": "figure",
    "kicker": "TAB A · LOOPS X ABLATED SQUARE",
-   "title": "Interim: Inkling 97% to 44% as CoT is ablated",
+   "title": "Interim: Inkling 97% to 44% as CoT cut",
    "lede": "Panel B native loops: 3-pass writer and reader read 57/80.",
    "stats": [
     {
@@ -475,7 +475,7 @@
   {
    "type": "stats",
    "kicker": "TAB A · BOARD NOTE · EXACT LOCALITY",
-   "title": "Last-step locality also holds on exact route",
+   "title": "Last-step locality holds on exact route",
    "lede": "Small n=22; see the exact 1.7B slide.",
    "stats": [
     {
@@ -527,7 +527,7 @@
   {
    "type": "stats",
    "kicker": "TAB A · BOARD NOTE · MUSIQUE",
-   "title": "MuSiQue false steps never steer the answer",
+   "title": "MuSiQue false steps never steer answers",
    "lede": "No foil exists by construction.",
    "stats": [
     {
@@ -583,7 +583,7 @@
   {
    "type": "stats",
    "kicker": "TAB A · INJECTION REPORT",
-   "title": "REPORT.md adds hedged, dead-end, prompt swap",
+   "title": "REPORT.md adds hedged, dead-end, swap",
    "lede": "Sections 3.6 and 4.1; claims-check edits from 21:33 UTC.",
    "stats": [
     {
@@ -632,7 +632,7 @@
   {
    "type": "stats",
    "kicker": "TAB B · DISTRACTORS · NULL",
-   "title": "Distractor load does not move the threshold",
+   "title": "Distractor load leaves threshold unmoved",
    "lede": "Going from 4 to 8 chains changes k50 by 0.0 (Inkling), -0.05 (Qwen).",
    "stats": [
     {
@@ -731,10 +731,10 @@
    "bullets": [
     "B-dynamics: stale, superseded by relabel and stats; 12 claims wrong per relabel",
     "B-arithlocal, B-lastent: no figure file listed in the catalogue; not given slides here",
-    "SB sb_loaded and sb_silentfix: rows only, no FINDINGS.md at 21:54 UTC; sb_k78 pending"
+    "SB sb_loaded, sb_silentfix and sb_k78: now written up (results/injection/extensions/sb_loaded/FINDINGS.md, results/"
    ],
    "footer": "results/final/all_experiments.csv · results/injection/extensions/dynamics/ · branch claude/charming-brahmagupta-z40xxc, results/injection/extensions/sb_loaded, sb_silentfix (branch)",
-   "notes": "The old dynamics table is superseded by relabel and stats. Two post-lock studies had rows but no write-up when the branch was read. Rows without a figure were not given a separate slide.",
+   "notes": "The old dynamics table is superseded by relabel and stats. The post-lock studies sb_loaded, sb_silentfix and k78 are now written up (results/injection/extensions/<dir>/FINDINGS.md). Rows without a figure were not given a separate slide.",
    "status": "failed",
    "id": "B-ext-excluded2"
   }
