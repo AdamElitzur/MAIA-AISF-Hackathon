@@ -1,13 +1,13 @@
 ---
-title: Francesco: compare true and false intermediate continuations
+title: Adam: prepare verified true/false intermediate edits
 status: open
 lane: inject
 owner: -
 branch: -
-created: 2026-12-06 PLAN3 integration
+created: 2026-12-06 named team assignments
 result: -
 ---
 
 ## Done when
 
-- Verify one anchored contrast and its gold/foil outcomes. Keep scripted prefixes labeled separately. Publish the command and missing-anchor rate.
+- Validate the original prefix, true and false spans, intended foil, and missing-anchor coverage. Hand paired edit records to Francesco.

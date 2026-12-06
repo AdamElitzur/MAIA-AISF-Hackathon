@@ -1,13 +1,13 @@
 ---
-title: Alan: capture and ablate exact Qwen reasoning
+title: Alan: publish exact Qwen capture and replay
 status: open
 lane: actor
 owner: -
 branch: -
-created: 2026-12-06 PLAN3 integration
+created: 2026-12-06 named team assignments
 result: -
 ---
 
 ## Done when
 
-- Verify one natural trace then compare full, matched deletion and substitution, and empty. Publish IDs, command and GPU ETA.
+- Capture the shared pilot and first shard. Verify natural close, full identity and empty, then publish the trace manifest and callable scorer.

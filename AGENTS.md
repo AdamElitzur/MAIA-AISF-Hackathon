@@ -4,26 +4,26 @@ This file applies to Claude and Codex teams. `CLAUDE.md` imports it. The Lead ow
 
 ## Five-person assignment
 
-| Human seat | Owns | Agent scope |
+| Person | First responsibility | Files they own |
 | --- | --- | --- |
-| 1. Alan | Project 1, CoT ablation | `src/exp/`, `configs/actor/`. Alan owns implementation and run decisions for this track. |
-| 2. Francesco | Project 2 | `src/inject/`. The injection subagent owns the initial implementation until handoff. |
-| 3. Inkling owner | Project 3 | `src/loops/`. The Inkling subagent owns the initial implementation until handoff. |
-| 4. Shared data owner | Multi-hop puzzles and verification | `src/data/`, `data/`. The data subagent owns the generator until handoff. |
-| 5. Analysis and presentation owner | Joined analysis, figures and deck | `src/eval/`, `results/`, `writeup/`. |
+| Alan | CoT ablation: capture shared Qwen traces and expose exact answer replay | `src/exp/capture.py`, `src/exp/replay.py`, `configs/actor/` |
+| Arjun | CoT ablation: create the masks and analyze paired accuracy by hop | `src/exp/ablation.py`, `src/eval/ablation.py`, `results/ablation/` |
+| Adam | Incorrectness: verify the gold/foil paths and construct anchored true/false edits | `src/inject/injection.py` and its tests, `src/data/`, `data/` |
+| Francesco | Incorrectness: run matched continuations and score gold, foil or other | `src/inject/runner.py`, `src/eval/injection.py`, `results/injection/` |
+| Millie | Inkling: prepare the variable-loop runner and measure 1/3-pass controls | `src/loops/`, `results/loops/` |
 
-This Codex thread orchestrates the five seats, the shared protocol, one Modal GPU queue and merges into `main`. Fill the remaining human handles at the next check-in. Agents assist their owner and use distinct worktrees or disjoint paths. Arrange a single writer and explicit handoff for each path. The data subagent has no ablation implementation assignment.
+The Codex Lead owns shared coordination, protocol, GPU scheduling, integration and the deck handoff. All five use one repository, one dataset contract and the same trace and answer interfaces. Talk to the file owner to add or transfer a file. When a teammate needs a change in your code, agree on the interface first and give them the commit and a runnable example.
 
 ## Start here
 
-1. Fetch: `git fetch origin --prune`. Read [the merged plan](collab/PLAN.md), [milestones](collab/MILESTONES.md) and the [experiment protocol](cot-dropout-hackathon.md).
+1. Pull the coordination update before resuming. Fetch with `git fetch origin --prune`, read the new commit messages, and read the [named assignments](collab/PLAN.md), [GPU queue and milestones](collab/MILESTONES.md) and [experiment protocol](cot-dropout-hackathon.md).
 2. Run `scripts/collab status --all`. Get the Lead’s lane assignment and use its branch in a dedicated checkout or worktree. Use one writer per lane and per branch, with different working trees for independent writers. A Claude and a Codex team may exchange review or work on assigned disjoint lanes.
 3. Set `COLLAB_WHO=<handle>-claude` or `<handle>-codex`. Claim your assigned task, commit just the claim file and push it before starting. Verify the remote claim appears on the board. Raise a conflicting or unreachable claim to the Lead promptly.
 4. Start on the smallest slice using the shared multi-hop v3 contract. Use fixture rows whenever upstream is building. Keep the earlier wrong-hint and flag-policy pilots under distinct run IDs.
 
 ## Parallel work
 
-- Edit your assigned paths from the plan. The Lead handles shared-file changes and scope, schema and backend decisions. Propose changes with a note that names the affected owners and open dependencies.
+- Work on your own branch and the file set in the assignment table. Shared project interfaces stay in this repository. The Lead handles shared-file changes and scope, schema and backend decisions. Propose changes with a note that names the affected owners and open dependencies.
 - One lane owns each scored run or shard. Reserve run IDs and ranges in an action note before launching, and save outputs by immutable row key so retries can resume. Share a readable artifact path or URI, row count and command as soon as another lane can consume it.
 - Each task has one writer, a concrete result and about 20–40 minutes of work. Split scope if it overruns. Call out dependency or backend blockers immediately and record a blocker after at most ten minutes. Continue on the fixture, fallback or a free task while the dependency is resolved.
 - Pull every 10–15 minutes, at checkpoints and before each push. Use `git pull --no-rebase --ff-only` for a tracked lane branch, then merge the fetched `origin/main` into your lane. Fetch first while you are mid-edit, and integrate after your own changes are committed. Make new branch pushes with `git push -u origin HEAD`.
