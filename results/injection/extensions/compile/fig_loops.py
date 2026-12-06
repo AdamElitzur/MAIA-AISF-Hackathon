@@ -29,7 +29,7 @@ for ax, (arm, ttl) in zip(axes, arms):
         ax.plot(x, y, STY[rp], color=SHADE[rp], marker="o", ms=4, lw=2,
                 label=f"{rp} reader pass{'es' if rp > 1 else ''} (n=80 each point)")
     ax.axhline(0.25, color="k", ls=":", lw=1)
-    ax.text(101, 0.255, "chance 25%", ha="right", va="bottom", fontsize=8)
+    ax.text(40, 0.235, "chance 25%", ha="center", va="top", fontsize=8)
     ax.set_title(ttl, fontsize=10.5)
     ax.set_xlabel("% of the trace cut (on top of the cut before the first answer claim)")
     ax.set_ylim(0, 1); ax.set_xlim(-2, 102)
