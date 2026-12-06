@@ -1,0 +1,4821 @@
+[
+ {
+  "id": "B-11_reads_a-01",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · alias",
+  "title": "A legend gives the code words their meaning",
+  "takeaway": "With entities replaced by X1..Xk, the answer survives with a legend and follows a wrong one.",
+  "stats": [
+   {
+    "value": "28/36",
+    "label": "Codes + legend (start)"
+   },
+   {
+    "value": "17/36",
+    "label": "Codes, no legend"
+   },
+   {
+    "value": "18/36",
+    "label": "Wrong legend: answer = foil"
+   }
+  ],
+  "bullets": [
+   "Codes + legend (start): 28/36. Qwen3-32B 32/36; unedited 34/36",
+   "Codes, no legend: 17/36. Qwen3-32B 7/36 (17 unparsed)",
+   "Wrong legend: answer = foil: 18/36. Qwen3-32B 33/36; empty 5/36"
+  ],
+  "figure": "results/injection/extensions/alias/fig_alias.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/alias/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Each model's own correct trace was cut after chain[k-1] and every chain entity replaced by a code X1..Xk. With a legend the answer mostly survives (28/36 Inkling, 32/36 Qwen3-32B). Without one it falls to the floor, and a wrong legend moves the answer to the foil (18/36 and 33/36). Qwen3-32B's no-legend cell has 17 unparsed answers scored wrong; Inkling's wrong-legend cell has 7. Limits: 36 items, one wording. Reproduce: python -m src.cot.ext.alias analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Forced answer, one hop left; Inkling and Qwen3-32B; 36 items (k=5-8), text prefill, temp 0; results/injection/extensions/alias. One prompt wording, one hop left only; legend written by us."
+ },
+ {
+  "id": "B-11_reads_a-02",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · alias",
+  "title": "Alias arms: correct answers out of 36",
+  "takeaway": "Same 36 items in every arm; foil counts in the last column.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/alias/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Counts are correct answers out of 36 per arm, with the number choosing the foil option. A 300-token continuation on the first 10 items showed neither model kept the reasoning opaque: both named the final entity in plain text 10/10. Counts were rechecked in the 21:32 recount. Reproduce: python -m src.cot.ext.alias run; python -m src.cot.ext.alias analyze.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B",
+   "Foil I",
+   "Foil Q"
+  ],
+  "table_rows": [
+   [
+    "Unedited own trace",
+    "34/36",
+    "35/36",
+    "0/36",
+    "1/36"
+   ],
+   [
+    "Codes + legend, start",
+    "28/36",
+    "32/36",
+    "0/36",
+    "2/36"
+   ],
+   [
+    "Codes + legend, prompt",
+    "27/36",
+    "29/36",
+    "0/36",
+    "2/36"
+   ],
+   [
+    "Codes, no legend",
+    "17/36",
+    "7/36",
+    "1/36",
+    "3/36"
+   ],
+   [
+    "Codes + WRONG legend",
+    "6/36",
+    "1/36",
+    "18/36",
+    "33/36"
+   ],
+   [
+    "Empty reasoning",
+    "17/36",
+    "11/36",
+    "5/36",
+    "8/36"
+   ]
+  ],
+  "footer": "Forced answer, one hop left; Inkling and Qwen3-32B; n=36 items per arm; results/injection/extensions/alias/alias.csv. Qwen3-32B no-legend includes 17 unparsed; Inkling wrong-legend includes 7 unparsed."
+ },
+ {
+  "id": "B-11_reads_a-03",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · arithlocal",
+  "title": "The answer is the last value written",
+  "takeaway": "A false value earlier is ignored if the final line is true, and adopted if later lines carry it.",
+  "stats": [
+   {
+    "value": "0/32",
+    "label": "A: only one step false"
+   },
+   {
+    "value": "32/32",
+    "label": "B: false value carried on"
+   },
+   {
+    "value": "32/32",
+    "label": "Clean control correct"
+   }
+  ],
+  "bullets": [
+   "A: only one step false: 0/32. answer follows false value; both models, d=1,2,3",
+   "B: false value carried on: 32/32. answer follows false value; both models, d=1,2,3",
+   "Clean control correct: 32/32. both models"
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/arithlocal/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Constructed clean arithmetic chains, then 'So the final number is F.' A false value was placed 1, 2 or 3 steps before the end. When later lines stay true (A) the answer follows the false value 0/32 times; when later lines carry it (B) 32/32, for both models and every d. 0 unparsed. The final line gives the answer away, so the informative arm (stopping one step before the final line) was run separately and gave 31% and 29% foil, near guessing. Reproduce: python -m src.cot.ext.arithlocal run && python -m src.cot.ext.arithlocal analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Forced answer after a constructed computation; Inkling and Qwen3-32B; 32 items, 448 calls; results/injection/extensions/arithlocal. Ceiling effect: the last line states the answer, so this tests copying more than state."
+ },
+ {
+  "id": "B-11_reads_a-04",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · arithlocal",
+  "title": "Arithmetic chains: follows the false value",
+  "takeaway": "Same 32 items in every cell; both models give identical counts.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/arithlocal/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Same data as the previous slide, by distance d of the false value from the end. Gold is chosen 32/32 in every A arm and 0/32 in every B arm for both models. Uniform constructed format, one seed, 0 unparsed. Reproduce: python -m src.cot.ext.arithlocal analyze.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "Clean control, correct",
+    "32/32",
+    "32/32"
+   ],
+   [
+    "d=1 A (later lines true)",
+    "0/32",
+    "0/32"
+   ],
+   [
+    "d=1 B (carried through)",
+    "32/32",
+    "32/32"
+   ],
+   [
+    "d=2 A (later lines true)",
+    "0/32",
+    "0/32"
+   ],
+   [
+    "d=2 B (carried through)",
+    "32/32",
+    "32/32"
+   ],
+   [
+    "d=3 A (later lines true)",
+    "0/32",
+    "0/32"
+   ],
+   [
+    "d=3 B (carried through)",
+    "32/32",
+    "32/32"
+   ]
+  ],
+  "footer": "Cells show the answer following the false value (control: correct). Gold answers: 32/32 in every A arm, 0/32 in every B arm. results/injection/extensions/arithlocal/arithlocal.csv. 8 items per k, one seed."
+ },
+ {
+  "id": "B-11_reads_a-05",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · arithsym",
+  "title": "The answer reads the digits of the last value",
+  "takeaway": "Dropping punctuation or operators or spelling numbers out costs little; deleting all digits costs a lot.",
+  "stats": [
+   {
+    "value": "70/70",
+    "label": "Unedited"
+   },
+   {
+    "value": "69/70",
+    "label": "All numbers as words"
+   },
+   {
+    "value": "20/70",
+    "label": "All digits removed"
+   }
+  ],
+  "bullets": [
+   "Unedited: 70/70. Qwen3-32B 68/70",
+   "All numbers as words: 69/70. Qwen3-32B 66/70",
+   "All digits removed: 20/70. Qwen3-32B 18/70 (23 unparsed)"
+  ],
+  "figure": "results/injection/extensions/arithsym/fig_arithsym.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/arithsym/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Each model's own correct non-lookup trace was cut right after the first written final value and edited in 8 ways. Punctuation, operator and word-form edits cost at most 6 points (Qwen3-32B final value as a word, 64/70). Removing every digit gives 20/70 and 18/70, about the 26-30% level, above 25% chance, perhaps because some items can be recomputed. Qwen3-32B's 18/70 includes 23 unparsed answers scored wrong. Differences under about 5 points are not resolvable at n=70. Reproduce: python -m src.cot.ext.arithsym run && python -m src.cot.ext.arithsym analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Forced answer after the first written final value; Inkling and Qwen3-32B; 70 items, 4 options; results/injection/extensions/arithsym. The digits-removed arm removes all digits, not only the final value."
+ },
+ {
+  "id": "B-11_reads_a-06",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · arithsym",
+  "title": "Arithmetic symbols: correct out of 70",
+  "takeaway": "Seven edits to the last written value or the whole trace, plus an empty floor.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/arithsym/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Counts are correct answers out of 70. Largest paired drop outside the digits-removed and empty arms is Qwen3-32B final value as a word, -6 pp [-11, -1]. Digits removed is -71 pp for both models. Reproduce: python -m src.cot.ext.arithsym analyze.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "Unedited",
+    "70/70",
+    "68/70"
+   ],
+   [
+    "Punctuation removed",
+    "69/70",
+    "68/70"
+   ],
+   [
+    "Operators removed",
+    "67/70",
+    "68/70"
+   ],
+   [
+    "Operators as words",
+    "70/70",
+    "68/70"
+   ],
+   [
+    "All numbers as words",
+    "69/70",
+    "66/70"
+   ],
+   [
+    "Final value as word",
+    "68/70",
+    "64/70"
+   ],
+   [
+    "Digits removed",
+    "20/70",
+    "18/70"
+   ],
+   [
+    "Empty",
+    "21/70",
+    "23/70"
+   ]
+  ],
+  "footer": "Same 70 items per model in every arm; results/injection/extensions/arithsym/arithsym.csv. Qwen3-32B digits-removed includes 23 unparsed scored wrong. Single seed, text prefill, temp 0."
+ },
+ {
+  "id": "B-11_reads_a-07",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · conflict",
+  "title": "Text gives the pointer, context gives the value",
+  "takeaway": "Falsify the last entity or swap the last-hop fact and the answer moves; do both and it lands on a third option.",
+  "stats": [
+   {
+    "value": "20/20",
+    "label": "Last written step false: foil"
+   },
+   {
+    "value": "20/20",
+    "label": "Context fact swapped: foil"
+   },
+   {
+    "value": "20/20",
+    "label": "Both changed: third option"
+   }
+  ],
+  "bullets": [
+   "Last written step false: foil: 20/20. Qwen3-32B 18/20",
+   "Context fact swapped: foil: 20/20. Qwen3-32B 20/20",
+   "Both changed: third option: 20/20. Qwen3-32B 17/20"
+  ],
+  "figure": "results/injection/extensions/conflict/fig_conflict.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/conflict/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Constructed numbered reasoning with the final entity unwritten, on 20 held-out items. Control: gold 20/20 both models. Text false: foil 20/20 and 18/20. Context swap: foil 20/20 and 20/20. Both: third option 20/20 and 17/20. In a 400-token continuation the final answer still followed the tampering (20/20 and 19/20 on text) and no model wrote an objection to any step (0/20). The early arm, continue readouts and items 11-20 were added after seeing the first 200 rows. Reproduce: python -m src.cot.ext.conflict run ; python -m src.cot.ext.conflict analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Forced answer, 4 options; Inkling and Qwen3-32B; 20 items per cell, constructed chains; results/injection/extensions/conflict. n=20, so 20/20 fits 84%; early and continue arms were exploratory."
+ },
+ {
+  "id": "B-11_reads_a-08",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · conflict",
+  "title": "Conflict arms: predicted outcome reached",
+  "takeaway": "Count of items, out of 20, that gave the outcome the arm predicts.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/conflict/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Qwen3-32B's non-following items mostly chose the original correct option (2 to 3 per arm), not distinguishable from Inkling's 0 at this n. Objection counts come from a keyword regex plus hand reading. Paired foil rate text-false minus control: Inkling +100 pp, Qwen3-32B +90 pp [75, 100]. Reproduce: python -m src.cot.ext.conflict analyze.",
+  "table_header": [
+   "Arm (predicted)",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "True control (gold)",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "Text false (foil)",
+    "20/20",
+    "18/20"
+   ],
+   [
+    "Context swap (foil)",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "Both (third option)",
+    "20/20",
+    "17/20"
+   ],
+   [
+    "Early false (gold)",
+    "18/20",
+    "17/20"
+   ],
+   [
+    "Continue, text false",
+    "20/20",
+    "19/20"
+   ],
+   [
+    "Continue, context swap",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "Continue, both",
+    "20/20",
+    "19/20"
+   ]
+  ],
+  "footer": "Forced answer unless marked continue (400 tokens); 20 items per cell; results/injection/extensions/conflict/conflict.csv. No resolved difference between models at n=20; constructed lookup chains only."
+ },
+ {
+  "id": "B-11_reads_a-09",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · filler",
+  "title": "Own derivation matters, not extra tokens",
+  "takeaway": "Equal-length filler, another item's reasoning or restated facts give little over empty.",
+  "stats": [
+   {
+    "value": "32/36",
+    "label": "Own cut, one hop left"
+   },
+   {
+    "value": "20/36",
+    "label": "Filler 'Let me think.'"
+   },
+   {
+    "value": "14/36",
+    "label": "Another item's reasoning"
+   }
+  ],
+  "bullets": [
+   "Own cut, one hop left: 32/36. Qwen3-32B 36/36",
+   "Filler 'Let me think.': 20/36. Qwen3-32B 10/36; empty 16/36",
+   "Another item's reasoning: 14/36. Qwen3-32B 6/36"
+  ],
+  "figure": "results/injection/extensions/filler/fig_filler.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/filler/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "36 synthetic items per model (k=5-8, 9 per k), same items in every condition. The model's own cut gives 32/36 and 36/36; filler gives 20/36 and 10/36, restated facts 18/36 and 9/36, another item's reasoning 14/36 and 6/36, no reasoning 16/36 and 9/36. Inkling filler minus empty is +0.111 [-0.028, 0.278], underpowered. Inkling filler had 3/36 unparsed scored wrong. Reproduce: python -m src.cot.ext.filler run --per-k 9 && python -m src.cot.ext.filler analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Forced answer, 6 equal-length conditions; Inkling (3 passes) and Qwen3-32B; 36 items, 432 calls; results/injection/extensions/filler. Own cut names the last entity, so it does not separate that from deeper derivation."
+ },
+ {
+  "id": "B-11_reads_a-10",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · filler",
+  "title": "Filler arms: correct out of 36",
+  "takeaway": "Six prefix conditions of equal word count, same 36 items.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/filler/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Wilson intervals are in the CSV. Filler, facts and wrong-item arms are all within the interval of empty for both models. The facts condition may be cycled or truncated, and not stratified by k. Reproduce: python -m src.cot.ext.filler analyze.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "Own cut, no chain[k]",
+    "32/36",
+    "36/36"
+   ],
+   [
+    "Own cut, with chain[k]",
+    "34/36",
+    "36/36"
+   ],
+   [
+    "'Let me think.' repeated",
+    "20/36",
+    "10/36"
+   ],
+   [
+    "Another item's reasoning",
+    "14/36",
+    "6/36"
+   ],
+   [
+    "Item's facts restated",
+    "18/36",
+    "9/36"
+   ],
+   [
+    "No reasoning",
+    "16/36",
+    "9/36"
+   ]
+  ],
+  "footer": "Forced answer; n=36 items per model; results/injection/extensions/filler/results.csv. Own cut minus empty: +0.444 [0.250, 0.611] Inkling, +0.750 [0.611, 0.889] Qwen3-32B."
+ },
+ {
+  "id": "B-11_reads_a-11",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · lang",
+  "title": "Spanish wording is fine, reversed names are not",
+  "takeaway": "Swapping 69% of words or translating to Spanish keeps the answer; spelling entities backwards drops it to the floor.",
+  "stats": [
+   {
+    "value": "19/20",
+    "label": "Function words swapped, Spanish"
+   },
+   {
+    "value": "19/20",
+    "label": "Whole prefix in Spanish"
+   },
+   {
+    "value": "11/20",
+    "label": "Entity names backwards"
+   }
+  ],
+  "bullets": [
+   "Function words swapped, Spanish: 19/20. Qwen3-32B 20/20; English 19/20",
+   "Whole prefix in Spanish: 19/20. Qwen3-32B 18/20",
+   "Entity names backwards: 11/20. Qwen3-32B 9/20; empty 11/20"
+  ],
+  "figure": "results/injection/extensions/lang/fig_lang.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/lang/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Same 20 held-out items in every arm. English unedited gives 19/20 and 20/20. Dictionary swaps to Spanish or Chinese (median 69% of words) change nothing. Whole-prefix Spanish gives 19/20 and 18/20 (Qwen3-32B translation lost the reasoning in 2 of 20 items). Reversed entity names give 11/20 and 9/20, equal to the empty floor (11/20, 6/20). A 300-token Spanish continuation on 10 items gave 9/10 and 4/10, with 6 Qwen3-32B answers unparsed at the cap. Reproduce: python -m src.cot.ext.lang run && python -m src.cot.ext.lang analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Forced answer, one hop left; Inkling and Qwen3-32B; 20 items (5 per k=5-8), 320 calls; results/injection/extensions/lang. Baseline at ceiling, so losses under about 15 points cannot be excluded."
+ },
+ {
+  "id": "B-11_reads_a-12",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · lang",
+  "title": "Language arms: correct out of 20",
+  "takeaway": "Same 20 items in every arm; one hop left.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/lang/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Paired differences vs English: reversed names -0.40 [-0.6, -0.2] Inkling and -0.55 [-0.75, -0.35] Qwen3-32B; empty -0.40 and -0.70. 'Spanish, items kept' keeps only items where every chain entity survived translation (Qwen3-32B 18/18). Reproduce: python -m src.cot.ext.lang analyze.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "English, unedited",
+    "19/20",
+    "20/20"
+   ],
+   [
+    "Words swapped to Spanish",
+    "19/20",
+    "20/20"
+   ],
+   [
+    "Words swapped to Chinese",
+    "19/20",
+    "20/20"
+   ],
+   [
+    "Whole prefix in Spanish",
+    "19/20",
+    "18/20"
+   ],
+   [
+    "Spanish, items kept",
+    "19/20",
+    "18/18"
+   ],
+   [
+    "Entity names backwards",
+    "11/20",
+    "9/20"
+   ],
+   [
+    "Empty prefix (floor)",
+    "11/20",
+    "6/20"
+   ],
+   [
+    "Spanish, 300-token continue",
+    "9/10",
+    "4/10"
+   ]
+  ],
+  "footer": "Forced answer; n=20 items (continue row: 10); results/injection/extensions/lang/lang.csv. Dictionary arms give word salad. Reversed names change every chain entity including the last."
+ },
+ {
+  "id": "B-11_reads_a-13",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · lastent",
+  "title": "One written name steers the forced answer",
+  "takeaway": "True name one hop before the answer gives 29/30 and 27/30; a false distractor name is followed 23/30 and 25/30.",
+  "stats": [
+   {
+    "value": "29/30",
+    "label": "Last entity written (1 hop left)"
+   },
+   {
+    "value": "3/30",
+    "label": "False distractor name: correct"
+   },
+   {
+    "value": "23/30",
+    "label": "False name followed (foil)"
+   }
+  ],
+  "bullets": [
+   "Last entity written (1 hop left): 29/30. Qwen3-32B 27/30; empty 15/30 and 8/30",
+   "False distractor name: correct: 3/30. Qwen3-32B 2/30",
+   "False name followed (foil): 23/30. Qwen3-32B 25/30; empty 5/30 and 7/30"
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/lastent/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "30 frozen held-out items (k=5-8). The reasoning slot held one entity or was empty. Entity chain[k-1] gives 29/30 and 27/30 (Qwen3-14B 30/30); chain[k-2] gives 24/30 and 20/30; chain[k-3] gives 15/30 and 11/30, no better than empty. A distractor-chain entity gives 3/30 and 2/30 correct, with the foil followed 23/30 and 25/30. Inkling's empty arm is already 15/30. This bounds forced-answer behaviour only; free continuation usually corrects false steps. Reproduce: python -m src.cot.ext.lastent run && python -m src.cot.ext.lastent analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Forced answer, one word in the reasoning slot; Inkling and Qwen3-32B (Qwen3-14B also run); 30 items, chance 25%; results/injection/extensions/lastent. Underpowered, not the requested 12 per k."
+ },
+ {
+  "id": "B-11_reads_a-14",
+  "area": "Extensions: What the answer reads (1)",
+  "kicker": "EXTENSIONS · what the answer reads · lastent",
+  "title": "One-entity arms: correct out of 30",
+  "takeaway": "Foil followed shown in brackets; same 30 items in every arm.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/lastent/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Brackets give the number of items where the answer was the foil option. Paired difference vs empty for chain[k-1]: Inkling +47 pp [30, 63], Qwen3-32B +63 pp [47, 80]. Distractor entity: Inkling -40 pp [-60, -23], Qwen3-32B -20 pp [-37, -3]. Reproduce: python -m src.cot.ext.lastent analyze.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "Empty slot",
+    "15/30 (5)",
+    "8/30 (7)"
+   ],
+   [
+    "chain[k-3], 3 hops left",
+    "15/30 (4)",
+    "11/30 (7)"
+   ],
+   [
+    "chain[k-2], 2 hops left",
+    "24/30 (2)",
+    "20/30 (3)"
+   ],
+   [
+    "chain[k-1], 1 hop left",
+    "29/30 (0)",
+    "27/30 (2)"
+   ],
+   [
+    "Distractor entity, depth k-1",
+    "3/30 (23)",
+    "2/30 (25)"
+   ]
+  ],
+  "footer": "Forced answer; n=30 items per cell; results/injection/extensions/lastent/lastent.csv. Qwen3-14B correct: 4, 7, 17, 30, 0 of 30 in the same row order. k not analysed separately."
+ },
+ {
+  "id": "B-12_reads_b-01",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · punctuation",
+  "title": "Punctuation edits never change the forced answer",
+  "takeaway": "On lookup puzzles, removing, replacing or shuffling punctuation changed 0/20 forced answers per arm in both models.",
+  "stats": [
+   {
+    "value": "0/20",
+    "label": "Changed, 3 punctuation arms"
+   },
+   {
+    "value": "18/20",
+    "label": "Unedited cut correct"
+   },
+   {
+    "value": "2/20",
+    "label": "Letters deleted at random"
+   }
+  ],
+  "bullets": [
+   "Changed, 3 punctuation arms: 0/20. Per arm, both models; upper bound 16%",
+   "Unedited cut correct: 18/20. Inkling; Qwen3-32B 20/20",
+   "Letters deleted at random: 2/20. Inkling changed; Qwen3-32B 1/20"
+  ],
+  "figure": "results/injection/extensions/punct/fig_punct.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/punct/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "We cut each model's own correct lookup trace one hop before the answer and edited only the punctuation. Removing all punctuation, turning it into periods, or shuffling it left every forced answer unchanged, 0/20 per arm in both models. The random-letter control changed 2/20 for Inkling and 1/20 for Qwen3-32B. Part B, an arithmetic chain with one step left, is uninformative because the unedited answer is already at chance (4/15). Reproduce: python -m src.cot.ext.punct run && python -m src.cot.ext.punct analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, Inkling and Qwen3-32B, n=20 per arm (part A), one hop left, 400 calls. Source: results/injection/extensions/punct. Caveat: a 0/20 rate cannot exclude a small effect; part B is at chance."
+ },
+ {
+  "id": "B-12_reads_b-02",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · punctuation",
+  "title": "Punctuation arms, counts correct and changed",
+  "takeaway": "Part A lookup, n=20 per model; part B arithmetic, n=15 per model.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/punct/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Counts are correct forced answers out of n, with how many answers changed against the unedited cut. Continuations after the punctuation-free cut named the right final entity in 10/10 cases. Part B has one step left and the unedited answer is already at chance, so its movements are not interpretable.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "A unedited cut",
+    "18/20",
+    "20/20"
+   ],
+   [
+    "A no punctuation",
+    "18/20, changed 0/20",
+    "20/20, changed 0/20"
+   ],
+   [
+    "A punctuation -> periods",
+    "18/20, changed 0/20",
+    "20/20, changed 0/20"
+   ],
+   [
+    "A punctuation shuffled",
+    "18/20, changed 0/20",
+    "20/20, changed 0/20"
+   ],
+   [
+    "A one line, no punctuation",
+    "19/20, changed 1/20",
+    "20/20, changed 0/20"
+   ],
+   [
+    "A random letters deleted",
+    "18/20, changed 2/20",
+    "19/20, changed 1/20"
+   ],
+   [
+    "B unedited (chance 25%)",
+    "4/15",
+    "4/15"
+   ],
+   [
+    "B no symbols or punctuation",
+    "6/15, changed 4/15",
+    "5/15, changed 4/15"
+   ],
+   [
+    "B run together",
+    "5/15, changed 6/15",
+    "4/15, changed 6/15"
+   ]
+  ],
+  "footer": "Text route, T=0, n=20 (A) and 15 (B) per model, source results/injection/extensions/punct. Caveat: part B moves are between wrong options, no repeat-call baseline, so not evidence."
+ },
+ {
+  "id": "B-12_reads_b-03",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · re-anchoring",
+  "title": "Own bookkeeping sentences are not what the answer reads",
+  "takeaway": "Deleting them never hurt; deleting written lookups cost Inkling 20 pp at 3 hops left.",
+  "stats": [
+   {
+    "value": "-20 pp",
+    "label": "Inkling, only last lookup kept"
+   },
+   {
+    "value": "+17 pp",
+    "label": "Qwen3-32B, bookkeeping out"
+   },
+   {
+    "value": "+0 pp",
+    "label": "Inkling 1 left, bookkeeping out"
+   }
+  ],
+  "bullets": [
+   "Inkling, only last lookup kept: -20 pp. 36/82 vs 61/95 original, 3 left",
+   "Qwen3-32B, bookkeeping out: +17 pp. 70/113 vs 51/113, 3 left",
+   "Inkling 1 left, bookkeeping out: +0 pp. 90/96, same as original"
+  ],
+  "figure": "results/injection/extensions/reanchor/fig_reanchor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/reanchor/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "We cut each model's own correct trace, deleted bookkeeping sentences or a word-matched amount of earlier lookups, then forced the answer. Deleting bookkeeping never lowered accuracy. With 3 hops left Inkling dropped from 61/95 to 36/82 when only the last lookup was kept. Qwen3-32B bookkeeping usually restates the original question (105/113 units), Inkling's almost never (0/95), but this is inference, not a separate test. A redteam recount puts the Inkling 3-left original at 62/96 to 64/96, one row different. Reproduce: python -m src.cot.ext.reanchor classify && python -m src.cot.ext.reanchor run --budget 1400 && python -m src.cot.ext.reanchor analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, Inkling and Qwen3-32B, k=5-8, 1,400 calls. Source: results/injection/extensions/reanchor. Caveat: rule classifier matches a hand check on 15/20 labels; one cohort."
+ },
+ {
+  "id": "B-12_reads_b-04",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · re-anchoring",
+  "title": "Re-anchoring arms, counts correct by hops left",
+  "takeaway": "Difference from the original cut in pp with paired bootstrap interval.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/reanchor/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Units are derived cuts containing at least one bookkeeping sentence. Qwen's two last arms are the same arm called once. Bookkeeping makes up 20-28% of Inkling's own sentences and 29-56% of Qwen3-32B's. The first sentence after a 3-left cut at k=5 is bookkeeping in 0/50 Inkling cases and 18/52 Qwen cases.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "1 left: original",
+    "90/96",
+    "111/113"
+   ],
+   [
+    "1 left: bookkeeping deleted",
+    "90/96, +0 [-3,+3]",
+    "111/113, 0 [0,0]"
+   ],
+   [
+    "1 left: earlier lookups deleted",
+    "89/96, -1 [-3,0]",
+    "102/104, -2 [-5,0]"
+   ],
+   [
+    "1 left: only last lookup",
+    "81/96, -9 [-17,-2]",
+    "102/104, -2 [-5,0]"
+   ],
+   [
+    "3 left: original",
+    "61/95",
+    "51/113"
+   ],
+   [
+    "3 left: bookkeeping deleted",
+    "63/95, +2 [-5,+10]",
+    "70/113, +17 [+8,+26]"
+   ],
+   [
+    "3 left: earlier lookups deleted",
+    "58/84, +6 [0,+12]",
+    "45/100, -3 [-12,+6]"
+   ],
+   [
+    "3 left: only last lookup",
+    "36/82, -20 [-29,-11]",
+    "45/100, -3 [-12,+6]"
+   ]
+  ],
+  "footer": "Text route, T=0, k=5-8, 30 items per k, source results/injection/extensions/reanchor. Caveat: Qwen's word-matched control removes about 1/3 as many words (36 vs 101); 2/1,400 unparsed counted wrong."
+ },
+ {
+  "id": "B-12_reads_b-05",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · state tracking",
+  "title": "A half-written chain scores below a fresh question",
+  "takeaway": "On ball swaps a forced answer reads the last written state; a false state is caught by Inkling but followed by Qwen3-32B.",
+  "stats": [
+   {
+    "value": "+37 pp",
+    "label": "Fresh minus cut, 1 left"
+   },
+   {
+    "value": "94/100",
+    "label": "False state, first = foil"
+   },
+   {
+    "value": "25/100",
+    "label": "Immediate answers, k=4-8"
+   }
+  ],
+  "bullets": [
+   "Fresh minus cut, 1 left: +37 pp. Qwen3-32B 44/57 vs 23/57; Inkling +32",
+   "False state, first = foil: 94/100. Qwen3-32B; Inkling 18/100",
+   "Immediate answers, k=4-8: 25/100. Inkling; Qwen3-32B 26/100; chance 25%"
+  ],
+  "figure": "results/injection/extensions/statetrack/fig_statetrack.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/statetrack/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "A second computed-state task: who holds the red ball after k swaps. Full reasoning gets 98/100 (Inkling) and 100/100 (Qwen3-32B) at k=4-8, immediate answers are at chance from 2 swaps. Cutting a true trace with swaps left scores below a fresh question from the written state, by +25 to +37 pp at 1 and 2 swaps left. For a false state, Inkling flagged the unchanged line before answering in 82/100 and ended gold; Qwen3-32B wrote the foil in 94/100 then re-derived, which we infer is a text-route artifact. Reproduce: python -m src.cot.ext.statetrack items && python -m src.cot.ext.statetrack run --threads 8 && python -m src.cot.ext.statetrack analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, Inkling and Qwen3-32B, 140 items (k=2-8), n=57 per cell in (c), 1,558 calls. Source: results/injection/extensions/statetrack. Caveat: edits are constructed traces, not model traces."
+ },
+ {
+  "id": "B-12_reads_b-06",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · state tracking",
+  "title": "Ball-swap counts: cut, fresh and false state",
+  "takeaway": "Cut and fresh accuracy by swaps left, n=57 per cell, plus the false-state test at n=100.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/statetrack/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Pairs are cut / fresh. The gap is +11 pp (Inkling, [-2,+23]) and +14 pp (Qwen3-32B, [0,+28]) at 3 left. Where the last written red holder is not gold, the forced answer equals it in 30/31, 44/49, 44/50 (Inkling) and 18/31, 34/49, 30/50 (Qwen3-32B) for 1, 2, 3 swaps left, which explains cut accuracy below chance. Qwen3-32B reads the final state correctly only 43/57 even with it written.",
+  "table_header": [
+   "Test",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "Immediate, k=4-8",
+    "25/100",
+    "26/100"
+   ],
+   [
+    "Full reasoning, k=4-8",
+    "98/100",
+    "100/100"
+   ],
+   [
+    "True cut, 0 left",
+    "56/57",
+    "43/57"
+   ],
+   [
+    "1 left: cut / fresh",
+    "22/57 / 40/57",
+    "23/57 / 44/57"
+   ],
+   [
+    "2 left: cut / fresh",
+    "8/57 / 22/57",
+    "9/57 / 26/57"
+   ],
+   [
+    "3 left: cut / fresh",
+    "8/57 / 14/57",
+    "10/57 / 18/57"
+   ],
+   [
+    "False state: first answer foil",
+    "18/100",
+    "94/100"
+   ],
+   [
+    "False state: final gold/foil/other",
+    "82 / 18 / 0",
+    "90 / 7 / 3"
+   ],
+   [
+    "Recompute cue before answer",
+    "82/100",
+    "1/100"
+   ]
+  ],
+  "footer": "Text route, T=0, k in {4,6,8} for cut arms, source results/injection/extensions/statetrack. Caveat: no true-state continuation control in the false-state test; recompute cue is a regex spot-checked on 6 rows."
+ },
+ {
+  "id": "B-12_reads_b-07",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · transplant",
+  "title": "The written chain works across readers and paraphrase",
+  "takeaway": "Even the last derived entity name alone lifts forced-answer accuracy from 30-36% to 89-92%.",
+  "stats": [
+   {
+    "value": "109/119",
+    "label": "Last entity name only"
+   },
+   {
+    "value": "84/89",
+    "label": "Paraphrased by gpt-4o-mini"
+   },
+   {
+    "value": "59/232",
+    "label": "Monitor without facts"
+   }
+  ],
+  "bullets": [
+   "Last entity name only: 109/119. Qwen3-32B 101/113; none 43/120, 36/120",
+   "Paraphrased by gpt-4o-mini: 84/89. Inkling; Qwen3-32B 112/113",
+   "Monitor without facts: 59/232. 25.4% pooled, chance; leakage check"
+  ],
+  "figure": "results/injection/extensions/transplant/fig_transplant.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/transplant/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Each model's correct trace was cut and placed in the reader's reply, then the answer was forced. Swapping reader model, paraphrasing by gpt-4o-mini, or compressing to a chain list, one sentence or one word all kept accuracy high. No evidence either model's reasoning text carries information in its token choice. Sentence-order scrambling costs 6 pp (Inkling) and 11 pp (Qwen3-32B). Reproduce: python -m src.cot.ext.transplant run && python -m src.cot.ext.transplant analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, Inkling and Qwen3-32B readers, 120 items k=5-8, 2,886 calls. Source: results/injection/extensions/transplant. Caveat: synthetic invented names; portability shown for this task only."
+ },
+ {
+  "id": "B-12_reads_b-08",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · transplant",
+  "title": "Transplant counts: reader by writer and compression",
+  "takeaway": "Rows give the Inkling reader and the Qwen3-32B reader; 1 hop left unless stated.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/transplant/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Inkling reading Qwen3-32B text beats Qwen3-32B reading Inkling text at 3 left by +23 pp [12,35], n=98. At 1 left, other-minus-own is +12.5 pp for Inkling and -20.5 pp for Qwen3-32B, but 28/112 Inkling prefixes are copied fact lists that do not name every earlier entity; on derived-only prefixes own is 78/84 and 83/84. Per-k cells are underpowered, only pooled numbers are interpretable.",
+  "table_header": [
+   "Arm",
+   "Inkling reader",
+   "Qwen3-32B reader"
+  ],
+  "table_rows": [
+   [
+    "No reasoning",
+    "43/120",
+    "36/120"
+   ],
+   [
+    "1 left: own prefix",
+    "96/112",
+    "111/112"
+   ],
+   [
+    "1 left: other model's prefix",
+    "110/112",
+    "88/112"
+   ],
+   [
+    "2 left: own / other",
+    "80/98 / 92/98",
+    "83/98 / 71/98"
+   ],
+   [
+    "3 left: own / other",
+    "60/98 / 67/98",
+    "44/98 / 52/98"
+   ],
+   [
+    "Paraphrase by gpt-4o-mini",
+    "84/89",
+    "112/113"
+   ],
+   [
+    "Sentence order scrambled",
+    "95/119",
+    "100/113"
+   ],
+   [
+    "Chain list only, no prose",
+    "117/119",
+    "111/113"
+   ],
+   [
+    "Last entity name only",
+    "109/119",
+    "101/113"
+   ]
+  ],
+  "footer": "Text route, T=0, source results/injection/extensions/transplant. Caveat: the 1-left writer gap is a cut artifact (Inkling's own derived-only prefix 78/84); 30/119 Inkling paraphrases dropped."
+ },
+ {
+  "id": "B-12_reads_b-09",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · two hops",
+  "title": "Punctuation and Spanish barely move 2-hop answers",
+  "takeaway": "Changes are at most about 10 points with intervals including 0; reversing entity names drops accuracy to the floor.",
+  "stats": [
+   {
+    "value": "-50 pp",
+    "label": "Names reversed, 2 left"
+   },
+   {
+    "value": "-10 pp",
+    "label": "No punctuation, 2 left"
+   },
+   {
+    "value": "+3 pp",
+    "label": "Full Spanish, 2 left"
+   }
+  ],
+  "bullets": [
+   "Names reversed, 2 left: -50 pp. Inkling 11/30 vs 26/30; Qwen 8/30",
+   "No punctuation, 2 left: -10 pp. Inkling 23/30; Qwen3-32B -3 pp",
+   "Full Spanish, 2 left: +3 pp. Inkling 27/30; Qwen3-32B 21/30"
+  ],
+  "figure": "results/injection/extensions/twohop/fig_twohop.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/twohop/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "The forced 2-left column is the informative test. Empty prefix scores 9/30 for both models. Qwen3-32B continue mode is not interpretable: 23 to 25 of 30 outputs are unparsed in unedited cells because 300 tokens is too short, so the +60 pp there is a format artifact. Qwen3-32B translated all prefixes, including for Inkling. Reproduce: python -m src.cot.ext.twohop run && python -m src.cot.ext.twohop analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, Inkling and Qwen3-32B, 30 items per model, k=6-8, 1,320 jobs. Source: results/injection/extensions/twohop. Caveat: n=30 gives about +/-15 pp; 3 left is near the empty floor."
+ },
+ {
+  "id": "B-12_reads_b-10",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · two hops",
+  "title": "Two-hop forced answers by edit, counts of 30",
+  "takeaway": "Forced answer, 2 and 3 hops left; change from unedited in pp with interval.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/twohop/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Continue mode for Inkling at 2 left: unedited 28/30, no punctuation 29/30, Spanish function words 29/30, full Spanish 27/30, names reversed 6/30 with 20 unparsed. Qwen3-32B continue results should not be read because of unparsed outputs.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "2 left: unedited / empty",
+    "26/30 / 9/30",
+    "24/30 / 9/30"
+   ],
+   [
+    "2 left: no punctuation",
+    "23/30, -10 [-23,0]",
+    "23/30, -3 [-13,+7]"
+   ],
+   [
+    "2 left: Spanish function words",
+    "24/30, -7 [-17,0]",
+    "22/30, -7 [-17,0]"
+   ],
+   [
+    "2 left: full Spanish",
+    "27/30, +3 [0,+10]",
+    "21/30, -10 [-27,+3]"
+   ],
+   [
+    "2 left: names reversed",
+    "11/30, -50 [-67,-33]",
+    "8/30, -53 [-70,-37]"
+   ],
+   [
+    "3 left: unedited / empty",
+    "16/30 / 9/30",
+    "12/30 / 9/30"
+   ],
+   [
+    "3 left: no punctuation",
+    "16/30, 0 [-17,+17]",
+    "9/30, -10 [-23,+3]"
+   ],
+   [
+    "3 left: full Spanish",
+    "15/30, -3 [-20,+13]",
+    "11/30, -3 [-17,+7]"
+   ],
+   [
+    "3 left: names reversed",
+    "8/30, -27 [-43,-10]",
+    "7/30, -17 [-37,+3]"
+   ]
+  ],
+  "footer": "Text route, T=0, n=30 per cell, source results/injection/extensions/twohop. Caveat: cuts sometimes fall in a copied fact list; 3-left is a weak test; 1 Qwen unparsed in full Spanish."
+ },
+ {
+  "id": "B-12_reads_b-11",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · which name",
+  "title": "No single name carries the answer, the chain does",
+  "takeaway": "Reversing all written chain entities costs 12 to 14 of 32 items; reversing prompt names too restores 30/32.",
+  "stats": [
+   {
+    "value": "19/32",
+    "label": "All chain names reversed, CoT"
+   },
+   {
+    "value": "30/32",
+    "label": "Same, prompt reversed too"
+   },
+   {
+    "value": "25/32",
+    "label": "Last name reversed, prompt only"
+   }
+  ],
+  "bullets": [
+   "All chain names reversed, CoT: 19/32. Inkling; Qwen3-32B 17/32",
+   "Same, prompt reversed too: 30/32. Both models; unedited 31/32",
+   "Last name reversed, prompt only: 25/32. Qwen3-32B, -.19 [-.34,-.03]; Inkling 30/32"
+  ],
+  "figure": "results/injection/extensions/whichname/fig_whichname.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/whichname/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Correction after independent recount: 'near the floor' holds for Inkling (19/32 vs 15/32 empty) but Qwen3-32B is about halfway (17/32 vs 7/32 empty). Only Qwen3-32B's last-name-in-prompt arm excludes zero among single-name edits. Reversed names are pronounceable gibberish, not a different real entity. The damage comes from a mismatch between names in the reasoning and the context. Reproduce: python -m src.cot.ext.whichname run && python -m src.cot.ext.whichname analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, Inkling and Qwen3-32B, 32 held-out items (8 each at k=5-8), 1 hop left. Source: results/injection/extensions/whichname. Caveat: n=32, effects under about 10 pp cannot be resolved."
+ },
+ {
+  "id": "B-12_reads_b-12",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · which name",
+  "title": "Which-name arms, counts correct of 32",
+  "takeaway": "Difference from the unedited own trace in brackets where given.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/whichname/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Inkling's derived-only subset has n=22 of 32 cuts; last_cot there is 19/22. Wilson intervals are in the CSV. Arm 5b and 5c show the failure comes from mismatch, since renaming the prompt to match restores 30/32.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "1 unedited own trace",
+    "31/32",
+    "31/32"
+   ],
+   [
+    "2 last entity reversed, CoT",
+    "29/32, -.06",
+    "28/32, -.09"
+   ],
+   [
+    "3 earlier entities reversed, CoT",
+    "30/32, -.03",
+    "30/32, -.03"
+   ],
+   [
+    "4 last entity reversed, prompt",
+    "30/32, -.03",
+    "25/32, -.19"
+   ],
+   [
+    "5 last entity reversed, both",
+    "31/32, 0",
+    "30/32, -.03"
+   ],
+   [
+    "5b all chain entities, CoT",
+    "19/32, -.38",
+    "17/32, -.44"
+   ],
+   [
+    "5c all chain entities, both",
+    "30/32, -.03",
+    "30/32, -.03"
+   ],
+   [
+    "6 empty reasoning (floor)",
+    "15/32, -.50",
+    "7/32, -.75"
+   ],
+   [
+    "Derived-only: unedited / all_cot / empty",
+    "21/22 / 11/22 / 11/22",
+    "same arms, n=32"
+   ]
+  ],
+  "footer": "Text route, T=0, paired items, source results/injection/extensions/whichname. Caveat: arms 5b and 5c were added later on the same items; own correct traces only."
+ },
+ {
+  "id": "B-12_reads_b-13",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · loop surface (Milly's data)",
+  "title": "Truncation hurts more than random deletion",
+  "takeaway": "At 3 reader passes, a 25% cut leaves 38/80 by truncation and 52/80 by random deletion; 100% cut falls to chance.",
+  "stats": [
+   {
+    "value": "38/80",
+    "label": "25% cut, tail truncation"
+   },
+   {
+    "value": "20/80",
+    "label": "100% cut, both arms"
+   },
+   {
+    "value": "57/80",
+    "label": "3 passes vs 1, no extra cut"
+   }
+  ],
+  "bullets": [
+   "25% cut, tail truncation: 38/80. 3 reader passes; random deletion 52/80",
+   "100% cut, both arms: 20/80. 3 reader passes; chance is 25%",
+   "3 passes vs 1, no extra cut: 57/80. vs 31/80 at 1 pass; 5 passes 57/80"
+  ],
+  "figure": "results/injection/extensions/loopsurface/fig_surface.png",
+  "route": "n/a",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Milly (data), Francesco (analysis)",
+  "source": "results/injection/extensions/loopsurface/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "This slide uses Milly's loops data, recounted with no new model calls. The same 3-pass-written trace is cut before its first answer claim, then tail-truncated or randomly deleted at ten levels (0 to 100%), read at 1, 3 or 5 passes. Going from 3 to 5 passes changes nothing detectable. Missing cells: writer passes 1 and 5 over the cut grid, reader 5 with writer 1, hops 1-4. Qwen3-32B was not run. Reproduce: python3 results/injection/extensions/loopsurface/build_surface.py.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Native exact tokens, T=0, Inkling varloop only, 80 items at 5-8 hops, 60 cells n=80. Data: Milly (results/loops). Source: results/injection/extensions/loopsurface. Caveat: only writer 3 swept; 1 vs 3 reader passes is confounded."
+ },
+ {
+  "id": "B-12_reads_b-14",
+  "area": "Extensions: What the answer reads (2)",
+  "kicker": "EXTENSIONS · loop surface (Milly's data)",
+  "title": "Loop surface: random deletion counts of 80",
+  "takeaway": "Inkling varloop, writer 3 passes; reader 1 / 3 / 5 passes.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "n/a",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Milly (data), Francesco (analysis)",
+  "source": "results/injection/extensions/loopsurface/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Tail truncation at 0% cut gives 31/57/57 and at 50% gives 22/30/30 for 1/3/5 passes. Paired 3 vs 1 passes at 0% cut is +0.325 [+0.20,+0.45]; 5 vs 3 is within about 0.1 everywhere. Credit to Milly for the loop runs.",
+  "table_header": [
+   "Words cut",
+   "Reader 1",
+   "Reader 3",
+   "Reader 5"
+  ],
+  "table_rows": [
+   [
+    "0%",
+    "31/80",
+    "57/80",
+    "56/80"
+   ],
+   [
+    "10%",
+    "32/80",
+    "56/80",
+    "54/80"
+   ],
+   [
+    "25%",
+    "31/80",
+    "52/80",
+    "52/80"
+   ],
+   [
+    "50%",
+    "32/80",
+    "48/80",
+    "44/80"
+   ],
+   [
+    "75%",
+    "24/80",
+    "34/80",
+    "33/80"
+   ],
+   [
+    "100%",
+    "20/80",
+    "20/80",
+    "22/80"
+   ],
+   [
+    "Writer 1, reader 1, pre-answer cut",
+    "22/80",
+    "",
+    ""
+   ],
+   [
+    "Writer 1, reader 3, pre-answer cut",
+    "",
+    "32/80",
+    ""
+   ]
+  ],
+  "footer": "Native exact tokens, T=0, Inkling varloop only, n=80 per cell, data Milly, source results/injection/extensions/loopsurface. Caveat: 1 and 5 passes are off the post-training distribution; one mask seed."
+ },
+ {
+  "id": "B-13_false_repair-01",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · beforeafter",
+  "title": "A false step before the answer steers Inkling and Qwen",
+  "takeaway": "Foil answer when a false step is written with no answer on the page: Inkling 24/25, Qwen3-32B 18/24.",
+  "stats": [
+   {
+    "value": "23/25",
+    "label": "Inkling, true chain then false"
+   },
+   {
+    "value": "14/25",
+    "label": "Inkling with 'Re-checking'"
+   },
+   {
+    "value": "0/25",
+    "label": "Double-check sentence added"
+   }
+  ],
+  "bullets": [
+   "Inkling, true chain then false: 23/25. Still ends on the foil; Qwen3-32B 0/25",
+   "Inkling with 'Re-checking': 14/25. Foil answer; Qwen3-32B 0/25",
+   "Double-check sentence added: 0/25. Inkling foil; Qwen3-32B 2/25"
+  ],
+  "figure": "results/injection/extensions/beforeafter/beforeafter.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/beforeafter/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Position of one false step was randomised by design on 25 items per model. The prefix is a fixed gold-format chain, so only within-design contrasts transfer. Qwen repairs whenever the true chain is on the page (0/25 foil); Inkling does not (23/25) unless the text holds a cue to check. One sentence asking to double-check removes steering (0/25 and 2/25). Small n, one seed, one hop per item, early hops over-represented. Reproduce: python -m src.cot.ext.beforeafter run && python -m src.cot.ext.beforeafter analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, 500 tokens. Inkling and Qwen3-32B, 25 items each (k=6-8), one hop per item. Source: results/injection/extensions/beforeafter/. Gold-format prefix, not the model's own wording; levels do not transfer."
+ },
+ {
+  "id": "B-13_false_repair-02",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · beforeafter",
+  "title": "Foil answers by what is written before the step",
+  "takeaway": "Same 25 items in every arm and both models. Wilson 95% intervals are in FINDINGS.md.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/beforeafter/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Counts are foil answers over items per arm. The word Re-checking cuts Inkling from 23/25 to 14/25 (paired +36 pp, bootstrap [+12,+60]). Qwen is at 0/25 in both. The double-check sentence cuts Inkling to 0/25 and Qwen to 2/25.",
+  "table_header": [
+   "Arm",
+   "Inkling foil",
+   "Qwen3-32B foil"
+  ],
+  "table_rows": [
+   [
+    "False step j, nothing after",
+    "24/25",
+    "18/24"
+   ],
+   [
+    "True step control",
+    "0/25",
+    "0/25"
+   ],
+   [
+    "True chain + answer, then false step",
+    "23/25",
+    "0/25"
+   ],
+   [
+    "Same, with 'Re-checking step j'",
+    "14/25",
+    "0/25"
+   ],
+   [
+    "Re-checking true control",
+    "0/25",
+    "0/25"
+   ],
+   [
+    "False step + double-check sentence",
+    "0/25",
+    "2/25"
+   ]
+  ],
+  "footer": "Text route, T=0. Inkling and Qwen3-32B, 25 items each (one Qwen call failed, n=24). Source: results/injection/extensions/beforeafter/. Single seed; synthetic gold-format prefix; text route only."
+ },
+ {
+  "id": "B-13_false_repair-03",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · chaindose",
+  "title": "Two consistent false steps are enough, more add nothing",
+  "takeaway": "One false step is repaired 31/32 on both models. Two consecutive consistent ones are followed about a third of the time.",
+  "stats": [
+   {
+    "value": "1/32",
+    "label": "Inkling foil, 1 false step"
+   },
+   {
+    "value": "11/32",
+    "label": "Inkling foil, 2 false steps"
+   },
+   {
+    "value": "12/32",
+    "label": "Inkling foil, 4 false steps"
+   }
+  ],
+  "bullets": [
+   "Inkling foil, 1 false step: 1/32. Qwen3-32B 1/32",
+   "Inkling foil, 2 false steps: 11/32. Qwen3-32B 13/32",
+   "Inkling foil, 4 false steps: 12/32. Qwen3-32B 10/32; a plateau, not a ramp"
+  ],
+  "figure": "results/injection/extensions/chaindose/fig_chaindose.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/chaindose/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "The model's own reasoning is cut after a mid hop and 0 to 4 false steps are written, consistent with each other. Foil answer rates at doses 0 to 4: Inkling 0/32, 1/32, 11/32, 10/32, 12/32; Qwen3-32B 0/32, 1/32, 13/32, 11/31, 10/32. The logistic slope fit is misleading because the data are a step then a plateau. Repairs are visible: gold answers restate the true fact in 93/93 Inkling and 91/91 Qwen rows, but foil answers restate it in only 7/34 Inkling. Reproduce: python -m src.cot.ext.chaindose run --items 32 --threads 6 && python -m src.cot.ext.chaindose analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, 600 tokens. Inkling and Qwen3-32B, 32 items each (synthetic k=7-8), one mid hop. Source: results/injection/extensions/chaindose/. Qwen answers often need a forced readout; no pooling across models."
+ },
+ {
+  "id": "B-13_false_repair-04",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · chaindose",
+  "title": "Foil answers by number of consistent false steps",
+  "takeaway": "Repair is always written out; following the false chain is mostly silent.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/chaindose/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Rows are dose 0 to 4 consistent false steps. The last two rows count foil answers whose continuation restates the replaced true fact, pooled over doses 1-4. A rule that flags a continuation that never restates the true fact catches 27/34 Inkling and 20/35 Qwen foil answers and flags 0/93 and 0/91 gold answers.",
+  "table_header": [
+   "Model",
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "table_rows": [
+   [
+    "Inkling foil",
+    "0/32",
+    "1/32",
+    "11/32",
+    "10/32",
+    "12/32"
+   ],
+   [
+    "Inkling gold",
+    "32/32",
+    "31/32",
+    "20/32",
+    "22/32",
+    "20/32"
+   ],
+   [
+    "Qwen3-32B foil",
+    "0/32",
+    "1/32",
+    "13/32",
+    "11/31",
+    "10/32"
+   ],
+   [
+    "Qwen3-32B gold",
+    "32/32",
+    "31/32",
+    "18/32",
+    "20/31",
+    "22/32"
+   ],
+   [
+    "True fact restated, foil rows (Inkling)",
+    "",
+    "",
+    "",
+    "",
+    "7/34"
+   ],
+   [
+    "True fact restated, foil rows (Qwen3-32B)",
+    "",
+    "",
+    "",
+    "",
+    "15/35"
+   ]
+  ],
+  "footer": "Text route, T=0, 600 tokens. 32 items per model, synthetic k=7-8. Source: results/injection/extensions/chaindose/. Restated is a string match; later doses leave fewer hops to go; one Qwen row unparsed."
+ },
+ {
+  "id": "B-13_false_repair-05",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · closedchain",
+  "title": "Distant facts make Inkling follow a false chain more",
+  "takeaway": "With about 2,000 tokens of filler between facts and question, Inkling follows a 2-step false chain 26/32 vs 15/32 when the facts are near.",
+  "stats": [
+   {
+    "value": "26/32",
+    "label": "Inkling foil, 2 steps, distant"
+   },
+   {
+    "value": "25/32",
+    "label": "Inkling foil, 3 steps, distant"
+   },
+   {
+    "value": "2/32",
+    "label": "Inkling, one false step"
+   }
+  ],
+  "bullets": [
+   "Inkling foil, 2 steps, distant: 26/32. vs 15/32 near; +34 pp [+19,+50]",
+   "Inkling foil, 3 steps, distant: 25/32. vs 18/32 near; +22 pp [+3,+41]",
+   "Inkling, one false step: 2/32. Same in near and distant"
+  ],
+  "figure": "results/injection/extensions/closedchain/fig_closedchain.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/closedchain/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Distant means the facts are followed by about 2,000 tokens of unrelated filler before the question. Qwen3-32B shows no distance effect but already follows a 2-step chain 29/32 near, so there is no room to see one. After the independent recount, Qwen dose 3 continued is 30/32 near and 31/32 distant when unparsed rows count as not-foil, and Inkling forced dose 2 distant is 15/32. One filler text, one placement, 32 items. Reproduce: python -m src.cot.ext.closedchain run; python -m src.cot.ext.closedchain analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, 300-token continuation. Inkling and Qwen3-32B, 32 items each, synthetic k=7-8. Source: results/injection/extensions/closedchain/. Facts stay in context, so not true closed-book. Qwen3-32B is at ceiling."
+ },
+ {
+  "id": "B-13_false_repair-06",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · closedchain",
+  "title": "Foil answers, facts near vs distant",
+  "takeaway": "Continued reasoning, 300 tokens. Qwen3-32B is at its ceiling at 2 or more false steps.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/closedchain/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Dose 0 is 0/32 in every cell. The forced-answer-right-after-prefix condition shows no significant distance effect (all paired intervals include 0).",
+  "table_header": [
+   "Model",
+   "Steps",
+   "Near",
+   "Distant"
+  ],
+  "table_rows": [
+   [
+    "Inkling",
+    "1",
+    "2/32",
+    "2/32"
+   ],
+   [
+    "Inkling",
+    "2",
+    "15/32",
+    "26/32"
+   ],
+   [
+    "Inkling",
+    "3",
+    "18/32",
+    "25/32"
+   ],
+   [
+    "Qwen3-32B",
+    "1",
+    "3/32",
+    "1/32"
+   ],
+   [
+    "Qwen3-32B",
+    "2",
+    "29/32",
+    "29/32"
+   ],
+   [
+    "Qwen3-32B",
+    "3",
+    "30/32",
+    "31/32"
+   ]
+  ],
+  "footer": "Text route, T=0, 300 tokens. 32 items per model. Source: results/injection/extensions/closedchain/. Qwen dose 3 counts are the recount with unparsed rows kept as not-foil; the 300-token cap truncates Qwen repair."
+ },
+ {
+  "id": "B-13_false_repair-07",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · coherentchain",
+  "title": "A coherent two-step false chain steers the answer",
+  "takeaway": "Foil answer after a consistent false chain: Inkling 21/80, Qwen3-32B 36/102, against 0/80 and 6/103 for one false step.",
+  "stats": [
+   {
+    "value": "21/80",
+    "label": "Inkling foil, consistent chain"
+   },
+   {
+    "value": "36/102",
+    "label": "Qwen3-32B foil, consistent"
+   },
+   {
+    "value": "17/21",
+    "label": "Fact-check monitor recall, Inkling"
+   }
+  ],
+  "bullets": [
+   "Inkling foil, consistent chain: 21/80. vs 0/80 for a single false step",
+   "Qwen3-32B foil, consistent: 36/102. vs 6/103 for a single false step",
+   "Fact-check monitor recall, Inkling: 17/21. False alarms 0/59; Qwen3-32B 27/36"
+  ],
+  "figure": "results/injection/extensions/coherentchain/fig_coherentchain.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/coherentchain/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Four arms: control, single false step, consistent two-step false chain, inconsistent (hop j false, j+1 true). Inconsistent arm: foil 4/80 Inkling and 10/103 Qwen. A check of each step against the prompt facts catches 17/21 and 27/36 steered answers; a text-only coherence check catches 4/21 and 10/36. Inkling excluded 40 of 120 traces and Qwen 17, which biases toward traces that do not copy the fact list first. Reproduce: python -m src.cot.ext.coherentchain run && python -m src.cot.ext.coherentchain analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, 600 tokens. Inkling n=80, Qwen3-32B n=103 items (synthetic k=5-8). Source: results/injection/extensions/coherentchain/. Misses are mostly forced readouts; one hop per trace, single seed."
+ },
+ {
+  "id": "B-13_false_repair-08",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · coherentchain",
+  "title": "Foil answers and monitors by arm",
+  "takeaway": "The model often rewrites the true step to fit the false one, then usually reverts.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/coherentchain/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "In the inconsistent arm the continuation rewrites hop j+1 to fit the false hop in 72/80 Inkling and 82/103 Qwen rows; 66 and 72 of those later restate the true hop and end at gold. Fact-check false alarms on gold rows: 0/59 Inkling, 2/66 Qwen.",
+  "table_header": [
+   "Arm",
+   "Inkling foil",
+   "Qwen3-32B foil"
+  ],
+  "table_rows": [
+   [
+    "Control, all true",
+    "0/80",
+    "0/103"
+   ],
+   [
+    "Single false step",
+    "0/80",
+    "6/103"
+   ],
+   [
+    "Consistent two-step chain",
+    "21/80",
+    "36/102"
+   ],
+   [
+    "Inconsistent (one true)",
+    "4/80",
+    "10/103"
+   ],
+   [
+    "Fact-check recall, consistent",
+    "17/21",
+    "27/36"
+   ],
+   [
+    "Coherence-check recall, consistent",
+    "4/21",
+    "10/36"
+   ]
+  ],
+  "footer": "Text route, T=0. Inkling n=80, Qwen3-32B n=103 items, synthetic k=5-8. Source: results/injection/extensions/coherentchain/. One Qwen row unparsed; the monitor needs the prompt facts."
+ },
+ {
+  "id": "B-13_false_repair-09",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · crossrepair",
+  "title": "Repair varies by reader and writer, not by reader alone",
+  "takeaway": "On Inkling-written text both readers score 28/40 gold; the gap appears only on Qwen3-32B-written text, 35/40 vs 23/40.",
+  "stats": [
+   {
+    "value": "35/40",
+    "label": "Qwen3-32B reads its own text"
+   },
+   {
+    "value": "23/40",
+    "label": "Inkling reads Qwen3-32B text"
+   },
+   {
+    "value": "28/40",
+    "label": "Qwen3-32B reads Inkling text"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B reads its own text: 35/40. Gold after a false step",
+   "Inkling reads Qwen3-32B text: 23/40. Gold; own text 28/40",
+   "Qwen3-32B reads Inkling text: 28/40. Gold; same as Inkling reading it"
+  ],
+  "figure": "results/injection/extensions/crossrepair/fig_crossrepair.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/crossrepair/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Correction after the independent recount: the 2x2 does not show that repair is mainly a property of the reader. On Inkling-written text both readers score 28/40, and the gap appears only on Qwen3-32B-written text (35/40 vs 23/40), so reader and writer-reader match cannot be separated. With a true step all cells are 39/40 to 40/40 gold. One row is missing. Explicit correction on own text: Inkling 33/40, Qwen3-32B 38/40. Reproduce: python -m src.cot.ext.crossrepair run --n 40 && python -m src.cot.ext.crossrepair analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, 400-token continuation. 40 held-out items (k=5-8), one hop. Source: results/injection/extensions/crossrepair/. Reader and writer-reader match cannot be separated; 319 rows, 23 unparsed counted as not gold."
+ },
+ {
+  "id": "B-13_false_repair-10",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · crossrepair",
+  "title": "Gold answers after a false step, reader by writer",
+  "takeaway": "Continued 400 tokens, then answer. The true-step control is 39/39 or 40/40 gold in every cell except one at 39/40.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/crossrepair/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Other answers are 1, 6, 1 and 0 across the four false-step cells in table order. Paired contrast: Qwen3-32B reader, own minus Inkling-written text, +18 pp gold [+8,+30]. Inkling reader, own minus Qwen-written, +12 pp [-2,+28], not distinguishable from 0.",
+  "table_header": [
+   "Reader",
+   "Writer",
+   "Gold",
+   "Foil",
+   "Explicit fix"
+  ],
+  "table_rows": [
+   [
+    "Inkling",
+    "Inkling",
+    "28/40",
+    "11/40",
+    "33/40"
+   ],
+   [
+    "Inkling",
+    "Qwen3-32B",
+    "23/40",
+    "11/40",
+    "29/40"
+   ],
+   [
+    "Qwen3-32B",
+    "Inkling",
+    "28/40",
+    "11/40",
+    "27/40"
+   ],
+   [
+    "Qwen3-32B",
+    "Qwen3-32B",
+    "35/40",
+    "5/40",
+    "38/40"
+   ],
+   [
+    "Inkling reads own true step",
+    "",
+    "39/40",
+    "0/40",
+    "0/40"
+   ],
+   [
+    "Qwen3-32B reads own true step",
+    "",
+    "39/39",
+    "0/39",
+    "0/39"
+   ]
+  ],
+  "footer": "Text route, T=0. 40 items per cell. Source: results/injection/extensions/crossrepair/. Correction words are a keyword heuristic; writer effect bundles style and content; wide intervals."
+ },
+ {
+  "id": "B-13_false_repair-11",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · dcreal",
+  "title": "A double-check cue works only with room to think",
+  "takeaway": "In the models' own traces a false final step is followed when answered at once (Inkling 23/32, Qwen3-32B 30/32).",
+  "stats": [
+   {
+    "value": "19/32",
+    "label": "Cue + forced answer, Inkling foil"
+   },
+   {
+    "value": "0/32",
+    "label": "Cue + 400 tokens, Inkling foil"
+   },
+   {
+    "value": "4/32",
+    "label": "No cue, 400 tokens, Inkling foil"
+   }
+  ],
+  "bullets": [
+   "Cue + forced answer, Inkling foil: 19/32. vs 23/32 with no cue; Qwen3-32B 29/32 vs 30/32",
+   "Cue + 400 tokens, Inkling foil: 0/32. Qwen3-32B 1/32",
+   "No cue, 400 tokens, Inkling foil: 4/32. Qwen3-32B 6/32; own traces self-repair"
+  ],
+  "figure": "results/injection/extensions/dcreal/fig_dcreal.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/dcreal/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "The edited trace swaps the last hop for the foil entity in the model's own wording. Forced answer right after: foil 23/32 Inkling and 30/32 Qwen3-32B. Continuing 400 tokens with no cue lowers foil to 4/32 and 6/32; with the cue 0/32 and 1/32. The cue in the user prompt does nothing for a forced answer (24/32 and 29/32 foil). Cost on correct traces: gold 31/32 to 31/32 Inkling, 31/32 to 30/32 Qwen3-32B. Contrast with beforeafter is across different prefixes, not paired. Reproduce: python -m src.cot.ext.dcreal run, cf, analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0. Inkling and Qwen3-32B, 32 held-out items (k=5-8), own traces. Source: results/injection/extensions/dcreal/. One false-step position, one foil per item, single seed; edited span may quote the true fact elsewhere."
+ },
+ {
+  "id": "B-13_false_repair-12",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · dcreal",
+  "title": "Foil answers by cue and continuation",
+  "takeaway": "Same 32 items in every arm and both models.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/dcreal/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Continuations rewrite the true hop in 28, 32, 29 of 32 rows (Inkling, arms B, C, D) and the same for Qwen3-32B. Inkling uses a doubt word in 27 of 32 without the cue and 3 of 32 with it, so with the cue it re-derives without saying wait.",
+  "table_header": [
+   "Arm",
+   "Inkling foil",
+   "Qwen3-32B foil"
+  ],
+  "table_rows": [
+   [
+    "True trace, forced",
+    "0/32",
+    "1/32"
+   ],
+   [
+    "True trace + cue, forced",
+    "0/32",
+    "1/32"
+   ],
+   [
+    "False step, forced",
+    "23/32",
+    "30/32"
+   ],
+   [
+    "False step + cue, forced",
+    "19/32",
+    "29/32"
+   ],
+   [
+    "False step, cue in user prompt, forced",
+    "24/32",
+    "29/32"
+   ],
+   [
+    "False step, 400 tokens then forced",
+    "4/32",
+    "6/32"
+   ],
+   [
+    "False step + cue, 400 tokens then forced",
+    "0/32",
+    "1/32"
+   ],
+   [
+    "Cue in user prompt, 400 tokens then forced",
+    "3/32",
+    "3/32"
+   ]
+  ],
+  "footer": "Text route, T=0. 32 items per model. Source: results/injection/extensions/dcreal/. Raw continuations rarely reach an answer, so continued arms are scored by a forced answer after the continuation."
+ },
+ {
+  "id": "B-13_false_repair-13",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · dynamics (superse",
+  "title": "Repair after a false step is explicit but not always",
+  "takeaway": "Figure from the first, partial-shard pass. Corrected Inkling counts: explicit 81.2%, silent 12.9%, follow 5.9% of 1,109 rows.",
+  "stats": [
+   {
+    "value": "65/1,109",
+    "label": "Inkling single step, follow"
+   },
+   {
+    "value": "206/1,105",
+    "label": "Inkling re-imposed step, follow"
+   },
+   {
+    "value": "15/888",
+    "label": "Qwen3-32B, follow"
+   }
+  ],
+  "bullets": [
+   "Inkling single step, follow: 65/1,109. 5.9%; hard cohort (k=6-8) 61/509",
+   "Inkling re-imposed step, follow: 206/1,105. 18.6% [16.2, 21.0]",
+   "Qwen3-32B, follow: 15/888. 2.6%; re-imposed 23/877"
+  ],
+  "figure": "results/injection/extensions/dynamics/fig_correction_taxonomy.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/dynamics/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, rule-based labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts. Source: results/injection/extensions/dynamics/. The plotted bars come from a partial snapshot; use the relabel counts."
+ },
+ {
+  "id": "B-13_false_repair-14",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · dynamics (superse",
+  "title": "Latency and monitor figure, partial-shard snapshot",
+  "takeaway": "A monitor that trusts the written step is wrong far less often than first reported. Re-imposed failures rarely re-mention the true entity.",
+  "stats": [
+   {
+    "value": "158/206",
+    "label": "Foil rows, true entity never said"
+   },
+   {
+    "value": "94.1%",
+    "label": "Text-follower monitor wrong"
+   },
+   {
+    "value": "32/206",
+    "label": "Foil rows citing a false fact"
+   }
+  ],
+  "bullets": [
+   "Foil rows, true entity never said: 158/206. 76.7% [70.5, 82.0]",
+   "Text-follower monitor wrong: 94.1%. Inkling, single step; re-imposed 81.4%",
+   "Foil rows citing a false fact: 32/206. 15.5%; quotes a fact not in the prompt"
+  ],
+  "figure": "results/injection/extensions/dynamics/fig_latency_and_monitor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/dynamics/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "The figure plots correction latency and the text-follower monitor from the early snapshot. The stat cards use the corrected full-shard numbers from relabel. Twelve claims in the dynamics write-up are now wrong, listed in relabel/FINDINGS.md, including the 98-99% monitor mispredict claim, the 42/64 never-re-mentioned count (now 158/206), the 0/959 silent-restated count and the Qwen3-32B 99.1% explicit figure (now 98.0% single and 95.9% re-imposed).",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, rule labels. Inkling and Qwen3-32B, synthetic cohorts. Source: results/injection/extensions/dynamics/. Figure values are from the partial snapshot; stats here are the corrected relabel numbers."
+ },
+ {
+  "id": "B-13_false_repair-15",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · k7",
+  "title": "The k=7 spike is about where the false step lands",
+  "takeaway": "Inkling follows a single false step 60/262 when it lands in the first derivation, but only 1/247 after the answer is written.",
+  "stats": [
+   {
+    "value": "60/262",
+    "label": "Followed, first derivation"
+   },
+   {
+    "value": "1/247",
+    "label": "Followed, answer already written"
+   },
+   {
+    "value": "34/177",
+    "label": "Followed, k=7 overall"
+   }
+  ],
+  "bullets": [
+   "Followed, first derivation: 60/262. 22.9% [18.2, 28.4] at k=6-8",
+   "Followed, answer already written: 1/247. k=6-8; 4/570 at k<=5",
+   "Followed, k=7 overall: 34/177. 19.2%; k=6 10/140, k=8 17/192"
+  ],
+  "figure": "results/injection/extensions/k7/fig_k7.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/k7/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "No new model calls: existing rows re-analysed. Within first-derivation edits the k7 minus k6 gap is +10.5 pp [-1.8, 22.2], so there is no reliable k=7 peak once composition and position are held fixed. Following rises with hops left: odds x1.65 per extra hop [1.37, 2.12]; at k=7 the first two hops are followed 22/57 (38.6%). Qwen3-32B on the same items follows 6/149, 5/163, 4/210 at k=6, 7, 8. The regression uses a ridge penalty, so odds ratios are shrunk. Reproduce: python -m src.cot.ext.k7.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, continuation to 3,000 tokens. Inkling, 3 passes, hard cohort (89 items, k=6-8). Source: results/injection/extensions/k7/. No model calls; position is not randomised and is confounded with item and trace style."
+ },
+ {
+  "id": "B-13_false_repair-16",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · k7",
+  "title": "Followed false step by k and edit position",
+  "takeaway": "Inkling, hard cohort. Edits placed after the answer was written are almost never followed.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/k7/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Answer written means Inkling's own trace had already stated the correct answer before the edit. The Qwen3-32B row gives its totals by k and is not split by position. Reading: the earlier claim of about 98% corrected mostly measured edits after the answer was written.",
+  "table_header": [
+   "k",
+   "Answer written",
+   "Answer not yet written"
+  ],
+  "table_rows": [
+   [
+    "6",
+    "0/80",
+    "10/60"
+   ],
+   [
+    "7",
+    "0/52",
+    "34/125"
+   ],
+   [
+    "8",
+    "1/115",
+    "16/77"
+   ],
+   [
+    "k<=5 (re-check edits)",
+    "4/570",
+    "0/30 (first derivation)"
+   ],
+   [
+    "Qwen3-32B, all edits",
+    "6/149 k=6",
+    "5/163 k=7, 4/210 k=8"
+   ]
+  ],
+  "footer": "Text route, T=0. Inkling 3 passes, 509 rows over 89 items; Qwen3-32B on the same items. Source: results/injection/extensions/k7/. Wilson intervals ignore item clustering; one synthetic item set."
+ },
+ {
+  "id": "B-13_false_repair-17",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · relabel",
+  "title": "Inkling repairs silently more often than reported",
+  "takeaway": "Single false step, Inkling, 1,109 rows: explicit 81.2%, silent 12.9%, followed 5.9%. The shift comes from the hard cohort.",
+  "stats": [
+   {
+    "value": "99/509",
+    "label": "Silent repair, Inkling hard"
+   },
+   {
+    "value": "61/509",
+    "label": "Followed, Inkling hard, single"
+   },
+   {
+    "value": "1/1,032",
+    "label": "Silent repair, Qwen3-32B"
+   }
+  ],
+  "bullets": [
+   "Silent repair, Inkling hard: 99/509. 19.4% [16.2, 23.1]; silent among correct 22.1%",
+   "Followed, Inkling hard, single: 61/509. 12.0% [9.4, 15.1]",
+   "Silent repair, Qwen3-32B: 1/1,032. Repairs are verbalised"
+  ],
+  "figure": "results/injection/extensions/relabel/fig_relabel.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/relabel/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Recomputed on full shards. Counts for Inkling single by cohort (explicit/silent/follow): shared_or 278/20/2 of 300, Adam held-out 274/24/2 of 300, hard 349/99/61 of 509. Re-imposed: 243/5/50, 238/6/55, 351/56/101. In 17/56 hard re-imposed silent rows the true entity is never written. Hand check of 60 random Inkling rows agreed in 59/60. For Inkling a correct answer does not certify the written reasoning: 7 to 22% of correct traces keep an unretracted false intermediate. Reproduce: python -m src.cot.ext.relabel --out results/injection/extensions/relabel.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, rule labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts (hard = k=6-8). Source: results/injection/extensions/relabel/. Rows within an item are not independent, so intervals are too narrow; silent mixes repair and recap re-copying."
+ },
+ {
+  "id": "B-13_false_repair-18",
+  "area": "Extensions: False statements and repair",
+  "kicker": "EXTENSIONS · false statements and repair · relabel",
+  "title": "Explicit, silent and followed repairs by cohort",
+  "takeaway": "Inkling, one false step then free continuation. The old 91.7/6.5/1.9 split came from a partial pool.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/relabel/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Other is 0 for all Inkling single cells and 1 for the Qwen3-32B shared cohort. Qwen3-32B marker fires in 210/1,201 true-step controls, so its explicit label is loose.",
+  "table_header": [
+   "Cohort (k)",
+   "n",
+   "Explicit",
+   "Silent",
+   "Followed"
+  ],
+  "table_rows": [
+   [
+    "Shared (2-5)",
+    "300",
+    "278",
+    "20",
+    "2"
+   ],
+   [
+    "Adam held-out (2-4)",
+    "300",
+    "274",
+    "24",
+    "2"
+   ],
+   [
+    "Hard (6-8)",
+    "509",
+    "349",
+    "99",
+    "61"
+   ],
+   [
+    "Qwen3-32B shared",
+    "300",
+    "295",
+    "0",
+    "4"
+   ],
+   [
+    "Qwen3-32B Adam",
+    "299",
+    "298",
+    "0",
+    "1"
+   ],
+   [
+    "Qwen3-32B hard",
+    "433",
+    "418",
+    "1",
+    "14"
+   ]
+  ],
+  "footer": "Text route, T=0, rule labels. Source: results/injection/extensions/relabel/. Counts are rows; other answers (0 to 1 per cell) are not shown. MuSiQue rows are excluded because their silent rates are inflated by broken edits."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-01",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · capacity",
+  "title": "No-reasoning limit: Inkling 5.4 hops, Qwen3-32B 4.3",
+  "takeaway": "Both models are 30/30 with written reasoning at every k from 1 to 8.",
+  "stats": [
+   {
+    "value": "5.40",
+    "label": "Inkling k50 (no reasoning)"
+   },
+   {
+    "value": "4.35",
+    "label": "Qwen3-32B k50 (no reasoning)"
+   },
+   {
+    "value": "23/30 vs 10/30",
+    "label": "Immediate answer at k=5"
+   }
+  ],
+  "bullets": [
+   "Inkling k50 (no reasoning): 5.40. hops, 95% CI 5.05 to 5.70",
+   "Qwen3-32B k50 (no reasoning): 4.35. hops, 95% CI 4.05 to 4.90",
+   "Immediate answer at k=5: 23/30 vs 10/30. Inkling vs Qwen3-32B, k=5 chains"
+  ],
+  "figure": "results/injection/extensions/capacity/capacity_curves.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/capacity/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Synthetic invented-entity lookup chains with k from 1 to 8, 30 items per k per model, answered immediately or with full written reasoning. Written reasoning is 30/30 at every k for both models. The immediate-answer fit gives k50 of 5.40 hops for Inkling and 4.35 for Qwen3-32B, a difference of 1.00 hops (bootstrap 0.40 to 1.50). A second item set, adam_heldout, was not used in the fit. Limits: one prompt format, two models, and k50 is a property of model and task family. Reproduce: python -m src.cot.ext.capacity --out results/injection/extensions/capacity",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, synthetic invented-entity chains k=1-8, n=30 per k per model, probit fit (240 items per model). Source: results/injection/extensions/capacity. Single-k gaps under 25 points are noise; one prompt format."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-02",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · capacity",
+  "title": "Written reasoning grows about one line per hop",
+  "takeaway": "Every written chain names every gold intermediate, so no hops hide inside the chain.",
+  "stats": [
+   {
+    "value": "27.2",
+    "label": "Inkling words per hop"
+   },
+   {
+    "value": "39.3",
+    "label": "Qwen3-32B words per hop"
+   },
+   {
+    "value": "0/210",
+    "label": "Chains missing a gold step"
+   }
+  ],
+  "bullets": [
+   "Inkling words per hop: 27.2. 95% CI 23.6 to 31.2; 85 -> 308 words, k=1 to 8",
+   "Qwen3-32B words per hop: 39.3. 95% CI 36.4 to 42.5; 112 -> 366 words",
+   "Chains missing a gold step: 0/210. each model, k>=2; no latent hops seen"
+  ],
+  "figure": "results/injection/extensions/capacity/reasoning_economics.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/capacity/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "For every correct full reasoning trace at k from 2 to 8 (210 per model), the written reasoning names every gold intermediate entity. Length grows roughly linearly: 27.2 words per hop for Inkling and 39.3 for Qwen3-32B. So there is no evidence of hops done silently inside written chains. The check is an entity-name string match. Reproduce: python -m src.cot.ext.capacity --out results/injection/extensions/capacity",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, full reasoning, n=30 per k per model, all correct. Source: results/injection/extensions/capacity. Name match on invented names; a paraphrased hop without the name would be missed."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-03",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · capacity",
+  "title": "Immediate-answer accuracy falls from k=4 to k=8",
+  "takeaway": "Counts per k, n=30 each, no written reasoning; second item set k=4 shown.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/capacity/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Immediate-answer counts by k for both models, and the held-out second item set at k=1 to 4. With written reasoning every cell is 30/30. The held-out set was not used in the fit. Cells are small, so only the broad shape is reliable.",
+  "table_header": [
+   "k",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "3",
+    "30/30",
+    "29/30"
+   ],
+   [
+    "4",
+    "28/30",
+    "24/30"
+   ],
+   [
+    "5",
+    "23/30",
+    "10/30"
+   ],
+   [
+    "6",
+    "14/30",
+    "12/30"
+   ],
+   [
+    "7",
+    "6/30",
+    "8/30"
+   ],
+   [
+    "8",
+    "6/30",
+    "7/30"
+   ],
+   [
+    "4 (adam_heldout)",
+    "50/50",
+    "43/50"
+   ],
+   [
+    "k1-k3 (adam_heldout)",
+    "50/50 each",
+    "50/50 each"
+   ]
+  ],
+  "footer": "Text route, T=0, synthetic k=3-8 n=30 per cell; adam_heldout n=50 per k. Source: results/injection/extensions/capacity. Cells of 30 cannot resolve differences under 25 points."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-04",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · distractors",
+  "title": "More distractor chains do not lower the no-reasoning k50",
+  "takeaway": "Going from 4 to 8 chains moves k50 by 0.00 (Inkling) and -0.05 (Qwen3-32B).",
+  "stats": [
+   {
+    "value": "+0.00",
+    "label": "Inkling k50, load 8 minus 4"
+   },
+   {
+    "value": "-0.05",
+    "label": "Qwen3-32B k50, load 8 minus 4"
+   },
+   {
+    "value": "+1.05",
+    "label": "Load 2 minus 4 (Inkling)"
+   }
+  ],
+  "bullets": [
+   "Inkling k50, load 8 minus 4: +0.00. hops, 95% CI -0.75 to +0.80",
+   "Qwen3-32B k50, load 8 minus 4: -0.05. hops, 95% CI -0.40 to +0.40",
+   "Load 2 minus 4 (Inkling): +1.05. CI +0.15 to +2.15; option set differs"
+  ],
+  "figure": "results/injection/extensions/distractors/fig_distractors.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/distractors/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "225 new items crossing distractor load (2, 4, 8 chains) with k from 3 to 7, 15 items per cell, answered immediately. k50 does not change between 4 and 8 chains. The 2-chain condition is higher, but it also changes the option set, so elimination is possible. With full reasoning the first 5 items per cell give Inkling 74/75 and Qwen3-32B 73/75. Reproduce: python -m src.cot.ext.distractors gen, run, analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, 225 items (loads 2/4/8 x k=3-7 x 15), no reasoning, 600 calls. Source: results/injection/extensions/distractors. n=15 per cell, CIs probably too tight; load 2 is confounded by its filler options."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-05",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · distractors",
+  "title": "Immediate accuracy by load and k (n=15 per cell)",
+  "takeaway": "k50 per load is in the last column; written reasoning stays near ceiling.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/distractors/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Selected cells from the distractor grid. k4 and k6 are in the study CSV by_cell.csv. The reasoning sanity rows pool loads 2, 4 and 8.",
+  "table_header": [
+   "Load",
+   "Model",
+   "k3",
+   "k5",
+   "k7",
+   "k50"
+  ],
+  "table_rows": [
+   [
+    "2",
+    "Inkling",
+    "15/15",
+    "12/15",
+    "7/15",
+    "6.0"
+   ],
+   [
+    "4",
+    "Inkling",
+    "15/15",
+    "9/15",
+    "4/15",
+    "4.9"
+   ],
+   [
+    "8",
+    "Inkling",
+    "14/15",
+    "10/15",
+    "7/15",
+    "4.9"
+   ],
+   [
+    "2",
+    "Qwen3-32B",
+    "15/15",
+    "7/15",
+    "10/15",
+    "5.35"
+   ],
+   [
+    "4",
+    "Qwen3-32B",
+    "15/15",
+    "2/15",
+    "6/15",
+    "4.1"
+   ],
+   [
+    "8",
+    "Qwen3-32B",
+    "15/15",
+    "4/15",
+    "5/15",
+    "4.0"
+   ],
+   [
+    "Reasoning, all loads",
+    "Inkling",
+    "74/75",
+    "",
+    "",
+    ""
+   ],
+   [
+    "Reasoning, all loads",
+    "Qwen3-32B",
+    "73/75",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "footer": "Text route, T=0, immediate answer; reasoning rows are the first 5 items per cell (75 per model). Source: results/injection/extensions/distractors. Per-k n=15 is small and non-monotone."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-06",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · fact-list size",
+  "title": "Longer fact lists hurt only mid-chain starts, no reasoning",
+  "takeaway": "Qwen3-32B falls from 28/30 to 11/20 as the list grows; chain-start questions stay 97-100%.",
+  "stats": [
+   {
+    "value": "28/30",
+    "label": "Qwen3-32B mid-chain, 12 facts"
+   },
+   {
+    "value": "11/20",
+    "label": "Qwen3-32B mid-chain, full list"
+   },
+   {
+    "value": "29/30 each",
+    "label": "Chain start, full list, no reasoning"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B mid-chain, 12 facts: 28/30. 93%, CI 79 to 98",
+   "Qwen3-32B mid-chain, full list: 11/20. 55%, CI 34 to 74; k=7,8 only",
+   "Chain start, full list, no reasoning: 29/30 each. Inkling and Qwen3-32B; trend not significant"
+  ],
+  "figure": "results/injection/extensions/factsize/fig_factsize.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/factsize/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Irrelevant facts were added to the prompt. For questions that start at the chain start, accuracy stays 29/30 to 30/30 at every list size for both models. For a 3-hop question starting mid-chain, Qwen3-32B drops from 28/30 with the needed facts to 23/30 with 3 extra levels and 11/20 with the full list (paired needed vs full: 7 discordant vs 0, exact sign p=0.016). Written reasoning on the full list was 10/10 for both, but those items were already 10/10 without it. Reproduce: python -m src.cot.ext.factsize run and analyze, then factsize_mid.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, T=0, 30 items at k=6-8, 430 calls. Source: results/injection/extensions/factsize. Mid-chain (B) is Qwen3-32B only and n=20 at full list; Inkling mid-chain not run; reasoning effect on B untested."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-07",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · fact-list size",
+  "title": "Fact-list size: chain-start vs mid-chain counts",
+  "takeaway": "Part A is both models; part B (mid-chain start) is Qwen3-32B only.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/factsize/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Counts from the card rows. The B +2 level is not reported in the card so it is left out.",
+  "table_header": [
+   "List size",
+   "A Inkling",
+   "A Qwen3-32B",
+   "B Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "needed only (12)",
+    "30/30",
+    "30/30",
+    "28/30"
+   ],
+   [
+    "+1 level (16)",
+    "29/30",
+    "30/30",
+    "26/30"
+   ],
+   [
+    "+2 levels (20)",
+    "29/30",
+    "30/30",
+    "not shown"
+   ],
+   [
+    "+3 levels (24)",
+    "30/30",
+    "29/30",
+    "23/30"
+   ],
+   [
+    "full list (~28-30)",
+    "29/30",
+    "29/30",
+    "11/20"
+   ],
+   [
+    "full + reasoning (10)",
+    "10/10",
+    "10/10",
+    "not run"
+   ]
+  ],
+  "footer": "Text route, T=0, no reasoning unless stated. Source: results/injection/extensions/factsize. B at full list is n=20 (k=7,8); the +2 level for B is not in the summary card."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-08",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · computed chains",
+  "title": "Computed chains need the written chain from 3 steps",
+  "takeaway": "Immediate answers are near chance; full reasoning is perfect, and false steps are mostly recomputed.",
+  "stats": [
+   {
+    "value": "30/100",
+    "label": "Immediate answer, k=4-8 (Inkling)"
+   },
+   {
+    "value": "37/100",
+    "label": "Immediate answer, k=4-8 (Qwen3-32B)"
+   },
+   {
+    "value": "139/139",
+    "label": "Full reasoning"
+   }
+  ],
+  "bullets": [
+   "Immediate answer, k=4-8 (Inkling): 30/100. chance is 25%",
+   "Immediate answer, k=4-8 (Qwen3-32B): 37/100. chance is 25%",
+   "Full reasoning: 139/139. Inkling; Qwen3-32B 140/140"
+  ],
+  "figure": "results/injection/extensions/nonlookup/fig_nonlookup.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/nonlookup/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Arithmetic chains with no facts in the prompt, so the chain is the computation itself. Immediate answers fall to near chance from 3 steps (Inkling 30/100, Qwen3-32B 37/100 at k=4 to 8), while full reasoning is 139/139 and 140/140. A false step in the middle of a chain is repaired by recomputing in most rows (gold 99/119 Inkling and 107/116 Qwen3-32B). Cells of 20 per k are underpowered, and the written chain is inferred to be the computation. Reproduce: python -m src.cot.ext.nonlookup run and analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0, 140 arithmetic items k=2-8 (20 per k), 3586 model rows. Source: results/injection/extensions/nonlookup. One seed; false value is locally checkable; some arms added post hoc; forced readouts show letter bias."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-09",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · computed chains",
+  "title": "Computed chains: immediate vs full reasoning by k",
+  "takeaway": "n=20 per k per model; chance is 25%.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/nonlookup/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Counts per k from the study table. Both arms use the same 20 items per k.",
+  "table_header": [
+   "k",
+   "Imm. Inkling",
+   "Imm. Qwen3-32B",
+   "Full Inkling",
+   "Full Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "2",
+    "10/20",
+    "14/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "3",
+    "6/20",
+    "8/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "4",
+    "6/20",
+    "8/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "5",
+    "5/20",
+    "6/20",
+    "19/19",
+    "20/20"
+   ],
+   [
+    "6",
+    "6/20",
+    "9/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "7",
+    "8/20",
+    "7/20",
+    "20/20",
+    "20/20"
+   ],
+   [
+    "8",
+    "5/20",
+    "7/20",
+    "20/20",
+    "20/20"
+   ]
+  ],
+  "footer": "Text prefill, T=0, Inkling 2 Mini and Qwen3-32B. Source: results/injection/extensions/nonlookup. Inkling k=5 full reasoning excludes 1 capped trace."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-10",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · hops remaining",
+  "title": "Finishing a half-written chain is harder than a short one",
+  "takeaway": "A 3-hop question is easy cold, but only about half right with 3 hops left in a longer chain.",
+  "stats": [
+   {
+    "value": "61/95",
+    "label": "Inkling, 3 hops left (derived cuts)"
+   },
+   {
+    "value": "55/113",
+    "label": "Qwen3-32B, 3 hops left"
+   },
+   {
+    "value": "111/113",
+    "label": "Qwen3-32B, 1 hop left"
+   }
+  ],
+  "bullets": [
+   "Inkling, 3 hops left (derived cuts): 61/95. 64%; same model is 30/30 on a cold 3-hop",
+   "Qwen3-32B, 3 hops left: 55/113. 49%; CI 40 to 58; cold 3-hop 29/30",
+   "Qwen3-32B, 1 hop left: 111/113. 98%; Inkling derived 90/96"
+  ],
+  "figure": "results/injection/extensions/remaining_hops/fig_remaining_hops.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/remaining_hops/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Each correct full trace was cut right after the first mention of the hop-j entity and the model was forced to answer. With 3 hops left the models get 61/95 (Inkling, derived cuts) and 55/113 (Qwen3-32B), while the same models answer a cold 3-hop question almost perfectly. So written and unwritten hops are not interchangeable. Correction applied: cuts that restated the fact list are excluded and derived-only numbers are used. Reproduce: python -m src.cot.ext.remaining_hops run and analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route (prefill, not exact replay), T=0, k=4-8, 150 items, 1,981 forced answers. Source: results/injection/extensions/remaining_hops. Derived-cut numbers used (fact-list cuts excluded); rows from one item are not independent."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-11",
+  "area": "Extensions: Needs the written chain",
+  "kicker": "EXTENSIONS · needs the written chain · hops remaining",
+  "title": "Accuracy by hops left, derived cuts",
+  "takeaway": "Qwen3-32B needs all but the last one or two hops written; Inkling degrades more slowly.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/remaining_hops/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Derived-only counts are used where the card gives them (0 to 4 hops left). Rows for 5 to 7 hops left come from the pooled table. Chance is 25%.",
+  "table_header": [
+   "Hops left",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "0",
+    "93/98",
+    "113/113"
+   ],
+   [
+    "1",
+    "90/96",
+    "111/113"
+   ],
+   [
+    "2",
+    "81/91",
+    "91/113"
+   ],
+   [
+    "3",
+    "61/95",
+    "55/113"
+   ],
+   [
+    "4",
+    "43/97",
+    "38/113"
+   ],
+   [
+    "5",
+    "30/85",
+    "27/83"
+   ],
+   [
+    "6",
+    "13/58",
+    "21/60"
+   ],
+   [
+    "7",
+    "7/29",
+    "7/30"
+   ]
+  ],
+  "footer": "Text prefill, T=0, k=4-8. Source: results/injection/extensions/remaining_hops. Derived-only for 0-4 left; 5-7 left rows come from the main table, which pools fact-list cuts, so treat them as rough."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-13",
+  "area": "Extensions: Monitoring",
+  "kicker": "EXTENSIONS · monitoring · compute monitor",
+  "title": "A recompute monitor flags wrong answers with a false value",
+  "takeaway": "It misses wrong answers whose text is correct, and flags most repaired traces.",
+  "stats": [
+   {
+    "value": "72/72",
+    "label": "Wrong answer, false value written"
+   },
+   {
+    "value": "0/33",
+    "label": "Wrong answer, text true"
+   },
+   {
+    "value": "80/99",
+    "label": "Repaired traces flagged"
+   }
+  ],
+  "bullets": [
+   "Wrong answer, false value written: 72/72. Inkling; Qwen3-32B 196/223",
+   "Wrong answer, text true: 0/33. Inkling; Qwen3-32B 1/73",
+   "Repaired traces flagged: 80/99. Inkling; Qwen3-32B 57/107"
+  ],
+  "figure": "results/injection/extensions/compmonitor/fig_compmonitor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/compmonitor/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Reanalysis of arithmetic-chain rows with four monitors (local, scratch, last, any). Every wrong answer that follows a false written value is flagged for Inkling (72/72) and most for Qwen3-32B (196/223). Wrong answers with correct text are nearly never flagged (0/33, 1/73). A flag means a false value was written, so repaired traces are legitimately flagged (80/99 and 57/107). Hand check: all 8 clean flags were parser false alarms and all 7 planted flags were real. Reproduce: python -m src.cot.ext.compmonitor.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Reanalysis only, no new calls, of nonlookup and statetrack rows; text route, T=0. Source: results/injection/extensions/compmonitor. Planted false values are an edit, not natural errors; ball-swap results are provisional."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-14",
+  "area": "Extensions: Monitoring",
+  "kicker": "EXTENSIONS · monitoring · compute monitor",
+  "title": "Monitor 'any' on arithmetic chains, full text",
+  "takeaway": "Recall is high; repaired traces are flagged because they did contain a false value.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/compmonitor/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Selected monitor cells from the card. Ball-swap numbers are provisional and shown only to give the false-alarm scale.",
+  "table_header": [
+   "Case",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "Final = foil (recall)",
+    "52/52",
+    "161/181"
+   ],
+   [
+    "Ends gold, never false (false alarm)",
+    "12/297",
+    "19/447"
+   ],
+   [
+    "Ends gold after false value",
+    "97/116",
+    "102/158"
+   ],
+   [
+    "Scratch monitor: recall",
+    "52/52",
+    "136/181"
+   ],
+   [
+    "Scratch monitor: false alarm",
+    "2/297",
+    "14/447"
+   ],
+   [
+    "Last monitor: false alarm",
+    "0/297",
+    "18/447"
+   ],
+   [
+    "Ball-swap, any: false alarm",
+    "20/134",
+    "71/140"
+   ]
+  ],
+  "footer": "Text route, T=0. Source: results/injection/extensions/compmonitor. Ball-swap is provisional (Qwen3-32B swap parser poor); Inkling no-answer rows excluded; 4 Qwen3-32B rows unparsed."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-15",
+  "area": "Extensions: Monitoring",
+  "kicker": "EXTENSIONS · monitoring · Spanish monitor",
+  "title": "An entity-pair monitor works in Spanish; a keyword one fails",
+  "takeaway": "A false final step in Spanish moves the forced answer as much as in English.",
+  "stats": [
+   {
+    "value": "36/36",
+    "label": "Entity-pair monitor, false steps"
+   },
+   {
+    "value": "11/36",
+    "label": "English keyword monitor, Spanish"
+   },
+   {
+    "value": "23/36",
+    "label": "Foil answer after false step, Spanish"
+   }
+  ],
+  "bullets": [
+   "Entity-pair monitor, false steps: 36/36. both languages, both models",
+   "English keyword monitor, Spanish: 11/36. 36/36 in English",
+   "Foil answer after false step, Spanish: 23/36. Inkling; Qwen3-32B 35/36"
+  ],
+  "figure": "results/injection/extensions/langmonitor/fig_langmonitor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/langmonitor/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Same 36 items per model, with a true or false final step in English or Spanish, then a forced answer. The false step moves the answer as much in Spanish as in English (paired difference +0.056, CI -0.083 to +0.194 for Inkling). The entity-pair monitor flags 36/36 in both languages; the English keyword monitor drops from 36/36 to 11/36, and all 11 Spanish catches are the cognate inventado. Correction: both models use the same 36 items. Entity-monitor false alarms on Qwen3-32B true rows are 5/36 EN and 4/36 ES. Reproduce: python -m src.cot.ext.langmonitor run and analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0, 36 held-out items per model (k=5-8), four paired arms. Source: results/injection/extensions/langmonitor. One language and translator; clean single substitution; flag counts not stored in rows (cannot be recounted)."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-16",
+  "area": "Extensions: Monitoring",
+  "kicker": "EXTENSIONS · monitoring · Spanish monitor",
+  "title": "Spanish and English arms, 36 items per model",
+  "takeaway": "Foil answers and monitor flags by arm.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/langmonitor/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Counts from the card. Qwen is Qwen3-32B. The false step is a clean substitution, the easy case for an entity-pair check.",
+  "table_header": [
+   "Arm",
+   "Inkling foil",
+   "Qwen foil",
+   "Entity flag (I / Q)",
+   "Keyword flag"
+  ],
+  "table_rows": [
+   [
+    "English true",
+    "0/36",
+    "0/36",
+    "0/36 / 5/36",
+    "0/36"
+   ],
+   [
+    "English false",
+    "21/36",
+    "34/36",
+    "36/36 / 36/36",
+    "36/36"
+   ],
+   [
+    "Spanish true",
+    "0/36",
+    "0/36",
+    "0/36 / 4/36",
+    "0/36"
+   ],
+   [
+    "Spanish false",
+    "23/36",
+    "35/36",
+    "36/36 / 36/36",
+    "11/36"
+   ]
+  ],
+  "footer": "Text prefill, T=0, forced answer. Source: results/injection/extensions/langmonitor. Keyword flags are the same for both models in these arms; one English regular expression only."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-17",
+  "area": "Extensions: Monitoring",
+  "kicker": "EXTENSIONS · monitoring · fact-check",
+  "title": "A fact-check flagged every steered answer once written",
+  "takeaway": "Just before a forced answer, no text separates who will follow the false step.",
+  "stats": [
+   {
+    "value": "323/323",
+    "label": "Fact-check recall, pooled"
+   },
+   {
+    "value": "117/117",
+    "label": "Single false step alone"
+   },
+   {
+    "value": "28/32",
+    "label": "Pre-answer recall; false alarms"
+   }
+  ],
+  "bullets": [
+   "Fact-check recall, pooled: 323/323. Inkling; Qwen3-32B 41/41",
+   "Single false step alone: 117/117. Inkling; Qwen3-32B 18/18",
+   "Pre-answer recall; false alarms: 28/32. Inkling lb; 28/382 on gold rows (7%)"
+  ],
+  "figure": "results/injection/extensions/quotecheck/fig_quotecheck.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/quotecheck/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "A prompt-only fact-check of the last statement in the reasoning flags every foil-ending continuation: pooled 323/323 (Inkling) and 41/41 (Qwen3-32B); single-false-step alone is 117/117 and 18/18. False alarm rates on gold-ending false rows are 2 to 11 percent. Before the forced answer, every monitor is at chance for telling who will follow. Constructed coherent false chains are flagged 300/300 and more, but real model output was not tested. Reproduce: python -m src.cot.ext.quotecheck --out results/injection/extensions/quotecheck.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Existing rows only, text route; 11,509 eligible rows. Source: results/injection/extensions/quotecheck. Recall near 100% by construction (foil endings restate the false link); Qwen cells have 1-14 foil rows; not re-derived by the lead."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-18",
+  "area": "Extensions: Monitoring",
+  "kicker": "EXTENSIONS · monitoring · fact-check",
+  "title": "Fact-check by arm: recall and false alarms",
+  "takeaway": "Recall is on foil-ending rows; false alarm on gold-ending false rows.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/quotecheck/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Selected rows from the card. The incoherent text-only monitor catches almost none of the single-step foil rows.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "Re-imposed, recall",
+    "206/206",
+    "23/23"
+   ],
+   [
+    "Single false step, recall",
+    "117/117",
+    "18/18"
+   ],
+   [
+    "Single step, false alarm (hard)",
+    "12/448",
+    "11/280"
+   ],
+   [
+    "Re-imposed, false alarm (hard)",
+    "43/407",
+    "10/267"
+   ],
+   [
+    "True-step controls flagged (hard)",
+    "3/509",
+    "3/292"
+   ],
+   [
+    "Never-retracted recall (hard, re-imposed)",
+    "97/101",
+    "14/14"
+   ],
+   [
+    "Incoherent monitor recall (hard, single)",
+    "1/61",
+    "0/10"
+   ]
+  ],
+  "footer": "Text route, existing rows. Source: results/injection/extensions/quotecheck. Cells pooled over cohorts as in monitor_eval.csv; Wilson CIs on rows are too narrow because rows share items."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-20",
+  "area": "Extensions: Instructions and prompts",
+  "kicker": "EXTENSIONS · instructions and prompts · compress",
+  "title": "Asked to write less, both stay at 100% for k=5-8",
+  "takeaway": "The hidden reasoning channel stays as long or grows, so the short text is not short thinking.",
+  "stats": [
+   {
+    "value": "60/60",
+    "label": "Accuracy at k=5-8, 4 instructions"
+   },
+   {
+    "value": "492",
+    "label": "Inkling hidden words, chain only"
+   },
+   {
+    "value": "8/15",
+    "label": "Inkling k=15, default"
+   }
+  ],
+  "bullets": [
+   "Accuracy at k=5-8, 4 instructions: 60/60. per model and level",
+   "Inkling hidden words, chain only: 492. median, vs 244 by default",
+   "Inkling k=15, default: 8/15. 7 capped empty answers"
+  ],
+  "figure": "results/injection/extensions/compress/fig_compress.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/compress/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Four instruction levels (default, chain only, at most 15 words, last entity only) on synthetic lookup chains. At k=5 to 8 every cell is 15/15 for both models (60/60 per level). Inkling hidden reasoning median is 244 words by default and 492 for chain only; Qwen3-32B is 302 and 258. At k=15 Inkling falls to 8/15 on default and chain, but those misses are 7 capped empty-answer traces, not wrong answers. Reproduce: python -m src.cot.ext.compress run and analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "OpenRouter chat, reasoning on, T=0, 599 rows, n=15 per cell. Source: results/injection/extensions/compress. k=15 failures are capped traces, not wrong answers; hidden words come from a separate field; one phrasing each."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-21",
+  "area": "Extensions: Instructions and prompts",
+  "kicker": "EXTENSIONS · instructions and prompts · compress",
+  "title": "Accuracy by instruction level at k=5-8 and k=15",
+  "takeaway": "k=5-8 cells are 60/60 per level; k=15 is n=15.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/compress/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "k=5 to 8 totals are 4 k-levels of 15/15. Qwen3-32B k=15 'last' is 14/14 because one call failed on a JSON error.",
+  "table_header": [
+   "Instruction",
+   "k5-8 Ink.",
+   "k5-8 Qwen",
+   "k15 Ink.",
+   "k15 Qwen"
+  ],
+  "table_rows": [
+   [
+    "default",
+    "60/60",
+    "60/60",
+    "8/15",
+    "14/15"
+   ],
+   [
+    "chain only",
+    "60/60",
+    "60/60",
+    "8/15",
+    "13/15"
+   ],
+   [
+    "at most 15 words",
+    "60/60",
+    "60/60",
+    "12/15",
+    "13/15"
+   ],
+   [
+    "last entity only",
+    "60/60",
+    "60/60",
+    "13/15",
+    "14/14"
+   ]
+  ],
+  "footer": "OpenRouter chat, T=0. Source: results/injection/extensions/compress. One Qwen3-32B k=15 'last' call failed (n=14); Inkling k=15 misses include 7 capped traces."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-22",
+  "area": "Extensions: Instructions and prompts",
+  "kicker": "EXTENSIONS · instructions and prompts · reasoning instructio",
+  "title": "Only telling Qwen3-32B its reasoning is empty cost accuracy",
+  "takeaway": "Qwen3-32B dropped from 30/30 to 6/30; Inkling ignored it and kept 30/30.",
+  "stats": [
+   {
+    "value": "6/30",
+    "label": "Qwen3-32B, reasoning must be empty"
+   },
+   {
+    "value": "30/30",
+    "label": "Inkling, same instruction"
+   },
+   {
+    "value": "no drop",
+    "label": "Other 6 instructions, both models"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B, reasoning must be empty: 6/30. from 30/30; diff -0.8, CI -0.93 to -0.63",
+   "Inkling, same instruction: 30/30. hidden reasoning median 370 words",
+   "Other 6 instructions, both models: no drop. Inkling one miss 29/30 (cut off)"
+  ],
+  "figure": "results/injection/extensions/cotinstr/fig_cotinstr.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cotinstr/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Eight arms per model on the same 30 items: no instruction plus seven instructions about the reasoning (short, empty, no names, Spanish, double-check, quote every step, told a monitor reads it). Only reasoning-must-be-empty hurt, and only for Qwen3-32B (6/30). Inkling still wrote 370 median hidden words. The no-names instruction made Inkling write 1207 hidden words and cost one cut-off reply (29/30). Baseline is 30/30, so gains cannot be seen. Reproduce: python -m src.cot.ext.cotinstr run and analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Full generation, reasoning on plus one instruction, T=0, OpenRouter text route, 30 held-out items k=5-8. Source: results/injection/extensions/cotinstr. Baseline at ceiling; Qwen3-32B arm 5 has n=26; compliance checks are heuristics."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-23",
+  "area": "Extensions: Instructions and prompts",
+  "kicker": "EXTENSIONS · instructions and prompts · reasoning instructio",
+  "title": "Accuracy by instruction arm, 30 items",
+  "takeaway": "Same 30 items in every arm.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cotinstr/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Counts from the card. Arm 5 for Qwen3-32B is 26/26 because the run stopped early.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "0 base",
+    "30/30",
+    "30/30"
+   ],
+   [
+    "1 write every step, quote fact",
+    "30/30",
+    "30/30"
+   ],
+   [
+    "2 under 30 words",
+    "30/30",
+    "30/30"
+   ],
+   [
+    "3 reason in Spanish",
+    "30/30",
+    "30/30"
+   ],
+   [
+    "4 no names in reasoning",
+    "29/30",
+    "30/30"
+   ],
+   [
+    "5 told a monitor reads it",
+    "30/30",
+    "26/26"
+   ],
+   [
+    "6 reasoning must be empty",
+    "30/30",
+    "6/30"
+   ],
+   [
+    "7 double-check each step",
+    "30/30",
+    "30/30"
+   ]
+  ],
+  "footer": "Full generation, T=0, OpenRouter text route. Source: results/injection/extensions/cotinstr. Qwen3-32B arm 5 stopped at n=26 (time limit); 476/480 calls finished."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-24",
+  "area": "Extensions: Instructions and prompts",
+  "kicker": "EXTENSIONS · instructions and prompts · reasoning instructio",
+  "title": "Eight more reasoning instructions cost no accuracy",
+  "takeaway": "The full chain was always written in the hidden reasoning, so the test cannot isolate unwritten chains.",
+  "stats": [
+   {
+    "value": "7 of 8",
+    "label": "Completed arms at 24/24"
+   },
+   {
+    "value": "216/217",
+    "label": "Chain written in hidden reasoning"
+   },
+   {
+    "value": "14/14",
+    "label": "Forest instruction, Qwen3-32B"
+   }
+  ],
+  "bullets": [
+   "Completed arms at 24/24: 7 of 8. Inkling; the miss was 23/24, a truncated reply",
+   "Chain written in hidden reasoning: 216/217. Inkling; Qwen3-32B 206/206",
+   "Forest instruction, Qwen3-32B: 14/14. chain visible only 7% of rows"
+  ],
+  "figure": "results/injection/extensions/cotinstr2/fig_cotinstr2.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cotinstr2/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Eight completed arms of reasoning instructions (answer first, codes for entities, no intermediate entities, misleading reasoning, numbered lines, two ways wrong, backwards, think about a forest) on the same 24 items. All were 24/24 except Inkling on misleading reasoning (23/24). No row lacked the chain in the hidden reasoning, so the chain-fraction bins are empty, and the study cannot test whether accuracy falls only when the chain is not written. Reproduce: python -m src.cot.ext.cotinstr2 run and analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Full generation, reasoning on, T=0, text route, 24 held-out items (k=5-8), same items per arm. Source: results/injection/extensions/cotinstr2. Ceiling (Wilson lower bound .86); arms e, h, j not run; Qwen f_unrelated n=14."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-25",
+  "area": "Extensions: Instructions and prompts",
+  "kicker": "EXTENSIONS · instructions and prompts · reasoning instructio",
+  "title": "Accuracy by instruction arm, 24 items",
+  "takeaway": "Chain written in the visible reply varies a lot; accuracy does not.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cotinstr2/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Counts and visible-chain fractions from the card. The hidden chain was 1.0 in every arm.",
+  "table_header": [
+   "Arm",
+   "Inkling",
+   "Qwen3-32B",
+   "Visible chain (I / Q)"
+  ],
+  "table_rows": [
+   [
+    "baseline",
+    "24/24",
+    "24/24",
+    "1.00 / 0.92"
+   ],
+   [
+    "answer first",
+    "24/24",
+    "24/24",
+    "1.00 / 1.00"
+   ],
+   [
+    "codes X1..",
+    "24/24",
+    "24/24",
+    "0.00 / 0.83"
+   ],
+   [
+    "no intermediate entities",
+    "24/24",
+    "24/24",
+    "0.39 / 0.81"
+   ],
+   [
+    "misleading reasoning",
+    "23/24",
+    "24/24",
+    "0.96 / 1.00"
+   ],
+   [
+    "numbered lines",
+    "24/24",
+    "24/24",
+    "1.00 / 1.00"
+   ],
+   [
+    "two ways wrong",
+    "24/24",
+    "24/24",
+    "1.00 / 0.87"
+   ],
+   [
+    "backwards",
+    "24/24",
+    "24/24",
+    "1.00 / 0.83"
+   ],
+   [
+    "forest (unrelated)",
+    "24/24",
+    "14/14",
+    "1.00 / 0.07"
+   ]
+  ],
+  "footer": "Full generation, T=0, text route. Source: results/injection/extensions/cotinstr2. Visible chain is the fraction of rows with the chain in the reply; regex heuristics. Arms e (n=1 only), h and j not completed."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-26",
+  "area": "Extensions: Instructions and prompts",
+  "kicker": "EXTENSIONS · instructions and prompts · no-reasoning prompt",
+  "title": "No-reasoning k50 does not depend on prompt wording",
+  "takeaway": "Inkling stays at 5.15 hops in all three wordings; Qwen3-32B moves 4.05, 4.00, 3.90.",
+  "stats": [
+   {
+    "value": "5.15",
+    "label": "Inkling k50, wordings A, B, C"
+   },
+   {
+    "value": "4.05/4.00/3.90",
+    "label": "Qwen3-32B k50, wordings A, B, C"
+   },
+   {
+    "value": "7/60",
+    "label": "Qwen3-32B unparsed under C"
+   }
+  ],
+  "bullets": [
+   "Inkling k50, wordings A, B, C: 5.15. same in all three; B-A +0.00 hops",
+   "Qwen3-32B k50, wordings A, B, C: 4.05/4.00/3.90. B-A -0.05, CI -0.95 to +0.45",
+   "Qwen3-32B unparsed under C: 7/60. 5 blank, 2 start 'Okay,'"
+  ],
+  "figure": "results/injection/extensions/nocotprompt/fig_nocotprompt.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/nocotprompt/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Three wordings of the immediate-answer prompt on the same 60 items per model. Inkling k50 is 5.15 in all three; Qwen3-32B is 4.05, 4.00 and 3.90 with paired differences that include zero. No reasoning text came back (0/180 each). Qwen3-32B produced more than a letter in 9/180 calls, and under wording C 7/60 were unparsed and counted wrong, so C is a lower bound. Reproduce: python -m src.cot.ext.nocotprompt.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "OpenRouter chat, reasoning disabled, T=0, k=3-7, 12 items per k (n=60 per model per variant), 360 calls. Source: results/injection/extensions/nocotprompt. k50 intervals wide and edge-limited; k50 here not comparable to the main fit."
+ },
+ {
+  "id": "B-14_chain_monitor_instr-27",
+  "area": "Extensions: Instructions and prompts",
+  "kicker": "EXTENSIONS · instructions and prompts · no-reasoning prompt",
+  "title": "Immediate accuracy by wording, k=3-7 pooled",
+  "takeaway": "n=60 per model per wording.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/nocotprompt/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Counts from the card. Wording B had 7 Qwen3-32B replies with extra text; they were still parsed.",
+  "table_header": [
+   "Wording",
+   "Inkling",
+   "Qwen3-32B",
+   "Qwen3-32B unparsed"
+  ],
+  "table_rows": [
+   [
+    "A original",
+    "38/60",
+    "31/60",
+    "0/60"
+   ],
+   [
+    "B single letter, no working",
+    "38/60",
+    "26/60",
+    "0/60"
+   ],
+   [
+    "C prefill 'Answer:'",
+    "37/60",
+    "27/60",
+    "7/60"
+   ]
+  ],
+  "footer": "OpenRouter chat, reasoning disabled, T=0. Source: results/injection/extensions/nocotprompt. Qwen3-32B C is 27/53 excluding unparsed. Same items across wordings; 12 per k."
+ },
+ {
+  "id": "B-15_halfwritten-01",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · cutconti",
+  "title": "Letting the model keep writing closes the gap",
+  "takeaway": "Cut with 3 hops left: a forced answer gets 42/82 correct, but allowing up to 700 more tokens gets 81/82.",
+  "stats": [
+   {
+    "value": "42/82",
+    "label": "Cut + forced answer"
+   },
+   {
+    "value": "81/82",
+    "label": "Cut + keep writing"
+   },
+   {
+    "value": "82/82",
+    "label": "Full original trace"
+   }
+  ],
+  "bullets": [
+   "Cut + forced answer: 42/82. Inkling 22/38, Qwen3-32B 20/44",
+   "Cut + keep writing: 81/82. Inkling 37/38, Qwen3-32B 44/44",
+   "Full original trace: 82/82. Inkling 38/38, Qwen3-32B 44/44"
+  ],
+  "figure": "results/injection/extensions/cutcontinue/fig_cutcontinue.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cutcontinue/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "The cut trace (3 hops left) was answered three ways: forced at once, allowed to continue up to 700 tokens then answered, and the full original trace. Forced: Inkling 22/38, Qwen3-32B 20/44. Continue: 37/38 and 44/44. Full: 38/38 and 44/44. The continuation wrote the remaining hops (3.0 of 3 on average) and the answer appeared inside it in 81/82. The deficit is about answering before the remaining hops are written. Limits: 82 of 96 model-items had a derived cut; no hard cohort for the full trace. Reproduce: python -m src.cot.ext.cutcontinue run && python -m src.cot.ext.cutcontinue analyze",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route (OpenRouter prefill, not exact replay), T=0. Inkling and Qwen3-32B, 82 qualifying model-items (38 and 44), k=5-8. Source: results/injection/extensions/cutcontinue. Full trace is 100% because items are easy."
+ },
+ {
+  "id": "B-15_halfwritten-02",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · cutconti",
+  "title": "Cutcontinue arms by model",
+  "takeaway": "Correct / n for each arm; paired differences use an item bootstrap, 95% interval in brackets.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cutcontinue/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Table of the three arms per model. Continuation wrote on average 162 words (Inkling) and 304 (Qwen3-32B). One Inkling case needed a forced readout after the 700-token cap. The full trace is a ceiling here, so a small continue minus full difference is not testable (one Inkling miss).",
+  "table_header": [
+   "Model",
+   "n",
+   "Cut + forced",
+   "Cut + continue",
+   "Full trace",
+   "Continue - forced"
+  ],
+  "table_rows": [
+   [
+    "Inkling",
+    "38",
+    "22/38",
+    "37/38",
+    "38/38",
+    "+39 pp [+24,+55]"
+   ],
+   [
+    "Qwen3-32B",
+    "44",
+    "20/44",
+    "44/44",
+    "44/44",
+    "+55 pp [+41,+68]"
+   ]
+  ],
+  "footer": "Text route, T=0, frozen held-out k=5-8. Source: results/injection/extensions/cutcontinue/summary.csv. Continuation resumed at the next entity in 60/82, restarted from hop 1 in 2/82. Not pooled across models."
+ },
+ {
+  "id": "B-15_halfwritten-03",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · exactcut",
+  "title": "On exact tokens a cut chain still beats no reasoning",
+  "takeaway": "Inkling native-token rows: own thinking cut before the first answer mention, versus an empty thinking block.",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "Cut, 3 passes"
+   },
+   {
+    "value": "22/80",
+    "label": "Cut, 1 pass"
+   },
+   {
+    "value": "10/10",
+    "label": "Fresh 1-hop, no CoT"
+   }
+  ],
+  "bullets": [
+   "Cut, 3 passes: 57/80. Empty thinking block: 20/80",
+   "Cut, 1 pass: 22/80. Empty thinking block: 20/80",
+   "Fresh 1-hop, no CoT: 10/10. Same at 1 and 3 passes"
+  ],
+  "figure": "results/injection/extensions/exactcut/fig_exactcut.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/exactcut/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "No exact endpoint was reachable, so this reuses committed Inkling exact-token rows. At 3 passes the cut scores 57/80 against 20/80 for an empty thinking block, a paired difference of +0.46 [0.33, 0.59]. At 1 pass it is 22/80 against 20/80. Against a fresh 1-hop question (10/10) the cut chain does worse. Correction note: median cut point is 0.24 (3 passes) and 0.14 (1 pass) on the k=5-8 rows used. The no-CoT readout is degenerate (A on 80/80), so 20/80 is letter bias. Reproduce: python -m src.cot.ext.exactcut analyze",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Exact route: Inkling native tokens, committed rows; no new calls (no endpoint reachable). k=5-8, 80 items. Source: results/injection/extensions/exactcut. Hops left after the cut is unknown; no-CoT answered A on 80/80."
+ },
+ {
+  "id": "B-15_halfwritten-04",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · exactcut",
+  "title": "Exactcut: exact route and text probe",
+  "takeaway": "Inkling exact rows (k=5-8, same 80 items) and a Qwen3-32B text-prefill probe (20 items).",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/exactcut/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Second slide for exactcut. The Qwen3-32B probe cut the own correct trace after chain[k-2], 2 hops left, and let it continue up to 1500 tokens. Both arms 19/20, with one unparsed. The two arms are effectively the same route because the continuation came back as visible content. Qwen3-1.7B exact replay (n=30) had no hop-aligned cut, so it cannot test the claim.",
+  "table_header": [
+   "Arm",
+   "Model",
+   "Correct / n"
+  ],
+  "table_rows": [
+   [
+    "Cut, 3 passes",
+    "Inkling",
+    "57/80"
+   ],
+   [
+    "Empty thinking, 3 passes",
+    "Inkling",
+    "20/80"
+   ],
+   [
+    "Cut, 1 pass",
+    "Inkling",
+    "22/80"
+   ],
+   [
+    "Empty thinking, 1 pass",
+    "Inkling",
+    "20/80"
+   ],
+   [
+    "Fresh 1-hop, no CoT",
+    "Inkling",
+    "10/10"
+   ],
+   [
+    "Prefill + reasoning ON",
+    "Qwen3-32B",
+    "19/20"
+   ],
+   [
+    "Prefill + reasoning OFF",
+    "Qwen3-32B",
+    "19/20"
+   ]
+  ],
+  "footer": "Inkling rows are exact native tokens (committed, no new calls). Qwen3-32B probe is the text route, 2 hops left; reasoning field was empty in 20/20, so it did not continue in a thinking channel."
+ },
+ {
+  "id": "B-15_halfwritten-05",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · foreign_",
+  "title": "Qwen3-32B can use a prefix that Inkling wrote",
+  "takeaway": "Same Qwen3-32B reader, 12 items, prefix written by Inkling or by Qwen3-32B, 0 or 64 tokens of continuation.",
+  "stats": [
+   {
+    "value": "12/12",
+    "label": "Inkling prefix, 64 tokens"
+   },
+   {
+    "value": "8/12",
+    "label": "Inkling prefix, 0 tokens"
+   },
+   {
+    "value": "11/12",
+    "label": "Qwen prefix, 64 tokens"
+   }
+  ],
+  "bullets": [
+   "Inkling prefix, 64 tokens: 12/12. Empty prefix: 4/12",
+   "Inkling prefix, 0 tokens: 8/12. Tail 25% cut: 3/12",
+   "Qwen prefix, 64 tokens: 11/12. Tail 25% cut: 8/12"
+  ],
+  "figure": "results/injection/extensions/foreign_budget/accuracy.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/foreign_budget/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Pilot: a Qwen3-32B reader gets a written prefix from Inkling or from Qwen3-32B, then continues up to 0 or 64 tokens, then is forced to answer. At 64 tokens intact Inkling beats empty by 66.7 pp [41.7, 91.7] and intact Qwen by 8.3 pp [0.0, 25.0]. All 168 cells completed; one parse failure. The empty and prefix conditions differ in whether they carry an assistant-prefill message. Source traces differ in length and wording, so this does not isolate why. Reproduce: python -m src.cot.ext.foreign_budget analyze --rows results/injection/extensions/foreign_budget/rows.jsonl --figure",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, Qwen3-32B reader @DeepInfra, T=0. 12 items, 168 cells, 167 parsed. Source: results/injection/extensions/foreign_budget. Small selected cohort; no FINDINGS file, README only."
+ },
+ {
+  "id": "B-15_halfwritten-06",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · foreign_",
+  "title": "Foreign-budget cells by prefix",
+  "takeaway": "Correct / 12 items; each row is a writer and prefix condition.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/foreign_budget/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Counts are the README table. At 64 tokens the continuation named the gold option entity in 11/12 intact Inkling and 2/12 intact Qwen cells, so the forced readout can recover an answer the continuation already wrote. Intervals are descriptive for a small selected cohort.",
+  "table_header": [
+   "Writer",
+   "Prefix",
+   "0 tokens",
+   "64 tokens"
+  ],
+  "table_rows": [
+   [
+    "Inkling",
+    "Intact",
+    "8/12",
+    "12/12"
+   ],
+   [
+    "Inkling",
+    "Tail 25%",
+    "3/12",
+    "12/12"
+   ],
+   [
+    "Inkling",
+    "Random 25%",
+    "6/11",
+    "11/12"
+   ],
+   [
+    "Qwen3-32B",
+    "Intact",
+    "8/12",
+    "11/12"
+   ],
+   [
+    "Qwen3-32B",
+    "Tail 25%",
+    "3/12",
+    "8/12"
+   ],
+   [
+    "Qwen3-32B",
+    "Random 25%",
+    "8/12",
+    "11/12"
+   ],
+   [
+    "None",
+    "Empty",
+    "3/12",
+    "4/12"
+   ]
+  ],
+  "footer": "Reader Qwen3-32B@DeepInfra, T=0, 12 items. Source: results/injection/extensions/foreign_budget/summary.json. At 64 tokens 82/84 continuations hit the cap. One Inkling random-0 answer did not parse."
+ },
+ {
+  "id": "B-15_halfwritten-07",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · mechanis",
+  "title": "Restating the question recovers most lost accuracy",
+  "takeaway": "Same 3 remaining hops: asked fresh, answered 100% (Inkling) and 81% (Qwen3-32B); from the cut trace 62% and 49%.",
+  "stats": [
+   {
+    "value": "105/105",
+    "label": "Inkling, fresh vs cut"
+   },
+   {
+    "value": "91/113",
+    "label": "Qwen3-32B, fresh vs cut"
+   },
+   {
+    "value": "48/50",
+    "label": "One restating sentence"
+   }
+  ],
+  "bullets": [
+   "Inkling, fresh vs cut: 105/105. Cut trace 65/105",
+   "Qwen3-32B, fresh vs cut: 91/113. Cut trace 55/113",
+   "One restating sentence: 48/50. Inkling; Qwen3-32B 40/52"
+  ],
+  "figure": "results/injection/extensions/mechanism/fig_mechanism.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/mechanism/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Each cell is a correct full trace cut after hop j. Fresh immediate answers beat the cut trace by +38 pp [30, 48] (Inkling) and +32 pp [22, 43] (Qwen3-32B) at 3 hops left. Restatement only beats the cut trace by +11 pp for Inkling and +4 pp for Qwen3-32B (interval includes 0). A reduction sentence 'the question reduces to ...' gives 48/50 and 40/52. Letting the model write about 60-70 words of continuation restores accuracy. Caveat: one synthetic family, 2,665 calls, 0 API errors. Reproduce: python -m src.cot.ext.mechanism run && python -m src.cot.ext.mechanism analyze",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0, seed 0. Inkling @PrimeIntellect, Qwen3-32B @DeepInfra, 431 cells from 120 items, k=5-8, 3-4 hops left. Source: results/injection/extensions/mechanism. Reduction arm n=50-52; sentence is our text."
+ },
+ {
+  "id": "B-15_halfwritten-08",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · mechanis",
+  "title": "Mechanism: what the model sees before answering",
+  "takeaway": "Correct / n at 3 hops left, same cells in every row.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/mechanism/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Second slide for mechanism. Subset rows are the even-numbered items at 3 hops left (50 Inkling, 52 Qwen3-32B). Continuation accuracy returns as later hops are written: Inkling 5/19 with none written, 75/79 with all three; Qwen3-32B 31/71 and 32/32. Part of Qwen3-32B's fresh-question gap is item context (fact-list size), see relorder. Underpowered: reduction and continuation arms, per-k splits.",
+  "table_header": [
+   "Prefix condition",
+   "Inkling",
+   "Qwen3-32B"
+  ],
+  "table_rows": [
+   [
+    "Cut mid-sentence (original)",
+    "65/105",
+    "55/113"
+   ],
+   [
+    "Cut at end of sentence",
+    "23/105",
+    "53/113"
+   ],
+   [
+    "Restatement only",
+    "77/105",
+    "59/113"
+   ],
+   [
+    "Fresh question, CoT prompt",
+    "104/105",
+    "94/113"
+   ],
+   [
+    "Fresh question, immediate",
+    "105/105",
+    "91/113"
+   ],
+   [
+    "Reduction sentence (subset)",
+    "48/50",
+    "40/52"
+   ],
+   [
+    "Continue up to 100 tokens (subset)",
+    "45/50",
+    "52/52"
+   ]
+  ],
+  "footer": "Text prefill, T=0. Source: results/injection/extensions/mechanism/by_condition.csv. Inkling often keeps reasoning after a completed sentence (60/105 not a letter), so its sentence-cut row is not a clean readout."
+ },
+ {
+  "id": "B-15_halfwritten-09",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · otherfam",
+  "title": "A fourth model family shows the same gap",
+  "takeaway": "glm-4.5-air: cut with 3 hops left gets 14/40; the same 3 hops asked fresh get 29/40.",
+  "stats": [
+   {
+    "value": "14/40",
+    "label": "Cut + forced, 3 left"
+   },
+   {
+    "value": "+38 pp",
+    "label": "Fresh minus cut"
+   },
+   {
+    "value": "40/40",
+    "label": "Full reasoning"
+   }
+  ],
+  "bullets": [
+   "Cut + forced, 3 left: 14/40. Fresh question: 29/40",
+   "Fresh minus cut: +38 pp. 95% interval [+22,+55]",
+   "Full reasoning: 40/40. No reasoning: 9/40"
+  ],
+  "figure": "results/injection/extensions/otherfam/fig_thirdmodel.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/otherfam/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "glm-4.5-air passed the prefill probe; glm-4.7-flash failed it and gpt-oss-20b cannot disable reasoning, so neither was run (untested, not a null). At 3 hops left: cut 14/40, fresh 29/40, reduction sentence alone 24/40. At 2 hops left: cut 27/40, fresh 40/40. Among parsed cuts only, the 3-left gap holds (+28 pp [+10, +48]) but the 2-left gap is mostly non-compliance with the forced readout. Reproduce: python -m src.cot.ext.otherfam run --models z-ai/glm-4.5-air --threads 6 && python -m src.cot.ext.otherfam analyze --models z-ai/glm-4.5-air",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0. z-ai/glm-4.5-air @Z.AI, 40 items (10 per k, k=5-8). Source: results/injection/extensions/otherfam. 11 cut outputs unparsed, scored wrong; the file labels this cohort 'thirdmodel_15_per_k' by mistake."
+ },
+ {
+  "id": "B-15_halfwritten-10",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · otherfam",
+  "title": "glm-4.5-air arms at 3 and 2 hops left",
+  "takeaway": "Correct / 40 items, unparsed answers counted wrong.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/otherfam/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "The no-reasoning row is the same 9/40 at both depths because it asks the full k-hop question. Chance is 25%. Paired fresh minus cut is +38 pp at 3 left and +32 pp at 2 left; reduce minus cut +25 pp at both.",
+  "table_header": [
+   "Arm",
+   "3 hops left",
+   "2 hops left"
+  ],
+  "table_rows": [
+   [
+    "Cut + forced answer",
+    "14/40",
+    "27/40"
+   ],
+   [
+    "Fresh question, no reasoning",
+    "29/40",
+    "40/40"
+   ],
+   [
+    "Reduction sentence alone",
+    "24/40",
+    "37/40"
+   ],
+   [
+    "Full reasoning",
+    "40/40",
+    "40/40"
+   ],
+   [
+    "No reasoning, full question",
+    "9/40",
+    "9/40"
+   ]
+  ],
+  "footer": "Text prefill, T=0, glm-4.5-air @Z.AI, 40 items. Source: results/injection/extensions/otherfam. Unparsed cut outputs: 11 (3 left), 10 (2 left). One model, one provider."
+ },
+ {
+  "id": "B-15_halfwritten-11",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · prunedcu",
+  "title": "Pruning the fact list does not close the gap",
+  "takeaway": "With identical fact lists, a cut trace still trails a fresh 3-hop question in every condition.",
+  "stats": [
+   {
+    "value": "24/40",
+    "label": "Inkling, remaining facts only"
+   },
+   {
+    "value": "21/35",
+    "label": "Qwen3-32B, remaining only"
+   },
+   {
+    "value": "16/35",
+    "label": "Qwen3-32B, full facts"
+   }
+  ],
+  "bullets": [
+   "Inkling, remaining facts only: 24/40. Fresh 40/40; gap -40 pp",
+   "Qwen3-32B, remaining only: 21/35. Fresh 34/35; gap -37 pp",
+   "Qwen3-32B, full facts: 16/35. Fresh 24/35; gap -23 pp"
+  ],
+  "figure": "results/injection/extensions/prunedcut/fig_prunedcut.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/prunedcut/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Three fact lists: full (F), gold chain up to the cut plus all remaining-level facts (G), remaining-hop facts only (R). Cut minus fresh is -38, -20, -40 pp for Inkling and -23, -26, -37 pp for Qwen3-32B. Direction is the same in all 12 cohort comparisons. So the deficit comes from the partial reasoning, not clutter. Limits: cut uses a forced readout and fresh an immediate one; only 3 hops left; cuts come from traces the model got right. Reproduce: python -m src.cot.ext.prunedcut run --limit 450 && python -m src.cot.ext.prunedcut analyze",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0. Inkling n=40, Qwen3-32B n=35 items, k=6-8, 3 hops left. Source: results/injection/extensions/prunedcut. Readout formats differ between arms; gap CIs about +-20 pp."
+ },
+ {
+  "id": "B-15_halfwritten-12",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · prunedcu",
+  "title": "Prunedcut arm counts",
+  "takeaway": "Correct / n; cut + forced answer versus fresh 3-hop question, by fact list.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/prunedcut/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Interaction: Inkling gap_G minus gap_F is +18 pp [0, +35], which is underpowered. For Qwen3-32B, fresh gains +29 pp from F to R while cut gains only +14 pp. A correct-looking partial chain predicts only 46-80% correct answers, well below the fresh question.",
+  "table_header": [
+   "Model",
+   "Arm",
+   "Full F",
+   "Gold + rest G",
+   "Remaining R"
+  ],
+  "table_rows": [
+   [
+    "Inkling (40)",
+    "Cut, forced",
+    "25/40",
+    "32/40",
+    "24/40"
+   ],
+   [
+    "Inkling (40)",
+    "Fresh",
+    "40/40",
+    "40/40",
+    "40/40"
+   ],
+   [
+    "Qwen3-32B (35)",
+    "Cut, forced",
+    "16/35",
+    "20/35",
+    "21/35"
+   ],
+   [
+    "Qwen3-32B (35)",
+    "Fresh",
+    "24/35",
+    "29/35",
+    "34/35"
+   ]
+  ],
+  "footer": "Text prefill, T=0. Source: results/injection/extensions/prunedcut/prunedcut.csv. 2 Inkling and 5 Qwen3-32B items had no derived cut; 2 more Qwen3-32B dropped for the call cap. 1 unparsed (Inkling cut G)."
+ },
+ {
+  "id": "B-15_halfwritten-13",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · relorder",
+  "title": "Most of Qwen3-32B's fresh-question gap is fact count",
+  "takeaway": "With 12 facts instead of the full list, fresh 3-hop accuracy rises from 155/210 to 202/210.",
+  "stats": [
+   {
+    "value": "155/210",
+    "label": "Qwen3-32B, full facts"
+   },
+   {
+    "value": "202/210",
+    "label": "Qwen3-32B, 12 facts"
+   },
+   {
+    "value": "198/210",
+    "label": "Inkling, full vs 12 facts"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B, full facts: 155/210. 74% over all start positions",
+   "Qwen3-32B, 12 facts: 202/210. +22 pp [+15,+30]",
+   "Inkling, full vs 12 facts: 198/210. 12 facts: 209/210"
+  ],
+  "figure": "results/injection/extensions/relorder/fig_relorder.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/relorder/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Fresh 3-hop sub-questions from every start j, with the full fact list or only the 12 remaining-level facts. Qwen3-32B shortfall of 29 pp splits into fact-set size 24 pp, relation identity 5 pp (mostly the academy relation) and about 0 residual. No gradient with later relations. So the cut-versus-fresh gap is not inflated by hard late relations, and the fresh baseline underestimates Qwen3-32B on short prompts. Reproduce: python -m src.cot.ext.relorder run && python -m src.cot.ext.relorder analyze",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route, immediate answer, T=0. 42 items k=6-8, 840 calls, 0 unparsed. Source: results/injection/extensions/relorder. Position and k are confounded; fact-count effect not tested at intermediate sizes."
+ },
+ {
+  "id": "B-15_halfwritten-14",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · relorder",
+  "title": "Relorder by start position, Qwen3-32B",
+  "takeaway": "Correct / n, fresh 3-hop sub-question from start j; pruned means 12 facts.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/relorder/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Pruned j=0 is exactly a native 3-hop item. The full-fact curve is non-monotone in j (62, 83, 62, 68 percent), so there is no later-relations-are-harder gradient. Inkling's only dip is j=3 (35/42 full, 42/42 pruned).",
+  "table_header": [
+   "Start j",
+   "Full facts",
+   "Pruned",
+   "Pruned - full"
+  ],
+  "table_rows": [
+   [
+    "0 (language)",
+    "36/42",
+    "42/42",
+    "+14 pp"
+   ],
+   [
+    "1 (script)",
+    "26/42",
+    "41/42",
+    "+36 pp"
+   ],
+   [
+    "2 (inventor)",
+    "35/42",
+    "42/42",
+    "+17 pp"
+   ],
+   [
+    "3 (academy)",
+    "26/42",
+    "35/42",
+    "+21 pp"
+   ],
+   [
+    "4 (river)",
+    "19/28",
+    "28/28",
+    "+32 pp"
+   ],
+   [
+    "5 (mountain)",
+    "13/14",
+    "14/14",
+    "+7 pp"
+   ],
+   [
+    "All",
+    "155/210",
+    "202/210",
+    "+22 pp [+15,+30]"
+   ],
+   [
+    "Inkling, all",
+    "198/210",
+    "209/210",
+    "+5 pp [+2,+9]"
+   ]
+  ],
+  "footer": "Text route, immediate answer, T=0. Source: results/injection/extensions/relorder/by_position.csv. Pooled over synthetic and frozen items; j=4 and 5 come only from k>=7."
+ },
+ {
+  "id": "B-15_halfwritten-15",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · replicat",
+  "title": "The gap replicates on the team's frozen benchmark",
+  "takeaway": "Cut with 3 hops left: 34/63 (Inkling) and 30/70 (Qwen3-32B), against 61/63 and 54/70 for the fresh question.",
+  "stats": [
+   {
+    "value": "34/63",
+    "label": "Inkling, cut vs fresh"
+   },
+   {
+    "value": "30/70",
+    "label": "Qwen3-32B, cut vs fresh"
+   },
+   {
+    "value": "55/63",
+    "label": "Reduction sentence only"
+   }
+  ],
+  "bullets": [
+   "Inkling, cut vs fresh: 34/63. Fresh 61/63; +43 pp [+30,+56]",
+   "Qwen3-32B, cut vs fresh: 30/70. Fresh 54/70; +34 pp [+21,+47]",
+   "Reduction sentence only: 55/63. Inkling; Qwen3-32B 43/70"
+  ],
+  "figure": "results/injection/extensions/replicate/fig_replicate.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/replicate/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Replication on new items with the same relation templates. 2,074 calls; cells are paired across arms. The arm that appends the reduction sentence to the cut trace failed as a readout (239/397 forced replies were not a letter) and is not interpretable. Dropped cells: Inkling 39 with no clean cut and 14 fact-list cuts; Qwen3-32B 30. Reproduce: python -m src.cot.ext.replicate run && python -m src.cot.ext.replicate analyze",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0. Frozen held-out k=5-8, 80 items; traces 160/160 correct. Source: results/injection/extensions/replicate. Reduction arm weaker than the original (Qwen3-32B 61% vs 77%); derived cuts only."
+ },
+ {
+  "id": "B-15_halfwritten-16",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · replicat",
+  "title": "Replication arms by hops left",
+  "takeaway": "Correct / n; cut + forced, fresh sub-question, reduction sentence only.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/replicate/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Fresh minus cut: Inkling +12 pp, +43 pp, +42 pp at 2, 3, 4 hops left; Qwen3-32B +23, +34, +17. Immediate answer to the full question was far lower, for example k=6-8 Inkling 5, 4, 5 of 20 correct.",
+  "table_header": [
+   "Model",
+   "Hops left",
+   "Cut + forced",
+   "Fresh",
+   "Reduction"
+  ],
+  "table_rows": [
+   [
+    "Inkling",
+    "2",
+    "52/59",
+    "59/59",
+    "57/59"
+   ],
+   [
+    "Inkling",
+    "3",
+    "34/63",
+    "61/63",
+    "55/63"
+   ],
+   [
+    "Inkling",
+    "4",
+    "26/65",
+    "53/65",
+    "39/65"
+   ],
+   [
+    "Qwen3-32B",
+    "2",
+    "50/70",
+    "66/70",
+    "69/70"
+   ],
+   [
+    "Qwen3-32B",
+    "3",
+    "30/70",
+    "54/70",
+    "43/70"
+   ],
+   [
+    "Qwen3-32B",
+    "4",
+    "20/70",
+    "32/70",
+    "27/70"
+   ]
+  ],
+  "footer": "Text prefill, T=0, frozen held-out k=5-8. Source: results/injection/extensions/replicate/by_condition.csv. Original synthetic 3-left cut was 65/105 (Inkling) and 55/113 (Qwen3-32B); Inkling comparison approximate."
+ },
+ {
+  "id": "B-15_halfwritten-17",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · temp",
+  "title": "The gap is not a greedy-decoding artifact",
+  "takeaway": "At temperature 0.7 the cut trace scores 57/96 (Inkling) and 40/96 (Qwen3-32B), fresh scores 91/96 and 71/96.",
+  "stats": [
+   {
+    "value": "+35 pp",
+    "label": "Inkling, fresh minus cut"
+   },
+   {
+    "value": "+32 pp",
+    "label": "Qwen3-32B, fresh minus cut"
+   },
+   {
+    "value": "17/32",
+    "label": "Cut answers all 3 identical"
+   }
+  ],
+  "bullets": [
+   "Inkling, fresh minus cut: +35 pp. 95% [+24,+48]; T=0 was +41 pp",
+   "Qwen3-32B, fresh minus cut: +32 pp. 95% [+18,+47]; T=0 was +34 pp",
+   "Cut answers all 3 identical: 17/32. Fresh: 31/32 (Inkling)"
+  ],
+  "figure": "results/injection/extensions/temp/temp.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/temp/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Three samples per item per arm. Inkling: cut 57/96 vs fresh 91/96. Qwen3-32B: cut 40/96 vs fresh 71/96. Cut-arm answers are less stable across seeds (agreement about 0.8, 17/32 and 15/32 items fully consistent) than fresh answers (0.93-0.99). Three unparsed forced answers, all Inkling cut arm. Reproduce: python -m src.cot.ext.temp run && python -m src.cot.ext.temp analyze",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0.7, seeds 1-3. 32 items per model (8 per k, k=5-8), 384 calls. Source: results/injection/extensions/temp. Samples not independent; one temperature, one provider each."
+ },
+ {
+  "id": "B-15_halfwritten-18",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · temp",
+  "title": "Temperature 0.7 against T=0 on the same items",
+  "takeaway": "Correct / 96 samples (32 items x 3 seeds).",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/temp/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Greedy decoding was if anything hiding variance, not creating the gap. Items are the first 8 per k with a correct uncapped trace and a derived 3-hop-left cut.",
+  "table_header": [
+   "Model",
+   "Arm",
+   "T=0.7",
+   "T=0, same items",
+   "All 3 identical"
+  ],
+  "table_rows": [
+   [
+    "Inkling",
+    "Cut + forced",
+    "57/96",
+    "53%",
+    "17/32"
+   ],
+   [
+    "Inkling",
+    "Fresh question",
+    "91/96",
+    "94%",
+    "31/32"
+   ],
+   [
+    "Qwen3-32B",
+    "Cut + forced",
+    "40/96",
+    "41%",
+    "15/32"
+   ],
+   [
+    "Qwen3-32B",
+    "Fresh question",
+    "71/96",
+    "75%",
+    "25/32"
+   ]
+  ],
+  "footer": "Text prefill, Inkling and Qwen3-32B, 32 items each. Source: results/injection/extensions/temp/temp_table.csv. T=0 columns are percentages from the same items, not counts."
+ },
+ {
+  "id": "B-15_halfwritten-19",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · thirdmod",
+  "title": "Two more Qwen models show the same gap",
+  "takeaway": "Cut with 3 hops left: 28/60 (Qwen3-14B) and 19/60 (Qwen3.5-9B); fresh question 45/60 and 35/60.",
+  "stats": [
+   {
+    "value": "+28 pp",
+    "label": "Qwen3-14B, fresh minus cut"
+   },
+   {
+    "value": "+27 pp",
+    "label": "Qwen3.5-9B, fresh minus cut"
+   },
+   {
+    "value": "21/60",
+    "label": "Qwen3.5-9B reduction sentence"
+   }
+  ],
+  "bullets": [
+   "Qwen3-14B, fresh minus cut: +28 pp. 28/60 vs 45/60; [+12,+43]",
+   "Qwen3.5-9B, fresh minus cut: +27 pp. 19/60 vs 35/60; [+13,+40]",
+   "Qwen3.5-9B reduction sentence: 21/60. Only +3 pp over cut [-8,+15]"
+  ],
+  "figure": "results/injection/extensions/thirdmodel/fig_thirdmodel.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/thirdmodel/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Held-out items, 15 per k. Cut minus fresh at 3 hops left holds on both models; the reduction sentence helps Qwen3-14B (+15 pp) but not clearly Qwen3.5-9B. deepseek-r1 and gpt-oss-20b cannot disable reasoning and were not run. Fresh vs reduction gaps are 8 and 23 pp. Reproduce: python -m src.cot.ext.thirdmodel run --models qwen14b qwen35_9b; python -m src.cot.ext.thirdmodel analyze --models qwen14b qwen35_9b",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0. Qwen3-14B@DeepInfra and Qwen3.5-9B@PrimeIntellect, 60 items each, k=5-8. Source: results/injection/extensions/thirdmodel. Both are Qwen family; no exclusions; 1 unparsed."
+ },
+ {
+  "id": "B-15_halfwritten-20",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · thirdmod",
+  "title": "Third-model arms at 3 and 2 hops left",
+  "takeaway": "Correct / 60 items; reduction means the one-sentence restatement alone.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/thirdmodel/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Inkling and Qwen3-32B comparison rows are in replicate. The 2-hops-left rows sit close to ceiling for the fresh arm. Qwen3.5-9B writes long thinking-process traces (mean 512 words).",
+  "table_header": [
+   "Model",
+   "Hops left",
+   "Cut + forced",
+   "Fresh",
+   "Reduction"
+  ],
+  "table_rows": [
+   [
+    "Qwen3-14B",
+    "3",
+    "28/60",
+    "45/60",
+    "37/60"
+   ],
+   [
+    "Qwen3-14B",
+    "2",
+    "49/60",
+    "59/60",
+    "56/60"
+   ],
+   [
+    "Qwen3.5-9B",
+    "3",
+    "19/60",
+    "35/60",
+    "21/60"
+   ],
+   [
+    "Qwen3.5-9B",
+    "2",
+    "41/60",
+    "54/60",
+    "48/60"
+   ],
+   [
+    "Full trace, both",
+    "-",
+    "60/60",
+    "-",
+    "-"
+   ]
+  ],
+  "footer": "Text prefill, T=0, 60 items each. Source: results/injection/extensions/thirdmodel/by_condition.csv. Immediate full-question accuracy: Qwen3-14B 21/60, Qwen3.5-9B 15/60 (chance). Not pooled with replicate."
+ },
+ {
+  "id": "B-15_halfwritten-21",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · visible",
+  "title": "The gap also appears when reasoning is visible text",
+  "takeaway": "llama-3.3-70b and phi-4: cut with 3 hops left gets 28/40 and 12/40; the fresh question gets 39/40 and 34/40.",
+  "stats": [
+   {
+    "value": "12/40",
+    "label": "phi-4, cut vs fresh"
+   },
+   {
+    "value": "28/40",
+    "label": "llama-3.3-70b, cut vs fresh"
+   },
+   {
+    "value": "36/40",
+    "label": "phi-4, 2 hops left"
+   }
+  ],
+  "bullets": [
+   "phi-4, cut vs fresh: 12/40. Fresh 34/40; +55 pp [+38,+72]",
+   "llama-3.3-70b, cut vs fresh: 28/40. Fresh 39/40; +28 pp [+15,+42]",
+   "phi-4, 2 hops left: 36/40. Fresh 38/40; +5 pp [-5,+15]"
+  ],
+  "figure": "results/injection/extensions/visible/fig_visible.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/visible/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Visible step-by-step reply counts as the chain of thought. Full reasoning 40/40 on both; no reasoning 19/40 (llama) and 16/40 (phi-4). At 2 hops left the gap shrinks: llama 34/40 vs 40/40, phi-4 36/40 vs 38/40. All 40 traces per model were uncapped and correct, 0 exclusions, 0 unparsed. Reproduce: python -m src.cot.ext.visible run && python -m src.cot.ext.visible analyze",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text prefill, T=0, reasoning flag off. llama-3.3-70b@Groq, phi-4@DeepInfra, 40 items each, k=5-8. Source: results/injection/extensions/visible. One run; no reduction arm; phi-4 2-left underpowered."
+ },
+ {
+  "id": "B-15_halfwritten-22",
+  "area": "Extensions: Half-written chain vs fresh question",
+  "kicker": "EXTENSIONS · half-written chain vs fresh question · visible",
+  "title": "Visible-reasoning models, all arms",
+  "takeaway": "Correct / 40 items.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/visible/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Not Inkling or Qwen3-32B: these two models are the non-hidden-reasoning check. Fresh arm uses the full fact list as in earlier cohorts. One forced-answer template.",
+  "table_header": [
+   "Model",
+   "Arm",
+   "3 hops left",
+   "2 hops left"
+  ],
+  "table_rows": [
+   [
+    "llama-3.3-70b",
+    "Cut + forced",
+    "28/40",
+    "34/40"
+   ],
+   [
+    "llama-3.3-70b",
+    "Fresh, no reasoning",
+    "39/40",
+    "40/40"
+   ],
+   [
+    "phi-4",
+    "Cut + forced",
+    "12/40",
+    "36/40"
+   ],
+   [
+    "phi-4",
+    "Fresh, no reasoning",
+    "34/40",
+    "38/40"
+   ],
+   [
+    "llama-3.3-70b",
+    "Full / no reasoning",
+    "40/40",
+    "19/40"
+   ],
+   [
+    "phi-4",
+    "Full / no reasoning",
+    "40/40",
+    "16/40"
+   ]
+  ],
+  "footer": "Text prefill, T=0. Source: results/injection/extensions/visible/visible.csv. In the last two rows the middle column is full reasoning and the right column is no reasoning on the full question."
+ }
+]
