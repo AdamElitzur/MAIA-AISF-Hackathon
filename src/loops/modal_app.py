@@ -15,6 +15,7 @@ app = modal.App('varloop-research')
 volume = modal.Volume.from_name('varloop-research-model', create_if_missing=True)
 image = modal.Image.from_registry('vllm/vllm-openai:inkling-2-mini', add_python='3.12').entrypoint([]).pip_install('huggingface_hub[hf_xet]')
 image = image.add_local_file('src/loops/core.py', '/work/core.py', copy=True)
+image = image.add_local_file('src/loops/perturb.py', '/work/perturb.py', copy=True)
 image = image.add_local_file('src/loops/runner.py', '/work/runner.py', copy=True)
 
 

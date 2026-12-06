@@ -16,10 +16,11 @@ from pathlib import Path
 from vllm import LLM, SamplingParams
 from vllm.inputs import TokensPrompt
 from transformers import AutoTokenizer
-from core import Ids, split_full, answer_segment, parse_letter, delete_kept
+from core import Ids, split_full, answer_segment, parse_letter, delete_kept, pause_prefix, CONT_EDITS
+from perturb import EDITS, apply
 
 MODEL = "/model/checkpoint"
-THINK_CAP, READ_CAP, MAX_LEN = 8000, 8, 16384
+THINK_CAP, READ_CAP, CONT_CAP, MAX_LEN = 8000, 8, 4096, 16384
 loops = int(sys.argv[1])
 items = json.loads(Path(sys.argv[2]).read_text())
 out, traces_out = Path(sys.argv[3]), Path(sys.argv[4])
@@ -112,7 +113,39 @@ traces_out.write_text(json.dumps({"loop_count": loops, "traces": traces}))
 print(f"FULL closed {sum(t['closed'] for t in traces.values())}/{len(items)} correct {sum(bool(r['correct']) for r in rows)} "
       f"tok/s {stats['tokens_per_second']:.0f}", flush=True)
 
-# 3. exact replay of own closed traces + crossover
+# 3. pause -> edit -> continue: edit the first half of the trace, let the model keep thinking, score its answer.
+jobs = []
+for it in items:
+    t = traces[it["item_id"]]
+    if not t["closed"]:
+        continue
+    prefix = pause_prefix(t["thinking_text"])
+    for name in CONT_EDITS:
+        jobs.append((it, f"cont_{name}", ids.encode(apply(name, prefix, it)), {"edit": name}))
+    pre_ids = ids.encode(prefix)
+    n_drop = max(0, len(pre_ids) - len(ids.encode(apply("no_punct", prefix, it))))
+    keep_m = delete_kept(len(pre_ids), it["item_id"], loops, frac=n_drop / len(pre_ids) if pre_ids else 0)
+    jobs.append((it, "cont_delete_matched_punct", [pre_ids[i] for i in keep_m], {"edit": "delete_matched_punct"}))
+    jobs.append((it, "cont_empty", [], {"edit": "empty"}))
+try:
+    o, stats = gen([ids.full(prompts[it["item_id"]]) + th for it, _, th, _ in jobs], CONT_CAP)
+    rows = []
+    for (it, arm, th, extra), c in zip(jobs, o):
+        think, closed, rest = split_full(list(c.token_ids), ids.end_id)
+        raw = tok.decode(rest, skip_special_tokens=False)
+        r = {**base(it), "type": "result", "mode": "continue", "arm": arm,
+             **score(it, parse_letter(answer_segment(raw)) if closed else None, raw), "n_prefix_tokens": len(th),
+             "n_continuation_thinking": len(think), "thinking_closed": closed, "finish_reason": c.finish_reason,
+             "continuation_head": tok.decode(think[:200]), **extra}
+        if not closed:
+            r["status"] = "think_cap"
+        rows.append(r)
+    record(rows + [{"type": "batch", "arm": "continue", "loop_count": loops, **stats}])
+    print(f"CONTINUE {len(rows)} rows, correct {sum(bool(r['correct']) for r in rows)}, tok/s {stats['tokens_per_second']:.0f}", flush=True)
+except Exception:
+    record([{"type": "error", "phase": "continue", "loop_count": loops, "traceback": traceback.format_exc()}])
+
+# 4. exact replay (forced readout, secondary) of own closed traces + crossover
 jobs = []
 for it in items:
     t = traces[it["item_id"]]
@@ -122,6 +155,16 @@ for it in items:
     kept = delete_kept(len(th), it["item_id"], loops)
     jobs += [(it, "replay_full", th, {}), (it, "replay_delete30", [th[i] for i in kept],
              {"source_count": len(th), "retained_count": len(kept)}), (it, "replay_empty", [], {})]
+    # Text perturbation suite (decode -> edit -> re-encode); identity re-encode is the control.
+    text = t["thinking_text"]
+    for name in EDITS:
+        new = ids.encode(apply(name, text, it))
+        jobs.append((it, f"replay_{name}", new, {"edit": name, "source_count": len(th), "retained_count": len(new),
+                                                   "reencode_exact": (new == th) if name == "identity" else None}))
+    n_drop = max(0, len(th) - len(ids.encode(apply("no_punct", text, it))))
+    keep_m = delete_kept(len(th), it["item_id"], loops, frac=n_drop / len(th) if th else 0)
+    jobs.append((it, "replay_delete_matched_punct", [th[i] for i in keep_m],
+                 {"source_count": len(th), "retained_count": len(keep_m)}))
 if cross_in:
     src = json.loads(cross_in.read_text())
     for it in items:
@@ -133,10 +176,10 @@ try:
     rows = []
     for (it, arm, th, extra), c in zip(jobs, o):
         raw = tok.decode(c.token_ids, skip_special_tokens=False)
-        rows.append({**base(it), "type": "result", "arm": arm, **score(it, parse_letter(answer_segment(raw)), raw),
+        rows.append({**base(it), "type": "result", "mode": "readout", "arm": arm, **score(it, parse_letter(answer_segment(raw)), raw),
                      "n_thinking_tokens": len(th), **extra})
     record(rows + [{"type": "batch", "arm": "readouts", "loop_count": loops, **stats}])
     print(f"READOUTS {len(rows)} rows", flush=True)
 except Exception:
     record([{"type": "error", "phase": "readouts", "loop_count": loops, "traceback": traceback.format_exc()}])
-    raise
+

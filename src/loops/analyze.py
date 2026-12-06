@@ -8,7 +8,7 @@ import argparse, csv, json, random
 from collections import defaultdict
 from pathlib import Path
 
-ARMS = ["immediate", "replay_empty", "replay_delete30", "replay_full", "full", "cross_from3"]
+ARMS = ["immediate", "cont_empty", "cont_no_punct", "cont_delete_matched_punct", "cont_shuffle_words", "cont_mask_entities", "cont_identity", "full", "cross_from3"]
 BANDS = {1: "1-2", 2: "1-2", 3: "3-4", 4: "3-4", 5: "5-6", 6: "5-6", 7: "7-8", 8: "7-8"}
 
 
@@ -80,7 +80,7 @@ def main():
                     err[0].append(m["estimate"] - m["ci_lo"]); err[1].append(m["ci_hi"] - m["estimate"])
             ax.errorbar(xs, ys, yerr=err, fmt="o", color=color, label=f"{loops} pass{'es' if loops > 1 else ''}", capsize=3)
         ax.set_title(f"hops {band}"); ax.set_xticks(range(len(ARMS)))
-        ax.set_xticklabels([x.replace("replay_", "r_") for x in ARMS], rotation=45, ha="right"); ax.set_ylim(0, 1.05)
+        ax.set_xticklabels([x.replace("cont_", "c_").replace("replay_", "r_") for x in ARMS], rotation=45, ha="right"); ax.set_ylim(0, 1.05)
         ax.axhline(0.25, color="grey", lw=0.6, ls=":")
     axes[0].set_ylabel("accuracy (valid readouts, 95% item bootstrap)"); axes[0].legend(fontsize=8)
     fig.suptitle("Inkling varloop research checkpoint, native exact tokens, temperature 0")

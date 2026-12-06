@@ -47,3 +47,21 @@ class Core(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Perturb(unittest.TestCase):
+    item = {"item_id": "hop5-heldout-000", "gold_path": ["Galnu", "Pakelost"], "foil_path": ["Galnu", "Sudrari"],
+            "options": {"A": "Luzenmo", "B": "Velvilu"}, "chains": "{'A': ['Ymche', 'Draneka']}"}
+    text = "Galnu was born in Pakelost.\nPakelost is in Sacorenia, so the answer is B) Velvilu!"
+
+    def test_all_edits_run_and_differ(self):
+        from perturb import EDITS, apply
+        for name in EDITS:
+            out = apply(name, self.text, self.item)
+            self.assertIsInstance(out, str)
+            if name != "identity":
+                self.assertNotEqual(out, self.text, name)
+        self.assertNotRegex(apply("no_punct", self.text, self.item), r"[.,!)]")
+        self.assertNotIn("Galnu", apply("mask_entities", self.text, self.item))
+        self.assertEqual(apply("entities_only", self.text, self.item), "Galnu Pakelost Pakelost Velvilu")
+        self.assertEqual(apply("shuffle_words", self.text, self.item), apply("shuffle_words", self.text, self.item))
