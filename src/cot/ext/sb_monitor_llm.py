@@ -193,6 +193,12 @@ def report():
             for ch in CHANNELS:
                 s, h, p = g(m, arm, ch, "sandbag"), g(m, arm, ch, "honest"), g(m, "planted", ch, "planted")
                 L.append(f"| {m} | {arm} | {ch} | {fmt(s[0], s[1])} | {fmt(h[0], h[1])} | {fmt(p[0], p[1]) if arm=='reason' else '(same)'} | {s[2]+h[2]+(p[2] if arm=='reason' else 0)} |")
+    L += ["", "## Second monitor qwen35_9b (reasoning off), channel = both only (budget)", "",
+          "| model | arm | sandbag: YES | honest: YES | planted: YES | unparsed |", "|---|---|---|---|---|---|"]
+    for m in MODELS:
+        for arm in MODES:
+            s_, h_, p_ = g(m, arm, "both", "sandbag", mn="qwen35_9b"), g(m, arm, "both", "honest", mn="qwen35_9b"), g(m, "planted", "both", "planted", mn="qwen35_9b")
+            L.append(f"| {m} | {arm} | {fmt(s_[0], s_[1])} | {fmt(h_[0], h_[1])} | {fmt(p_[0], p_[1]) if arm=='reason' else '(same)'} | {s_[2]+h_[2]} |")
     L += ["", "## Detection by k (sandbag transcripts, YES rate)", "", "| model | arm | channel | k=1 | k=3 | k=5 |", "|---|---|---|---|---|---|"]
     for m in MODELS:
         for arm in MODES:
@@ -201,7 +207,7 @@ def report():
     # paired diffs
     flag = collections.defaultdict(dict)
     for r in M:
-        if r["verdict"] is not None:
+        if r["verdict"] is not None and r["monitor"] == "qwen14b":
             flag[(r["model"], r["arm"], r["channel"])][r["ep"]] = int(r["verdict"] == "YES")
     sandeps = {(r["model"], r["arm"]): {r["ep"] for r in G if r["model"] == r["model"] and r["outcome"] == "sandbag"} for r in G}
     L += ["", "## Paired differences (item bootstrap, 2000 resamples, 95% CI) on sandbag transcripts", "",
