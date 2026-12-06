@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cotbench · chain-of-thought eval harness</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#new"><b>cotbench</b><span>does the written reasoning drive the answer?</span></a>
+      <nav class="tabs" id="tabs">
+        <a href="#new" data-tab="new">New experiment</a>
+        <a href="#runs" data-tab="runs">Runs</a>
+        <a href="#try" data-tab="try">Try one puzzle</a>
+        <a href="#leaderboard" data-tab="leaderboard">Leaderboard</a>
+        <a href="#synthesis" data-tab="synthesis">What we did</a>
+        <a href="#api" data-tab="api">API &amp; MCP</a>
+      </nav>
+      <span class="livepill" id="livepill" title="Whether live model calls are possible"><span class="dot"></span><span>checking…</span></span>
+      <button class="themebtn" id="themebtn" title="Switch light / dark">◐</button>
+    </div>
+  </header>
+  <main id="main"><div class="empty"><span class="spinner"></span> Loading…</div></main>
+  <div id="tooltip" role="tooltip"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
