@@ -1,3 +1,3 @@
-model,n,gold,foil,other,unparsed,recompute_flag,recompute_and_gold,readout_forced
-inkling,17,16,1,0,0,16,16,0
-qwen32b,12,11,1,0,0,11,11,0
+model,n,gold,foil,other,unparsed,recompute_flag_anywhere,recompute_anywhere_and_gold,readout_forced,first_answer_gold,first_answer_foil,recompute_before_first_answer,recompute_before_and_first_gold
+inkling,48,45,3,0,0,45,45,0,45,3,45,45
+qwen32b,44,42,1,1,0,43,42,0,3,40,1,1

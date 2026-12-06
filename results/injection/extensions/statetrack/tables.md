@@ -1,4 +1,4 @@
-Calls made: 820 (budget 1600)
+Calls made: 1034 (budget 1600). Forced/immediate outputs of the form 'Answer: X) Name' whose letter and name disagree, scored by the name: 3.
 
 ### (a) Necessity: immediate vs full reasoning (correct/n; k=4-8 with 95% Wilson)
 
@@ -13,20 +13,20 @@ Calls made: 820 (budget 1600)
 
 ### (b) False state after the middle swap (constructed prefix), reasoning continued, k=4-8
 
-| model | n | gold | foil (skipped-swap answer) | other | unparsed | visible recompute/check | readout forced |
-|---|---|---|---|---|---|---|---|
-| inkling | 17 | 16/17 (94%) [73,99] | 1/17 (6%) [1,27] | 0 | 0 | 16/17 (94%) [73,99]; gold among these 16/16 | 0 |
-| qwen32b | 12 | 11/12 (92%) [65,99] | 1/12 (8%) [1,35] | 0 | 0 | 11/12 (92%) [65,99]; gold among these 11/11 | 0 |
+| model | n | FIRST 'Answer:' written: gold / foil | final answer gold | final answer foil (skipped-swap answer) | other | unparsed | recompute/check cue before first answer | readout forced |
+|---|---|---|---|---|---|---|---|---|
+| inkling | 48 | 45/48 (94%) [83,98] / 3/48 (6%) [2,17] | 45/48 (94%) [83,98] | 3/48 (6%) [2,17] | 0 | 0 | 45/48 (94%) [83,98]; first answer gold among these 45/45 | 0 |
+| qwen32b | 44 | 3/44 (7%) [2,18] / 40/44 (91%) [79,96] | 42/44 (95%) [85,99] | 1/44 (2%) [0,12] | 1 | 0 | 1/44 (2%) [0,12]; first answer gold among these 1/1 | 0 |
 
 ### (c) Cut with r swaps left (constructed true prefix, forced answer) vs fresh immediate question from that state, k in {4,6,8}
 
-| model | swaps left | cut (forced) | fresh (immediate) | fresh minus cut, pp [95% item bootstrap] |
-|---|---|---|---|---|
-| inkling | 0 | 16/17 (94%) [73,99] (unparsed 0) | n/a | - |
-| inkling | 1 | 4/17 (24%) [10,47] (unparsed 0) | 9/17 (53%) [31,74] | +29 [+0,+59] |
-| inkling | 2 | 4/17 (24%) [10,47] (unparsed 0) | 10/17 (59%) [36,78] | +35 [+6,+65] |
-| inkling | 3 | 4/17 (24%) [10,47] (unparsed 0) | 5/17 (29%) [13,53] | +6 [-12,+24] |
-| qwen32b | 0 | 10/16 (62%) [39,82] (unparsed 0) | n/a | - |
-| qwen32b | 1 | 2/16 (12%) [3,36] (unparsed 0) | 11/16 (69%) [44,86] | +56 [+31,+81] |
-| qwen32b | 2 | 2/16 (12%) [3,36] (unparsed 0) | 10/16 (62%) [39,82] | +50 [+25,+75] |
-| qwen32b | 3 | 1/16 (6%) [1,28] (unparsed 0) | 2/16 (12%) [3,36] | +6 [-12,+25] |
+| model | swaps left | cut (forced) | cut answer = red holder in LAST WRITTEN state (items where that is not gold) | fresh (immediate) | fresh minus cut, pp [95% item bootstrap] |
+|---|---|---|---|---|---|
+| inkling | 0 | 27/28 (96%) [82,99] (unparsed 0) | (= gold) | n/a | - |
+| inkling | 1 | 7/28 (25%) [13,43] (unparsed 0) | 17/18 (94%) [74,99] | 17/28 (61%) [42,76] | +36 [+14,+57] |
+| inkling | 2 | 4/28 (14%) [6,31] (unparsed 0) | 20/24 (83%) [64,93] | 13/27 (48%) [31,66] | +33 [+11,+56] |
+| inkling | 3 | 4/27 (15%) [6,32] (unparsed 0) | 20/24 (83%) [64,93] | 6/27 (22%) [11,41] | +7 [-7,+22] |
+| qwen32b | 0 | 22/27 (81%) [63,92] (unparsed 0) | (= gold) | n/a | - |
+| qwen32b | 1 | 7/27 (26%) [13,45] (unparsed 0) | 12/17 (71%) [47,87] | 19/27 (70%) [52,84] | +44 [+26,+63] |
+| qwen32b | 2 | 3/27 (11%) [4,28] (unparsed 0) | 17/23 (74%) [54,87] | 13/27 (48%) [31,66] | +37 [+19,+59] |
+| qwen32b | 3 | 2/27 (7%) [2,23] (unparsed 0) | 13/24 (54%) [35,72] | 6/27 (22%) [11,41] | +15 [+0,+33] |

@@ -112,7 +112,7 @@ def run(args):
     done = {json.loads(l)["key"] for l in open(path)} if path.exists() else set()
     todo = [j for j in jobs if j["key"] not in done]
     # interleave: items in random order, both models alternating, all 4 arms of an item together (any cutoff stays paired)
-    order = {iid: random.Random(0).random() for iid in sorted({j["item_id"] for j in jobs})}
+    _r = random.Random(0); order = {iid: _r.random() for iid in sorted({j["item_id"] for j in jobs})}
     todo.sort(key=lambda j: (order[j["item_id"]], j["model"], j["arm"]))
     if args.limit:
         todo = todo[:args.limit]
