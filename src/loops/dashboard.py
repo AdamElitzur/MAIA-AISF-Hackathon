@@ -800,6 +800,10 @@ def sec_everything():
                 return line.lstrip("# ").replace("finding:", "").strip()[:200]
         return p
     notes_html = "".join(f"<li><span class='small'>{E(p.split('/')[-1][9:13])}Z · {E(p.split('/')[-1].split('-finding')[0][16:])}</span> <a href='{REPO_URL}/blob/main/{p}'>{E(note_title(p))}</a></li>" for p in notes)
+    LATE = [("results/injection/tolddrop", "tab e4, post-lock, exploratory: telling the model its reasoning will be cut. Mostly null and underpowered (Inkling n=17, Qwen3-32B n=7)."),
+            ("results/loops/ctx_swap_more", "Milly: context swap of the last-hop fact. Inkling ends on the foil 26/33 continuing, 26/27 forced; Qwen3-32B 30/30 and 28/30; controls 0. Replicates surge/ctxswap_ink_qwen32."),
+            ("results/ablation/monitor-notice", "Arjun, pilot: does a monitor notice change the 25% tail-cut effect? 13/16 pairs; silent 6/13 vs noticed 5/13 after the cut, interaction −7.7 pp [−38.5, +23.1].")]
+    late_html = "".join(f"<li><code>{E(d)}/</code> {E(t)}</li>" for d, t in LATE if not in_cat(d) and (ROOT / d).exists())
     bare_html = "".join(f"<li><code>{E(d)}/</code> <span class='small'>({owner_of(d)})</span> {E(folder_blurb(d)[0])}</li>" for d in bare)
     nfig = sum(len(v) for v in figs.values())
     counts = defaultdict(int)
@@ -833,10 +837,7 @@ Text route and exact route are never pooled.</p>
 <h3 class="sub">Figures, by folder</h3>{gal}
 <h3 class="sub">Result folders with no figure</h3><ul class="small">{bare_html or '<li>none</li>'}</ul>
 <h3 class="sub">Findings posted on the team board ({len(notes)})</h3><details><summary>Every <code>finding</code> note in <code>collab/log/</code>, oldest first: some numbers here were later corrected, so check <code>results/final/CORRECTIONS.md</code></summary><ul class="small">{notes_html}</ul></details>
-<h3 class="sub">Results the catalogue does not list yet</h3><ul class="small">
-<li><code>results/injection/tolddrop/</code> (tab e4, post-lock, exploratory): telling the model its reasoning will be cut. Mostly null and underpowered: Inkling n=17 holds 94–100% whether told or not; Qwen3-32B n=7, 71% untold vs 86% told at p=0.5, not significant. See <code>FINDINGS.md</code>.</li>
-<li><code>results/loops/ctx_swap_more/</code> (Milly): context swap of the last-hop fact. Inkling ends on the foil 26/33 continuing, 26/27 forced; Qwen3-32B 30/30 and 28/30; controls 0/33 and 0/30. Replicates <code>surge/ctxswap_ink_qwen32</code>.</li>
-<li>Arjun's monitor-notice truncation pilot (<code>src/ablate/monitor_notice.py</code>, 16 items): launch announced on the board; no committed output.</li></ul>
+<h3 class="sub">Results the catalogue does not list yet</h3><ul class="small">{late_html or '<li>none: every result folder found by the audit is catalogued</li>'}</ul>
 <h3 class="sub">Raw rows not in git</h3><p class="note">Summaries and figures above are committed; these raw traces are not, so those figures cannot be rebuilt from a fresh clone:
 Alan's Qwen3-1.7B captures (<code>.runs/qwen17-*</code>, private Modal volume <code>maia-hackathon-runs</code>); the text-route runs behind the leaderboard, hub and e4 scale (<code>.runs/adam_heldout*</code>, <code>hard*</code>, <code>shared_or*</code>, <code>e4_scale_*</code>, <code>closedbook</code>, MuSiQue); <code>.runs/transplant/</code>; the surge runs (<code>surge_*</code>); Adam's corruption runs (<code>adam_x_*</code>, <code>adam-or-pilot</code>); Milly's <code>.runs/loops/varloop-v2.json</code>.</p>
 {source('results/final/all_experiments.csv', 'python3 src/loops/dashboard.py --once')}

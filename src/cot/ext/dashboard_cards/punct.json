@@ -1,0 +1,91 @@
+{
+ "group": "What the answer reads",
+ "title": "On lookup puzzles, removing, replacing or shuffling all punctuation in a trace cut one hop before the answer changed 0 of 20 forced answers per arm in both models.",
+ "question": "Does editing the punctuation of the written reasoning change the answer?",
+ "design": "Part A lookup: Adam's frozen held-out items, correct traces from replicate, cut right after first mention of chain[k-1], n=20 per model, same items in every arm; Inkling k=6,7,8 (7/7/6), Qwen k=5-8 (5 each). Part B arithmetic chain with one step left, n=15 per model, k=5-8. Text route, T=0; 400 calls, 0 errors, 0 unparsed. Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra.",
+ "rows": [
+  {
+   "label": "A unedited cut",
+   "inkling": "18/20 (90%) [70,97]",
+   "qwen32b": "20/20 (100%) [84,100]",
+   "other": ""
+  },
+  {
+   "label": "A all punctuation removed",
+   "inkling": "18/20 (changed 0/20)",
+   "qwen32b": "20/20 (changed 0/20)",
+   "other": ""
+  },
+  {
+   "label": "A punctuation -> periods",
+   "inkling": "18/20 (changed 0/20)",
+   "qwen32b": "20/20 (changed 0/20)",
+   "other": ""
+  },
+  {
+   "label": "A punctuation shuffled (same marks, random positions)",
+   "inkling": "18/20 (changed 0/20)",
+   "qwen32b": "20/20 (changed 0/20)",
+   "other": ""
+  },
+  {
+   "label": "A one line, no punctuation",
+   "inkling": "19/20 (95%) [76,99] (changed 1/20)",
+   "qwen32b": "20/20 (changed 0/20)",
+   "other": ""
+  },
+  {
+   "label": "A control: same number of letters deleted at random",
+   "inkling": "18/20 (changed 2/20)",
+   "qwen32b": "19/20 (95%) [76,99] (changed 1/20)",
+   "other": ""
+  },
+  {
+   "label": "A continuation, punctuation removed (descriptive, n=5 per model)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "10/10 continuations state the correct final entity; none comments on missing punctuation"
+  },
+  {
+   "label": "B unedited",
+   "inkling": "4/15 (27%) [11,52]",
+   "qwen32b": "4/15 (27%) [11,52]",
+   "other": "chance 25%"
+  },
+  {
+   "label": "B all symbols and punctuation removed",
+   "inkling": "6/15 (changed 4/15)",
+   "qwen32b": "5/15 (changed 4/15)",
+   "other": "paired diff Inkling +13 pp [-13,+40], Qwen +7 pp [0,+20]"
+  },
+  {
+   "label": "B operators removed, '=' kept",
+   "inkling": "5/15 (changed 4/15)",
+   "qwen32b": "3/15 (changed 1/15)",
+   "other": ""
+  },
+  {
+   "label": "B '=' removed",
+   "inkling": "6/15 (changed 5/15)",
+   "qwen32b": "4/15 (changed 1/15)",
+   "other": ""
+  },
+  {
+   "label": "B run together (no spaces, no punctuation)",
+   "inkling": "5/15 (changed 6/15)",
+   "qwen32b": "4/15 (changed 6/15)",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "A 0/20 change rate has a Wilson upper bound of 16% per arm, so a small effect is not excluded. Part B is uninformative: with one step left the unedited forced answer is already at chance, and with no repeat-call baseline the answer movements between wrong options are not evidence. n=20 and 15 per cell, text route, one hop left, Inkling cohort excludes k=5, temperature 0 without repeat calls.",
+ "figures": [
+  "results/injection/extensions/punct/fig_punct.png"
+ ],
+ "sources": [
+  "results/injection/extensions/punct/FINDINGS.md",
+  "results/injection/extensions/punct/punct.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.punct run && python -m src.cot.ext.punct analyze",
+ "study": "punct"
+}

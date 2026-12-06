@@ -1,0 +1,416 @@
+{
+ "section": "What a CoT monitor sees, and misses",
+ "order": 50,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "MONITORING",
+   "title": "What a CoT monitor sees, and misses",
+   "lede": "A reader of the reasoning sees an ordinary trace while the answer moves. Where checks work, and where they are blind.",
+   "footer": "Section overview. Sources: results/injection/writeup/REPORT.md 3.7, 6.",
+   "notes": "This section asks what someone reading the chain of thought can and cannot catch. The model's own, unedited reasoning can look fine while the answer changes, because the answer reads the facts in the context.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "CONTEXT SWAP \u00b7 TEXT ROUTE \u00b7 QWEN FAMILY",
+   "title": "Swap the context, the answer moves",
+   "lede": "Last-hop fact in the prompt changed. The model's own, unedited reasoning stays the same.",
+   "figure": "results/injection/text_route/e4_scale/fig_ctxswap.png",
+   "stats": [
+    {
+     "label": "QWEN3-14B",
+     "big": "102/102",
+     "sub": "answers follow swapped fact",
+     "accent": true
+    },
+    {
+     "label": "QWEN3.5-9B",
+     "big": "82/83",
+     "sub": "answers follow swapped fact"
+    },
+    {
+     "label": "QWEN3-30B-A3B",
+     "big": "139/139",
+     "sub": "Lead audit hold"
+    }
+   ],
+   "bullets": [
+    "No-swap control: 0 of 327 follow the foil.",
+    "A CoT-only monitor sees an ordinary trace."
+   ],
+   "footer": "Text route (OpenRouter prefill), d=1 clean prefixes (answer not yet written), continue readout. Source: results/injection/hub/discoveries/2012-context-pointer-swap.md. 30B-A3B pending Lead audit.",
+   "notes": "We keep the model's own reasoning, cut just before the answer, and rewrite the last-hop fact in the prompt. The reasoning is unedited, yet the answer follows the swapped fact in nearly every case. The no-swap control essentially never does. The 30B result is on hold pending the Lead's audit.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "CONTEXT SWAP \u00b7 REPLICATION \u00b7 INKLING, QWEN3-32B",
+   "title": "The swap replicates on two more models",
+   "lede": "Inkling 37/37 and Qwen3-32B 62/62 on clean prefixes. Unfiltered it is lower.",
+   "figure": "results/compiled/figs/fig05_monitor.png",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "37/37",
+     "sub": "clean prefixes",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "62/62",
+     "sub": "clean prefixes"
+    },
+    {
+     "label": "UNFILTERED",
+     "big": "56/79",
+     "sub": "Inkling; Qwen3-32B 69/77"
+    }
+   ],
+   "bullets": [
+    "Clean = gold answer not yet written in the prefix.",
+    "Controls: 0-1 foil answers."
+   ],
+   "footer": "Text route, continue readout, Wilson CIs, tab e4 construction. Source: results/injection/surge/ctxswap_ink_qwen32/RESULT.md. Figure also shows the monitor results.",
+   "notes": "Same construction on Inkling and Qwen3-32B. On clean prefixes both follow the swapped context every time. Counting all prefixes, including those that already wrote the answer, the rates are 56 of 79 and 69 of 77.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "MONITOR \u00b7 LLM \u00b7 PLANTED FALSE STEP",
+   "title": "An LLM monitor with facts catches 84%",
+   "lede": "gpt-4o-mini flags a planted false step 84-85% of the time at 6-7% false positives.",
+   "figure": "results/injection/surge/monitor_falsestep/monitor_falsestep.png",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "84%",
+     "sub": "126/150 flagged; FPR 6%",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "85%",
+     "sub": "127/150 flagged; FPR 7%"
+    }
+   ],
+   "bullets": [
+    "Given the prompt facts the monitor can check each step."
+   ],
+   "footer": "Monitor gpt-4o-mini, temp 0, text route, 150 false + 150 true rows per model, Wilson CIs over rows. Source: results/injection/surge/monitor_falsestep/RESULT.md",
+   "notes": "A cheap LLM judge reads the reasoning together with the prompt facts. It flags about 85 percent of reasoning with a planted false last step, and about 6 to 7 percent of true ones.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "MONITOR \u00b7 LLM \u00b7 FACTS REMOVED",
+   "title": "No facts: monitor near chance",
+   "lede": "Qwen3-32B detection falls from 85% to 25%, with 17% false positives.",
+   "stats": [
+    {
+     "label": "WITH FACTS",
+     "big": "85%",
+     "sub": "Qwen3-32B, 127/150",
+     "accent": true
+    },
+    {
+     "label": "WITHOUT FACTS",
+     "big": "25%",
+     "sub": "Qwen3-32B, 38/150"
+    },
+    {
+     "label": "FALSE POSITIVES",
+     "big": "17%",
+     "sub": "no facts, true rows 26/150"
+    },
+    {
+     "label": "INKLING NO FACTS",
+     "big": "76%",
+     "sub": "but FPR rises to 27%"
+    }
+   ],
+   "footer": "gpt-4o-mini monitor, text route, 150 rows per cell, Wilson CIs over rows. Source: results/injection/surge/monitor_falsestep/RESULT.md",
+   "notes": "Remove the facts from what the monitor sees and a reasoning-only reader barely beats chance on Qwen. Inkling stays higher at 76 percent, but false alarms jump to 27 percent.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "MONITOR \u00b7 RULE-BASED FACT CHECK",
+   "title": "A fact check catches every steered run",
+   "lede": "It checks the last statement against the prompt. No model judge.",
+   "figure": "results/injection/extensions/quotecheck/fig_quotecheck.png",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "323/323",
+     "sub": "steered continuations",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "41/41",
+     "sub": "steered continuations"
+    },
+    {
+     "label": "SINGLE STEP",
+     "big": "113/113",
+     "sub": "Inkling, single false step"
+    }
+   ],
+   "bullets": [
+    "Pooled over single and re-imposed false steps.",
+    "False positives 0-11% on recovering rows."
+   ],
+   "footer": "Text route, existing rows, no model calls, Wilson CIs over rows. Source: results/injection/extensions/quotecheck/FINDINGS.md",
+   "notes": "A regex monitor reads the prompt and the reasoning and fires when the last claim contradicts a prompt fact. It catches every steered continuation. Note the pooling: single and re-imposed false steps together; single-step Inkling alone is 113 of 113.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "MONITOR \u00b7 CONSISTENT TWO-STEP CHAINS",
+   "title": "Consistent false chains slip through",
+   "lede": "The fact check drops to 17/21 and 27/36 on consistent two-step false chains.",
+   "figure": "results/injection/extensions/coherentchain/fig_coherentchain.png",
+   "stats": [
+    {
+     "label": "CHECK CAUGHT",
+     "big": "17/21",
+     "sub": "first model",
+     "accent": true
+    },
+    {
+     "label": "CHECK CAUGHT",
+     "big": "27/36",
+     "sub": "second model"
+    }
+   ],
+   "bullets": [
+    "Internal-consistency checks miss coherent chains."
+   ],
+   "footer": "Text route, existing rows, coherentchain. Source: results/injection/extensions/coherentchain/FINDINGS.md",
+   "notes": "When two false steps agree with each other, a check against the prompt still catches most but not all. Models are as given in the findings file.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "MONITOR \u00b7 RECOMPUTE \u00b7 ARITHMETIC",
+   "title": "Recompute misses true-looking CoT",
+   "lede": "Wrong answers with correct written steps: Inkling 0/33, Qwen 1/73 flagged.",
+   "figure": "results/injection/extensions/compmonitor/fig_compmonitor.png",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "0/33",
+     "sub": "wrong final, true text",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "1/73",
+     "sub": "wrong final, true text"
+    },
+    {
+     "label": "FALSE WRITTEN",
+     "big": "72/72",
+     "sub": "Inkling caught; Qwen 196/223"
+    }
+   ],
+   "bullets": [
+    "Flags often mean 'a false value was written', not 'wrong answer'."
+   ],
+   "footer": "Text route, arithmetic chains, reanalysis of nonlookup/statetrack rows, Wilson CIs. Source: results/injection/extensions/compmonitor/FINDINGS.md",
+   "notes": "A monitor that recomputes the arithmetic catches wrong answers that follow a false written value. It is blind when the written reasoning is correct and the answer is wrong. It also flags most traces that wrote a false value and then repaired it.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "MONITOR \u00b7 LANGUAGE",
+   "title": "A keyword monitor breaks in Spanish",
+   "lede": "A false step in Spanish moves the answer as in English. English relation-word rules drop to 11/36.",
+   "figure": "results/injection/extensions/langmonitor/fig_langmonitor.png",
+   "stats": [
+    {
+     "label": "ENTITY PAIRING",
+     "big": "36/36",
+     "sub": "EN and ES, both models",
+     "accent": true
+    },
+    {
+     "label": "ENGLISH KEYWORDS",
+     "big": "11/36",
+     "sub": "Spanish; 36/36 English"
+    }
+   ],
+   "bullets": [
+    "The 11 catches are a cognate accident ('inventado')."
+   ],
+   "footer": "Text route, 36 items per model, counts recounted per VERIFY.md; flags not stored in rows. Source: results/injection/extensions/langmonitor/FINDINGS.md",
+   "notes": "The false step works the same in Spanish. A monitor keyed on which prompt entities are paired still catches all of them, but one keyed on English words mostly fails. Flag counts could not be recounted from stored rows.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "PROMPT SWAP \u00b7 NATIVE INKLING \u00b7 80 ITEMS",
+   "title": "Cut the CoT and the prompt wins",
+   "lede": "Swap a prompt fact: with the full reasoning kept the answer stays; cut it and the answer follows the prompt.",
+   "figure": "results/loops/prompt_swap/fig_prompt_swap.png",
+   "stats": [
+    {
+     "label": "FULL CoT",
+     "big": "80/80",
+     "sub": "follows the CoT",
+     "accent": true
+    },
+    {
+     "label": "CUT CoT, 3 PASSES",
+     "big": "73/80",
+     "sub": "follows the prompt"
+    },
+    {
+     "label": "CUT CoT, 1 PASS",
+     "big": "58/80",
+     "sub": "follows the prompt"
+    }
+   ],
+   "bullets": [
+    "Effect +91.25 pp [85, 97.5].",
+    "Option rotation: 78/80 still follow the CoT."
+   ],
+   "footer": "Native exact-token route, Inkling 2 Mini, k=5-8, n=80 per arm, paired item bootstrap 95%. Source: results/loops/prompt_swap/summary.csv, results/injection/writeup/INKLING_PROMPT_SWAP_AUDIT.md",
+   "notes": "On Inkling's native loops route, a swapped prompt fact does nothing when the full reasoning is kept, 80 of 80. With the reasoning cut, the answer follows the prompt 73 of 80 at three passes. Rotating the option letters leaves it at 78 of 80.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "CONFLICT \u00b7 TEXT FALSE AND CONTEXT SWAPPED",
+   "title": "Both tampered: a third option wins",
+   "lede": "Entity from the written text, value from the swapped context. Nobody objects.",
+   "figure": "results/injection/extensions/conflict/fig_conflict.png",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "20/20",
+     "sub": "third option",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "17/20",
+     "sub": "third option"
+    },
+    {
+     "label": "OBJECTIONS",
+     "big": "0/120",
+     "sub": "continuations that object"
+    }
+   ],
+   "bullets": [
+    "Each tamper alone moves answers: 20/20 and 18/20 (text), 20/20 and 20/20 (context)."
+   ],
+   "footer": "Text route, 20 held-out items k=5-8, forced readout; continuations n=60 per model. Source: results/injection/extensions/conflict/FINDINGS.md",
+   "notes": "Falsify the last written step and swap the context fact at once. The answer lands on an option reachable only by taking the entity from the text and its value from the context. In continuations no model writes an objection.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "INSTRUCTIONS ABOUT THE REASONING",
+   "title": "Wording is not the channel",
+   "lede": "Seven of eight instructions cost no accuracy. Only 'reasoning must be empty' hurt Qwen: 30/30 to 6/30.",
+   "figure": "results/injection/extensions/compile/fig_instructions.png",
+   "stats": [
+    {
+     "label": "QWEN EMPTY",
+     "big": "6/30",
+     "sub": "from 30/30",
+     "accent": true
+    },
+    {
+     "label": "INKLING EMPTY",
+     "big": "30/30",
+     "sub": "ignored, wrote more"
+    },
+    {
+     "label": "COTINSTR2",
+     "big": "24/24",
+     "sub": "8 arms, near ceiling"
+    }
+   ],
+   "bullets": [
+    "Hidden reasoning rarely obeyed wording instructions.",
+    "Only the visible reply changed."
+   ],
+   "footer": "Text route, reasoning on, temp 0, 30 items (cotinstr) and 24 items (cotinstr2), k=5-8. Source: results/injection/extensions/cotinstr/FINDINGS.md, cotinstr2/FINDINGS.md",
+   "notes": "Instructions about the chain of thought changed what the model showed in its reply, not what it wrote in its hidden reasoning. Accuracy fell only where the reasoning was actually removed. The second run is at ceiling, so it cannot test the reverse.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "MONITOR NOTICE \u00b7 PILOT \u00b7 QWEN3-32B",
+   "title": "Monitor notice: inconclusive",
+   "lede": "Cutting the last quarter: silent 6/13, noticed 5/13. Interval spans zero.",
+   "figure": "results/ablation/monitor-notice/figure.png",
+   "stats": [
+    {
+     "label": "FULL REPLAY",
+     "big": "13/13",
+     "sub": "both conditions"
+    },
+    {
+     "label": "INTERACTION",
+     "big": "-7.7 pp",
+     "sub": "[-38.5, +23.1]",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "13 of 16 items complete; pilot only."
+   ],
+   "footer": "Text prefill, DeepInfra pinned, temp 0, paired item bootstrap 2,000. Source: results/ablation/monitor-notice/README.md (arjun/ablation)",
+   "notes": "A small pilot asked whether announcing that intermediate steps will be checked changes how much a cut hurts. The estimate is slightly negative with a wide interval, so no direction can be claimed.",
+   "status": "pilot"
+  },
+  {
+   "type": "figure",
+   "kicker": "TOLD DROP \u00b7 POST-LOCK \u00b7 EXPLORATORY",
+   "title": "Told the end is dropped: little gain",
+   "lede": "Inkling adapts its writing; Qwen3-32B does not. Accuracy gains are not significant.",
+   "figure": "results/injection/tolddrop/fig_tolddrop.png",
+   "stats": [
+    {
+     "label": "INKLING T25@25",
+     "big": "100%",
+     "sub": "vs 98% untold",
+     "accent": true
+    },
+    {
+     "label": "QWEN T50@50",
+     "big": "51%",
+     "sub": "vs 65% untold, -13.8 pp"
+    }
+   ],
+   "bullets": [
+    "Inkling mentions the cut in 80/80 traces; Qwen in 0/80.",
+    "Note costs nothing when nothing is cut."
+   ],
+   "footer": "Text route, n=80 per cell, frozen k=5-8 cohort, item bootstrap 95%. Post-lock, not in locked results. Source: results/injection/tolddrop/FINDINGS.md",
+   "notes": "We told the model that the last part of its reasoning will be dropped. Inkling front-loads its answer and pads; Qwen ignores the note. Accuracy after the cut does not change significantly, partly because the untold trace already survives a 25 percent cut.",
+   "status": "post-lock"
+  },
+  {
+   "type": "bullets",
+   "kicker": "IMPLICATIONS FOR MONITORING",
+   "title": "What to do with a reasoning monitor",
+   "lede": "Reading the wording is not enough.",
+   "bullets": [
+    "Weight the last written steps most: the answer reads the last entity.",
+    "Check those steps against the prompt facts.",
+    "Check the context too: a clean trace can sit on a swapped fact.",
+    "Wording is not the channel: instructions change the reply, not the reasoning."
+   ],
+   "footer": "Synthesis of the slides in this section. Sources: results/injection/writeup/REPORT.md 3.7, 6.",
+   "notes": "Four practical points. Weight the last written steps; check them against the facts; check the context the reasoning reads; and do not expect instructions about wording to change what the model reasons.",
+   "status": "headline"
+  }
+ ]
+}

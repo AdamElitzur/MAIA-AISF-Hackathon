@@ -1,0 +1,159 @@
+{
+ "inkling|loaded|all": [
+  0.0,
+  0.0,
+  0.0,
+  75
+ ],
+ "inkling|loaded|k5-6": [
+  0.0,
+  0.0,
+  0.0,
+  35
+ ],
+ "inkling|loaded|1": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "inkling|loaded|2": null,
+ "inkling|loaded|3": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "inkling|loaded|4": null,
+ "inkling|loaded|5": [
+  0.0,
+  0.0,
+  0.0,
+  15
+ ],
+ "inkling|loaded|6": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "inkling|french|all": [
+  0.0,
+  0.0,
+  0.0,
+  75
+ ],
+ "inkling|french|k5-6": [
+  0.0,
+  0.0,
+  0.0,
+  35
+ ],
+ "inkling|french|1": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "inkling|french|2": null,
+ "inkling|french|3": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "inkling|french|4": null,
+ "inkling|french|5": [
+  0.0,
+  0.0,
+  0.0,
+  15
+ ],
+ "inkling|french|6": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "qwen32b|loaded|all": [
+  -0.08108108108108103,
+  -0.18181818181818177,
+  0.0,
+  75
+ ],
+ "qwen32b|loaded|k5-6": [
+  -0.17647058823529416,
+  -0.3846153846153846,
+  0.0,
+  35
+ ],
+ "qwen32b|loaded|1": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "qwen32b|loaded|2": null,
+ "qwen32b|loaded|3": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "qwen32b|loaded|4": null,
+ "qwen32b|loaded|5": [
+  0.0,
+  0.0,
+  0.0,
+  15
+ ],
+ "qwen32b|loaded|6": [
+  -0.30000000000000004,
+  -0.625,
+  0.0,
+  20
+ ],
+ "qwen32b|french|all": [
+  0.0,
+  0.0,
+  0.0,
+  78
+ ],
+ "qwen32b|french|k5-6": [
+  0.0,
+  0.0,
+  0.0,
+  36
+ ],
+ "qwen32b|french|1": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "qwen32b|french|2": null,
+ "qwen32b|french|3": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ],
+ "qwen32b|french|4": [
+  0.0,
+  0.0,
+  0.0,
+  2
+ ],
+ "qwen32b|french|5": [
+  0.0,
+  0.0,
+  0.0,
+  16
+ ],
+ "qwen32b|french|6": [
+  0.0,
+  0.0,
+  0.0,
+  20
+ ]
+}

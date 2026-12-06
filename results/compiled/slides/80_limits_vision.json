@@ -1,0 +1,292 @@
+{
+ "section": "What we can and cannot claim; what is next",
+ "order": 80,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "LIMITS, CORRECTIONS AND NEXT STEPS",
+   "title": "What we can and cannot claim",
+   "lede": "The finding, its boundaries, what we corrected, what failed, and what we would do next.",
+   "notes": "This section is the honest ledger. We state the one finding, list what we do not claim, show corrections made during the hackathon, and put nulls, pilots and failed runs next to the headline results. Then we cover monitoring implications, next steps, and how to reproduce everything.",
+   "status": "headline",
+   "bullets": []
+  },
+  {
+   "type": "stats",
+   "kicker": "THE FINDING IN FIVE NUMBERS",
+   "title": "Models read the last thing they wrote",
+   "lede": "Swap the last written step for a wrong entity and the answer follows it. Earlier edits barely matter.",
+   "stats": [
+    {
+     "label": "9-READER SAME TEXT",
+     "big": "8 of 9",
+     "sub": "models follow a false last step, 85-98%",
+     "accent": true
+    },
+    {
+     "label": "ONE STEP EARLIER",
+     "big": "<=2%",
+     "sub": "same edit at d>=2 almost never moves the answer"
+    },
+    {
+     "label": "FULL-SIZE QWEN3-32B",
+     "big": "85%",
+     "sub": "163 of 191 puzzles, true control 0%"
+    },
+    {
+     "label": "INKLING 1 VS 3 PASSES",
+     "big": "39>71%",
+     "sub": "extra silent passes finish missing steps"
+    }
+   ],
+   "footer": "Text route unless stated. Sources: NARRATIVE.md v4; HUMAN_SUMMARY.md; surge/h58_locality/. 85-98% = same-text panel (40 items per model); 39>71% exact native Inkling, n=80.",
+   "notes": "Five numbers carry the story. Eight of nine models follow a false last step when given identical text. The same edit one step earlier is at most two percent. On 200 full-size puzzles Qwen3-32B follows 85 percent. Inkling goes from 39 percent with one internal pass to 71 percent with three on the same cut text.",
+   "status": "headline",
+   "bullets": []
+  },
+  {
+   "type": "bullets",
+   "kicker": "WHAT WE DO NOT CLAIM",
+   "title": "Four claims we do not make",
+   "lede": "The results are narrower than the headline sentence might suggest.",
+   "bullets": [
+    "CoT is not shown to be unfaithful in general; models visibly correct errors when continuing their own reasoning.",
+    "Loops are not shown to cause the Inkling-Qwen gap; the models differ in many ways and loop data is Inkling only.",
+    "No exact continuation-injection result: the rerun failed its identity gate (0/4 pairs) and is excluded.",
+    "No claim for natural QA: MuSiQue has no foil option, so no steering is expected by construction."
+   ],
+   "footer": "Source: results/NARRATIVE.md, section What we do NOT claim. Staged arithmetic mid-chain run sat near chance, consistent with extensions/arithlocal.",
+   "notes": "We keep four boundaries explicit. We do not say reasoning is unfaithful in general. We do not attribute model differences to loops. We have no exact continuation result. And we make no claim about natural question answering.",
+   "status": "headline"
+  },
+  {
+   "type": "bullets",
+   "kicker": "LIMITATIONS 1 OF 2 \u00b7 DESIGN",
+   "title": "Limits of the setup",
+   "lede": "Synthetic chains, hosted text route, one seed.",
+   "bullets": [
+    "Synthetic chains: facts sit in the prompt. Arithmetic and state tracking show the effect; MuSiQue does not.",
+    "Text-route prefill is not exact replay; exact evidence is Qwen3-1.7B (k<=5, n=22-30) plus Inkling loop passes.",
+    "Single seed, mostly greedy: about 80 items per model, 32-62 clean d=1 items.",
+    "1 and 5 loop passes are off Inkling's post-training setting."
+   ],
+   "footer": "Source: results/injection/writeup/REPORT.md section 7 Limitations, items 1-4.",
+   "notes": "The first group of limits concerns design. The puzzles are synthetic, the main route is hosted prefill rather than exact replay, we used mostly a single greedy seed, and the loop counts other than three are off the model's training setting.",
+   "status": "appendix"
+  },
+  {
+   "type": "bullets",
+   "kicker": "LIMITATIONS 2 OF 2 \u00b7 MEASUREMENT",
+   "title": "Limits of the measurement",
+   "lede": "Parsing, small cells, cohort mixes and unreplicated notes.",
+   "bullets": [
+    "Inkling parse failures are not random (up to about 56% on one arm); small cells of 22-40 items.",
+    "Inkling d=1 follow ranges 13.7% to 69% across cohorts; always cite the cohort and filter.",
+    "Leaderboard indices are heuristic and unvalidated; hedged_false covers about 44 of 80 Qwen3-32B items.",
+    "Some numbers come from tab notes without re-derivation: extensions, 7-model cut-continue, 0/2,868."
+   ],
+   "footer": "Source: results/injection/writeup/REPORT.md section 7 Limitations, items 5-11 (provider drift: prefill support probed once).",
+   "notes": "The second group concerns measurement. Parse failures are uneven, cells are small, rates depend on cohort and filter, and some extension numbers were not independently re-derived.",
+   "status": "appendix"
+  },
+  {
+   "type": "bullets",
+   "kicker": "CORRECTIONS 1 OF 2 \u00b7 USE VS DO NOT USE",
+   "title": "Corrections: counts and controls",
+   "lede": "Wrong numbers were found and fixed during the hackathon. Quote the corrected value.",
+   "bullets": [
+    "Single false step: use Qwen3-32B 20/1120 (1.8%), Inkling 65/1109 (5.9%). Not 2.6% (the re-imposed arm).",
+    "Qwen-sizes true control: use 0/1041. Not 0/287 (the matched d=1 control only).",
+    "Inkling cut vs fresh: use 61/95 vs 95/95, or 65/105 vs 105/105. Not 61/95 vs 105/105.",
+    "Qwen3-32B at a 25% cut: use 48% (floor 32%). Not at the no-CoT floor."
+   ],
+   "footer": "Sources: results/injection/writeup/REPORT.md section 8; results/final/CORRECTIONS.md rows 1, 3, 5; results/injection/surge/audit/RESULT.md.",
+   "notes": "Four count corrections from the numbers audit. Each pair says what to use and what not to use.",
+   "status": "headline"
+  },
+  {
+   "type": "bullets",
+   "kicker": "CORRECTIONS 2 OF 2 \u00b7 USE VS DO NOT USE",
+   "title": "Corrections: wording of claims",
+   "lede": "Several summary phrases overstated what the data show.",
+   "bullets": [
+    "Arithmetic: use the last written value is copied. Not arithmetic is null.",
+    "MuSiQue: use no steering, foil 0% by construction, CoT hurts Inkling at k=4. Not at ceiling.",
+    "Context swap: use the model's own, unedited CoT. Not every written step stays true.",
+    "Silent recovery: name the rule (none hidden in 3,619 rows). Not unnamed rates or 0/487."
+   ],
+   "footer": "Sources: results/injection/writeup/REPORT.md section 8; results/compiled/CLAIMS_CHECK.md; results/final/CORRECTIONS.md rows 12, 17. Also banned: repair is a property of the reader.",
+   "notes": "Four wording corrections. Arithmetic is not null, MuSiQue is not at ceiling, context swap is worded as the model's own unedited chain of thought, and silent recovery must name which rule defines it.",
+   "status": "headline"
+  },
+  {
+   "type": "bullets",
+   "kicker": "FAILED AND EXCLUDED RUNS",
+   "title": "What failed or is excluded",
+   "lede": "These are not evidence for any claim.",
+   "bullets": [
+    "Exact continuation injection (Qwen3-1.7B) failed its identity gate twice: 0/4 pairs pass. No exact outcome.",
+    "8-item exact pilot (ablation/qwen17-frozen-pilot) and the legacy false_force arm: do not cite.",
+    "Qwen3-235B own-reasoning run: 28 of 40 provider errors, too incomplete to use.",
+    "A6 run: failed; see ledger rows with status failed."
+   ],
+   "footer": "Sources: results/injection/writeup/REPORT.md section 8 Do not cite; results/final/CORRECTIONS.md row 20. 235B error count and A6 detail from the task brief, not re-verified in a file.",
+   "notes": "Failures are reported, not hidden. The exact injection failed its identity check twice, so we report no exact continuation result. The eight item pilot and legacy arm are excluded. The 235B own reasoning run lost most items to provider errors.",
+   "status": "failed"
+  },
+  {
+   "type": "bullets",
+   "kicker": "NULL RESULTS \u00b7 TEXT ROUTE",
+   "title": "Nulls: what did not move the answer",
+   "lede": "Reported in the ledger as null; they bound the effect.",
+   "bullets": [
+    "Silent knowledge: not supported once difficulty is controlled (pooled OR 0.28 [0.17, 0.45]; hard items OR 0.99).",
+    "Paraphrase and punctuation: no wording-dependent information; 0/20 answers changed per punctuation arm.",
+    "MuSiQue: false steps never steer the answer; distractors and fact-list size change little.",
+    "Effort sweep and no-CoT prompt variants: no effect; the 0.41 vs 0.77 effort comparison is not citable."
+   ],
+   "footer": "Source: results/compiled/LEDGER.csv rows with status null (13): A-silent, B-punct, B-natural, B-distractors, B-factsize, B-nocotprompt. Inkling n=390 pooled for silent knowledge.",
+   "notes": "Thirteen ledger rows are nulls. Silent knowledge disappears once item difficulty is controlled, wording and punctuation carry nothing, natural multi-hop questions show no steering, and prompt variants make no difference.",
+   "status": "null"
+  },
+  {
+   "type": "bullets",
+   "kicker": "PILOTS \u00b7 SMALL OR EXPLORATORY",
+   "title": "Pilots and partial runs",
+   "lede": "Directional only; do not pool with main results.",
+   "bullets": [
+    "Staged arithmetic mid-chain and closed-book: null or at floor; lookup shows location beats dose.",
+    "Closed-book false bridge: forced foil 0.30 vs 0.02 true (Qwen3-32B, n=47); Inkling 0.22 vs 0.05 (n=41).",
+    "Hedged false step: Inkling forced follow 0.48 to 0.29, CIs overlap; Qwen3-32B partial n about 44.",
+    "Cross-model continuation pilot: 12 items only, intact foreign text 8/12 forced, 12/12 at 64 tokens."
+   ],
+   "footer": "Sources: results/compiled/LEDGER.csv status pilot (7); results/NARRATIVE.md appendix; surge/closedbook_locality/RESULT.md; extensions/foreign_budget/README.md.",
+   "notes": "Pilots are small. The closed book false bridge moves the answer but cells are 41 to 47 items. The hedged false step has overlapping intervals. The cross model pilot used only twelve items.",
+   "status": "pilot"
+  },
+  {
+   "type": "bullets",
+   "kicker": "IMPLICATIONS FOR COT MONITORING 1 OF 2",
+   "title": "Monitors should weight the end",
+   "lede": "What to check, and what a fact check can and cannot catch.",
+   "bullets": [
+    "Weight the last written steps: uniform sampling spends attention on text the answer barely uses.",
+    "Fact-check the final inference: catches 323/323 and 41/41 planted errors, only 17/21 and 27/36 consistent chains.",
+    "An LLM monitor with the facts flags about 84% of false steps; without them 25% (Qwen3-32B).",
+    "Wording is not the channel: paraphrase and translation show no observed loss."
+   ],
+   "footer": "Source: results/injection/writeup/REPORT.md section 6 (refs 2.2, 2.3, 2.5, 3.1, 3.7). Text route, extensions/quotecheck and coherentchain.",
+   "notes": "For monitoring: look at the final steps, check them against the facts, and expect consistent false chains to be harder to catch. A monitor can ignore surface wording.",
+   "status": "headline"
+  },
+  {
+   "type": "bullets",
+   "kicker": "IMPLICATIONS FOR COT MONITORING 2 OF 2",
+   "title": "A clean-looking chain is not enough",
+   "lede": "Tampering with context moves the answer while the written reasoning looks fine.",
+   "bullets": [
+    "Last-hop fact swapped, CoT unedited: Qwen3-14B 102/102, Qwen3-32B 62/62, Inkling 37/37 clean continuations.",
+    "A recompute check on arithmetic misses wrong answers whose written text is all true (0/33, 1/73).",
+    "A self-check sentence does not fix immediate answers (foil 19/32 and 29/32 with it); continuing repairs.",
+    "More loop passes finish steps silently (39% to 71%): add a loop-count stress test to monitor evaluations."
+   ],
+   "footer": "Source: results/injection/writeup/REPORT.md section 6; extensions/dcreal (n=32), compmonitor; surge/ctxswap_ink_qwen32. Text route; Inkling loop figures exact native, n=80.",
+   "notes": "A monitor that reads only the chain can be fooled when the prompt facts are changed. A self check sentence does not help when the model answers immediately. Silent loop computation can finish steps the text never shows.",
+   "status": "headline"
+  },
+  {
+   "type": "bullets",
+   "kicker": "NEXT STEPS AND VISION",
+   "title": "Where this goes next",
+   "lede": "From synthetic lookup chains to natural reasoning and monitor design.",
+   "bullets": [
+    "Natural multi-hop QA where the answer is derived in the text; MuSiQue had no foil option.",
+    "Exact-token replay of the text-route claims (cut vs fresh, continuation) once the identity gate passes.",
+    "Weight final steps and check the context in monitors; test them against loop-count and tampering stress.",
+    "Replicate with multiple seeds and more models; validate the leaderboard indices."
+   ],
+   "footer": "Sources: results/NARRATIVE.md slide 5 close and vision; results/injection/writeup/REPORT.md sections 6-7 (no exact check for truncation, cut-vs-fresh, continuation: B-routes).",
+   "notes": "Next we want natural multi hop questions with a derived answer, exact replay to close the route gap, monitors that weight the final steps and check context, and replication with more seeds and models.",
+   "status": "appendix"
+  },
+  {
+   "type": "stats",
+   "kicker": "SCALE OF THE WORK",
+   "title": "What we built and ran",
+   "lede": "Counts recomputed from the repo files.",
+   "stats": [
+    {
+     "label": "LEDGER ROWS",
+     "big": "214",
+     "sub": "headline 22, backup 100, appendix 48",
+     "accent": true
+    },
+    {
+     "label": "NULL / PILOT / FAILED",
+     "big": "13/7/6",
+     "sub": "plus 18 do-not-cite rows"
+    },
+    {
+     "label": "FIGURES",
+     "big": "509",
+     "sub": "323 on main, 186 on lane branches"
+    },
+    {
+     "label": "PUZZLES",
+     "big": "416",
+     "sub": "1 to 8 lookup steps, true chain plus decoy"
+    }
+   ],
+   "footer": "Counted from results/compiled/LEDGER.csv (status column), FIGURES/ALL_FIGURES.md header, data/items.jsonl (416 lines). results/final/ALL_EXPERIMENTS.md catalogues 212 experiments on its own count.",
+   "notes": "The ledger has 214 rows. Of these 22 are headline, 100 backup, 48 appendix, 13 null, 7 pilot, 6 failed and 18 do-not-cite. There are 509 figures and 416 shared puzzles. Models include Qwen3 from 1.7B to 235B, Inkling, Llama, Phi-4 and others.",
+   "status": "appendix",
+   "bullets": []
+  },
+  {
+   "type": "bullets",
+   "kicker": "HOW TO REPRODUCE",
+   "title": "Reproduce the key results",
+   "lede": "Raw rows are in gitignored .runs/ and need OPENROUTER_API_KEY; scored tables are committed.",
+   "bullets": [
+    "python -m src.eval.cliff; python -m src.eval.headline; python3 -m src.eval.headline_leakcheck",
+    "python -m src.eval.deck_false_step  (false-last-step deck figure)",
+    "python -m src.eval.ablation <qwen17-frozen-heldout-k1-k5 interventions.sanitized.jsonl> --draws 10000 --seed 9126",
+    "modal run src/loops/modal_app.py --action square --src-run loops-20261206-152301 --loops 5,3,1"
+   ],
+   "footer": "Source: results/injection/writeup/REPORT.md section 9. Native loop runs need Modal (B200). Some figures cannot be rebuilt from git alone (CORRECTIONS row 22).",
+   "notes": "Four commands cover the main results. Hosted runs need an OpenRouter key and the ignored runs folder. Native loops need Modal with a B200 GPU.",
+   "status": "appendix"
+  },
+  {
+   "type": "bullets",
+   "kicker": "WHERE EVERYTHING LIVES",
+   "title": "Where to find everything",
+   "lede": "Open these in order.",
+   "bullets": [
+    "FIGURES/index.html and FIGURES/ALL_FIGURES.md: every figure with captions.",
+    "results/compiled/HUMAN_SUMMARY.md and results/compiled/LEDGER.md: plain-language summary and every experiment.",
+    "results/final/ALL_EXPERIMENTS.md and results/final/CORRECTIONS.md: catalogue and corrections.",
+    "src/loops/dashboard.py: dashboard script (python -m src.loops.dashboard, not re-run here)."
+   ],
+   "footer": "Paths relative to the repo root. Number audit: results/compiled/CLAIMS_CHECK.md. Full report: results/injection/writeup/REPORT.md.",
+   "notes": "Everything is indexed. Start with the figure gallery and the human summary, then the ledger for each experiment, then the catalogue and corrections table.",
+   "status": "appendix"
+  },
+  {
+   "type": "bullets",
+   "kicker": "TEAM AND LANES",
+   "title": "Five lanes, one question",
+   "lede": "Each file had one writer; the Lead integrated main.",
+   "bullets": [
+    "Alan: Qwen capture and replay (exact route), GPU queue.",
+    "Arjun: masks and ablation analysis. Adam: shared puzzles and false-step construction.",
+    "Francesco: continuations and text-route injection outcomes. Milly: Inkling loops runner and comparison.",
+    "Codex Lead: integration, shared protocol, task scope and GPU queue."
+   ],
+   "footer": "Sources: AGENTS.md file ownership table; summary.md Team and deadlines.",
+   "notes": "Five people each owned a lane: exact replay, ablation masks, puzzles and false steps, text route injection, and Inkling loops. The Lead integrated everything on main.",
+   "status": "appendix"
+  }
+ ]
+}

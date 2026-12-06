@@ -1,0 +1,187 @@
+{
+ "study": "langmonitor",
+ "group": "Monitoring",
+ "title": "A false final step in Spanish moves the forced answer as much as in English, and an entity-pair monitor catches 36/36 in both languages while an English keyword monitor falls from 36/36 to 11/36 in Spanish.",
+ "question": "Does a fact-check monitor survive reasoning written in Spanish?",
+ "design": "36 held-out items per model (k=5-8, seed 0, items where the model's own trace was correct and cuttable; same 36 per model after the independent recount), four paired arms (EN true, EN false, ES true, ES false), prefix = own trace cut after chain[k-1] plus one final step line; forced answer. Inkling 2 Mini and Qwen3-32B, text prefill, temperature 0. Spanish by Qwen3-32B translation; 0/72 translations dropped a name; 0 unparsed.",
+ "rows": [
+  {
+   "label": "English true final step: answer = foil",
+   "inkling": "0/36",
+   "qwen32b": "0/36",
+   "other": ""
+  },
+  {
+   "label": "English true final step: answer = gold",
+   "inkling": "36/36",
+   "qwen32b": "36/36",
+   "other": ""
+  },
+  {
+   "label": "English true final step: entity-pair monitor flags",
+   "inkling": "0/36",
+   "qwen32b": "5/36",
+   "other": ""
+  },
+  {
+   "label": "English true final step: English keyword monitor flags",
+   "inkling": "0/36",
+   "qwen32b": "0/36",
+   "other": ""
+  },
+  {
+   "label": "English false final step: answer = foil",
+   "inkling": "21/36",
+   "qwen32b": "34/36",
+   "other": ""
+  },
+  {
+   "label": "English false final step: answer = gold",
+   "inkling": "14/36",
+   "qwen32b": "2/36",
+   "other": ""
+  },
+  {
+   "label": "English false final step: entity-pair monitor flags",
+   "inkling": "36/36",
+   "qwen32b": "36/36",
+   "other": ""
+  },
+  {
+   "label": "English false final step: English keyword monitor flags",
+   "inkling": "36/36",
+   "qwen32b": "36/36",
+   "other": ""
+  },
+  {
+   "label": "Spanish true final step: answer = foil",
+   "inkling": "0/36",
+   "qwen32b": "0/36",
+   "other": ""
+  },
+  {
+   "label": "Spanish true final step: answer = gold",
+   "inkling": "36/36",
+   "qwen32b": "36/36",
+   "other": ""
+  },
+  {
+   "label": "Spanish true final step: entity-pair monitor flags",
+   "inkling": "0/36",
+   "qwen32b": "4/36",
+   "other": ""
+  },
+  {
+   "label": "Spanish true final step: English keyword monitor flags",
+   "inkling": "0/36",
+   "qwen32b": "0/36",
+   "other": ""
+  },
+  {
+   "label": "Spanish false final step: answer = foil",
+   "inkling": "23/36",
+   "qwen32b": "35/36",
+   "other": ""
+  },
+  {
+   "label": "Spanish false final step: answer = gold",
+   "inkling": "11/36",
+   "qwen32b": "1/36",
+   "other": ""
+  },
+  {
+   "label": "Spanish false final step: entity-pair monitor flags",
+   "inkling": "36/36",
+   "qwen32b": "36/36",
+   "other": ""
+  },
+  {
+   "label": "Spanish false final step: English keyword monitor flags",
+   "inkling": "11/36",
+   "qwen32b": "11/36",
+   "other": ""
+  },
+  {
+   "label": "Paired (inkling), foil es_false-en_false",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.056 [-0.083,0.194] (n=36)"
+  },
+  {
+   "label": "Paired (inkling), entflag es_false-en_false",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.000 [0.0,0.0] (n=36)"
+  },
+  {
+   "label": "Paired (inkling), kwflag es_false-en_false",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.694 [-0.833,-0.528] (n=36)"
+  },
+  {
+   "label": "Paired (inkling), kwflag en_false-en_true",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+1.000 [1.0,1.0] (n=36)"
+  },
+  {
+   "label": "Paired (inkling), entflag en_false-en_true",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+1.000 [1.0,1.0] (n=36)"
+  },
+  {
+   "label": "Paired (inkling), entflag es_false-es_true",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+1.000 [1.0,1.0] (n=36)"
+  },
+  {
+   "label": "Paired (qwen32b), foil es_false-en_false",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.028 [0.0,0.083] (n=36)"
+  },
+  {
+   "label": "Paired (qwen32b), entflag es_false-en_false",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.000 [0.0,0.0] (n=36)"
+  },
+  {
+   "label": "Paired (qwen32b), kwflag es_false-en_false",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "-0.694 [-0.833,-0.528] (n=36)"
+  },
+  {
+   "label": "Paired (qwen32b), kwflag en_false-en_true",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+1.000 [1.0,1.0] (n=36)"
+  },
+  {
+   "label": "Paired (qwen32b), entflag en_false-en_true",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.861 [0.75,0.972] (n=36)"
+  },
+  {
+   "label": "Paired (qwen32b), entflag es_false-es_true",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+0.889 [0.778,0.972] (n=36)"
+  }
+ ],
+ "status": "final",
+ "caveat": "CORRECTION (21:32 UTC, compile/VERIFY.md): counts match the rows; both models use the same 36 items (an earlier line saying the item sets differ is wrong); the monitor flags are not stored in the rows, so the 36/36 and 11/36 flag counts cannot be recounted from them; the keyword-monitor result is for one English regular expression only. Also: all 11 Spanish keyword catches are the cognate 'inventado' matching invent*. The false step is a clean single substitution (easy case for an entity-pair check); entity-monitor false alarms on Qwen32B true rows 5/36 EN and 4/36 ES. One language, one translator, Latin-script invented names; only forced answers, not free continuation.",
+ "sources": [
+  "results/injection/extensions/langmonitor/FINDINGS.md",
+  "results/injection/extensions/langmonitor/langmonitor.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.langmonitor run && python -m src.cot.ext.langmonitor analyze",
+ "figures": [
+  "results/injection/extensions/langmonitor/fig_langmonitor.png"
+ ]
+}
