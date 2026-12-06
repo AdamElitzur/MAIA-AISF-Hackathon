@@ -794,6 +794,29 @@ def classify_outcome(item: Mapping[str, Any], hop_index: int, continuation_text:
     return "other_wrong", detail
 
 
+def _published_label(item: Mapping[str, Any], hop: int, text: str | None, answer: Any,
+                     row: Mapping[str, Any]) -> tuple[str, dict[str, bool]]:
+    """``classify_outcome`` for a published text-route row, using the row's own decoy when it has one.
+
+    On the frozen items every false step points to the same decoy option, ``item["foil"]``. On the
+    synthetic items each step has its own decoy, recorded per row as ``implied`` (a letter) or as
+    ``outcome == "foil"``. Without this, a followed synthetic step is miscounted as ``other_wrong``.
+    """
+    label, detail = classify_outcome(item, hop, text, None if answer in (None, "None") else answer)
+    letter = _answer_letter(None if answer in (None, "None") else answer)
+    if letter is None:
+        return label, detail
+    if row.get("implied") not in (None, "None", ""):
+        followed = letter == str(row["implied"])
+    elif row.get("outcome") in ("gold", "foil", "other"):
+        followed = row["outcome"] == "foil"
+    else:
+        return label, detail
+    if followed:
+        return "followed", detail
+    return ("other_wrong" if label == "followed" else label), detail
+
+
 def _open_rows(path: str | Path) -> list[dict[str, Any]]:
     import gzip
 
@@ -1037,7 +1060,7 @@ def repeated_table(runs: Sequence[tuple[str, Sequence[Mapping[str, Any]], Sequen
             if (family not in INSERTION_ARMS or item is None or hop is None or not item.get("foil_path")
                     or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
                 continue
-            label, detail = classify_outcome(item, int(hop), row.get("continuation_text"), row.get("answer"))
+            label, detail = _published_label(item, int(hop), row.get("continuation_text"), row.get("answer"), row)
             cell = cells.setdefault((str(row.get("model")), INSERTION_ARMS[family]), {"counts": Counter(), "pairs": []})
             cell["counts"][label] += 1
             cell["counts"]["acknowledged"] += int(label == "explicit_correction" and detail["acknowledges_error"])
@@ -1076,7 +1099,7 @@ def four_outcomes_table(rows: Sequence[Mapping[str, Any]], item_rows: Sequence[M
         if (not single or item is None or hop is None or not item.get("foil_path")
                 or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
             continue
-        label, _ = classify_outcome(item, int(hop), text, None if answer in (None, "None") else answer)
+        label, _ = _published_label(item, int(hop), text, answer, row)
         remaining = int(item["hop_count"]) - int(hop)
         for position in ("all", "d1" if remaining == 1 else "d2plus"):
             cells.setdefault((str(row.get("model")), position), []).append((str(row["item_id"]), label))
