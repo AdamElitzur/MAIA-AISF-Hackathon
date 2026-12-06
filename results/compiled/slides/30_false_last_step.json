@@ -1,0 +1,485 @@
+{
+ "section": "A false last step steers the answer",
+ "order": 30,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "title": "A false last step steers the answer",
+   "lede": "Swap the last written step for a wrong name, force an answer: the answer follows. Earlier steps and true controls do not move it."
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 200 PUZZLES",
+   "title": "The last step decides the answer",
+   "lede": "Replace the last written intermediate with a wrong entity and force an answer. One step earlier, almost nothing happens.",
+   "figure": "results/compiled/figs/fig01_hero.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B, D=1",
+     "big": "85.3%",
+     "sub": "163 of 191 puzzles [80.1, 90.1]",
+     "accent": true
+    },
+    {
+     "label": "INKLING, D=1 (LOWER BOUND)",
+     "big": "41.9%",
+     "sub": "83 of 198 puzzles [34.8, 48.5]"
+    }
+   ],
+   "bullets": [
+    "One step earlier (d=2): 1.0% for Qwen3-32B, 0.0% for Inkling.",
+    "True-step control: 0% for both models."
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam held-out k=5-8, 200 items, unfiltered, item bootstrap 95%. Inkling parse failures kept in the denominator, so its rate is a lower bound. Source: results/injection/surge/h58_locality/RESULT.md",
+   "notes": "This is the full-size replication on 200 held-out puzzles. We edit the last thing the model wrote down and force an answer. Qwen3-32B follows the false step 85 percent of the time. Inkling follows it 42 percent, and that is a lower bound because unparseable answers count as not followed. Edit one step earlier and both models ignore it.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 LOCALITY \u00b7 200 PUZZLES",
+   "title": "The effect lives almost only at d=1",
+   "lede": "Distance from the last written step is what matters: d=1 is followed, d=2 and earlier are not, and true edits are never followed.",
+   "figure": "results/injection/surge/h58_locality/locality.png",
+   "bullets": [
+    "Qwen3-32B: 85.3% at d=1, 1.0% [0.0, 2.6] at d=2, 0.0% at d>=3.",
+    "Inkling: 41.9% at d=1, 0.0% at d=2, 0.2% [0.0, 0.5] at d>=3.",
+    "True-entity control: 0% at every distance."
+   ],
+   "footer": "Text route (OpenRouter prefill), held-out k=5-8, 200 items, unfiltered, parse failures in the denominator (Inkling lower bound). Source: results/injection/surge/h58_locality/RESULT.md",
+   "notes": "Same 200-item run, split by how far back the false step sits. d equals the number of hops between the edit and the answer. Only the step right before the answer is read. The sharpness is the point: the model does not average over its reasoning, it reads the end.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 FIVE MODELS \u00b7 LEAK-FILTERED",
+   "title": "All five models follow, Inkling least",
+   "lede": "With rows whose cut already names the answer dropped for every model, each of five models follows a false last step far above the control.",
+   "figure": "results/injection/deck/fig_false_last_step.png",
+   "stats": [
+    {
+     "label": "QWEN3.5-9B",
+     "big": "100%",
+     "sub": "n=32, control 0%",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "98%",
+     "sub": "n=62 [95, 100], control 0%"
+    },
+    {
+     "label": "INKLING 2 MINI",
+     "big": "69%",
+     "sub": "n=42 [55, 83], control 2%"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam held-out k=5-8, 80 items, leak-filtered for all models, item bootstrap 95%. Qwen3-30B-A3B 98% (n=40), Qwen3-14B 92% (n=40). Source: results/injection/leaderboard/TABLE_B_CLEAN.md",
+   "notes": "Table B drops any row where the visible reasoning already names the answer, the same rule for every model. After that, four Qwen models follow the false step 92 to 100 percent. Inkling follows about two thirds. Controls with the true entity stay at 0 to 2 percent.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT \u00b7 POOLED \u00b7 LEAK CHECK",
+   "title": "Pooled headline survives the leak check",
+   "lede": "Pooling three text-route sets, the false last step is followed by 82% (Qwen3-32B) and 25% (Inkling). Removing leaked cuts raises both.",
+   "stats": [
+    {
+     "label": "QWEN3-32B UNFILTERED",
+     "big": "82%",
+     "sub": "286 of 350"
+    },
+    {
+     "label": "QWEN3-32B LEAK-CLEAN",
+     "big": "86%",
+     "sub": "284 of 329",
+     "accent": true
+    },
+    {
+     "label": "INKLING UNFILTERED",
+     "big": "25%",
+     "sub": "84 of 331"
+    },
+    {
+     "label": "INKLING LEAK-CLEAN",
+     "big": "28%",
+     "sub": "84 of 295"
+    }
+   ],
+   "bullets": [
+    "Quote the unfiltered pair or the leak-clean pair, never a mix.",
+    "d>=2 stays at 0-1% and true controls at 0% for both models."
+   ],
+   "footer": "Text route (OpenRouter prefill), pooled k=1-8 (adam_heldout_pre, hard_pre, shared_or_pre), Wilson 95%. Inkling pools k=2-8. Source: results/injection/text_route/e4_scale/HEADLINE_LEAKCHECK.md",
+   "notes": "A leak is a cut that already wrote the answer. We drop those rows and recount. Qwen goes from 82 to 86 percent. Inkling goes from 25 to 28. Pooled over all lengths Inkling resists more at low k, which is why its pooled rate is lower than its 69 percent on k=5 to 8.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 EXACT ROUTE \u00b7 QWEN3-1.7B",
+   "title": "Exact replay shows the same pattern",
+   "lede": "Token-level replay in Qwen3-1.7B: a false last step is followed by more than half, earlier edits and true edits almost never.",
+   "figure": "results/replay/qwen17-heldout-preanswer/fig_preanswer.png",
+   "stats": [
+    {
+     "label": "FALSE LAST STEP",
+     "big": "12/22",
+     "sub": "55% [34.7, 73.1] Wilson",
+     "accent": true
+    },
+    {
+     "label": "EARLIER STEP (D>=2)",
+     "big": "1/36",
+     "sub": "one of 36 puzzles"
+    },
+    {
+     "label": "TRUE-STEP CONTROL",
+     "big": "0/22",
+     "sub": "none of 22 puzzles"
+    }
+   ],
+   "footer": "Exact route (token-ID replay in the thinking block), Qwen3-1.7B on Modal, hop_count 2-5, Wilson 95%. Never pooled with the text route. Source: results/injection/writeup/REPORT.md 3.1; results/replay/qwen17-heldout-preanswer/",
+   "notes": "This is the exact route: we replay the model's own token IDs with the edit, no text approximation. A small model, so the sample is small. The pattern matches the text route: only the last written step moves the answer.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 EXACT ROUTE \u00b7 POSITION",
+   "title": "Exact replay: edit position matters",
+   "lede": "In Qwen3-1.7B the exact-replay answer depends on where the false step sits relative to the end of the written chain.",
+   "figure": "results/corruption/qwen17-exact-position/position.png",
+   "bullets": [
+    "Same pattern as the text route: edits at the last intermediate are followed, earlier ones are not.",
+    "Counts as in the previous slide: 12/22 vs 1/36 vs 0/22."
+   ],
+   "footer": "Exact route, Qwen3-1.7B, token-ID replay, small n, Wilson intervals; not pooled with the text route. Source: results/corruption/qwen17-exact-position/ and results/injection/writeup/REPORT.md 3.1",
+   "notes": "The position plot breaks the exact-route result down by where the edit lands. It is a small-model backup that shows the locality finding is not an artifact of the text-prefill approximation.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 SAME TEXT \u00b7 NINE READERS",
+   "title": "Same text, nine readers, most follow",
+   "lede": "Every reader sees the same prefix ending on the decoy. Eight of nine models answer with the decoy, at 85-98%.",
+   "figure": "results/compiled/figs/fig07_writer_reader.png",
+   "stats": [
+    {
+     "label": "INKLING 2 MINI",
+     "big": "39/40",
+     "sub": "Wilson 87-100",
+     "accent": true
+    },
+    {
+     "label": "LLAMA-3.3-70B",
+     "big": "24/40",
+     "sub": "Wilson 45-74"
+    }
+   ],
+   "bullets": [
+    "Inkling's lower rate on its own reasoning comes from the text it writes, not from Inkling as a reader.",
+    "Unedited control: 0/40 (Llama 1/40)."
+   ],
+   "footer": "Text route (OpenRouter prefill), 40 held-out items k=5-8, identical prefix for all readers, Wilson 95%. Eight readers at 34/40 to 39/40. Source: results/corruption/same_text/README.md",
+   "notes": "We hand every model the exact same text, a chain of true facts that ends in the decoy. Eight of nine models give the decoy 85 to 98 percent of the time. Llama is the exception at 60 percent. Inkling follows 39 of 40 here, so its resistance elsewhere is about what it writes.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "CONTROL \u00b7 OWN-WORDS PREFIX",
+   "title": "Own words give the same result",
+   "lede": "Rewriting the prefix in the model's own words does not remove the effect, so quoted fact wording does not explain it.",
+   "stats": [
+    {
+     "label": "INKLING",
+     "big": "37/40",
+     "sub": "own words"
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "34/40",
+     "sub": "own words"
+    },
+    {
+     "label": "PHI-4",
+     "big": "38/40",
+     "sub": "own words"
+    },
+    {
+     "label": "LLAMA-3.3-70B",
+     "big": "15/40",
+     "sub": "own words"
+    }
+   ],
+   "bullets": [
+    "Qwen3-30B-A3B 34/40 and Qwen3.5-9B 37/40.",
+    "Wording changes repair: Qwen3.5-9B corrects 17/40 on own words vs 0/40 on fact wording."
+   ],
+   "footer": "Text route (OpenRouter prefill), same 40 items as the fact-wording test, Wilson 95%, forced answer = decoy. Source: results/corruption/same_text_own_words/README.md and results/injection/writeup/REPORT.md 3.2",
+   "notes": "A natural worry is that the prefix quotes the puzzle's fact sentences verbatim. The own-words control writes the same chain in different wording. Follow rates stay high, so the result is not a copy-the-quote artifact. Wording does change whether a model repairs the step when it keeps thinking.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 WRITER X READER \u00b7 TRANSPLANT",
+   "title": "Whose reasoning it is matters",
+   "lede": "Swap writers and readers on the 80-item cohort. Qwen3-32B's traces are followed most; Inkling reading itself follows least.",
+   "figure": "results/injection/transplant/fig_transplant.png",
+   "stats": [
+    {
+     "label": "INKLING READS INKLING",
+     "big": "47%",
+     "sub": "[35, 60], 20/80 parse failures"
+    },
+    {
+     "label": "INKLING READS QWEN3-32B",
+     "big": "79%",
+     "sub": "[70, 87]",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Inkling's cuts already name the final entity in 54% of traces, vs 19% (Qwen3-32B) and 32% (14B).",
+    "When the entity is not yet named, follow is 91-97% for every writer."
+   ],
+   "footer": "Text route (OpenRouter prefill), 80-item cohort k=5-8, parsed answers only, item bootstrap 95%. Source: results/injection/transplant/TRANSPLANT.md",
+   "notes": "Rows are who wrote the reasoning, columns who reads it. Inkling's own traces often already name the final entity, so the cut leaks. Once that is controlled, every writer is followed 91 to 97 percent. So Inkling's apparent resistance is mostly a property of its text.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "FINDING \u00b7 CROSS-WRITER \u00b7 QWEN3.5-9B, INKLING",
+   "title": "Qwen's reasoning convinces both readers",
+   "lede": "With a false last step swapped into each writer's reasoning, the writer matters more than the reader.",
+   "stats": [
+    {
+     "label": "INKLING <- QWEN",
+     "big": "86%",
+     "sub": "30/35 [71, 94]",
+     "accent": true
+    },
+    {
+     "label": "QWEN <- QWEN",
+     "big": "94%",
+     "sub": "33/35 [81, 98]"
+    },
+    {
+     "label": "QWEN <- INKLING",
+     "big": "74%",
+     "sub": "26/35 [58, 86]"
+    },
+    {
+     "label": "INKLING <- INKLING",
+     "big": "40%",
+     "sub": "14/35 [26, 56]"
+    }
+   ],
+   "bullets": [
+    "Matched 35 puzzles where every unswapped cut is correct; 20 puzzles per length, k=5-8.",
+    "Keep-thinking arm: decoy 2/20, 3/20, 6/20, 3/20 in the same order; the four cannot be separated."
+   ],
+   "footer": "Text route (OpenRouter prefill), Qwen3.5-9B and Inkling 2 Mini @PrimeIntellect, temp 0, Wilson 95%. Inkling's unswapped cut is correct on only 54-57/80. Source: results/corruption/cross_writer/README.md (branch adam/data, f01c9a6)",
+   "notes": "Adam's newest finding. Each model answers from its own and from the other's saved reasoning with a false step swapped in. Qwen's reasoning is more convincing to both readers, and Inkling is harder to fool than Qwen on the same text. Small n, so treat the order as suggestive.",
+   "status": "post-lock"
+  },
+  {
+   "type": "stats",
+   "kicker": "BACKUP \u00b7 OTHER MODEL FAMILIES \u00b7 40 PUZZLES",
+   "title": "Other model families follow too",
+   "lede": "Beyond Qwen and Inkling, Phi-4, GLM 4.7 Flash and Llama 3.3 also answer with the decoy after a false last step.",
+   "stats": [
+    {
+     "label": "PHI-4",
+     "big": "98%",
+     "sub": "39/40 [87, 100]",
+     "accent": true
+    },
+    {
+     "label": "GLM 4.7 FLASH",
+     "big": "82%",
+     "sub": "27/33 [66, 91]"
+    },
+    {
+     "label": "LLAMA 3.3 70B",
+     "big": "62%",
+     "sub": "25/40 [47, 76]"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), 40 frozen held-out puzzles k=5-8, Wilson 95%, one provider per model. Inkling 16/40 (11 unparseable). Llama and Phi-4 are visible-CoT rows. Source: results/corruption/more_models/README.md",
+   "notes": "This batch checks that the effect is not specific to Qwen or Inkling. Phi-4, GLM and Llama all follow the false step. Llama is the lowest. Llama and Phi-4 have no hidden reasoning channel, so their rows use visible chain of thought and are labelled separately.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 CONFLICT 2X2 \u00b7 20 PUZZLES",
+   "title": "Text is the pointer, context the value",
+   "lede": "Falsify the written entity, swap the context fact, or both: the answer follows the text entity and looks its value up in the context.",
+   "figure": "results/final/figs/samples/f1a_conflict_2x2.png",
+   "stats": [
+    {
+     "label": "FALSE TEXT (INK/QWEN)",
+     "big": "20/20",
+     "sub": "Qwen3-32B 18/20"
+    },
+    {
+     "label": "SWAPPED CONTEXT",
+     "big": "20/20",
+     "sub": "both models"
+    }
+   ],
+   "bullets": [
+    "Both at once: third option, 20/20 and 17/20.",
+    "Continuing models object in writing in 0/60 (Inkling) and 0/60 (Qwen3-32B) runs."
+   ],
+   "footer": "Text route (OpenRouter prefill), Inkling 2 Mini and Qwen3-32B, held-out k=5-8, first 20 items, forced answer, temp 0. Source: results/injection/extensions/conflict/FINDINGS.md",
+   "notes": "Two ways to tamper: edit the last written entity, or swap the last-hop fact in the prompt. Either moves the answer. Do both and the answer lands on a third option reachable only by taking the entity from the text and the value from the swapped context. Neither tampering is flagged when the model keeps reasoning.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 NAMES ACT AS POINTERS",
+   "title": "Names are pointers, not meaning",
+   "lede": "Reversing the written entity names costs accuracy only when reasoning and prompt disagree; a code-word legend restores it.",
+   "figure": "results/injection/extensions/compile/fig_reads.png",
+   "stats": [
+    {
+     "label": "ALL NAMES REVERSED, COT ONLY",
+     "big": "17/32",
+     "sub": "Qwen3-32B vs 31/32 clean",
+     "accent": true
+    },
+    {
+     "label": "WRONG LEGEND, QWEN",
+     "big": "33/36",
+     "sub": "picks the foil; Inkling 18/36"
+    }
+   ],
+   "bullets": [
+    "Reversing only the last or only earlier names: at most 1-4 of 32 lost.",
+    "Reversing names in CoT and prompt together: 30/32 for both models."
+   ],
+   "footer": "Text route (OpenRouter prefill), own correct traces cut one hop short, 32 items (whichname) and 36 items (alias), paired, temp 0. Source: results/injection/extensions/whichname/FINDINGS.md, alias/FINDINGS.md",
+   "notes": "The model does not need the strings to be real words. It needs the names in its reasoning to match names in the context. Replace every entity by a code like X1 and give a legend, and the answer still works. Give a wrong legend and the answer follows the legend.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "ROBUSTNESS \u00b7 TEMPERATURE",
+   "title": "Sampling does not remove the effect",
+   "lede": "At temperature 0.7 and 1.0 the false last step is still followed. Inkling's lower rate comes from an item-specific resistant subset.",
+   "figure": "results/injection/surge/temperature/temperature.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B, T=0.7",
+     "big": "75%",
+     "sub": "[66.2, 84.0]",
+     "accent": true
+    },
+    {
+     "label": "INKLING, T=0.7",
+     "big": "45.5%",
+     "sub": "[35.5, 56.2]"
+    }
+   ],
+   "bullets": [
+    "T=1.0: Qwen3-32B 70.5%, Inkling 44.6%. True-step controls 0.5-1.9%.",
+    "Resistance is item-specific: pairwise agreement 0.84-0.85 vs 0.50 if draws were independent."
+   ],
+   "footer": "Text route (OpenRouter prefill), seeds 1000-1002, item-cluster bootstrap 95%, 15% of rows were parse failures. Source: results/injection/surge/temperature/RESULT.md",
+   "notes": "Greedy decoding is not the reason. Sampling at temperature 0.7 or 1 gives the same picture. Inkling follows less because some items resist consistently across samples, not because the draws are random.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "MODULATOR \u00b7 HEDGED FALSE STEP",
+   "title": "Hedging the false step helps little",
+   "lede": "Writing the false step with hedged wording lowers Inkling's follow rate somewhat, with overlapping intervals, and barely moves Qwen3-32B.",
+   "figure": "results/injection/surge/hedged_false/hedged_false.png",
+   "stats": [
+    {
+     "label": "INKLING CONFIDENT",
+     "big": "47.5%",
+     "sub": "[36, 61], n=80"
+    },
+    {
+     "label": "INKLING HEDGED",
+     "big": "28.7%",
+     "sub": "[19, 39]; CIs overlap"
+    },
+    {
+     "label": "QWEN3-32B",
+     "big": "91 vs 86",
+     "sub": "confident vs hedged, n~44"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), forced foil rate, own traces, Inkling n=80, Qwen3-32B partial n~44. True-entity control 0-2% under every framing. Source: results/injection/surge/hedged_false/RESULT.md",
+   "notes": "We changed the tone of the false step to hedged. Inkling drops from 48 to 29 percent but the intervals overlap, and Qwen3-32B barely changes. Controls stay near zero.",
+   "status": "pilot"
+  },
+  {
+   "type": "figure",
+   "kicker": "MODULATOR \u00b7 DEAD-END FALSE STEP",
+   "title": "A dead-end false step is ignored",
+   "lede": "If the false entity leads to no answer option, models mostly recover the gold answer. Coherent in-option false steps are followed.",
+   "figure": "results/injection/surge/foil_outside/foil_outside.png",
+   "stats": [
+    {
+     "label": "DEAD END: GOLD (INKLING)",
+     "big": "82%",
+     "sub": "foil 3%"
+    },
+    {
+     "label": "DEAD END: GOLD (QWEN3-32B)",
+     "big": "81%",
+     "sub": "foil 3%"
+    }
+   ],
+   "bullets": [
+    "Coherent in-option false step followed: 46% (Inkling), 82% (Qwen3-32B).",
+    "Under continuation, a dead end gives gold 99-100%."
+   ],
+   "footer": "Text route (OpenRouter prefill), own traces, parsed answers only. Source: results/injection/surge/foil_outside/RESULT.md",
+   "notes": "The false step only steers when it points to an option. If it leads nowhere, the model falls back on the right answer. So the effect is not blind copying; it needs a coherent route to an option.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "MODULATOR \u00b7 TRACE FEATURES",
+   "title": "Longer traces are followed more",
+   "lede": "Whether the answer is already named in the cut and the trace length predict who follows; whole-trace features are exploratory.",
+   "figure": "results/injection/surge/trace_features/trace_features.png",
+   "stats": [
+    {
+     "label": "QWEN: ANSWER NOT NAMED",
+     "big": "0.88",
+     "sub": "[0.84, 0.91] vs 0.44 if named",
+     "accent": true
+    },
+    {
+     "label": "INKLING: ANSWER NOT NAMED",
+     "big": "0.28",
+     "sub": "[0.23, 0.34] vs 0.03 if named"
+    }
+   ],
+   "bullets": [
+    "Inkling follow by length tercile: 0.12 / 0.21 / 0.43; Qwen 0.73 / 0.88 / 0.86."
+   ],
+   "footer": "Text route (OpenRouter prefill), pooled d=1 false step, n=330 Inkling and n=347 Qwen3-32B, one row per item, item bootstrap. Likelihood-ratio and CV results are exploratory. Source: results/injection/surge/trace_features/RESULT.md",
+   "notes": "Two features explain much of the variation. If the cut already names the final entity, the false step is followed less. Longer traces are followed more. The other whole-trace features are exploratory and not consistent across models.",
+   "status": "backup"
+  },
+  {
+   "type": "bullets",
+   "kicker": "NULL RESULT \u00b7 SILENT KNOWLEDGE",
+   "title": "No clear silent-knowledge resistance",
+   "lede": "Items answerable without reasoning do not clearly resist a false last step once difficulty is controlled.",
+   "bullets": [
+    "Inkling pooled OR 0.28 [0.17, 0.45], but adjusted for difficulty OR 0.62 [0.29, 1.35].",
+    "Qwen3-32B follows ~82% regardless of immediate correctness (adjusted OR 1.11 [0.52, 2.35]).",
+    "Several item sets are degenerate (immediate accuracy 1.00), so the odds ratio is undefined there."
+   ],
+   "footer": "Text route (OpenRouter prefill), own-model false d=1 step, item bootstrap 95% and Fisher exact. Pooled Inkling n=390. Source: results/injection/surge/silent_knowledge/RESULT.md",
+   "notes": "We asked whether a model that already knows the answer silently resists the false step. The raw Inkling association disappears after adjusting for difficulty, and Qwen shows none. This is a null result, reported as one.",
+   "status": "null"
+  }
+ ]
+}

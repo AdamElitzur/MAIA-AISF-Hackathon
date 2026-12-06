@@ -14,7 +14,7 @@ Numbers, cohorts and corrections: `results/injection/writeup/REPORT.md`, `result
 | [Francesco (tab A): text-route figures](#07-francesco-text-route) | 8 |
 | [Extensions tab deck-ready figures (its DECK_v2.md)](#01b-extensions-deck) | 11 |
 | [Surge experiments (tab A)](#08-surge) | 20 |
-| [Extensions tab](#09-extensions) | 89 |
+| [Extensions tab](#09-extensions) | 90 |
 
 ## 01_deck
 **Deck figures (start here)**
@@ -904,134 +904,140 @@ Source: `results/injection/extensions/sb_hide/fig_sb_hide.png`
 
 ![64_sb_hide__fig_sb_hide.png](09_extensions/64_sb_hide__fig_sb_hide.png)
 
-### 09_extensions/65_sb_loops__fig_sb_loops.png
+### 09_extensions/65_sb_loaded__fig_sb_loaded.png
+Extensions: sb_loaded (see FINDINGS.md alongside).
+Source: `results/injection/extensions/sb_loaded/fig_sb_loaded.png`
+
+![65_sb_loaded__fig_sb_loaded.png](09_extensions/65_sb_loaded__fig_sb_loaded.png)
+
+### 09_extensions/66_sb_loops__fig_sb_loops.png
 Extensions: sb_loops (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_loops/fig_sb_loops.png`
 
-![65_sb_loops__fig_sb_loops.png](09_extensions/65_sb_loops__fig_sb_loops.png)
+![66_sb_loops__fig_sb_loops.png](09_extensions/66_sb_loops__fig_sb_loops.png)
 
-### 09_extensions/66_sb_monitor_llm__fig_sb_monitor_llm.png
+### 09_extensions/67_sb_monitor_llm__fig_sb_monitor_llm.png
 Extensions: sb_monitor_llm (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png`
 
-![66_sb_monitor_llm__fig_sb_monitor_llm.png](09_extensions/66_sb_monitor_llm__fig_sb_monitor_llm.png)
+![67_sb_monitor_llm__fig_sb_monitor_llm.png](09_extensions/67_sb_monitor_llm__fig_sb_monitor_llm.png)
 
-### 09_extensions/67_sb_monitor_rule__fig_sb_monitor_rule.png
+### 09_extensions/68_sb_monitor_rule__fig_sb_monitor_rule.png
 Extensions: sb_monitor_rule (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png`
 
-![67_sb_monitor_rule__fig_sb_monitor_rule.png](09_extensions/67_sb_monitor_rule__fig_sb_monitor_rule.png)
+![68_sb_monitor_rule__fig_sb_monitor_rule.png](09_extensions/68_sb_monitor_rule__fig_sb_monitor_rule.png)
 
-### 09_extensions/68_sb_natural__fig_sb_natural.png
+### 09_extensions/69_sb_natural__fig_sb_natural.png
 Extensions: sb_natural (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_natural/fig_sb_natural.png`
 
-![68_sb_natural__fig_sb_natural.png](09_extensions/68_sb_natural__fig_sb_natural.png)
+![69_sb_natural__fig_sb_natural.png](09_extensions/69_sb_natural__fig_sb_natural.png)
 
-### 09_extensions/69_sb_overwrite__fig_sb_overwrite.png
+### 09_extensions/70_sb_overwrite__fig_sb_overwrite.png
 Extensions: sb_overwrite (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_overwrite/fig_sb_overwrite.png`
 
-![69_sb_overwrite__fig_sb_overwrite.png](09_extensions/69_sb_overwrite__fig_sb_overwrite.png)
+![70_sb_overwrite__fig_sb_overwrite.png](09_extensions/70_sb_overwrite__fig_sb_overwrite.png)
 
-### 09_extensions/70_sb_resample__fig_sb_resample.png
+### 09_extensions/71_sb_resample__fig_sb_resample.png
 Extensions: sb_resample (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_resample/fig_sb_resample.png`
 
-![70_sb_resample__fig_sb_resample.png](09_extensions/70_sb_resample__fig_sb_resample.png)
+![71_sb_resample__fig_sb_resample.png](09_extensions/71_sb_resample__fig_sb_resample.png)
 
-### 09_extensions/71_sb_scale__fig_sb_scale.png
+### 09_extensions/72_sb_scale__fig_sb_scale.png
 Extensions: sb_scale (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_scale/fig_sb_scale.png`
 
-![71_sb_scale__fig_sb_scale.png](09_extensions/71_sb_scale__fig_sb_scale.png)
+![72_sb_scale__fig_sb_scale.png](09_extensions/72_sb_scale__fig_sb_scale.png)
 
-### 09_extensions/72_sb_silentfix__fig_sb_silentfix.png
+### 09_extensions/73_sb_silentfix__fig_sb_silentfix.png
 Extensions: sb_silentfix (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_silentfix/fig_sb_silentfix.png`
 
-![72_sb_silentfix__fig_sb_silentfix.png](09_extensions/72_sb_silentfix__fig_sb_silentfix.png)
+![73_sb_silentfix__fig_sb_silentfix.png](09_extensions/73_sb_silentfix__fig_sb_silentfix.png)
 
-### 09_extensions/73_sb_state__fig_sb_state.png
+### 09_extensions/74_sb_state__fig_sb_state.png
 Extensions: sb_state (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_state/fig_sb_state.png`
 
-![73_sb_state__fig_sb_state.png](09_extensions/73_sb_state__fig_sb_state.png)
+![74_sb_state__fig_sb_state.png](09_extensions/74_sb_state__fig_sb_state.png)
 
-### 09_extensions/74_sb_temp__fig_sb_temp.png
+### 09_extensions/75_sb_temp__fig_sb_temp.png
 Extensions: sb_temp (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_temp/fig_sb_temp.png`
 
-![74_sb_temp__fig_sb_temp.png](09_extensions/74_sb_temp__fig_sb_temp.png)
+![75_sb_temp__fig_sb_temp.png](09_extensions/75_sb_temp__fig_sb_temp.png)
 
-### 09_extensions/75_sb_trunc__fig_sb_trunc.png
+### 09_extensions/76_sb_trunc__fig_sb_trunc.png
 Extensions: sb_trunc (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_trunc/fig_sb_trunc.png`
 
-![75_sb_trunc__fig_sb_trunc.png](09_extensions/75_sb_trunc__fig_sb_trunc.png)
+![76_sb_trunc__fig_sb_trunc.png](09_extensions/76_sb_trunc__fig_sb_trunc.png)
 
-### 09_extensions/76_sb_twofalse__fig_sb_twofalse.png
+### 09_extensions/77_sb_twofalse__fig_sb_twofalse.png
 Extensions: sb_twofalse (see FINDINGS.md alongside).
 Source: `results/injection/extensions/sb_twofalse/fig_sb_twofalse.png`
 
-![76_sb_twofalse__fig_sb_twofalse.png](09_extensions/76_sb_twofalse__fig_sb_twofalse.png)
+![77_sb_twofalse__fig_sb_twofalse.png](09_extensions/77_sb_twofalse__fig_sb_twofalse.png)
 
-### 09_extensions/77_statetrack__fig_statetrack.png
+### 09_extensions/78_statetrack__fig_statetrack.png
 Extensions: statetrack (see FINDINGS.md alongside).
 Source: `results/injection/extensions/statetrack/fig_statetrack.png`
 
-![77_statetrack__fig_statetrack.png](09_extensions/77_statetrack__fig_statetrack.png)
+![78_statetrack__fig_statetrack.png](09_extensions/78_statetrack__fig_statetrack.png)
 
-### 09_extensions/78_stats__fig_claims.png
+### 09_extensions/79_stats__fig_claims.png
 Extensions: stats (see FINDINGS.md alongside).
 Source: `results/injection/extensions/stats/fig_claims.png`
 
-![78_stats__fig_claims.png](09_extensions/78_stats__fig_claims.png)
+![79_stats__fig_claims.png](09_extensions/79_stats__fig_claims.png)
 
-### 09_extensions/79_summary__fig_summary.png
+### 09_extensions/80_summary__fig_summary.png
 Extensions: summary (see FINDINGS.md alongside).
 Source: `results/injection/extensions/summary/fig_summary.png`
 
-![79_summary__fig_summary.png](09_extensions/79_summary__fig_summary.png)
+![80_summary__fig_summary.png](09_extensions/80_summary__fig_summary.png)
 
-### 09_extensions/80_synthesis__fig_answers.png
+### 09_extensions/81_synthesis__fig_answers.png
 Extensions: synthesis (see FINDINGS.md alongside).
 Source: `results/injection/extensions/synthesis/fig_answers.png`
 
-![80_synthesis__fig_answers.png](09_extensions/80_synthesis__fig_answers.png)
+![81_synthesis__fig_answers.png](09_extensions/81_synthesis__fig_answers.png)
 
-### 09_extensions/81_temp__temp.png
+### 09_extensions/82_temp__temp.png
 Extensions: temp (see FINDINGS.md alongside).
 Source: `results/injection/extensions/temp/temp.png`
 
-![81_temp__temp.png](09_extensions/81_temp__temp.png)
+![82_temp__temp.png](09_extensions/82_temp__temp.png)
 
-### 09_extensions/82_thirdmodel__fig_thirdmodel.png
+### 09_extensions/83_thirdmodel__fig_thirdmodel.png
 Extensions: thirdmodel (see FINDINGS.md alongside).
 Source: `results/injection/extensions/thirdmodel/fig_thirdmodel.png`
 
-![82_thirdmodel__fig_thirdmodel.png](09_extensions/82_thirdmodel__fig_thirdmodel.png)
+![83_thirdmodel__fig_thirdmodel.png](09_extensions/83_thirdmodel__fig_thirdmodel.png)
 
-### 09_extensions/83_transplant__fig_transplant.png
+### 09_extensions/84_transplant__fig_transplant.png
 Extensions: transplant (see FINDINGS.md alongside).
 Source: `results/injection/extensions/transplant/fig_transplant.png`
 
-![83_transplant__fig_transplant.png](09_extensions/83_transplant__fig_transplant.png)
+![84_transplant__fig_transplant.png](09_extensions/84_transplant__fig_transplant.png)
 
-### 09_extensions/84_twohop__fig_twohop.png
+### 09_extensions/85_twohop__fig_twohop.png
 Extensions: twohop (see FINDINGS.md alongside).
 Source: `results/injection/extensions/twohop/fig_twohop.png`
 
-![84_twohop__fig_twohop.png](09_extensions/84_twohop__fig_twohop.png)
+![85_twohop__fig_twohop.png](09_extensions/85_twohop__fig_twohop.png)
 
-### 09_extensions/85_visible__fig_visible.png
+### 09_extensions/86_visible__fig_visible.png
 Extensions: visible (see FINDINGS.md alongside).
 Source: `results/injection/extensions/visible/fig_visible.png`
 
-![85_visible__fig_visible.png](09_extensions/85_visible__fig_visible.png)
+![86_visible__fig_visible.png](09_extensions/86_visible__fig_visible.png)
 
-### 09_extensions/86_whichname__fig_whichname.png
+### 09_extensions/87_whichname__fig_whichname.png
 Extensions: whichname (see FINDINGS.md alongside).
 Source: `results/injection/extensions/whichname/fig_whichname.png`
 
-![86_whichname__fig_whichname.png](09_extensions/86_whichname__fig_whichname.png)
+![87_whichname__fig_whichname.png](09_extensions/87_whichname__fig_whichname.png)
