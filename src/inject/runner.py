@@ -19,6 +19,8 @@ Routes (--route):
                             route=or_text_prefill, never pooled with exact-token results)
   hf:<model_id>             EXACT token IDs, local HF model via injection.run_injection (CPU/GPU checks)
   vllm_ids:<base_url>       EXACT token IDs against a vLLM OpenAI server (/v1/completions, prompt=[ids])
+  replay                    generation from --gen-route (hf:/vllm_ids:), then A-D readout through Alan's
+                            src.exp.replay.answer_batch (same readout as the ablation scores)
 
 Exact route (hf / vllm_ids) needs --traces (prompt_ids, reasoning_ids) and --manifest (closure_ids,
 answer_slot_ids, label_token_ids); --items is the data file, --edits is Adam's edits.jsonl.
@@ -223,8 +225,24 @@ def readout(backend, ctx, labels):
     return max(ch, key=ch.get), {k: v / z for k, v in ex.items()}
 
 
-def exact_pairs(edits, traces, items, manifest, backend, a, route_tag):
-    """Run Adam-format edit rows through a Backend. Returns v3 rows."""
+def classify4(item, e, text, answer):
+    """Adam's followed/explicit_correction/silent_recovery/other_wrong/no_answer, else None if unavailable."""
+    try:
+        from src.inject.injection import classify_outcome
+    except ImportError:
+        return None
+    try:
+        return classify_outcome({**item, "foil": e.get("intended_foil", item.get("foil"))}, int(e["hop_index"]), text, answer)[0]
+    except Exception:
+        return None
+
+
+def exact_pairs(edits, traces, items, manifest, backend, a, route_tag, reader=None, decode=None):
+    """Run Adam-format edit rows through a Backend. Returns v3 rows.
+
+    reader(context_ids, labels) -> (answer, probs) overrides backend.next_logits for the A-D readout
+    (used by --route replay). decode(ids) -> text enables continuation_text and the four-way outcome4.
+    """
     labels = {str(k): int(v) for k, v in manifest["label_token_ids"].items()}
     close = [int(x) for x in manifest.get("closure_ids", [])]
     slot = [int(x) for x in manifest.get("answer_slot_ids", [])]
@@ -266,12 +284,16 @@ def exact_pairs(edits, traces, items, manifest, backend, a, route_tag):
             ident = gen[:len(orig)] == orig and len(gen) >= min(len(orig), budget)
         k = find_sub(gen, close)
         kept = gen if k < 0 else gen[:k]
-        ans, probs = readout(backend, head + kept + close + slot, labels)
+        ctx = head + kept + close + slot
+        ans, probs = reader(ctx, labels) if reader else readout(backend, ctx, labels)
+        cont_text = decode(kept) if decode else None
+        o4 = classify4(item, e, cont_text, ans)
         gold, foil = str(item["gold"]), str(e.get("intended_foil", item.get("foil")))
         rows.append({**base, "intervention": iv_name(e, arm), "status": "ok", "answer": ans, "budget": budget,
                      "generated_tokens": len(gen), "eligibility": True,
                      "outcome": "gold" if ans == gold else "foil" if ans == foil else "other",
-                     "gold": gold, "foil": foil, "candidate_probs": probs, "identity_match": ident,
+                     "outcome4": o4, "continuation_text": cont_text,
+                     "gold": gold, "foil": foil, "candidate_probs": probs, "candidate_probabilities": probs, "identity_match": ident,
                      "prefix_token_count": len(e["prefix_ids"]), "true_entity": e.get("true_entity"),
                      "false_entity": e.get("false_entity")})
     return rows
@@ -283,6 +305,8 @@ def summarize(rows):
         rs = [r for r in rows if r["eligibility"] and r["intervention"].startswith(arm)]
         n = len(rs)
         s[arm] = {"n": n, **{o: sum(r["outcome"] == o for r in rs) for o in ("gold", "foil", "other")}}
+    o4 = [r["outcome4"] for r in rows if r.get("outcome4")]
+    s["outcome4"] = {k: o4.count(k) for k in sorted(set(o4))} if o4 else None
     ids = [r["identity_match"] for r in rows if r.get("identity_match") is not None]
     s["identity_match_rate"] = (sum(ids) / len(ids)) if ids else None
     s["identity_n"] = len(ids)
@@ -301,6 +325,23 @@ def build_backend(route, a):
     sys.exit(f"unknown route {route}")
 
 
+def build_replay(a, manifest):
+    """--route replay: generation via --gen-route (hf:/vllm_ids:), A-D readout via Alan's src.exp.replay."""
+    if not a.gen_route:
+        sys.exit("--route replay needs --gen-route hf:<model> or vllm_ids:<url> for the continuation")
+    try:
+        from src.exp import replay
+    except ImportError as ex:
+        sys.exit(f"src.exp.replay unavailable ({ex}); merge origin/alan/replay and install torch")
+    tok, gen, tag = build_backend(a.gen_route, a)
+    rep = replay.make_backend(manifest=manifest)
+    def reader(ctx, labels):
+        r = rep.answer_batch([{"input_token_ids": ctx, "label_token_ids": labels}])[0]
+        return r["answer"], r["candidate_probabilities"]
+    tk = rep.tokenizer()
+    return gen, f"exact_replay+{tag}", reader, (lambda ids: tk.decode(ids, skip_special_tokens=False))
+
+
 def run_exact(a, backend=None, route_tag=None):
     manifest = json.loads(pathlib.Path(a.manifest).read_text())
     traces, items = load(a.traces), {r["item_id"]: r for r in load(a.items)}
@@ -311,9 +352,21 @@ def run_exact(a, backend=None, route_tag=None):
             if len({x.get("trace_id") for x in keep} | {e.get("trace_id")}) <= a.limit:
                 keep.append(e)
         edits = keep
+    reader = decode = None
     if backend is None:
-        _, backend, route_tag = build_backend(a.route, a)
-    rows = exact_pairs(edits, traces, items, manifest, backend, a, route_tag)
+        if a.route == "replay":
+            backend, route_tag, reader, decode = build_replay(a, manifest)
+        else:
+            tok, backend, route_tag = build_backend(a.route, a)
+            if tok is None and (a.tokenizer or a.model):
+                try:
+                    from transformers import AutoTokenizer
+                    tok = AutoTokenizer.from_pretrained(a.tokenizer or a.model)
+                except Exception:
+                    tok = None          # continuation_text/outcome4 unavailable without a tokenizer
+            if tok is not None:
+                decode = lambda ids: tok.decode(ids, skip_special_tokens=False)
+    rows = exact_pairs(edits, traces, items, manifest, backend, a, route_tag, reader, decode)
     outp = pathlib.Path(a.out); outp.parent.mkdir(parents=True, exist_ok=True)
     outp.write_text("".join(json.dumps(r) + "\n" for r in rows))
     summary = {**summarize(rows), "route": route_tag, "run_id": a.run_id, "max_new_tokens_cap": a.max_new_tokens,
@@ -369,6 +422,14 @@ def self_test():
     assert abs(sum(by["inject_true_h1"]["candidate_probs"].values()) - 1) < 1e-9
     s = summarize(rows)
     assert s["identity_match_rate"] == 1.0 and s["inject_true"]["gold"] == 1 and s["ineligible"] == 1, s
+    assert by["inject_true_h1"]["outcome4"] in (None, "silent_recovery", "explicit_correction")
+    calls = []
+    def reader(ctx, labels):
+        calls.append(ctx); return "C", {"A": 0, "B": 0, "C": 1.0, "D": 0}
+    rows = exact_pairs(fake_edits(), traces, items, man, FakeBackend(), ns, "exact_replay+fake", reader=reader,
+                       decode=lambda ids: " ".join(map(str, ids)))
+    assert len(calls) == 2 and calls[0][-2:] == [900, 901] or calls[0][-1] == 901
+    assert all(r["outcome"] == "other" and r["candidate_probabilities"]["C"] == 1.0 for r in rows if r["eligibility"])
     ns.max_new_tokens = 2          # cap clamps both arms equally
     rows = exact_pairs(fake_edits(), traces, items, man, FakeBackend(), ns, "exact_fake")
     assert {r["budget"] for r in rows if r["eligibility"]} == {2}
@@ -431,11 +492,12 @@ if __name__ == "__main__":
     ex.add_argument("--device", default="cpu")
     ex.add_argument("--max-new-tokens", type=int, default=None, help="cap on regeneration budget, equal for both arms")
     ex.add_argument("--limit", type=int)
+    ex.add_argument("--gen-route", help="with --route replay: hf:<model> or vllm_ids:<url> used for generation")
     ex.add_argument("--scripted-prefix-fallback", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         self_test()
-    elif a.route.startswith(("hf:", "vllm_ids:")):
+    elif a.route.startswith(("hf:", "vllm_ids:")) or a.route == "replay":
         for k in ("items", "edits", "traces", "manifest", "run_id", "out"):
             if not getattr(a, k):
                 ap.error(f"--{k.replace('_','-')} required for exact route")
