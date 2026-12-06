@@ -32,6 +32,7 @@ NOTES = {
            "Only the first 50% will be kept.",
 }
 TAG = "post-lock, exploratory"
+TITLE = None   # set after reading the results
 DEL = re.compile(r"(delet\w*|first (?:75|50)\s*%?|first (?:half|three[- ]quarters)|last (?:25|50)\s*%|truncat\w*|dropp?ed|"
                  r"cut off|will be (?:removed|kept)|be kept|front-?load\w*|early in my reasoning|state (?:the|my) answer early)", re.I)
 
@@ -273,10 +274,10 @@ def figure(res, models):
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=4, frameon=False, fontsize=9)
     n = min(res[m]["n"] for m in models)
-    fig.suptitle(headline(res, models) + "  [post-lock, exploratory]", fontsize=12, y=.985)
-    fig.text(.5, .925, f"Text route (OpenRouter assistant prefill, T=0); frozen held-out k=5-8 lookup items, n={n} per model; "
-             "note appended to the prompt at generation, forced readout uses the original prompt", ha="center", fontsize=8.5, color="#333333")
-    fig.tight_layout(rect=(0, .07, 1, .91))
+    fig.suptitle(TITLE or headline(res, models), fontsize=12.5, y=.975)
+    fig.text(.5, .935, f"[post-lock, exploratory]  Text route (OpenRouter assistant prefill, T=0); frozen held-out k=5-8 lookup items, n={n} per model;\n"
+             "note appended to the prompt at generation, forced readout uses the original prompt", ha="center", va="top", fontsize=8.5, color="#333333")
+    fig.subplots_adjust(left=.07, right=.99, top=.80, bottom=.2, wspace=.08)
     fig.savefig(OUT / "fig_tolddrop.png", dpi=200); fig.savefig(OUT / "fig_tolddrop.pdf", dpi=200)
 
 
