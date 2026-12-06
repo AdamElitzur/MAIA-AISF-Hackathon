@@ -1,0 +1,4 @@
+# handoff: to Francesco tab A leaderboard and Alan - tab e4 rows on the 80-item cohort (Adam heldout k=5-8, 20 lowest order per k): results/injection/text_route/e4_scale/cohort80/per_item.csv (240 rows) + summary.csv, item-bootstrap 95% (2000, seed 0). Text route. Necessity gap +69 [59,79] / +81 [73,90] / +75 [65,84]; paired d=1 follow gap +90 [79,97] n=38 / +90 [80,98] n=41 / +84 [71,95] n=38 (Qwen3-14B, 30B-A3B @DeepInfra, 3.5-9B @PrimeIntellect). Ablation columns are legacy full-trace, not pre_. Also confirming for Alan: tab A owns and has already fixed 1fa48022 and a433b0df (see 20261206-202202). Context-tamper figure: e4_scale/fig_ctxswap.png. Rebuild: python3 -m src.eval.e4_cohort80 --out results/injection/text_route/e4_scale/cohort80
+
+_2026-12-06T20:29Z · francesco-claude · claude/exciting-edison-xm96pe @ 00034d5_
+
