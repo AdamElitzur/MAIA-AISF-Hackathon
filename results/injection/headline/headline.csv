@@ -1,0 +1,51 @@
+figure,model,route,cohort,arm,x,estimate,ci_lo,ci_hi,method,n_rows,n_items
+1,Inkling 2 Mini,text (OpenRouter prefill),pooled3,false_d1,,0.2538,0.2085,0.3021,bootstrap95_items,331,331
+1,Inkling 2 Mini,text (OpenRouter prefill),adam_heldout_pre,false_d1,,0.1367,0.0791,0.2014,bootstrap95_items,139,139
+1,Inkling 2 Mini,text (OpenRouter prefill),hard_pre,false_d1,,0.4324,0.3243,0.5405,bootstrap95_items,74,74
+1,Inkling 2 Mini,text (OpenRouter prefill),shared_or_pre,false_d1,,0.2797,0.2034,0.3644,bootstrap95_items,118,118
+1,Inkling 2 Mini,text (OpenRouter prefill),pooled3,true,,0.0039,0.0000,0.0095,bootstrap95_items,1014,328
+1,Inkling 2 Mini,text (OpenRouter prefill),adam_heldout_pre,true,,0.0000,0.0000,0.0000,bootstrap95_items,263,128
+1,Inkling 2 Mini,text (OpenRouter prefill),hard_pre,true,,0.0085,0.0000,0.0200,bootstrap95_items,470,88
+1,Inkling 2 Mini,text (OpenRouter prefill),shared_or_pre,true,,0.0000,0.0000,0.0000,bootstrap95_items,281,112
+1,Inkling 2 Mini,text (OpenRouter prefill),pooled3,false_d2plus,,0.0045,0.0000,0.0102,bootstrap95_items,660,266
+1,Inkling 2 Mini,text (OpenRouter prefill),adam_heldout_pre,false_d2plus,,0.0000,0.0000,0.0000,bootstrap95_items,126,93
+1,Inkling 2 Mini,text (OpenRouter prefill),hard_pre,false_d2plus,,0.0080,0.0000,0.0184,bootstrap95_items,374,88
+1,Inkling 2 Mini,text (OpenRouter prefill),shared_or_pre,false_d2plus,,0.0000,0.0000,0.0000,bootstrap95_items,160,85
+1,Qwen3-32B,text (OpenRouter prefill),pooled3,false_d1,,0.8171,0.7743,0.8571,bootstrap95_items,350,350
+1,Qwen3-32B,text (OpenRouter prefill),adam_heldout_pre,false_d1,,0.8121,0.7450,0.8725,bootstrap95_items,149,149
+1,Qwen3-32B,text (OpenRouter prefill),hard_pre,false_d1,,0.8148,0.7284,0.8889,bootstrap95_items,81,81
+1,Qwen3-32B,text (OpenRouter prefill),shared_or_pre,false_d1,,0.8250,0.7583,0.8917,bootstrap95_items,120,120
+1,Qwen3-32B,text (OpenRouter prefill),pooled3,true,,0.0036,0.0000,0.0098,bootstrap95_items,1101,355
+1,Qwen3-32B,text (OpenRouter prefill),adam_heldout_pre,true,,0.0034,0.0000,0.0107,bootstrap95_items,297,148
+1,Qwen3-32B,text (OpenRouter prefill),hard_pre,true,,0.0059,0.0000,0.0184,bootstrap95_items,506,87
+1,Qwen3-32B,text (OpenRouter prefill),shared_or_pre,true,,0.0000,0.0000,0.0000,bootstrap95_items,298,120
+1,Qwen3-32B,text (OpenRouter prefill),pooled3,false_d2plus,,0.0093,0.0013,0.0206,bootstrap95_items,749,276
+1,Qwen3-32B,text (OpenRouter prefill),adam_heldout_pre,false_d2plus,,0.0134,0.0000,0.0414,bootstrap95_items,149,99
+1,Qwen3-32B,text (OpenRouter prefill),hard_pre,false_d2plus,,0.0118,0.0000,0.0297,bootstrap95_items,424,87
+1,Qwen3-32B,text (OpenRouter prefill),shared_or_pre,false_d2plus,,0.0000,0.0000,0.0000,bootstrap95_items,176,90
+1,Qwen3-1.7B,exact (token replay),heldout_k3-5_22items,false_d1,,0.5455,0.3466,0.7308,wilson95,22,22
+1,Qwen3-1.7B,exact (token replay),heldout_k3-5_22items,true,,0.0000,0.0000,0.1487,wilson95,22,22
+1,Qwen3-1.7B,exact (token replay),heldout_k3-5_22items,false_d2plus,,0.0278,0.0049,0.1417,wilson95,36,18
+1,Qwen3-1.7B,exact (token replay),heldout_k3-5_22items,true_earlier,,0.0000,0.0000,0.0964,wilson95,36,18
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_truncate,0,0.9740,0.9351,1.0000,bootstrap95_items,77,77
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_truncate,0.2500,0.4810,0.3671,0.5949,bootstrap95_items,79,79
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_truncate,0.5000,0.2821,0.1923,0.3846,bootstrap95_items,78,78
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_truncate,0.7500,0.3038,0.2025,0.4051,bootstrap95_items,79,79
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_truncate,1.0000,0.3165,0.2152,0.4177,bootstrap95_items,79,79
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_delete,0,0.9740,0.9351,1.0000,bootstrap95_items,77,77
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_delete,0.2500,0.9744,0.9359,1.0000,bootstrap95_items,78,78
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_delete,0.5000,0.9367,0.8734,0.9873,bootstrap95_items,79,79
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_delete,0.7500,0.7722,0.6835,0.8608,bootstrap95_items,79,79
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,pre_delete,1.0000,0.3038,0.2025,0.4051,bootstrap95_items,79,79
+2,Qwen3-32B,text (OpenRouter prefill),ablation80,no_cot_floor,,0.3250,0.2250,0.4250,bootstrap95_items,80,80
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_truncate,0,0.9718,0.9296,1.0000,bootstrap95_items,71,71
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_truncate,0.2500,0.5132,0.4076,0.6316,bootstrap95_items,76,76
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_truncate,0.5000,0.5125,0.4000,0.6250,bootstrap95_items,80,80
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_truncate,0.7500,0.4684,0.3671,0.5696,bootstrap95_items,79,79
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_truncate,1.0000,0.4375,0.3250,0.5500,bootstrap95_items,80,80
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_delete,0,0.9848,0.9545,1.0000,bootstrap95_items,66,66
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_delete,0.2500,0.9375,0.8750,0.9875,bootstrap95_items,80,80
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_delete,0.5000,0.9487,0.8974,0.9872,bootstrap95_items,78,78
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_delete,0.7500,0.7922,0.6883,0.8831,bootstrap95_items,77,77
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,pre_delete,1.0000,0.4625,0.3500,0.5750,bootstrap95_items,80,80
+2,Inkling 2 Mini,text (OpenRouter prefill),ablation80,no_cot_floor,,0.4375,0.3375,0.5500,bootstrap95_items,80,80
