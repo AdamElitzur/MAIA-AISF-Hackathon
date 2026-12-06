@@ -183,7 +183,7 @@
     "7/17"
    ]
   ],
-  "footer": "Text route, T=0, cohorts not pooled. n as shown; Inkling closed-book full excludes 60 of 120 (59 capped, 1 error). Source: results/injection/extensions/natural/natural_table.csv. The older FINDINGS prose differs slightly; CSV values used.",
+  "footer": "Text route, T=0, cohorts not pooled. n as shown; Inkling closed-book full excludes 60 of 120 (59 capped, 1 error). Source: results/injection/extensions/natural/natural_table.csv. CSV values used.",
   "notes": "Values are from natural_table.csv. Inkling closed-book full is 51/60 after excluding 60 items; Qwen has 5 unparsed. Inkling never names the intermediate before its answer on k2-4, MuSiQue and closed-book, so the cut-plus-false-last arm has no eligible rows there. MuSiQue has no foil option, so following is not measurable there."
  },
  {

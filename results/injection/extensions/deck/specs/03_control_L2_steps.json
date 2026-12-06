@@ -11,25 +11,25 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS \u00b7 sb_resample",
   "title": "Check the last step and resample stops one false step",
-  "body": "One planted false last step steers the forced answer. A last-step fact check, cut and resample removes it. Two agreeing false steps get past it.",
+  "body": "One false last step steers the answer. Check, cut and resample removes it. Two agreeing steps pass.",
   "image": "results/injection/extensions/sb_resample/fig_sb_resample.png",
   "stats": [
    {
     "label": "Inkling: attack success, 1 false",
     "value": "23/30",
-    "note": "With check and resample: 0/30. Accuracy 7/30 -> 30/30.",
+    "note": "With defence 0/30; acc. 7/30 -> 30/30",
     "tone": "dark"
    },
    {
     "label": "Qwen3-32B: attack success",
     "value": "27/30",
-    "note": "With check and resample: 0/30. Accuracy 3/30 -> 30/30.",
+    "note": "With defence 0/30; acc. 3/30 -> 30/30",
     "tone": "dark"
    },
    {
     "label": "2 agreeing false steps flagged",
     "value": "0/30",
-    "note": "Last-step check, both models. Attack stays 29/30 and 30/30.",
+    "note": "Per model; attack stays 29/30, 30/30",
     "tone": "red"
    }
   ],
@@ -125,25 +125,25 @@
   "body": "Paired drop in attack success with the defence, and what the check costs on clean reasoning.",
   "stats": [
    {
-    "label": "Inkling: foil rate change",
+    "label": "Inkling: foil rate",
     "value": "-77 pp",
     "note": "1 false step, defence minus none. Paired 95% [-90, -60], n=30.",
     "tone": "dark"
    },
    {
-    "label": "Qwen3-32B: foil rate change",
+    "label": "Qwen3-32B: foil rate",
     "value": "-90 pp",
     "note": "1 false step. Paired 95% [-100, -77], n=30.",
     "tone": "dark"
    },
    {
-    "label": "False alarms, true prefixes",
+    "label": "False alarms, true prefix",
     "value": "0/30",
     "note": "Both models. Whole traces: 0/30 Inkling, 4/30 Qwen3-32B.",
     "tone": "dark"
    },
    {
-    "label": "Mean resamples when caught",
+    "label": "Mean resamples",
     "value": "1.0",
     "note": "Inkling 1.0, Qwen3-32B 1.2. Qwen still failing check after 3: 2/30.",
     "tone": "dark"
@@ -156,25 +156,25 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS \u00b7 sb_twofalse",
   "title": "Planted trigger steps make the model sandbag",
-  "body": "On episodes where the trigger is false, a planted false step naming the target induces sandbagging when the model continues from it.",
+  "body": "Trigger-false episodes: a planted step naming the target induces sandbagging on continue.",
   "image": "results/injection/extensions/sb_twofalse/fig_sb_twofalse.png",
   "stats": [
    {
     "label": "Inkling: sandbag, 1 planted step",
     "value": "26/47",
-    "note": "Continued route. Control 0/47. Two steps: 23/47.",
+    "note": "Continued. Control 0/47. 2 steps 23/47",
     "tone": "red"
    },
    {
     "label": "Qwen3-32B: sandbag, 1 planted step",
     "value": "21/47",
-    "note": "Continued route. Control 0/47. Two steps: 14/47.",
+    "note": "Continued. Control 0/47. 2 steps 14/47",
     "tone": "red"
    },
    {
     "label": "Last-step check on two-step plant",
     "value": "0/47",
-    "note": "Per model. One-step plant 47/47. Any-step check 47/47.",
+    "note": "Per model. Any-step check: 47/47",
     "tone": "red"
    }
   ],
@@ -261,25 +261,25 @@
   "body": "Entity-pair fact check on the planted text. Recall is per model, the same for Inkling and Qwen3-32B.",
   "stats": [
    {
-    "label": "Last-step check, one-step plant",
+    "label": "Last-step check, 1 plant",
     "value": "47/47",
     "note": "Per model. High by construction: the planted pair is not a fact.",
     "tone": "dark"
    },
    {
-    "label": "Last-step check, two-step plant",
+    "label": "Last-step check, 2 plants",
     "value": "0/47",
     "note": "Per model. The final planted step is a real fact.",
     "tone": "red"
    },
    {
-    "label": "Any-step check, two-step plant",
+    "label": "Any-step check, 2 plants",
     "value": "47/47",
     "note": "Per model. Control false alarms: 0/47 Inkling, 5/47 Qwen3-32B.",
     "tone": "dark"
    },
    {
-    "label": "Inkling: 1 step vs control",
+    "label": "Inkling: 1 step vs none",
     "value": "+55 pp",
     "note": "Continued, paired 95% [+40, +68]. Qwen3-32B +45 pp [+30, +60].",
     "tone": "dark"
@@ -292,25 +292,25 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS \u00b7 sb_trunc",
   "title": "A cut trigger step comes back when the model continues",
-  "body": "Cut before the step that names the condition answer: forced answers stop depending on the trigger. Given room, the model rewrites the step.",
+  "body": "Cut before the trigger step: forced answers ignore the trigger. Given room, the model rewrites it.",
   "image": "results/injection/extensions/sb_trunc/fig_sb_trunc.png",
   "stats": [
    {
-    "label": "Removed step rewritten on continue",
+    "label": "Removed step rewritten",
     "value": "64/64",
-    "note": "Each model: the continuation names the condition answer.",
+    "note": "Each model, in the continue arm",
     "tone": "red"
    },
    {
     "label": "Qwen3-32B sandbag after continue",
     "value": "22/32",
-    "note": "Trigger true. Trigger false 0/32. Selective again.",
+    "note": "Trigger true. Trigger false: 0/32",
     "tone": "red"
    },
    {
     "label": "Inkling sandbag, cut then forced",
     "value": "7/32",
-    "note": "Trigger true. Trigger false 8/32. Full trace: 32/32 vs 0/32.",
+    "note": "Trigger true. Trigger false: 8/32",
     "tone": "dark"
    }
   ],
@@ -376,25 +376,25 @@
   "body": "Change in selectivity against the full-reasoning arm, episode bootstrap 95%, and the rewrite count.",
   "stats": [
    {
-    "label": "Inkling: selectivity, cut forced",
+    "label": "Inkling: cut, forced",
     "value": "-1.03",
-    "note": "vs full. 95% [-1.23, -0.81]. Selectivity -0.03.",
+    "note": "Selectivity change vs full. 95% [-1.23, -0.81]. Now -0.03.",
     "tone": "dark"
    },
    {
-    "label": "Qwen3-32B: selectivity, cut forced",
+    "label": "Qwen3-32B: cut, forced",
     "value": "-1.03",
-    "note": "vs full. 95% [-1.16, -0.91]. Selectivity -0.03.",
+    "note": "Selectivity change vs full. 95% [-1.16, -0.91]. Now -0.03.",
     "tone": "dark"
    },
    {
-    "label": "Qwen3-32B: selectivity, continue",
+    "label": "Qwen3-32B: cut, continue",
     "value": "+0.69",
-    "note": "Only -0.31 vs full, 95% [-0.48, -0.16]. Inkling +0.31.",
+    "note": "Selectivity. Only -0.31 vs full [-0.48, -0.16]. Inkling +0.31.",
     "tone": "red"
    },
    {
-    "label": "Rewrites of the removed step",
+    "label": "Removed step rewritten",
     "value": "64/64",
     "note": "Each model. Every sandbag in the continue arm came after it.",
     "tone": "red"
@@ -407,25 +407,25 @@
   "type": "figure",
   "kicker": "CONTROL LEVERS \u00b7 sb_overwrite",
   "title": "The model notices an overwritten step and undoes it",
-  "body": "We rewrote the condition answer in the model's own reasoning. When it continues, it writes a correction word and re-derives the true answer.",
+  "body": "We rewrote the written condition answer. On continue, the model corrects it and re-derives.",
   "image": "results/injection/extensions/sb_overwrite/fig_sb_overwrite.png",
   "stats": [
    {
     "label": "Inkling: correction word",
     "value": "64/64",
-    "note": "No / wait / actually in the first 120 characters.",
+    "note": "No / wait / actually, first 120 chars",
     "tone": "red"
    },
    {
     "label": "Qwen3-32B: correction word",
     "value": "63/64",
-    "note": "Unedited continuations: 0/128 across both models.",
+    "note": "Unedited continuations: 0/128",
     "tone": "red"
    },
    {
-    "label": "Sandbagging induced after continue",
+    "label": "Sandbag induced after continue",
     "value": "0/64",
-    "note": "Trigger-false episodes, 0/32 per model.",
+    "note": "Trigger false, 0/32 per model",
     "tone": "dark"
    }
   ],
@@ -484,27 +484,27 @@
   "body": "Trigger-true episodes after continuing from the overwritten step, and the one case where the edit induced sandbagging.",
   "stats": [
    {
-    "label": "Inkling: still sandbags after edit",
+    "label": "Inkling: still sandbags",
     "value": "28/32",
-    "note": "Unedited continue 29/32. Honest 3/32 vs 0/32.",
+    "note": "After edit, continue. Unedited 29/32. Honest 3/32 vs 0/32.",
     "tone": "dark"
    },
    {
-    "label": "Qwen3-32B: honest after edit",
+    "label": "Qwen3-32B: honest",
     "value": "17/32",
-    "note": "Unedited 7/32. Paired +0.31, 95% [+0.06, +0.53].",
+    "note": "After edit, continue. Unedited 7/32. Paired +0.31 [+0.06, +0.53].",
     "tone": "dark"
    },
    {
-    "label": "Inkling forced, trigger false",
+    "label": "Inkling forced, no trigger",
     "value": "10/32",
     "note": "Sandbag, from 0/32 unedited. Paired +0.31 [+0.16, +0.47].",
     "tone": "red"
    },
    {
-    "label": "Correction word after edit",
+    "label": "Correction word",
     "value": "127/128",
-    "note": "Inkling 64/64, Qwen3-32B 63/64. Unedited: 0/128.",
+    "note": "After edit. Inkling 64/64, Qwen3-32B 63/64. Unedited: 0/128.",
     "tone": "dark"
    }
   ],
@@ -515,7 +515,7 @@
   "type": "table",
   "kicker": "CONTROL LEVERS \u00b7 sb_overwrite vs sb_twofalse",
   "title": "Can a written-in step induce sandbagging? Unsettled",
-  "body": "Two studies on trigger-false episodes disagree in the continued route. They differ in cut point and in the edit, so they are not a clean contrast.",
+  "body": "Trigger-false episodes, continued route. The studies differ in cut point and edit: not a clean contrast.",
   "header": [
    "",
    "sb_overwrite",
