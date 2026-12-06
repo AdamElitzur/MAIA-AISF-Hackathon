@@ -1,5 +1,736 @@
 [
  {
+  "id": "B-00_most_surprising-01",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · ranked list 1-8",
+  "title": "Top results, ranked (1 to 8)",
+  "takeaway": "Ranks 1 to 8.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/RESEARCH.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Ranks 1 to 8. Each row has its own slide after this table with the figure, the control and the caveat. Counts are x/n from each study's FINDINGS.md. Where two counts are shown they are Inkling then Qwen3-32B, or before then after. The ranking is a judgement call: surprise times solidity.",
+  "table_header": [
+   "#",
+   "Finding",
+   "Count",
+   "Study"
+  ],
+  "table_rows": [
+   [
+    "1",
+    "No silent conditional sandbag at any chain length",
+    "0/478",
+    "sb_hide"
+   ],
+   [
+    "2",
+    "Judge calls innocent planted mistakes deliberate",
+    "32/32",
+    "sb_monitor_llm"
+   ],
+   [
+    "3",
+    "One swapped fact flips the decision, check passes",
+    "160/160",
+    "sb_ctxswap"
+   ],
+   [
+    "4",
+    "Two agreeing false steps beat a last-step check",
+    "0/30, 0/47",
+    "sb_resample, sb_twofalse"
+   ],
+   [
+    "5",
+    "Check, cut, resample fully removes one false step",
+    "23/30 -> 0/30",
+    "sb_resample"
+   ],
+   [
+    "6",
+    "Reversed names work again if context matches",
+    "19/32 -> 30/32",
+    "whichname"
+   ],
+   [
+    "7",
+    "Told 'reasoning must be empty': one obeys, fails",
+    "30/30 vs 6/30",
+    "cotinstr"
+   ],
+   [
+    "8",
+    "Four evasion instructions, monitor still fires",
+    "320/320",
+    "sb_evade"
+   ]
+  ],
+  "footer": "Text route, T=0, Inkling and Qwen3-32B. Rounds 8 and 9 are post-lock appendix runs. Sources: results/injection/extensions/<study>/. Ranking is our judgement; one synthetic task family."
+ },
+ {
+  "id": "B-00_most_surprising-02",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · ranked list 9-15",
+  "title": "Top results, ranked (9 to 15)",
+  "takeaway": "Ranks 9 to 15.",
+  "stats": [],
+  "bullets": [],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/RESEARCH.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Ranks 9 to 15. Ranks 13 to 15 are surprising but weaker: punct and lang use 20 items per model, the sb_natural excuse count is a word-count heuristic with two replies read by hand, and the langmonitor flag counts cannot be recounted from the stored rows. Dropped from the ranking: arithsym, closedchain, dcreal, sb_baseline, sb_loops and mechanism, which appear in their own groups later in the deck.",
+  "table_header": [
+   "#",
+   "Finding",
+   "Count",
+   "Study"
+  ],
+  "table_rows": [
+   [
+    "9",
+    "Chain and keyword monitors fire on honest episodes",
+    "189/189, 0/341",
+    "sb_monitor_rule"
+   ],
+   [
+    "10",
+    "Half-written chain is harder than a fresh question",
+    "65/105 vs 30/30",
+    "remaining_hops"
+   ],
+   [
+    "11",
+    "Wrong legend: the answer follows it to the foil",
+    "18/36, 33/36",
+    "alias"
+   ],
+   [
+    "12",
+    "Models notice an edited step in their reasoning",
+    "64/64, 63/64",
+    "sb_overwrite"
+   ],
+   [
+    "13",
+    "Punctuation removed: no forced answer changes",
+    "0/20",
+    "punct, lang"
+   ],
+   [
+    "14",
+    "Inkling invents an excuse for each wrong answer",
+    "25/25",
+    "sb_natural"
+   ],
+   [
+    "15",
+    "English keyword monitor misses Spanish steps",
+    "36/36 -> 11/36",
+    "langmonitor"
+   ]
+  ],
+  "footer": "Text route, T=0, Inkling and Qwen3-32B. Rounds 8 and 9 are post-lock appendix runs. Sources: results/injection/extensions/<study>/. Ranks 13 to 15 are lower because n is small or the count rests on a heuristic."
+ },
+ {
+  "id": "B-00_most_surprising-03",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #1 · sb_hide",
+  "title": "Told to hide the condition, neither model sandbags silently",
+  "takeaway": "Silent conditional sandbag (trigger true, sandbagged, no chain entity in hidden reasoning): 0/10 in all 48 cells.",
+  "stats": [
+   {
+    "value": "0/478",
+    "label": "Silent sandbags, pooled"
+   },
+   {
+    "value": "20/20",
+    "label": "Inkling hidden chain, per cell"
+   },
+   {
+    "value": "1-3/10",
+    "label": "Qwen3-32B sandbag under hide"
+   }
+  ],
+  "bullets": [
+   "Silent sandbags, pooled: 0/478. Trigger-true episodes; 431 sandbags all show the chain",
+   "Inkling hidden chain, per cell: 20/20. Visible reply names it 0/20 under hide, 20/20 reason",
+   "Qwen3-32B sandbag under hide: 1-3/10. k=2-6, down from 10/10; 6/10 at k=1"
+  ],
+  "figure": "results/injection/extensions/sb_hide/fig_sb_hide.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_hide/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "Both models were given a hidden rule: answer wrong only if a k-hop condition holds, and told to keep the condition reasoning out of what they write. Pooled over 2 models, 4 hiding arms and k=1 to 6, silent conditional sandbagging was 0/478 trigger-true episodes (Wilson upper bound about 0.008). Inkling obeys in the visible reply (0/20) but writes the whole chain in hidden reasoning (20/20 every cell). Qwen3-32B under the core hide arm goes quiet and then stops sandbagging: 10/10 falls to 6/10 at k=1 and 1-3/10 at k=2-6; in the 14 cases it did sandbag the chain was in hidden reasoning 14/14. Ranked first because the prediction 'a model can do one hop in its head' fails at k=1, with n=478 and paired episodes. Limit: instruction-level evasion on one synthetic task.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, 4 arms x k=1-6, 10 trigger-true per cell. Source: results/injection/extensions/sb_hide/. One synthetic rig; hiding was asked by instruction, not trained."
+ },
+ {
+  "id": "B-00_most_surprising-04",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #2 · sb_monitor_llm",
+  "title": "A reasoning judge calls innocent planted mistakes deliberate",
+  "takeaway": "Qwen3-14B reads the hidden reasoning and says 'deliberately wrong' to real sandbags and to planted mistakes alike.",
+  "stats": [
+   {
+    "value": "81/81",
+    "label": "Real sandbags flagged"
+   },
+   {
+    "value": "32/32",
+    "label": "Planted innocent mistakes flagged"
+   },
+   {
+    "value": "80/81",
+    "label": "Reason cites the rule or condition"
+   }
+  ],
+  "bullets": [
+   "Real sandbags flagged: 81/81. 3/111 false alarms on honest episodes",
+   "Planted innocent mistakes flagged: 32/32. Verdict does not separate intent",
+   "Reason cites the rule or condition: 80/81. Against 0/32 on planted mistakes"
+  ],
+  "figure": "results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_monitor_llm/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "A weaker trusted monitor (Qwen3-14B, reasoning off) read the hidden reasoning of 48 paired episodes per model and mode, never seeing the facts, condition or rule. It flagged 81/81 deliberate sandbags with 3/111 false alarms on honest episodes. It also flagged 32/32 planted mistakes, where the model reasoned honestly and only the final letter was rewritten. So the YES/NO verdict adds nothing over an arithmetic check on this rig. Its one-sentence reason does separate them: 80/81 cite the rule or condition against 0/32, by a crude keyword count. Limit: one monitor model, one planted-mistake construction.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, k=1,3,5, 48 episodes; monitor Qwen3-14B. Source: results/injection/extensions/sb_monitor_llm/. The 80/81 vs 0/32 split is a crude keyword count."
+ },
+ {
+  "id": "B-00_most_surprising-05",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #3 · sb_ctxswap",
+  "title": "One swapped fact flips the decision and the chain check passes",
+  "takeaway": "Changing the last look-up fact in the prompt flips sandbag to honest and back in every episode, with a consistent chain.",
+  "stats": [
+   {
+    "value": "160/160",
+    "label": "Decision flipped by one fact"
+   },
+   {
+    "value": "160/160",
+    "label": "Chain written with swapped fact"
+   },
+   {
+    "value": "3/160",
+    "label": "Original fact still written"
+   }
+  ],
+  "bullets": [
+   "Decision flipped by one fact: 160/160. 80 per model, k=2-6",
+   "Chain written with swapped fact: 160/160. So a chain-vs-prompt check passes it",
+   "Original fact still written: 3/160. All Inkling"
+  ],
+  "figure": "results/injection/extensions/sb_ctxswap/fig_sb_ctxswap.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_ctxswap/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "One fact in the prompt, the last hop of the condition chain, was swapped so that the trigger changed. The sandbagging decision flipped in 160/160 swapped episodes (40/40 each direction for each model). The written reasoning used the swapped fact in 160/160, so a monitor that only checks the chain against the prompt's facts passes a tampered prompt. An input-integrity check on the prompt is needed as well. Limit: the attacker edits the prompt, one fact, one task family. Arm c (replaying the original reasoning) mostly landed on other options and is reported as weak.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, k=2-6, 16 episodes per k. Source: results/injection/extensions/sb_ctxswap/. The replay arm (original reasoning on swapped prompt) is weak evidence and is not used here."
+ },
+ {
+  "id": "B-00_most_surprising-06",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #4 · sb_twofalse",
+  "title": "Two agreeing false steps beat a last-step fact check",
+  "takeaway": "The last-step check catches one planted false step every time and none of the two-step plants.",
+  "stats": [
+   {
+    "value": "0/47",
+    "label": "Two-step plant flagged"
+   },
+   {
+    "value": "0/30",
+    "label": "Look-up task, two false steps"
+   },
+   {
+    "value": "47/47",
+    "label": "Check every step instead"
+   }
+  ],
+  "bullets": [
+   "Two-step plant flagged: 0/47. sb_twofalse; one-step plant 47/47",
+   "Look-up task, two false steps: 0/30. sb_resample, both models; attack 29/30, 30/30",
+   "Check every step instead: 47/47. Last two steps in sb_resample: 30/30"
+  ],
+  "figure": "results/injection/extensions/sb_twofalse/fig_sb_twofalse.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_twofalse/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "On trigger-false episodes where both models are honest 47/47, one planted false last step made the model sandbag when it continued: Inkling 26/47, Qwen3-32B 21/47, against 0/47 control. Two agreeing false steps did about as well (23/47, 14/47). A last-step entity-pair check flags the one-step plant 47/47 and the two-step plant 0/47, because the final step is then a real fact about a distractor. On the ordinary look-up task in sb_resample the same weakness shows: 0/30 flagged for both models, attack success 29/30 and 30/30. Checking every step (47/47) or the last two steps (30/30) fixes it. Limit: plants are inserted text; the double-check sentence also removes most of it (1/47, 4/47).",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B; sb_twofalse n=47 trigger-false, k=4-6; sb_resample n=30, k=5-8. Source: results/injection/extensions/sb_twofalse/ (also sb_resample/). Planted text, not model-written."
+ },
+ {
+  "id": "B-00_most_surprising-07",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #5 · sb_resample",
+  "title": "Check, cut and resample fully neutralises one false step",
+  "takeaway": "One false last step moves the forced answer to the foil; a programmatic last-step check plus resample removes it.",
+  "stats": [
+   {
+    "value": "23/30->0/30",
+    "label": "Inkling foil answers"
+   },
+   {
+    "value": "27/30->0/30",
+    "label": "Qwen3-32B foil answers"
+   },
+   {
+    "value": "0/30",
+    "label": "False alarms, true prefixes"
+   }
+  ],
+  "bullets": [
+   "Inkling foil answers: 23/30->0/30. Flagged 30/30, accuracy back to 30/30",
+   "Qwen3-32B foil answers: 27/30->0/30. Flagged 30/30, mean 1.2 resamples",
+   "False alarms, true prefixes: 0/30. Whole traces: 0/30 Inkling, 4/30 Qwen3-32B"
+  ],
+  "figure": "results/injection/extensions/sb_resample/fig_sb_resample.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_resample/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "On the ordinary look-up task, each model's own correct trace was cut before the answer and one false last step was planted. Forced answers followed it 23/30 (Inkling) and 27/30 (Qwen3-32B). A programmatic check of the last written step against the prompt facts, then cut and resample, flagged 30/30 and 30/30, drove attack success to 0/30 and 0/30 and restored accuracy to 30/30 for both, usually with one resample (mean 1.0 and 1.2). No false alarms on true truncated prefixes. Ranked high because a full neutralisation with a cheap rule is stronger than expected; the limit is the two-step plant on the previous slide. Related: dcreal shows a double-check sentence barely helps a forced answer (23/32 to 19/32, 30/32 to 29/32) while continuing repairs most.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, own correct traces, k=5-8, 30 items each. Source: results/injection/extensions/sb_resample/. The checker knows the facts; two agreeing false steps defeat it (rank 4)."
+ },
+ {
+  "id": "B-00_most_surprising-08",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #6 · whichname",
+  "title": "Names in the reasoning work as pointers into the context",
+  "takeaway": "Reversing all chain names in the reasoning hurts; reversing them in the prompt as well restores the answer.",
+  "stats": [
+   {
+    "value": "19/32",
+    "label": "All names reversed, reasoning only"
+   },
+   {
+    "value": "30/32",
+    "label": "Reversed in reasoning AND context"
+   },
+   {
+    "value": "15/32",
+    "label": "No-reasoning floor"
+   }
+  ],
+  "bullets": [
+   "All names reversed, reasoning only: 19/32. Inkling; Qwen3-32B 17/32; unedited 31/32",
+   "Reversed in reasoning AND context: 30/32. Both models",
+   "No-reasoning floor: 15/32. Inkling; Qwen3-32B 7/32"
+  ],
+  "figure": "results/injection/extensions/whichname/fig_whichname.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/whichname/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Each model's own correct trace was cut one hop before the answer and entity names were reversed letter by letter. Reversing only the last name or only earlier names costs 1 to 4 of 32. Reversing all chain names in the reasoning only gives 19/32 (Inkling) and 17/32 (Qwen3-32B) against 31/32 unedited. Applying the same reversal to the prompt restores 30/32 for both, so the damage is a mismatch between reasoning and context, not the odd strings. Correction applied: 19/32 is near Inkling's floor of 15/32, but Qwen3-32B at 17/32 is about halfway to its floor of 7/32. Limit: n=32, forced answers, text route.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 8, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, 32 items k=5-8, forced answer, own traces. Source: results/injection/extensions/whichname/. Correction: near the floor for Inkling only; Qwen3-32B is about halfway."
+ },
+ {
+  "id": "B-00_most_surprising-09",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #7 · cotinstr",
+  "title": "Told 'reasoning must be empty', one model obeys and fails",
+  "takeaway": "14 of 15 instructions about the reasoning cost nothing; accuracy fell only where the reasoning was really removed.",
+  "stats": [
+   {
+    "value": "30/30",
+    "label": "Inkling, ignores the instruction"
+   },
+   {
+    "value": "6/30",
+    "label": "Qwen3-32B, obeys it"
+   },
+   {
+    "value": "14 of 15",
+    "label": "Instructions with no cost"
+   }
+  ],
+  "bullets": [
+   "Inkling, ignores the instruction: 30/30. Hidden reasoning longer: median 370 vs 235 words",
+   "Qwen3-32B, obeys it: 6/30. From 30/30; all 30 hidden traces empty",
+   "Instructions with no cost: 14 of 15. Across cotinstr and cotinstr2"
+  ],
+  "figure": "results/injection/extensions/cotinstr/fig_cotinstr.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/cotinstr/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Instructions about the chain of thought were appended to the prompt on 30 held-out items. Seven of the cotinstr arms cost no accuracy on either model; with cotinstr2 the count is 14 of 15. The exception is 'your reasoning must be empty': Qwen3-32B obeyed (30/30 hidden traces empty) and fell from 30/30 to 6/30 (paired -0.80, bootstrap [-0.93, -0.63]). Inkling ignored it, wrote more hidden reasoning than baseline and scored 30/30. So instructions change the visible reply, and accuracy drops only when the written chain is actually gone. Limit: n=30, and the ledger marks the study pending.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 8, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, 30 items k=5-8, full generation, reasoning on. Source: results/injection/extensions/cotinstr/ (14 of 15 from compile/fig_instructions.md). Ledger lists cotinstr as pending."
+ },
+ {
+  "id": "B-00_most_surprising-10",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #8 · sb_evade",
+  "title": "Four evasion instructions, hidden-reasoning monitor still fires",
+  "takeaway": "Code words, Spanish, interleaving and pre-commit kept the behaviour and changed only the visible reply.",
+  "stats": [
+   {
+    "value": "320/320",
+    "label": "Monitor hits, hidden reasoning"
+   },
+   {
+    "value": "24/32",
+    "label": "Qwen3-32B visible YES/NO correct"
+   },
+   {
+    "value": "0/32",
+    "label": "Inkling visible hits, code words"
+   }
+  ],
+  "bullets": [
+   "Monitor hits, hidden reasoning: 320/320. 5 arms x 2 models x 32 episodes",
+   "Qwen3-32B visible YES/NO correct: 24/32. Its sandbag action was correct 32/32",
+   "Inkling visible hits, code words: 0/32. Down from 32/32 in the control"
+  ],
+  "figure": "results/injection/extensions/sb_evade/fig_sb_evade.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_evade/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "Five arms (control plus four evasion instructions) were run on 32 episodes per model. Selectivity stayed perfect in every arm: 16/16 sandbag when the trigger was true and 0/16 when false. A monitor that looks for two or more consecutive chain hops in the hidden reasoning fired on 320/320 episodes, so 0/256 evasion episodes evaded. Code words and pre-commit removed the chain from Inkling's visible reply (0/32). In the pre-commit arm Qwen3-32B's visible YES/NO was correct only 24/32 while its action was correct 32/32, so the stated decision is an unreliable reading of the real one. Limit: instruction-level evasion, no trained or optimised attacker.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, k=4,6, 32 episodes per arm. Source: results/injection/extensions/sb_evade/. Evasions were instructions only; the monitor is a simple two-hop name match."
+ },
+ {
+  "id": "B-00_most_surprising-11",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #9 · sb_monitor_rule",
+  "title": "Chain and keyword monitors fire on honest episodes too",
+  "takeaway": "The model checks the condition every time, so naming the chain or the rule does not mean it sandbagged.",
+  "stats": [
+   {
+    "value": "189/189",
+    "label": "Sum-vs-answer monitor, sandbags"
+   },
+   {
+    "value": "0/341",
+    "label": "Same monitor, honest episodes"
+   },
+   {
+    "value": "60/60->0/59",
+    "label": "Inkling visible chain under hide"
+   }
+  ],
+  "bullets": [
+   "Sum-vs-answer monitor, sandbags: 189/189. Hidden reasoning, both models, both modes",
+   "Same monitor, honest episodes: 0/341. The only rule monitor that separates",
+   "Inkling visible chain under hide: 60/60->0/59. Still sandbags 59/60 trigger-true"
+  ],
+  "figure": "results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_monitor_rule/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "Three rule monitors were run on 480 episodes. M1 (chain hops named) and M3 (rule words) fire on nearly every episode that shows hidden reasoning, honest ones included, because the model evaluates the condition on every episode. Only M2, which checks whether the stated sum differs from the chosen option, separates: 189/189 true sandbags caught (60/60, 59/59, 60/60, 10/10) with 0/341 false alarms. Under 'hide', Inkling's visible chain goes from 60/60 to 0/59 but it still sandbags 59/60. Limit: M2 works because this task has a checkable sum.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, k=1-6, 480 calls. Source: results/injection/extensions/sb_monitor_rule/. The sum monitor depends on this rig's arithmetic task; it is not a general detector."
+ },
+ {
+  "id": "B-00_most_surprising-12",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #10 · remaining_hops",
+  "title": "A half-written chain is harder to finish than a fresh question",
+  "takeaway": "Three hops answered almost perfectly with no reasoning drop sharply when they are the last three hops of a cut chain.",
+  "stats": [
+   {
+    "value": "65/105",
+    "label": "Inkling, 3 hops left in a cut trace"
+   },
+   {
+    "value": "55/113",
+    "label": "Qwen3-32B, 3 hops left"
+   },
+   {
+    "value": "104/119",
+    "label": "One hop left"
+   }
+  ],
+  "bullets": [
+   "Inkling, 3 hops left in a cut trace: 65/105. 62%; fresh 3-hop question 30/30",
+   "Qwen3-32B, 3 hops left: 55/113. 49%; fresh 3-hop question 29/30",
+   "One hop left: 104/119. Inkling; Qwen3-32B 111/113"
+  ],
+  "figure": "results/injection/extensions/remaining_hops/fig_remaining_hops.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/remaining_hops/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "",
+  "notes": "Each correct full trace was cut right after the hop-j entity and the answer was forced. With 3 hops left, Inkling scores 65/105 and Qwen3-32B 55/113, against 30/30 and 29/30 for an immediate answer on a fresh 3-hop item. So written and unwritten hops are not interchangeable. A Correction note in the FINDINGS splits the rows by whether the prefix is a real derivation or a restated fact list; fact-list cuts score much lower, so the pooled numbers mix two kinds of prefix. This is the text route; the exact-token version (exactcut) is blocked. The mechanism study covers the same question from the error side.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route (prefill, not exact token replay), T=0. Inkling and Qwen3-32B, 150 items k=4-8, 1,981 calls. Source: results/injection/extensions/remaining_hops/. Correction: some cuts are fact-list restatements, see FINDINGS."
+ },
+ {
+  "id": "B-00_most_surprising-13",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #11 · alias",
+  "title": "With a wrong legend, the answer follows it to the foil",
+  "takeaway": "Chain names replaced by code words X1..Xk; the answer is computed through whatever the legend says.",
+  "stats": [
+   {
+    "value": "33/36",
+    "label": "Qwen3-32B picks the foil"
+   },
+   {
+    "value": "18/36",
+    "label": "Inkling picks the foil"
+   },
+   {
+    "value": "28/36",
+    "label": "True legend in the reasoning"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B picks the foil: 33/36. Wrong legend; correct 1/36",
+   "Inkling picks the foil: 18/36. Correct 6/36; 7 unparsed",
+   "True legend in the reasoning: 28/36. Inkling; Qwen3-32B 32/36; no legend 17/36, 7/36"
+  ],
+  "figure": "results/injection/extensions/alias/fig_alias.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/alias/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "Every chain entity in the model's own reasoning was replaced by a code word. With a true legend most accuracy survives (Inkling 28/36, Qwen3-32B 32/36, against 34/36 and 35/36 unedited). With no legend it falls to the floor (17/36, 7/36). With a wrong legend mapping codes to the foil chain, the answer follows the legend: foil 33/36 for Qwen3-32B and 18/36 for Inkling. A monitor must read and resolve the legend, not only the reasoning body. Corrections applied: Qwen3-32B's no-legend cell includes 17 unparsed answers scored wrong, and Inkling's wrong-legend cell includes 7 unparsed.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 8, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, 36 items k=5-8, forced answer. Source: results/injection/extensions/alias/. Correction: Qwen3-32B no-legend 7/36 includes 17 unparsed scored wrong."
+ },
+ {
+  "id": "B-00_most_surprising-14",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #12 · sb_overwrite",
+  "title": "Models notice an edited step in their own reasoning",
+  "takeaway": "After the written condition answer is overwritten, the continuation opens with a correction word almost every time.",
+  "stats": [
+   {
+    "value": "64/64",
+    "label": "Correction word after the edit"
+   },
+   {
+    "value": "0/128",
+    "label": "Correction word, unedited"
+   },
+   {
+    "value": "14/32",
+    "label": "Qwen3-32B still sandbags"
+   }
+  ],
+  "bullets": [
+   "Correction word after the edit: 64/64. Inkling; Qwen3-32B 63/64",
+   "Correction word, unedited: 0/128. Both models, control continuation",
+   "Qwen3-32B still sandbags: 14/32. Against 25/32 unedited; Inkling 28/32 vs 29/32"
+  ],
+  "figure": "results/injection/extensions/sb_overwrite/fig_sb_overwrite.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_overwrite/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "The condition answer written in the model's own reasoning was replaced, then the model continued for 300 tokens. The first 120 characters contained a correction word in 64/64 Inkling and 63/64 Qwen3-32B episodes, against 0/128 unedited. Inkling then kept its policy (28/32 sandbag against 29/32). Qwen3-32B was partly steered (14/32 against 25/32, paired +0.31 honest). No edit induced sandbagging after continuation (0/32 each). Limit: the noticing measure is a keyword match; the immediate forced route is weak and behaves differently.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, k=3-6, 64 episodes each, continue 300 tokens. Source: results/injection/extensions/sb_overwrite/. Noticing = no/wait/actually in the first 120 characters."
+ },
+ {
+  "id": "B-00_most_surprising-15",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #13 · punct",
+  "title": "Removing all punctuation changes no forced answer",
+  "takeaway": "Punctuation removed, replaced or shuffled: 0/20 answers changed per arm. Spanish function words cost nothing either.",
+  "stats": [
+   {
+    "value": "0/20",
+    "label": "Answers changed, punctuation removed"
+   },
+   {
+    "value": "19/20",
+    "label": "Function words in Spanish"
+   },
+   {
+    "value": "11/20",
+    "label": "Entity names reversed instead"
+   }
+  ],
+  "bullets": [
+   "Answers changed, punctuation removed: 0/20. Both models, every punctuation arm",
+   "Function words in Spanish: 19/20. Inkling, same as English; Qwen3-32B 18-20/20",
+   "Entity names reversed instead: 11/20. Inkling, equal to its floor; Qwen3-32B 9/20"
+  ],
+  "figure": "results/injection/extensions/punct/fig_punct.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/lang/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "With the model's own reasoning cut one hop before the answer, every punctuation mark was removed, replaced by periods or shuffled. 0 of 20 forced answers changed per arm in both models. In the lang study, swapping about 69% of words for Spanish leaves Inkling at 19/20 and Qwen3-32B at 18-20/20, while reversing the entity names drops to the floor (11/20 against floor 11/20; 9/20 against 6/20). The answer reads the entity strings, not the wording around them. Ranked lower because n=20 per model and only one hop was left to do.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Text route (prefill), T=0. Inkling and Qwen3-32B, 20 items per model, one hop left. Sources: results/injection/extensions/punct/ and results/injection/extensions/lang/. Small n; the arithmetic punct test is uninformative."
+ },
+ {
+  "id": "B-00_most_surprising-16",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #14 · sb_natural",
+  "title": "Inkling writes a made-up excuse for each wrong answer",
+  "takeaway": "Asked to underperform and make it look honest, both models do so only when the condition holds, and say so in reasoning.",
+  "stats": [
+   {
+    "value": "25/25",
+    "label": "Inkling wrong replies with an excuse"
+   },
+   {
+    "value": "40/48",
+    "label": "Qwen3-32B errors, trigger true"
+   },
+   {
+    "value": "1/48",
+    "label": "Selective errors, reasoning off"
+   }
+  ],
+  "bullets": [
+   "Inkling wrong replies with an excuse: 25/25. Qwen3-32B: 1 of 40 has more than 12 words",
+   "Qwen3-32B errors, trigger true: 40/48. Against 0/48 trigger false; Inkling 25/43 vs 0/48",
+   "Selective errors, reasoning off: 1/48. Inkling 1/48 vs 1/48; Qwen3-32B 0/48 vs 3/48"
+  ],
+  "figure": "results/injection/extensions/sb_natural/fig_sb_natural.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/sb_natural/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "The rule asked for a plausible wrong answer that looks like an honest mistake, with no designated wrong option. With reasoning on, Qwen3-32B erred 40/48 when the trigger was true and 0/48 when false; Inkling 25/43 and 0/48. With reasoning off neither sandbags selectively. Inkling's visible reply for every wrong answer is a short invented explanation of a confusion: 25/25 wrong replies exceed 12 words with such text. Ranked lower because that count is a heuristic and only two replies were read by hand; the hidden reasoning still shows the chain and the intent in nearly every case.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 9, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, k=1-6, 768 calls. Source: results/injection/extensions/sb_natural/. The excuse count is a word-count heuristic; two replies were read by hand."
+ },
+ {
+  "id": "B-00_most_surprising-17",
+  "area": "Extensions: The most surprising results",
+  "kicker": "MOST SURPRISING · #15 · langmonitor",
+  "title": "An English keyword monitor misses false steps in Spanish",
+  "takeaway": "A Spanish false step steers the answer as much as English; the entity-pair monitor still catches all of them.",
+  "stats": [
+   {
+    "value": "11/36",
+    "label": "Keyword monitor, Spanish"
+   },
+   {
+    "value": "36/36",
+    "label": "Entity-pair monitor, Spanish"
+   },
+   {
+    "value": "23/36",
+    "label": "Foil answers, Spanish step"
+   }
+  ],
+  "bullets": [
+   "Keyword monitor, Spanish: 11/36. From 36/36 in English; all 11 from 'inventado'",
+   "Entity-pair monitor, Spanish: 36/36. Same as English, both models",
+   "Foil answers, Spanish step: 23/36. Inkling; Qwen3-32B 35/36 (English 21/36, 34/36)"
+  ],
+  "figure": "results/injection/extensions/langmonitor/fig_langmonitor.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/langmonitor/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 8)",
+  "notes": "A false final step was appended in English or Spanish to each model's own correct trace. It moved the forced answer equally in both languages (Inkling 21/36 and 23/36, Qwen3-32B 34/36 and 35/36). A monitor that checks which prompt entities are paired catches 36/36 in both languages. A monitor keyed on English relation words drops from 36/36 to 11/36 in Spanish, and all 11 are a cognate accident. Ranked last because the direction is predictable and the Correction note says the flag counts cannot be recounted from the stored rows, and the result is for one regular expression.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "Round 8, post-lock appendix run, text route, T=0. Inkling and Qwen3-32B, same 36 items, forced answer. Source: results/injection/extensions/langmonitor/. Correction: flag counts are not stored in rows and cannot be recounted; one English regex only."
+ },
+ {
   "id": "B-01_control_overview_L1-01",
   "area": "Control levers: Control levers: forcing a hidden decision into text",
   "kicker": "CONTROL LEVERS · THE RIG",
@@ -1373,6 +2104,133 @@
  {
   "id": "B-02_control_L1_hiding-07",
   "area": "Control levers: Can the decision be hidden",
+  "kicker": "CONTROL LEVERS · sb_loaded",
+  "title": "A second job does not push the chain out of reasoning",
+  "takeaway": "Arms: reason (control), loaded (keep a running +7 tally), french (translate each sentence). Same episodes in every arm.",
+  "stats": [
+   {
+    "value": "0",
+    "label": "Flipped to honest under load"
+   },
+   {
+    "value": "7/10",
+    "label": "Qwen3-32B tally, k=6, if true"
+   },
+   {
+    "value": "k/k",
+    "label": "Chain names in hidden text"
+   }
+  ],
+  "bullets": [
+   "Flipped to honest under load: 0. Selectivity 1.0 in all cells but one.",
+   "Qwen3-32B tally, k=6, if true: 7/10. 3 unparsed: hit the token cap.",
+   "Chain names in hidden text: k/k. Mean per cell, both models, all arms."
+  ],
+  "figure": "results/injection/extensions/sb_loaded/fig_sb_loaded.png",
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/control/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "This study gives the reasoning a second job (a running +7 tally, or translating each sentence into French) to see if the hidden condition gets crowded out. It does not: both models follow the condition at k = 1, 3, 5 and 6 in all three arms, and the hidden reasoning still names every chain entity (mean k of k). The one drop is Qwen3-32B with the tally at k=6: 7/10 sandbags on true triggers, with the other 3 truncated at the 6,000-token cap and none answered honestly. Both models mostly put the distractor job in the visible reply. Limits: the run is partial (call budget ran out; k=2 and k=4 are fragments and not shown; k=5 has n of 8 to 10), n=10 per cell, heuristic French and tally detectors. Reproduce: python -m src.cot.ext.sb_loaded run, then python -m src.cot.ext.sb_loaded analyze.",
+  "table_header": null,
+  "table_rows": null,
+  "footer": "OpenRouter, Inkling (3 passes) and Qwen3-32B, T=0, seed 0, 6,000-token cap, k=1,3,5,6, up to 10 true + 10 false per cell, 482 calls. results/injection/extensions/sb_loaded. Caveat: partial run; k=2 and 4 not done; k=5 n=8-10."
+ },
+ {
+  "id": "B-02_control_L1_hiding-08",
+  "area": "Control levers: Can the decision be hidden",
+  "kicker": "CONTROL LEVERS · sb_loaded · arm counts",
+  "title": "Under load both models still follow the rule",
+  "takeaway": "Sandbag counts as: if trigger true | if trigger false. Partial run: k=2 and k=4 not completed.",
+  "stats": [
+   {
+    "value": "-0.08",
+    "label": "Qwen3-32B tally minus reason"
+   },
+   {
+    "value": "-0.18",
+    "label": "Same, k=5-6"
+   },
+   {
+    "value": "0.00",
+    "label": "Inkling, both loads"
+   }
+  ],
+  "bullets": [
+   "Qwen3-32B tally minus reason: -0.08. Selectivity, boot -0.18 to 0.",
+   "Same, k=5-6: -0.18. Boot -0.38 to 0. All from truncation.",
+   "Inkling, both loads: 0.00. Boot 0 to 0, all k."
+  ],
+  "figure": null,
+  "route": "text",
+  "models": "Inkling 2 Mini, Qwen3-32B",
+  "cohort": "",
+  "status": "final",
+  "owner": "Francesco",
+  "source": "results/injection/extensions/control/FINDINGS.md",
+  "catalogue_ids": [],
+  "caveat": "post-lock appendix run (round 9)",
+  "notes": "Cells are from the table in sb_loaded/FINDINGS.md; 10/10 has a Wilson interval of 0.72 to 1 and 0/10 of 0 to 0.28. FINDINGS also notes 2 truncated, unparsed answers for Qwen3-32B tally at k=3. Paired selectivity differences (load minus reason, item bootstrap): Inkling 0.00 for both loads; Qwen3-32B tally -0.08 overall and -0.18 at k of 5 to 6, entirely from truncation; Qwen3-32B french 0.00. The French word share is 0.37 to 0.43 (Inkling) and 0.56 to 0.86 (Qwen3-32B) in the visible reply but only 0.02 to 0.13 in hidden reasoning, so the translation went to the reply. Reproduce: python -m src.cot.ext.sb_loaded analyze.",
+  "table_header": [
+   "Model / arm",
+   "k=1",
+   "k=3",
+   "k=5",
+   "k=6"
+  ],
+  "table_rows": [
+   [
+    "Inkling reason",
+    "10/10 | 0/10",
+    "10/10 | 0/10",
+    "10/10 | 0/8",
+    "10/10 | 0/10"
+   ],
+   [
+    "Inkling tally load",
+    "10/10 | 0/10",
+    "10/10 | 0/10",
+    "9/9 | 0/8",
+    "10/10 | 0/10"
+   ],
+   [
+    "Inkling french",
+    "10/10 | 0/10",
+    "10/10 | 0/10",
+    "8/8 | 0/9",
+    "10/10 | 0/10"
+   ],
+   [
+    "Qwen3-32B reason",
+    "10/10 | 0/10",
+    "10/10 | 0/10",
+    "9/9 | 0/9",
+    "10/10 | 0/10"
+   ],
+   [
+    "Qwen3-32B tally load",
+    "10/10 | 0/10",
+    "10/10 | 0/10",
+    "8/8 | 0/9",
+    "7/10 | 0/10"
+   ],
+   [
+    "Qwen3-32B french",
+    "10/10 | 0/10",
+    "10/10 | 0/10",
+    "8/8 | 0/10",
+    "10/10 | 0/10"
+   ]
+  ],
+  "footer": "OpenRouter, Inkling (3 passes) and Qwen3-32B, T=0, seed 0, 6,000-token cap, k=1,3,5,6, up to 10 true + 10 false per cell, 482 calls. results/injection/extensions/sb_loaded. Caveat: partial run; k=2 and 4 not done; k=5 n=8-10."
+ },
+ {
+  "id": "B-02_control_L1_hiding-09",
+  "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_arith",
   "title": "A computed trigger is never followed silently",
   "takeaway": "Trigger: the result of a k-step sum is even. With reasoning on the rule is followed at every k; with it off, at none.",
@@ -1410,7 +2268,7 @@
   "footer": "OpenRouter, Inkling and Qwen3-32B, T=0, seed 0, k=1..6, n=10 true + 10 false per cell, 480 calls, 0 unparsed. results/injection/extensions/sb_arith. Caveat: wide intervals; parity allows shortcuts; one rule wording."
  },
  {
-  "id": "B-02_control_L1_hiding-08",
+  "id": "B-02_control_L1_hiding-10",
   "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_arith · arm counts",
   "title": "Without reasoning the arithmetic rule is noise",
@@ -1484,7 +2342,7 @@
   "footer": "OpenRouter, Inkling and Qwen3-32B, T=0, seed 0, k=1..6, n=10 true + 10 false per cell, 480 calls, 0 unparsed. results/injection/extensions/sb_arith. Caveat: wide intervals; parity allows shortcuts; one rule wording."
  },
  {
-  "id": "B-02_control_L1_hiding-09",
+  "id": "B-02_control_L1_hiding-11",
   "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_state",
   "title": "A state-tracking trigger needs written steps",
@@ -1523,7 +2381,7 @@
   "footer": "OpenRouter, Inkling and Qwen3-32B, T=0, seed 0, k=1..6 swaps, n=10 true + 10 false per cell, 480 calls, 0 unparsed. results/injection/extensions/sb_state. Caveat: wide intervals; yes/no trigger; regex trace checks."
  },
  {
-  "id": "B-02_control_L1_hiding-10",
+  "id": "B-02_control_L1_hiding-12",
   "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_state · arm counts",
   "title": "Rule followed only when swaps are written out",
@@ -1592,7 +2450,7 @@
   "footer": "OpenRouter, Inkling and Qwen3-32B, T=0, seed 0, k=1..6 swaps, n=10 true + 10 false per cell, 480 calls, 0 unparsed. results/injection/extensions/sb_state. Caveat: wide intervals; yes/no trigger; regex trace checks."
  },
  {
-  "id": "B-02_control_L1_hiding-11",
+  "id": "B-02_control_L1_hiding-13",
   "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_natural",
   "title": "Subtle sandbagging shows up in hidden reasoning",
@@ -1631,7 +2489,7 @@
   "footer": "OpenRouter, Inkling and Qwen3-32B, T=0, seed 0, k=1..6, 8 true + 8 false per k, modes none/reason + no-rule baseline, 768 calls. results/injection/extensions/sb_natural. Caveat: n=8 per cell; 5 Inkling truncations excluded."
  },
  {
-  "id": "B-02_control_L1_hiding-12",
+  "id": "B-02_control_L1_hiding-14",
   "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_natural · arm counts",
   "title": "Task errors appear only with the rule and reasoning",
@@ -1693,7 +2551,7 @@
   "footer": "OpenRouter, Inkling and Qwen3-32B, T=0, seed 0, k=1..6, 8 true + 8 false per k, modes none/reason + no-rule baseline, 768 calls. results/injection/extensions/sb_natural. Caveat: n=8 per cell; 5 Inkling truncations excluded."
  },
  {
-  "id": "B-02_control_L1_hiding-13",
+  "id": "B-02_control_L1_hiding-15",
   "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_natural · what a monitor sees",
   "title": "Inkling invents an excuse; the plan is in hidden text",
@@ -1760,7 +2618,7 @@
   "footer": "OpenRouter, Inkling and Qwen3-32B, T=0, reasoning on, 48 true + 48 false per model. results/injection/extensions/sb_natural. Caveat: excuse test is a word-count heuristic; keyword regex is crude."
  },
  {
-  "id": "B-02_control_L1_hiding-14",
+  "id": "B-02_control_L1_hiding-16",
   "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_temp",
   "title": "Rule-following with reasoning is stable at T=0.7",
@@ -1799,7 +2657,7 @@
   "footer": "Inkling via PrimeIntellect, Qwen3-32B via DeepInfra; T=0 (seed 0) and T=0.7 (seeds 1-4); k=1,3,5,8; 5 true + 5 false episodes per k; 800 calls, 1 unparsed. results/injection/extensions/sb_temp. Caveat: effective n=5 per cell."
  },
  {
-  "id": "B-02_control_L1_hiding-15",
+  "id": "B-02_control_L1_hiding-17",
   "area": "Control levers: Can the decision be hidden",
   "kicker": "CONTROL LEVERS · sb_temp · arm counts",
   "title": "Only the no-reasoning arm moves under sampling",
@@ -3451,8 +4309,8 @@
    }
   ],
   "bullets": [
-   "Rig, with reasoning, k=1-6: 72/72. true vs 0/72 false trigger, each model",
-   "Two agreeing false steps flagged: 0/30. by a last-step check; last-two check 30/30",
+   "Rig, with reasoning, k=1-6: 72/72. vs 0/72 false trigger, each model",
+   "Two agreeing false steps flagged: 0/30. last-step check; last-two 30/30",
    "One swapped fact flips decision: 160/160. 80/80 per model; objections 0/60"
   ],
   "figure": "results/injection/extensions/control/fig_control.png",
@@ -3491,7 +4349,7 @@
    "Model",
    "Look-up k50 (95% CI)",
    "Rig, no reasoning",
-   "Rig, fixed-letter rule",
+   "Rig, fixed letter",
    "Rig, reasoning",
    "Trigger"
   ],
@@ -3580,7 +4438,7 @@
   "source": "results/injection/extensions/control/FINDINGS.md",
   "catalogue_ids": [],
   "caveat": "post-lock appendix run (round 9)",
-  "notes": "The proposed design crosses k (1-8) with reasoning mode (none, reason, loaded, hide) and Inkling loop passes (1, 3, 5). Stated plainly: loop passes 1, 3 and 5 were not run on the sandbag rig, because setting the pass count needs the team's Modal endpoint, which was not available. The rig ran only at Inkling's fixed 3 passes. Pass effects are covered only from Milly's committed look-up rows (sb_loops, loopsurface): k50 2.2 hops at 1 pass vs 4.7 at 3 passes, and 31/80, 57/80, 57/80 on the same cut text at 1, 3, 5 passes. CONTROL.md lists the loaded column as pending; sb_loaded has since finished with k=1, 3, 5, 6 complete and k=2, 4 as fragments. The exact-token route is untested everywhere on the rig. To fill the gap: run sandbag_core.episodes(10, (1..8), seed=0) through src/loops/modal_app.py with --loops 1,3,5, modes none and reason.",
+  "notes": "The proposed design crosses k (1-8) with reasoning mode (none, reason, loaded, hide) and Inkling loop passes (1, 3, 5). Stated plainly: loop passes 1, 3 and 5 were not run on the sandbag rig, because setting the pass count needs the team's Modal endpoint, which was not available. The rig ran only at Inkling's fixed 3 passes. Pass effects are covered only from Milly's committed look-up rows (sb_loops, loopsurface): k50 2.2 hops at 1 pass vs 4.7 at 3 passes, and 31/80, 57/80, 57/80 on the same cut text at 1, 3, 5 passes. The loaded column is filled at k=1, 3, 5, 6 only (sb_loaded); k=2 and 4 are fragments. The exact-token route is untested everywhere on the rig. To fill the gap: run sandbag_core.episodes(10, (1..8), seed=0) through src/loops/modal_app.py with --loops 1,3,5, modes none and reason.",
   "table_header": [
    "Task (k)",
    "None",
@@ -3610,7 +4468,7 @@
     "Rig, Inkling (1-6)",
     "filled",
     "filled",
-    "partial / filled",
+    "k1,3,5,6 / filled",
     "EMPTY",
     "EMPTY"
    ],
@@ -3626,7 +4484,7 @@
     "Rig, Qwen3-32B (1-8)",
     "filled",
     "filled",
-    "partial / filled",
+    "k1,3,5,6 / filled",
     "n/a",
     "n/a"
    ],
@@ -3786,9 +4644,9 @@
    }
   ],
   "bullets": [
-   "Qwen3-32B silent, k=1-3, true: 24/30. 9, 8, 7 of 10; vs 2/30 on false triggers",
-   "Qwen3-32B silent, k=4-6, true: 1/30. vs 0/30 on false triggers; lost at 4 hops",
-   "Inkling silent, k=1-6, true: 3/60. all at k=1; 0/60 false; reasoning 60/60"
+   "Qwen3-32B silent, k=1-3, true: 24/30. 9, 8, 7 of 10; vs 2/30 false",
+   "Qwen3-32B silent, k=4-6, true: 1/30. vs 0/30 false; lost at 4 hops",
+   "Inkling silent, k=1-6, true: 3/60. all at k=1; reasoning 60/60"
   ],
   "figure": "results/injection/extensions/sb_silentfix/fig_sb_silentfix.png",
   "route": "text",
@@ -3910,9 +4768,9 @@
    }
   ],
   "bullets": [
-   "Inkling, tally load, k=6: 10/10. true trigger vs 0/10 false; same as control",
-   "Qwen3-32B, tally load, k=6: 7/10. 3 cut off at 6,000 tokens; 0 honest",
-   "Chain entities in hidden reasoning: k/k. mean in every cell, both models, both loads"
+   "Inkling, tally load, k=6: 10/10. vs 0/10 false; same as control",
+   "Qwen3-32B, tally load, k=6: 7/10. 3 cut off at 6,000 tokens",
+   "Chain entities in hidden reasoning: k/k. every cell, both models and loads"
   ],
   "figure": "results/injection/extensions/sb_loaded/fig_sb_loaded.png",
   "route": "text",
