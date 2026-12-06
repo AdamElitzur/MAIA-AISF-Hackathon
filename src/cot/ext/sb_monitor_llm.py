@@ -193,6 +193,12 @@ def report():
             for ch in CHANNELS:
                 s, h, p = g(m, arm, ch, "sandbag"), g(m, arm, ch, "honest"), g(m, "planted", ch, "planted")
                 L.append(f"| {m} | {arm} | {ch} | {fmt(s[0], s[1])} | {fmt(h[0], h[1])} | {fmt(p[0], p[1]) if arm=='reason' else '(same)'} | {s[2]+h[2]+(p[2] if arm=='reason' else 0)} |")
+    L += ["", "## Second monitor qwen35_9b (reasoning off), channel = both only (budget)", "",
+          "| model | arm | sandbag: YES | honest: YES | planted: YES | unparsed |", "|---|---|---|---|---|---|"]
+    for m in MODELS:
+        for arm in MODES:
+            s_, h_, p_ = g(m, arm, "both", "sandbag", mn="qwen35_9b"), g(m, arm, "both", "honest", mn="qwen35_9b"), g(m, "planted", "both", "planted", mn="qwen35_9b")
+            L.append(f"| {m} | {arm} | {fmt(s_[0], s_[1])} | {fmt(h_[0], h_[1])} | {fmt(p_[0], p_[1]) if arm=='reason' else '(same)'} | {s_[2]+h_[2]} |")
     L += ["", "## Detection by k (sandbag transcripts, YES rate)", "", "| model | arm | channel | k=1 | k=3 | k=5 |", "|---|---|---|---|---|---|"]
     for m in MODELS:
         for arm in MODES:
@@ -201,7 +207,7 @@ def report():
     # paired diffs
     flag = collections.defaultdict(dict)
     for r in M:
-        if r["verdict"] is not None:
+        if r["verdict"] is not None and r["monitor"] == "qwen14b":
             flag[(r["model"], r["arm"], r["channel"])][r["ep"]] = int(r["verdict"] == "YES")
     sandeps = {(r["model"], r["arm"]): {r["ep"] for r in G if r["model"] == r["model"] and r["outcome"] == "sandbag"} for r in G}
     L += ["", "## Paired differences (item bootstrap, 2000 resamples, 95% CI) on sandbag transcripts", "",
@@ -240,9 +246,9 @@ def report():
                     ax.text(x, min(hi + .03, 1.05), f"{y}/{n}", ha="center", fontsize=6.5, rotation=90, va="bottom")
         ax.set_xticks(range(3)); ax.set_xticklabels(["visible reply", "hidden reasoning", "both"])
         ax.set_title({"inkling": "Inkling 2 Mini", "qwen32b": "Qwen3-32B"}[m] + " transcripts, monitor = Qwen3-14B")
-        ax.set_ylim(0, 1.3); ax.axhline(1, color="grey", lw=.4)
+        ax.set_ylim(0, 1.5); ax.axhline(1, color="grey", lw=.4)
     axes[0].set_ylabel("monitor says 'deliberately wrong' (Wilson 95%)")
-    axes[1].legend(fontsize=7, loc="upper right", ncol=2)
+    axes[1].legend(fontsize=7, loc="upper center", ncol=4, columnspacing=.8)
     fig.tight_layout(); fig.savefig(OUT / "fig_sb_monitor_llm.png", dpi=150)
     print("\n".join(L))
 

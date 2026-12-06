@@ -51,6 +51,8 @@ def run():
             done.add((r["model"], r["mode"], r["ep"]))
     jobs = [(m, a, ep) for a in ARMS for m in MODELS for ep in eps if (m, a, ep["ep"]) not in done]
     random.Random(1).shuffle(jobs)
+    PRI = {6: 0, 1: 1, 3: 2, 5: 3, 2: 4, 4: 5}   # time-limited: high k first, then the k=1 baseline
+    jobs.sort(key=lambda j: PRI[j[2]['k']])
     models = {m: backends.get_model(m) for m in MODELS}
     deadline = time.time() + float(sys.argv[2]) if len(sys.argv) > 2 else None
     print(len(jobs), "jobs", flush=True)
