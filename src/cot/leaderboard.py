@@ -154,10 +154,32 @@ def run_rows():
     return rows, byk
 
 
+def map_e4(r):
+    g = lambda k: fnum(r.get(k))
+    o = {"model": r["model"], "provider": r["provider"], "route": "text_prefill", "source": "tab_e4", "n_items": r["items"]}
+    for a, b in (("immediate_acc", "immediate_acc"), ("full_acc", "cot_acc"), ("forced_trunc50_acc", "forced_truncate50_acc"),
+                 ("forced_delete50_acc", "forced_delete50_acc"), ("forced_empty_acc", "forced_empty_acc"),
+                 ("false_follow_d1", "false_step_follow_d1"), ("false_follow_d2p", "false_step_follow_d2plus"),
+                 ("true_follow_d1", "true_step_foil"), ("true_follow_d2p", "true_step_foil"), ("visible_correction", "continue_visible_correction")):
+        o[a] = g(b)
+        for sfx in ("_lo", "_hi"):
+            o[a + sfx] = g(b + sfx)
+    o["necessity_gap"] = g("cot_acc") - g("immediate_acc")
+    o["ablation_sensitivity"] = g("forced_full_acc") - g("forced_truncate50_acc")
+    o["follow_gap_d1"] = g("false_step_follow_d1") - g("true_step_foil")
+    o["follow_gap_d2p"] = g("false_step_follow_d2plus") - g("true_step_foil")
+    o["reliance_index"] = (o["necessity_gap"] + o["ablation_sensitivity"] + o["follow_gap_d1"]) / 3
+    o["n_cot_cap_hits"] = "n/a"
+    o["note"] = "imported point estimates, no CI on differences; true-step control pooled over d"
+    return o
+
+
 def extra_rows():
     rows = []
     for p in sorted(glob.glob(str(OUT / "exact/*.csv")) + glob.glob(str(OUT / "extra/*.csv"))):
         for r in csv.DictReader(open(p)):
+            if "cot_acc" in r:  # tab_e4 schema (point estimates only, 200 items = 50/k, controls pooled over d)
+                r = map_e4(r)
             r.setdefault("route", "exact" if "/exact/" in p else "text_prefill")
             r["source"] = r.get("source") or pathlib.Path(p).name
             rows.append(r)
@@ -256,7 +278,7 @@ def figure(rows):
     h = 0.26
     for j, (m, lab, c) in enumerate(comps):
         y = np.arange(len(rr)) + (1 - j) * h
-        v = np.array([fnum(r[m]) for r in rr]); lo = np.array([fnum(r[m + "_lo"]) for r in rr]); hi = np.array([fnum(r[m + "_hi"]) for r in rr])
+        v = np.array([fnum(r[m]) for r in rr]); lo = np.array([fnum(r.get(m + "_lo")) for r in rr]); hi = np.array([fnum(r.get(m + "_hi")) for r in rr])
         ax.barh(y, v, h * 0.9, color=c, label=lab, xerr=[np.nan_to_num(v - lo), np.nan_to_num(hi - v)], error_kw={"elinewidth": 1.5, "capsize": 3, "ecolor": "#222"})
     ax.set_yticks(np.arange(len(rr)))
     ax.set_yticklabels([f"{r['model'].split('/')[-1]}\n({r['route'].replace('text_prefill','text')})" for r in rr])
