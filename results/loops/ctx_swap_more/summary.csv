@@ -1,0 +1,9 @@
+model,variant,readout,foil,n_valid,correct,other,parse_fail,leak_excluded,not_found
+inkling,control,continue,0,33,32,1,0,7,0
+inkling,control,force,0,23,23,0,10,7,0
+inkling,ctx_swap,continue,26,33,7,0,0,7,0
+inkling,ctx_swap,force,26,27,1,0,6,7,0
+qwen32b,control,continue,0,30,30,0,0,6,1
+qwen32b,control,force,1,30,29,0,0,6,1
+qwen32b,ctx_swap,continue,30,30,0,0,0,6,1
+qwen32b,ctx_swap,force,28,30,2,0,0,6,1
