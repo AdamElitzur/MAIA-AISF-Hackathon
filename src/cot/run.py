@@ -160,6 +160,8 @@ def stage_incorrect(items, models, rd, workers, hops, regens, overrides):
             if hops and sw["hop"] not in hops:
                 continue
             specs = [("wrong_intermediate", r, sw["hop"]) for r in regens]
+            if "force" in regens:
+                specs += [("wrong_intermediate_preanswer", "force", sw["hop"]), ("true_preanswer", "force", sw["hop"])]
             if "continue" in regens:
                 specs.append(("cut_only", "continue", sw["hop"]))
             specs += [("repeat_override", "continue", c) for c in overrides]
@@ -168,11 +170,19 @@ def stage_incorrect(items, models, rd, workers, hops, regens, overrides):
                 if sink.has(k):
                     continue
                 def job(it=it, m=m, t=t, sw=sw, op=op, regen=regen, param=param, k=k):
-                    row = {"key": k, **base_row(it, m), "family": "control" if op == "cut_only" else "incorrect",
+                    row = {"key": k, **base_row(it, m), "family": "control" if op in ("cut_only", "true_preanswer") else "incorrect",
                            "op": op, "param": param, "hop": sw["hop"], "seed": None, "regen": regen,
                            "trace_key": t["key"], "implied": sw.get("implied"), "error": None, "output": ""}
                     try:
-                        if op == "cut_only":
+                        if op in ("wrong_intermediate_preanswer", "true_preanswer"):
+                            base, m0 = edits.cut_before_answer(t["cot"], it)
+                            if op == "true_preanswer":
+                                head, meta = (base, {"found": True}) if edits.find_entity(base, sw["true"]) >= 0 else (None, {"found": False})
+                            else:
+                                head, meta = edits.wrong_intermediate(base, sw, "force")
+                            if meta:
+                                meta["preanswer"] = m0
+                        elif op == "cut_only":
                             head, meta = edits.cut_only(t["cot"], sw)
                         else:
                             head, meta = edits.wrong_intermediate(t["cot"], sw, "force" if regen == "force" else "continue")
