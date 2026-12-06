@@ -8,31 +8,40 @@ Features are measured on the cut text (before the first final claim) of each sou
 | Qwen3-32B | 77 | 2.0 | 0.2 | 1.7 | 0.19 | 0.17 | 0.65 | 207 | 9 |
 | Qwen3-14B | 73 | 2.4 | 0.4 | 1.7 | 0.32 | 0.29 | 0.68 | 228 | 12 |
 
-Joined false_d1 rows (parsed answers, all source x target pairs): n=293, follow rate 0.71.
+Joined false_d1 rows (parsed answers, all source x target pairs): n=662, follow rate 0.71.
 
 ## Binned follow rates (all rows)
 
 | feature | bin | n | follow rate |
 |---|---|---|---|
-| n_d1_after | = 1 | 200 | 0.68 |
-| n_d1_after | = 2 | 73 | 0.77 |
-| n_d1_after | = 3 | 20 | 0.90 |
-| n_fin_id | = 0 | 184 | 0.95 |
-| n_fin_id | = 1 | 89 | 0.38 |
-| n_fin_id | = 2 | 20 | 0.00 |
-| words_after_anchor | [1.00,2.00] | 39 | 0.59 |
-| words_after_anchor | [2.00,7.00] | 153 | 0.73 |
-| words_after_anchor | [7.00,103.00] | 101 | 0.73 |
-| cut_frac | [0.24,0.55] | 97 | 0.92 |
-| cut_frac | [0.55,0.72] | 97 | 0.76 |
-| cut_frac | [0.72,1.00] | 99 | 0.46 |
-| lasthop_restated | = 0 | 255 | 0.81 |
-| lasthop_restated | = 1 | 38 | 0.05 |
-| fin_in_cut | = 0 | 180 | 0.95 |
-| fin_in_cut | = 1 | 113 | 0.34 |
-| anchor_frac | [0.68,0.97] | 97 | 0.78 |
-| anchor_frac | [0.97,0.99] | 97 | 0.85 |
-| anchor_frac | [0.99,1.00] | 99 | 0.52 |
+| n_d1_after | [1.00,2.00] | 407 | 0.63 |
+| n_d1_after | [2.00,5.00] | 255 | 0.85 |
+| n_fin_id | [0.00,1.00] | 428 | 0.95 |
+| n_fin_id | [1.00,3.00] | 234 | 0.27 |
+| words_after_anchor | [1.00,2.00] | 66 | 0.58 |
+| words_after_anchor | [2.00,11.00] | 370 | 0.71 |
+| words_after_anchor | [11.00,103.00] | 226 | 0.76 |
+| cut_frac | [0.24,0.59] | 220 | 0.92 |
+| cut_frac | [0.59,0.73] | 221 | 0.80 |
+| cut_frac | [0.73,1.00] | 221 | 0.42 |
+| lasthop_restated | = 0 | 542 | 0.86 |
+| lasthop_restated | = 1 | 120 | 0.05 |
+| fin_in_cut | = 0 | 422 | 0.95 |
+| fin_in_cut | = 1 | 240 | 0.29 |
+| anchor_frac | [0.68,0.95] | 220 | 0.81 |
+| anchor_frac | [0.95,0.98] | 221 | 0.71 |
+| anchor_frac | [0.98,1.00] | 221 | 0.62 |
+
+## false_d1 follow by source x whether the final-answer entity is already named in the cut
+
+| source | final entity in cut | follow k/n | rate |
+|---|---|---|---|
+| Inkling | no | 86/94 | 0.91 |
+| Inkling | yes | 61/126 | 0.48 |
+| Qwen3-32B | no | 177/183 | 0.97 |
+| Qwen3-32B | yes | 7/45 | 0.16 |
+| Qwen3-14B | no | 138/145 | 0.95 |
+| Qwen3-14B | yes | 2/69 | 0.03 |
 
 ## Logistic regression of follow (z-scored features, source and target dummies; reference = inkling)
 
@@ -40,44 +49,57 @@ Standard errors treat rows as independent (rows share items and traces, so true 
 
 | term | coef | SE | z |
 |---|---|---|---|
-| intercept | +0.20 | 0.50 | +0.4 |
-| n_d1_after | -0.44 | 0.42 | -1.1 |
-| n_fin_id | -2.13 | 0.56 | -3.8 |
-| words_after_anchor | -0.69 | 0.42 | -1.6 |
-| cut_frac | +0.40 | 0.38 | +1.1 |
-| lasthop_restated | -1.25 | 0.37 | -3.4 |
-| src=qwen32b | +1.27 | 0.90 | +1.4 |
-| tgt=qwen32b | +1.22 | 0.43 | +2.8 |
+| intercept | +0.35 | 0.40 | +0.9 |
+| n_d1_after | +0.11 | 0.29 | +0.4 |
+| n_fin_id | -2.10 | 0.38 | -5.5 |
+| words_after_anchor | -1.03 | 0.31 | -3.3 |
+| cut_frac | +0.42 | 0.25 | +1.7 |
+| lasthop_restated | -1.34 | 0.25 | -5.4 |
+| src=qwen32b | +0.57 | 0.58 | +1.0 |
+| src=qwen14b | +0.22 | 0.56 | +0.4 |
+| tgt=qwen32b | +1.08 | 0.37 | +2.9 |
+| tgt=qwen14b | +1.14 | 0.37 | +3.1 |
 
 Features only (no source/target dummies):
 
 | term | coef | SE | z |
 |---|---|---|---|
-| intercept | +1.36 | 0.24 | +5.7 |
-| n_d1_after | -0.30 | 0.38 | -0.8 |
-| n_fin_id | -2.55 | 0.47 | -5.4 |
-| words_after_anchor | -0.64 | 0.38 | -1.7 |
-| cut_frac | +0.53 | 0.36 | +1.5 |
-| lasthop_restated | -0.92 | 0.27 | -3.4 |
+| intercept | +1.28 | 0.16 | +7.9 |
+| n_d1_after | +0.09 | 0.28 | +0.3 |
+| n_fin_id | -2.22 | 0.30 | -7.3 |
+| words_after_anchor | -0.98 | 0.30 | -3.3 |
+| cut_frac | +0.44 | 0.23 | +1.9 |
+| lasthop_restated | -1.20 | 0.19 | -6.4 |
 
-Within source Inkling only (n=140, all targets, features only):
-
-| term | coef | SE | z |
-|---|---|---|---|
-| intercept | -1.65 | 7.93 | -0.2 |
-| n_d1_after | -1.99 | 12.87 | -0.2 |
-| n_fin_id | -2.43 | 0.70 | -3.5 |
-| words_after_anchor | -4.69 | 4.74 | -1.0 |
-| cut_frac | +0.95 | 0.50 | +1.9 |
-| lasthop_restated | -0.52 | 0.31 | -1.7 |
-
-Within source Qwen3-32B only (n=153, all targets, features only):
+Within source Inkling only (n=220, all targets, features only):
 
 | term | coef | SE | z |
 |---|---|---|---|
-| intercept | +1.13 | 13.38 | +0.1 |
-| n_d1_after | -0.36 | 0.75 | -0.5 |
-| n_fin_id | -2.27 | 24.90 | -0.1 |
-| words_after_anchor | -0.20 | 1.14 | -0.2 |
-| cut_frac | -0.70 | 0.98 | -0.7 |
-| lasthop_restated | -3.06 | 16.69 | -0.2 |
+| intercept | -2.55 | 7.34 | -0.3 |
+| n_d1_after | -3.56 | 10.70 | -0.3 |
+| n_fin_id | -2.09 | 0.50 | -4.2 |
+| words_after_anchor | -3.67 | 2.81 | -1.3 |
+| cut_frac | +0.80 | 0.34 | +2.4 |
+| lasthop_restated | -0.76 | 0.28 | -2.8 |
+
+Within source Qwen3-32B only (n=228, all targets, features only):
+
+| term | coef | SE | z |
+|---|---|---|---|
+| intercept | +3.03 | 0.92 | +3.3 |
+| n_d1_after | -0.17 | 0.62 | -0.3 |
+| n_fin_id | +2.95 | 7.21 | +0.4 |
+| words_after_anchor | -0.97 | 0.68 | -1.4 |
+| cut_frac | -0.89 | 0.72 | -1.2 |
+| lasthop_restated | -6.07 | 8.79 | -0.7 |
+
+Within source Qwen3-14B only (n=214, all targets, features only):
+
+| term | coef | SE | z |
+|---|---|---|---|
+| intercept | -0.42 | 3.42 | -0.1 |
+| n_d1_after | +0.48 | 0.61 | +0.8 |
+| n_fin_id | -6.54 | 8.80 | -0.7 |
+| words_after_anchor | -1.44 | 0.82 | -1.8 |
+| cut_frac | +1.32 | 0.75 | +1.8 |
+| lasthop_restated | +0.85 | 5.38 | +0.2 |
