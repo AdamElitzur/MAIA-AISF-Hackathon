@@ -15,7 +15,7 @@ Branch `claude/charming-brahmagupta-z40xxc`, combined 21:08 UTC, 6 December 2026
   5. A single false step is usually repaired when the model keeps reasoning; two consistent false steps end on the false answer 34–41% of the time, and more add nothing.
   6. A fact-check of the last written step against the prompt catches 323/323 and 41/41 single planted errors and 17/21, 27/36 on consistent false chains; a swapped context fact leaves nothing false to catch.
 - **Main limits:** no exact-route check of the cut-versus-fresh, repair or monitor results; synthetic tasks (the natural tasks we have either need no reasoning or have no item past 4 hops); several arms use reasoning text we constructed.
-- **Still running at the time of combining:** punctuation edits in the reasoning (`punct/`), final by 21:24 UTC.
+- **Finished after combining (see the addendum at the end):** punctuation edits (`punct/`): 0/20 answers changed per arm on both models. Other languages (`lang/`): Spanish or Chinese wording leaves accuracy unchanged (19/20, 18-20/20); spelling the names backwards drops it to 11/20 and 9/20, near the empty floor.
 
 ## Contents
 
@@ -815,4 +815,45 @@ Each directory under `results/injection/extensions/` has `FINDINGS.md`, tables a
 | `thirdmodel/` | **Headline: yes in direction on both new models (Qwen3-14B and Qwen3.5-9B): at 3 hops left a cut trace + forced answer is 32-47% vs 58-75% for a fresh sub-question (+27 to +28pp, CIs exclude 0); the one-sentence reduction recovers |
 | `transplant/` | **Headline.** On this task the benefit of the written chain survives a change of reader model, a paraphrase by a third model, and compression to one word: the name of the last derived entity alone lifts forced-answer accuracy from |
 | `visible/` | Headline: on llama-3.3-70b and phi-4, a trace cut with 3 hops left then forced to answer is far worse than the same 3 remaining hops asked fresh (+28pp and +55pp), so the half-written-chain deficit is not specific to Inkling/Qwen. |
+
+
+
+---
+
+# Addendum (21:13 UTC): punctuation, other languages, corrected synthesis
+
+The punctuation and language experiments finished after this file was first built. `synthesis/ANSWERS.md` was also corrected at 21:11 UTC (reanchor effects +2, +17 and -20 points; the loops question is now answered from Milly's 2x2 on main). Plain-language explainers are in `explain/EXPLAINERS.md`.
+
+## Addendum, punctuation: Punctuation edits in the reasoning (21:09 UTC)
+
+Source: `punct/FINDINGS.md`. 400 calls, text prefill, temperature 0, 20 frozen held-out items per model, paired. The model's own correct trace is cut one hop before the answer (final entity not written), edited, and the answer forced.
+
+- Unedited cut: Inkling 18/20, Qwen3-32B 20/20.
+- Punctuation removed, all turned into periods, or shuffled to random positions: 0/20 answers changed in every arm on both models (paired difference 0 pp).
+- One line with no punctuation: Inkling 19/20, Qwen 20/20.
+- Control deleting the same number of letters: Inkling 18/20 with 2 answers changed, Qwen 19/20.
+- Continuing after punctuation removal (5 items per model): 10/10 reach the correct entity; none remarks on the missing punctuation.
+- Arithmetic arm is uninformative: with one step left the unedited arm is already at chance (4/15 both models).
+
+Reading: on lookup chains the answer reads the entity names, not punctuation or layout. Limits: 0/20 has a Wilson upper bound of 16%; only one hop left was tested. Agrees with Milly's perturbation suite.
+
+
+## Addendum, languages: Other languages in the reasoning (21:12 UTC)
+
+Source: `lang/FINDINGS.md`. 320 calls, text prefill, temperature 0, 20 frozen held-out items (5 each at k=5-8), paired. Each model's own correct trace is cut with one hop left, rewritten, and the answer forced.
+
+| Version of the partial reasoning | Inkling | Qwen3-32B |
+| --- | --- | --- |
+| English, unedited | 19/20 | 20/20 |
+| Function words replaced with Spanish (dictionary, about 69% of words) | 19/20 | 20/20 |
+| Function words replaced with Chinese (dictionary) | 19/20 | 20/20 |
+| Whole text translated to Spanish, names kept | 19/20 | 18/20 |
+| Names spelled backwards, English kept | 11/20 | 9/20 |
+| Empty (floor) | 11/20 | 6/20 |
+
+- Spelling the names backwards costs 40 points [20, 60] on Inkling and 55 points [35, 75] on Qwen, about the same as removing the reasoning.
+- Qwen's two Spanish misses are failed translations (the translator returned only the question); it is 18/18 where the names survived.
+- Continuing from the Spanish text (10 items per model): all 20 continuations start in Spanish and 3 of 10 per model end in English. Inkling answers 9/10, all correct; Qwen answers 4/10, all correct, and the other 6 hit the 300-token cap.
+
+Reading: with one hop left the forced answer depends on the entity strings and not on the language or wording around them. Limits: n=20 with the baseline at ceiling, so a loss under about 15 points cannot be excluded; the names-backwards arm alters every chain entity, so it does not isolate the last one; the dictionary arms are not grammatical; Qwen made the translation for both models.
 

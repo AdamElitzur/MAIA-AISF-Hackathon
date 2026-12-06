@@ -11,7 +11,7 @@ Every plotted number is recomputed here from a row/CSV file already in the repo:
   Q3 text  : dynamics/taxonomy_by_model_arm.csv (continue arms); text_route/{shared_or_pre,hard_pre}
              shards (forced readout, d = hop_count - edited hop)
   Q3 exact : results/corruption/qwen17-exact-position/position.csv (Qwen3-1.7B, forced readout)
-Q4 (Inkling loops) has no posted data and is not plotted.
+Q4 native : results/loops/native/forced_pre_rows.jsonl (Inkling varloop, k5-8, 80 items; late result)
 """
 from __future__ import annotations
 
@@ -251,13 +251,56 @@ def q3(ax):
     ax.legend(handles=hs, fontsize=6.6, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False)
 
 
+# ---------------- Q4 (late result: Milly's native loop rows) ----------------
+def q4(ax):
+    src = "loops/native/forced_pre_rows.jsonl"
+    c = defaultdict(lambda: [0, 0])
+    for line in open(R / src):
+        r = json.loads(line)
+        if r["hop_count"] < 5 or r["status"] != "ok":
+            continue
+        arm = r["arm"]
+        if arm == "pre_identity":
+            key = (r["loop_count"], r["loop_count"])
+        elif arm.startswith("pre_cross_from") and arm.endswith("_identity"):
+            key = (r["source_loop_count"], r["loop_count"])
+        elif arm == "forced_immediate":
+            key = (0, r["loop_count"])
+        else:
+            continue
+        c[key][0] += bool(r["correct"]); c[key][1] += 1
+    groups = [(0, "no reasoning\n(immediate)"), (1, "reasoning written\nat 1 pass,\n50% end cut"),
+              (3, "reasoning written\nat 3 passes,\n50% end cut")]
+    w = 0.36
+    for gi, (wr, lab) in enumerate(groups):
+        for j, rd in enumerate((1, 3)):
+            k, n = c[(wr, rd)]
+            p, lo, hi = rec("Q4", "inkling", "native exact", f"writer={wr or 'none'} reader={rd} passes", gi, k, n, src)
+            x = gi + (j - 0.5) * w
+            ax.bar(x, p, w, color=COL["inkling"], alpha=0.45 if rd == 1 else 1.0, edgecolor="black", lw=0.5,
+                   label=(f"read at {rd} pass{'es' if rd == 3 else ''}" if gi == 0 else None))
+            ax.errorbar(x, p, yerr=[[p - lo], [hi - p]], color="black", capsize=2, lw=0.7)
+            ax.text(x, hi + 0.015, f"{k}/{n}", ha="center", va="bottom", fontsize=6.5)
+    ax.axhline(0.25, color="grey", lw=0.8, ls="--")
+    ax.text(-0.45, 0.22, "chance", color="grey", fontsize=7, va="top")
+    ax.set_xticks(range(3)); ax.set_xticklabels([g[1] for g in groups], fontsize=7)
+    ax.set_ylabel("accuracy (forced answer)"); ax.set_ylim(0, 1.06)
+    ax.set_title("Q4  Inkling passes (NATIVE exact route, k=5-8, n=80/cell):\nmore passes help both writing and reading", fontsize=10)
+    ax.legend(fontsize=6.8, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False,
+              title="Inkling 2 Mini varloop (vLLM); 1 pass is off the 3-pass training distribution", title_fontsize=6.5)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    fig, axes = plt.subplots(1, 3, figsize=(17, 8.2))
+    fig, axes = plt.subplots(1, 4, figsize=(22, 8.2), gridspec_kw={'width_ratios': [1.1, 1.1, 1.1, 0.8]})
     q1(axes[0]); q2(axes[1]); q3(axes[2])
+    if (R / 'loops/native/forced_pre_rows.jsonl').exists():
+        q4(axes[3])
+    else:
+        axes[3].axis('off')
     fig.suptitle("Synthetic in-context multi-hop lookups (4 parallel chains, options A-D), temperature 0. "
                  "Text route = OpenRouter assistant prefill; exact route = token replay. Bars/points: Wilson 95% on rows. "
-                 "Q4 (Inkling loop passes): no data posted, not shown.\nQ1 full-CoT lines are offset by +/-0.01 so both stay visible (both 30/30 at every k).", fontsize=8.5, y=0.995)
+                 "Q4 = native exact-token route (Milly, results/loops/native).\nQ1 full-CoT lines are offset by +/-0.01 so both stay visible (both 30/30 at every k).", fontsize=8.5, y=0.995)
     fig.tight_layout(rect=(0, 0, 1, 0.965))
     fig.savefig(OUT / "fig_answers.png", dpi=150)
     with open(OUT / "answers_numbers.csv", "w", newline="") as fh:
