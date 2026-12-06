@@ -1,0 +1,387 @@
+{
+ "section": "Inkling's silent loop passes (native, exact tokens)",
+ "order": 55,
+ "owner": "Milly (compiled by tab A)",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "INKLING \u00b7 NATIVE LOOP PASSES",
+   "title": "Inkling's silent loop passes",
+   "lede": "Same model, same text, different amount of hidden compute per token: what the extra passes do that the written reasoning does not.",
+   "footer": "Data: Milly (results/loops/). Native exact tokens unless a slide says text route. Never pooled with OpenRouter prefill rows.",
+   "notes": "This section covers Milly's native Inkling experiments. Inkling can run its network several times per token. We change how many times it runs, keep the text fixed, and see what changes.",
+   "status": "headline"
+  },
+  {
+   "type": "bullets",
+   "kicker": "SETUP \u00b7 WHAT A LOOP PASS IS",
+   "title": "A pass is one more run through layers",
+   "lede": "Inkling varloop reuses its layers N times per token. Post-training used 3 passes, so 1 and 5 are off-distribution.",
+   "bullets": [
+    "Passes change compute per token, not the visible text: the same words can be read with 1, 3 or 5 passes.",
+    "Reference reader is 3 passes (post-training value). 1 pass and 5 passes are off-distribution probes.",
+    "Effective count verified from vLLM's resolved config (loop_num_passes: 3). Exact tokens, temperature 0.",
+    "Items: Adam's held-out puzzles, 120 total (k1-8), 80 at hops 5-8 for most panels; 4 options, chance 25%."
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0. Source: results/loops/pass3_partial/README.md, results/loops/square/README.md. Data: Milly.",
+   "notes": "A loop pass is one more run through the same layers for each token. The model was trained with three passes, so reading with one or five passes is a stress test, not normal use. We keep the text fixed and vary only the passes.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 FULL REASONING \u00b7 120 ITEMS",
+   "title": "Full reasoning: passes barely matter",
+   "lede": "Given the whole written chain, 3 passes get every item and 1 pass misses only two. The gap shows only when reasoning is cut.",
+   "stats": [
+    {
+     "label": "3 PASSES, FULL COT",
+     "big": "120/120",
+     "sub": "all traces closed within 8k tokens",
+     "accent": true
+    },
+    {
+     "label": "1 PASS, FULL COT",
+     "big": "118/120",
+     "sub": "off-distribution reader"
+    },
+    {
+     "label": "3 PASSES, EDIT+CONTINUE",
+     "big": "959/960",
+     "sub": "8 edit arms, k1-8, pause at 50%"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, run loops-20261206-152301, 120 items k1-8. 120/120, 959/960: pass3_partial README; 118/120: dashboard sec 8, not recomputed. Data: Milly.",
+   "notes": "When the model writes out its full reasoning and then answers, both pass counts are near ceiling. That is why the interesting comparisons use traces that are cut before the answer.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 SAME TEXT, 3 VS 1 PASS \u00b7 N=80",
+   "title": "Same partial text: 57/80 vs 31/80",
+   "lede": "Cut at the first answer claim, the same words read with 3 passes beat 1 pass by 32.5 pp. Extra passes finish unwritten hops.",
+   "figure": "results/compiled/figs/fig03_loops.png",
+   "stats": [
+    {
+     "label": "3-PASS READER",
+     "big": "57/80",
+     "sub": "71%, forced letter, hops 5-8",
+     "accent": true
+    },
+    {
+     "label": "1-PASS READER",
+     "big": "31/80",
+     "sub": "39%; chance 20-25%"
+    },
+    {
+     "label": "3 MINUS 1",
+     "big": "+32.5pp",
+     "sub": "item bootstrap 95% [21.25, 43.75]"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, run square-20261206-154621, cut at first answer claim, 80 items hops 5-8. Source: results/loops/square/rows.jsonl (recounted). Data: Milly.",
+   "notes": "Take the model's own three-pass trace, cut it before the answer, and force one letter. A three-pass reader gets 57 of 80 right. A one-pass reader gets 31 of 80 from the identical text. The extra passes are doing reasoning the text does not contain.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 WRITER X READER \u00b7 N=80",
+   "title": "Writer and reader passes both matter",
+   "lede": "Pre-answer cut, no extra edit: traces written at 3 passes help any reader, and a 3-pass reader needs them.",
+   "stats": [
+    {
+     "label": "WRITER 3 / READER 3",
+     "big": "57/80",
+     "sub": "best cell",
+     "accent": true
+    },
+    {
+     "label": "WRITER 1 / READER 3",
+     "big": "32/80",
+     "sub": "1-pass trace, 3-pass reader"
+    },
+    {
+     "label": "WRITER 3 / READER 1",
+     "big": "31/80",
+     "sub": "3-pass trace, 1-pass reader"
+    },
+    {
+     "label": "WRITER 1 / READER 1",
+     "big": "22/80",
+     "sub": "near the 20/80 floor"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, forced_pre_rows.jsonl (forced-20261206-153542), pre_identity, hops 5-8; 57/31 recounted, 32/22 from loopsurface. Data: Milly.",
+   "notes": "A two by two. Better traces written at three passes help both readers, and a three-pass reader helps with any trace. Neither alone gets you to the top. Only the 3 by 3 cell reaches 57.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 PASSES X % CUT \u00b7 N=80 PER CELL",
+   "title": "5 passes match 3; 1 pass loses 30 points",
+   "lede": "Reader passes 1/3/5 across 10 cut sizes. Going from 3 to 5 changes nothing detectable; 1 pass is lower until the cut is total.",
+   "figure": "results/loops/square/fig_square.png",
+   "stats": [
+    {
+     "label": "NO EXTRA CUT, 1/3/5",
+     "big": "31/57/57",
+     "sub": "truncate arm of 80 (delete: 56 at 5)",
+     "accent": true
+    },
+    {
+     "label": "100% CUT, ALL PASSES",
+     "big": "20/80",
+     "sub": "floor; 22 at 5 passes"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, run square-20261206-154621. Only 3-pass writer swept. Source: results/loops/square/square.csv, rows.jsonl (recounted). Data: Milly.",
+   "notes": "Five passes gives the same 57 of 80 as three. One pass gives 31. At a full cut everything falls to the floor. Only the three-pass writer was swept, so one versus three is confounded with a reader reading a three-pass trace.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 END-CUT VS RANDOM DELETE \u00b7 3 PASSES",
+   "title": "End-cuts hurt more than random deletes",
+   "lede": "At 3 passes, removing the last 25% of words scores 38/80; deleting 25% at random scores 52/80. Both reach the floor at 100%.",
+   "figure": "results/final/figs/fig_loops_grid_pct.png",
+   "stats": [
+    {
+     "label": "25% END-CUT",
+     "big": "38/80",
+     "sub": "47.5%",
+     "accent": true
+    },
+    {
+     "label": "25% RANDOM",
+     "big": "52/80",
+     "sub": "65.0%"
+    },
+    {
+     "label": "50% CUT / RANDOM",
+     "big": "30 / 48",
+     "sub": "of 80 at 3 passes"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, 3-pass writer, 80 items hops 5-8. Source: results/loops/square/square.csv. 20/80 floor is letter bias. Data: Milly.",
+   "notes": "Same pattern as the text route: what you cut matters more than how much. Taking words off the end, where the last hops live, costs far more than deleting scattered words. The floor of 20 out of 80 comes from the model answering A every time.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 PRE-ANSWER EDITS \u00b7 N=80",
+   "title": "Content and order matter; form does not",
+   "lede": "Punctuation, case, line breaks, stopwords sit at identity. Masking entities, reversing sentences or keeping only entities hurt.",
+   "figure": "results/final/figs/fig_loops_grid.png",
+   "stats": [
+    {
+     "label": "IDENTITY, 3 PASSES",
+     "big": "57/80",
+     "sub": "punct/case/layout edits: 53-58",
+     "accent": true
+    },
+    {
+     "label": "MASK / REVERSE / ENTITIES",
+     "big": "33/32/30",
+     "sub": "of 80; empty reasoning 20"
+    },
+    {
+     "label": "1 PASS, EVERY ARM",
+     "big": "19-25",
+     "sub": "of 80, at the floor"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, run forced-20261206-153542, hops 5-8, forced letter. Source: results/loops/native/forced_pre_rows.jsonl (recounted). Data: Milly.",
+   "notes": "Surface edits do nothing. Removing punctuation is no worse than deleting the same number of random tokens. Masking entity names, reversing sentence order, or keeping only the entities pushes accuracy most of the way down to the empty-reasoning floor. At one pass every edit sits at the floor.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 MASK ENTITIES, MODEL KEEPS THINKING",
+   "title": "Masked entities: repaired at 3 passes",
+   "lede": "Pause at 50%, mask entity names, let it continue (4096 tokens). 3 passes repair every item; 1 pass runs out of budget.",
+   "stats": [
+    {
+     "label": "3 PASSES",
+     "big": "80/80",
+     "sub": "identity also 80/80",
+     "accent": true
+    },
+    {
+     "label": "1 PASS",
+     "big": "49/80",
+     "sub": "identity 79/80"
+    },
+    {
+     "label": "MISSES AT 1 PASS",
+     "big": "31 / 0",
+     "sub": "all budget cap, 0 wrong, 0 foil"
+    },
+    {
+     "label": "MEDIAN THINKING",
+     "big": "696",
+     "sub": "tokens vs 295 for identity"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, run loops-20261206-152301, hops 5-8, n=80/cell. Source: collab/log milly finding 20261206-203553; not recomputed. Data: Milly.",
+   "notes": "If we let the model keep thinking after masking, it repairs the damage. At three passes every item is right. At one pass 31 items fail, but every failure is running out of token budget, none is a wrong answer. Fewer passes means repair costs about 2.4 times more written reasoning.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 KEEP THE REASONING, CHANGE THE PROMPT",
+   "title": "Fact swap: written conclusion wins",
+   "lede": "Own reasoning, last fact edited to the decoy. With the full trace the model follows its reasoning; with it cut, the prompt.",
+   "figure": "results/loops/prompt_swap/fig_prompt_swap.png",
+   "stats": [
+    {
+     "label": "FULL TRACE: FOLLOWS PROMPT",
+     "big": "0/80",
+     "sub": "follows own reasoning 80/80",
+     "accent": true
+    },
+    {
+     "label": "CUT TRACE: FOLLOWS PROMPT",
+     "big": "73/80",
+     "sub": "3 passes; 58/80 at 1 pass"
+    },
+    {
+     "label": "PRE MINUS FULL",
+     "big": "+91.25pp",
+     "sub": "[85, 97.5], Lead audit"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, run prompt_swap-20261206-160307, 80 items. Source: results/loops/prompt_swap/summary.csv; writeup/INKLING_PROMPT_SWAP_AUDIT.md. Data: Milly.",
+   "notes": "We keep the model's own reasoning and change the prompt's last fact. If the reasoning already states the answer, the model follows its reasoning in all 80 cases. If the reasoning is cut before the answer, it follows the tampered prompt in 73. The Lead audit reproduced all cells.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT \u00b7 NATIVE \u00b7 OPTION LETTERS ROTATED \u00b7 N=80",
+   "title": "Rotated options: old letter copied",
+   "lede": "Relabel the options. A cut trace lets the model find the entity at its new letter; a full trace mostly returns the old letter.",
+   "stats": [
+    {
+     "label": "CUT, 3 PASSES: NEW LETTER",
+     "big": "58/80",
+     "sub": "copies old letter: 9/80",
+     "accent": true
+    },
+    {
+     "label": "CUT, 1 PASS: NEW LETTER",
+     "big": "27/80",
+     "sub": "old letter 18/80"
+    },
+    {
+     "label": "FULL TRACE: OLD LETTER",
+     "big": "78/80",
+     "sub": "new letter 2/80 at 3 passes"
+    }
+   ],
+   "footer": "Inkling varloop TML-d24-varloop-research, native exact tokens, B200, temp 0, run prompt_swap-20261206-160307. 'Follows CoT' = original gold letter, not proof of a stated conclusion in cut cells. Source: summary.csv. Data: Milly.",
+   "notes": "When the written chain already contains a letter, the model copies it even when options moved. When the chain is cut, it must find the entity and the three-pass reader does that far better than one pass. Note that in the no-trace and cut cells, following CoT only means picking the old gold letter.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 STEPS REMOVED \u00b7 5 MODELS",
+   "title": "Hops done without writing them, by model",
+   "lede": "Cut the last d steps and force an answer: Qwen models keep about 1-2 hops silently, Inkling about 3-4.",
+   "figure": "results/loops/steps_removed/fig_steps_removed.png",
+   "stats": [
+    {
+     "label": "INKLING d=1 / 2 / 3 / 4",
+     "big": "26/27+",
+     "sub": "17/17, 14/16, 12/15; d=5 4/17"
+    },
+    {
+     "label": "QWEN3-32B d=1 / 2 / 3 / 4",
+     "big": "33/33+",
+     "sub": "24/33, 14/32, 9/32"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), Adam held-out k=5-8, own correct traces, parse failures excluded (many for Inkling). Source: results/loops/steps_removed/summary.csv, true_force rows. Data: Milly.",
+   "notes": "This is the text route, not exact tokens. We delete the last d reasoning steps and force an answer. Accuracy staying high means the model did those hops without writing them. Inkling holds up to about three or four removed hops, Qwen models to one or two.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT \u00b7 TEXT ROUTE \u00b7 READOUT LEADERBOARD \u00b7 N=67-75",
+   "title": "Text route agrees: sentence order hurts",
+   "lede": "Retention under edit, items whose identity readout was right. Reversing sentences clearly hurts Qwen; entity masking is under-sampled.",
+   "figure": "results/loops/text/readout_pre/fig_leaderboard.png",
+   "stats": [
+    {
+     "label": "QWEN3-32B REVERSE SENTS",
+     "big": "0.76",
+     "sub": "CI [0.65, 0.85], n=75",
+     "accent": true
+    },
+    {
+     "label": "INKLING REVERSE SENTS",
+     "big": "0.94",
+     "sub": "CI [0.88, 0.99], n=67"
+    },
+    {
+     "label": "NO-READING FLOOR (EMPTY)",
+     "big": "0.33/0.52",
+     "sub": "Qwen / Inkling retention"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), 80 items k=5-8, Francesco's forced pre-answer rows, no matched-punct arm; parse failures excluded (Inkling mask_entities 61/80). Source: results/loops/text/readout_pre/leaderboard.csv. Data: Milly.",
+   "notes": "This is the text-route twin of the native edit panel. Reversing sentence order is the one clear loss. Inkling's entity masking cell is mostly parse failures, so it is not comparable to the native result. Punctuation matters beyond token count only if the matched control says so, and this run has none.",
+   "status": "backup"
+  },
+  {
+   "type": "bullets",
+   "kicker": "BACKUP \u00b7 PUNCTUATION \u00b7 CONTEXT SWAP \u00b7 PASS3 PARTIAL",
+   "title": "Punctuation null and other side panels",
+   "lede": "Punctuation removal has no effect beyond its token count on either route. Other panels add context only.",
+   "bullets": [
+    "Punctuation: native 80/80 vs 80/80 (3 passes), 76 vs 78/80 (1 pass); text route 18/20 vs 18/20 Inkling.",
+    "Context swap (ctx_swap_more): Inkling continue 7/33 correct, 26/33 foil vs 32/33 control; Qwen3-32B 0/30.",
+    "pass3_partial: whole-trace readouts about 100% except entities_only 0.82 (k5-6), 0.63 (k7-8); answer text confound.",
+    "108/120 traces end with the answer, so whole-trace edits leave it readable; superseded by pre-answer cuts."
+   ],
+   "footer": "Native: loops-20261206-152301 (k5-8, n=80). Text n=20/model. Context swap route not stated in its CSV, leak rows excluded. Source: loops/text/README.md, pass3_partial/README.md. Data: Milly.",
+   "notes": "Backup slide. Punctuation never matters beyond token count. Context swapping shows the same follow-the-context pattern on more models. The early three-pass partial run is superseded because answers remained readable in whole traces.",
+   "status": "backup"
+  },
+  {
+   "type": "bullets",
+   "kicker": "CAVEATS \u00b7 READ BEFORE QUOTING THE NATIVE PANELS",
+   "title": "Floors, cut points and what is not shown",
+   "lede": "The 20/80 floor is letter bias and the pre-answer cut is not a 50% cut. One model, one seed per deletion mask.",
+   "bullets": [
+    "Empty thinking block answers 'A' on 80/80 items: its 20/80 is letter bias, not chance (25%).",
+    "The pre-answer cut (preanswer()) has median cut 0.16 / 0.28 (1 / 3 passes, k1-8); k5-8: 0.14 / 0.24. Not a 50% cut.",
+    "Only the 3-pass writer was swept over % removed; writer 5 and writer-1 grids not run. Hops 1-4 absent.",
+    "1 and 5 passes are off-distribution; every number is a forced letter, not a causal claim about reliance."
+   ],
+   "footer": "Source: collab/log francesco 20261206-212948 and -213147, results/final/catalog/06_tabB_late.md, loopsurface FINDINGS. Native, hops 5-8, n=80 unless stated. Data: Milly.",
+   "notes": "Two things to remember. The floor of 20 out of 80 is the model saying A every time, so it is not guessing. And the cut we call pre-answer is the first answer claim, about a quarter of the way in, not the middle.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "CROSS-CHECK \u00b7 LOOPSURFACE RECOUNT OF MILLY'S ROWS",
+   "title": "A recount reproduces the grid",
+   "lede": "Extensions recounted the square and forced-pre rows with Wilson intervals and paired bootstraps. All 60 cells have n=80, none unparsed.",
+   "figure": "results/injection/extensions/loopsurface/fig_surface.png",
+   "stats": [
+    {
+     "label": "3 VS 1 PASS, NO CUT",
+     "big": "+32.5pp",
+     "sub": "[+20, +45] paired, both arms",
+     "accent": true
+    },
+    {
+     "label": "3 VS 5 PASSES",
+     "big": "~0",
+     "sub": "all 20 contrasts span 0 except 100% cut"
+    }
+   ],
+   "footer": "Native Inkling exact tokens, 80 items hops 5-8, paired item bootstrap 4000 resamples seed 0, no new model calls. Source: results/injection/extensions/loopsurface/FINDINGS.md. Data: Milly.",
+   "notes": "Another tab rebuilt every cell from Milly's committed rows and got the same counts. The three versus one gap is about 32 points with no cut. Three versus five is indistinguishable from zero.",
+   "status": "backup"
+  }
+ ]
+}
