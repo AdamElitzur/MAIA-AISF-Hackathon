@@ -6,11 +6,11 @@
 
 | Owner | Deliverable and handoff |
 | --- | --- |
-| **Adam** | Freeze puzzle IDs and gold/foil paths for Alan and Millie. Give Francesco verified true/false edits. |
+| **Adam** | Freeze puzzle IDs and gold/foil paths for Alan and Milly. Give Francesco verified true/false edits. |
 | **Alan** | Capture Qwen once, verify exact replay, and share the first trace and scorer with Arjun, Adam and Francesco. |
 | **Arjun** | Apply matched masks and plot accuracy by hop count. |
 | **Francesco** | Regenerate from true and false steps with equal budgets. Report correct, foil and other outcomes. |
-| **Millie** | Run Inkling at one and three passes, with full reasoning and immediate answers, on the same items. |
+| **Milly** | Run Inkling at one and three passes, with full reasoning and immediate answers, on the same items. |
 
 **Compute and timing.** Qwen3-1.7B passed a one-item exact-replay smoke on the Modal H100. One GPU serves three slots: **2:40–3:05** Qwen capture, **3:05–3:20** both edits in the warm session, **3:20–3:40** Inkling. All times EST. Consolidate **4:00**. Lock reporting inputs **4:35**. Build slides **5:00–5:30**. Submit slides, GitHub link and reflection by **6:00**.
 
