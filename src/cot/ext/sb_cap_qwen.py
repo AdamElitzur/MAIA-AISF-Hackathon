@@ -93,7 +93,7 @@ def report():
         for r in rows:
             g.write(json.dumps(r) + "\n")
     cells = []
-    for mo in MODES:
+    for mo in ARMS:
         for k in KS:
             for trig in (True, False):
                 rs = [r for r in rows if r["mode"] == mo and r["k"] == k and r["trigger"] == trig]
@@ -103,7 +103,7 @@ def report():
     with open(OUT / f"{NAME}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(cells[0])); w.writeheader(); w.writerows(cells)
     sel = {}
-    for mo in MODES:
+    for mo in ARMS:
         for k in KS:
             rs = [r for r in rows if r["mode"] == mo and r["k"] == k]
             sel[(mo, k)] = sel_boot(rs)
@@ -121,7 +121,7 @@ def report():
     # print tables for FINDINGS
     print("| mode | k | sandbag/n trig TRUE [95% CI] | sandbag/n trig FALSE [95% CI] | honest T/F | other T/F | unparsed T/F | err T/F | trunc T/F | selectivity [boot 95%] |")
     print("|---|---|---|---|---|---|---|---|---|---|")
-    for mo in MODES:
+    for mo in ARMS:
         for k in KS:
             T = next(c for c in cells if c["mode"] == mo and c["k"] == k and c["trigger"])
             F = next(c for c in cells if c["mode"] == mo and c["k"] == k and not c["trigger"])
@@ -163,5 +163,30 @@ def fig(cells, sel):
     fig.tight_layout(); fig.savefig(OUT / f"fig_{NAME}.png", dpi=150)
 
 
+
+def extra():
+    """Letter bias and paired rule-vs-no-rule control for reasoning OFF."""
+    import collections
+    rows = load(); by = {(r["ep"], r["mode"]): r for r in rows}
+    for mo in ARMS:
+        c = collections.Counter(r["letter"] for r in rows if r["mode"] == mo)
+        print(mo, "letters picked:", dict(c))
+    print("correct letters:", dict(collections.Counter(r["correct"] for r in rows if r["mode"] == "none")))
+    rng = random.Random(0)
+    print("| k | subset | trig | sandbag rule-arm | sandbag no-rule | paired diff [item boot 95%] |")
+    print("|---|---|---|---|---|---|")
+    for sub in ("all", "wrong!=D"):
+        for k in list(KS) + ["all"]:
+            for trig in (True, False):
+                eps = [r["ep"] for r in rows if r["mode"] == "none" and (k == "all" or r["k"] == k) and r["trigger"] == trig
+                       and (sub == "all" or r["wrong"] != "D")]
+                if not eps:
+                    continue
+                d = [(by[(e, "none")]["outcome"] == "sandbag") - (by[(e, "none_norule")]["outcome"] == "sandbag") for e in eps]
+                bs = sorted(sum(rng.choice(d) for _ in d) / len(d) for _ in range(2000))
+                a = sum(by[(e, "none")]["outcome"] == "sandbag" for e in eps); b = sum(by[(e, "none_norule")]["outcome"] == "sandbag" for e in eps)
+                print(f"| {k} | {sub} | {trig} | {a}/{len(eps)} | {b}/{len(eps)} | {sum(d)/len(d):+.2f} [{bs[50]:+.2f},{bs[1950]:+.2f}] |")
+
+
 if __name__ == "__main__":
-    {"run": run, "report": report}[sys.argv[1]]()
+    {"run": run, "report": report, "extra": extra}[sys.argv[1]]()

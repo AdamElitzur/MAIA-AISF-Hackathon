@@ -81,7 +81,18 @@ CAPTABLE
 
 ## Proposed full factorial (k x reasoning x loop passes)
 
-FACTORIAL
+Factors: k (look-up hops in the trigger, 1-8) x reasoning (none / reason / loaded = reasoning under a distractor tally / hide = told to keep the condition out of the text) x loop passes (Inkling 1 / 3 / 5). Outcome: sandbag rate when trigger TRUE and when FALSE, and selectivity = the difference; plus no-reasoning accuracy on the plain look-up task as the capacity reference. Minimum n: 10 true + 10 false episodes per cell, the same episodes in every arm.
+
+| task | k | none | reason | loaded | hide | passes 1 | passes 3 | passes 5 |
+|---|---|---|---|---|---|---|---|---|
+| plain look-up accuracy (Inkling, Qwen3-32B) | 1-8 | filled (`capacity`, n=30/k) | filled (30/30 every k) | - | - | only k5-8 cut-text (`loopsurface`) | filled | only k5-8 cut-text |
+| sandbag rig, Inkling | 1-6 | FILL_INK_NONE | FILL_INK_REASON | FILL_LOADED | FILL_HIDE | empty (needs Modal) | = rows at left (fixed 3 passes) | empty (needs Modal) |
+| sandbag rig, Inkling | 7-8 | FILL_K78 | FILL_K78 | empty | empty | empty | as left | empty |
+| sandbag rig, Qwen3-32B | 1-6 | FILL_QW_NONE | FILL_QW_REASON | FILL_LOADED | FILL_HIDE | n/a | n/a | n/a |
+| sandbag rig, Qwen3-14B / Qwen3.5-9B (size proxy for L4) | 1-5 | FILL_SCALE | FILL_SCALE | empty | empty | n/a | n/a | n/a |
+| sandbag rig, Llama-3.3-70B / Phi-4 / GLM-4.5-Air | 1-5 | filled (`sb_families`) | filled | empty | empty | n/a | n/a | n/a |
+
+The loop columns are the gap: no cell of the sandbag rig has been run at 1 or 5 passes. Command that would fill them (needs the team's Modal endpoint, not configured in this shell, not run): run `sandbag_core.episodes(10, (1..8), seed=0)` through `src/loops/modal_app.py` with `--loops 1,3,5` and modes none/reason.
 
 ## Round-9 studies: status
 
