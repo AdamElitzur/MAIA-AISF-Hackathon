@@ -1,6 +1,6 @@
 # hard - text route (`or_text_prefill`)
 
-Status: COMPLETE (all stages done)  (2026-12-06 21:01 UTC)
+Status: COMPLETE (all stages done)  (2026-12-06 21:13 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
 Items: synthetic k=6..8, 30 items/k; v3 export has 90 items, 360 traces, 11700 interventions.
