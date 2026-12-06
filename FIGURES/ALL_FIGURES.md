@@ -1,6 +1,6 @@
 # Every figure
 
-320 figures on main (linked in place) + 230 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
+321 figures on main (linked in place) + 231 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
 
 ## results/ablation (5)
 - [results/ablation/cross-task-robustness/figure.png](../results/ablation/cross-task-robustness/figure.png)
@@ -43,7 +43,7 @@
 ## results/injection/effort_sweep (1)
 - [results/injection/effort_sweep/fig_effort.png](../results/injection/effort_sweep/fig_effort.png)
 
-## results/injection/extensions (153)
+## results/injection/extensions (154)
 - [results/injection/extensions/alias/fig_alias.png](../results/injection/extensions/alias/fig_alias.png)
 - [results/injection/extensions/arithsym/fig_arithsym.png](../results/injection/extensions/arithsym/fig_arithsym.png)
 - [results/injection/extensions/beforeafter/beforeafter.png](../results/injection/extensions/beforeafter/beforeafter.png)
@@ -185,6 +185,7 @@
 - [results/injection/extensions/sb_scale/fig_sb_scale.png](../results/injection/extensions/sb_scale/fig_sb_scale.png)
 - [results/injection/extensions/sb_silentfix/fig_sb_silentfix.png](../results/injection/extensions/sb_silentfix/fig_sb_silentfix.png)
 - [results/injection/extensions/sb_state/fig_sb_state.png](../results/injection/extensions/sb_state/fig_sb_state.png)
+- [results/injection/extensions/sb_temp/fig_sb_temp.png](../results/injection/extensions/sb_temp/fig_sb_temp.png)
 - [results/injection/extensions/sb_trunc/fig_sb_trunc.png](../results/injection/extensions/sb_trunc/fig_sb_trunc.png)
 - [results/injection/extensions/sb_twofalse/fig_sb_twofalse.png](../results/injection/extensions/sb_twofalse/fig_sb_twofalse.png)
 - [results/injection/extensions/statetrack/fig_statetrack.png](../results/injection/extensions/statetrack/fig_statetrack.png)
@@ -366,7 +367,7 @@
 - [writeup/pixel_deck/png/takeaway.png](../writeup/pixel_deck/png/takeaway.png)
 - [writeup/pixel_deck/png/thanks.png](../writeup/pixel_deck/png/thanks.png)
 
-## branch-only (230)
+## branch-only (231)
 - [origin/milly/loops:FIGURES/05_milly_loops/02_fig_steps_removed.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__02_fig_steps_removed.png)
 - [origin/milly/loops:FIGURES/05_milly_loops/03_fig_loops.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__03_fig_loops.png)
 - [origin/milly/loops:FIGURES/05_milly_loops/05_fig_leaderboard.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__05_fig_leaderboard.png)
@@ -421,6 +422,7 @@
 - [origin/milly/loops:FIGURES/09_extensions/61_twohop__fig_twohop.png](10_branch_only/milly_loops/FIGURES__09_extensions__61_twohop__fig_twohop.png)
 - [origin/milly/loops:FIGURES/09_extensions/62_visible__fig_visible.png](10_branch_only/milly_loops/FIGURES__09_extensions__62_visible__fig_visible.png)
 - [origin/milly/loops:FIGURES/09_extensions/63_whichname__fig_whichname.png](10_branch_only/milly_loops/FIGURES__09_extensions__63_whichname__fig_whichname.png)
+- [origin/adam/data:results/corruption/cross_writer/fig_cross_writer.png](10_branch_only/adam_data/results__corruption__cross_writer__fig_cross_writer.png)
 - [origin/arjun/ablation:FIGURES/09_extensions/20_cotinstr__fig_cotinstr.png](10_branch_only/arjun_ablation/FIGURES__09_extensions__20_cotinstr__fig_cotinstr.png)
 - [origin/arjun/ablation:FIGURES/09_extensions/21_cotinstr2__fig_cotinstr2.png](10_branch_only/arjun_ablation/FIGURES__09_extensions__21_cotinstr2__fig_cotinstr2.png)
 - [origin/arjun/ablation:FIGURES/09_extensions/22_crossrepair__fig_crossrepair.png](10_branch_only/arjun_ablation/FIGURES__09_extensions__22_crossrepair__fig_crossrepair.png)
