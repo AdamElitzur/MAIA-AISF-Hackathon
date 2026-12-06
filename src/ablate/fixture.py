@@ -1,4 +1,4 @@
-﻿"""Generate clearly labeled stand-in trace records from the shared item fixture."""
+"""Generate clearly labeled stand-in trace records from the shared item fixture."""
 
 import argparse
 import json

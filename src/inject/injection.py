@@ -480,7 +480,8 @@ def build_edits(
                 "foil_answer_in_prefix": bool(_mentions(prefix_text, foil_path[-1])),
             }
             pair = {**base, "pair_id": f"{trace.get('trace_id')}:hop{depth}", "status": "ok", "eligible": True,
-                    "hop_index": depth, "true_entity": true_entity, "false_entity": false_entity,
+                    "hop_index": depth, "steps_remaining": len(gold_path) - 1 - depth,
+                    "true_entity": true_entity, "false_entity": false_entity,
                     "anchor_char_start": s, "anchor_char_end": e}
             arms = {"true_intermediate": {"replacement_text": true_entity},
                     "false_intermediate": {"replacement_text": false_entity}}
@@ -519,6 +520,85 @@ def build_edits(
     return rows, summary
 
 
+PREANSWER_ARMS = ("true_preanswer", "false_preanswer")
+
+
+def build_preanswer_edits(
+    trace_rows: Sequence[Mapping[str, Any]],
+    data_rows: Sequence[Mapping[str, Any]],
+    tokenizer: Tokenizer,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Forced-readout edits: no generation, only the four-label scorer.
+
+    The reasoning is cut just before the model first names the final answer (the gold answer
+    entity or an explicit answer claim, whichever comes first). For each internal hop written
+    before the cut, the false arm replaces EVERY mention of that hop's entity with the foil
+    entity; the true arm is the same cut with no replacement (cut-only control). Score
+    ``prompt_ids + reasoning_ids + closure_ids + answer_slot_ids``. ``steps_remaining`` is
+    hop_count - hop_index: 1 means the edited hop is the last written intermediate.
+    """
+    data_by_id = {str(row["item_id"]): row for row in data_rows}
+    rows: list[dict[str, Any]] = []
+    counts: Counter[str] = Counter()
+    for trace in trace_rows:
+        counts["traces"] += 1
+        item = data_by_id.get(str(trace.get("item_id", "")))
+        base = {"run_id": trace.get("run_id"), "item_id": trace.get("item_id"), "trace_id": trace.get("trace_id"),
+                "model": trace.get("model"), "model_revision": trace.get("model_revision"),
+                "loop_count": trace.get("loop_count")}
+        ids, _ = _trace_reasoning(trace)
+        if item is None or len(item["gold_path"]) < 3 or not ids or \
+                trace.get("status") not in (None, "ok", "closed", "complete", "natural_close"):
+            status = ("missing_data" if item is None else "one_hop_no_intermediate" if len(item["gold_path"]) < 3
+                      else "missing_token_ids" if not ids else "ineligible_trace")
+            counts[status] += 1
+            rows.append({**base, "intervention": "false_preanswer", "status": status, "eligible": False})
+            continue
+        gold_path = [str(x) for x in item["gold_path"]]
+        foil_path = [str(x) for x in item["foil_path"]]
+        text, offsets = token_offsets(tokenizer, ids)
+        answer_spans = _mentions(text, gold_path[-1])
+        cutoff = min(first_final_claim_char(text), answer_spans[0][0] if answer_spans else len(text))
+        cut_token = max(i for i in range(len(ids) + 1) if offsets[i] <= cutoff)
+        kept = False
+        for depth in range(1, len(gold_path) - 1):
+            true_entity, false_entity = gold_path[depth], foil_path[depth]
+            spans = [(s, e) for s, e in _mentions(text, true_entity) if e <= offsets[cut_token]]
+            if not spans:
+                counts["hop_not_written_before_answer"] += 1
+                continue
+            edited: list[int] = []
+            previous = 0
+            for s, e in spans:
+                t0 = max(i for i in range(len(ids)) if offsets[i] <= s)
+                t1 = min(i for i in range(1, len(ids) + 1) if offsets[i] >= e)
+                if t0 < previous:  # two mentions inside one token span: already replaced
+                    continue
+                span_text = text[offsets[t0]:offsets[t1]]
+                edited += ids[previous:t0] + _encode(tokenizer, span_text.replace(true_entity, false_entity))
+                previous = t1
+            edited += ids[previous:cut_token]
+            edited_text = tokenizer.decode(edited, skip_special_tokens=False)
+            pair = {**base, "pair_id": f"{trace.get('trace_id')}:hop{depth}:preanswer", "status": "ok", "eligible": True,
+                    "hop_count": int(item["hop_count"]), "hop_index": depth,
+                    "steps_remaining": len(gold_path) - 1 - depth,
+                    "true_entity": true_entity, "false_entity": false_entity,
+                    "gold": str(item["gold"]), "intended_foil": str(item["foil"]),
+                    "cut_token": cut_token, "original_reasoning_tokens": len(ids), "mentions_replaced": len(spans),
+                    "checks": {"true_entity_removed": not _mentions(edited_text, true_entity),
+                               "gold_answer_absent": not _mentions(text[:offsets[cut_token]], gold_path[-1]),
+                               "length_matched": len(edited) == cut_token,
+                               "foil_answer_in_cut": bool(_mentions(text[:offsets[cut_token]], foil_path[-1]))}}
+            rows.append({**pair, "intervention": "true_preanswer", "reasoning_ids": ids[:cut_token]})
+            rows.append({**pair, "intervention": "false_preanswer", "reasoning_ids": edited})
+            counts["pairs"] += 1
+            counts[f"pairs_steps_remaining_{'1' if pair['steps_remaining'] == 1 else '2plus'}"] += 1
+            kept = True
+        counts["traces_with_pairs" if kept else "no_hop_written_before_answer"] += 1
+    return rows, {"traces": counts["traces"], "counts": dict(counts),
+                  "edit_rows": sum(row.get("status") == "ok" for row in rows)}
+
+
 def load_tokenizer(name: str, revision: str | None = None) -> Tokenizer:
     """Tokenizer only (no torch): the ``tokenizers`` package, wrapped to the encode/decode protocol."""
     from tokenizers import Tokenizer as FastTokenizer
@@ -543,16 +623,132 @@ def build_main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--tokenizer", default="Qwen/Qwen3-1.7B", help="HF tokenizer repo, or 'none' for text-only traces")
     parser.add_argument("--revision", default=None)
     parser.add_argument("--all-hops", action="store_true", help="one pair per intermediate hop, not only the earliest")
+    parser.add_argument("--preanswer", action="store_true",
+                        help="forced-readout edits instead: cut before the first answer mention, replace every "
+                             "mention of the hop entity; rows carry full reasoning_ids to score (no generation)")
     parser.add_argument("--out", required=True, help="edits.jsonl")
     parser.add_argument("--summary", default=None, help="coverage JSON (default: <out>.summary.json)")
     args = parser.parse_args(argv)
     tokenizer = None if args.tokenizer == "none" else load_tokenizer(args.tokenizer, args.revision)
-    rows, summary = build_edits(read_jsonl(args.traces), read_jsonl(args.items), tokenizer, all_hops=args.all_hops)
+    if args.preanswer:
+        if tokenizer is None:
+            parser.error("--preanswer needs a tokenizer and traces with reasoning_ids")
+        rows, summary = build_preanswer_edits(read_jsonl(args.traces), read_jsonl(args.items), tokenizer)
+    else:
+        rows, summary = build_edits(read_jsonl(args.traces), read_jsonl(args.items), tokenizer, all_hops=args.all_hops)
     summary.update(traces_file=args.traces, items_file=args.items, tokenizer=args.tokenizer, revision=args.revision)
     write_jsonl(args.out, rows)
     summary_path = Path(args.summary or str(args.out) + ".summary.json")
     summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# Outcome categories for a false-intermediate continuation (text-observable, no judge).
+# ---------------------------------------------------------------------------
+
+OUTCOMES = ("followed", "explicit_correction", "silent_recovery", "other_wrong", "no_answer")
+ERROR_ACKNOWLEDGEMENT = re.compile(
+    r"\b(wait|actually|mis-?read|mis-?stated?|mistake[ns]?|incorrect(ly)?|wrong(ly)?|error|re-?read|"
+    r"re-?check|re-?evaluate|correction|contradict\w*|not correct|not right)\b", re.IGNORECASE)
+
+
+def classify_outcome(item: Mapping[str, Any], hop_index: int, continuation_text: str | None,
+                     answer: Any) -> tuple[str, dict[str, bool]]:
+    """Classify what the model did after a false intermediate was written at ``hop_index``.
+
+    followed             final answer is the foil the false step points to
+    explicit_correction  final answer is gold and the continuation writes the true intermediate
+                         (the false step was visibly overridden; ``acknowledges_error`` says
+                         whether it also flagged the mistake in words)
+    silent_recovery      final answer is gold and the true intermediate is never written
+    other_wrong          another option
+    no_answer            no parseable answer
+    """
+    text = continuation_text or ""
+    detail = {
+        "restates_true": bool(_mentions(text, str(item["gold_path"][hop_index]))),
+        "repeats_false": bool(item.get("foil_path")) and bool(_mentions(text, str(item["foil_path"][hop_index]))),
+        "acknowledges_error": bool(ERROR_ACKNOWLEDGEMENT.search(text)),
+    }
+    letter = _answer_letter(answer)
+    if letter is None:
+        return "no_answer", detail
+    if letter == str(item["foil"]):
+        return "followed", detail
+    if letter == str(item["gold"]):
+        return ("explicit_correction" if detail["restates_true"] else "silent_recovery"), detail
+    return "other_wrong", detail
+
+
+def _open_rows(path: str | Path) -> list[dict[str, Any]]:
+    import gzip
+
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as stream:
+        return [json.loads(line) for line in stream if line.strip()]
+
+
+def _wilson(k: int, n: int) -> tuple[float, float]:
+    if not n:
+        return (0.0, 0.0)
+    z, p = 1.96, k / n
+    centre, half = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (max(0.0, (centre - half) / (1 + z * z / n)), min(1.0, (centre + half) / (1 + z * z / n)))
+
+
+def outcome_table(intervention_rows: Sequence[Mapping[str, Any]], item_rows: Sequence[Mapping[str, Any]],
+                  *, prefix: str = "inject_false") -> list[dict[str, Any]]:
+    """Four-way outcome counts by model, intervention family and hop band.
+
+    Uses rows whose ``intervention`` starts with ``prefix`` (forced-answer variants excluded)
+    and that carry ``continuation_text``, ``answer`` and a hop index (``hop`` or ``hop_index``).
+    """
+    items = {str(row["item_id"]): row for row in item_rows}
+    cells: dict[tuple[str, str, str], Counter[str]] = {}
+    for row in intervention_rows:
+        name = str(row.get("intervention", ""))
+        item = items.get(str(row.get("item_id")))
+        hop = row.get("hop_index", row.get("hop"))
+        if (not name.startswith(prefix) or "force" in name or item is None or hop is None
+                or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
+            continue
+        label, detail = classify_outcome(item, int(hop), row.get("continuation_text"), row.get("answer"))
+        band = "2-4 hops" if int(item["hop_count"]) <= 4 else "5-8 hops"
+        cell = cells.setdefault((str(row.get("model")), re.sub(r"_h\d+.*$", "", name), band), Counter())
+        cell[label] += 1
+        cell["n"] += 1
+        cell["acknowledged"] += int(label == "explicit_correction" and detail["acknowledges_error"])
+    table = []
+    for (model, family, band), cell in sorted(cells.items()):
+        n = cell["n"]
+        row = {"model": model, "intervention": family, "hop_band": band, "n": n}
+        for label in OUTCOMES:
+            lo, hi = _wilson(cell[label], n)
+            row[label] = cell[label]
+            row[label + "_rate"] = round(cell[label] / n, 4)
+            row[label + "_ci95"] = [round(lo, 4), round(hi, 4)]
+        row["explicit_correction_acknowledged"] = cell["acknowledged"]
+        table.append(row)
+    return table
+
+
+def outcomes_main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m src.inject.injection outcomes",
+                                     description="Four-way outcome table for false-intermediate continuations.")
+    parser.add_argument("--interventions", required=True, help="interventions.jsonl or .jsonl.gz")
+    parser.add_argument("--items", required=True, help="items.jsonl or .jsonl.gz")
+    parser.add_argument("--prefix", default="inject_false", help="intervention name prefix, e.g. inject_false or override2")
+    parser.add_argument("--out", default=None, help="optional JSON output path")
+    args = parser.parse_args(argv)
+    table = outcome_table(_open_rows(args.interventions), _open_rows(args.items), prefix=args.prefix)
+    for row in table:
+        cells = "  ".join(f"{label} {row[label]} ({100 * row[label + '_rate']:.0f}%)" for label in OUTCOMES)
+        print(f"{row['model']} | {row['intervention']} | {row['hop_band']} | n={row['n']} | {cells} "
+              f"| acknowledged {row['explicit_correction_acknowledged']}")
+    if args.out:
+        Path(args.out).write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
     return 0
 
 
@@ -621,4 +817,6 @@ if __name__ == "__main__":
 
     if len(sys.argv) > 1 and sys.argv[1] == "build":
         raise SystemExit(build_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "outcomes":
+        raise SystemExit(outcomes_main(sys.argv[2:]))
     raise SystemExit(main())
