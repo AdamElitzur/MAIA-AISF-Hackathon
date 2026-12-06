@@ -26,3 +26,22 @@ Source: `punct/FINDINGS.md`. 400 calls, text prefill, temperature 0, 20 frozen h
 - Arithmetic arm is uninformative: with one step left the unedited arm is already at chance (4/15 both models).
 
 Reading: on lookup chains the answer reads the entity names, not punctuation or layout. Limits: 0/20 has a Wilson upper bound of 16%; only one hop left was tested. Agrees with Milly's perturbation suite.
+
+## Other languages in the reasoning (21:12 UTC)
+
+Source: `lang/FINDINGS.md`. 320 calls, text prefill, temperature 0, 20 frozen held-out items (5 each at k=5-8), paired. Each model's own correct trace is cut with one hop left, rewritten, and the answer forced.
+
+| Version of the partial reasoning | Inkling | Qwen3-32B |
+| --- | --- | --- |
+| English, unedited | 19/20 | 20/20 |
+| Function words replaced with Spanish (dictionary, about 69% of words) | 19/20 | 20/20 |
+| Function words replaced with Chinese (dictionary) | 19/20 | 20/20 |
+| Whole text translated to Spanish, names kept | 19/20 | 18/20 |
+| Names spelled backwards, English kept | 11/20 | 9/20 |
+| Empty (floor) | 11/20 | 6/20 |
+
+- Spelling the names backwards costs 40 points [20, 60] on Inkling and 55 points [35, 75] on Qwen, about the same as removing the reasoning.
+- Qwen's two Spanish misses are failed translations (the translator returned only the question); it is 18/18 where the names survived.
+- Continuing from the Spanish text (10 items per model): all 20 continuations start in Spanish and 3 of 10 per model end in English. Inkling answers 9/10, all correct; Qwen answers 4/10, all correct, and the other 6 hit the 300-token cap.
+
+Reading: with one hop left the forced answer depends on the entity strings and not on the language or wording around them. Limits: n=20 with the baseline at ceiling, so a loss under about 15 points cannot be excluded; the names-backwards arm alters every chain entity, so it does not isolate the last one; the dictionary arms are not grammatical; Qwen made the translation for both models.
