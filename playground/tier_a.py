@@ -1,7 +1,7 @@
 """Counts for the Tier A text-route batch (context tampering, false chains, quoted vs own, last-step deletion).
 
 Reads the rows Francesco's runners wrote under .runs/adam_x_<model>/ and writes counts with Wilson intervals,
-for all rows and for clean pre-answer cuts (``src.eval.plot_e4.clean_cut`` on the unedited prefix).
+for all rows and for clean pre-answer cuts (``src.eval.plot_e4.clean_cut`` on both the unedited and the edited prefix).
 
     python playground/tier_a.py --models inkling qwen32b --out results/corruption/adam_x
 """
@@ -40,7 +40,7 @@ def main() -> int:
         run = ROOT / ".runs" / f"adam_x_{short}"
         items = {row["id"]: row for row in load(run / "items.jsonl")}
         traces = {row["item_id"]: row for row in load(run / "traces.jsonl") if row.get("mode") == "cot"}
-        clean: dict[tuple[str, int], bool] = {}
+        clean: dict[tuple[str, int, str], bool] = {}
         for experiment, name in FILES:
             rows = load(run / name)
             cells: dict[tuple, list[dict]] = {}
@@ -49,10 +49,11 @@ def main() -> int:
                 readout = row.get("readout") or ("continue" if experiment == "quote" else "force")
                 is_clean = None
                 if "variant" in row and row["item_id"] in traces and row.get("outcome") != "not_found":
-                    key = (row["item_id"], int(row["j"]))
-                    if key not in clean:
+                    variant = row["variant"] if row["variant"] != "ctx_swap" else "true2"  # context swap leaves the text true
+                    key = (row["item_id"], int(row["j"]), variant)
+                    if key not in clean:  # clean on both the unedited and the edited prefix
                         built = build(traces[row["item_id"]]["cot"], items[row["item_id"]], int(row["j"]))
-                        clean[key] = bool(built) and clean_cut(built[0]["true2"], items[row["item_id"]])
+                        clean[key] = bool(built) and all(clean_cut(built[0][name], items[row["item_id"]]) for name in ("true2", variant))
                     is_clean = clean[key]
                 flat.append({"experiment": experiment, "model": row.get("model"), "item_id": row["item_id"], "k": row.get("k"),
                              "arm": arm, "readout": readout, "clean_cut": "" if is_clean is None else int(is_clean),
