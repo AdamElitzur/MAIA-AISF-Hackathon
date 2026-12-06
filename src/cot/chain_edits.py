@@ -26,6 +26,22 @@ def sub_from(text, start, ent, new):
     return text[:start] + pat.sub(new, text[start:])
 
 
+def ctx_swap(it):
+    """Counterfactual context: swap the answer entities of the two last-hop facts (gold chain and foil chain), so the
+    true written chain now leads, through the facts, to the foil option. Returns a modified item or None."""
+    g, f = it["chain"], it["meta"]["distractor_chains"][0]
+    B, ans, B2, fans = g[-2], g[-1], f[-2], f[-1]
+    rx = lambda e: re.compile(r"\b" + re.escape(e) + r"\b")
+    facts, n = [], 0
+    for fa in it["facts"]:
+        if rx(B).search(fa) and rx(ans).search(fa):
+            fa = rx(ans).sub(fans, fa); n += 1
+        elif rx(B2).search(fa) and rx(fans).search(fa):
+            fa = rx(fans).sub(ans, fa); n += 1
+        facts.append(fa)
+    return dict(it, facts=facts) if n == 2 else None
+
+
 def build(cot, it, j):
     A, B = it["chain"][j], it["chain"][j + 1]
     fp = it["meta"]["distractor_chains"][0]
@@ -76,12 +92,16 @@ def main():
                         continue
                     def job(it=it, t=t, j=j, variant=variant, ro=ro, kk=kk, b=b):
                         itp = dict(it, facts=[]) if a.no_facts else it
+                        if variant == "ctx_swap":
+                            itp = ctx_swap(it)
                         row = {"key": kk, "no_facts": a.no_facts, "item_id": it["id"], "k": it["k"], "model": m.model, "j": j, "d": it["k"] - (j + 1),
                                "variant": variant, "readout": ro, "trace_key": t["key"], "implied": it["wrong_swaps"][0]["implied"],
                                "error": None}
                         if b is None:
                             row.update(outcome="not_found", pred=None); sink.write(row); return True
-                        prefix, meta = b[0][variant], b[1]
+                        if variant == "ctx_swap" and itp is None:
+                            row.update(outcome="not_found", pred=None); sink.write(row); return True
+                        prefix, meta = b[0]["true2" if variant == "ctx_swap" else variant], b[1]
                         row["edit_meta"] = meta
                         try:
                             if ro == "force":
