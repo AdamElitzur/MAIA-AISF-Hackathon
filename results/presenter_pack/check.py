@@ -111,6 +111,8 @@ def main():
          "",
          f"Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `{src}` @ `{git('rev-parse', '--short', src).strip()}`).",
          "",
+         *([f"**Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead).", ""]
+           if "results/final/ALL_EXPERIMENTS.md" in trees["origin/main"] else []),
          "## Deck plan v2: slide figures", "",
          "Order and takeaways come from *Deck plan v2* on the shared page (Alan, as Lead and presenter, has final say). The *Do not show* list there is excluded here.", "",
          "| slide | takeaway | file | on main? |", "|---|---|---|---|"]

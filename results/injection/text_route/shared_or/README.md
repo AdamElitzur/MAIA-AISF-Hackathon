@@ -1,6 +1,6 @@
 # shared_or - text route (`or_text_prefill`)
 
-Status: PARTIAL snapshot (current stage: monitor)  (2026-12-06 21:01 UTC)
+Status: PARTIAL snapshot (current stage: monitor)  (2026-12-06 21:12 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
 Items: synthetic k=1..5, 30 items/k; v3 export has 150 items, 600 traces, 11100 interventions.
