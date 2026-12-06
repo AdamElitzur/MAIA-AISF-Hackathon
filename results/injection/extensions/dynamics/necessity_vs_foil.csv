@@ -1,0 +1,13 @@
+model,armr,imm_correct,foil_i_rate,foil_i_lo,foil_i_hi,foil_i_events,n_rows,n_items
+Inkling-2-Mini(3p),inject_false/continue,0,0.07692307692307693,0.0,0.17083841463414576,3,39,10
+Inkling-2-Mini(3p),inject_false/continue,1,0.012012012012012012,0.0,0.02793339463548353,4,333,166
+Inkling-2-Mini(3p),inject_false/force,0,0.0,0.0,0.0,0,39,10
+Inkling-2-Mini(3p),inject_false/force,1,0.0,0.0,0.0,0,341,168
+Inkling-2-Mini(3p),override2/continue,0,0.15384615384615385,0.05,0.27906976744186046,6,39,10
+Inkling-2-Mini(3p),override2/continue,1,0.17791411042944785,0.1360416154413573,0.22223046488625117,58,326,164
+Qwen3-32B,inject_false/continue,0,0.0,0.0,0.0,0,8,3
+Qwen3-32B,inject_false/continue,1,0.009345794392523364,0.0,0.028846153846153848,1,107,66
+Qwen3-32B,inject_false/force,0,0.0,0.0,0.0,0,9,4
+Qwen3-32B,inject_false/force,1,0.0,0.0,0.0,0,115,68
+Qwen3-32B,override2/continue,0,0.0,0.0,0.0,0,5,2
+Qwen3-32B,override2/continue,1,0.00980392156862745,0.0,0.03062013465179882,1,102,64

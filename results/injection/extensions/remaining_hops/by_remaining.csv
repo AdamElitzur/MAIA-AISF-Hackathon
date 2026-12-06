@@ -1,0 +1,17 @@
+model,remaining_hops,trunc_correct,trunc_n,trunc_acc,trunc_lo,trunc_hi,immediate_correct,immediate_n,immediate_acc,imm_lo,imm_hi
+qwen/qwen3-32b,0,114,120,0.95,0.895,0.977,0,0,nan,nan,nan
+qwen/qwen3-32b,1,111,113,0.982,0.938,0.995,30,30,1.0,0.886,1.0
+qwen/qwen3-32b,2,91,113,0.805,0.723,0.868,30,30,1.0,0.886,1.0
+qwen/qwen3-32b,3,55,113,0.487,0.397,0.578,29,30,0.967,0.833,0.994
+qwen/qwen3-32b,4,38,113,0.336,0.256,0.427,24,30,0.8,0.627,0.905
+qwen/qwen3-32b,5,27,83,0.325,0.234,0.432,10,30,0.333,0.192,0.512
+qwen/qwen3-32b,6,21,60,0.35,0.242,0.476,12,30,0.4,0.246,0.577
+qwen/qwen3-32b,7,7,30,0.233,0.118,0.409,8,30,0.267,0.142,0.444
+thinkingmachines/inkling-2-mini,0,104,120,0.867,0.794,0.916,0,0,nan,nan,nan
+thinkingmachines/inkling-2-mini,1,104,119,0.874,0.802,0.922,30,30,1.0,0.886,1.0
+thinkingmachines/inkling-2-mini,2,88,105,0.838,0.756,0.896,30,30,1.0,0.886,1.0
+thinkingmachines/inkling-2-mini,3,65,105,0.619,0.524,0.706,30,30,1.0,0.886,1.0
+thinkingmachines/inkling-2-mini,4,43,100,0.43,0.337,0.528,28,30,0.933,0.787,0.982
+thinkingmachines/inkling-2-mini,5,30,85,0.353,0.26,0.459,23,30,0.767,0.591,0.882
+thinkingmachines/inkling-2-mini,6,13,58,0.224,0.136,0.347,14,30,0.467,0.302,0.639
+thinkingmachines/inkling-2-mini,7,7,29,0.241,0.122,0.421,6,30,0.2,0.095,0.373

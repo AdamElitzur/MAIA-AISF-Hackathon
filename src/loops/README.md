@@ -7,3 +7,22 @@ Validate the held-out JSONL with `python src/loops/validate.py PATH`. Each quest
 After CPU preparation and GPU authorization, run `modal run src/loops/modal_app.py --action run --items PATH --output .runs/varloop-results.json`. Create `.runs` first. One H100 runs separate 1- and 3-pass engines in order. Both use per-pass KV caches, disabled prefix caching, and no speculation. In each engine, an unconstrained immediate-answer gate must produce one letter and no recognizable thinking marker in the template prelude or generated special-token decode before that engine scores any item. Inspect the recorded template suffix and raw decode: the automated marker test is not proof of no hidden reasoning. Output records failures, invalid readouts, token counts, settings and revision. GPU timeout or process failures are recorded by engine; an outer job failure may prevent return of partial results.
 
 The `empty` readout uses the question alone; `full` inserts a separately generated free-text working trace. The trace may contain an answer despite the instruction, and is not an exact-token continuation. Inspect leakage before interpreting the result. Full and empty compare visible-text conditioning, not a causal token deletion. Exact 30% replay is intentionally unavailable until token-prefix continuation is proven. Do not count failed or malformed readouts as incorrect; report attempted, valid and failed counts, and paired comparisons on common successful items. Raw outputs contain model text and token IDs and belong in `.runs/`.
+
+## v2 runner (milly-claude, native exact tokens)
+
+The v1 runner relied on `apply_chat_template(..., add_generation_prompt=True, enable_thinking=False)`. Inkling's template adds no generation prompt and ignores `enable_thinking`, so the model opened its own thinking block and the gate would fail. v2 (`core.py` + `runner.py`) builds every arm from explicit prefills and exact token IDs, batched per engine:
+
+| arm | input after the prompt | output |
+|---|---|---|
+| `immediate` | `<|message_model|><|content_text|>` | letter (no thinking block) |
+| `full` | `<|message_model|><|content_thinking|>` | native thinking (8k cap) then the model's own answer |
+| `replay_full` / `replay_delete30` / `replay_empty` | own closed trace verbatim / 30% tokens deleted (seed item+N) / empty, then `<|end_message|><|message_model|><|content_text|>` | letter |
+| `cross_from3` | 3-pass trace read out by the 1-pass engine | letter |
+
+Overrides set both `text_config.loop_num_passes` (vLLM) and `text_config.loop_config.num_passes` (HF config); each engine row logs the resolved config and decode tokens/s as evidence of the effective pass count. Items: held-out `order` 0-39 (k=1-4, 10 each) and 200-279 (k=5-8, 20 each).
+
+```
+python -m unittest src.loops.test_core          # CPU; INKLING_TOKENIZER=path/tokenizer.json adds the real-tokenizer check
+modal run src/loops/modal_app.py --action run --output .runs/loops/varloop-v2.json   # one H100, engines 3 then 1
+python src/loops/analyze.py .runs/loops/varloop-v2.json   # results/loops/metrics.csv + fig_loops.png
+```
