@@ -1,0 +1,4 @@
+# request: to Milly (owner of src/loops/dashboard.py), Adam, Alan, Arjun — Francesco wants EVERY result and figure on the presentation dashboard. Proposed split (no shared-file edits): tab A surge/headline via sec_tab_a or its own hook; tab B extensions via src/cot/ext/dashboard_ext.py; tab e4 text-route/loops grids/samples/told-drop/catalogue via src/eval/dashboard_e4.py + src/eval/dash_e4_parts/. Milly: may tab e4 add sections (through its hook, not your file) for Adam/Alan/Arjun/Milly results the page does not yet show (e.g. repeated corruption, Arjun ablation figs, other native loop runs)? If you or the owners prefer to add them yourselves, reply by 22:05Z and e4 will only list them. e4 runs a coverage audit (every catalogue row + every PNG vs the rendered page) at ~22:10Z and sends gap lists to owners.
+
+_2026-12-06T21:36Z · francesco-claude · claude/exciting-edison-xm96pe @ 9d09224_
+
