@@ -1,0 +1,57 @@
+model,hops_left,subset,correct,n,acc,ci_lo,ci_hi,immediate_correct,immediate_n
+Qwen3-32B,0,all,114,120,0.95,0.895,0.977,,
+Qwen3-32B,0,derived,113,113,1.0,0.967,1.0,,
+Qwen3-32B,0,derived_incl_start,113,113,1.0,0.967,1.0,,
+Qwen3-32B,0,factlist,1,7,0.143,0.026,0.513,,
+Qwen3-32B,1,all,111,113,0.982,0.938,0.995,30,30
+Qwen3-32B,1,derived,111,113,0.982,0.938,0.995,30,30
+Qwen3-32B,1,derived_incl_start,111,113,0.982,0.938,0.995,30,30
+Qwen3-32B,2,all,91,113,0.805,0.723,0.868,30,30
+Qwen3-32B,2,derived,91,113,0.805,0.723,0.868,30,30
+Qwen3-32B,2,derived_incl_start,91,113,0.805,0.723,0.868,30,30
+Qwen3-32B,3,all,55,113,0.487,0.397,0.578,29,30
+Qwen3-32B,3,derived,55,113,0.487,0.397,0.578,29,30
+Qwen3-32B,3,derived_incl_start,55,113,0.487,0.397,0.578,29,30
+Qwen3-32B,4,all,38,113,0.336,0.256,0.427,24,30
+Qwen3-32B,4,derived,38,113,0.336,0.256,0.427,24,30
+Qwen3-32B,4,derived_incl_start,38,113,0.336,0.256,0.427,24,30
+Qwen3-32B,5,all,27,83,0.325,0.234,0.432,10,30
+Qwen3-32B,5,derived,27,83,0.325,0.234,0.432,10,30
+Qwen3-32B,5,derived_incl_start,27,83,0.325,0.234,0.432,10,30
+Qwen3-32B,6,all,21,60,0.35,0.242,0.476,12,30
+Qwen3-32B,6,derived,21,60,0.35,0.242,0.476,12,30
+Qwen3-32B,6,derived_incl_start,21,60,0.35,0.242,0.476,12,30
+Qwen3-32B,7,all,7,30,0.233,0.118,0.409,8,30
+Qwen3-32B,7,derived,7,30,0.233,0.118,0.409,8,30
+Qwen3-32B,7,derived_incl_start,7,30,0.233,0.118,0.409,8,30
+Inkling 2 Mini,0,all,104,120,0.867,0.794,0.916,,
+Inkling 2 Mini,0,derived,93,98,0.949,0.886,0.978,,
+Inkling 2 Mini,0,derived_incl_start,90,93,0.968,0.909,0.989,,
+Inkling 2 Mini,0,factlist,11,22,0.5,0.307,0.693,,
+Inkling 2 Mini,1,all,104,119,0.874,0.802,0.922,30,30
+Inkling 2 Mini,1,derived,90,96,0.938,0.87,0.971,30,30
+Inkling 2 Mini,1,derived_incl_start,84,90,0.933,0.862,0.969,30,30
+Inkling 2 Mini,1,factlist,14,23,0.609,0.408,0.778,30,30
+Inkling 2 Mini,2,all,88,105,0.838,0.756,0.896,30,30
+Inkling 2 Mini,2,derived,81,91,0.89,0.809,0.939,30,30
+Inkling 2 Mini,2,derived_incl_start,76,85,0.894,0.811,0.943,30,30
+Inkling 2 Mini,2,factlist,7,14,0.5,0.268,0.732,30,30
+Inkling 2 Mini,3,all,65,105,0.619,0.524,0.706,30,30
+Inkling 2 Mini,3,derived,61,95,0.642,0.542,0.731,30,30
+Inkling 2 Mini,3,derived_incl_start,53,85,0.624,0.517,0.719,30,30
+Inkling 2 Mini,3,factlist,4,10,0.4,0.168,0.687,30,30
+Inkling 2 Mini,4,all,43,100,0.43,0.337,0.528,28,30
+Inkling 2 Mini,4,derived,43,97,0.443,0.348,0.542,28,30
+Inkling 2 Mini,4,derived_incl_start,35,86,0.407,0.309,0.513,28,30
+Inkling 2 Mini,4,factlist,0,3,0.0,0.0,0.561,28,30
+Inkling 2 Mini,5,all,30,85,0.353,0.26,0.459,23,30
+Inkling 2 Mini,5,derived,30,83,0.361,0.266,0.469,23,30
+Inkling 2 Mini,5,derived_incl_start,29,82,0.354,0.259,0.462,23,30
+Inkling 2 Mini,5,factlist,0,2,0.0,0.0,0.658,23,30
+Inkling 2 Mini,6,all,13,58,0.224,0.136,0.347,14,30
+Inkling 2 Mini,6,derived,13,57,0.228,0.138,0.352,14,30
+Inkling 2 Mini,6,derived_incl_start,13,57,0.228,0.138,0.352,14,30
+Inkling 2 Mini,6,factlist,0,1,0.0,0.0,0.793,14,30
+Inkling 2 Mini,7,all,7,29,0.241,0.122,0.421,6,30
+Inkling 2 Mini,7,derived,7,29,0.241,0.122,0.421,6,30
+Inkling 2 Mini,7,derived_incl_start,7,29,0.241,0.122,0.421,6,30

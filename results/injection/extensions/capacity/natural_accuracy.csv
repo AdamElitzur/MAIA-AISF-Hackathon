@@ -1,0 +1,17 @@
+dataset,model,condition,k,n_total,excluded,correct,n_valid,acc,lo,hi
+closedbook,inkling,full,2,120,61,52,59,0.881,0.775,0.941
+closedbook,inkling,immediate,2,120,0,77,120,0.642,0.553,0.722
+closedbook,qwen,full,2,10,0,8,10,0.8,0.49,0.943
+closedbook,qwen,immediate,2,25,0,16,25,0.64,0.445,0.798
+musique,inkling,full,2,30,0,30,30,1.0,0.886,1.0
+musique,inkling,full,3,30,3,27,27,1.0,0.875,1.0
+musique,inkling,full,4,30,11,19,19,1.0,0.832,1.0
+musique,inkling,immediate,2,30,0,30,30,1.0,0.886,1.0
+musique,inkling,immediate,3,30,0,30,30,1.0,0.886,1.0
+musique,inkling,immediate,4,30,0,28,30,0.933,0.787,0.982
+musique,qwen,full,2,30,0,30,30,1.0,0.886,1.0
+musique,qwen,full,3,30,0,30,30,1.0,0.886,1.0
+musique,qwen,full,4,30,1,29,29,1.0,0.883,1.0
+musique,qwen,immediate,2,30,0,30,30,1.0,0.886,1.0
+musique,qwen,immediate,3,30,0,30,30,1.0,0.886,1.0
+musique,qwen,immediate,4,30,0,30,30,1.0,0.886,1.0

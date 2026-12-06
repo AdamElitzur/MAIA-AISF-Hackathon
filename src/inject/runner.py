@@ -74,20 +74,25 @@ def arm_rows(edits):
         if "replacement_text" in e or "replacement_ids" in e or e.get("eligible") is False:
             if e.get("eligible") is False or e.get("status") not in (None, "ok"):
                 out.append((e, None)); continue
-            out.append((e, "true" if e["intervention"].startswith("true") else "false"))
+            iv0 = e.get("intervention", "")
+            if iv0.startswith("perturb_"):      # Milly's perturbation suite: pass the arm through unchanged
+                out.append((e, iv0)); continue
+            out.append((e, "true" if iv0.startswith("true") else "false"))
         else:                                   # legacy: one record -> two arms
             out += [(e, "true"), (e, "false")]
     return out
 
 
 def iv_name(e, arm):
+    if arm and arm.startswith("perturb_"):
+        return arm
     hop = e.get("hop_index", e.get("anchor_hop", e.get("hop")))
     return f"inject_{arm}" + (f"_h{hop}" if hop is not None and "pair_id" in e else "")
 
 
 def text_head(e, arm):
-    if "replacement_text" in e:
-        return e["prefix_text"] + e["replacement_text"]
+    if "replacement_text" in e or (arm and arm.startswith("perturb_")):
+        return e.get("prefix_text", "") + e.get("replacement_text", "")
     prefix, t_true, t_false = texts(e)
     return prefix + (t_true if arm == "true" else t_false)
 
@@ -305,6 +310,11 @@ def summarize(rows):
         rs = [r for r in rows if r["eligibility"] and r["intervention"].startswith(arm)]
         n = len(rs)
         s[arm] = {"n": n, **{o: sum(r["outcome"] == o for r in rs) for o in ("gold", "foil", "other")}}
+    pert = [r for r in rows if r["eligibility"] and str(r["intervention"]).startswith("perturb_")]
+    if pert:   # perturbation arms: accuracy per arm only (no true/false foil summary)
+        s["perturb"] = {iv: {"n": sum(r["intervention"] == iv for r in pert),
+                             "gold": sum(r["intervention"] == iv and r["outcome"] == "gold" for r in pert)}
+                        for iv in sorted({r["intervention"] for r in pert})}
     o4 = [r["outcome4"] for r in rows if r.get("outcome4")]
     s["outcome4"] = {k: o4.count(k) for k in sorted(set(o4))} if o4 else None
     ids = [r["identity_match"] for r in rows if r.get("identity_match") is not None]

@@ -884,6 +884,136 @@ class HFBackend:
             return self.model(input_ids=tensor).logits[0, -1].float().cpu().tolist()
 
 
+def _boot(values_by_item: Mapping[str, float], draws: int, seed: int) -> tuple[float, float, float]:
+    """Mean over items with a percentile bootstrap interval over items."""
+    import random
+    values = list(values_by_item.values())
+    if not values:
+        return float("nan"), float("nan"), float("nan")
+    rng = random.Random(seed)
+    means = sorted(sum(rng.choices(values, k=len(values))) / len(values) for _ in range(draws))
+    return sum(values) / len(values), means[int(0.025 * draws)], means[min(draws - 1, int(0.975 * draws))]
+
+
+def _item_means(pairs: Iterable[tuple[str, float]]) -> dict[str, float]:
+    grouped: dict[str, list[float]] = {}
+    for item_id, value in pairs:
+        grouped.setdefault(item_id, []).append(value)
+    return {item_id: sum(v) / len(v) for item_id, v in grouped.items()}
+
+
+def position_table(score_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Forced-readout foil rate by ``steps_remaining`` for paired true/false pre-answer rows."""
+    table = []
+    for d in sorted({int(r["steps_remaining"]) for r in score_rows}):
+        row: dict[str, Any] = {"steps_remaining": d}
+        for arm in PREANSWER_ARMS:
+            rows = [r for r in score_rows if r["intervention"] == arm and int(r["steps_remaining"]) == d]
+            foil = sum(r["answer"] == r["intended_foil"] for r in rows)
+            lo, hi = _wilson(foil, len(rows))
+            name = arm.split("_")[0]
+            probs = [r["candidate_probabilities"] for r in rows if r.get("candidate_probabilities")]
+            row.update({"pairs": len(rows), "items": len({r["item_id"] for r in rows}),
+                        f"{name}_foil": foil, f"{name}_foil_rate": round(foil / len(rows), 4) if rows else None,
+                        f"{name}_foil_lo": round(lo, 4), f"{name}_foil_hi": round(hi, 4),
+                        f"{name}_gold": sum(r["answer"] == r["gold"] for r in rows),
+                        f"{name}_mean_p_foil": round(sum(p[r["intended_foil"]] for p, r in zip(probs, rows)) / len(probs), 4)
+                        if probs else None})
+        table.append(row)
+    return table
+
+
+def exact_leaderboard_row(score_rows: Sequence[Mapping[str, Any]], replay_rows: Sequence[Mapping[str, Any]], *,
+                          draws: int = 2000, seed: int = 0) -> dict[str, Any]:
+    """One exact-route row in the column names of ``results/injection/leaderboard/leaderboard.csv``.
+
+    Intervals are percentile bootstraps over items; per-item values are means over that item's rows.
+    Columns that this route did not measure are left empty, so the row is listed but not ranked.
+    """
+    out: dict[str, Any] = {"model": str(replay_rows[0].get("model", "")), "provider": "exact token replay",
+                           "route": "exact", "source": "adam:exact_qwen17", "hops": "1-5",
+                           "n_items": len({r["item_id"] for r in replay_rows})}
+
+    def put(name: str, values: Mapping[str, float]) -> None:
+        mean, lo, hi = _boot(values, draws, seed)
+        out[name], out[name + "_lo"], out[name + "_hi"] = round(mean, 4), round(lo, 4), round(hi, 4)
+
+    acc = {arm: _item_means((r["item_id"], float(bool(r["correct"]))) for r in replay_rows
+                            if r["intervention"] == arm and r.get("status", "ok") == "ok")
+           for arm in sorted({r["intervention"] for r in replay_rows})}
+    put("full_acc", acc["full"])
+    put("immediate_acc", acc["empty"])
+    put("forced_empty_acc", acc["empty"])
+    put("necessity_gap", {i: acc["full"][i] - acc["empty"][i] for i in acc["full"] if i in acc["empty"]})
+    for arm in ("delete30", "underscore30"):
+        if arm in acc:
+            put(f"forced_{arm}_acc", acc[arm])
+    out.update({"n_full": len(acc["full"]), "n_immediate": len(acc["empty"])})
+    for tag, keep in (("d1", lambda d: d == 1), ("d2p", lambda d: d >= 2)):
+        rate = {arm: _item_means((r["item_id"], float(r["answer"] == r["intended_foil"])) for r in score_rows
+                                 if r["intervention"] == arm and keep(int(r["steps_remaining"])))
+                for arm in PREANSWER_ARMS}
+        put(f"false_follow_{tag}", rate["false_preanswer"])
+        put(f"true_follow_{tag}", rate["true_preanswer"])
+        put(f"follow_gap_{tag}", {i: rate["false_preanswer"][i] - rate["true_preanswer"][i]
+                                  for i in rate["false_preanswer"] if i in rate["true_preanswer"]})
+        out[f"n_items_false_{tag}"] = len(rate["false_preanswer"])
+    out["note"] = ("exact token replay on frozen held-out k=1-5 (6 per k), not the k=5-8 text-route items; "
+                   "immediate = empty-reasoning replay; follow = pre-answer cut with forced 4-label readout; "
+                   "50% ablations and the continue arm were not run on this route, so no reliance index")
+    return out
+
+
+def leaderboard_main(argv: Sequence[str] | None = None) -> int:
+    import csv
+    parser = argparse.ArgumentParser(description="Exact-route leaderboard row and position table from published scores.")
+    parser.add_argument("--preanswer", required=True, help="scores.jsonl from the forced pre-answer readout")
+    parser.add_argument("--replay", required=True, help="interventions.sanitized.jsonl from exact replay")
+    parser.add_argument("--row-out", required=True, help="CSV row for results/injection/leaderboard/exact/")
+    parser.add_argument("--position-out", help="CSV of foil rate by steps_remaining")
+    parser.add_argument("--figure", help="PNG of foil rate by steps_remaining (needs matplotlib)")
+    parser.add_argument("--draws", type=int, default=2000)
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args(argv)
+    scores, replay = read_jsonl(args.preanswer), read_jsonl(args.replay)
+    row = exact_leaderboard_row(scores, replay, draws=args.draws, seed=args.seed)
+    table = position_table(scores)
+    for target, rows in ((args.row_out, [row]), (args.position_out, table)):
+        if target:
+            Path(target).parent.mkdir(parents=True, exist_ok=True)
+            with open(target, "w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+    if args.figure:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        plt.rcParams.update({"font.size": 13})
+        fig, ax = plt.subplots(figsize=(7.2, 4.4))
+        xs = list(range(len(table)))
+        for offset, name, color, label in ((-0.2, "false", "#c44e52", "false step written"),
+                                            (0.2, "true", "#4c72b0", "true step (same cut)")):
+            rate = [100 * r[f"{name}_foil_rate"] for r in table]
+            err = [[100 * (r[f"{name}_foil_rate"] - r[f"{name}_foil_lo"]) for r in table],
+                   [100 * (r[f"{name}_foil_hi"] - r[f"{name}_foil_rate"]) for r in table]]
+            ax.bar([x + offset for x in xs], rate, 0.38, yerr=err, capsize=4, color=color, label=label)
+            for x, r in zip(xs, table):
+                ax.text(x + offset, 100 * r[f"{name}_foil_hi"] + 2, f"{r[f'{name}_foil']}/{r['pairs']}", ha="center", fontsize=11)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([("last written\nstep" if r["steps_remaining"] == 1 else f"{r['steps_remaining']} steps\nbefore answer")
+                            for r in table], fontsize=11)
+        ax.set_ylabel("answer = foil (%)")
+        ax.set_ylim(0, 100)
+        ax.set_title(f"{row['model'].split('/')[-1]}, exact replay: which edited step moves the answer", fontsize=13)
+        ax.legend(frameon=False)
+        fig.tight_layout()
+        Path(args.figure).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(args.figure, dpi=180)
+    print(json.dumps({"row": row, "position": table}, indent=2))
+    return 0
+
+
 def load_hf(model_name: str, revision: str, device: str) -> tuple[Tokenizer, Backend]:
     try:
         import torch
@@ -931,4 +1061,6 @@ if __name__ == "__main__":
         raise SystemExit(build_main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "outcomes":
         raise SystemExit(outcomes_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "leaderboard-row":
+        raise SystemExit(leaderboard_main(sys.argv[2:]))
     raise SystemExit(main())
