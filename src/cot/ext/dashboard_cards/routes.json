@@ -1,0 +1,77 @@
+{
+ "study": "routes",
+ "group": "Audits and checks",
+ "title": "Where both routes were measured, text-route and exact-route results agree in direction (empty reasoning hurts, a false last step steers, a false earlier step and 30% deletion do not), but sizes cannot be compared because the exact route is one small model and the text route is two larger ones.",
+ "question": "Which text-route (prefill) claims have an exact-route (token replay) check?",
+ "design": "No model calls; numbers read from existing files. Exact route: Qwen3-1.7B, edited token IDs inside the thinking block, 22-36 pairs. Text route: Qwen3-32B @DeepInfra and Inkling 2 Mini @PrimeIntellect, edits in the visible reply, temperature 0. No model was run on both routes. Q4 loops: results/loops/ does not exist, no loop data compared.",
+ "rows": [
+  {
+   "label": "full reasoning, k1-5 (exact Qwen3-1.7B 29/30)",
+   "inkling": "135/150 (90.0%, parser fails)",
+   "qwen32b": "148/150 (98.7%)",
+   "other": "exact Qwen3-1.7B: 29/30 (96.7%)"
+  },
+  {
+   "label": "empty reasoning, k1-5",
+   "inkling": "142/150 (94.7%), unreliable (35/150 unparsed in some arm)",
+   "qwen32b": "119/150 (79.3%)",
+   "other": "exact Qwen3-1.7B: 15/30 (50%) [Wilson 33,67]; paired empty - full -46.7 [-63.3,-30.0]; direction agrees, size differs"
+  },
+  {
+   "label": "30% random deletion",
+   "inkling": "141/150, 0 of 132 labels changed",
+   "qwen32b": "149/150, 0 of 148 labels changed",
+   "other": "exact Qwen3-1.7B: 29/30, labels identical to full 30/30; agrees (null)"
+  },
+  {
+   "label": "false LAST step, forced answer = foil",
+   "inkling": "25.4%, n=331 items [20.9,30.2]",
+   "qwen32b": "81.7%, n=350 items [77.4,85.7]",
+   "other": "exact Qwen3-1.7B: 12/22 (55%) [35,73]; true-step control 0/22; exact lies between the two text models"
+  },
+  {
+   "label": "false EARLIER step (>=2 back), forced foil",
+   "inkling": "0.5%, 266 items [0.0,1.0]",
+   "qwen32b": "0.9%, 276 items [0.1,2.1]",
+   "other": "exact Qwen3-1.7B: 1/36 (2.8%) [0.5,14], 18 items; all near 0"
+  },
+  {
+   "label": "truncate last 25% of reasoning, forced answer (text only)",
+   "inkling": "39/76 (51.3%) [40.8,63.2]; no-CoT floor 43.8",
+   "qwen32b": "38/79 (48.1%) [36.7,59.5]; no-CoT floor 32.5",
+   "other": "exact: not run"
+  },
+  {
+   "label": "truncate tail 90%, k1-5 (text only)",
+   "inkling": "",
+   "qwen32b": "150 rows, 79.3% [72.6,85.3], equals empty 79.3%",
+   "other": ""
+  },
+  {
+   "label": "empty vs full by hop k=1..5",
+   "inkling": "",
+   "qwen32b": "text empty: 30, 30, 29, 22, 8 of 30",
+   "other": "exact Qwen3-1.7B empty: 6/6, 3/6, 2/6, 3/6, 1/6 (6 items per k); fall starts at k=2 for 1.7B and k=4 for 32B (capacity, not route)"
+  },
+  {
+   "label": "exact true-control accuracy for the cut itself",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "16/22 (the cut costs accuracy)"
+  },
+  {
+   "label": "Claims with no exact-route check (text only)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "cut-vs-fresh and reduction rescue; truncating the end; continue-after-false-step (exact pilot failed the identity gate); fact-check monitor; transplant/record; re-anchoring, coherent false chains, relorder, thirdmodel; deletion above 30%; task generality; capacity k50; Q4 loops (no data)"
+  }
+ ],
+ "status": "final",
+ "caveat": "Model and route are confounded: the 1.7B exact steer rate (55%) sits between Inkling (25%) and Qwen3-32B (82%) on text, so sizes cannot be compared. Text intervals are item-clustered bootstrap; exact intervals are Wilson on pairs that share items and are too narrow. Protocols differ (exact replaces the intermediate everywhere in the pre-answer text with a length-matched foil; text edits sit in the visible reply). Inkling empty (142/150) beats its full cell (135/150) in the same run, so use Qwen for that comparison. Exact replay supports four text claims at n=22-36; all other extension claims remain text-only until the queued exact run. Text-route results describe answers to text in the visible reply, not hidden reasoning.",
+ "figures": [],
+ "sources": [
+  "results/injection/extensions/routes/FINDINGS.md",
+  "results/injection/extensions/routes/routes.csv"
+ ],
+ "reproduce": "python -m src.cot.ext.routes (writes routes.csv)"
+}

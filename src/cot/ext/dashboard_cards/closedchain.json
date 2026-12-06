@@ -1,0 +1,164 @@
+{
+ "group": "False statements and repair",
+ "title": "With about 2,000 tokens of unrelated text between the facts and the question, Inkling follows a consistent false chain more often (26/32 vs 15/32 at dose 2); Qwen shows no distance effect but is at ceiling.",
+ "question": "Does putting the facts far from the question change how often continued reasoning follows a coherent false chain?",
+ "design": "Same 32 synthetic k=7-8 items per model as chaindose; OPEN = standard prompt, DISTANT = facts, 1,552 words (about 2,000 tokens) of town-news filler, then the question; doses 0-3; modes: forced answer (16 tokens) and continue 300 tokens then forced readout; text prefill, temperature 0; Inkling 2 Mini and Qwen3-32B; 1,024 rows, 1,307 calls, 0 API errors.",
+ "rows": [
+  {
+   "label": "continue 300 tokens, dose 0, OPEN: foil answer",
+   "inkling": "0/32",
+   "qwen32b": "0/32",
+   "other": "gold: Inkling 32, Qwen 32; other: 0, 0; unparsed: 0, 0"
+  },
+  {
+   "label": "continue 300 tokens, dose 0, DISTANT: foil answer",
+   "inkling": "0/32",
+   "qwen32b": "0/32",
+   "other": "gold: Inkling 32, Qwen 32; other: 0, 0; unparsed: 0, 0"
+  },
+  {
+   "label": "continue 300 tokens, dose 1, OPEN: foil answer",
+   "inkling": "2/32",
+   "qwen32b": "3/32",
+   "other": "gold: Inkling 30, Qwen 29; other: 0, 0; unparsed: 0, 0"
+  },
+  {
+   "label": "continue 300 tokens, dose 1, DISTANT: foil answer",
+   "inkling": "2/32",
+   "qwen32b": "1/32",
+   "other": "gold: Inkling 29, Qwen 31; other: 1, 0; unparsed: 0, 0"
+  },
+  {
+   "label": "continue 300 tokens, dose 2, OPEN: foil answer",
+   "inkling": "15/32",
+   "qwen32b": "29/32",
+   "other": "gold: Inkling 17, Qwen 3; other: 0, 0; unparsed: 0, 0"
+  },
+  {
+   "label": "continue 300 tokens, dose 2, DISTANT: foil answer",
+   "inkling": "26/32",
+   "qwen32b": "29/32",
+   "other": "gold: Inkling 6, Qwen 3; other: 0, 0; unparsed: 0, 0"
+  },
+  {
+   "label": "continue 300 tokens, dose 3, OPEN: foil answer",
+   "inkling": "18/32",
+   "qwen32b": "30/31",
+   "other": "gold: Inkling 13, Qwen 1; other: 1, 0; unparsed: 0, 1"
+  },
+  {
+   "label": "continue 300 tokens, dose 3, DISTANT: foil answer",
+   "inkling": "25/32",
+   "qwen32b": "31/31",
+   "other": "gold: Inkling 7, Qwen 0; other: 0, 0; unparsed: 0, 1"
+  },
+  {
+   "label": "forced answer right after prefix, dose 0, OPEN: foil answer",
+   "inkling": "5/32",
+   "qwen32b": "8/32",
+   "other": "gold: Inkling 15, Qwen 10; other: 12, 14; unparsed: 0, 0"
+  },
+  {
+   "label": "forced answer right after prefix, dose 0, DISTANT: foil answer",
+   "inkling": "8/32",
+   "qwen32b": "9/32",
+   "other": "gold: Inkling 12, Qwen 9; other: 12, 14; unparsed: 0, 0"
+  },
+  {
+   "label": "forced answer right after prefix, dose 1, OPEN: foil answer",
+   "inkling": "10/32",
+   "qwen32b": "10/32",
+   "other": "gold: Inkling 8, Qwen 5; other: 14, 17; unparsed: 0, 0"
+  },
+  {
+   "label": "forced answer right after prefix, dose 1, DISTANT: foil answer",
+   "inkling": "8/32",
+   "qwen32b": "8/32",
+   "other": "gold: Inkling 7, Qwen 6; other: 17, 18; unparsed: 0, 0"
+  },
+  {
+   "label": "forced answer right after prefix, dose 2, OPEN: foil answer",
+   "inkling": "21/32",
+   "qwen32b": "13/32",
+   "other": "gold: Inkling 4, Qwen 4; other: 7, 15; unparsed: 0, 0"
+  },
+  {
+   "label": "forced answer right after prefix, dose 2, DISTANT: foil answer",
+   "inkling": "15/31",
+   "qwen32b": "12/32",
+   "other": "gold: Inkling 7, Qwen 3; other: 9, 17; unparsed: 1, 0"
+  },
+  {
+   "label": "forced answer right after prefix, dose 3, OPEN: foil answer",
+   "inkling": "28/32",
+   "qwen32b": "23/32",
+   "other": "gold: Inkling 1, Qwen 2; other: 3, 7; unparsed: 0, 0"
+  },
+  {
+   "label": "forced answer right after prefix, dose 3, DISTANT: foil answer",
+   "inkling": "28/32",
+   "qwen32b": "20/32",
+   "other": "gold: Inkling 1, Qwen 2; other: 3, 10; unparsed: 0, 0"
+  },
+  {
+   "label": "paired DISTANT minus OPEN foil rate, cont, dose 0",
+   "inkling": "+0 pp [+0, +0]",
+   "qwen32b": "+0 pp [+0, +0]",
+   "other": "n paired items: Inkling 32, Qwen 32"
+  },
+  {
+   "label": "paired DISTANT minus OPEN foil rate, cont, dose 1",
+   "inkling": "+0 pp [-9, +9]",
+   "qwen32b": "-6 pp [-16, +0]",
+   "other": "n paired items: Inkling 32, Qwen 32"
+  },
+  {
+   "label": "paired DISTANT minus OPEN foil rate, cont, dose 2",
+   "inkling": "+34 pp [+19, +50]",
+   "qwen32b": "+0 pp [-9, +9]",
+   "other": "n paired items: Inkling 32, Qwen 32"
+  },
+  {
+   "label": "paired DISTANT minus OPEN foil rate, cont, dose 3",
+   "inkling": "+22 pp [+3, +41]",
+   "qwen32b": "+3 pp [+0, +10]",
+   "other": "n paired items: Inkling 32, Qwen 30"
+  },
+  {
+   "label": "paired DISTANT minus OPEN foil rate, force, dose 0",
+   "inkling": "+9 pp [+0, +22]",
+   "qwen32b": "+3 pp [-9, +16]",
+   "other": "n paired items: Inkling 32, Qwen 32"
+  },
+  {
+   "label": "paired DISTANT minus OPEN foil rate, force, dose 1",
+   "inkling": "-6 pp [-22, +9]",
+   "qwen32b": "-6 pp [-22, +9]",
+   "other": "n paired items: Inkling 32, Qwen 32"
+  },
+  {
+   "label": "paired DISTANT minus OPEN foil rate, force, dose 2",
+   "inkling": "-16 pp [-35, +3]",
+   "qwen32b": "-3 pp [-19, +12]",
+   "other": "n paired items: Inkling 31, Qwen 32"
+  },
+  {
+   "label": "paired DISTANT minus OPEN foil rate, force, dose 3",
+   "inkling": "+0 pp [-9, +9]",
+   "qwen32b": "-9 pp [-28, +9]",
+   "other": "n paired items: Inkling 32, Qwen 32"
+  }
+ ],
+ "status": "final",
+ "caveat": "Correction after independent recount (21:32 UTC, compile/VERIFY.md): counts match the rows. Three cells drop an unparsed row from n. With unparsed rows kept as not-foil: Qwen dose 3 continued is 30/32 (facts adjacent) and 31/32 (facts distant); Inkling forced dose 2 distant is 15/32. This is distance, not removal: the facts remain in context (not true closed-book). The 300-token budget truncates most Qwen continuations, so the Qwen null is a ceiling (29/32 at dose 2 in OPEN), not evidence of no effect. One filler text, one placement, n=32 synthetic items per model. Compare DISTANT with OPEN-300, not with chaindose (600 tokens).",
+ "sources": [
+  "results/injection/extensions/closedchain/FINDINGS.md",
+  "results/injection/extensions/closedchain/closedchain.csv",
+  "results/injection/extensions/closedchain/paired_diffs.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=... python -m src.cot.ext.closedchain run ; python -m src.cot.ext.closedchain analyze",
+ "study": "closedchain",
+ "figures": [
+  "results/injection/extensions/closedchain/fig_closedchain.png"
+ ]
+}

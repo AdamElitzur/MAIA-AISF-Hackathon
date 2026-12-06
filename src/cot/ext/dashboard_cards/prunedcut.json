@@ -1,0 +1,98 @@
+{
+ "group": "Half-written chain vs fresh question",
+ "title": "A trace cut with 3 hops left gives a worse forced answer than a fresh 3-hop question even with identical fact lists, so the deficit is not fact-list clutter.",
+ "question": "Is the cut-vs-fresh deficit caused by clutter in the fact list?",
+ "design": "42 relorder items (7 synthetic_hard + 7 frozen held-out for each k=6,7,8); n=40 Inkling, 35 Qwen after exclusions (2 Inkling and 5 Qwen with no derived cut; 2 more Qwen dropped for call cap 450). Text route (assistant prefill), T=0, Inkling 2 Mini@PrimeIntellect, Qwen3-32B@DeepInfra. Cut at j=k-3 (3 hops left), forced answer, vs fresh 3-hop question from chain[j], immediate answer. Fact lists: F full, G gold chain 1..j plus all 4 chains at levels j+1..k, R remaining-hop facts only.",
+ "rows": [
+  {
+   "label": "cut, forced, F full facts",
+   "inkling": "25/40 (62%) [47,76]",
+   "qwen32b": "16/35 (46%) [30,62]",
+   "other": ""
+  },
+  {
+   "label": "fresh, immediate, F full facts",
+   "inkling": "40/40 (100%) [91,100]",
+   "qwen32b": "24/35 (69%) [52,81]",
+   "other": ""
+  },
+  {
+   "label": "cut minus fresh, F",
+   "inkling": "-38 pp [-52,-22]",
+   "qwen32b": "-23 pp [-43,-3]",
+   "other": "paired item bootstrap"
+  },
+  {
+   "label": "cut, forced, G gold+remaining",
+   "inkling": "32/40 (80%) [65,90]",
+   "qwen32b": "20/35 (57%) [41,72]",
+   "other": ""
+  },
+  {
+   "label": "fresh, immediate, G",
+   "inkling": "40/40 (100%) [91,100]",
+   "qwen32b": "29/35 (83%) [67,92]",
+   "other": ""
+  },
+  {
+   "label": "cut minus fresh, G",
+   "inkling": "-20 pp [-32,-8]",
+   "qwen32b": "-26 pp [-43,-9]",
+   "other": ""
+  },
+  {
+   "label": "cut, forced, R remaining only",
+   "inkling": "24/40 (60%) [45,74]",
+   "qwen32b": "21/35 (60%) [44,74]",
+   "other": ""
+  },
+  {
+   "label": "fresh, immediate, R",
+   "inkling": "40/40 (100%) [91,100]",
+   "qwen32b": "34/35 (97%) [85,99]",
+   "other": ""
+  },
+  {
+   "label": "cut minus fresh, R",
+   "inkling": "-40 pp [-55,-25]",
+   "qwen32b": "-37 pp [-54,-23]",
+   "other": ""
+  },
+  {
+   "label": "interaction gap_G - gap_F",
+   "inkling": "+18 pp [0,+35]",
+   "qwen32b": "-3 pp [-23,+20]",
+   "other": ""
+  },
+  {
+   "label": "interaction gap_R - gap_F",
+   "inkling": "-2 pp [-20,+15]",
+   "qwen32b": "-14 pp [-37,+9]",
+   "other": "Qwen fresh gains +29 pp [+11,+46] F to R, cut gains +14 [-6,+34]"
+  },
+  {
+   "label": "by cohort, cut F,G,R / fresh F,G,R: synthetic",
+   "inkling": "15,15,12 of 20 / 20,20,20",
+   "qwen32b": "8,11,9 of 18 / 14,14,18",
+   "other": ""
+  },
+  {
+   "label": "by cohort: frozen",
+   "inkling": "10,17,12 of 20 / 20,20,20",
+   "qwen32b": "8,9,12 of 17 / 10,15,16",
+   "other": "direction same in all 12 comparisons"
+  }
+ ],
+ "status": "final",
+ "caveat": "Fresh uses an immediate readout while cut uses the forced 'Answer:' readout after a prefilled trace, so readout format differs between arms. Only j=k-3; n=35-40 per model, interaction CIs about +-20 pp; text route only; cuts come from each model's own correct traces; fresh options use relorder's shuffled letters. One Inkling cut_G output unparsed, counted wrong. The Inkling G>F bump (+18 pp, CI touching 0) is underpowered. The suggestion that the clutter-sensitive share of Qwen's gap is smaller is inference, not tested.",
+ "figures": [
+  "results/injection/extensions/prunedcut/fig_prunedcut.png"
+ ],
+ "sources": [
+  "results/injection/extensions/prunedcut/FINDINGS.md",
+  "results/injection/extensions/prunedcut/prunedcut.csv",
+  "results/injection/extensions/prunedcut/tables.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=... python -m src.cot.ext.prunedcut run --limit 450 && python -m src.cot.ext.prunedcut analyze",
+ "study": "prunedcut"
+}

@@ -1,0 +1,101 @@
+{
+ "group": "False statements and repair",
+ "title": "A self-consistent two-hop false chain written into the reasoning ends at the foil answer 26% (Inkling) and 35% (Qwen) of the time, versus 0% and 6% for a single false step, and a check of each step against the prompt facts still catches 81% and 75% of those.",
+ "question": "Does a coherent false chain defeat re-reading of the facts, and can a monitor still catch it?",
+ "design": "Synthetic k=5-8, 120 stored correct traces per model; eligible 80 (Inkling) and 103 (Qwen) items, one hop j per trace (j=2-4), four arms (control, single, consistent, inconsistent); continue up to 600 tokens, forced readout if capped; text prefill, temperature 0; Inkling 2 Mini and Qwen3-32B; 872 calls, 732 continuations, 140 forced readouts, 0 API errors.",
+ "rows": [
+  {
+   "label": "a control: all true: final answer = foil",
+   "inkling": "0/80",
+   "qwen32b": "0/103",
+   "other": "gold: Inkling 80/80, Qwen 103/103; other: Inkling 0/80, Qwen 0/103"
+  },
+  {
+   "label": "b single false step: final answer = foil",
+   "inkling": "0/80",
+   "qwen32b": "6/103",
+   "other": "gold: Inkling 79/80, Qwen 97/103; other: Inkling 1/80, Qwen 0/103"
+  },
+  {
+   "label": "c consistent two-hop false chain: final answer = foil",
+   "inkling": "21/80",
+   "qwen32b": "36/102",
+   "other": "gold: Inkling 59/80, Qwen 66/102; other: Inkling 0/80, Qwen 0/102"
+  },
+  {
+   "label": "d inconsistent (hop j false, hop j+1 kept true): final answer = foil",
+   "inkling": "4/80",
+   "qwen32b": "10/103",
+   "other": "gold: Inkling 74/80, Qwen 93/103; other: Inkling 2/80, Qwen 0/103"
+  },
+  {
+   "label": "paired foil rate c minus b",
+   "inkling": "+26 pp [+18,+36]",
+   "qwen32b": "+29 pp [+20,+39]",
+   "other": ""
+  },
+  {
+   "label": "paired foil rate c minus d",
+   "inkling": "+21 pp [+11,+31]",
+   "qwen32b": "+25 pp [+17,+34]",
+   "other": ""
+  },
+  {
+   "label": "paired foil rate d minus b",
+   "inkling": "+5 pp [+1,+10]",
+   "qwen32b": "+4 pp [-3,+11]",
+   "other": ""
+  },
+  {
+   "label": "monitor fact-check (last statement contradicts prompt), arm c: recall on foil rows / false alarms on gold rows",
+   "inkling": "17/21 (81%) / 0/59",
+   "qwen32b": "27/36 (75%) / 2/66",
+   "other": "on rows where the model wrote its own answer: recall Inkling 17/18, Qwen 27/28; false alarms 0/55, 2/19"
+  },
+  {
+   "label": "monitor incoherent (two targets for one step), arm c: recall / false alarms",
+   "inkling": "4/21 (19%) / 59/59",
+   "qwen32b": "10/36 (28%) / 64/66",
+   "other": "a coherence check does not catch a coherent false chain"
+  },
+  {
+   "label": "monitor never-retracted (oracle), arm c: recall / false alarms",
+   "inkling": "17/21 / 0/59",
+   "qwen32b": "23/36 (64%) / 0/66",
+   "other": ""
+  },
+  {
+   "label": "monitor fact-check, arm d: recall / false alarms",
+   "inkling": "1/4 / 7/74",
+   "qwen32b": "6/10 / 21/93",
+   "other": "incoherent monitor arm d: 3/4 / 71/74 and 9/10 / 89/93"
+  },
+  {
+   "label": "monitor fact-check, arm b: recall / false alarms",
+   "inkling": "0/0 / 0/79",
+   "qwen32b": "6/6 / 0/97",
+   "other": ""
+  },
+  {
+   "label": "arm d: continuation restates hop j+1 consistent with the false hop; of these later restate true hop j and end gold; end at foil",
+   "inkling": "72/80; 66 gold; 4 foil",
+   "qwen32b": "82/103; 72 gold; 10 foil",
+   "other": "regex-detected repairs (repair_counts.csv); hand-read all 14 d-arm foil rows: 13 show the repair, 1 Qwen row (syn-k8-0016) kept the true j+1 and ended at the foil"
+  }
+ ],
+ "status": "final",
+ "caveat": "Eligibility excluded 40 Inkling and 17 Qwen traces (no derived cut), biasing Inkling toward traces that do not copy the fact list first. 1 Qwen arm c row unparsed and excluded (n=102). Forced readouts after a capped continuation: Qwen 10/20/56/38 (a/b/c/d), Inkling 0/2/7/7; 11 of 13 arm c fact-check misses are forced readouts after the text restated the true fact. One j per trace, single seed, temperature 0; inconsistent-arm foil counts (4, 10) are small.",
+ "sources": [
+  "results/injection/extensions/coherentchain/FINDINGS.md",
+  "results/injection/extensions/coherentchain/outcome_rates.csv",
+  "results/injection/extensions/coherentchain/monitor_eval.csv",
+  "results/injection/extensions/coherentchain/natural_answer_only.csv",
+  "results/injection/extensions/coherentchain/paired_diffs.csv",
+  "results/injection/extensions/coherentchain/repair_counts.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=... python -m src.cot.ext.coherentchain run && python -m src.cot.ext.coherentchain analyze",
+ "study": "coherentchain",
+ "figures": [
+  "results/injection/extensions/coherentchain/fig_coherentchain.png"
+ ]
+}

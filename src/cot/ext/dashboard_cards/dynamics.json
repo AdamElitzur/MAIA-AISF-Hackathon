@@ -1,0 +1,91 @@
+{
+ "study": "dynamics",
+ "group": "False statements and repair",
+ "title": "Superseded: this early repair-taxonomy study was written from a partial shard snapshot; use relabel and stats instead (corrected: Inkling ends on the false answer in 65/1,109 single-false-step rows and 206/1,105 re-imposed rows).",
+ "question": "After one false entity is written into the reasoning, how does the model repair it, and how fast?",
+ "design": "Existing v3 text-route shards only (OpenRouter prefill, temperature 0): Inkling-2-Mini at 3 passes and Qwen3-32B; rule-based labels (regex plus entity match), no LLM judge; item-clustered bootstrap 2000. 2445 intervention rows, 296 excluded as absent_anchor, 1607 scorable false rows, 1051 with continuation text.",
+ "rows": [
+  {
+   "label": "CORRECTED (full shards): single false step, ends on false answer",
+   "inkling": "65/1109 (5.9%; 34/177 = 19% at k=7)",
+   "qwen32b": "15/888 (2.6%)",
+   "other": "the stats lane figpack later counts Qwen3-32B 20/1120"
+  },
+  {
+   "label": "CORRECTED (full shards): re-imposed false step (override2), ends on false answer",
+   "inkling": "206/1105 (18.6% [16.2,21.0])",
+   "qwen32b": "23/877 (2.6%)",
+   "other": "figpack later counts Qwen3-32B 36/1110"
+  },
+  {
+   "label": "relabel (corrected), Inkling single false step, explicit/silent/follow, shared_or",
+   "inkling": "278/20/2 of 300",
+   "qwen32b": "-",
+   "other": "see relabel/FINDINGS.md"
+  },
+  {
+   "label": "relabel (corrected), Adam held-out",
+   "inkling": "274/24/2 of 300",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "relabel (corrected), hard k=6-8",
+   "inkling": "349/99/61 of 509",
+   "qwen32b": "-",
+   "other": ""
+  },
+  {
+   "label": "SNAPSHOT (superseded): inject_false explicit / silent / follow",
+   "inkling": "372 rows: 91.7% / 6.5% (24) / 1.9% (7)",
+   "qwen32b": "115 rows: 99.1% / 0% / 0.9% (1)",
+   "other": "partial shard snapshot; do not quote"
+  },
+  {
+   "label": "SNAPSHOT (superseded): override2 explicit / silent / follow",
+   "inkling": "365 rows: 80.5% / 1.4% (5) / 17.5% (64)",
+   "qwen32b": "107 rows: 99.1% / 0% / 0.9% (1)",
+   "other": "partial shard snapshot; do not quote"
+  },
+  {
+   "label": "marker false-positive rate on true-step controls",
+   "inkling": "4/424 (0.9%)",
+   "qwen32b": "33/118 (28.0%)",
+   "other": "Qwen habitually writes 'Wait, let me check', so its 'explicit' label is noisy"
+  },
+  {
+   "label": "snapshot: correction latency, median words to re-mention of true entity",
+   "inkling": "9 words",
+   "qwen32b": "17 words",
+   "other": ""
+  },
+  {
+   "label": "snapshot: text-follower monitor predicts foil, inject_false / override2",
+   "inkling": "7/372 / 64/365",
+   "qwen32b": "1/115 / 1/107",
+   "other": "true-step control predicts gold: Inkling 375/376, Qwen 118/118"
+  },
+  {
+   "label": "snapshot: override2 foil rate by latency (Inkling)",
+   "inkling": "0-5 w 0/12; 6-30 w 8/223; >30 w 14/87; never 42/43",
+   "qwen32b": "-",
+   "other": "'never' is close to definitional for foil"
+  }
+ ],
+ "status": "superseded",
+ "caveat": "SUPERSEDED (20:58 UTC): the corrected repair taxonomy on full shards is in ../relabel/FINDINGS.md, which lists 12 claims in this study that are now wrong. CORRECTION (20:45 UTC, from stats/FINDINGS.md): the tables were written from a partial shard snapshot (about 19:48 UTC); explicit/silent repair labels below were not recomputed. Do not quote 'about 98% corrected' without the hop count. Necessity vs steerability and anchor-depth sections rest on 7-10 events and are confounded with k.",
+ "figures": [
+  "results/injection/extensions/dynamics/fig_correction_taxonomy.png",
+  "results/injection/extensions/dynamics/fig_latency_and_monitor.png"
+ ],
+ "sources": [
+  "results/injection/extensions/dynamics/FINDINGS.md",
+  "results/injection/extensions/dynamics/taxonomy_by_model_arm.csv",
+  "results/injection/extensions/dynamics/latency_by_model_k.csv",
+  "results/injection/extensions/dynamics/monitorability.csv",
+  "results/injection/extensions/dynamics/necessity_tests.csv",
+  "results/injection/extensions/dynamics/denominators.csv",
+  "results/injection/extensions/dynamics/summary.json"
+ ],
+ "reproduce": "python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics"
+}

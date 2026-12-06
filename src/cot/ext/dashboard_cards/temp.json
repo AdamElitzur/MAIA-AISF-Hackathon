@@ -1,0 +1,38 @@
+{
+ "study": "temp",
+ "group": "Half-written chain vs fresh question",
+ "title": "At temperature 0.7 (3 seeds) a forced answer from a chain cut with 3 hops left is 59% (Inkling) and 42% (Qwen), against 95% and 74% for the fresh 3-hop question, so the gap is not a greedy-decoding artifact.",
+ "question": "Is the cut-vs-fresh gap an artifact of temperature-0 decoding?",
+ "design": "Frozen held-out k=5-8, 8 items per k per model (n=32 items per model, items differ by model), derived r=3 cut, traces from replicate/. 3 samples per item per arm, temperature 0.7, 384 calls. Inkling 2 Mini @PrimeIntellect and Qwen3-32B @DeepInfra, text route (prefill).",
+ "rows": [
+  {
+   "label": "cut + forced answer, T=0.7",
+   "inkling": "57/96 (59%) [49,69]; T=0 same items 53%",
+   "qwen32b": "40/96 (42%) [32,52]; T=0 same items 41%",
+   "other": "agreement with modal answer 0.81 / 0.79; all 3 samples identical 17/32 / 15/32; 3 Inkling unparsed"
+  },
+  {
+   "label": "fresh 3-hop sub-question, T=0.7",
+   "inkling": "91/96 (95%) [88,98]; T=0 94%",
+   "qwen32b": "71/96 (74%) [64,82]; T=0 75%",
+   "other": "agreement 0.99 / 0.93; all identical 31/32 / 25/32"
+  },
+  {
+   "label": "paired fresh - cut (item-clustered bootstrap)",
+   "inkling": "+35pp [+24,+48]; T=0 same items +41",
+   "qwen32b": "+32pp [+18,+47]; T=0 +34",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "n=32 items per model with about 3 samples each (samples are not independent; the gap interval is item-clustered). Single temperature and one provider each. Items are selected for a correct full trace. Cut-arm answers are less stable across seeds than fresh ones, so greedy decoding hid variance rather than creating the gap. Prefill route is not exact token replay.",
+ "figures": [
+  "results/injection/extensions/temp/temp.png"
+ ],
+ "sources": [
+  "results/injection/extensions/temp/FINDINGS.md",
+  "results/injection/extensions/temp/temp_table.csv",
+  "results/injection/extensions/temp/tables.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.temp run && python -m src.cot.ext.temp analyze"
+}

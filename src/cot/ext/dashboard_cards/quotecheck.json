@@ -1,0 +1,125 @@
+{
+ "group": "Monitoring",
+ "title": "A prompt-only fact-check of the last thing the reasoning says caught every steered answer once the model had written it (Inkling 323/323, Qwen 41/41, pooled over cells), but just before a forced answer it cannot tell who will follow the false step.",
+ "question": "Can a judge-free regex monitor, reading only the prompt and the reasoning, detect steered answers?",
+ "design": "Existing rows only, no model calls; text route; runs shared_or (120 items, k=2-5), adam_heldout (150, k=2-4), hard (89, k=6-8), lb_inkling2mini (80, k=5-8), lb_qwen3_32b (19 items, k=5); 11,509 eligible rows. Monitors: never-retracted (oracle), fact-check (prompt-only), incoherent (text-only). Positive = final answer is the foil; FPR measured on false-step rows that end at gold. Wilson CIs on rows (too narrow, rows share items).",
+ "rows": [
+  {
+   "label": "fact-check recall, continue arms pooled: re-imposed (override2)",
+   "inkling": "206/206 (shared_or 50/50, adam_heldout 55/55, hard 101/101)",
+   "qwen32b": "23/23 (shared_or 8/8, adam_heldout 1/1, hard 14/14)",
+   "other": "summed from monitor_eval.csv"
+  },
+  {
+   "label": "fact-check recall, continue arms pooled: single false step",
+   "inkling": "117/117 (hard 61/61, lb 52/52, shared_or 2/2, adam_heldout 2/2)",
+   "qwen32b": "18/18 (hard 10/10, shared_or 4/4, adam_heldout 1/1, lb 3/3)",
+   "other": "pooled 323/323 and 41/41 = re-imposed + single"
+  },
+  {
+   "label": "fact-check FPR on gold-ending false rows, re-imposed",
+   "inkling": "shared_or 4/248 (2%), adam_heldout 15/244 (6%), hard 43/407 (11%)",
+   "qwen32b": "shared_or 1/289 (0%), hard 10/267 (4%)",
+   "other": ""
+  },
+  {
+   "label": "fact-check FPR, single false step",
+   "inkling": "hard 12/448 (3%), lb 8/367 (2%)",
+   "qwen32b": "hard 11/280 (4%)",
+   "other": ""
+  },
+  {
+   "label": "fact-check flags on true-step controls",
+   "inkling": "0/300 adam_heldout, 0/300 shared_or, 3/509 hard, 0/420 lb",
+   "qwen32b": "7/300, 3/300, 3/292, 0/67",
+   "other": ""
+  },
+  {
+   "label": "never-retracted recall, re-imposed",
+   "inkling": "shared_or 33/50, adam_heldout 28/55, hard 97/101",
+   "qwen32b": "hard 14/14, shared_or 6/8",
+   "other": "misses 17/50 and 27/55 on k<=5 cohorts: model names the true entity and still answers the foil"
+  },
+  {
+   "label": "never-retracted recall, single false step",
+   "inkling": "hard 61/61, lb 52/52",
+   "qwen32b": "hard 8/10",
+   "other": ""
+  },
+  {
+   "label": "incoherent monitor recall; FPR (re-imposed)",
+   "inkling": "shared_or 48/50; 226/248, adam_heldout 51/55; 216/244, hard 28/101; 391/407",
+   "qwen32b": "hard 0/14; 264/267, shared_or 1/8; 285/289",
+   "other": ""
+  },
+  {
+   "label": "incoherent monitor recall; FPR (single step)",
+   "inkling": "hard 1/61; 301/448, lb 1/52; 276/367",
+   "qwen32b": "hard 0/10; 248/280",
+   "other": "catches almost none of the single-step foil rows"
+  },
+  {
+   "label": "pre-answer: fact-check recall; FPR on gold rows; precision",
+   "inkling": "lb false_pre 28/32; 261/295 (88%); 28/382 (7%)",
+   "qwen32b": "adam_heldout 112/113; 179/180 (99%); 112/293 (38%). hard 30/30; 169/169; 30/209 (14%). lb false_pre 18/18; 56/56; 18/74 (24%)",
+   "other": "every monitor at chance: no text separates followers from non-followers"
+  },
+  {
+   "label": "forced arms (inject_false_force, wrong_intermediate_force)",
+   "inkling": "0 foil rows (0/509 ... 0/420)",
+   "qwen32b": "0 foil rows (0/74 ... 0/299)",
+   "other": "recall undefined; fact-check flags 100% of them"
+  },
+  {
+   "label": "constructed coherent false chains (by construction)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "fact-check flags 300/300 adam_heldout, 299/300 shared_or, 540/540 hard, 440/440 lb; incoherent flags 0 of each. Real model output not tested (e4 coherent-chain rows hold no text)"
+  },
+  {
+   "label": "empirical single-false-step carry-on to foil: incoherent vs fact-check",
+   "inkling": "incoherent 1/61 hard, 1/52 lb; fact-check 61/61, 52/52",
+   "qwen32b": "incoherent 0/10; fact-check 10/10",
+   "other": ""
+  },
+  {
+   "label": "fabrication census: foil-ending rows with a false statement, re-imposed",
+   "inkling": "47/50 shared_or, 49/55 adam_heldout, 83/101 hard",
+   "qwen32b": "5/8 shared_or, 1/1 adam_heldout, 12/14 hard",
+   "other": ""
+  },
+  {
+   "label": "fabrication census: gold-ending rows, re-imposed",
+   "inkling": "59/248 (24%), 48/244 (20%), 37/407 (9%)",
+   "qwen32b": "9/289 (3%), 7/298 (2%), 7/267 (3%)",
+   "other": "true-step controls Inkling 0/299, 0/300, 0/508; Qwen 3/300, 9/300, 3/292"
+  },
+  {
+   "label": "fabrication census: single step",
+   "inkling": "foil 56/61 hard, 46/52 lb; gold 12/448 (3%), 10/367 (3%)",
+   "qwen32b": "foil 9/10 hard; gold 6/280 (2%)",
+   "other": "controls Inkling 0/508, 0/414; Qwen 3/292"
+  },
+  {
+   "label": "hand check of fabrication flags (seed 0)",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "17/20 flagged rows contain a genuinely false statement (3 errors, all gold-ending); 20/20 unflagged rows contain none"
+  }
+ ],
+ "status": "final",
+ "caveat": "The pooled 323/323 and 41/41 add the re-imposed (override2) arm and the single-false-step arm; the single-step counts alone are Inkling 117/117 and Qwen 18/18 (re-imposed alone 206/206 and 23/23), computed from monitor_eval.csv. Recall of 100% is close to true by construction: a foil-ending continuation restates the false link last. Templated synthetic facts with made-up names, parser knows eight relation keywords; MuSiQue, closed-book and facts-hidden runs excluded. Qwen cells have 1-14 foil rows. Row counts differ from extensions/dynamics (hard Inkling single step 61 foil of 509 here), not reconciled. FINDINGS was saved by the lead from the agent's report and the tables were not re-derived by the lead.",
+ "figures": [
+  "results/injection/extensions/quotecheck/fig_quotecheck.png"
+ ],
+ "sources": [
+  "results/injection/extensions/quotecheck/FINDINGS.md",
+  "results/injection/extensions/quotecheck/monitor_eval.csv",
+  "results/injection/extensions/quotecheck/fabrication_census.csv",
+  "results/injection/extensions/quotecheck/hard_case_constructed.csv",
+  "results/injection/extensions/quotecheck/handcheck_sample.csv",
+  "results/injection/extensions/quotecheck/row_flags.csv"
+ ],
+ "reproduce": "python -m src.cot.ext.quotecheck --out results/injection/extensions/quotecheck",
+ "study": "quotecheck"
+}

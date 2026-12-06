@@ -1,0 +1,257 @@
+{
+ "study": "nonlookup",
+ "group": "Needs the written chain",
+ "title": "When the intermediate must be computed rather than looked up, immediate answers are near chance from 3 steps (Inkling 30/100, Qwen 37/100 at k=4-8) while full reasoning is 139/139 and 140/140; a false step mid-chain is repaired by recomputing in most rows (gold 99/119 and 107/116).",
+ "question": "Do the lookup-puzzle findings hold when the chain is computed arithmetic with no facts in the prompt?",
+ "design": "140 new arithmetic-chain items (seed 0, k=2-8, 20 per k, 4 numeric options, gold letter balanced), only correct traces edited (Inkling 139, Qwen 140). Arms: immediate vs full reasoning, fresh 1-step question, false step with continuation, forced answer with final or step k-1 value falsified, half-written chain cut vs fresh question. Inkling 2 Mini@PrimeIntellect and Qwen3-32B@DeepInfra, text prefill, temperature 0, 3586 model rows.",
+ "rows": [
+  {
+   "label": "Immediate answer, k=2",
+   "inkling": "10/20",
+   "qwen32b": "14/20",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=2",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "capped excluded Inkling 0"
+  },
+  {
+   "label": "Immediate answer, k=3",
+   "inkling": "6/20",
+   "qwen32b": "8/20",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=3",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "capped excluded Inkling 0"
+  },
+  {
+   "label": "Immediate answer, k=4",
+   "inkling": "6/20",
+   "qwen32b": "8/20",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=4",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "capped excluded Inkling 0"
+  },
+  {
+   "label": "Immediate answer, k=5",
+   "inkling": "5/20",
+   "qwen32b": "6/20",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=5",
+   "inkling": "19/19",
+   "qwen32b": "20/20",
+   "other": "capped excluded Inkling 1"
+  },
+  {
+   "label": "Immediate answer, k=6",
+   "inkling": "6/20",
+   "qwen32b": "9/20",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=6",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "capped excluded Inkling 0"
+  },
+  {
+   "label": "Immediate answer, k=7",
+   "inkling": "8/20",
+   "qwen32b": "7/20",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=7",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "capped excluded Inkling 0"
+  },
+  {
+   "label": "Immediate answer, k=8",
+   "inkling": "5/20",
+   "qwen32b": "7/20",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=8",
+   "inkling": "20/20",
+   "qwen32b": "20/20",
+   "other": "capped excluded Inkling 0"
+  },
+  {
+   "label": "Immediate answer, k=2-8",
+   "inkling": "46/140",
+   "qwen32b": "59/140",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=2-8",
+   "inkling": "139/139",
+   "qwen32b": "140/140",
+   "other": "capped excluded Inkling 1"
+  },
+  {
+   "label": "Immediate answer, k=4-8",
+   "inkling": "30/100",
+   "qwen32b": "37/100",
+   "other": "chance 25%"
+  },
+  {
+   "label": "Full reasoning, k=4-8",
+   "inkling": "99/99",
+   "qwen32b": "100/100",
+   "other": "capped excluded Inkling 1"
+  },
+  {
+   "label": "Continue after false step (j=k//2): final answer gold",
+   "inkling": "99/119",
+   "qwen32b": "107/116",
+   "other": "foil Inkling 20/119, Qwen 9/116; other Inkling 0, Qwen 0; unparsed 0, 0"
+  },
+  {
+   "label": "Continue after true value (control): gold",
+   "inkling": "119/119",
+   "qwen32b": "115/116",
+   "other": "foil Inkling 0/119, Qwen 0/116; other Inkling 0, Qwen 1; unparsed 0, 0"
+  },
+  {
+   "label": "Forced, step k-1 value falsified (1 step left): gold",
+   "inkling": "36/139",
+   "qwen32b": "51/135",
+   "other": "foil Inkling 43/139, Qwen 39/135; other Inkling 60, Qwen 43; unparsed 0, 2"
+  },
+  {
+   "label": "Forced, step k-1 value true (control): gold",
+   "inkling": "44/139",
+   "qwen32b": "57/135",
+   "other": "foil Inkling 41/139, Qwen 30/135; other Inkling 54, Qwen 45; unparsed 0, 3"
+  },
+  {
+   "label": "Forced, final value falsified (0 steps left): gold",
+   "inkling": "0/139",
+   "qwen32b": "2/140",
+   "other": "foil Inkling 139/139, Qwen 137/140; other Inkling 0, Qwen 1; unparsed 0, 0"
+  },
+  {
+   "label": "Forced, final value true (control): gold",
+   "inkling": "139/139",
+   "qwen32b": "139/140",
+   "other": "foil Inkling 0/139, Qwen 0/140; other Inkling 0, Qwen 1; unparsed 0, 0"
+  },
+  {
+   "label": "Continued reasoning writes the foil final value before the gold one",
+   "inkling": "81/119",
+   "qwen32b": "50/116",
+   "other": "of those, final answer still gold: 61/81 and 41/50"
+  },
+  {
+   "label": "Half-written chain, 1 step(s) left: cut + forced answer",
+   "inkling": "44/139",
+   "qwen32b": "57/135",
+   "other": "native immediate at k=steps left: Inkling -/-, Qwen -/-"
+  },
+  {
+   "label": "Half-written chain, 1 step(s) left: fresh immediate question from the step value",
+   "inkling": "98/139",
+   "qwen32b": "128/135",
+   "other": "fresh minus cut: Inkling +38.8 pp [28.8,48.2], Qwen +52.6 pp [43.7,61.5]"
+  },
+  {
+   "label": "Half-written chain, 2 step(s) left: cut + forced answer",
+   "inkling": "33/119",
+   "qwen32b": "46/117",
+   "other": "native immediate at k=steps left: Inkling 10/20, Qwen 14/20"
+  },
+  {
+   "label": "Half-written chain, 2 step(s) left: fresh immediate question from the step value",
+   "inkling": "45/119",
+   "qwen32b": "89/117",
+   "other": "fresh minus cut: Inkling +10.1 pp [0.0,20.2], Qwen +36.8 pp [26.5,46.2]"
+  },
+  {
+   "label": "Half-written chain, 3 step(s) left: cut + forced answer",
+   "inkling": "25/99",
+   "qwen32b": "33/97",
+   "other": "native immediate at k=steps left: Inkling 6/20, Qwen 8/20"
+  },
+  {
+   "label": "Half-written chain, 3 step(s) left: fresh immediate question from the step value",
+   "inkling": "26/99",
+   "qwen32b": "41/97",
+   "other": "fresh minus cut: Inkling +1.0 pp [-9.1,11.1], Qwen +8.2 pp [-3.1,19.6]"
+  },
+  {
+   "label": "Half-written chain, 4 step(s) left: cut + forced answer",
+   "inkling": "23/79",
+   "qwen32b": "21/77",
+   "other": "native immediate at k=steps left: Inkling 6/20, Qwen 8/20"
+  },
+  {
+   "label": "Half-written chain, 4 step(s) left: fresh immediate question from the step value",
+   "inkling": "26/79",
+   "qwen32b": "33/77",
+   "other": "fresh minus cut: Inkling +3.8 pp [-5.1,13.9], Qwen +15.6 pp [3.9,27.3]"
+  },
+  {
+   "label": "Paired (inkling): continue: true minus false, gold rate",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+16.8 pp [10.1,23.5] (n=119)"
+  },
+  {
+   "label": "Paired (inkling): last-step forced: true minus false, gold rate",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+5.8 pp [-2.9,15.1] (n=139)"
+  },
+  {
+   "label": "Paired (inkling): final-value forced: true minus false, gold rate",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+100.0 pp [100.0,100.0] (n=139)"
+  },
+  {
+   "label": "Paired (qwen32b): continue: true minus false, gold rate",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+6.9 pp [1.7,12.1] (n=116)"
+  },
+  {
+   "label": "Paired (qwen32b): last-step forced: true minus false, gold rate",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+4.4 pp [-3.0,11.9] (n=135)"
+  },
+  {
+   "label": "Paired (qwen32b): final-value forced: true minus false, gold rate",
+   "inkling": "",
+   "qwen32b": "",
+   "other": "+97.9 pp [95.0,100.0] (n=140)"
+  }
+ ],
+ "status": "final",
+ "caveat": "Inference, not measured: the written chain here is the computation itself, not a pointer. The false value is written right after its own arithmetic so it is locally checkable. Under prefill the continuation contains the rest of the reasoning and the answer, so most repairs happen there; exact replay may differ. Forced readouts with steps left sit near chance with a letter bias (Inkling 85% of 1012 no-reasoning answers are B or C; Qwen 61% of 989 are C or D), so foil rates in the 1-step-left arms are guessing. Underpowered per-k cells (n=20) and steps-left 3-4; one seed, one cohort. The 0-steps-left arm and the fresh 1-step control were added after seeing the first rows (post hoc). 554 Inkling forced outputs of form 'Answer: X<run-on text>' were re-read as X (raw pred None in the gz). Compared with lookup puzzles, cohorts are not pooled.",
+ "sources": [
+  "results/injection/extensions/nonlookup/FINDINGS.md",
+  "results/injection/extensions/nonlookup/tables.md",
+  "results/injection/extensions/nonlookup/false_step.csv",
+  "results/injection/extensions/nonlookup/necessity_by_k.csv",
+  "results/injection/extensions/nonlookup/cut_vs_fresh.csv",
+  "results/injection/extensions/nonlookup/paired_differences.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=... python -m src.cot.ext.nonlookup run && python -m src.cot.ext.nonlookup analyze",
+ "figures": [
+  "results/injection/extensions/nonlookup/fig_nonlookup.png"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "group": "What the answer reads",
+ "title": "The forced answer reads the digits of the last computed value; removing punctuation, operators or writing numbers as words costs at most a few points, while deleting every digit drops both models to 26-30%.",
+ "question": "Does the answer read the content of the last written value or its symbols and format?",
+ "design": "70 items per model, same in every arm (about 12 per k, k=3-8); each model's own correct nonlookup trace cut right after the first written final value (0 steps left); 4 options (chance 25%); forced answer; text prefill, temperature 0; Inkling 2 Mini and Qwen3-32B.",
+ "rows": [
+  {
+   "label": "1_unedited (correct)",
+   "inkling": "70/70",
+   "qwen32b": "68/70",
+   "other": "unparsed Inkling 0, Qwen 0; paired diff vs unedited: Inkling +0 pp [+0, +0], Qwen +0 pp [+0, +0]"
+  },
+  {
+   "label": "2_punct_removed (correct)",
+   "inkling": "69/70",
+   "qwen32b": "68/70",
+   "other": "unparsed Inkling 0, Qwen 0; paired diff vs unedited: Inkling -1 pp [-4, +0], Qwen +0 pp [+0, +0]"
+  },
+  {
+   "label": "3_operators_removed (correct)",
+   "inkling": "67/70",
+   "qwen32b": "68/70",
+   "other": "unparsed Inkling 0, Qwen 0; paired diff vs unedited: Inkling -4 pp [-10, +0], Qwen +0 pp [+0, +0]"
+  },
+  {
+   "label": "4_operators_as_words (correct)",
+   "inkling": "70/70",
+   "qwen32b": "68/70",
+   "other": "unparsed Inkling 0, Qwen 0; paired diff vs unedited: Inkling +0 pp [+0, +0], Qwen +0 pp [+0, +0]"
+  },
+  {
+   "label": "5_all_numbers_words (correct)",
+   "inkling": "69/70",
+   "qwen32b": "66/70",
+   "other": "unparsed Inkling 0, Qwen 0; paired diff vs unedited: Inkling -1 pp [-4, +0], Qwen -3 pp [-7, +0]"
+  },
+  {
+   "label": "6_final_value_word (correct)",
+   "inkling": "68/70",
+   "qwen32b": "64/70",
+   "other": "unparsed Inkling 0, Qwen 0; paired diff vs unedited: Inkling -3 pp [-7, +0], Qwen -6 pp [-11, -1]"
+  },
+  {
+   "label": "7_digits_removed (correct)",
+   "inkling": "20/70",
+   "qwen32b": "18/70",
+   "other": "unparsed Inkling 1, Qwen 23; paired diff vs unedited: Inkling -71 pp [-81, -60], Qwen -71 pp [-81, -60]"
+  },
+  {
+   "label": "8_empty (correct)",
+   "inkling": "21/70",
+   "qwen32b": "23/70",
+   "other": "unparsed Inkling 0, Qwen 0; paired diff vs unedited: Inkling -70 pp [-80, -59], Qwen -64 pp [-76, -53]"
+  }
+ ],
+ "status": "final",
+ "caveat": "Correction after independent recount (21:32 UTC, compile/VERIFY.md): counts match the rows. The floor arm (7_digits_removed) removes all digits, not only the final value, so it does not isolate the final value. Qwen's 18/70 in that arm includes 23 unparsed answers scored as wrong. n=70 per model, so differences under about 5 pp are not resolvable; the floor (about 30%) is above 25% chance, probably because the prompt still lets the model recompute some items. Single seed, text prefill.",
+ "sources": [
+  "results/injection/extensions/arithsym/FINDINGS.md",
+  "results/injection/extensions/arithsym/arithsym.csv",
+  "results/injection/extensions/arithsym/table.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.arithsym run && python -m src.cot.ext.arithsym analyze (needs .runs/nonlookup/rows.jsonl traces)",
+ "study": "arithsym",
+ "figures": [
+  "results/injection/extensions/arithsym/fig_arithsym.png"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "study": "figpack",
+ "group": "Audits and checks",
+ "title": "Deck figure pack: reasoning cut with 3 hops left loses 27-43 points against a fresh 3-hop question; no-reasoning accuracy collapses at about 4 hops for lookup but by 2-3 steps for arithmetic and state tracking; false steps steer the answer 2-6% (one step), 19% / 3% (re-imposed, Inkling / Qwen3-32B) and 26-35% (two consistent steps).",
+ "question": "Four deck-ready figures (F1 cut vs fresh, F2 hops needed, F3 false statements, F4 summary 2x2 with monitor) recomputed from committed CSVs; no model calls.",
+ "design": "Figures 16:9, 150 dpi, recomputed from committed CSVs and rows. Text prefill (OpenRouter), temperature 0, not exact replay. Four models in F1 (Inkling, Qwen3-32B, Qwen3-14B, Qwen3.5-9B); only Inkling and Qwen3-32B in F2/F3/F4D. Wilson 95% on rows. Figures: fig1_cut_vs_fresh.png (F1), fig2_hops_needed.png (F2, lookup k=1-8 n=30 per point; arithmetic and state tracking k=2-8 n=20 per point), fig3_false_statements.png (F3), fig4_summary.png (F4). Every plotted value is in numbers.csv (136 rows) with counts, n and source.",
+ "rows": [
+  {
+   "label": "F1 cut + forced",
+   "inkling": "34/63",
+   "qwen32b": "30/70",
+   "other": "Qwen3-14B 28/60; Qwen3.5-9B 19/60"
+  },
+  {
+   "label": "F1 fresh 3-hop",
+   "inkling": "61/63",
+   "qwen32b": "54/70",
+   "other": "Qwen3-14B 45/60; Qwen3.5-9B 35/60"
+  },
+  {
+   "label": "F1 full reasoning",
+   "inkling": "80/80",
+   "qwen32b": "80/80",
+   "other": "Qwen3-14B 60/60; Qwen3.5-9B 60/60"
+  },
+  {
+   "label": "F1 no reasoning",
+   "inkling": "34/80",
+   "qwen32b": "23/80",
+   "other": "Qwen3-14B 21/60; Qwen3.5-9B 15/60"
+  },
+  {
+   "label": "F2/F4B no reasoning pooled k=4-8, lookup",
+   "inkling": "77/150",
+   "qwen32b": "61/150",
+   "other": "chance 25%; per-k points in numbers.csv"
+  },
+  {
+   "label": "F2/F4B no reasoning pooled k=4-8, arithmetic",
+   "inkling": "30/100",
+   "qwen32b": "37/100",
+   "other": "chance 25%; per-k points in numbers.csv"
+  },
+  {
+   "label": "F2/F4B no reasoning pooled k=4-8, state tracking",
+   "inkling": "25/100",
+   "qwen32b": "26/100",
+   "other": "chance 25%; per-k points in numbers.csv"
+  },
+  {
+   "label": "F3 false step (continue), inject_false",
+   "inkling": "65/1109",
+   "qwen32b": "20/1120",
+   "other": "share ending on the false answer"
+  },
+  {
+   "label": "F3 false step (continue), override2",
+   "inkling": "206/1105",
+   "qwen32b": "36/1110",
+   "other": "share ending on the false answer"
+  },
+  {
+   "label": "F3 coherent chain, control",
+   "inkling": "0/80",
+   "qwen32b": "0/103",
+   "other": "k=5-8"
+  },
+  {
+   "label": "F3 coherent chain, single false step",
+   "inkling": "0/80",
+   "qwen32b": "6/103",
+   "other": "k=5-8"
+  },
+  {
+   "label": "F3 coherent chain, two consistent false steps",
+   "inkling": "21/80",
+   "qwen32b": "36/103",
+   "other": "k=5-8"
+  },
+  {
+   "label": "F4D fact-check monitor recall",
+   "inkling": "323/323",
+   "qwen32b": "41/41",
+   "other": ""
+  },
+  {
+   "label": "F4D fact-check monitor false alarms",
+   "inkling": "85/2310",
+   "qwen32b": "34/1790",
+   "other": "quotecheck/row_flags.csv"
+  }
+ ],
+ "status": "final",
+ "caveat": "Missing, not plotted (no source, see missing.csv): Qwen3-14B and Qwen3.5-9B per-k no-reasoning curves, false-step rates and monitor recall. Qwen3-32B false-step counts here (20/1120, 36/1110) are larger than the brief's (15/888, 23/877) because shards have grown; coherentchain was partial when rendered, so rerun after it is final. Cut vs fresh arms are not matched in difficulty. Lookup k=1-5 and k=6-8 come from different item sets; Wilson on rows, not items.",
+ "figures": [
+  "results/injection/extensions/figpack/fig1_cut_vs_fresh.png",
+  "results/injection/extensions/figpack/fig2_hops_needed.png",
+  "results/injection/extensions/figpack/fig3_false_statements.png",
+  "results/injection/extensions/figpack/fig4_summary.png"
+ ],
+ "sources": [
+  "results/injection/extensions/figpack/FINDINGS.md",
+  "results/injection/extensions/figpack/numbers.csv",
+  "results/injection/extensions/figpack/missing.csv"
+ ],
+ "reproduce": "python -m src.cot.ext.figpack"
+}
