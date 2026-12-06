@@ -54,7 +54,7 @@ def run():
     def one(j):
         key, m, c, it, arm, p = j
         try:
-            r = c.force(it, p); pred = score.parse(r["output"]); row = dict(key=key, model=m, item_id=it["id"], k=it["k"], arm=arm, gold=it["answer"], pred=pred, output=r["output"][:60], prefix=p[-200:])
+            r = c.force(it, p); mm = re.match(r"Answer:\s*\(?([A-D])", r["output"]); pred = mm.group(1) if mm else None; row = dict(key=key, model=m, item_id=it["id"], k=it["k"], arm=arm, gold=it["answer"], pred=pred, output=r["output"][:60], prefix=p[-200:])
             with lock: fh.write(json.dumps(row) + "\n"); fh.flush()
         except Exception as e: print("ERR", key, str(e)[:100], flush=True)
     with cf.ThreadPoolExecutor(16) as ex: list(ex.map(one, jobs))
@@ -63,6 +63,8 @@ def run():
 def analyze():
     rows = {}
     for l in open(RUN): r = json.loads(l); rows[r["key"]] = r
+    for r in rows.values():
+        mm = re.match(r'Answer:\s*\(?([A-D])', r['output']); r['pred'] = mm.group(1) if mm else None
     R = list(rows.values()); out = ["| model | arm | correct | unparsed | diff vs unedited (pp) [95% item-bootstrap] |", "|---|---|---|---|---|"]
     csvr, plot = [], {}
     for m in MODELS:
@@ -84,7 +86,7 @@ def analyze():
     fig, ax = plt.subplots(figsize=(9, 4)); w = 0.4
     for q, m in enumerate(MODELS):
         ys = [plot[(m, a)] for a in ARMS]
-        ax.bar([i + q * w for i in range(8)], [y[0] for y in ys], w, yerr=[[y[0] - y[1] for y in ys], [y[2] - y[0] for y in ys]], label=m)
+        ax.bar([i + q * w for i in range(8)], [y[0] for y in ys], w, yerr=[[max(0,y[0] - y[1]) for y in ys], [max(0,y[2] - y[0]) for y in ys]], label=m)
     ax.set_xticks([i + w / 2 for i in range(8)]); ax.set_xticklabels([a[:1] for a in ARMS]); ax.set_ylabel("accuracy, forced answer"); ax.legend(); ax.set_xlabel("arm number (see FINDINGS)")
     fig.savefig(OUT / "fig_arithsym.png", dpi=120, bbox_inches="tight")
 if __name__ == "__main__": {"run": run, "analyze": analyze}[sys.argv[1]]()
