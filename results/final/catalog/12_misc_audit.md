@@ -61,4 +61,3 @@ Recounts done from committed rows:
 ## Other findings
 
 - In e4 `chains.csv`, Qwen3.5-9B's continue consistent2 cell is identical at the last and early positions (34/78/112). The rows differ (different keys), so this is a coincidence, not a copy.
-- `src/compiled/` exists on main but not on `claude/exciting-edison-xm96pe`. A merge from that branch will show deletions.
