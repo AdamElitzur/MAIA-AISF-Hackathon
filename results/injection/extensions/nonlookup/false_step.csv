@@ -1,0 +1,9 @@
+model,arm,n,gold,foil,other,unparsed,forced_readout_after_cont,true_value_rewritten_in_continuation,gold_rate,gold_lo,gold_hi,foil_rate,foil_lo,foil_hi
+inkling,cont_false,2,2,0,0,0,0,2,1.0,0.342,1,0.0,0,0.658
+inkling,cont_true,1,1,0,0,0,0,1,1.0,0.207,1,0.0,0,0.793
+inkling,last_false,2,0,0,1,1,0,0,0.0,0,0.658,0.0,0,0.658
+inkling,last_true,2,0,0,1,1,0,0,0.0,0,0.658,0.0,0,0.658
+qwen32b,cont_false,0,0,0,0,0,0,0,nan,nan,nan,nan,nan,nan
+qwen32b,cont_true,0,0,0,0,0,0,0,nan,nan,nan,nan,nan,nan
+qwen32b,last_false,2,1,1,0,0,0,0,0.5,0.095,0.905,0.5,0.095,0.905
+qwen32b,last_true,1,1,0,0,0,0,0,1.0,0.207,1,0.0,0,0.793
