@@ -9,7 +9,7 @@ Numbers, cohorts and corrections: `results/injection/writeup/REPORT.md`, `result
 | [Alan: exact Qwen3-1.7B replay](#02-alan-exact) | 2 |
 | [Adam: data and corruption](#03-adam-data) | 2 |
 | [Arjun: ablation](#04-arjun-ablation) | 3 |
-| [Milly: native Inkling loops](#05-milly-loops) | 5 |
+| [Milly: native Inkling loops](#05-milly-loops) | 6 |
 | [Tab e4: final figures](#06-e4-final) | 13 |
 | [Francesco (tab A): text-route figures](#07-francesco-text-route) | 8 |
 | [Extensions tab deck-ready figures (its DECK_v2.md)](#01b-extensions-deck) | 11 |
@@ -163,29 +163,35 @@ Source: `results/loops/square/fig_square.png`
 
 ![01_fig_square.png](05_milly_loops/01_fig_square.png)
 
-### 05_milly_loops/02_fig_steps_removed.png
+### 05_milly_loops/02_fig_prompt_swap.png
+Native Inkling prompt swap (run prompt_swap-20261206-160307, Lead-audited): a written conclusion wins (full reasoning 80/80 and 78/80 follow it); without one the prompt wins (pre-answer cut 73/80 at 3 passes vs 58/80 at 1). Exact.
+Source: `results/loops/prompt_swap/fig_prompt_swap.png`
+
+![02_fig_prompt_swap.png](05_milly_loops/02_fig_prompt_swap.png)
+
+### 05_milly_loops/03_fig_steps_removed.png
 Hops done without CoT (steps-removed sweep, 5 models).
 Source: `results/loops/steps_removed/fig_steps_removed.png`
 
-![02_fig_steps_removed.png](05_milly_loops/02_fig_steps_removed.png)
+![03_fig_steps_removed.png](05_milly_loops/03_fig_steps_removed.png)
 
-### 05_milly_loops/03_fig_loops.png
+### 05_milly_loops/04_fig_loops.png
 Inkling 1 vs 3 passes, forced pre-answer readout. Exact.
 Source: `results/loops/fig_loops.png`
 
-![03_fig_loops.png](05_milly_loops/03_fig_loops.png)
+![04_fig_loops.png](05_milly_loops/04_fig_loops.png)
 
-### 05_milly_loops/04_fig_loops.png
+### 05_milly_loops/05_fig_loops.png
 Pass-3 partial run.
 Source: `results/loops/pass3_partial/fig_loops.png`
 
-![04_fig_loops.png](05_milly_loops/04_fig_loops.png)
+![05_fig_loops.png](05_milly_loops/05_fig_loops.png)
 
-### 05_milly_loops/05_fig_leaderboard.png
+### 05_milly_loops/06_fig_leaderboard.png
 Text perturbation leaderboard on the pre-answer cut.
 Source: `results/loops/text/readout_pre/fig_leaderboard.png`
 
-![05_fig_leaderboard.png](05_milly_loops/05_fig_leaderboard.png)
+![06_fig_leaderboard.png](05_milly_loops/06_fig_leaderboard.png)
 
 ## 06_e4_final
 **Tab e4: final figures**
