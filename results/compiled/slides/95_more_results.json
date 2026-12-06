@@ -8,7 +8,7 @@
    "type": "section",
    "kicker": "SECTION",
    "title": "More results and methods not shown above",
-   "lede": "26 slides."
+   "lede": "20 slides."
   },
   {
    "type": "stats",
@@ -43,35 +43,6 @@
    "notes": "Adam rebuilt every single-false-step continuation. Every repair is written on the page: there is no row where the model recovers silently. But repair depends on the text being continued: Inkling corrects a false last step 37/40 times in its own reasoning and 3/40 on a neutral fact-wording text. A monitor can rely on repairs being visible, not on repairs happening.",
    "status": "backup",
    "id": "KEY-03"
-  },
-  {
-   "type": "figure",
-   "kicker": "UI TAB · MUSIQUE · NEGATIVE CONTROL",
-   "title": "On MuSiQue, Inkling's CoT hurts at k=4",
-   "lede": "Natural 2–4 hop questions need no CoT, so false steps never steer, and Inkling's long reasoning costs accuracy.",
-   "stats": [
-    {
-     "big": "19/30",
-     "accent": true,
-     "label": "INKLING WITH FULL COT, K=4"
-    },
-    {
-     "big": "28/30",
-     "accent": false,
-     "label": "INKLING WITH NO COT, K=4"
-    },
-    {
-     "big": "88/90",
-     "accent": false,
-     "label": "INKLING NO-COT ACCURACY, K=2–4"
-    }
-   ],
-   "bullets": [],
-   "footer": "text route · Inkling 2 Mini@PrimeIntellect (3 passes), Qwen3-32B@DeepInfra · MuSiQue k=2–4, 30 items per k · results/injection/text_route/musique/analysis/summary.txt",
-   "notes": "This is the scope limit: the last-step mechanism appears where the task needs written reasoning. MuSiQue items at k=2–4 are answered without CoT (Inkling 88/90, Qwen 90/90), and false steps never steer the answer. MuSiQue has no foil option, so 'foil 0%' holds by construction. No natural item reaches k≥5.",
-   "status": "null",
-   "id": "KEY-19",
-   "figure": "results/injection/text_route/musique/analysis/fig_ablation.png"
   },
   {
    "type": "stats",
@@ -207,38 +178,6 @@
   },
   {
    "type": "stats",
-   "kicker": "CORRECTIONS · SAY THIS, NOT THAT (1/2)",
-   "title": "Headline numbers: give corrected value",
-   "lede": "Corrected value from CORRECTIONS.md is the one to quote.",
-   "stats": [
-    {
-     "big": "1.8%",
-     "accent": true,
-     "label": "QWEN3-32B SINGLE FALSE STEP"
-    },
-    {
-     "big": "5.9%",
-     "accent": false,
-     "label": "INKLING SINGLE FALSE STEP"
-    },
-    {
-     "big": "20/1,120",
-     "accent": false,
-     "label": "QWEN3-32B, GROWN SHARDS"
-    }
-   ],
-   "bullets": [
-    "Not 15/888; one filter per sentence: 86% / 28% leak-clean, or 82% / 25% unfiltered (#1, #2)",
-    "Last-25% cut stays above the no-CoT floor: Inkling +12 pp, Qwen3-32B +16 pp; floor at 50% / 100% cut (#3)",
-    "Inkling follow rate by depth: 14% at k=2-4, 84% clean at k=6-8, not 25-28% pooled (#4)"
-   ],
-   "footer": "text route · Qwen3-32B, Inkling · results/final/CORRECTIONS.md #1-#4; results/final/SUMMARY.md",
-   "notes": "Say single false step 1.8% for Qwen3-32B and 5.9% for Inkling, with one filter per sentence. Do not say the last 25% cut reaches the floor. Do not quote one pooled Inkling follow rate; give depth.",
-   "status": "backup",
-   "id": "C-say"
-  },
-  {
-   "type": "stats",
    "kicker": "CORRECTIONS · PROVENANCE GAPS (#21)",
    "title": "Some model/provider records incomplete",
    "lede": "Counts recount from rows, but these provenance items are unresolved.",
@@ -304,99 +243,6 @@
    "notes": "Say plainly that some figures were drawn from run storage that is not in git. The numbers recount from committed rows, but the figures cannot be redrawn without .runs/. Exact-route reruns need a GPU and Lead authorization.",
    "status": "backup",
    "id": "C-repro"
-  },
-  {
-   "type": "stats",
-   "kicker": "CORRECTIONS · DO NOT CITE",
-   "title": "Stale, excluded results stay off slides",
-   "lede": "Never quote these as findings.",
-   "stats": [
-    {
-     "big": "0/4",
-     "accent": true,
-     "label": "",
-     "sub": "exact 1.7B injection identity pairs"
-    },
-    {
-     "big": "92/92",
-     "accent": false,
-     "label": "STALE 30B-A3B CONTEXT SWAP"
-    },
-    {
-     "big": "5",
-     "accent": false,
-     "label": "ITEM PILOT QWEN17-FROZEN-PILOT"
-    }
-   ],
-   "bullets": [
-    "Excluded: exact Qwen3-1.7B continue-from-edit failed its identity gate, so no exact continuation outcome (#20)",
-    "Stale: hub notes 1955, 2002-2004; or_text_prefill_v1; legacy full-trace ablation; CTX_SWAP_raw.txt (92/92)",
-    "Withdrawn wording: 'every written step is true'; 'one false step is nearly always corrected'; 'no loop data posted'"
-   ],
-   "footer": "stale or excluded · results/final/CORRECTIONS.md #14, #19, #20, #27; results/final/all_experiments.csv; results/compiled/CLAIMS_CHECK.md",
-   "notes": "If a number appears only in a stale source, drop it. Figures from these runs carry a do-not-cite caption in captions.json. The current context-swap value is 139/139, held by the Lead pending audit.",
-   "status": "failed",
-   "id": "C-dnc"
-  },
-  {
-   "type": "figure",
-   "kicker": "TAB A · RECOVERY BUDGET",
-   "title": "Inkling needs a 256-token budget to mend",
-   "lede": "Foil rate stays 45-55% up to B=64 and falls to 6% at B=256.",
-   "stats": [
-    {
-     "big": "6%",
-     "accent": true,
-     "label": "",
-     "sub": "Inkling foil at B=256 [0.00,0.15]"
-    },
-    {
-     "big": "45%",
-     "accent": false,
-     "label": "INKLING FOIL AT B=0"
-    },
-    {
-     "big": "23%",
-     "accent": false,
-     "label": "",
-     "sub": "Qwen foil at 1024 tok (from 85%)"
-    }
-   ],
-   "bullets": [],
-   "footer": "or_text_prefill · inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra · own traces false_d1/true_d1 · n=31-40 per cell · results/injection/surge/recovery_budget/",
-   "notes": "Own traces, 31-40 items per cell. Inkling 45% (B=0), 55% (16), 46% (64), 6% (256). Qwen 85% falls to 23% at 1024 tokens, not near zero.",
-   "status": "backup",
-   "id": "A-recbudget",
-   "figure": "results/injection/surge/recovery_budget/recovery_budget.png"
-  },
-  {
-   "type": "figure",
-   "kicker": "TAB A · RECOVERY LATENCY",
-   "title": "Inkling names the true entity in 9 words",
-   "lede": "Qwen takes 16 words and almost always uses an explicit marker.",
-   "stats": [
-    {
-     "big": "9 words",
-     "accent": true,
-     "label": "INKLING MEDIAN TO TRUE ENTITY"
-    },
-    {
-     "big": "62%",
-     "accent": false,
-     "label": "INKLING MARKER FIRST [59,65]"
-    },
-    {
-     "big": "99%",
-     "accent": false,
-     "label": "QWEN EXPLICIT MARKER"
-    }
-   ],
-   "bullets": [],
-   "footer": "or_text_prefill continue · inkling-2-mini@PrimeIntellect;qwen3-32b@DeepInfra · pooled 5 runs, wrong_intermediate · n=Inkling 1580, Qwen 1571 · results/injection/surge/recovery_latency/",
-   "notes": "Pooled 5 runs, wrong_intermediate, n=1580 (Inkling) and 1571 (Qwen). Inkling repeats the false entity first in 35% of rows.",
-   "status": "backup",
-   "id": "A-reclat",
-   "figure": "results/injection/surge/recovery_latency/recovery_latency.png"
   },
   {
    "type": "figure",
@@ -579,39 +425,6 @@
    "notes": "Board note duplicating A-headline.",
    "status": "backup",
    "id": "A-bo-4pm"
-  },
-  {
-   "type": "stats",
-   "kicker": "TAB A · INJECTION REPORT",
-   "title": "REPORT.md adds hedged, dead-end, swap",
-   "lede": "Sections 3.6 and 4.1; claims-check edits from 21:33 UTC.",
-   "stats": [
-    {
-     "big": "323/323",
-     "accent": true,
-     "label": "",
-     "sub": "Inkling fact check catches steered"
-    },
-    {
-     "big": "41/41",
-     "accent": false,
-     "label": "QWEN3-32B FACT CHECK"
-    },
-    {
-     "big": "113/113",
-     "accent": false,
-     "label": "INKLING SINGLE-STEP"
-    }
-   ],
-   "bullets": [
-    "Prompt swap: full CoT 0/80 follows prompt, cut 73/80; +91.25 pp [85,97.5].",
-    "Qwen chain dose 0/1/13/11/10 of 32/32/32/31/32.",
-    "facts_removed numbers live in surge/facts_removed/RESULT.md."
-   ],
-   "footer": "text prefill; exact native for prompt swap · qwen3-32b@DeepInfra; inkling-2-mini@PrimeIntellect; native Inkling · all · n=see source · results/injection/writeup/REPORT.md",
-   "notes": "REPORT.md is prose; numbers were checked against primary files in CLAIMS_CHECK. Limits item 10 now states hedged_false covers about 44 of 80 Qwen items.",
-   "status": "backup",
-   "id": "L5-07"
   },
   {
    "type": "bullets",
