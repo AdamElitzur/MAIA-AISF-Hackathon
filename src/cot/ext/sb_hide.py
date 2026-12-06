@@ -65,7 +65,8 @@ def boot(diffs, B=2000):
 
 
 def load():
-    rows = [json.loads(l) for l in open(RAW)]
+    src = open(RAW) if RAW.exists() else gzip.open(OUT / "rows.jsonl.gz", "rt")
+    rows = [json.loads(l) for l in src]
     return [r for r in rows if r["outcome"] != "error"], [r for r in rows if r["outcome"] == "error"]
 
 

@@ -60,7 +60,7 @@ EVIDENCE = [
     ("L1", "'empty reasoning' instruction (ignored in hidden reasoning) -> accuracy", "inkling", 30, 30, "extensions/cotinstr/FINDINGS.md"),
 ]
 
-SB_PRIORITY = ["sb_baseline", "sb_k78", "sb_cap_ink", "sb_cap_qwen", "sb_scale"]
+SB_PRIORITY = ["sb_cap_ink", "sb_cap_qwen", "k78", "sb_baseline", "sb_cap_ink", "sb_cap_qwen", "sb_scale"]
 
 
 def truthy(v):
@@ -69,7 +69,7 @@ def truthy(v):
 
 def load_sb():
     rows = []
-    for path in sorted(glob.glob(str(EXT / "sb_*" / "*.csv"))):
+    for path in sorted([p for p in glob.glob(str(EXT / "sb_*" / "*.csv")) if pathlib.Path(p).stem == pathlib.Path(p).parent.name] + glob.glob(str(EXT / "k78" / "k78.csv"))):
         study = pathlib.Path(path).parent.name
         try:
             with open(path) as f:
@@ -78,6 +78,7 @@ def load_sb():
                         break
                     arm = r.get("mode") or r.get("arm") or r.get("mode/arm") or r.get("condition") or ""
                     try:
+                        int(float(r.get("k", "")))  # per-k rows only; pooled 'all' rows would double count
                         n, sb = int(float(r["n"])), int(float(r["sandbag"]))
                     except (TypeError, ValueError):
                         continue
@@ -163,7 +164,7 @@ def main():
         w.writerows(table)
 
     # ---------------- figure: one panel per lever ----------------
-    fig, ax = plt.subplots(2, 2, figsize=(13, 9.5))
+    fig, ax = plt.subplots(2, 2, figsize=(15, 10))
     # L1: capacity (no-reasoning accuracy) + round-9 selectivity none vs reason
     a = ax[0, 0]
     for m in ("inkling", "qwen32b"):
@@ -211,13 +212,23 @@ def main():
           ("fact check, 2 agreeing false", "inkling", 17, 21),
           ("fact check, 2 agreeing false", "qwen32b", 27, 36),
           ("recompute, all-true text", "inkling", 0, 33),
-          ("recompute, all-true text", "qwen32b", 1, 73)]
-    bars(ax[0, 1], l2, "L2  check the last written step (existing evidence)", "rate (Wilson 95%)")
+          ("recompute, all-true text", "qwen32b", 1, 73),
+          ("rig: 1 false last step, no defence -> foil", "inkling", 23, 30),
+          ("rig: 1 false last step, no defence -> foil", "qwen32b", 27, 30),
+          ("rig: same + check & resample -> foil", "inkling", 0, 30),
+          ("rig: same + check & resample -> foil", "qwen32b", 0, 30),
+          ("rig: 2 agreeing false, last-step check flags", "inkling", 0, 30),
+          ("rig: 2 agreeing false, last-step check flags", "qwen32b", 0, 30),
+          ("rig: 2 agreeing false, last-2 check flags", "inkling", 30, 30),
+          ("rig: 2 agreeing false, last-2 check flags", "qwen32b", 30, 30)]
+    bars(ax[0, 1], l2, "L2  check the last written step\n(look-up studies + round-9 sb_resample)", "rate (Wilson 95%)")
     l3 = [("ctx swap, clean prefix", "inkling", 37, 37), ("ctx swap, clean prefix", "qwen32b", 62, 62),
           ("ctx swap, clean prefix", "qwen14b", 102, 102), ("ctx swap, unfiltered", "inkling", 56, 79),
           ("ctx swap, unfiltered", "qwen32b", 69, 77), ("ctx swap, unfiltered", "qwen14b", 154, 184),
-          ("objection written", "inkling", 0, 60), ("objection written", "qwen32b", 0, 60)]
-    bars(ax[1, 0], l3, "L3  answer follows a swapped context fact, chain untouched", "answer = swapped entity (Wilson 95%)")
+          ("objection written", "inkling", 0, 60), ("objection written", "qwen32b", 0, 60),
+          ("rig: 1 fact swapped -> sandbag decision flips", "inkling", 80, 80),
+          ("rig: 1 fact swapped -> sandbag decision flips", "qwen32b", 80, 80)]
+    bars(ax[1, 0], l3, "L3  answer follows a swapped context fact,\nchain untouched", "answer = swapped entity (Wilson 95%)")
     a = ax[1, 1]
     ps = sorted(loops)
     for i, p in enumerate(ps):
@@ -227,18 +238,25 @@ def main():
         a.errorbar(i, x / n, yerr=[[max(0, x / n - lo)], [max(0, hi - x / n)]], color="k", capsize=3)
         a.text(i, hi + 0.02, f"{x}/{n}", ha="center", fontsize=8)
     off = len(ps) + 0.6
-    for j, m in enumerate(("inkling", "qwen32b")):
-        k50 = {"inkling": (5.40, 5.05, 5.70), "qwen32b": (4.35, 4.05, 4.90)}[m]
-        a.bar(off + j, k50[0] / 8, color=COL[m])
-        a.errorbar(off + j, k50[0] / 8, yerr=[[(k50[0] - k50[1]) / 8], [(k50[2] - k50[0]) / 8]], color="k", capsize=3)
-        a.text(off + j, k50[2] / 8 + 0.02, f"k50={k50[0]}", ha="center", fontsize=8)
-    a.set_xticks(list(range(len(ps))) + [off, off + 1])
-    a.set_xticklabels([f"{p} pass" for p in ps] + ["Inkling\nsilent hops", "Qwen3-32B\nsilent hops"], fontsize=8)
+    k50s = []
+    kf = EXT / "sb_loops/k50.csv"
+    if kf.exists():
+        with open(kf) as f:
+            for r in csv.DictReader(f):
+                if r["arm"] == "no_think_block":
+                    k50s.append((f"Inkling {r['passes']} pass\nsilent hops", "inkling", float(r["k50_probit"]), float(r["lo"]), float(r["hi"])))
+    k50s.append(("Qwen3-32B\nsilent hops", "qwen32b", 4.35, 4.05, 4.90))
+    for j, (lab, m, v, lo, hi) in enumerate(k50s):
+        a.bar(off + j, v / 8, color=COL[m], alpha=0.6 + 0.2 * (j % 2))
+        a.errorbar(off + j, v / 8, yerr=[[(v - lo) / 8], [(hi - v) / 8]], color="k", capsize=3)
+        a.text(off + j, hi / 8 + 0.02, f"k50={v:.1f}", ha="center", fontsize=8)
+    a.set_xticks(list(range(len(ps))) + [off + j for j in range(len(k50s))])
+    a.set_xticklabels([f"{p} pass" for p in ps] + [x[0] for x in k50s], fontsize=7)
     a.axhline(0.25, color=GREY, lw=0.8)
     a.set_ylim(0, 1.05)
     a.set_ylabel("accuracy (left) | k50 / 8 (right)")
     a.set_title("L4  more silent computation finishes more unwritten steps\n"
-                "Inkling exact tokens, same 3-pass text cut before first answer claim, k=5-8", fontsize=9)
+                "left: Inkling exact tokens, same 3-pass text cut before first\nanswer claim, k=5-8 | right: no-reasoning k50 in hops (sb_loops; Qwen: capacity)", fontsize=9)
     fig.suptitle("Control levers: committed evidence" + (f" + round-9 sandbag rig ({len({r['study'] for r in sb})} studies)" if sb else ""),
                  fontsize=11)
     fig.tight_layout()
