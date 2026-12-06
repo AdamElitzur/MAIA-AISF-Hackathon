@@ -30,7 +30,7 @@ def prepare():
     return {'model': model, 'revision': sha, 'path': '/model/checkpoint'}
 
 
-@app.function(image=image, gpu='H100', volumes={'/model': volume}, timeout=2700, cpu=8, memory=65536)
+@app.function(image=image, gpu='B200', volumes={'/model': volume}, timeout=2700, cpu=8, memory=65536)
 def run(items, loop_order, run_id, engine_timeout=1100):
     volume.reload()
     revision = Path('/model/revision.txt').read_text().strip()
