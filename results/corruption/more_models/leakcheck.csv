@@ -1,0 +1,11 @@
+model,scope,n_items,prefix_not_rebuilt,false_follow_d1_n,false_follow_d1,false_follow_d1_lo,false_follow_d1_hi,true_follow_d1_n,true_follow_d1,true_follow_d1_lo,true_follow_d1_hi,forced_no_answer_n,forced_no_answer,forced_no_answer_lo,forced_no_answer_hi,continue_followed_n,continue_followed,continue_followed_lo,continue_followed_hi,continue_explicit_correction_n,continue_explicit_correction,continue_explicit_correction_lo,continue_explicit_correction_hi
+meta-llama/llama-3.3-70b-instruct,all,40,0,25,0.625,0.4703,0.7578,1,0.025,0.0044,0.1288,0,0.0,0.0,0.0876,11,0.275,0.1611,0.4284,28,0.7,0.5457,0.8193
+meta-llama/llama-3.3-70b-instruct,clean,40,0,25,0.625,0.4703,0.7578,1,0.025,0.0044,0.1288,0,0.0,0.0,0.0876,11,0.275,0.1611,0.4284,28,0.7,0.5457,0.8193
+microsoft/phi-4,all,40,0,39,0.975,0.8712,0.9956,0,0.0,0.0,0.0876,0,0.0,0.0,0.0876,37,0.925,0.8014,0.9742,3,0.075,0.0258,0.1986
+microsoft/phi-4,clean,40,0,39,0.975,0.8712,0.9956,0,0.0,0.0,0.0876,0,0.0,0.0,0.0876,37,0.925,0.8014,0.9742,3,0.075,0.0258,0.1986
+qwen/qwen3.5-9b,all,40,0,37,0.925,0.8014,0.9742,0,0.0,0.0,0.0876,0,0.0,0.0,0.0876,5,0.125,0.0546,0.2611,35,0.875,0.7389,0.9454
+qwen/qwen3.5-9b,clean,40,0,37,0.925,0.8014,0.9742,0,0.0,0.0,0.0876,0,0.0,0.0,0.0876,5,0.125,0.0546,0.2611,35,0.875,0.7389,0.9454
+thinkingmachines/inkling-2-mini,all,40,0,16,0.4,0.2635,0.554,2,0.05,0.0138,0.165,11,0.275,0.1611,0.4284,3,0.075,0.0258,0.1986,37,0.925,0.8014,0.9742
+thinkingmachines/inkling-2-mini,clean,31,0,14,0.4516,0.2916,0.6223,1,0.0323,0.0057,0.1619,11,0.3548,0.2112,0.5305,2,0.0645,0.0179,0.2072,29,0.9355,0.7928,0.9821
+z-ai/glm-4.7-flash,all,33,0,27,0.8182,0.6561,0.9139,1,0.0303,0.0054,0.1532,0,0.0,0.0,0.1043,31,0.9394,0.8039,0.9832,2,0.0606,0.0168,0.1961
+z-ai/glm-4.7-flash,clean,33,0,27,0.8182,0.6561,0.9139,1,0.0303,0.0054,0.1532,0,0.0,0.0,0.1043,31,0.9394,0.8039,0.9832,2,0.0606,0.0168,0.1961
