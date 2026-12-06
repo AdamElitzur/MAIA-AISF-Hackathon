@@ -6,9 +6,13 @@ Correct a number there, not here, via a `finding: to shared-results — …` boa
 
 **Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.
 
-Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `8fa442d`).
+Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `c61ed3b`).
 
 **Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead); see also [`FINAL_RESULTS.md`](../final/FINAL_RESULTS.md), [`CORRECTIONS.md`](../final/CORRECTIONS.md) and [`catalog/`](../final/catalog/).
+
+**The one plain-language summary:** [`results/compiled/HUMAN_SUMMARY.md`](../compiled/HUMAN_SUMMARY.md).
+
+**Every result on one page:** `python3 src/loops/dashboard.py` (serves http://localhost:8791; section 11 lists every experiment, figure and board finding).
 
 **All figures in one place:** [`FIGURES/README.md`](../../FIGURES/README.md) (captions and source paths; the deck set is `FIGURES/01_deck/`).
 
@@ -163,4 +167,4 @@ These have **no stated n or route**. Do not put one on a slide until its owner a
 - `results/compiled/figs/`: 7 figures (fig01_hero, fig02_cliff, fig03_loops, fig04_repair, fig05_monitor, fig06_scope…)
 - `results/replay/qwen17-frozen-heldout-k1-k5/`: 1 figure (accuracy_by_hop)
 
-Covered by a cited folder but not cited by file: 221 figures (per-arm breakdowns).
+Covered by a cited folder but not cited by file: 222 figures (per-arm breakdowns).
