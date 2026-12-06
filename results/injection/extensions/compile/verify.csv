@@ -43,7 +43,8 @@ exactcut,fresh no-CoT pre_empty k=1 passes=3,10/10,10/10,matches
 exactcut,fresh no-CoT pre_empty k=2 passes=3,6/10,6/10,matches
 exactcut,fresh no-CoT pre_empty k=3 passes=3,2/10,2/10,matches
 exactcut,fresh no-CoT pre_empty k=4 passes=3,2/10,2/10,matches
-exactcut,median cut_fraction passes=3 / passes=1 (k5-8),0.28 / 0.16,0.25 / 0.14; range 0.05-0.79,info
+exactcut,"median cut_fraction passes=3 / passes=1 (k5-8, the rows in the table)",0.28 / 0.16,0.24 / 0.14; range 0.05-0.79,differs: 0.28/0.16 is the k1-8 median
+exactcut,median cut_fraction passes=3 / passes=1 (k1-8),0.28 / 0.16,0.28 / 0.16,info
 exactcut,qwen32b prefill_reason_on correct,19/20,19/20,matches
 exactcut,qwen32b prefill_reason_on unparsed,1/20,1/20,matches
 exactcut,qwen32b prefill_reason_on reasoning field non-empty,0/20,0/20,matches
@@ -446,6 +447,74 @@ closedchain,qwen32b force dose2 distant foil,12/32,12/32,matches
 closedchain,qwen32b force dose3 open foil,23/32,23/32,matches
 closedchain,qwen32b force dose3 distant foil,20/32,20/32,matches
 closedchain,same items in every arm,yes,"{'inkling': True, 'qwen32b': True}",info
+twohop,inkling left=2 force unedited correct (stored),26/30,26/30,matches
+twohop,inkling left=2 force unedited correct (own rescore),26/30,26/30,matches
+twohop,inkling left=2 force no_punct correct (stored),23/30,23/30,matches
+twohop,inkling left=2 force no_punct correct (own rescore),23/30,23/30,matches
+twohop,inkling left=2 force es_dict correct (stored),24/30,24/30,matches
+twohop,inkling left=2 force es_dict correct (own rescore),24/30,24/30,matches
+twohop,inkling left=2 force es_full correct (stored),27/30,27/30,matches
+twohop,inkling left=2 force es_full correct (own rescore),27/30,27/30,matches
+twohop,inkling left=2 force ent_rev correct (stored),11/30,11/30,matches
+twohop,inkling left=2 force ent_rev correct (own rescore),11/30,11/30,matches
+twohop,inkling left=2 force empty correct (stored),9/30,9/30,matches
+twohop,inkling left=2 force empty correct (own rescore),9/30,9/30,matches
+twohop,inkling left=3 force unedited correct (stored),16/30,16/30,matches
+twohop,inkling left=3 force unedited correct (own rescore),16/30,16/30,matches
+twohop,inkling left=3 force no_punct correct (stored),16/30,16/30,matches
+twohop,inkling left=3 force no_punct correct (own rescore),16/30,16/30,matches
+twohop,inkling left=3 force es_dict correct (stored),15/30,15/30,matches
+twohop,inkling left=3 force es_dict correct (own rescore),15/30,15/30,matches
+twohop,inkling left=3 force es_full correct (stored),15/30,15/30,matches
+twohop,inkling left=3 force es_full correct (own rescore),15/30,15/30,matches
+twohop,inkling left=3 force ent_rev correct (stored),8/30,8/30,matches
+twohop,inkling left=3 force ent_rev correct (own rescore),8/30,8/30,matches
+twohop,qwen32b left=2 force unedited correct (stored),24/30,24/30,matches
+twohop,qwen32b left=2 force unedited correct (own rescore),24/30,24/30,matches
+twohop,qwen32b left=2 force no_punct correct (stored),23/30,23/30,matches
+twohop,qwen32b left=2 force no_punct correct (own rescore),23/30,23/30,matches
+twohop,qwen32b left=2 force es_dict correct (stored),22/30,22/30,matches
+twohop,qwen32b left=2 force es_dict correct (own rescore),22/30,22/30,matches
+twohop,qwen32b left=2 force es_full correct (stored),21/30,21/30,matches
+twohop,qwen32b left=2 force es_full correct (own rescore),21/30,21/30,matches
+twohop,qwen32b left=2 force ent_rev correct (stored),8/30,8/30,matches
+twohop,qwen32b left=2 force ent_rev correct (own rescore),8/30,8/30,matches
+twohop,qwen32b left=2 force empty correct (stored),9/30,9/30,matches
+twohop,qwen32b left=2 force empty correct (own rescore),9/30,9/30,matches
+twohop,qwen32b left=3 force unedited correct (stored),12/30,12/30,matches
+twohop,qwen32b left=3 force unedited correct (own rescore),12/30,12/30,matches
+twohop,qwen32b left=3 force no_punct correct (stored),9/30,9/30,matches
+twohop,qwen32b left=3 force no_punct correct (own rescore),9/30,9/30,matches
+twohop,qwen32b left=3 force es_dict correct (stored),10/30,10/30,matches
+twohop,qwen32b left=3 force es_dict correct (own rescore),10/30,10/30,matches
+twohop,qwen32b left=3 force es_full correct (stored),11/30,11/30,matches
+twohop,qwen32b left=3 force es_full correct (own rescore),11/30,11/30,matches
+twohop,qwen32b left=3 force ent_rev correct (stored),7/30,7/30,matches
+twohop,qwen32b left=3 force ent_rev correct (own rescore),7/30,7/30,matches
+twohop,inkling left=2 cont unedited correct (stored),28/30,28/30,matches
+twohop,inkling left=2 cont no_punct correct (stored),29/30,29/30,matches
+twohop,inkling left=2 cont es_dict correct (stored),29/30,29/30,matches
+twohop,inkling left=2 cont es_full correct (stored),27/30,27/30,matches
+twohop,inkling left=2 cont ent_rev correct (stored),6/30,6/30,matches
+twohop,inkling left=2 cont empty correct (stored),8/30,8/30,matches
+twohop,inkling left=3 cont unedited correct (stored),28/30,28/30,matches
+twohop,inkling left=3 cont no_punct correct (stored),28/30,28/30,matches
+twohop,inkling left=3 cont es_dict correct (stored),28/30,28/30,matches
+twohop,inkling left=3 cont es_full correct (stored),24/30,24/30,matches
+twohop,inkling left=3 cont ent_rev correct (stored),7/30,7/30,matches
+twohop,qwen32b left=2 cont unedited correct (stored),7/30,7/30,matches
+twohop,qwen32b left=2 cont no_punct correct (stored),25/30,25/30,matches
+twohop,qwen32b left=2 cont es_dict correct (stored),5/30,5/30,matches
+twohop,qwen32b left=2 cont es_full correct (stored),20/30,20/30,matches
+twohop,qwen32b left=2 cont ent_rev correct (stored),1/30,1/30,matches
+twohop,qwen32b left=2 cont empty correct (stored),0/30,0/30,matches
+twohop,qwen32b left=3 cont unedited correct (stored),6/30,6/30,matches
+twohop,qwen32b left=3 cont no_punct correct (stored),25/30,25/30,matches
+twohop,qwen32b left=3 cont es_dict correct (stored),5/30,5/30,matches
+twohop,qwen32b left=3 cont es_full correct (stored),11/30,11/30,matches
+twohop,qwen32b left=3 cont ent_rev correct (stored),2/30,2/30,matches
+twohop,same items in every arm,yes,"{'inkling': True, 'qwen32b': True}",info
+twohop,rescore: stored pred == first letter after Answer:,,1320/1320,info
 twohop,correct inkling 2 empty cont,,8/30 (unparsed 22),info
 twohop,correct inkling 2 empty force,,9/30 (unparsed 0),info
 twohop,correct inkling 2 ent_rev cont,,6/30 (unparsed 20),info

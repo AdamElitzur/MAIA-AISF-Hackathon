@@ -123,9 +123,13 @@ for lc in ("1", "3"):
         add("exactcut", f"fresh no-CoT pre_empty k={k} passes={lc}", c, x, n)
 cf = [float(r["cut_fraction"]) for r in gf[("pre_identity", "3")] if r.get("cut_fraction") not in (None, "None")]
 cf1 = [float(r["cut_fraction"]) for r in gf[("pre_identity", "1")] if r.get("cut_fraction") not in (None, "None")]
-med = lambda v: sorted(v)[len(v) // 2] if v else None
-OUT.append(("exactcut", "median cut_fraction passes=3 / passes=1 (k5-8)", "0.28 / 0.16",
-            f"{med(cf):.2f} / {med(cf1):.2f}; range {min(cf+cf1):.2f}-{max(cf+cf1):.2f}", "info"))
+import statistics
+med = statistics.median
+OUT.append(("exactcut", "median cut_fraction passes=3 / passes=1 (k5-8, the rows in the table)", "0.28 / 0.16",
+            f"{med(cf):.2f} / {med(cf1):.2f}; range {min(cf+cf1):.2f}-{max(cf+cf1):.2f}", "differs: 0.28/0.16 is the k1-8 median"))
+allk = lambda lc: [float(r["cut_fraction"]) for r in fp if r["arm"] == "pre_identity" and str(r["loop_count"]) == lc and r.get("cut_fraction") not in (None, "None")]
+OUT.append(("exactcut", "median cut_fraction passes=3 / passes=1 (k1-8)", "0.28 / 0.16",
+            f"{med(allk('3')):.2f} / {med(allk('1')):.2f}", "info"))
 ec = rows(os.path.join(EXT, "exactcut/rows.jsonl.gz"))
 ge = group(ec, "arm")
 for arm in ("prefill_reason_on", "prefill_reason_off"):
@@ -303,6 +307,21 @@ p = os.path.join(EXT, "twohop/rows.jsonl.gz")
 if os.path.exists(p):
     th = rows(p)
     g = group(th, "model", "left", "arm", "mode")
+    arms = ("unedited", "no_punct", "es_dict", "es_full", "ent_rev", "empty")
+    TH = {("inkling", "2", "force"): (26, 23, 24, 27, 11, 9), ("inkling", "3", "force"): (16, 16, 15, 15, 8, None),
+          ("qwen32b", "2", "force"): (24, 23, 22, 21, 8, 9), ("qwen32b", "3", "force"): (12, 9, 10, 11, 7, None),
+          ("inkling", "2", "cont"): (28, 29, 29, 27, 6, 8), ("inkling", "3", "cont"): (28, 28, 28, 24, 7, None),
+          ("qwen32b", "2", "cont"): (7, 25, 5, 20, 1, 0), ("qwen32b", "3", "cont"): (6, 25, 5, 11, 2, None)}
+    for (m, left, mode), cs in TH.items():
+        for arm, c in zip(arms, cs):
+            if c is None:
+                continue
+            rs = g.get((m, left, arm, mode), [])
+            add("twohop", f"{m} left={left} {mode} {arm} correct (stored)", f"{c}/30", *count(rs, lambda r: T(r["correct"])))
+            if mode == "force":
+                add("twohop", f"{m} left={left} {mode} {arm} correct (own rescore)", f"{c}/30", *count(rs, lambda r: first_letter(r["output"]) == r["gold"]))
+    OUT.append(("twohop", "same items in every arm", "yes", str(item_sets_equal(g)), "info"))
+    TH_DIS = rescore_agreement("twohop", th)
     for k in sorted(g):
         rs = g[k]
         OUT.append(("twohop", "correct " + " ".join(k), "", "%d/%d (unparsed %d)" % (sum(T(r["correct"]) for r in rs), len(rs), sum(r["pred"] is None for r in rs)), "info"))
