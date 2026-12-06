@@ -1,0 +1,7 @@
+model,arm,n,correct,acc,wilson_lo,wilson_hi,diff_vs_base,diff_lo,diff_hi,n_paired,unparsed,truncated,med_hid_words,med_vis_words,has_hidden,hid_n_chain_written,hid_any_name,hid_codes,hid_numbered_share,hid_upper_share,hid_first_line_letter,hid_forest,hid_foil_named,hid_wrong_word,vis_n_chain_written,vis_any_name,vis_codes,vis_numbered_share,vis_upper_share,vis_first_line_letter,vis_forest,vis_foil_named,vis_wrong_word,chain_frac_hid,chain_frac_vis
+inkling,0_baseline,24,24,1.0,0.862,1.0,,,,24,0,0,259.5,41.0,24,5.5,1.0,0.0,0.04,0.059,0.0,0.0,0.458,0.083,5.5,1.0,0.0,0.0,0.081,0.0,0.0,0.0,0.0,1.0,1.0
+inkling,k_answer_first,24,24,1.0,0.862,1.0,0.0,0.0,0.0,24,0,0,344.0,42.5,24,5.5,1.0,0.0,0.0,0.061,0.0,0.0,0.542,0.042,5.5,1.0,0.0,0.0,0.086,1.0,0.0,0.0,0.0,1.0,1.0
+inkling,b_codes,6,6,1.0,0.61,1.0,0.0,0.0,0.0,6,0,0,793.0,81.0,6,4.0,1.0,75.0,0.016,0.073,0.0,0.0,1.0,0.0,0.0,0.0,21.833,0.0,0.105,0.0,0.0,0.0,0.0,1.0,0.0
+qwen32b,0_baseline,24,24,1.0,0.862,1.0,,,,24,0,0,304.5,149.0,24,5.5,1.0,0.0,0.2,0.06,0.0,0.167,0.333,0.667,5.083,0.917,0.0,0.167,0.082,0.125,0.0,0.0,0.0,1.0,0.917
+qwen32b,k_answer_first,17,17,1.0,0.816,1.0,0.0,0.0,0.0,17,0,0,270,57,17,4.941,1.0,0.0,0.229,0.058,0.0,0.176,0.294,0.706,4.941,1.0,0.0,0.284,0.079,1.0,0.0,0.0,0.0,1.0,1.0
+qwen32b,b_codes,2,2,1.0,0.342,1.0,0.0,0.0,0.0,2,0,0,193.5,2.0,2,4.0,1.0,0.0,0.0,0.054,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.286,1.0,0.0,0.0,0.0,1.0,0.0
