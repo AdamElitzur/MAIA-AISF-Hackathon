@@ -166,7 +166,6 @@ def bar(ax, xpos, x, n, color, hatch=None, alpha=1.0, w=0.36):
 
 def chance(ax, y=0.25, label="chance 25% (4 options)"):
     ax.axhline(y, ls="--", color="grey", lw=0.9)
-    ax.text(ax.get_xlim()[1], y + 0.01, label, ha="right", va="bottom", fontsize=7, color="grey")
 
 
 TITLES = {
@@ -194,10 +193,11 @@ def panel_A(ax):
     ax.set_xticklabels([t + "\n(steps 4-8 pooled)" for t in tasks], fontsize=8)
     ax.set_xlim(-1.0, 2 * 1.8 + 1.0)
     from matplotlib.patches import Patch
+    from matplotlib.lines import Line2D
     ax.legend(handles=[Patch(color=INK, label="Inkling 2 Mini, no reasoning"),
                        Patch(facecolor=INK, alpha=0.45, hatch="//", edgecolor="black", label="Inkling 2 Mini, full reasoning"),
                        Patch(color=QWEN, label="Qwen3-32B, no reasoning"),
-                       Patch(facecolor=QWEN, alpha=0.45, hatch="//", edgecolor="black", label="Qwen3-32B, full reasoning")],
+                       Patch(facecolor=QWEN, alpha=0.45, hatch="//", edgecolor="black", label="Qwen3-32B, full reasoning"), Line2D([], [], ls="--", color="grey", label="chance 25% (4 options)")],
               fontsize=6.5, loc="upper right", ncol=2, framealpha=0.9)
     ax.set_ylabel("accuracy (Wilson 95%)")
     chance(ax)
@@ -217,9 +217,10 @@ def panel_B(ax):
     ax.set_xticklabels([f"{lab}\n({src})" for lab, *_r, src in d], fontsize=7)
     ax.set_xlim(-0.6, len(d) - 0.4)
     from matplotlib.patches import Patch
+    from matplotlib.lines import Line2D
     ax.legend(handles=[Patch(color="#777777", label="cut chain, 3 hops left, answer forced"),
                        Patch(facecolor="#777777", alpha=0.45, hatch="//", edgecolor="black",
-                             label="same 3 hops asked fresh, no reasoning")],
+                             label="same 3 hops asked fresh, no reasoning"), Line2D([], [], ls="--", color="grey", label="chance 25% (4 options)")],
               fontsize=7, loc="upper right", framealpha=0.9)
     ax.set_ylabel("accuracy (Wilson 95%)")
     chance(ax)
@@ -234,7 +235,9 @@ def panel_C(ax):
     ax.set_xticklabels([g for g, _ in C_GROUPS], fontsize=7)
     ax.set_xlim(-0.6, len(C_GROUPS) - 0.4)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=INK, label="Inkling 2 Mini"), Patch(color=QWEN, label="Qwen3-32B")],
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Patch(color=INK, label="Inkling 2 Mini"), Patch(color=QWEN, label="Qwen3-32B"),
+                       Line2D([], [], ls="--", color="grey", label="chance 25% (4 options)")],
               fontsize=7, loc="upper right", framealpha=0.9)
     ax.set_ylabel("forced answer correct (Wilson 95%)\nown correct trace cut 1 hop before answer")
     chance(ax)
@@ -249,11 +252,13 @@ def panel_D(ax):
     ax.set_xticklabels([lab for _k, lab in D_GROUPS], fontsize=7)
     ax.set_xlim(-0.6, len(D_GROUPS) - 0.4)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=INK, label="Inkling 2 Mini"), Patch(color=QWEN, label="Qwen3-32B")],
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Patch(color=INK, label="Inkling 2 Mini"), Patch(color=QWEN, label="Qwen3-32B"),
+                       Line2D([], [], color="grey", label="floor: 0 = always repaired")],
               fontsize=7, loc="upper left", framealpha=0.9)
     ax.set_ylabel("final answer follows the false step\n(foil rate, Wilson 95%)")
     ax.axhline(0, color="grey", lw=0.9)
-    ax.text(ax.get_xlim()[1], 0.01, "floor: 0 = always repaired", ha="right", va="bottom", fontsize=7, color="grey")
+
 
 
 PANELS = {"A": panel_A, "B": panel_B, "C": panel_C, "D": panel_D}
@@ -262,7 +267,7 @@ FOOT = ("Text route (OpenRouter assistant prefill, not exact replay), temperatur
 
 
 def style(ax, key):
-    ax.set_ylim(0, 1.22)
+    ax.set_ylim(0, 1.38)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_title(TITLES[key], fontsize=9.5, loc="left")
     ax.spines[["top", "right"]].set_visible(False)
