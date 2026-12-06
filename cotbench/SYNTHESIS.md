@@ -275,3 +275,19 @@ python -m src.loops.leaderboard results/injection/perturb_text/readout_pre/rows.
 python -m src.cot.ext.replicate analyze          # tab B: each extension is `python -m src.cot.ext.<name> run`, then `analyze`
 python -m src.cot.ext.foreign_budget analyze --rows results/injection/extensions/foreign_budget/rows.jsonl --figure
 ```
+
+## 8. Numbers that disagree between sources
+
+Found while compiling this page and not re-checked. Corrections belong to the Lead and the result owners; cite the authoritative file named in `summary.md`.
+
+| What | One source | Other source |
+| --- | --- | --- |
+| Native random-25% deletion vs zero removal, CI | [−11.25, −1.25] in `summary.md` | [−12.5, −1.25] in `results/compiled/CLAIMS_CHECK.md` (M8) |
+| Inkling, last 25% cut | 55% (41/74) in `results/injection/cliff/CLIFF.md` | 51% in `results/final/ALL_EXPERIMENTS.md` |
+| `ctx_swap_more` | final (L11-10), but described as a copy of the earlier 37/37, 62/62, in `ALL_EXPERIMENTS.md` | 30/30, 26/33 in `results/loops/ctx_swap_more/summary.csv` |
+| Pilot items | 8 in `ALL_EXPERIMENTS.md` | 16 in `data/README.md` and `data/items.jsonl` |
+| `steps_removed` status | do-not-cite and "native-exact" in `results/compiled/LEDGER.md` | final (L10-06) in `ALL_EXPERIMENTS.md`; text route in `src/loops/steps_removed.py` |
+| Fact check "single errors 323/323" | `results/compiled/DECK_DRAFT.md` | `CLAIMS_CHECK.md` (M2): pools re-imposed steps; single-step is 113/113 |
+| "0 silent" denominator | 2,868 in `LEDGER.md` | 3,619 rows in `results/final/CORRECTIONS.md` #17 |
+| Capacity difference | 1.00 [0.40, 1.50] in `LEDGER.md` | 1.05 [0.45, 1.50] in `CORRECTIONS.md` #6 |
+| Repeated corruption | 186/721 in `results/final/FINAL_RESULTS.md` | 240/1,036 in `ALL_EXPERIMENTS.md` (L7-01) |
