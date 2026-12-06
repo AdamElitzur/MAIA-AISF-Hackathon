@@ -6,7 +6,7 @@ Correct a number there, not here, via a `finding: to shared-results — …` boa
 
 **Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.
 
-Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `8b7387a`).
+Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `27ac065`).
 
 ## Deck plan v2: slide figures
 
@@ -16,7 +16,7 @@ Order and takeaways come from *Deck plan v2* on the shared page (Alan, as Lead a
 |---|---|---|---|
 | 1 | A puzzle with a known path: we edit the trace, then read one answer letter | `results/corruption/playground/playground_false_step.png` | yes |
 | 2 | The written trace is needed: empty trace 15/30 vs full 29/30 (exact Qwen3-1.7B, −46.7 pp [−63, −30]); text rou | `results/ablation/qwen17-frozen-heldout-k1-k5/paired.png` | yes |
-| 3 | **The answer lives at the end**: a 25% block cut from the end drops accuracy to ~50%, the same block anywhere  | `writeup/fig_inkling_checkpoint.png` | **no**, on `adam/data` |
+| 3 | **The answer lives at the end**: a 25% block cut from the end drops accuracy to ~50%, the same block anywhere  | `writeup/fig_inkling_checkpoint.png` | yes |
 |  |  | `results/injection/surge/block_position/block_position.png` | yes |
 |  |  | `results/injection/cliff/fig_cliff.png` | yes |
 | 4 | **Falsify the last written step and the answer follows it; earlier steps do nothing.** Same text, 9 readers: 8 | `results/injection/headline/fig1_last_step.png` | yes |
@@ -62,7 +62,7 @@ Order and takeaways come from *Deck plan v2* on the shared page (Alan, as Lead a
 | B. Necessity and ablation | The cliff holds on a fourth model | `results/injection/surge/` | yes |
 | B. Necessity and ablation | It is the position, not the amount: delete a 25% block | `results/injection/surge/block_position/block_position.png` | yes |
 | B. Necessity and ablation | Exact Inkling, loops × ablation square: truncation hurts, random deletion does not, and on | `results/loops/square/fig_square.png` | yes |
-| B. Necessity and ablation | Exact Inkling, loops × ablation square: truncation hurts, random deletion does not, and on | `writeup/fig_inkling_checkpoint.png` | **no**, on `adam/data` |
+| B. Necessity and ablation | Exact Inkling, loops × ablation square: truncation hurts, random deletion does not, and on | `writeup/fig_inkling_checkpoint.png` | yes |
 | B. Necessity and ablation | Deleting just the last-step sentence costs more than deleting the same number of random wo | `results/injection/text_route/e4_scale/QUOTE_LASTDEL.md` | yes |
 | B. Necessity and ablation | Placeholder edits are no different from deletion | `results/ablation/shared_or-plan3/paired.png` | yes |
 | B. Necessity and ablation | Inkling holds more hops latently than Qwen3-32B | `results/injection/extensions/capacity/capacity_fits.csv` | yes |
@@ -119,7 +119,7 @@ Order and takeaways come from *Deck plan v2* on the shared page (Alan, as Lead a
 | In flight: owner and ETA | Adam | `results/injection/hub/backlog/2050-adam-ultra-batch.md` | yes |
 | G. Multiple comparisons | Tab B claims ledger: 21/23 contrasts survive Holm correction; the two that fail are the pa | `results/injection/extensions/stats/fig_claims.png` | yes |
 
-99 cited files; 3 not yet on main.
+99 cited files; 1 not yet on main.
 
 ## Flags
 
