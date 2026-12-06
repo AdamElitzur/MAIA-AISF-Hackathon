@@ -22,7 +22,7 @@ def fact_pairs(ep):
 def steps(ep, text):
     """sentences with >=2 fact entities -> (sentence, [pairs])"""
     ents, _ = fact_pairs(ep); out = []
-    for s in re.split(r"(?<=[.!?])\s+|\n+", text):
+    for s in re.split(r"(?<=[.!?])\s+|\n+|,\s+and\s+", text):
         es = list(dict.fromkeys(e for e in ENT.findall(s) if e in ents))
         if len(es) >= 2: out.append((s, [frozenset((es[i], es[i + 1])) for i in range(len(es) - 1)]))  # adjacent entity pairs
     return out
