@@ -304,6 +304,15 @@ Milly's runs (B200, temperature 0, hops 5-8, n=80 per cell). Full CoT is 120/120
 
 When the conclusion is written, the answer is copied from it even against the prompt. When it is not, the model finishes the last hop from the prompt, and 3 passes do this better than 1.
 
+**Native baselines.** `preanswer()` cuts before the first option entity or answer claim, not at 50%. The median cut point is 0.16 of the trace at 1 pass and 0.28 at 3. The native no-CoT baseline answered "A" on 80/80 items, so its 20/80 is letter bias, not chance-level reasoning (`extensions/exactcut`).
+
+**Names act as pointers** (`extensions/whichname`, `alias`; text route; n=32-36):
+- Reversing only the last written name costs 2-3 items.
+- Reversing every written name drops accuracy to 19/32 and 17/32. Applying the same reversal to the context too restores 30/32 and 30/32.
+- With code words and a legend, the answer survives (28/36, 32/36). With a wrong legend, it follows the legend to the foil (18/36, 33/36).
+
+The written names must resolve against the context.
+
 **Repair with fewer passes** (Milly; pause at 50%, mask entities, continue). Repair is 80/80 at 3 passes and 49/80 at 1 pass. All 31 misses ran out of the thinking budget, with 0 wrong answers. The median repair was 696 tokens at 1 pass vs 295 at 3 passes.
 
 ### 4.2 How the pieces fit
@@ -361,7 +370,7 @@ Indices are comparable only with the same number of parts. For gpt-oss, part of 
 - **Check the final written inference against the facts.** A fact check catches single planted errors (323/323, 41/41) but misses some consistent false chains (17/21, 27/36). An LLM monitor with the facts flags about 84% of false steps; without them, 25% for Qwen3-32B (3.7).
 - **Visible repair exists, with limits.** Continuing their own reasoning, models usually correct a false step in writing. They do not when the false value arrives before the true value is on the page (60/262), when two false steps agree, or closed-book (3.4, 2.5). Handed a clean false chain, most models just follow it (3.2).
 - **A faithful-looking chain is not enough.** Swapping a last-hop fact moved the answer in every clean continuation while the CoT was unedited: Qwen3-14B 102/102, Qwen3-32B 62/62, Inkling 37/37 (3.7). Inkling resists a false written step but not a tampered context. On arithmetic, a recompute check misses wrong answers whose written text is all true (0/33, 1/73).
-- **A cheap mitigation exists in the constructed setting.** One self-check sentence ("Let me double-check each step against the facts.") cut following from 23/25 to 0/25 (Inkling) on a constructed chain (3.4). Untested on own traces.
+- **The self-check sentence is not a mitigation for immediate answers.** On a constructed chain, one self-check sentence cut following from 23/25 to 0/25 (Inkling). On the models' own traces (`extensions/dcreal`, n=32), a forced answer right after a false step is still the foil 19/32 and 29/32 with the sentence, vs 23/32 and 30/32 without it. With 400 tokens of continuation, 4/32 and 6/32 end on the foil without it and 0/32 and 1/32 with it. Continuing to reason is what repairs; the sentence adds a little. It costs nothing on true traces (31/32, 30/32).
 - **Wording is not the channel.** Paraphrase, translation and formatting edits show no observed loss (2.3), so a monitor can read content and ignore surface form.
 - **Silent computation changes what the text shows.** More loop passes finish missing steps silently (39%→71%, 4.1). A loop-count stress test belongs in CoT monitoring evaluations.
 - **Scope.** Natural multi-hop QA did not show steering (MuSiQue foil 0%). The effect needs a chain whose answer is derived in the text.

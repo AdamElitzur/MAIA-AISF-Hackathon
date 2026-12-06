@@ -113,10 +113,14 @@ def sec_loops_ablation(h):
 <p class="lede">The same 3-pass Inkling reasoning, cut before the answer, then shortened from the end or thinned at random, and read back at 1, 3 or 5 passes.
 With nothing removed, 3 passes beat 1 by <b>+32.5 points</b> [21.2, 45.0]; 5 passes add nothing. At 3 passes with 25% removed, random deletion keeps 65% and cutting the end keeps 48%
 (<b>+17.5 points</b> [6.2, 28.7]). At 1 pass accuracy stays at 25–40% whatever is removed.</p>
+<div class="fig"><img src="results/final/figs/fig_loops_grid_pct.png" alt="Grid: Inkling accuracy by percent of reasoning removed and number of loop passes"></div>
 <div class="fig"><img src="results/final/figs/fig_loops_ablation.png" alt="Inkling loop passes by percent of reasoning removed, end cut versus random deletion"></div>
+<h3 class="sub">Every edit type × passes, and who wrote vs who reads</h3>
+<p class="note">16 perturbations of the pre-answer reasoning at 1 vs 3 passes (each pass count reads the text it wrote), plus the writer × reader 2×2: formatting edits keep 69–72% at 3 passes; shuffling sentences (52%), masking entities (41%), reversing order (40%) and keeping only entity names (38%) hurt. Only 3-pass text read at 3 passes reaches 57/80; every other pairing scores 22–32/80.</p>
+<div class="fig"><img src="results/final/figs/fig_loops_grid.png" alt="Grid: Inkling accuracy by perturbation type and loop passes, plus writer by reader"></div>
 <p class="note">Native exact tokens on a B200 (run square-20261206-154621), 80 held-out items per cell, hops 5–8, one forced A–D token; paired item bootstrap (10,000, seed 0).
 At 0% removed the two arms should match; 3 of 240 readouts differ (non-determinism). 1 and 5 passes are off Inkling's post-training setting.</p>
-{h["source"]("results/loops/square/rows.jsonl", "python3 -m src.eval.plot_loops_ablation")}
+{h["source"]("results/loops/square/rows.jsonl", "python3 -m src.eval.plot_loops_ablation && python3 -m src.eval.plot_loops_grid")}
 </section>"""
 
 
