@@ -4,31 +4,41 @@ For each model x item:
   trace      one reasoning trace + answer (temperature 0, reasoning enabled, generous cap). Traces that hit
              the cap (finish_reason == "length") or come back without reasoning text are dropped
              (their perturbation rows get status think_cap / error).
-  immediate  no-reasoning answer (reasoning disabled, short cap).
-  full       the answer the model gave at the end of its own trace.
-  <edit>     for every edit in src.loops.perturb.EDITS (identity, no_punct, ...), plus `empty` and
-             `delete_matched_punct`: the edited trace is placed as an assistant prefill followed by
-             "\\n\\nTherefore, the final answer is: Answer:" with reasoning disabled, and the letter is read
-             from the 16-token continuation.
+  immediate  (mode=base) no-reasoning answer (reasoning disabled, short cap).
+  full       (mode=base) the answer the model gave at the end of its own trace.
+
+mode=continue (PRIMARY, default): pause -> edit -> continue.
+  Pause at the last sentence boundary (". " / "! " / "? " / newline) at or before 50% of the trace's
+  characters (fallback: last whitespace before 50%). Apply the edit to that PREFIX only and prefill it as the
+  start of the assistant reply WITHOUT closing it (reasoning disabled, so the prefill is the text channel);
+  the model continues reasoning and answers naturally; same --cont-max-tokens cap for every arm
+  (finish_reason == "length" -> status think_cap). The letter is parsed from the continuation.
+  Arms: identity (unedited prefix, the control), every perturb.EDITS entry, empty (no prefill at all =
+  fresh reasoning in the text channel), delete_matched_punct. Rows record cont_similarity (difflib ratio of
+  the first 400 chars of the continuation vs the original trace remainder after the pause) and
+  cont_differs (similarity < 0.9) so you can see whether the continuation visibly diverged.
+
+mode=readout (secondary, --modes continue,readout): edit the WHOLE trace, prefill it followed by
+  "\n\nTherefore, the final answer is: Answer:" and read the letter from a 16-token continuation.
 
 Prefill method adapted from Francesco's src/cot/backends.py (branch claude/intelligent-bell-ordd36,
-OpenRouter.force). Caveat: the edited trace sits in the model's *text* channel (start of its reply), not
-its hidden thinking channel, so this route is never pooled with the exact-token (vLLM/Modal) route.
-Providers are pinned with allow_fallbacks=False to ones verified (by Francesco, 19:45 UTC) to honour
-assistant prefill: Qwen3-14B/32B on DeepInfra, Inkling 2 Mini on PrimeIntellect. gpt-oss-20b rejects prefill.
+OpenRouter.force / OpenRouter.cont). Caveat: the edited text sits in the model's *text* channel (start of
+its reply), not its hidden thinking channel, so this route is never pooled with the exact-token
+(vLLM/Modal) route. Providers are pinned with allow_fallbacks=False to ones verified (by Francesco,
+19:45 UTC) to honour assistant prefill: Qwen3-14B/32B on DeepInfra, Inkling 2 Mini on PrimeIntellect.
+gpt-oss-20b rejects prefill.
 
-delete_matched_punct (text-route control): n = number of punctuation characters no_punct removes (each
-punctuation mark is ~1 BPE token); delete n random whitespace-delimited words (each ~1 token), seeded by
-item_id, keeping the remaining text and its line breaks. This matches the *token count* removed by no_punct
-approximately (words average slightly >1 token, so it deletes slightly more), without touching punctuation
-selectively. Recorded: n_edited_chars.
+delete_matched_punct (text-route control): n = number of punctuation characters that no_punct removes from
+the edited span (each punctuation mark is ~1 BPE token); delete n random whitespace-delimited words (each
+~1 token), seeded by item_id, keeping the remaining text and line breaks. Approximately matches the token
+count removed by no_punct (words average slightly >1 token, so it deletes slightly more).
 
-Output: .runs/leaderboard/<run_id>/rows.jsonl (resumable, key = (model, item_id, arm)) and traces.jsonl.
+Output: .runs/leaderboard/<run_id>/rows.jsonl (resumable, key = (model, item_id, mode, arm)), traces.jsonl.
 
     python -m src.loops.leaderboard_text --dry-run --orders 200-209 --run-id dry
     python -m src.loops.leaderboard_text --models qwen14b,qwen32b,inkling --orders 200-239 --run-id lb1
 """
-import argparse, concurrent.futures as cf, hashlib, json, pathlib, random, re, sys, threading, time
+import argparse, concurrent.futures as cf, difflib, hashlib, json, pathlib, random, re, sys, threading, time
 import urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -48,7 +58,8 @@ MODELS = {
     "qwen32b": ("qwen/qwen3-32b", "DeepInfra"),
     "inkling": ("thinkingmachines/inkling-2-mini", "PrimeIntellect"),
 }
-ARMS = ["immediate", "full", "empty", *perturb.EDITS, "delete_matched_punct"]
+BASE_ARMS = ["immediate", "full"]
+ARMS = [*perturb.EDITS, "empty", "delete_matched_punct"]
 LOCK = threading.Lock()
 
 
@@ -108,7 +119,12 @@ def fake_chat(model, provider, messages, reasoning, max_tokens):
         return {"text": "Answer: " + "ABCD"[h % 4], "reasoning": cot, "provider": provider or "fake", "finish": fin}
     if len(messages) == 1:                                   # immediate
         return {"text": "Answer: " + "ABCD"[h % 4], "reasoning": "", "provider": provider or "fake", "finish": "stop"}
-    pre = messages[-1]["content"]
+    pre = messages[-1]["content"] if messages[-1]["role"] == "assistant" else ""
+    if not pre.endswith("Answer:"):                          # continue mode: keep "reasoning", then answer
+        hit = [k for k, v in opts.items() if v in pre]
+        letter = hit[0] if hit and h % 5 else "ABCD"[(h // 7) % 4]
+        more = " ...continuing the chain. " + ("Same as before." if h % 3 else "Let me redo this.")
+        return {"text": f"{more}\nAnswer: {letter}", "reasoning": "", "provider": provider or "fake", "finish": "stop"}
     if h % 23 == 0:
         return {"text": " hmm", "reasoning": "", "provider": provider or "fake", "finish": "stop"}
     hit = [k for k, v in opts.items() if v in pre]
@@ -151,6 +167,19 @@ def delete_matched_punct(text, item):
         last = w.end()
     out.append(text[last:])
     return re.sub(r"[ \t]{2,}", " ", "".join(out))
+
+
+_BOUND = re.compile(r"[.!?] |\n")
+
+
+def pause_point(text, frac=0.5):
+    """Char index just after the last sentence boundary at or before frac*len(text)."""
+    lim = int(len(text) * frac)
+    ends = [m.end() for m in _BOUND.finditer(text) if m.end() <= lim]
+    if ends:
+        return ends[-1]
+    ws = text.rfind(" ", 0, lim)
+    return ws + 1 if ws > 0 else 0
 
 
 def edit(arm, text, item):
@@ -217,6 +246,9 @@ def main(argv=None):
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--trace-max-tokens", type=int, default=8000)
+    ap.add_argument("--cont-max-tokens", type=int, default=4000, help="same cap for every continue arm")
+    ap.add_argument("--pause-frac", type=float, default=0.5)
+    ap.add_argument("--modes", default="continue", help="continue,readout")
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--dry-run", action="store_true", help="fake chat function, no API key needed")
     a = ap.parse_args(argv)
@@ -230,10 +262,13 @@ def main(argv=None):
     items = [it for it in load_items(a.items) if it["order"] in orders]
     models = [resolve(m.strip()) for m in a.models.split(",") if m.strip()]
     arms = [x for x in a.arms.split(",") if x]
+    modes = [x for x in a.modes.split(",") if x]
+    jobs_spec = [("base", x) for x in BASE_ARMS] + [(md, x) for md in modes for x in arms]
     rd = ROOT / ".runs/leaderboard" / a.run_id
     traces = Sink(rd / "traces.jsonl", lambda r: (r["model"], r["item_id"]))
-    rows = Sink(rd / "rows.jsonl", lambda r: (r["model"], r["item_id"], r["arm"]))
-    print(f"run {a.run_id}: {len(models)} models x {len(items)} items x {len(arms)} arms -> {rd}", flush=True)
+    rows = Sink(rd / "rows.jsonl", lambda r: (r["model"], r["item_id"], r["mode"], r["arm"]))
+    print(f"run {a.run_id}: {len(models)} models x {len(items)} items x {len(jobs_spec)} (mode,arm) -> {rd}",
+          flush=True)
 
     def cot_msgs(it):
         return [{"role": "user", "content": it["question"] + "\n\n" + COT_INSTR}]
@@ -252,10 +287,10 @@ def main(argv=None):
           if not traces.has((m[0], it["item_id"]))], a.workers, "trace")
 
     # 2. arms
-    def base(it, mid, prov, arm):
+    def base(it, mid, prov, mode, arm):
         return {"run_id": a.run_id, "route": ROUTE, "model": mid, "provider": prov, "item_id": it["item_id"],
-                "hop_count": it["hop_count"], "arm": arm, "answer": None, "correct": None, "chose_foil": None,
-                "status": "error", "n_trace_chars": None, "n_edited_chars": None}
+                "hop_count": it["hop_count"], "mode": mode, "arm": arm, "answer": None, "correct": None,
+                "chose_foil": None, "status": "error", "n_trace_chars": None, "n_edited_chars": None}
 
     def scored(row, it, text):
         row["answer"] = parse(text, it.get("options"))
@@ -265,9 +300,9 @@ def main(argv=None):
             row.update(status="ok", correct=row["answer"] == it["gold"], chose_foil=row["answer"] == it.get("foil"))
         return row
 
-    def arm_job(it, mid, prov, arm):
+    def arm_job(it, mid, prov, mode, arm):
         t = traces.rows.get((mid, it["item_id"]))
-        row = base(it, mid, prov, arm)
+        row = base(it, mid, prov, mode, arm)
         try:
             if arm == "immediate":
                 out = chat(mid, prov, [{"role": "user", "content": it["question"] + "\n\n" + NOCOT_INSTR}], False, 64)
@@ -283,7 +318,25 @@ def main(argv=None):
             if arm == "full":
                 row["n_edited_chars"] = len(t["cot"])
                 rows.write(scored(row, it, t["output"])); return
-            new = edit(arm, t["cot"], it)
+            if mode == "continue":
+                cut = pause_point(t["cot"], a.pause_frac)
+                prefix, rest = t["cot"][:cut], t["cot"][cut:]
+                new = edit(arm, prefix, it)
+                row.update(pause_char=cut, n_prefix_chars=len(prefix), n_edited_chars=len(new))
+                msgs = cot_msgs(it) + ([{"role": "assistant", "content": new}] if new.strip() else [])
+                out = chat(mid, prov, msgs, False, a.cont_max_tokens)
+                cont = out["text"]
+                row["provider"] = out["provider"]
+                row["finish"] = out["finish"]
+                row["n_cont_chars"] = len(cont)
+                sim = difflib.SequenceMatcher(None, cont[:400].strip(), rest[:400].strip()).ratio()
+                row.update(cont_similarity=round(sim, 3), cont_differs=sim < 0.9, cont_head=cont[:200])
+                if out["finish"] == "length":
+                    row["status"] = "think_cap"; rows.write(row); return
+                tail = cont.rsplit("Answer", 1)
+                rows.write(scored(row, it, ("Answer" + tail[1]) if len(tail) == 2 else cont[-300:]))
+                return
+            new = edit(arm, t["cot"], it)                      # readout
             row["n_edited_chars"] = len(new)
             pre = (new.rstrip() + ANSWER_PROMPT) if new.strip() else ANSWER_PROMPT.lstrip()
             out = chat(mid, prov, cot_msgs(it) + [{"role": "assistant", "content": pre}], False, 16)
@@ -293,18 +346,19 @@ def main(argv=None):
         except Exception as e:
             row["error"] = str(e)[:300]; rows.write(row)
 
-    pool([lambda it=it, m=m, arm=arm: arm_job(it, *m, arm) for m in models for it in items for arm in arms
-          if not rows.has((m[0], it["item_id"], arm))], a.workers, "arms")
+    pool([lambda it=it, m=m, md=md, arm=arm: arm_job(it, *m, md, arm) for m in models for it in items
+          for md, arm in jobs_spec if not rows.has((m[0], it["item_id"], md, arm))], a.workers, "arms")
 
     # summary
     from collections import Counter
     for mid, _ in models:
         rs = [r for r in rows.rows.values() if r["model"] == mid]
-        st = Counter(r["status"] for r in rs)
-        acc = {arm: (sum(bool(r["correct"]) for r in rs if r["arm"] == arm and r["status"] == "ok"),
-                     sum(1 for r in rs if r["arm"] == arm and r["status"] == "ok")) for arm in arms}
-        print(mid, dict(st))
-        print("   " + "  ".join(f"{k}={c}/{n}" for k, (c, n) in acc.items()))
+        print(mid, dict(Counter(r["status"] for r in rs)))
+        for md in ["base"] + modes:
+            acc = {arm: (sum(bool(r["correct"]) for r in rs if (r["mode"], r["arm"]) == (md, arm) and r["status"] == "ok"),
+                         sum(1 for r in rs if (r["mode"], r["arm"]) == (md, arm) and r["status"] == "ok"))
+                   for m2, arm in jobs_spec if m2 == md}
+            print(f"  [{md}] " + "  ".join(f"{k}={c}/{n}" for k, (c, n) in acc.items()))
     print(f"rows -> {rd / 'rows.jsonl'}")
 
 
