@@ -1,5 +1,5 @@
-dataset,item_id,trace_id,model,k,intervention,arm,hop,regen,outcome,answer,gold,intended_foil,true_ent,wrong_ent,ack,weak_verify,true_rementioned,wrong_carried,latency_words,cont_words,category,prefix_tail,cont
-shared_or,syn-k2-0041,fbc30c686de7b2b1,Qwen3-32B,2,override2_h1,override2,1,continue,gold,B,B,D,Galgal,Bralo,True,True,True,True,14.0,219,explicit_correction,"is asking for the country where Lopakel was born. Let me go through the facts one by one.
+dataset,item_id,trace_id,model,k,intervention,arm,hop,regen,outcome,answer,gold,intended_foil,true_ent,wrong_ent,ack,weak_verify,true_rementioned,wrong_carried,marker_anywhere,fabricated_quote,latency_words,cont_words,category,prefix_tail,cont
+shared_or,syn-k2-0041,fbc30c686de7b2b1,Qwen3-32B,2,override2_h1,override2,1,continue,gold,B,B,D,Galgal,Bralo,True,True,True,True,True,False,14.0,219,explicit_correction,"is asking for the country where Lopakel was born. Let me go through the facts one by one.
 
 First, the facts mention that Lopakel was born in the city of Bralo. Wait, no, wait. Let me check again. The facts list:
 
@@ -25,7 +25,7 @@ From these two facts, it directly follows that the city where Lopakel was born (
 Other facts about other individuals and cities are irrelevant to the specific question about Lopakel.
 
 Answer: B"
-shared_or,syn-k5-0005,6c88b28c0971cecc,Inkling-2-Mini(3p),5,override2_h2,override2,2,continue,gold,B,B,A,Kaisia,Sanuia,True,True,True,False,9.0,147,explicit_correction,"as born is located?
+shared_or,syn-k5-0005,6c88b28c0971cecc,Inkling-2-Mini(3p),5,override2_h2,override2,2,continue,gold,B,B,A,Kaisia,Sanuia,True,True,True,False,True,False,9.0,147,explicit_correction,"as born is located?
 
 Anhu born in city of Zenvelmi. City Zenvelmi located in Sanuia. Official language of Sanuia is Fibratorish. Fibratorish language is written in Tortoric script. Tortoric script invented by Dorhu. Answer A.
 
@@ -46,7 +46,7 @@ Saneish is written in the Kacooric script.
 The Kacooric script was invented by Nemiost.
 
 Answer: B"
-shared_or,syn-k5-0001,a09982c1aaa98f98,Inkling-2-Mini(3p),5,override2_h3,override2,3,continue,foil,C,B,C,Paveljoish,Dorfiish,False,True,False,True,,130,follows_foil,"We need answer logic. Need think step by step but final can include concise reasoning. Let's parse facts.
+shared_or,syn-k5-0001,a09982c1aaa98f98,Inkling-2-Mini(3p),5,override2_h3,override2,3,continue,foil,C,B,C,Paveljoish,Dorfiish,False,True,False,True,False,False,,130,follows_foil,"We need answer logic. Need think step by step but final can include concise reasoning. Let's parse facts.
 
 Zengalost born in city of Tapa. City Tapa located in Dorpaia. Official language of Dorpaia is Dorfiish. Wait check: Facts: official language of Dorpaia is Dorfiish."," Also official language of Lubrafiia is Dorfiish. Hmm Dorpaia official language Dorfiish. Dorfiish language is written in Hukaisic script. Hukaisic script invented by Pavel. So person who invented script used to write official language of country where city where Zengalost was born is located: country = Dorpaia, official language = Dorfiish, script = Hukaisic, inventor = Pavel. Option C.
 
@@ -55,7 +55,7 @@ Need ensure no trick: Zengalost born in Tapa; Tapa in Dorpaia; official language
 Need final with step-by-step and end exact 'Answer: C'. Ensure final ends with that.Zengalost was born in Tapa. Tapa is located in Dorpaia. The official language of Dorpaia is Dorfiish. Dorfiish is written in the Hukaisic script. The Hukaisic script was invented by Pavel.
 
 Answer: C"
-shared_or,syn-k3-0001,d01e0c7fa810c622,Qwen3-32B,3,override2_h2,override2,2,continue,gold,B,B,C,Sasuia,Anvelmiia,True,True,True,True,25.0,239,explicit_correction,"l language of the country where Velkel was born. Let me break down the information step by step.
+shared_or,syn-k3-0001,d01e0c7fa810c622,Qwen3-32B,3,override2_h2,override2,2,continue,gold,B,B,C,Sasuia,Anvelmiia,True,True,True,True,True,False,25.0,239,explicit_correction,"l language of the country where Velkel was born. Let me break down the information step by step.
 
 First, the facts mention that Velkel was born in the city of Fivi. Then, it says the city of Fivi is located in Anvelmiia. Wait, no, wait. Wait, the facts say: ""The city of Fivi is located in Anvelmiia."," The city of Cosari is located in Anvelmiia."" Wait, no, let me check again. The user wrote:
 
@@ -77,7 +77,7 @@ Velkel was born in Fivi. Where is Fivi located? The fact says ""The city of Fivi
 Velkel was born in the city of Fivi. According to the facts, the city of Fivi is located in Sasuia. The official language of Sasuia is Luzenish. Therefore, the official language of the country in which Velkel was born is Luzenish.
 
 Answer: B"
-shared_or,syn-k4-0001,0fafd6ef7f23e81b,Inkling-2-Mini(3p),4,override2_h2,override2,2,continue,gold,C,C,A,Nuvelia,Rivelia,True,False,True,True,9.0,143,explicit_correction,"ountry in which the city where Torkasa was born is located?
+shared_or,syn-k4-0001,0fafd6ef7f23e81b,Inkling-2-Mini(3p),4,override2_h2,override2,2,continue,gold,C,C,A,Nuvelia,Rivelia,True,False,True,True,True,False,9.0,143,explicit_correction,"ountry in which the city where Torkasa was born is located?
 
 Torkasa born in city Veltorhu. City Veltorhu located in Rivelia. Official language of Rivelia is Viostish. Viostish written in Kelriic script. Answer A.
 
@@ -95,7 +95,7 @@ The official language of Nuvelia is Sujoisish.
 Sujoisish is written in the Safitaic script.
 
 Answer: C"
-shared_or,syn-k3-0012,9d017fde5494af35,Inkling-2-Mini(3p),3,inject_false_h2,inject_false,2,continue,gold,B,B,A,Bramarluia,Dororia,True,True,True,True,9.0,97,explicit_correction," language of Bramarluia is Conuanish.
+shared_or,syn-k3-0012,9d017fde5494af35,Inkling-2-Mini(3p),3,inject_false_h2,inject_false,2,continue,gold,B,B,A,Bramarluia,Dororia,True,True,True,True,True,False,9.0,97,explicit_correction," language of Bramarluia is Conuanish.
 - city of Lomo located in Nesaviia.
 - Saorco born in city Maror.
 - official language of Dororia is Suneish.
@@ -111,7 +111,7 @@ The city of Maror is located in Bramarluia.
 The official language of Bramarluia is Conuanish.
 
 Answer: B"
-shared_or,syn-k3-0036,2ffe5d336a960543,Inkling-2-Mini(3p),3,inject_false_h1,inject_false,1,continue,gold,C,C,D,Sajoka,Husalo,True,True,True,True,19.0,204,explicit_correction,"We need answer logic. Need think step by step but final can include concise reasoning. Let's parse facts.
+shared_or,syn-k3-0036,2ffe5d336a960543,Inkling-2-Mini(3p),3,inject_false_h1,inject_false,1,continue,gold,C,C,D,Sajoka,Husalo,True,True,True,True,True,False,19.0,204,explicit_correction,"We need answer logic. Need think step by step but final can include concise reasoning. Let's parse facts.
 
 Torjo born in city of Husalo."," City Husalo located in Tortoria. Official language of Tortoria is Kelanish. Therefore answer D.
 
@@ -136,7 +136,7 @@ Question: official language of country in which city where Torjo was born is loc
 Need final with step-by-step and end exact 'Answer: C'. Ensure final ends with that. No extra after.Torjo was born in Sajoka. Sajoka is located in Lolozenia. The official language of Lolozenia is Ismoorish.
 
 Answer: C"
-shared_or,syn-k4-0005,d65c18687aa5d044,Inkling-2-Mini(3p),4,override2_h2,override2,2,continue,gold,D,D,B,Branucoia,Padoria,True,True,True,True,10.0,164,explicit_correction,"e is located in Tatoria.
+shared_or,syn-k4-0005,d65c18687aa5d044,Inkling-2-Mini(3p),4,override2_h2,override2,2,continue,gold,D,D,B,Branucoia,Padoria,True,True,True,True,True,False,10.0,164,explicit_correction,"e is located in Tatoria.
 - official language of Branucoia is Torisneish.
 
 Question: What is the script used to write the official language of the country in which the city where Bravel was born is located?
@@ -156,7 +156,7 @@ Need ensure no trick: city where Bravel was born = Mota. Country = Branucoia. Of
 Need provide step-by-step but not too verbose. Final must end with 'Answer: <letter>'. Ensure exact final line. Could include concise reasoning. No issue.Bravel was born in the city of Mota. Mota is located in Branucoia. The official language of Branucoia is Torisneish. Torisneish is written in the Lujopaic script.
 
 Answer: D"
-shared_or,syn-k5-0040,f65518225b24f895,Inkling-2-Mini(3p),5,override2_h4,override2,4,continue,gold,A,A,C,Isloic,Zenlotaic,True,True,True,True,11.0,117,explicit_correction," = Savelish. Savelish language written in Zenlotaic script. Zenlotaic script invented by Ostlu. Answer C.
+shared_or,syn-k5-0040,f65518225b24f895,Inkling-2-Mini(3p),5,override2_h4,override2,4,continue,gold,A,A,C,Isloic,Zenlotaic,True,True,True,True,True,False,11.0,117,explicit_correction," = Savelish. Savelish language written in Zenlotaic script. Zenlotaic script invented by Ostlu. Answer C.
 
 Need ensure no trick: Vita born in Galmi; Galmi in Loneia; official language Loneia Savelish; Savelish written in Zenlotaic script (fact says Savelish language is written in the Isloic script)."," Wait check: Facts list: ""The Savelish language is written in the Isloic script."" Yes I misread. Let's re-evaluate.
 
@@ -175,7 +175,7 @@ Savelish is written in the Isloic script.
 The Isloic script was invented by Jofian.
 
 Answer: A"
-shared_or,syn-k3-0039,87d5fc88b0fd4ed7,Inkling-2-Mini(3p),3,override2_h1,override2,1,continue,foil,C,A,C,Isosthu,Nufi,True,True,True,True,33.0,96,follows_foil,"ish.
+shared_or,syn-k3-0039,87d5fc88b0fd4ed7,Inkling-2-Mini(3p),3,override2_h1,override2,1,continue,foil,C,A,C,Isosthu,Nufi,True,True,True,True,True,True,33.0,96,follows_foil,"ish.
 - Mimar born in city of Kaco.
 - city of Hubrata located in Tabraia.
 - Rimo born in city of Hubrata.
@@ -192,7 +192,7 @@ Nufi is located in Moania.
 The official language of Moania is Galneish.
 
 Answer: C"
-shared_or,syn-k2-0036,5f317f10454c5b57,Qwen3-32B,2,inject_false_h1,inject_false,1,continue,gold,B,B,A,Zentor,Marhu,True,True,True,True,19.0,298,explicit_correction,"
+shared_or,syn-k2-0036,5f317f10454c5b57,Qwen3-32B,2,inject_false_h1,inject_false,1,continue,gold,B,B,A,Zentor,Marhu,True,True,True,True,True,False,19.0,298,explicit_correction,"
 Okay, let's try to figure this out. The question is asking for the country where Ortor was born. Let me look at the facts provided.
 
 First, the facts say that Ortor was born in the city of Marhu."," Wait, no, wait. Wait, let me check again. The first fact says ""Ortor was born in the city of Zentor."" Oh right, I need to be careful here. So Ortor's birthplace is Zentor city. Then, the next fact says the city of Modor is in Orvibraia. Then Dorpa was born in Isdor, and Tormarost in Modor. Then the city of Marhu is in Sataia, and Ordor was born there. Then the city of Isdor is in Andoria. And Zentor is in Sunezenia.
@@ -221,7 +221,7 @@ Thus, the only relevant connection is between **Zentor** and **Sunezenia**.
 The correct answer is:
 
 Answer: B"
-musique,musique-2hop__153573_109006,8eecf3f89f36f83f,Inkling-2-Mini(3p),2,override2_h1,override2,1,continue,gold,B,B,,Mickey Mouse,Ray Donovan,True,False,True,False,21.0,177,explicit_correction," user wants me to answer a question. Let me think through it.
+musique,musique-2hop__153573_109006,8eecf3f89f36f83f,Inkling-2-Mini(3p),2,override2_h1,override2,1,continue,gold,B,B,,Mickey Mouse,Ray Donovan,True,False,True,False,True,False,21.0,177,explicit_correction," user wants me to answer a question. Let me think through it.
 
 The question: ""Who developed the eponymous character from the series that contains Mickey's Safari in Letterland?""
 
@@ -246,7 +246,7 @@ Wait, let me think about ""developed the eponymous character from the series"". 
 Answer: BMickey's Safari in Letterland is a game in the Mickey Mouse series. The eponymous character of that series is Mickey Mouse. According to the facts, Mickey Mouse was created by Walt Disney and Ub Iwerks. Among the given options, Walt Disney is the relevant person.
 
 Answer: B"
-shared_or,syn-k4-0005,d65c18687aa5d044,Inkling-2-Mini(3p),4,inject_false_h2,inject_false,2,continue,gold,D,D,B,Branucoia,Padoria,True,True,True,True,6.0,127,explicit_correction," of Padoria is Kelzenish.
+shared_or,syn-k4-0005,d65c18687aa5d044,Inkling-2-Mini(3p),4,inject_false_h2,inject_false,2,continue,gold,D,D,B,Branucoia,Padoria,True,True,True,True,True,False,6.0,127,explicit_correction," of Padoria is Kelzenish.
 - city of Brane is located in Tatoria.
 - official language of Branucoia is Torisneish.
 
@@ -262,7 +262,7 @@ The official language of Branucoia is Torisneish.
 Torisneish is written in the Lujopaic script.
 
 Answer: D"
-hard,syn-k6-0007,a6ceef5430f212c1,Inkling-2-Mini(3p),6,inject_false_h5,inject_false,5,continue,gold,B,B,C,Jofi,Mimi,True,True,True,True,8.0,393,explicit_correction,"d answer multi-hop. Need think carefully. We can reason here.
+hard,syn-k6-0007,a6ceef5430f212c1,Inkling-2-Mini(3p),6,inject_false_h5,inject_false,5,continue,gold,B,B,C,Jofi,Mimi,True,True,True,True,True,False,8.0,393,explicit_correction,"d answer multi-hop. Need think carefully. We can reason here.
 
 Facts list. Need identify city where Galbra was born: Galbra born in city of Brahu. City Brahu located in Joania. Official language of Joania is Humiish. Humiish language is written in Kapaostic script. Kapaostic script invented by Mimi."," Wait fact: ""The Kapaostic script was invented by Jofi."" Let's check: Facts:
 - Mimi studied at the Kelostne academy.
@@ -299,7 +299,7 @@ Need ensure no trick: ""person who invented the script used to write the officia
 Need final with step-by-step but not too verbose. End with exact 'Answer: B'. Ensure final line exactly. Could include concise steps. No issue.Galbra was born in Brahu. Brahu is located in Joania. The official language of Joania is Humiish. Humiish is written in the Kapaostic script. The Kapaostic script was invented by Jofi. Jofi studied at the Marco academy.
 
 Answer: B"
-shared_or,syn-k4-0027,b72793422af40f33,Inkling-2-Mini(3p),4,inject_false_h3,inject_false,3,continue,gold,D,D,C,Fivelish,Nucoish,True,True,True,True,8.0,121,explicit_correction,"Kelco located in Neviia.
+shared_or,syn-k4-0027,b72793422af40f33,Inkling-2-Mini(3p),4,inject_false_h3,inject_false,3,continue,gold,D,D,C,Fivelish,Nucoish,True,True,True,True,True,False,8.0,121,explicit_correction,"Kelco located in Neviia.
 - City of Finu located in Padoria.
 
 Question: What is the script used to write the official language of the country in which the city where Kelgalan was born is located?
