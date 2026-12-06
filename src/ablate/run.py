@@ -90,10 +90,11 @@ def load_inputs(args):
         trace = dict(row, item_id=item_id, gold=item.get('gold', row.get('gold')),
                      hop_count=item.get('hop_count', row.get('hop_count', row.get('k'))),
                      loop_count=row.get('loop_count', row.get('passes')),
+                     split=item.get('split', row.get('split')),
                      bench=row.get('bench') or ('synthetic-hops' if item.get('hop_count') else None))
         if any(values and trace.get(key) not in values for key, values in (
             ('model', args.models), ('loop_count', args.passes), ('hop_count', args.hops),
-            ('bench', args.benchmarks),
+            ('bench', args.benchmarks), ('split', args.splits),
         )):
             continue
         traces.append(trace)
@@ -132,10 +133,13 @@ def prepare(trace, row, order, manifest, tokenizer, mode, mock):
     ids = token_ids(trace.get('reasoning_ids', trace.get('cot_token_ids')))
     closure, slot, labels = manifest_for(trace, manifest, mock)
     prompt_ids = token_ids(trace.get('prompt_ids', [60] if mock else None))
-    if not prompt_ids:
+    opener = token_ids(manifest.get('opener_ids', []))
+    if not prompt_ids or (opener and prompt_ids[-len(opener):] != opener):
         raise ValueError('missing exact prompt prefix through the thinking opener')
     protected = set(getattr(tokenizer, 'all_special_ids', ()))
     protected.update(token_ids(manifest.get('thinking_delimiter_ids', [])))
+    if len(opener) == 1:
+        protected.update(opener)
     if len(closure) == 1 and not mock:
         protected.update(closure)
     method, percent = row['intervention'], row['param']
@@ -176,7 +180,8 @@ def record_response(row, request, response):
     answer = response.get('answer')
     continuation = response.get('continuation', '')
     generated = response.get('n_new_tokens')
-    if (answer not in set(LABELS) or not isinstance(continuation, str)
+    if (not isinstance(answer, str) or answer not in set(LABELS)
+            or not isinstance(continuation, str)
             or (continuation.strip() and continuation.strip() != answer)
             or response.get('reopened_thinking') or generated != 1):
         row.update(status='invalid_answer', continuation=continuation, n_new_tokens=generated,
@@ -206,6 +211,7 @@ def make_row(args, trace, method, param, seed, manifest):
         'config_id': stable_id(args.run_id, args.mode, args.backend, args.mock, manifest),
         'run_id': args.run_id, 'source_run_id': trace.get('run_id'),
         'item_id': trace['item_id'], 'id': trace['item_id'], 'bench': trace.get('bench'),
+        'split': trace.get('split'),
         'hop_count': trace['hop_count'], 'k': trace['hop_count'], 'model': trace.get('model'),
         'model_revision': trace.get('model_revision'), 'loop_count': trace['loop_count'],
         'passes': trace['loop_count'], 'intervention': method, 'param': param,
@@ -351,6 +357,7 @@ def main(argv=None):
     parser.add_argument('--passes', type=int, nargs='+')
     parser.add_argument('--hops', type=int, nargs='+')
     parser.add_argument('--benchmarks', nargs='+')
+    parser.add_argument('--splits', nargs='+', help='select frozen item splits, e.g. pilot')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--max-requests', type=int)
     parser.add_argument('--batch-size', type=int, default=8)
