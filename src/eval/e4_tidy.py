@@ -99,5 +99,26 @@ def main():
     print(len(F), "finding rows,", len(N), "necessity rows")
 
 
+def preanswer_shard(out):
+    """Scored pre-answer cut rows (forced readout), one per edit, no text: for independent re-scoring."""
+    cols = ["model", "item_id", "k", "hop", "d", "arm", "clean_cut", "pred", "gold", "foil", "followed", "correct", "outcome"]
+    rows = []
+    for name in ("qwen14b", "qwen30a3b", "qwen35_9b"):
+        rd = pathlib.Path(".runs") / f"e4_scale_{name}"
+        items = {it["id"]: it for it in load(rd / "items.jsonl")}
+        for r in load(rd / "interventions.jsonl"):
+            if r["op"] not in ("wrong_intermediate_preanswer", "true_preanswer") or not r.get("cot_edited"):
+                continue
+            it = items[r["item_id"]]
+            rows.append([LABEL.get(name, name), r["item_id"], it["k"], r["hop"], it["k"] - r["hop"],
+                         "false" if r["op"] == "wrong_intermediate_preanswer" else "true",
+                         int(last_ent(r["cot_edited"], it) == it["k"] - 1), r.get("pred"), it["answer"],
+                         r.get("implied"), int(r.get("pred") == r.get("implied")), int(r.get("pred") == it["answer"]), r["outcome"]])
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(cols); w.writerows(rows)
+    print(f"{len(rows)} preanswer rows -> {out}")
+
+
 if __name__ == "__main__":
     main()
+    preanswer_shard("results/injection/text_route/e4_scale/preanswer_scored.csv")
