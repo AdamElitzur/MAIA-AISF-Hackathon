@@ -4,6 +4,22 @@ Francesco's second agent session (`claude/charming-brahmagupta-z40xxc`). It adds
 
 All inputs are route `or_text_prefill` (OpenRouter assistant prefill, text-conditioned, not exact token replay), Inkling 2 Mini at 3 passes and Qwen3-32B, temperature 0. Treat everything here as pilot evidence until the exact route confirms it.
 
+## Experiment index
+
+Everything below is on branch `claude/charming-brahmagupta-z40xxc`. Each directory holds `FINDINGS.md` (headline, tables with n and intervals, caveats), CSV tables, figures, and for new-data runs the full rows as `rows.jsonl.gz`. Scripts are in `src/cot/ext/` and run from the repo root. Route for all: `or_text_prefill`, Inkling 2 Mini @PrimeIntellect (3 passes) and Qwen3-32B @DeepInfra, temperature 0.
+
+| Directory | Question | Data | Script and command |
+| --- | --- | --- | --- |
+| `capacity/` | How many hops without writing? Loop predictions for 1 and 5 passes | Existing shards, no calls | `python -m src.cot.ext.capacity --out results/injection/extensions/capacity` |
+| `dynamics/` | What the model does after a false step | Existing shards, no calls | `python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics` |
+| `remaining_hops/` | Accuracy after cutting the trace at hop j | 1,981 new calls, k=4-8 | `python -m src.cot.ext.remaining_hops run` then `analyze` |
+| `mechanism/` | Why a half-written chain is hard to finish | 2,665 new calls, k=5-8 | `python -m src.cot.ext.mechanism run` then `analyze` |
+| `transplant/` | Cross-model transplant, paraphrase, minimal record | 2,886 new calls, k=5-8 | `python -m src.cot.ext.transplant run` then `analyze` |
+| `replicate/` | Same contrasts on Adam's frozen k=5-8 items | In progress | `python -m src.cot.ext.replicate run` then `analyze` |
+| `summary/` | Combined three-panel figure, one-page summary, number cross-check | Derived from the above | `python -m src.cot.ext.summary` |
+
+`run` modes need `OPENROUTER_API_KEY`; `analyze` and the two shard-only scripts need no network. Board notes for these results: `collab/log/20261206-1959*`, `-2000*` and `-2009*` from `francesco-claude`.
+
 ## What the current results imply
 
 1. **There is a measurable hop count below which written reasoning is optional.** Immediate answers are at ceiling for k ≤ 3 and near chance by k = 7–8, while full CoT stays at 100%. Below that threshold a CoT monitor depends on the model choosing to write its steps, since the task does not force it to. The threshold is the quantity to report per model, with an interval (`capacity/`).
