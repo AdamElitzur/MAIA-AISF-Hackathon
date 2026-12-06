@@ -566,6 +566,49 @@ TAB_A = [  # (title, png, claim, source, command); text route = OpenRouter prefi
 ]
 
 
+TAB_A_EXTRA = [  # other tab A results, each with its own figure(s) and source
+    ("Reliance leaderboard (5 models + no-prefill rows)", "results/injection/leaderboard/fig_leaderboard.png", "results/injection/leaderboard/LEADERBOARD.md"),
+    ("Faithfulness leaderboard (rule-based, no judge)", "results/injection/faithfulness/fig_faithfulness.png", "results/injection/faithfulness/FAITHFULNESS.md"),
+    ("Staged cross-task design (Arjun's design, tab A run)", "results/injection/staged/fig_staged.png", "results/injection/staged/STAGED.md"),
+    ("Reasoning-effort sweep", "results/injection/effort_sweep/fig_effort.png", "results/injection/effort_sweep/SUMMARY.md"),
+    ("Pooled headline (k ranges differ by set)", "results/injection/headline/fig1_last_step.png", "results/injection/headline/HEADLINE.md"),
+    ("Pre-answer ablation, cut vs random", "results/injection/headline/fig2_ablation.png", "results/injection/headline/HEADLINE.md"),
+    ("Cross-model continuation pilot (Lead, n=12)", "results/injection/extensions/foreign_budget/accuracy.png", "results/injection/extensions/foreign_budget/"),
+]
+
+
+def _first_para(md):
+    try:
+        t = (ROOT / md).read_text()
+    except Exception:
+        return ""
+    for block in t.split("\n\n"):
+        b = block.strip()
+        if b and not b.startswith(("#", "|", "```", "_")):
+            return " ".join(b.split())[:420]
+    return ""
+
+
+def _tab_a_rest():
+    shown = {png for _, png, *_ in TAB_A}
+    items = []
+    for d in sorted((ROOT / "results/injection/surge").glob("*/")):
+        res = d / "RESULT.md"
+        for png in sorted(d.glob("*.png")):
+            rel = str(png.relative_to(ROOT))
+            if rel not in shown:
+                items.append((f"Surge · {d.name}" + ("" if png.stem in (d.name, "locality", "cliff") else f" · {png.stem}"), rel, str(res.relative_to(ROOT)) if res.is_file() else str(d.relative_to(ROOT))))
+    items += [x for x in TAB_A_EXTRA if x[1] not in shown and (ROOT / x[1]).is_file()]
+    cards = "".join(f"""<div style="border:1px solid var(--line);border-radius:10px;padding:10px">
+<h3 style="margin:0 0 6px;font-size:15px">{E(t)}</h3><div class="fig"><img src="{png}" alt="{E(t)}" loading="lazy"></div>
+<p class="note">{E(_first_para(src) if src.endswith('.md') else '')}</p>{source(src)}</div>""" for t, png, src in items)
+    return (f'<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">All other tab A results ({len(items)} figures: every surge experiment, leaderboards, staged, effort sweep, pooled headline, cross-model pilot)</summary>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;margin-top:10px">{cards}</div></details>'
+            '<p class="note" style="margin-top:12px"><b>Everything else, in one place:</b> plain-language summary <code>results/compiled/HUMAN_SUMMARY.md</code> · '
+            'gallery of every figure in the repo <code>FIGURES/index.html</code> (open from a checkout) · curated deck figures <code>FIGURES/01_deck/</code> · '
+            'every experiment <code>results/compiled/LEDGER.md</code> · number audit <code>results/compiled/CLAIMS_CHECK.md</code> · full write-up <code>results/injection/writeup/REPORT.md</code>.</p>')
+
+
 def sec_tab_a():
     cards = "".join(f"""<div style="border:1px solid var(--line);border-radius:10px;padding:12px">
 <h3 style="margin:0 0 6px;font-size:16px">{E(t)}</h3><div class="fig"><img src="{png}" alt="{E(t)}" loading="lazy"></div>
@@ -577,6 +620,7 @@ def sec_tab_a():
 Full write-up with every number, cohort and correction: <code>results/injection/writeup/REPORT.md</code>. Narrative and deck plan: <code>results/NARRATIVE.md</code>.
 Arithmetic and state-tracking chains (extensions tab): the forced answer copies the last written value 139/139 (Inkling) and 137/140 (Qwen3-32B); see <code>results/injection/extensions/RESEARCH.md</code>.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px">{cards}</div>
+{_tab_a_rest()}
 </section>"""
 
 
