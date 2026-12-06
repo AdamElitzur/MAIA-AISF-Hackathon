@@ -168,7 +168,7 @@ def q2(ax):
     ax.text(0.02, 0.26, "chance", color="grey", fontsize=7, va="bottom")
     ax.set_xlabel("fraction of pre-answer reasoning removed (1 = empty)")
     ax.set_ylabel("accuracy (forced answer)")
-    ax.set_title("Q2  Losing the END of the reasoning costs as much\nas losing all of it; scattered loss is tolerated", fontsize=10)
+    ax.set_title("Q2  Losing the END of the reasoning costs (nearly) as much\nas losing all of it; scattered loss is tolerated", fontsize=10)
     ax.set_ylim(0, 1.06)
     ax.legend(fontsize=6.6, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=1, frameon=False)
 

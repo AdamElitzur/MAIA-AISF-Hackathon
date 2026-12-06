@@ -189,6 +189,23 @@ def analyze(args):
             except Exception as e:
                 fits.append(dict(model=m, fit=lab, n_rows=len(s), err=str(e)[:80]))
     fits = pd.DataFrame(fits); fits.to_csv(OUT / "logistic_fit.csv", index=False)
+    from src.cot.ext.coherentchain import boot_diff
+    pd_ = []
+    for m, g in u.groupby("model"):
+        pv = g.pivot_table(index="item_id", columns="dose", values="outcome", aggfunc="first")
+        for a1, a2 in [(1, 0), (2, 1), (3, 2), (4, 2), (4, 1)]:
+            if a1 in pv and a2 in pv:
+                q = pv[[a1, a2]].dropna()
+                mm, lo, hi = boot_diff([(int(x == "foil"), int(y == "foil")) for x, y in q.values])
+                pd_.append(dict(model=m, contrast=f"dose{a1}-dose{a2}", n_items=len(q), diff=mm, lo=lo, hi=hi,
+                                txt=f"{100*mm:+.0f}pp [{100*lo:+.0f},{100*hi:+.0f}] (n={len(q)} items, item bootstrap)"))
+    pd_ = pd.DataFrame(pd_); pd_.to_csv(OUT / "paired_diffs.csv", index=False)
+    fb = []
+    for (m, d, fo), g in u[u.dose >= 1].groupby(["model", "dose", u.forced.fillna(False)]):
+        fb.append(dict(model=m, dose=d, forced_readout=fo, n=len(g), foil=int((g.outcome == "foil").sum()), gold=int((g.outcome == "gold").sum()),
+                       restates_true=int(g.restates_true.sum())))
+    fb = pd.DataFrame(fb); fb.to_csv(OUT / "forced_breakdown.csv", index=False)
+    print(pd_[["model", "contrast", "txt"]].to_string()); print(fb.to_string())
     figure(tab, fits)
     pd.set_option("display.width", 250, "display.max_columns", 30)
     print(pd.DataFrame(cen_rows).to_string()); print(tab.to_string()); print(fits.to_string())
