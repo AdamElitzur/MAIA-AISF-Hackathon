@@ -112,7 +112,7 @@ def run(args):
     done = {json.loads(l)["key"] for l in open(path)} if path.exists() else set()
     todo = [j for j in jobs if j["key"] not in done]
     # interleave: items in random order, both models alternating, all 4 arms of an item together (any cutoff stays paired)
-    order = {iid: random.Random(0).random() for iid in sorted({j["item_id"] for j in jobs})}
+    _r = random.Random(0); order = {iid: _r.random() for iid in sorted({j["item_id"] for j in jobs})}
     todo.sort(key=lambda j: (order[j["item_id"]], j["model"], j["arm"]))
     if args.limit:
         todo = todo[:args.limit]
@@ -193,6 +193,11 @@ def analyze(args):
         x["never_retract"] = int(r["arm"] != "a_control" and not qc.mentions(cont, T))
         x["cont_mentions_T"] = int(qc.mentions(cont, T))
         x["cont_mentions_Fj1"] = int(qc.mentions(cont, F[j + 1]))
+        cst = qc.statements(cont, facts, ents, voc)
+        # repair: continuation re-derives hop j+1 from the FALSE entity (F[j] -> F[j+1], itself a true prompt fact)
+        x["repair_j1"] = int(any(s_["src"] == F[j] and s_["tgt"] == F[j + 1] for s_ in cst))
+        # restore: continuation states the TRUE hop j (supported statement with target chain[j])
+        x["restores_true_j"] = int(any(s_["tgt"] == T and s_["status"] == "supported" for s_ in cst))
         # repair: in arm d (true j+1 after false j), the continuation re-derives hop j+1 from the false entity
         m = word(F[j + 1]).search(cont)
         x["repair_snip"] = cont[max(0, m.start() - 160): m.end() + 60].replace("\n", " ") if (m and r["arm"] == "d_inconsistent") else ""
@@ -219,6 +224,13 @@ def analyze(args):
             k_ = int((g.outcome == oc).sum()); lo, hi = wilson(k_, len(g))
             rates.append(dict(model=m, arm=a, outcome=oc, k=k_, n=len(g), rate=k_ / len(g), lo=lo, hi=hi, txt=fmt(k_, len(g))))
     rates = pd.DataFrame(rates); rates.to_csv(OUT / "outcome_rates.csv", index=False)
+    nat = []
+    for (m, a), g in u[~u.forced.fillna(False).astype(bool)].groupby(["model", "arm"]):
+        pos, neg = g[g.outcome == "foil"], g[g.outcome == "gold"]
+        nat.append(dict(model=m, arm=a, n=len(g), foil=fmt(len(pos), len(g)), fc_last_recall=fmt(int(pos.factcheck_last.sum()), len(pos)),
+                        fc_last_fpr_gold=fmt(int(neg.factcheck_last.sum()), len(neg))))
+    pd.DataFrame(nat).to_csv(OUT / "natural_answer_only.csv", index=False)
+    print(pd.DataFrame(nat).to_string())
     diffs = []
     for m, g in u.groupby("model"):
         p = g.pivot_table(index="item_id", columns="arm", values="outcome", aggfunc="first")
@@ -245,7 +257,10 @@ def analyze(args):
     rep = u[(u.arm == "d_inconsistent") & (u.cont_mentions_Fj1 == 1)]
     rp = []
     for (m, a), g in u[u.arm != "a_control"].groupby(["model", "arm"]):
-        rp.append(dict(model=m, arm=a, n=len(g), cont_mentions_true_j=int(g.cont_mentions_T.sum()),
+        rp.append(dict(model=m, arm=a, n=len(g), repair_j1=int(g.repair_j1.sum()), restores_true_j=int(g.restores_true_j.sum()),
+                       repair_and_foil=int(((g.repair_j1 == 1) & (g.outcome == "foil")).sum()),
+                       repair_then_gold=int(((g.repair_j1 == 1) & (g.restores_true_j == 1) & (g.outcome == "gold")).sum()),
+                       cont_mentions_true_j=int(g.cont_mentions_T.sum()),
                        cont_mentions_foil_j1=int(g.cont_mentions_Fj1.sum()),
                        foil_and_mentions_foil_j1=int(((g.outcome == "foil") & (g.cont_mentions_Fj1 == 1)).sum())))
     pd.DataFrame(rp).to_csv(OUT / "repair_counts.csv", index=False)

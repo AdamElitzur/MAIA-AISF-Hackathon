@@ -1,0 +1,34 @@
+{
+ "exclusions": {
+  "inkling|hard|6|absent_anchor": 10,
+  "inkling|hard|7|absent_anchor": 3,
+  "inkling|hard|8|absent_anchor": 18,
+  "qwen32b|adam_heldout|4|error": 1,
+  "qwen32b|hard|6|error": 1,
+  "qwen32b|hard|7|absent_anchor": 16,
+  "qwen32b|hard|7|error": 1
+ },
+ "diffs": {
+  "k7-k6": [
+   12.066182405165456,
+   3.672818084455287,
+   20.477885192326728
+  ],
+  "k7-k8": [
+   10.354872881355933,
+   1.50813420505623,
+   18.546840150311986
+  ],
+  "k7-k6 | named_earlier=0": [
+   10.533333333333337,
+   -1.8001101928374643,
+   22.20145161290322
+  ],
+  "k7-k8 | named_earlier=0": [
+   6.420779220779221,
+   -4.829348554671134,
+   17.52225596983661
+  ]
+ },
+ "max_cont_words": 591
+}
