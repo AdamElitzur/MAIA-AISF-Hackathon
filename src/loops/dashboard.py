@@ -966,9 +966,14 @@ def build():
     except Exception:
         pass
     # --- end extensions lane ---
-    from src.loops.dashboard_guide import SCRIPT, STYLE, organize
-
-    nav, panels = organize(parts, navl)
+    try:  # tabbed layout (src/loops/dashboard_guide.py); loaded by path so running as a script works
+        import importlib.util as _u
+        _spec = _u.spec_from_file_location("dashboard_guide", ROOT / "src/loops/dashboard_guide.py"); _g = _u.module_from_spec(_spec); _spec.loader.exec_module(_g)
+        SCRIPT, STYLE = _g.SCRIPT, _g.STYLE
+        nav, panels = _g.organize(parts, navl)
+    except Exception as _e:
+        SCRIPT, STYLE, nav = "", "", ""
+        panels = f'<p class="note">Tabbed layout unavailable ({E(repr(_e))}); showing all sections.</p>' + "".join(parts)
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
         ("r1", "−47 pp", "Qwen3-1.7B accuracy when the written reasoning is removed"),
         ("r2", "0.28 vs 0.94", "Qwen3-32B: cut half from the end vs delete half at random"),
