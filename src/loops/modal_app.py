@@ -74,7 +74,7 @@ def run(items, loop_order, run_id, engine_timeout=1100):
 
 
 @app.function(image=image, gpu='B200', volumes={'/model': volume}, timeout=1800, cpu=8, memory=65536)
-def forced(items, loop_order, src_run, run_id, engine_timeout=800):
+def forced(items, loop_order, src_run, run_id, engine_timeout=800, mode='forced'):
     """Forced single-letter readouts on saved traces from src_run (pre-answer cut x every edit)."""
     volume.reload()
     work = Path('/work'); (work / 'items.json').write_text(json.dumps(items))
@@ -88,7 +88,7 @@ def forced(items, loop_order, src_run, run_id, engine_timeout=800):
         t0 = time.monotonic()
         try:
             r = subprocess.run(['/usr/bin/python3', str(work / 'runner_forced.py'), str(loops), str(work / 'items.json'),
-                                str(tdir), str(res)], cwd=work, timeout=engine_timeout)
+                                str(tdir), str(res), mode], cwd=work, timeout=engine_timeout)
             statuses[str(loops)] = {'returncode': r.returncode, 'seconds': time.monotonic() - t0}
         except subprocess.TimeoutExpired:
             statuses[str(loops)] = {'status': 'timeout'}
@@ -118,10 +118,10 @@ def main(action: str, items: str = 'data/items.jsonl', orders: str = '0-39,200-2
          output: str = '.runs/loops/varloop-v2.json', src_run: str = ''):
     if action == 'prepare':
         print(json.dumps(prepare.remote(), indent=2)); return
-    if action == 'forced':
-        data = select(items, orders); run_id = time.strftime('forced-%Y%m%d-%H%M%S')
+    if action in ('forced', 'square'):
+        data = select(items, orders); run_id = time.strftime(f'{action}-%Y%m%d-%H%M%S')
         print(f'run_id {run_id}: forced readouts on traces from {src_run}', flush=True)
-        result = forced.remote(data, [int(x) for x in loops.split(',')], src_run, run_id)
+        result = forced.remote(data, [int(x) for x in loops.split(',')], src_run, run_id, mode=action)
         Path(output).parent.mkdir(parents=True, exist_ok=True); Path(output).write_text(json.dumps(result, indent=2) + '\n')
         print(json.dumps({'output': output, 'statuses': result['statuses'], 'rows': len(result['rows'])})); return
     if action != 'run':
