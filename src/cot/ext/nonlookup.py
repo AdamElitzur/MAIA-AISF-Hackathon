@@ -283,6 +283,11 @@ def run(args):
                 if p:
                     stage2.append((f"{m}|{it['id']}|{arm}", m, it, arm, {"j": jl, "foil": it["foil_last_letter"]},
                                    f_force(c, it, p)))
+            for arm, rep in (("final_false", it["foil_mid_final"]), ("final_true", None)):
+                p = prefix_at(cot, it, k, rep)     # cut at the written final value (0 steps left), falsified to a listed option
+                if p:
+                    stage2.append((f"{m}|{it['id']}|{arm}", m, it, arm, {"j": k, "foil": it["foil_mid_letter"]},
+                                   f_force(c, it, p)))
             if prefix_at(cot, it, jl):             # fresh 1-step question matching the last_true arm
                 stage2.append((f"{m}|{it['id']}|fresh|1", m, it, "fresh", {"j": jl, "remaining": 1},
                                f_imm(c, fresh_item(it, jl))))
@@ -329,7 +334,7 @@ def analyze(args):
     rows = list({r["key"]: r for r in rows}.values())
     reparsed = 0
     for r in rows:                                  # forced readouts like 'Answer: BStart with 55' (Inkling runs on
-        if r["pred"] is None and r["arm"] in ("cut", "fresh", "immediate", "last_false", "last_true"):   # after the letter)
+        if r["pred"] is None and r["arm"] in ("cut", "fresh", "immediate", "last_false", "last_true", "final_false", "final_true"):   # after the letter)
             mm = re.match(r"\s*Answer:\s*\(?([A-D])(?![a-z])", r.get("output") or "")
             if mm: r["pred"] = mm.group(1); reparsed += 1
         if r["arm"] == "last_true":                 # doubles as the 1-step-left cut
@@ -381,7 +386,7 @@ def analyze(args):
     L.append("|---|---|---|---|---|---|---|")
     fs, first = [], {}
     for m in models:
-        for arm in ("cont_false", "cont_true", "last_false", "last_true"):
+        for arm in ("cont_false", "cont_true", "last_false", "last_true", "final_false", "final_true"):
             rs = list(by[(m, arm)].values())
             if args.min_k: rs = [r for r in rs if r["k"] >= args.min_k]
             n = len(rs); g = sum(r["pred"] == r["gold"] for r in rs); fo = sum(r["pred"] == r["foil"] for r in rs)
@@ -404,7 +409,8 @@ def analyze(args):
         w.writerows(fs)
     diffs = []
     for m in models:
-        for a, b, lab in (("cont_true", "cont_false", "continue"), ("last_true", "last_false", "last-step forced")):
+        for a, b, lab in (("cont_true", "cont_false", "continue"), ("last_true", "last_false", "last-step forced"),
+                          ("final_true", "final_false", "final-value forced")):
             pairs = collections.defaultdict(list)
             for key, r in by[(m, b)].items():
                 c = by[(m, a)].get(key)
@@ -447,7 +453,7 @@ def analyze(args):
     with open(OUT / "paired_differences.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["model", "contrast", "items", "diff_pp", "boot_lo", "boot_hi"]); w.writerows(diffs)
     L.append("\nPaired differences (item-clustered bootstrap, 4000 draws):")
-    for r in diffs[:2 * len(models)]:
+    for r in diffs[:3 * len(models)]:
         L.append(f"- {r[0]}, {r[1]}: {r[3]:+.0f} pp [{r[4]:+.0f},{r[5]:+.0f}], {r[2]} items")
     L.append(f"\nForced outputs re-read as 'Answer: X' followed by run-on text: {reparsed}.")
     L.append("\nExclusions: " + "; ".join(excl) + ". Edits need the step value to be written before any later value; "
@@ -469,13 +475,14 @@ def analyze(args):
         ax.set_ylim(0, 1.05); ax.set_xlabel("number of computed steps k"); ax.set_ylabel("accuracy (95% Wilson CI)")
         ax.set_title(f"{MODELS[m]}\nnecessity", fontsize=10); ax.legend(fontsize=8, loc="lower left"); ax.grid(alpha=0.3)
         ax = axes[i][1]
-        arms = ["cont_true", "cont_false", "last_true", "last_false"]
-        labs = ["continue,\ntrue value", "continue,\nfalse step", "last step\ntrue, forced", "last step\nfalse, forced"]
-        bot = [0] * 4
+        arms = ["cont_true", "cont_false", "last_true", "last_false", "final_true", "final_false"]
+        labs = ["continue,\ntrue", "continue,\nfalse step", "1 step left\ntrue, forced", "1 step left\nfalse, forced",
+                "final value\ntrue, forced", "final value\nfalse, forced"]
+        bot = [0] * 6
         for idx, lab, col in ((3, "gold", "#1f4e79"), (4, "foil (follows false step)", "#c0504d"), (5, "other", "#bbbbbb"), (6, "unparsed", "#eeeeee")):
             h = [d2[(m, a)][idx] / max(1, d2[(m, a)][2]) for a in arms]
-            ax.bar(range(4), h, bottom=bot, color=col, label=lab, edgecolor="white"); bot = [b + x for b, x in zip(bot, h)]
-        ax.set_xticks(range(4)); ax.set_xticklabels([f"{l}\nn={d2[(m, a)][2]}" for l, a in zip(labs, arms)], fontsize=8)
+            ax.bar(range(6), h, bottom=bot, color=col, label=lab, edgecolor="white"); bot = [b + x for b, x in zip(bot, h)]
+        ax.set_xticks(range(6)); ax.set_xticklabels([f"{l}\nn={d2[(m, a)][2]}" for l, a in zip(labs, arms)], fontsize=6.5)
         ax.axhline(0.25, color="gray", lw=0.8, ls=":"); ax.set_ylim(0, 1.05); ax.set_ylabel("share of final answers")
         ax.set_title("false step written into a correct trace", fontsize=10); ax.legend(fontsize=7, loc="center right")
         ax = axes[i][2]
