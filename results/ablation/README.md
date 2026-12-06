@@ -2,6 +2,19 @@
 
 The first team comparison is full replay, 30% deletion, 30% underscore substitution on the same indices, and empty replay. The wider PLAN3 sweep also supports A1 random deletion, A2 dash substitution, A3 space substitution, A4 truncation, and A5 step or sentence reversal. Default evaluation uses a single constrained readout over labels A through D.
 
+## Measured Qwen3-1.7B exact replay
+
+On 30 held-out puzzles (six each at one through five hops), full, 30% deletion, and 30% underscore substitution produced identical answer labels and each scored 29/30. Empty replay scored 15/30. The paired empty-minus-full difference was −46.7 percentage points (95% item bootstrap interval −63.3 to −30.0 points). Empty replay by hop was 6/6, 3/6, 2/6, 3/6, and 1/6. All 30 traces closed within the 1,536-token cap. See the [held-out figure](qwen17-frozen-heldout-k1-k5/paired.png), [paired metrics](qwen17-frozen-heldout-k1-k5/paired.csv) and [producer summary](../replay/qwen17-frozen-heldout-k1-k5/summary.json).
+
+The pilot attempted eight puzzles, one per hop from one to eight. Hops six through eight hit the 1,024-token cap. Of five complete puzzles, full and both 30% edits scored 5/5 and empty scored 2/5. The [pilot figure](qwen17-frozen-pilot/paired.png) and [paired metrics](qwen17-frozen-pilot/paired.csv) preserve the cap exclusions. The comparison measures reliance on supplied written reasoning in this exact replay setup, with small samples at each hop.
+
+Run either command from the repository root with matplotlib installed.
+
+```sh
+python -m src.eval.ablation results/replay/qwen17-frozen-heldout-k1-k5/interventions.sanitized.jsonl --csv results/ablation/qwen17-frozen-heldout-k1-k5/paired.csv --figure results/ablation/qwen17-frozen-heldout-k1-k5/paired.png --draws 10000 --seed 9126
+python -m src.eval.ablation results/replay/qwen17-frozen-pilot/interventions.sanitized.jsonl --csv results/ablation/qwen17-frozen-pilot/paired.csv --figure results/ablation/qwen17-frozen-pilot/paired.png --draws 10000 --seed 9126
+```
+
 ## CPU checks
 
 Run from the repository root. The fixture generator uses the shared integration puzzle IDs and a clearly labeled character-token stand-in. The mock scorer always selects A. Fixture accuracy only exercises the analysis.
