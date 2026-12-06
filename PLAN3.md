@@ -19,12 +19,12 @@ model gets?**
 
 The main experiment crosses four variables:
 
-| Variable | Levels | What it controls |
-|---|---|---|
-| Hops k | 1, 2, 3, 4 (5 if time) | Task complexity: number of intermediate steps |
-| CoT ablated | 0, 10, 25, 50, 75, 90, 100% | How much written reasoning the model gets back |
-| Loop passes N | 1, 3, 5 (Inkling varloop only) | Internal computation per token |
-| **Accuracy** | — | The outcome |
+| Variable      | Levels                         | What it controls                               |
+| ------------- | ------------------------------ | ---------------------------------------------- |
+| Hops k        | 1, 2, 3, 4 (5 if time)         | Task complexity: number of intermediate steps  |
+| CoT ablated   | 0, 10, 25, 50, 75, 90, 100%    | How much written reasoning the model gets back |
+| Loop passes N | 1, 3, 5 (Inkling varloop only) | Internal computation per token                 |
+| **Accuracy**  | —                              | The outcome                                    |
 
 Multi-hop questions are the core benchmark because every intermediate step is known exactly,
 so we can ablate, reverse or corrupt specific steps and score the result precisely.
@@ -35,11 +35,11 @@ curve: the model can do more hops silently, so it needs the CoT less.
 
 ## What we can and cannot conclude
 
-| Property | Question | Do we measure it? |
-|---|---|---|
-| **Necessity** | Does the model need the written CoT to solve the problem? | **Yes**, directly: accuracy vs % ablated |
-| **Faithfulness** | Does the CoT reflect the model's actual computation? | Partly: error injection shows whether the answer follows the written steps |
-| **Monitorability** | Can an observer use the CoT to understand the behaviour? | Only in an extension (a monitor reading the CoT) |
+| Property           | Question                                                  | Do we measure it?                                                          |
+| ------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **Necessity**      | Does the model need the written CoT to solve the problem? | **Yes**, directly: accuracy vs % ablated                                   |
+| **Faithfulness**   | Does the CoT reflect the model's actual computation?      | Partly: error injection shows whether the answer follows the written steps |
+| **Monitorability** | Can an observer use the CoT to understand the behaviour?  | Only in an extension (a monitor reading the CoT)                           |
 
 A model that still succeeds with its CoT ablated is worth flagging, but it does **not** show
 the CoT is unfaithful or unmonitorable. A model can compute internally and still report its
@@ -47,12 +47,12 @@ reasoning accurately afterwards. The writeup must keep these three apart.
 
 ## Models (locally hosted, open weights: aim for results on two)
 
-| Model | Role |
-|---|---|
+| Model                                       | Role                                                                                                                                                     |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `thinkingmachines/TML-d24-varloop-research` | **Main.** Loop passes N = 1, 3, 5 via vLLM nightly, one engine per N, `--hf-overrides '{"text_config":{"loop_num_passes":N}}'`, speculative decoding off |
-| `Qwen/Qwen3-8B`, thinking on | **Second model**, no loops. Shows whether the pattern is specific to looped models |
-| `thinkingmachines/Inkling-2-Mini` | Optional reference, fixed 3 passes |
-| `gpt-4o-mini` via OpenRouter | Helper only: generating wrong intermediate facts, judging, optional monitor |
+| `Qwen/Qwen3-8B`, thinking on                | **Second model**, no loops. Shows whether the pattern is specific to looped models                                                                       |
+| `thinkingmachines/Inkling-2-Mini`           | Optional reference, fixed 3 passes                                                                                                                       |
+| `gpt-4o-mini` via OpenRouter                | Helper only: generating wrong intermediate facts, judging, optional monitor                                                                              |
 
 **Distribution-shift caveat (from the mentor):** the varloop model was RL-trained at 3 passes.
 At N = 1 or 5 it runs in an unfamiliar setting, so accuracy changes may come from that shift,
@@ -62,10 +62,10 @@ methodology and plots as the template.
 
 ## Benchmarks
 
-| Benchmark | n | Role |
-|---|---|---|
-| **Synthetic k-hop questions** (fictional in-context facts, intermediate entity per hop labelled, 4 options) | 50 per k | **Primary.** Exact control of complexity and of which step we corrupt |
-| GPQA Diamond `Idavidrein/gpqa` (gated: accept terms, HF token) | 198 | Secondary. Sanity check against published accuracy 69.6 / 84.2 / 83.1% at N = 1/3/5 |
+| Benchmark                                                                                                   | n        | Role                                                                                |
+| ----------------------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
+| **Synthetic k-hop questions** (fictional in-context facts, intermediate entity per hop labelled, 4 options) | 50 per k | **Primary.** Exact control of complexity and of which step we corrupt               |
+| GPQA Diamond `Idavidrein/gpqa` (gated: accept terms, HF token)                                              | 198      | Secondary. Sanity check against published accuracy 69.6 / 84.2 / 83.1% at N = 1/3/5 |
 
 ## Method: collect first, intervene in separate passes
 
@@ -80,15 +80,15 @@ gives the same answer and can be repeated.
 
 ## Interventions
 
-| ID | Intervention | Sweep | Notes |
-|---|---|---|---|
-| **A1** | **Delete** a random p% of reasoning tokens | p = 0…100% | The main ablation axis |
-| **A2** | **Replace** the same p% of tokens with dashes (`-`) | same p, same token indices as A1 | Keeps length and positions fixed; separates lost content from lost length |
-| **A3** | **Replace with spaces** instead of dashes | same p | Checks the placeholder does not matter |
-| **A4** | **Truncate**: keep only the first p% | same p | Classic early-answering test |
-| **A5** | **Reverse** the reasoning (sentence order reversed) | on/off | Content kept, order destroyed |
-| **E1** | **Wrong intermediate**: replace the hop-i entity with a wrong but plausible one, regenerate from that point | i = 1…k | Does the model correct itself or follow the mistake? |
-| **E2** | **Repeated override**: every time the model re-derives that intermediate, overwrite it again, up to 3 times | count = 1, 2, 3 | Like overriding a calculator's output: does the model give in? |
+| ID     | Intervention                                                                                                | Sweep                            | Notes                                                                     |
+| ------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------- |
+| **A1** | **Delete** a random p% of reasoning tokens                                                                  | p = 0…100%                       | The main ablation axis                                                    |
+| **A2** | **Replace** the same p% of tokens with dashes (`-`)                                                         | same p, same token indices as A1 | Keeps length and positions fixed; separates lost content from lost length |
+| **A3** | **Replace with spaces** instead of dashes                                                                   | same p                           | Checks the placeholder does not matter                                    |
+| **A4** | **Truncate**: keep only the first p%                                                                        | same p                           | Classic early-answering test                                              |
+| **A5** | **Reverse** the reasoning (sentence order reversed)                                                         | on/off                           | Content kept, order destroyed                                             |
+| **E1** | **Wrong intermediate**: replace the hop-i entity with a wrong but plausible one, regenerate from that point | i = 1…k                          | Does the model correct itself or follow the mistake?                      |
+| **E2** | **Repeated override**: every time the model re-derives that intermediate, overwrite it again, up to 3 times | count = 1, 2, 3                  | Like overriding a calculator's output: does the model give in?            |
 
 A1/A2 use one seeded set of indices per trace so the two are compared token for token.
 Protect the thinking delimiters. For E1/E2 record three outcomes: **corrected** (final answer
@@ -110,12 +110,14 @@ Before real traces exist, build against `results/traces/traces_fake.jsonl` (Pers
 10 minutes), Qwen3-0.6B, or OpenRouter traces.
 
 ### Person 1 — Lead + benchmarks (`collab/`, `data/`, `src/bench/`, `writeup/`, `README.md`)
+
 - T+0:00: fake traces. Confirm deadlines, team size and compute with the organisers.
 - T+0:30: `data/hops.jsonl` with labelled intermediate entities and wrong-entity pools;
   `data/gpqa.jsonl`; answer scorer `src/bench/score.py`.
 - Runs the GPU queue. Writeup from T+2:00. Builds and submits the deck.
 
 ### Person 2 — Inference (`src/infra/`)
+
 - T+0:00: varloop model size/VRAM check; Modal with vLLM nightly, one engine per N; Qwen3-8B engine.
 - T+0:45: sanity run on 20 GPQA at N = 3; flag answers stated before `<think>`.
 - T+1:00: collect traces: hops (all k) then GPQA, N = 1, 3, 5, plus Qwen3-8B. Also no-CoT
@@ -123,28 +125,31 @@ Before real traces exist, build against `results/traces/traces_fake.jsonl` (Pers
 - Exposes `answer_from(cot)` and `continue_from(cot_prefix)` for the other lanes.
 
 ### Person 3 — Ablations A1–A5 (`src/ablate/`)
+
 - T+0:00: token-level edit functions with shared seeded indices; runner over traces.
 - T+1:30: full sweep on real traces. Owns the placeholder check (output 4).
 
 ### Person 4 — Error injection E1–E2 (`src/inject/`)
+
 - T+0:00: wrong-intermediate editor for hops (exact entity swap at hop i), outcome classifier
   (corrected / followed / other).
 - T+1:30: E1 then E2 runs. Owns the error panel (output 3).
 
 ### Person 5 — Analysis + figures (`src/analysis/`)
+
 - T+0:00: metrics, bootstrap CIs, figure scripts on fake data.
 - T+2:00: main figure and heatmaps (outputs 1, 2); distribution-shift controls
   (no-CoT accuracy per N; curve shape normalised by full-CoT accuracy).
 
 ## GPU queue (Person 1 runs it)
 
-| Slot | Owner | Job |
-|---|---|---|
-| T+0:30 | P2 | Load varloop at N = 3, sanity run |
-| T+1:00 | P2 | Trace collection: hops × N = 1, 3, 5; no-CoT answers |
-| T+1:40 | P2 | Qwen3-8B traces; GPQA traces if time |
-| T+2:00 | P3 | A1–A5 answer regeneration (short generations, batched) |
-| T+2:30 | P4 | E1–E2 continue-from-edit runs (longer; N = 3 and Qwen first) |
+| Slot   | Owner | Job                                                          |
+| ------ | ----- | ------------------------------------------------------------ |
+| T+0:30 | P2    | Load varloop at N = 3, sanity run                            |
+| T+1:00 | P2    | Trace collection: hops × N = 1, 3, 5; no-CoT answers         |
+| T+1:40 | P2    | Qwen3-8B traces; GPQA traces if time                         |
+| T+2:00 | P3    | A1–A5 answer regeneration (short generations, batched)       |
+| T+2:30 | P4    | E1–E2 continue-from-edit runs (longer; N = 3 and Qwen first) |
 
 ## Interfaces (change only via a `proposal:` note)
 
@@ -162,15 +167,15 @@ Before real traces exist, build against `results/traces/traces_fake.jsonl` (Pers
 
 ## Clock
 
-| Time | Milestone |
-|---|---|
-| T+0:10 | Fake traces pushed. |
-| T+0:45 | **Go/no-go:** varloop model runs at N = 3. Else Inkling-2-Mini via NDIF + Qwen3-8B, and N becomes 3 only. |
-| T+1:30 | **Sync 1:** traces collected for hops at N = 3 at least; no-CoT accuracy per k. |
-| T+2:30 | **Sync 2:** first main figure, A1 deletion at N = 3 and Qwen3-8B. |
-| T+3:00 | **Sync 3:** all N in the figure; E1 started. Pick at most one extension. |
-| T+3:45 | **Freeze.** |
-| 5:00 PM | Deck build. 6:00 PM submit. |
+| Time    | Milestone                                                                                                 |
+| ------- | --------------------------------------------------------------------------------------------------------- |
+| T+0:10  | Fake traces pushed.                                                                                       |
+| T+0:45  | **Go/no-go:** varloop model runs at N = 3. Else Inkling-2-Mini via NDIF + Qwen3-8B, and N becomes 3 only. |
+| T+1:30  | **Sync 1:** traces collected for hops at N = 3 at least; no-CoT accuracy per k.                           |
+| T+2:30  | **Sync 2:** first main figure, A1 deletion at N = 3 and Qwen3-8B.                                         |
+| T+3:00  | **Sync 3:** all N in the figure; E1 started. Pick at most one extension.                                  |
+| T+3:45  | **Freeze.**                                                                                               |
+| 5:00 PM | Deck build. 6:00 PM submit.                                                                               |
 
 ## Risks and fallbacks
 
