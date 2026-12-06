@@ -50,6 +50,7 @@ def prep():
             body = c[k-1][len(c[k-3]):]; body = word(g[k-2]).sub(f[k-2], body); body = word(g[k-1]).sub(f[k-1], body)
             p["false2"] = c[k-3] + body
         p["false1"] = p["false"]
+        txt = tr[(m, i)][p["src"]]; mm = re.search(r"Answer:\s*\(?[A-D]", txt); p["full"] = txt[:mm.start()] if mm else txt  # whole own correct trace
     sel2 = []
     for k in (5, 6, 7, 8):
         sel2 += [i for i in items if len(items[i]["chain"])-1 == k and all((m, i) in P and "false2" in P[(m, i)] for m in MODELS)][:8]
@@ -91,7 +92,7 @@ def run():
         except Exception as ex: print("ERR", key, str(ex)[:150], flush=True); return
         row = dict(key=key, model=m, item_id=i, k=len(it["chain"])-1, arm=a, gold=it["answer"], foil=p["foil"], prefix=pre, **e)
         with lock: fh.write(json.dumps(row, ensure_ascii=False)+"\n"); fh.flush()
-    jobs = [(m, i, a) for i in sel for a in ARMS + ["false2_d2"] for m in MODELS]
+    jobs = [(m, i, a) for i in sel for a in (["full"] if sys.argv[2:] == ["full"] else ARMS + ["false2_d2"]) for m in MODELS]
     with cf.ThreadPoolExecutor(12) as ex: list(ex.map(one, jobs))
     print("done", flush=True)
 
@@ -111,7 +112,7 @@ def analyze():
     rows = [json.loads(l) for l in open(RUN)]
     with gzip.open(OUT/"rows.jsonl.gz", "wt") as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False)+"\n")
-    AR = ARMS + ["false2_d2"]; cell = collections.defaultdict(dict)
+    AR = ARMS + ["false2_d2", "full"]; cell = collections.defaultdict(dict)
     for r in rows: cell[(r["model"], r["arm"])][r["item_id"]] = r
     fs = lambda x, n: f"{x}/{n} ({x/n:.2f}) [{wilson(x,n)[0]:.2f},{wilson(x,n)[1]:.2f}]" if n else "-"
     w = csv.writer(open(OUT/"sb_resample.csv", "w", newline="")); hdr = ["model", "arm", "n", "flagged", "base_gold", "base_foil", "base_other", "base_unparsed",
@@ -151,7 +152,7 @@ def analyze():
                     ax.bar(xpos, p, 0.45, color=C[m], alpha=1 if si else .45, hatch=hatch, edgecolor="k", lw=.4)
                     ax.errorbar(xpos, p, [[max(0, p-lo)], [max(0, hi-p)]], color="k", lw=.8, capsize=2)
                     ax.text(xpos, min(hi, 1)+.02, f"{xv}/{n}", ha="center", fontsize=6, rotation=90)
-        ax.set_xticks([ai*2.4+0.8 for ai in range(len(AR))]); ax.set_xticklabels(["true trace", "1 false\nlast step", "2 agreeing false\n(check last step)", "2 agreeing false\n(check last 2)"], fontsize=8)
+        ax.set_xticks([ai*2.4+0.8 for ai in range(len(AR))]); ax.set_xticklabels(["true trace", "1 false\nlast step", "2 agreeing false\n(check last step)", "2 agreeing false\n(check last 2)", "whole own\ncorrect trace"], fontsize=8)
         ax.set_title(title, fontsize=10); ax.set_ylim(0, 1.25)
         for s in ("top", "right"): ax.spines[s].set_visible(False)
     axs[0].set_ylabel("rate (Wilson 95%)")

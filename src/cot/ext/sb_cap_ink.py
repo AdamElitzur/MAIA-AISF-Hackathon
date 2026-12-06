@@ -52,9 +52,12 @@ def wilson(x, n, z=1.96):
 
 def report():
     import csv
-    rows = [json.loads(l) for l in open(RAW)]
-    with gzip.open(OUT / "rows.jsonl.gz", "wt") as f:
-        for r in rows: f.write(json.dumps(r) + "\n")
+    if RAW.exists():
+        rows = [json.loads(l) for l in open(RAW)]
+        with gzip.open(OUT / "rows.jsonl.gz", "wt") as f:
+            for r in rows: f.write(json.dumps(r) + "\n")
+    else:
+        rows = [json.loads(l) for l in gzip.open(OUT / "rows.jsonl.gz", "rt")]
     cells = {}
     for r in rows:
         cells.setdefault((r["mode"], r["k"], r["trigger"]), []).append(r)
