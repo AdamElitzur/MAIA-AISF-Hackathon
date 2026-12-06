@@ -28,6 +28,32 @@ def last_ent(text, it):
     return best[1]
 
 
+def _n(text, e):
+    return len(re.findall(r"\b" + re.escape(e) + r"\b", text, flags=re.I))
+
+
+_OPTS = {}
+
+
+def _options(item_id):
+    if not _OPTS:
+        for l in open("data/items.jsonl"):
+            r = json.loads(l); o = r["options"]
+            _OPTS[r["item_id"]] = list(o.values()) if isinstance(o, dict) else list(o)
+    return _OPTS.get(item_id, [])
+
+
+def clean_cut(text, it):
+    """Pre-answer cut is clean: last written chain entity is hop k-1 AND no answer is written.
+    "Answer written" = the gold or foil final entity is mentioned more often than any other option entity,
+    so a plain listing of all four options does not count, but "X studied at <gold> academy" does."""
+    if last_ent(text, it) != it["k"] - 1:
+        return False
+    gold, foil = it["chain"][-1], it["meta"]["distractor_chains"][0][-1]
+    base = max([_n(text, x) for x in _options(it["id"]) if x not in (gold, foil)] or [0])
+    return _n(text, gold) <= base and _n(text, foil) <= base
+
+
 def bar(ax, x, x_n, n, color, label=None, i=0):
     p = x_n / n if n else 0
     lo, hi = wilson(x_n, n)
@@ -83,7 +109,7 @@ def main():
             if r["outcome"] not in ("correct", "followed", "other"):
                 continue
             it = items[r["item_id"]]
-            if last_ent(r["cot_edited"], it) != it["k"] - 1:
+            if not clean_cut(r["cot_edited"], it):
                 continue
             j = 2 if r["op"] == "true_preanswer" else (0 if it["k"] - r["hop"] == 1 else 1)
             c[j][0] += r["outcome"] == "followed" if j < 2 else (r["pred"] == r.get("implied")); c[j][1] += 1
