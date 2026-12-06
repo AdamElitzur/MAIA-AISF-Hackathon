@@ -131,6 +131,13 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(run.main(self.args + ['--mock', '--max-requests', '2']), 2)
         self.assertEqual(run.main(self.args + ['--mock', '--resume']), 2)
 
+    def test_resume_recovers_only_an_incomplete_final_row(self):
+        self.assertEqual(run.main(self.args + ['--mock', '--max-requests', '2']), 2)
+        with (self.out / 'interventions.jsonl').open('ab') as stream:
+            stream.write(b'{"incomplete":')
+        self.assertEqual(run.main(self.args + ['--mock', '--resume']), 2)
+        self.assertEqual(len(list(run.read_rows(self.out / 'interventions.jsonl'))), 4)
+
     def test_invalid_answer_exact_prefix_and_inference_errors(self):
         class Backend:
             def answer_batch(self, requests):
