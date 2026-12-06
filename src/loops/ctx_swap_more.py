@@ -22,9 +22,11 @@ def run(name, runs, out, workers):
     traces = [json.loads(l) for l in open(pathlib.Path(runs) / f"{name}.jsonl")]
     traces = [t for t in traces if t["arm"] == "trace" and t.get("correct") and t.get("cot")]
     m = get_model(name)
-    sink = open(pathlib.Path(out) / f"{name}.jsonl", "a")
+    path = pathlib.Path(out) / f"{name}.jsonl"
+    done = {r["item_id"] for r in map(json.loads, open(path))} if path.exists() else set()  # resume: skip finished items
+    sink = open(path, "a")
     jobs = []
-    for t in traces:
+    for t in [t for t in traces if t["item_id"] not in done]:
         it = its[t["item_id"]]
         b = build(t["cot"], it, it["k"] - 2)
         swapped = ctx_swap(it)
