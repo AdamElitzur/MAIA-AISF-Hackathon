@@ -31,6 +31,7 @@ M = [
  ("04_arjun_ablation", "results/injection/staged/fig_staged.png", "Staged design: lookup strong; arithmetic mid-chain null; closed-book unscoreable."),
  ("04_arjun_ablation", "results/ablation/shared_or-plan3/paired.png", "Shared ablation, plan-3 set."),
  ("05_milly_loops", "results/loops/square/fig_square.png", "Native Inkling square: % removed × 1/3/5 passes, end-cut vs random. Exact."),
+ ("05_milly_loops", "results/loops/prompt_swap/fig_prompt_swap.png", "Native Inkling prompt swap (run prompt_swap-20261206-160307, Lead-audited): a written conclusion wins (full reasoning 80/80 and 78/80 follow it); without one the prompt wins (pre-answer cut 73/80 at 3 passes vs 58/80 at 1). Exact."),
  ("05_milly_loops", "results/loops/steps_removed/fig_steps_removed.png", "Hops done without CoT (steps-removed sweep, 5 models)."),
  ("05_milly_loops", "results/loops/fig_loops.png", "Inkling 1 vs 3 passes, forced pre-answer readout. Exact."),
  ("05_milly_loops", "results/loops/pass3_partial/fig_loops.png", "Pass-3 partial run."),
