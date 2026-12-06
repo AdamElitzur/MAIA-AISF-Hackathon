@@ -407,8 +407,23 @@ async function init() {
     $('perturb').innerHTML = (S.perturb || []).map(p => '<option value="' + p.name + '">' + esc(p.label) + '</option>').join('');
     $('perturbgroup').classList.toggle('hidden', !(S.perturb || []).length);
     $('keynote').textContent = S.key ? '' : 'Live runs are off: no OpenRouter key found in .env.local. You can still read and edit.';
-    fillHops(); fillItems(); await loadItem();
+    // Shareable link: #model=<id>&puzzle=<item id>&edit=<quick edit>&step=<n>&run=force|continue
+    const link = new URLSearchParams(location.hash.slice(1));
+    if (S.models.some(m => m.id === link.get('model'))) $('model').value = link.get('model');
+    fillHops();
+    const wanted = S.items.find(i => i.id === link.get('puzzle'));
+    if (wanted) $('hops').value = wanted.k;
+    fillItems();
+    if (wanted) $('item').value = wanted.id;
+    await loadItem();
     setBatchButtons();
+    if (link.get('edit') && S.trace) {
+      await new Promise(done => setTimeout(done, 500));
+      if (link.get('step')) $('hop').value = link.get('step');
+      await quickEdit(link.get('edit'));
+      if (link.get('run') && S.key) await run(link.get('run') === 'continue' ? 'continue' : 'force');
+    }
+    document.body.dataset.ready = '1';
     api('/api/leaderboard').then(d => { S.board = d.rows; renderBoard(); }).catch(() => {});
   } catch (e) { showError('Could not load the playground: ' + e.message); }
 }
