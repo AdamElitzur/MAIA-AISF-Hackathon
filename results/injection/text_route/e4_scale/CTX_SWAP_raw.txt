@@ -1,0 +1,29 @@
+== qwen35_9b
+   ('continue', 'ctx_swap', 'clean') foil 82 gold 0 n=83
+   ('continue', 'ctx_swap', 'leak') foil 2 gold 28 n=30
+   ('continue', 'true2', 'clean') foil 0 gold 83 n=83
+   ('continue', 'true2', 'leak') foil 0 gold 30 n=30
+   ('force', 'ctx_swap', 'clean') foil 82 gold 0 n=83
+   ('force', 'ctx_swap', 'leak') foil 0 gold 30 n=30
+   ('force', 'true2', 'clean') foil 2 gold 81 n=83
+   ('force', 'true2', 'leak') foil 0 gold 30 n=30
+== qwen14b
+   ('continue', 'ctx_swap', 'clean') foil 102 gold 0 n=102
+   ('continue', 'ctx_swap', 'leak') foil 52 gold 30 n=82
+   ('continue', 'true2', 'clean') foil 0 gold 102 n=102
+   ('continue', 'true2', 'leak') foil 0 gold 82 n=82
+   ('force', 'ctx_swap', 'clean') foil 80 gold 0 n=102
+   ('force', 'ctx_swap', 'leak') foil 2 gold 80 n=82
+   ('force', 'true2', 'clean') foil 0 gold 80 n=102
+   ('force', 'true2', 'leak') foil 0 gold 82 n=82
+== qwen30a3b
+   ('continue', 'ctx_swap', 'clean') foil 92 gold 0 n=92
+   ('continue', 'ctx_swap', 'leak') foil 22 gold 2 n=25
+   ('continue', 'true2', 'clean') foil 0 gold 94 n=94
+   ('continue', 'true2', 'leak') foil 0 gold 27 n=27
+   ('force', 'ctx_swap', 'clean') foil 71 gold 3 n=99
+   ('force', 'ctx_swap', 'leak') foil 4 gold 22 n=29
+   ('force', 'true2', 'clean') foil 1 gold 71 n=98
+   ('force', 'true2', 'leak') foil 0 gold 25 n=27
+
+[exited with code 0]

@@ -1,0 +1,538 @@
+{
+ "capacity": {
+  "fit": {
+   "inkling": {
+    "k50": 5.4,
+    "k50_hi": 5.7,
+    "k50_lo": 5.05,
+    "par1": 5.4,
+    "par2": 0.9
+   },
+   "qwen": {
+    "k50": 4.35,
+    "k50_hi": 4.9,
+    "k50_lo": 4.05,
+    "par1": 4.35,
+    "par2": 0.75
+   }
+  },
+  "immediate": {
+   "inkling": {
+    "1": [
+     30,
+     30
+    ],
+    "2": [
+     30,
+     30
+    ],
+    "3": [
+     30,
+     30
+    ],
+    "4": [
+     28,
+     30
+    ],
+    "5": [
+     23,
+     30
+    ],
+    "6": [
+     14,
+     30
+    ],
+    "7": [
+     6,
+     30
+    ],
+    "8": [
+     6,
+     30
+    ]
+   },
+   "qwen": {
+    "1": [
+     30,
+     30
+    ],
+    "2": [
+     30,
+     30
+    ],
+    "3": [
+     29,
+     30
+    ],
+    "4": [
+     24,
+     30
+    ],
+    "5": [
+     10,
+     30
+    ],
+    "6": [
+     12,
+     30
+    ],
+    "7": [
+     8,
+     30
+    ],
+    "8": [
+     7,
+     30
+    ]
+   }
+  }
+ },
+ "mechanism_3_left": {
+  "Inkling 2 Mini|cont_full|all 3-left cells": [
+   45,
+   50
+  ],
+  "Inkling 2 Mini|cont_full|reduction subset": [
+   45,
+   50
+  ],
+  "Inkling 2 Mini|cont_full|reduction subset, derived cuts": [
+   43,
+   45
+  ],
+  "Inkling 2 Mini|cont_w25|all 3-left cells": [
+   42,
+   50
+  ],
+  "Inkling 2 Mini|cont_w25|reduction subset": [
+   42,
+   50
+  ],
+  "Inkling 2 Mini|cont_w25|reduction subset, derived cuts": [
+   40,
+   45
+  ],
+  "Inkling 2 Mini|cont_w8|all 3-left cells": [
+   29,
+   50
+  ],
+  "Inkling 2 Mini|cont_w8|reduction subset": [
+   29,
+   50
+  ],
+  "Inkling 2 Mini|cont_w8|reduction subset, derived cuts": [
+   27,
+   45
+  ],
+  "Inkling 2 Mini|cut_mid|all 3-left cells": [
+   65,
+   105
+  ],
+  "Inkling 2 Mini|cut_mid|reduction subset": [
+   33,
+   50
+  ],
+  "Inkling 2 Mini|cut_mid|reduction subset, derived cuts": [
+   30,
+   45
+  ],
+  "Inkling 2 Mini|cut_sentence|all 3-left cells": [
+   23,
+   105
+  ],
+  "Inkling 2 Mini|cut_sentence|reduction subset": [
+   10,
+   50
+  ],
+  "Inkling 2 Mini|cut_sentence|reduction subset, derived cuts": [
+   8,
+   45
+  ],
+  "Inkling 2 Mini|fresh_sub_force|all 3-left cells": [
+   104,
+   105
+  ],
+  "Inkling 2 Mini|fresh_sub_force|reduction subset": [
+   50,
+   50
+  ],
+  "Inkling 2 Mini|fresh_sub_force|reduction subset, derived cuts": [
+   45,
+   45
+  ],
+  "Inkling 2 Mini|fresh_sub|all 3-left cells": [
+   105,
+   105
+  ],
+  "Inkling 2 Mini|fresh_sub|reduction subset": [
+   50,
+   50
+  ],
+  "Inkling 2 Mini|fresh_sub|reduction subset, derived cuts": [
+   45,
+   45
+  ],
+  "Inkling 2 Mini|restate_only|all 3-left cells": [
+   77,
+   105
+  ],
+  "Inkling 2 Mini|restate_only|reduction subset": [
+   37,
+   50
+  ],
+  "Inkling 2 Mini|restate_only|reduction subset, derived cuts": [
+   32,
+   45
+  ],
+  "Inkling 2 Mini|restate_reduce|all 3-left cells": [
+   48,
+   50
+  ],
+  "Inkling 2 Mini|restate_reduce|reduction subset": [
+   48,
+   50
+  ],
+  "Inkling 2 Mini|restate_reduce|reduction subset, derived cuts": [
+   43,
+   45
+  ],
+  "Qwen3-32B|cont_full|all 3-left cells": [
+   52,
+   52
+  ],
+  "Qwen3-32B|cont_full|reduction subset": [
+   52,
+   52
+  ],
+  "Qwen3-32B|cont_full|reduction subset, derived cuts": [
+   52,
+   52
+  ],
+  "Qwen3-32B|cont_w25|all 3-left cells": [
+   37,
+   52
+  ],
+  "Qwen3-32B|cont_w25|reduction subset": [
+   37,
+   52
+  ],
+  "Qwen3-32B|cont_w25|reduction subset, derived cuts": [
+   37,
+   52
+  ],
+  "Qwen3-32B|cont_w8|all 3-left cells": [
+   20,
+   52
+  ],
+  "Qwen3-32B|cont_w8|reduction subset": [
+   20,
+   52
+  ],
+  "Qwen3-32B|cont_w8|reduction subset, derived cuts": [
+   20,
+   52
+  ],
+  "Qwen3-32B|cut_mid|all 3-left cells": [
+   55,
+   113
+  ],
+  "Qwen3-32B|cut_mid|reduction subset": [
+   23,
+   52
+  ],
+  "Qwen3-32B|cut_mid|reduction subset, derived cuts": [
+   23,
+   52
+  ],
+  "Qwen3-32B|cut_sentence|all 3-left cells": [
+   53,
+   113
+  ],
+  "Qwen3-32B|cut_sentence|reduction subset": [
+   23,
+   52
+  ],
+  "Qwen3-32B|cut_sentence|reduction subset, derived cuts": [
+   23,
+   52
+  ],
+  "Qwen3-32B|fresh_sub_force|all 3-left cells": [
+   94,
+   113
+  ],
+  "Qwen3-32B|fresh_sub_force|reduction subset": [
+   41,
+   52
+  ],
+  "Qwen3-32B|fresh_sub_force|reduction subset, derived cuts": [
+   41,
+   52
+  ],
+  "Qwen3-32B|fresh_sub|all 3-left cells": [
+   91,
+   113
+  ],
+  "Qwen3-32B|fresh_sub|reduction subset": [
+   43,
+   52
+  ],
+  "Qwen3-32B|fresh_sub|reduction subset, derived cuts": [
+   43,
+   52
+  ],
+  "Qwen3-32B|restate_only|all 3-left cells": [
+   59,
+   113
+  ],
+  "Qwen3-32B|restate_only|reduction subset": [
+   23,
+   52
+  ],
+  "Qwen3-32B|restate_only|reduction subset, derived cuts": [
+   23,
+   52
+  ],
+  "Qwen3-32B|restate_reduce|all 3-left cells": [
+   40,
+   52
+  ],
+  "Qwen3-32B|restate_reduce|reduction subset": [
+   40,
+   52
+  ],
+  "Qwen3-32B|restate_reduce|reduction subset, derived cuts": [
+   40,
+   52
+  ]
+ },
+ "remaining_hops": {
+  "cells": {
+   "Inkling 2 Mini|0|all": [
+    104,
+    120
+   ],
+   "Inkling 2 Mini|0|derived": [
+    93,
+    98
+   ],
+   "Inkling 2 Mini|0|derived_incl_start": [
+    90,
+    93
+   ],
+   "Inkling 2 Mini|0|factlist": [
+    11,
+    22
+   ],
+   "Inkling 2 Mini|1|all": [
+    104,
+    119
+   ],
+   "Inkling 2 Mini|1|derived": [
+    90,
+    96
+   ],
+   "Inkling 2 Mini|1|derived_incl_start": [
+    84,
+    90
+   ],
+   "Inkling 2 Mini|1|factlist": [
+    14,
+    23
+   ],
+   "Inkling 2 Mini|2|all": [
+    88,
+    105
+   ],
+   "Inkling 2 Mini|2|derived": [
+    81,
+    91
+   ],
+   "Inkling 2 Mini|2|derived_incl_start": [
+    76,
+    85
+   ],
+   "Inkling 2 Mini|2|factlist": [
+    7,
+    14
+   ],
+   "Inkling 2 Mini|3|all": [
+    65,
+    105
+   ],
+   "Inkling 2 Mini|3|derived": [
+    61,
+    95
+   ],
+   "Inkling 2 Mini|3|derived_incl_start": [
+    53,
+    85
+   ],
+   "Inkling 2 Mini|3|factlist": [
+    4,
+    10
+   ],
+   "Inkling 2 Mini|4|all": [
+    43,
+    100
+   ],
+   "Inkling 2 Mini|4|derived": [
+    43,
+    97
+   ],
+   "Inkling 2 Mini|4|derived_incl_start": [
+    35,
+    86
+   ],
+   "Inkling 2 Mini|4|factlist": [
+    0,
+    3
+   ],
+   "Inkling 2 Mini|5|all": [
+    30,
+    85
+   ],
+   "Inkling 2 Mini|5|derived": [
+    30,
+    83
+   ],
+   "Inkling 2 Mini|5|derived_incl_start": [
+    29,
+    82
+   ],
+   "Inkling 2 Mini|5|factlist": [
+    0,
+    2
+   ],
+   "Inkling 2 Mini|6|all": [
+    13,
+    58
+   ],
+   "Inkling 2 Mini|6|derived": [
+    13,
+    57
+   ],
+   "Inkling 2 Mini|6|derived_incl_start": [
+    13,
+    57
+   ],
+   "Inkling 2 Mini|6|factlist": [
+    0,
+    1
+   ],
+   "Inkling 2 Mini|7|all": [
+    7,
+    29
+   ],
+   "Inkling 2 Mini|7|derived": [
+    7,
+    29
+   ],
+   "Inkling 2 Mini|7|derived_incl_start": [
+    7,
+    29
+   ],
+   "Qwen3-32B|0|all": [
+    114,
+    120
+   ],
+   "Qwen3-32B|0|derived": [
+    113,
+    113
+   ],
+   "Qwen3-32B|0|derived_incl_start": [
+    113,
+    113
+   ],
+   "Qwen3-32B|0|factlist": [
+    1,
+    7
+   ],
+   "Qwen3-32B|1|all": [
+    111,
+    113
+   ],
+   "Qwen3-32B|1|derived": [
+    111,
+    113
+   ],
+   "Qwen3-32B|1|derived_incl_start": [
+    111,
+    113
+   ],
+   "Qwen3-32B|2|all": [
+    91,
+    113
+   ],
+   "Qwen3-32B|2|derived": [
+    91,
+    113
+   ],
+   "Qwen3-32B|2|derived_incl_start": [
+    91,
+    113
+   ],
+   "Qwen3-32B|3|all": [
+    55,
+    113
+   ],
+   "Qwen3-32B|3|derived": [
+    55,
+    113
+   ],
+   "Qwen3-32B|3|derived_incl_start": [
+    55,
+    113
+   ],
+   "Qwen3-32B|4|all": [
+    38,
+    113
+   ],
+   "Qwen3-32B|4|derived": [
+    38,
+    113
+   ],
+   "Qwen3-32B|4|derived_incl_start": [
+    38,
+    113
+   ],
+   "Qwen3-32B|5|all": [
+    27,
+    83
+   ],
+   "Qwen3-32B|5|derived": [
+    27,
+    83
+   ],
+   "Qwen3-32B|5|derived_incl_start": [
+    27,
+    83
+   ],
+   "Qwen3-32B|6|all": [
+    21,
+    60
+   ],
+   "Qwen3-32B|6|derived": [
+    21,
+    60
+   ],
+   "Qwen3-32B|6|derived_incl_start": [
+    21,
+    60
+   ],
+   "Qwen3-32B|7|all": [
+    7,
+    30
+   ],
+   "Qwen3-32B|7|derived": [
+    7,
+    30
+   ],
+   "Qwen3-32B|7|derived_incl_start": [
+    7,
+    30
+   ]
+  },
+  "rows": 1981,
+  "rows_without_trace_match": 0
+ }
+}

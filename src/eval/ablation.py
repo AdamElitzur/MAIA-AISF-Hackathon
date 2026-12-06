@@ -1,4 +1,4 @@
-﻿"""Paired accuracy and item-bootstrap intervals for matched ablation conditions."""
+"""Paired accuracy and item-bootstrap intervals for matched ablation conditions."""
 
 import argparse
 import csv
@@ -180,7 +180,7 @@ def plot(rows, conditions, output):
             title += ' | terminal answer removed'
         axis.set_title(title, fontsize=10)
         axis.set_ylabel('Paired answer accuracy')
-        axis.set_ylim(0, 1.08)
+        axis.set_ylim(-.04, 1.08)
         axis.grid(axis='y', alpha=.25)
         ticks = []
         for i, row in enumerate(results):
@@ -191,11 +191,11 @@ def plot(rows, conditions, output):
             if row['unsupported']:
                 counts.append(f"{row['unsupported']} unsupported")
             ticks.append('\n'.join([label, *counts]))
-            if row['estimate'] is None:
-                axis.text(i, .45, 'No complete\npairs', ha='center', fontsize=8)
-                continue
-            axis.vlines(i, row['ci_lo'], row['ci_hi'], color='#245782', linewidth=2)
-            axis.scatter(i, row['estimate'], color='#245782', zorder=3)
+            if row['estimate'] is not None:
+                axis.vlines(i, row['ci_lo'], row['ci_hi'], color='#245782', linewidth=2)
+                axis.scatter(i, row['estimate'], color='#245782', zorder=3)
+        if all(row['estimate'] is None for row in results):
+            axis.text(.5, .45, 'No complete pairs', transform=axis.transAxes, ha='center')
         axis.set_xticks(range(len(conditions)), ticks, fontsize=8)
     for axis in list(axes.flat)[len(panels):]:
         axis.set_visible(False)
