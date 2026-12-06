@@ -51,11 +51,10 @@ Options are chain endpoints, so "stopped one hop early" is not observable. Inkli
 
 ## Caveats
 
-- One synthetic family, two models, text route; prefix is reply-channel text. Rows from one item (2 cuts) are not independent. Sub-question wording was checked by hand on 3 items; the restatement is our text, not the model's. With the restatement after a sentence cut Qwen also leaves 29 and 17 answers unparsed.
+- One synthetic family, two models, text route; prefix is reply-channel text. Rows from one item (2 cuts) are not independent. Sub-question wording was checked by hand on 3 items; the restatement is our text, not the model's. With the restatement after a sentence cut Qwen also leaves 29 and 17 answers unparsed. Agent D found that some Inkling entity-based cuts land in a verbatim fact list, not a derived step; that affects the three cut-trace rows for Inkling, not the restatement or fresh-question rows, which use no trace text.
 - Underpowered: reduction and continuation arms (50–52 cells per model, 3 hops left only); per-k splits (14–30 per cell, `by_k.csv`); "2 later hops written" for Inkling (n = 9). Word budgets are word truncations of one ≤100-token continuation, not separate token-limited runs. Budget was ~2,500 calls; 2,665 were made (the reduction arm was added after the first results).
 
 ## Reproduce
-
     OPENROUTER_API_KEY=... python -m src.cot.ext.mechanism run && python -m src.cot.ext.mechanism analyze
 
 Rows `rows.jsonl.gz` (2,563). Tables `by_condition.csv`, `reduce_subset.csv`, `continuation.csv`, `by_k.csv`, `error_letters.csv`. Figure `fig_mechanism.png`.

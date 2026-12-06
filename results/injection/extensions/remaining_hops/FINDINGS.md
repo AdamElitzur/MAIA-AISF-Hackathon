@@ -52,3 +52,17 @@ Qwen needs all but the last one or two hops written. Inkling degrades more gradu
     python -m src.cot.ext.remaining_hops analyze
 
 Rows: `rows.jsonl.gz` (1,981). Tables: `by_remaining.csv`, `by_k_j.csv`. Figure: `fig_remaining_hops.png`.
+
+## Correction (20:09 UTC): fact-list cuts
+
+Agent D found that some cut prefixes are a restatement of the fact list in which the hop-j entity appears before the model has derived the earlier hops. Splitting rows by whether the prefix names every chain entity up to hop j (k = 5–8, j ≥ 1):
+
+| hops left | Inkling, derived | Inkling, fact-list | Qwen3-32B, derived | Qwen3-32B, fact-list |
+| --- | --- | --- | --- | --- |
+| 0 | 93/98 | 11/22 | 113/113 | 1/7 |
+| 1 | 90/96 | 14/23 | 111/113 | none |
+| 2 | 81/91 | 7/14 | 91/113 | none |
+| 3 | 61/95 (64%) | 4/10 | 55/113 (49%) | none |
+| 4 | 43/97 (44%) | 0/3 | 38/113 (34%) | none |
+
+The headline is unchanged on derived cuts. The fact-list cuts explain the Inkling shortfall at 0–1 hops left noted in the caveats (94–95% on derived cuts). Use the derived-only numbers.
