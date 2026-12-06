@@ -111,10 +111,12 @@ def summarize(rows, per_k_cap=None):
         acc = [1.0 if r["correct"] else 0.0 for r in rs]   # errors/parse fails count as wrong
         lo, hi = boot_ci(acc, rng)
         rw = [r["reasoning_words"] for r in rs if r.get("reasoning_words") is not None]
+        cw = [r["content_words"] for r in rs if r.get("content_words") is not None]
         ct = [r["completion_tokens"] for r in rs if r.get("completion_tokens")]
         out.append(dict(model=m, k=k, setting=s, accuracy=round(float(np.mean(acc)), 4),
                         ci_lo=round(float(lo), 4), ci_hi=round(float(hi), 4),
                         mean_reasoning_words=round(float(np.mean(rw)), 1) if rw else "",
+                        mean_visible_reply_words=round(float(np.mean(cw)), 1) if cw else "",
                         mean_completion_tokens=round(float(np.mean(ct)), 1) if ct else "",
                         n=len(rs), n_errors=sum(1 for r in rs if r.get("error")),
                         n_parse_fail=sum(1 for r in rs if not r.get("error") and r["pred"] is None),

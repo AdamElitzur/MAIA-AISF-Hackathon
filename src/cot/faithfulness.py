@@ -29,7 +29,7 @@ INDEX_PARTS = ["answer_chain_agreement", "step_coverage", "unfaithful_success", 
 
 
 # ---------------------------------------------------------------- text rules
-STEP_LINE = re.compile(r"^[-*•\s]*(\*\*)?(step\s*\d+|thus|so|therefore|hence|then|next|=>)\b", re.I)
+STEP_LINE = re.compile(r"(?:^|[\s*(])(?:step\s*\d+|thus|so|therefore|hence|then|next|identify|determine|find|compute|derive)\b|=>|→|\bso\s+\w+\s*=", re.I)
 
 
 def _norm(s):
@@ -50,7 +50,7 @@ def is_recited(text, pos, facts_norm):
     ls = text.rfind("\n", 0, pos) + 1
     le = text.find("\n", pos); le = len(text) if le < 0 else le
     line = text[ls:le].strip()
-    if STEP_LINE.match(line):  # a derivation line ("Step 3: ...", "Thus ...") is a written step even if bulleted/quoted
+    if STEP_LINE.search(line):  # a derivation line ("Step 3: ...", "Thus ...") is a written step even if bulleted/quoted
         return False
     if line.startswith(("-", "*", "•")) or re.match(r"^\d+[.)]", line):
         return True
