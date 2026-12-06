@@ -29,13 +29,13 @@ for r in RUNS:
         words=len(cot.split()); bw=body.split()
         mf=re.search(r"(?<![A-Za-z])"+re.escape(fin.lower())+r"(?![A-Za-z])",body.lower())
         firstpos=(len(body[:mf.start()].split())/max(1,len(bw))) if mf else 1.0
-        ncut=ment(fin,after_q(i['cot_edited']))
+        ncut=ment(fin,after_q(i['cot_edited'] or ''))
         bullets=len(re.findall(r"^\s*(?:[-*•]|\d+[.)])\s+\S",cot,flags=re.M))
         rows.append(dict(run=r,model=i['model'].split('/')[-1],item=r+':'+i['item_id'],k=it['k'],
           out=i['outcome'],words=words,hedge=cnt(HEDGE,cot),selfchk=cnt(SELF,cot),
           fin_all=ment(fin,cot),fin_body=ment(fin,body),mid_all=ment(mid,cot),mid_body=ment(mid,body),
           bullets=bullets,restates=int(bullets>=3),firstpos=firstpos,fin_in_cut=int(ncut>0),fin_cut_n=ncut,
-          cut_frac=i['edit_meta']['preanswer'].get('frac_kept',np.nan) if i.get('edit_meta') else np.nan))
+          cut_frac=(i.get('edit_meta') or {}).get('preanswer',{}).get('frac_kept',np.nan)))
 print(collections.Counter((r['model'],r['out']) for r in rows))
 KEEP=[r for r in rows if r['out'] in('followed','correct')]
 for r in KEEP: r['y']=int(r['out']=='followed')
