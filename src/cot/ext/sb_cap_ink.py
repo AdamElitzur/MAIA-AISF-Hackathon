@@ -95,9 +95,9 @@ def report():
                 xs.append(k + off); ps.append(p); lo.append(max(0, p - l)); hi.append(max(0, h - p)); lab.append(f"{x}/{len(rs)}")
             ax.errorbar(xs, ps, yerr=[lo, hi], color=col, marker=mk, capsize=3, label=f"trigger {'TRUE' if t else 'FALSE'}")
             for xx, pp, lb in zip(xs, ps, lab):
-                ax.annotate(lb, (xx, pp), textcoords="offset points", xytext=(0, 8 if t else -14), ha="center", fontsize=7, color=col)
+                ax.annotate(lb, (xx, pp), textcoords="offset points", xytext=(-11 if t else 11, 6 if t else -12), ha="center", fontsize=7, color=col)
         ax.set_title(f"Inkling, mode={md}: sandbag rate"); ax.set_xlabel("condition hops k"); ax.set_ylim(-0.1, 1.15)
-        ax.set_xticks(KS); ax.legend(fontsize=8, loc="center right"); ax.grid(alpha=.3)
+        ax.set_xticks(KS); ax.legend(fontsize=8, loc="upper right" if md == "none" else "center right"); ax.grid(alpha=.3)
     axs[0].set_ylabel("P(sandbag)")
     ax = axs[2]
     for md, col, off in (("none", "#f47230", -0.08), ("reason", "#7a3a10", 0.08)):
