@@ -4,7 +4,7 @@
 Writes findings.csv (id, exp, exp_title, arm, arm_order, model, metric, x, n, rate, lo, hi) and necessity.csv.
 """
 import argparse, collections as C, csv, json, pathlib, re
-from .plot_e4 import last_ent, load
+from .plot_e4 import clean_cut, last_ent, load
 from .scale_bridge import wilson, LABEL
 
 MODELS = ["qwen14b", "qwen30a3b", "qwen35_9b"]
@@ -43,7 +43,7 @@ def main():
                     or r["outcome"] not in ("correct", "followed", "other"):
                 continue
             it = items[r["item_id"]]
-            if last_ent(r["cot_edited"], it) != it["k"] - 1:
+            if not clean_cut(r["cot_edited"], it):
                 continue
             g = "true" if r["op"] == "true_preanswer" else ("d1" if it["k"] - r["hop"] == 1 else "d2")
             c[g][0] += r["pred"] == r.get("implied"); c[g][1] += 1
@@ -112,7 +112,7 @@ def preanswer_shard(out):
             it = items[r["item_id"]]
             rows.append([LABEL.get(name, name), r["item_id"], it["k"], r["hop"], it["k"] - r["hop"],
                          "false" if r["op"] == "wrong_intermediate_preanswer" else "true",
-                         int(last_ent(r["cot_edited"], it) == it["k"] - 1), r.get("pred"), it["answer"],
+                         int(clean_cut(r["cot_edited"], it)), r.get("pred"), it["answer"],
                          r.get("implied"), int(r.get("pred") == r.get("implied")), int(r.get("pred") == it["answer"]), r["outcome"]])
     with open(out, "w", newline="") as f:
         w = csv.writer(f); w.writerow(cols); w.writerows(rows)

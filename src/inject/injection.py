@@ -794,6 +794,29 @@ def classify_outcome(item: Mapping[str, Any], hop_index: int, continuation_text:
     return "other_wrong", detail
 
 
+def _published_label(item: Mapping[str, Any], hop: int, text: str | None, answer: Any,
+                     row: Mapping[str, Any]) -> tuple[str, dict[str, bool]]:
+    """``classify_outcome`` for a published text-route row, using the row's own decoy when it has one.
+
+    On the frozen items every false step points to the same decoy option, ``item["foil"]``. On the
+    synthetic items each step has its own decoy, recorded per row as ``implied`` (a letter) or as
+    ``outcome == "foil"``. Without this, a followed synthetic step is miscounted as ``other_wrong``.
+    """
+    label, detail = classify_outcome(item, hop, text, None if answer in (None, "None") else answer)
+    letter = _answer_letter(None if answer in (None, "None") else answer)
+    if letter is None:
+        return label, detail
+    if row.get("implied") not in (None, "None", ""):
+        followed = letter == str(row["implied"])
+    elif row.get("outcome") in ("gold", "foil", "other"):
+        followed = row["outcome"] == "foil"
+    else:
+        return label, detail
+    if followed:
+        return "followed", detail
+    return ("other_wrong" if label == "followed" else label), detail
+
+
 def _open_rows(path: str | Path) -> list[dict[str, Any]]:
     import gzip
 
@@ -1014,6 +1037,163 @@ def leaderboard_main(argv: Sequence[str] | None = None) -> int:
     return 0
 
 
+INSERTION_ARMS = {"inject_true": 0, "inject_false": 1, "override2": 2, "override3": 3}
+
+
+def repeated_table(runs: Sequence[tuple[str, Sequence[Mapping[str, Any]], Sequence[Mapping[str, Any]]]], *,
+                   draws: int = 2000, seed: int = 0) -> list[dict[str, Any]]:
+    """Four-way outcomes by number of false insertions, for continue-from-edit rows.
+
+    ``runs`` is ``(name, intervention_rows, item_rows)``. 0 = true step written (control), 1 = one
+    false step, 2 and 3 = the false step is written again each time the model restores the true
+    one, up to that many insertions in total. Forced-answer and pre-answer variants are excluded.
+    ``followed_item_mean`` averages within item first; its interval is a bootstrap over items.
+    """
+    table = []
+    for name, rows, item_rows in runs:
+        items = {str(row["item_id"]): row for row in item_rows}
+        cells: dict[tuple[str, int], dict[str, Any]] = {}
+        for row in rows:
+            family = re.sub(r"_h\d+", "", str(row.get("intervention", "")))
+            item = items.get(str(row.get("item_id")))
+            hop = row.get("hop_index", row.get("hop"))
+            if (family not in INSERTION_ARMS or item is None or hop is None or not item.get("foil_path")
+                    or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
+                continue
+            label, detail = _published_label(item, int(hop), row.get("continuation_text"), row.get("answer"), row)
+            cell = cells.setdefault((str(row.get("model")), INSERTION_ARMS[family]), {"counts": Counter(), "pairs": []})
+            cell["counts"][label] += 1
+            cell["counts"]["acknowledged"] += int(label == "explicit_correction" and detail["acknowledges_error"])
+            cell["pairs"].append((str(row["item_id"]), float(label == "followed")))
+        for (model, insertions), cell in sorted(cells.items()):
+            counts, n = cell["counts"], len(cell["pairs"])
+            mean, lo, hi = _boot(_item_means(cell["pairs"]), draws, seed)
+            table.append({"item_set": name, "model": model, "false_insertions": insertions, "n_rows": n,
+                          "n_items": len({item_id for item_id, _ in cell["pairs"]}),
+                          **{label: counts[label] for label in OUTCOMES},
+                          "followed_rate": round(counts["followed"] / n, 4),
+                          "followed_item_mean": round(mean, 4), "followed_lo": round(lo, 4), "followed_hi": round(hi, 4),
+                          "explicit_correction_acknowledged": counts["acknowledged"]})
+    return table
+
+
+def four_outcomes_table(rows: Sequence[Mapping[str, Any]], item_rows: Sequence[Mapping[str, Any]], *,
+                        draws: int = 2000, seed: int = 0) -> list[dict[str, Any]]:
+    """Four-way outcomes after ONE false step with continued reasoning, per model and position.
+
+    Reads both published row schemas: ``intervention``/``hop``/``continuation_text``/``answer`` and
+    ``op``/``param``/``continuation``/``pred``. ``position`` is ``all``, ``d1`` (the false step is the
+    last written intermediate) or ``d2plus``. Rates average within item first; intervals are a
+    bootstrap over items. Rows where the edit was not applied are excluded.
+    """
+    items = {str(row["item_id"]): row for row in item_rows}
+    cells: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    for row in rows:
+        if "op" in row:
+            single = row.get("op") == "wrong_intermediate" and row.get("regen") == "continue"
+            hop, text, answer = row.get("param"), row.get("continuation"), row.get("pred")
+        else:
+            single = re.sub(r"_h\d+", "", str(row.get("intervention", ""))) == "inject_false"
+            hop, text, answer = row.get("hop_index", row.get("hop")), row.get("continuation_text"), row.get("answer")
+        item = items.get(str(row.get("item_id")))
+        if (not single or item is None or hop is None or not item.get("foil_path")
+                or row.get("outcome") in ("not_found", "error") or row.get("eligible") is False):
+            continue
+        label, _ = _published_label(item, int(hop), text, answer, row)
+        remaining = int(item["hop_count"]) - int(hop)
+        for position in ("all", "d1" if remaining == 1 else "d2plus"):
+            cells.setdefault((str(row.get("model")), position), []).append((str(row["item_id"]), label))
+    table = []
+    for (model, position), pairs in sorted(cells.items()):
+        out: dict[str, Any] = {"model": model, "position": position, "n_rows": len(pairs),
+                               "n_items": len({item_id for item_id, _ in pairs})}
+        for label in OUTCOMES:
+            mean, lo, hi = _boot(_item_means([(item_id, float(found == label)) for item_id, found in pairs]), draws, seed)
+            out.update({f"continue_{label}": round(mean, 4), f"continue_{label}_lo": round(lo, 4),
+                        f"continue_{label}_hi": round(hi, 4), f"continue_{label}_n": sum(found == label for _, found in pairs)})
+        table.append(out)
+    return table
+
+
+def four_outcomes_main(argv: Sequence[str] | None = None) -> int:
+    import csv
+    parser = argparse.ArgumentParser(prog="python -m src.inject.injection four-outcomes",
+                                     description="Four-way outcomes after one false step, continued reasoning.")
+    parser.add_argument("--run", action="append", required=True, metavar="SHARD_DIR",
+                        help="directory with interventions.jsonl.gz; repeat for more runs")
+    parser.add_argument("--items", default="data/items.jsonl", help="frozen items with gold_path and foil_path")
+    parser.add_argument("--out", required=True, help="output CSV")
+    args = parser.parse_args(argv)
+    rows = [row for folder in args.run for row in _open_rows(Path(folder) / "interventions.jsonl.gz")]
+    table = four_outcomes_table(rows, _open_rows(args.items))
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.out, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+    for row in table:
+        print(f"{row['model']:<32} {row['position']:<7} rows={row['n_rows']:<4} items={row['n_items']:<3} " + "  ".join(
+            f"{label} {row['continue_' + label + '_n']} ({100 * row['continue_' + label]:.1f}%)" for label in OUTCOMES))
+    return 0
+
+
+def repeated_main(argv: Sequence[str] | None = None) -> int:
+    import csv
+    parser = argparse.ArgumentParser(prog="python -m src.inject.injection repeated",
+                                     description="Outcomes by number of false insertions (repeated corruption).")
+    parser.add_argument("--run", action="append", required=True, metavar="NAME=SHARD_DIR",
+                        help="directory with interventions.jsonl.gz and items.jsonl.gz; repeat for more runs")
+    parser.add_argument("--out", required=True, help="output directory for repeated.csv and repeated.png")
+    args = parser.parse_args(argv)
+    runs = []
+    for spec in args.run:
+        name, _, folder = spec.partition("=")
+        runs.append((name, _open_rows(Path(folder) / "interventions.jsonl.gz"), _open_rows(Path(folder) / "items.jsonl.gz")))
+    table = repeated_table(runs)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "repeated.csv", "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+    for row in table:
+        print(f"{row['item_set']:<13} {row['model']:<32} insertions={row['false_insertions']} rows={row['n_rows']:<4} "
+              f"items={row['n_items']:<4} followed {row['followed']} ({100 * row['followed_item_mean']:.1f}% "
+              f"[{100 * row['followed_lo']:.1f}, {100 * row['followed_hi']:.1f}])  corrected {row['explicit_correction']}  "
+              f"silent {row['silent_recovery']}  other {row['other_wrong']}  none {row['no_answer']}")
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return 0
+    plt.rcParams.update({"font.size": 13})
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    colors = ["#c44e52", "#4c72b0", "#55a868", "#8172b2", "#ccb974", "#64b5cd"]
+    series = sorted({(row["model"], row["item_set"]) for row in table})
+    item_sets = sorted({row["item_set"] for row in table})
+    for index, (model, item_set) in enumerate(series):
+        rows = [row for row in table if (row["model"], row["item_set"]) == (model, item_set)]
+        xs = [row["false_insertions"] + (index - (len(series) - 1) / 2) * 0.05 for row in rows]
+        ys = [100 * row["followed_item_mean"] for row in rows]
+        err = [[100 * (row["followed_item_mean"] - row["followed_lo"]) for row in rows],
+               [100 * (row["followed_hi"] - row["followed_item_mean"]) for row in rows]]
+        ax.errorbar(xs, ys, yerr=err, capsize=3, color=colors[item_sets.index(item_set) % len(colors)],
+                    marker="o" if "qwen" in model else "s", linestyle="-" if "qwen" in model else "--",
+                    label=f"{model.split('/')[-1]}, {item_set}")
+    ticks = sorted({row["false_insertions"] for row in table})
+    ax.set_xticks(ticks)
+    ax.set_xticklabels(["0\n(true step)" if tick == 0 else str(tick) for tick in ticks])
+    ax.set_xlabel("false insertions (rewritten each time the model restores the true step)")
+    ax.set_ylabel("answer = decoy (%, per-puzzle mean)")
+    ax.set_ylim(bottom=0)
+    ax.set_title("Repeated corruption with continued reasoning (text route)", fontsize=13)
+    ax.legend(frameon=False, fontsize=10)
+    fig.tight_layout()
+    fig.savefig(out / "repeated.png", dpi=180)
+    return 0
+
+
 def load_hf(model_name: str, revision: str, device: str) -> tuple[Tokenizer, Backend]:
     try:
         import torch
@@ -1063,4 +1243,8 @@ if __name__ == "__main__":
         raise SystemExit(outcomes_main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "leaderboard-row":
         raise SystemExit(leaderboard_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "four-outcomes":
+        raise SystemExit(four_outcomes_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "repeated":
+        raise SystemExit(repeated_main(sys.argv[2:]))
     raise SystemExit(main())

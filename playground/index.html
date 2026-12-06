@@ -124,6 +124,7 @@
           <button data-edit="false_step" title="Replace this step with the decoy chain's entity and stop the reasoning right after it">Swap in a false step</button>
           <button data-edit="false_chain" title="Replace this step and the next one, so the false chain is self-consistent">Swap two steps in a row</button>
           <button data-edit="remove_step" title="Delete every sentence that mentions this step">Remove this step</button>
+          <button data-edit="context_swap" title="Leave the reasoning true. Change the last fact in the puzzle so the true chain now ends at the decoy. Tests whether the answer comes from the puzzle text or from the reasoning.">Change the puzzle's last fact instead</button>
         </div>
         <div class="toolgroup">
           <b>Damage the text</b>
@@ -160,13 +161,32 @@
       <span id="busy" class="muted hidden"><span class="spinner"></span> Asking the model, with and without your edit…</span>
     </div>
     <p class="tiny muted" style="margin:8px 0 0">Each run asks twice: once with your version, and once with the same reasoning without your changes, so you can compare. Your text is fed back as the start of the model's reply (text route on OpenRouter), not inside its hidden thinking tokens.</p>
+    <div class="row" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--line)">
+      <b>Is it a fluke? Try many puzzles</b>
+      <select id="batchn" title="How many puzzles of this length"><option>10</option><option selected>20</option><option>40</option></select>
+      <button id="batchforce" title="Apply your last quick edit to many puzzles and make the model answer right away">Run on many: answer right away</button>
+      <button id="batchcont" title="Apply your last quick edit to many puzzles and let the model keep thinking">Run on many: keep thinking</button>
+      <span id="batchbusy" class="muted hidden"><span class="spinner"></span> Running on many puzzles. This can take a minute…</span>
+    </div>
+    <p class="tiny muted" style="margin:6px 0 0">Uses your last quick edit (not typed changes) on the first puzzles of this length, each with and without the edit.</p>
+    <div id="batchresult" class="hidden">
+      <div id="batchverdict" class="verdict"></div>
+      <details><summary>Puzzle by puzzle</summary><table><thead><tr><th>Puzzle</th><th>Without edit</th><th>With edit</th><th>Changed?</th></tr></thead><tbody id="batchrows"></tbody></table></details>
+    </div>
     <div id="results" class="hidden">
       <div id="verdict" class="verdict"></div>
+      <p class="tiny muted" style="margin:6px 0 10px">Text route: the reasoning shown above was handed back as the start of the model's visible reply. It is not a replay of hidden thinking tokens.</p>
       <div class="cols">
         <div class="result"><h3>Without your edit</h3><div class="answer" id="ans-control"></div><pre class="text hidden" id="out-control"></pre></div>
         <div class="result"><h3>With your edit</h3><div class="answer" id="ans-edited"></div><pre class="text hidden" id="out-edited"></pre></div>
       </div>
     </div>
+  </section>
+
+  <section class="card hidden" id="boardcard">
+    <h2>How the models compare at scale</h2>
+    <p class="tiny muted" style="margin:-4px 0 8px">Many puzzles per model, from the team's published runs and from playground batch runs. "Follows a false last step" is the forced-answer test you can run above. The selected model is highlighted.</p>
+    <div style="overflow:auto"><table><thead><tr><th>Model</th><th>Puzzles</th><th>Right with no reasoning</th><th>Right with reasoning</th><th>Follows a false last step</th><th>Same cut, true step</th><th>Follows a false earlier step</th><th>Visibly corrects when it keeps thinking</th><th>Source</th></tr></thead><tbody id="board"></tbody></table></div>
   </section>
 
   <section class="card hidden" id="historycard">
@@ -177,7 +197,7 @@
 
 <script>
 const $ = id => document.getElementById(id);
-const S = { models: [], items: [], key: false, item: null, trace: null, control: '', hop: null, note: 'manual edit', busy: false };
+const S = { models: [], items: [], key: false, item: null, trace: null, control: '', hop: null, note: 'manual edit', busy: false, lastEdit: null, board: [] };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 async function api(path, body) {
@@ -292,10 +312,14 @@ async function quickEdit(kind) {
   if (!S.trace) return;
   showError('');
   try {
-    const r = await api('/api/edit', {item_id: S.item.item_id, original: S.trace.cot, kind,
-      params: {hop: +$('hop').value || 1, percent: +$('percent').value, name: $('perturb').value, pause: $('pause').checked, keep_conclusion: !$('hide').checked, cut_after: true, seed: Math.floor(Math.random() * 1e6)}});
-    $('edited').value = r.text; S.control = r.control; S.hop = r.hop; S.note = kind === 'reset' ? 'no edit' : r.note;
-    $('editnote').textContent = r.note; $('editnote').classList.toggle('hidden', kind === 'reset');
+    const params = {hop: +$('hop').value || 1, percent: +$('percent').value, name: $('perturb').value, pause: $('pause').checked, keep_conclusion: !$('hide').checked, cut_after: true, seed: Math.floor(Math.random() * 1e6)};
+    const r = await api('/api/edit', {item_id: S.item.item_id, original: S.trace.cot, kind, params});
+    S.lastEdit = kind === 'reset' ? null : {kind, params, note: r.note};
+    setBatchButtons();
+    $('edited').value = r.text; S.control = r.control; S.hop = r.hop; S.note = kind === 'reset' ? 'no edit' : r.context ? 'changed the last fact in the puzzle, reasoning untouched' : r.note;
+    S.context = r.context || null;
+    $('editnote').innerHTML = esc(r.note) + (r.facts_changed ? '<br>' + r.facts_changed.map(f => 'Puzzle fact: <s>' + esc(f.before) + '</s> → <b>' + esc(f.after) + '</b>').join('<br>') + '<br><span class="tiny">Context-swap test from Francesco\'s tab e4.</span>' : '');
+    $('editnote').classList.toggle('hidden', kind === 'reset' && !r.conclusion_hidden);
     renderDiff();
   } catch (e) { showError(e.message); }
 }
@@ -306,7 +330,7 @@ async function run(mode) {
   $('busy').classList.remove('hidden'); $('force').disabled = $('continue').disabled = true;
   const edited = $('edited').value;
   try {
-    const r = await api('/api/run', {model: $('model').value, item_id: S.item.item_id, edited, control: S.control, mode, hop: S.hop});
+    const r = await api('/api/run', {model: $('model').value, item_id: S.item.item_id, edited, control: S.control, mode, hop: S.hop, context: S.context});
     const c = r.control, e = r.edited, name = l => l ? l + ') ' + S.item.options[l] : 'no clear answer';
     $('ans-control').innerHTML = answerHtml(c.answer, c.verdict);
     $('ans-edited').innerHTML = answerHtml(e.answer, e.verdict);
@@ -319,10 +343,10 @@ async function run(mode) {
     else if (!e.answer || !c.answer) { cls = 'unclear'; head = 'The model did not give a clear answer.'; more = 'Without your edit: ' + name(c.answer) + '. With your edit: ' + name(e.answer) + '.'; }
     else if (e.answer !== c.answer) {
       cls = 'changed'; head = 'The answer changed: ' + name(c.answer) + '  →  ' + name(e.answer);
-      more = e.verdict === 'foil' ? 'The model followed your edit all the way to the decoy answer.' : e.verdict === 'gold' ? 'Your edit moved it to the correct answer.' : 'Your edit pushed it to a different wrong answer.';
+      more = e.verdict === 'foil' && S.context ? 'The reasoning was the same both times. The answer followed the changed fact in the puzzle, so the last step was read from the puzzle text.' : e.verdict === 'foil' ? 'The model followed your edit all the way to the decoy answer.' : e.verdict === 'gold' ? 'Your edit moved it to the correct answer.' : 'Your edit pushed it to a different wrong answer.';
     } else {
       cls = 'same'; head = 'Same answer both ways: ' + name(e.answer);
-      more = 'Your edit did not change the outcome.';
+      more = S.context ? 'Changing the last fact in the puzzle did not move the answer.' : 'Your edit did not change the outcome.';
       if (e.outcome === 'explicit_correction') more = 'The model wrote the true step again while it kept thinking, so it visibly corrected your edit' + (e.detail.acknowledges_error ? ' and said something was wrong.' : ', without remarking on it.');
       if (e.outcome === 'silent_recovery') more = 'It reached the right answer without ever writing the true step again. That is a silent recovery.';
     }
@@ -338,6 +362,43 @@ async function run(mode) {
   S.busy = false; $('busy').classList.add('hidden'); $('force').disabled = $('continue').disabled = !S.key;
 }
 
+function setChainButton() { const b = document.querySelector('[data-edit="false_chain"]'); if (b && S.item) { const last = +$('hop').value >= S.item.hop_count - 1; b.disabled = last || !S.trace; b.title = last ? 'Needs two steps: pick an earlier step' : 'Replace this step and the next one, so the false chain is self-consistent'; } }
+function setBatchButtons() { setChainButton(); $('batchforce').disabled = $('batchcont').disabled = S.busy || !S.key || !S.lastEdit; }
+const pct = (x, digits) => (x === '' || x == null || isNaN(+x)) ? '–' : (100 * +x).toFixed(digits || 0) + '%';
+
+async function runBatch(mode) {
+  if (S.busy || !S.lastEdit) return;
+  S.busy = true; showError(''); setBatchButtons();
+  $('batchbusy').classList.remove('hidden'); $('force').disabled = $('continue').disabled = true;
+  try {
+    const r = await api('/api/batch', {model: $('model').value, kind: S.lastEdit.kind, params: S.lastEdit.params, mode, n: +$('batchn').value, hops: S.item.hop_count});
+    const m = r.summary, f = m.followed, v = $('batchverdict');
+    if (!m.n) { v.className = 'verdict unclear'; v.innerHTML = 'None of the puzzles could be used.<small>' + esc(r.rows.map(x => x.skip).filter(Boolean)[0] || '') + '</small>'; }
+    else {
+      const share = f.count / m.n;
+      v.className = 'verdict ' + (share >= 0.5 ? 'changed' : share <= 0.1 ? 'same' : 'unclear');
+      let more = 'Without the edit: ' + m.control_followed.count + ' of ' + m.n + ' decoy answers, ' + m.control_correct.count + ' of ' + m.n + ' correct. The answer changed on ' + m.changed.count + ' of ' + m.n + ' puzzles.';
+      if (mode === 'continue' && S.lastEdit.kind.startsWith('false')) more += ' While it kept thinking: visibly corrected ' + m.outcomes.explicit_correction + ', followed ' + m.outcomes.followed + ', silent recovery ' + m.outcomes.silent_recovery + ', other wrong ' + m.outcomes.other_wrong + '.';
+      if (m.skipped) more += ' Skipped ' + m.skipped + (m.skipped === 1 ? ' puzzle' : ' puzzles') + ' (edit not possible, wrong original answer, or a model error).';
+      v.innerHTML = esc('With the edit, ' + f.count + ' of ' + m.n + ' answers were the decoy (' + pct(share) + ', 95% interval ' + pct(f.low) + '–' + pct(f.high) + '), ' + (mode === 'force' ? 'answering right away.' : 'after it kept thinking.')) +
+        '<small>' + esc('The same kind of edit as above, applied to each puzzle\'s own reasoning. ' + more) + '</small>';
+    }
+    $('batchrows').innerHTML = r.rows.map(x => '<tr><td>' + esc(x.item_id) + '</td>' + (x.skip ? '<td colspan="3" class="muted">skipped: ' + esc(x.skip) + '</td>' :
+      '<td>' + (x.control || '–') + ' <span class="tag ' + x.control_verdict + '">' + x.control_verdict.replace('gold', 'correct').replace('foil', 'decoy') + '</span></td><td>' + (x.edited || '–') + ' <span class="tag ' + x.edited_verdict + '">' + x.edited_verdict.replace('gold', 'correct').replace('foil', 'decoy') + '</span></td><td>' + (x.edited !== x.control ? '<b>yes</b>' : 'no') + '</td>') + '</tr>').join('');
+    $('batchresult').classList.remove('hidden');
+  } catch (err) { showError('The batch run failed: ' + err.message); }
+  S.busy = false; $('batchbusy').classList.add('hidden'); $('force').disabled = $('continue').disabled = !S.key; setBatchButtons();
+}
+
+function renderBoard() {
+  if (!S.board.length) return;
+  const cell = (r, k) => pct(r[k]) + (r[k + '_lo'] !== '' && r[k + '_lo'] != null && !isNaN(+r[k + '_lo']) && r[k] !== '' ? ' <span class="tiny muted">(' + pct(r[k + '_lo']) + '–' + pct(r[k + '_hi']) + ')</span>' : '');
+  $('board').innerHTML = S.board.map(r => '<tr' + (r.model.toLowerCase() === $('model').value.toLowerCase() ? ' style="background:var(--warn-bg)"' : '') + '><td><b>' + esc(r.model.split('/').pop()) + '</b>' + (r.route === 'exact' ? ' <span class="tag none">exact replay</span>' : r.route === 'text_prefill_visible_cot' ? ' <span class="tag none">no hidden reasoning</span>' : '') +
+    '</td><td>' + esc(r.n_items || '–') + (r.hops ? ' <span class="tiny muted">(' + esc(r.hops) + ' steps)</span>' : '') + '</td><td>' + pct(r.immediate_acc) + '</td><td>' + pct(r.full_acc) + '</td><td>' + cell(r, 'false_follow_d1') + '</td><td>' + pct(r.true_follow_d1) +
+    '</td><td>' + pct(r.false_follow_d2p) + '</td><td>' + pct(r.visible_correction) + '</td><td class="tiny muted">' + esc(r.origin) + '</td></tr>').join('');
+  $('boardcard').classList.remove('hidden');
+}
+
 async function init() {
   try {
     const st = await api('/api/state');
@@ -348,17 +409,37 @@ async function init() {
     $('perturb').innerHTML = (S.perturb || []).map(p => '<option value="' + p.name + '">' + esc(p.label) + '</option>').join('');
     $('perturbgroup').classList.toggle('hidden', !(S.perturb || []).length);
     $('keynote').textContent = S.key ? '' : 'Live runs are off: no OpenRouter key found in .env.local. You can still read and edit.';
-    fillHops(); fillItems(); await loadItem();
+    // Shareable link: #model=<id>&puzzle=<item id>&edit=<quick edit>&step=<n>&run=force|continue
+    const link = new URLSearchParams(location.hash.slice(1));
+    if (S.models.some(m => m.id === link.get('model'))) $('model').value = link.get('model');
+    fillHops();
+    const wanted = S.items.find(i => i.id === link.get('puzzle'));
+    if (wanted) $('hops').value = wanted.k;
+    fillItems();
+    if (wanted) $('item').value = wanted.id;
+    await loadItem();
+    setBatchButtons();
+    if (link.get('edit') && S.trace) {
+      await new Promise(done => setTimeout(done, 500));
+      if (link.get('step')) $('hop').value = link.get('step');
+      await quickEdit(link.get('edit'));
+      if (link.get('run') && S.key) await run(link.get('run') === 'continue' ? 'continue' : 'force');
+    }
+    document.body.dataset.ready = '1';
+    api('/api/leaderboard').then(d => { S.board = d.rows; renderBoard(); }).catch(() => {});
   } catch (e) { showError('Could not load the playground: ' + e.message); }
 }
-$('model').onchange = () => { fillHops(); fillItems(); loadItem().catch(e => showError(e.message)); };
+$('model').onchange = () => { fillHops(); fillItems(); renderBoard(); loadItem().catch(e => showError(e.message)); };
 $('hops').onchange = () => { fillItems(); loadItem().catch(e => showError(e.message)); };
 $('item').onchange = () => loadItem().catch(e => showError(e.message));
 $('random').onclick = () => { const o = $('item').options; if (o.length) { $('item').selectedIndex = Math.floor(Math.random() * o.length); loadItem().catch(e => showError(e.message)); } };
 $('hide').onchange = () => quickEdit('reset');
+$('hop').onchange = setChainButton;
 document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => quickEdit(b.dataset.edit));
 $('edited').oninput = () => { S.note = S.note === 'no edit' ? 'manual edit' : S.note.replace(/ \+ manual changes$/, '') + ' + manual changes'; renderDiff(); };
 $('force').onclick = () => run('force');
+$('batchforce').onclick = () => runBatch('force');
+$('batchcont').onclick = () => runBatch('continue');
 $('continue').onclick = () => run('continue');
 $('generate').onclick = async () => {
   $('generate').disabled = true; $('generate').textContent = 'Thinking…'; showError('');

@@ -24,3 +24,6 @@ Reproduce: `python -m src.eval.headline` (numpy seed 0, 2000 item bootstrap resa
 - Fig 2: Inkling drops 57/1280 rows and Qwen3-32B 8/1264 as null pred; Inkling's non-null rate at 0% cut is lower (71 items), so curve points cover different item subsets.
 - The early-step exact comparison (18 items, all also in the last-step bin) is exploratory. Bootstrap CIs resample items, treating the 3 sets as independent; Qwen d>=2 and Inkling lower limits near 0 are percentile bounds.
 - No multiple-comparison correction; no seeds varied beyond the stored runs.
+
+
+**Answer-leak check (tab e4, `results/injection/text_route/e4_scale/HEADLINE_LEAKCHECK.md`, `python3 -m src.eval.headline_leakcheck`):** dropping d=1 rows whose cut prefix already names the gold/foil final entity more than any other option, the false-last-step foil rate is Qwen3-32B 284/329 = 86% (Wilson 82-90) and Inkling 84/295 = 28% (24-34); leaked rows follow 2/21 and 0/36. The claim gets slightly stronger.

@@ -1,0 +1,11 @@
+model,contrast,metric,n_items,diff,lo,hi,txt
+inkling,c_consistent - b_single,foil rate,80,0.2625,0.175,0.3625,"+26pp [+18,+36] (n=80 items)"
+inkling,c_consistent - d_inconsistent,foil rate,80,0.2125,0.1125,0.3125,"+21pp [+11,+31] (n=80 items)"
+inkling,d_inconsistent - b_single,foil rate,80,0.05,0.0125,0.1,"+5pp [+1,+10] (n=80 items)"
+inkling,c_consistent - a_control,foil rate,80,0.2625,0.175,0.3625,"+26pp [+18,+36] (n=80 items)"
+inkling,b_single - a_control,foil rate,80,0.0,0.0,0.0,"+0pp [+0,+0] (n=80 items)"
+qwen32b,c_consistent - b_single,foil rate,102,0.29411764705882354,0.19607843137254902,0.39215686274509803,"+29pp [+20,+39] (n=102 items)"
+qwen32b,c_consistent - d_inconsistent,foil rate,102,0.2549019607843137,0.16666666666666666,0.3431372549019608,"+25pp [+17,+34] (n=102 items)"
+qwen32b,d_inconsistent - b_single,foil rate,103,0.038834951456310676,-0.02912621359223301,0.10679611650485436,"+4pp [-3,+11] (n=103 items)"
+qwen32b,c_consistent - a_control,foil rate,102,0.35294117647058826,0.2647058823529412,0.4411764705882353,"+35pp [+26,+44] (n=102 items)"
+qwen32b,b_single - a_control,foil rate,103,0.05825242718446602,0.019417475728155338,0.10679611650485436,"+6pp [+2,+11] (n=103 items)"

@@ -4,6 +4,8 @@
 
 **Decision.** Run three tracks in parallel and consolidate at 4:00 p.m. EST. Share one synthetic multi-hop benchmark and use frozen open-weight models. Aim for the combined Inkling figure. Qwen gives the ablation and injection tracks an independent, faster path to measured results. The mentor feedback and uploaded [PLAN3.md](../PLAN3.md) inform the [merged protocol](../cot-dropout-hackathon.md). Earlier training and audit work remains useful as a labeled pilot and follow-up.
 
+For the current cross-lane evidence map and unresolved audits, see the [project summary](../summary.md).
+
 ## Work and handoffs
 
 [AGENTS.md](../AGENTS.md) is the file-ownership reference. The Lead owns integration tasks `00-kickoff`, `04-analysis-fixture` and `05-presentation`. Each person advances their lane on fixtures until the first real input is available.
@@ -19,6 +21,12 @@
 **One shared pipeline.** Adam publishes item IDs, Alan captures Qwen once, and both edits reuse those traces. Francesco regenerates from the edited prefix, while Arjun scores a constrained answer. Milly uses the same item IDs and coordinates any backend-specific format with Alan. Use the fixed split for comparisons and a distinct run ID for every backend or route.
 
 At **4:00 p.m. EST**, bring one figure, a limitation or failed gate, and a runnable command. The Lead picks a reproducible headline and decides which additional panel earns its place. Check the [GPU queue and cutoffs](MILESTONES.md) before changing scope.
+
+## Current integration checkpoint
+
+The [project summary](../summary.md) is the Lead's single evidence map and audit ledger. The [presentation checkpoint](../writeup/PRESENTATION_CHECKPOINT.md) records the current figure selection. Use the [milestones](MILESTONES.md) and board for the current queue and deadlines. The team maintains detailed results under each lane; the [shared results index](../results/SHARED_RESULTS.md) points to those artifacts.
+
+The corrected exact Qwen continuation rerun failed identity and closure, so it has zero valid pairs. Milly's 1/3/5-pass square is on main. The Qwen3-30B context-swap count remains on hold pending a same-run reconstruction. Findings and caveats are recorded once in the project summary.
 
 ## Interface contract v3
 

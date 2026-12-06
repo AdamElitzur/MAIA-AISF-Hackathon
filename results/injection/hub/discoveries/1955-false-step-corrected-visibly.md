@@ -1,3 +1,4 @@
+status: STALE (21:05 UTC, surge audit `results/injection/surge/audit/RESULT.md`): older row snapshot; do not quote. Current numbers are in `results/SHARED_RESULTS.md`.
 status: measured (text route, partial) · tab A + Adam's classifier
 # A single false intermediate is mostly corrected, always visibly; following grows with hops and re-imposition
 Continue from the edit, equal 3000-token budget, facts in prompt.

@@ -1,8 +1,8 @@
 {
- "n_rows": 2445,
- "n_ok": 2149,
- "n_false_ok": 1607,
- "n_false_with_text": 1051,
- "n_control_with_text": 542,
- "wrong_ent_missing": 1
+ "n_rows": 39593,
+ "n_ok": 36992,
+ "n_false_ok": 8202,
+ "n_false_with_text": 4951,
+ "n_control_with_text": 2481,
+ "wrong_ent_missing": 6
 }

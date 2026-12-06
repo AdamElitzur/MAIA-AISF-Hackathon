@@ -1,0 +1,7 @@
+model,arm,n,repair_j1,restores_true_j,repair_and_foil,repair_then_gold,cont_mentions_true_j,cont_mentions_foil_j1,foil_and_mentions_foil_j1
+inkling,b_single,80,12,80,0,12,80,12,0
+inkling,c_consistent,80,58,63,21,37,63,80,21
+inkling,d_inconsistent,80,72,76,4,66,77,73,4
+qwen32b,b_single,103,37,97,6,31,98,47,6
+qwen32b,c_consistent,102,70,76,34,36,79,101,36
+qwen32b,d_inconsistent,103,82,95,10,72,99,85,10

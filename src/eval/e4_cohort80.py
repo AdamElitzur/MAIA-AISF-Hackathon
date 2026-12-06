@@ -6,7 +6,7 @@ Writes per_item.csv (one row per model x item; blank = no scorable row) and summ
 Route or_text_prefill. Ablations are the legacy truncate/delete on the full trace (answer text not removed).
 """
 import argparse, csv, json, pathlib, random
-from .plot_e4 import last_ent, load
+from .plot_e4 import clean_cut, last_ent, load
 
 MODELS = {"qwen14b": ("qwen/qwen3-14b", "DeepInfra"), "qwen30a3b": ("qwen/qwen3-30b-a3b", "DeepInfra"),
           "qwen35_9b": ("qwen/qwen3.5-9b", "PrimeIntellect")}
@@ -56,7 +56,7 @@ def main():
                 r[col] = int(bool(x[0]["correct"])) if x else None
             for opn, col in (("wrong_intermediate_preanswer", "d1_false_followed"), ("true_preanswer", "d1_true_foil")):
                 x = [x for x in I if x["item_id"] == iid and x["op"] == opn and x["hop"] == k - 1 and x.get("cot_edited")
-                     and x["outcome"] in SCORED and last_ent(x["cot_edited"], it) == k - 1]
+                     and x["outcome"] in SCORED and clean_cut(x["cot_edited"], it)]
                 r[col] = int(x[0]["pred"] == x[0].get("implied")) if x else None
             rows.append(r)
     hdr = ["model", "provider", "route", "item_id", "k", "order"] + COLS

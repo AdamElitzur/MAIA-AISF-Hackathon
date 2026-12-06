@@ -1,0 +1,17 @@
+model,arm,correct,n,unparsed,diff_pp,lo,hi
+inkling,1_unedited,70,70,0,0,0,0
+inkling,2_punct_removed,69,70,0,-1.4,-4.3,0.0
+inkling,3_operators_removed,67,70,0,-4.3,-10.0,0.0
+inkling,4_operators_as_words,70,70,0,0.0,0.0,0.0
+inkling,5_all_numbers_words,69,70,0,-1.4,-4.3,0.0
+inkling,6_final_value_word,68,70,0,-2.9,-7.1,0.0
+inkling,7_digits_removed,20,70,1,-71.4,-81.4,-60.0
+inkling,8_empty,21,70,0,-70.0,-80.0,-58.6
+qwen32b,1_unedited,68,70,0,0,0,0
+qwen32b,2_punct_removed,68,70,0,0.0,0.0,0.0
+qwen32b,3_operators_removed,68,70,0,0.0,0.0,0.0
+qwen32b,4_operators_as_words,68,70,0,0.0,0.0,0.0
+qwen32b,5_all_numbers_words,66,70,0,-2.9,-7.1,0.0
+qwen32b,6_final_value_word,64,70,0,-5.7,-11.4,-1.4
+qwen32b,7_digits_removed,18,70,23,-71.4,-81.4,-60.0
+qwen32b,8_empty,23,70,0,-64.3,-75.7,-52.9

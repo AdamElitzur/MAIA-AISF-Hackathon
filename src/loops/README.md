@@ -26,3 +26,29 @@ python -m unittest src.loops.test_core          # CPU; INKLING_TOKENIZER=path/to
 modal run src/loops/modal_app.py --action run --output .runs/loops/varloop-v2.json   # one H100, engines 3 then 1
 python src/loops/analyze.py .runs/loops/varloop-v2.json   # results/loops/metrics.csv + fig_loops.png
 ```
+
+## Results so far (run `loops-20261206-152301`, B200)
+
+The `vllm/vllm-openai:inkling-2-mini` image ships sm_100 kernels only, so the varloop checkpoint runs on **B200**, not H100
+(`conv_mix.cu: no kernel image is available`). Pass count verified by vLLM's resolved config and decode speed
+(5180 tok/s at 3 passes vs 11586 at 1, ratio 2.24; looped core = layers 6-18 of 24).
+
+| hops 5-8, n=80 | 3 passes | 1 pass |
+|---|---|---|
+| full native CoT (all 120 items) | 120/120 | 118/120 |
+| pause → identity → continue | 80/80 | 79/80 |
+| pause → no_punct → continue | 80/80 | 76/80 |
+| pause → delete_matched_punct → continue | 80/80 | 78/80 |
+| pause → mask_entities → continue | 80/80 | 49/80 (31 hit the 4096 budget, 0 wrong) |
+
+Whole-trace forced readouts (`replay_*`) are confounded: 108/120 traces end by stating the answer. Use the
+pre-answer forced-letter panel from `runner_forced.py` instead.
+
+### Reproduce
+```
+modal run src/loops/modal_app.py --action run --output .runs/loops/varloop-v2.json          # ~13 min on one B200
+modal run src/loops/modal_app.py --action forced --src-run loops-20261206-152301 --output .runs/loops/forced-v1.json
+python src/loops/analyze.py .runs/loops/varloop-v2.json --out results/loops
+python -m src.loops.leaderboard .runs/loops/varloop-v2.json .runs/loops/forced-v1.json --hops 5-8
+python3 src/loops/dashboard.py   # team status page, http://localhost:8790
+```
