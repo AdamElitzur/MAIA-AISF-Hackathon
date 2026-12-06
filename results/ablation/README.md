@@ -1,6 +1,19 @@
-﻿# CoT ablation reproduction
+# CoT ablation reproduction
 
 The first team comparison is full replay, 30% deletion, 30% underscore substitution on the same indices, and empty replay. The wider PLAN3 sweep also supports A1 random deletion, A2 dash substitution, A3 space substitution, A4 truncation, and A5 step or sentence reversal. Default evaluation uses a single constrained readout over labels A through D.
+
+## Measured Qwen3-1.7B exact replay
+
+On 30 held-out puzzles (six each at one through five hops), full, 30% deletion, and 30% underscore substitution produced identical answer labels and each scored 29/30. Empty replay scored 15/30. The paired empty-minus-full difference was −46.7 percentage points (95% item bootstrap interval −63.3 to −30.0 points). Empty replay by hop was 6/6, 3/6, 2/6, 3/6, and 1/6. All 30 traces closed within the 1,536-token cap. See the [held-out figure](qwen17-frozen-heldout-k1-k5/paired.png), [paired metrics](qwen17-frozen-heldout-k1-k5/paired.csv) and [producer summary](../replay/qwen17-frozen-heldout-k1-k5/summary.json).
+
+The pilot attempted eight puzzles, one per hop from one to eight. Hops six through eight hit the 1,024-token cap. Of five complete puzzles, full and both 30% edits scored 5/5 and empty scored 2/5. The [pilot figure](qwen17-frozen-pilot/paired.png) and [paired metrics](qwen17-frozen-pilot/paired.csv) preserve the cap exclusions. The comparison measures reliance on supplied written reasoning in this exact replay setup, with small samples at each hop.
+
+Run either command from the repository root with matplotlib installed.
+
+```sh
+python -m src.eval.ablation results/replay/qwen17-frozen-heldout-k1-k5/interventions.sanitized.jsonl --csv results/ablation/qwen17-frozen-heldout-k1-k5/paired.csv --figure results/ablation/qwen17-frozen-heldout-k1-k5/paired.png --draws 10000 --seed 9126
+python -m src.eval.ablation results/replay/qwen17-frozen-pilot/interventions.sanitized.jsonl --csv results/ablation/qwen17-frozen-pilot/paired.csv --figure results/ablation/qwen17-frozen-pilot/paired.png --draws 10000 --seed 9126
+```
 
 ## CPU checks
 
@@ -21,15 +34,24 @@ Install matplotlib to add `--figure .runs/ablation-demo/pilot.png` to the analys
 Use Alan's pinned shared trace shard, closure manifest, and approved warm scorer. Use separate run IDs and directories for pilot, held-out, and different backend or checkpoint routes.
 
 ```sh
-python -m src.ablate.run --traces .runs/qwen-pilot/traces.jsonl --manifest .runs/qwen-pilot/manifest.json --items data/items.jsonl --splits pilot --backend adapter_module:make_backend --run-id qwen-ablation-pilot --output-dir .runs/qwen-ablation-pilot --max-requests 32 --batch-size 8
+python -m src.ablate.run --traces .runs/qwen-pilot/traces.jsonl --manifest .runs/qwen-pilot/answer_manifest.json --items data/items.jsonl --splits pilot --hops 1 2 3 4 --backend src.exp.replay:make_backend --run-id qwen-ablation-pilot --output-dir .runs/qwen-ablation-pilot --max-requests 32 --batch-size 8
 python -m src.eval.ablation .runs/qwen-ablation-pilot/interventions.jsonl --csv results/ablation/qwen-pilot.csv --figure results/ablation/qwen-pilot.png
 ```
 
-Replace `adapter_module:make_backend` with the local factory for the shared scorer once its callable is published. The factory accepts `manifest=` and returns a backend with `answer_batch(requests)` and, for substitution/reversal, `tokenizer(trace)`. Each request carries the exact `input_token_ids`, the edited reasoning IDs, and the manifest's A–D readout IDs. The scorer should independently process the edited prefix and return its observed input IDs, answer label, and one answer token of readout. It may also return candidate probabilities and a correctness boolean. The runner verifies a correctness boolean against the shared item's `gold` label. Use `--prepare-only` to write `edits.jsonl` for a scorer that consumes files.
+Alan's shared Qwen factory is `src.exp.replay:make_backend` (first published on `alan/replay` at `fd7b588`). Run the command in the approved inference environment after that module, the captured traces, and the manifest are available. The factory accepts `manifest=` and returns a backend with `answer_batch(requests)` and, for substitution/reversal, `tokenizer(trace)`. Each request carries the exact `input_token_ids`, the edited reasoning IDs, and the manifest's A–D readout IDs. The scorer processes each edited prefix independently and returns its input IDs, answer label, and one answer token of readout. It may also return candidate probabilities and a correctness boolean. The runner verifies a correctness boolean against the shared item's `gold` label. Use `--prepare-only` to write `edits.jsonl` for a scorer that consumes files.
+
+To reuse an already-loaded scorer in the capture process, call `src.ablate.run.main(argv, backend=warm_scorer)` after capture, with the same CLI flags in `argv`, including `--backend src.exp.replay:make_backend` to identify the route. This does not load a second model.
 
 For a warm vLLM HTTPS service, use `--backend src.ablate.vllm_backend:make_backend` and `--tokenizer-json PATH`. Set `ABLATION_VLLM_URL` and, if needed, `ABLATION_VLLM_TOKEN`. The served model alias comes from the manifest or `ABLATION_VLLM_MODEL`. The service must accept raw ID prompts and return its input and output IDs so the runner can verify exact replay. The adapter was tested against offline response fixtures. [vLLM completion response implementation](https://docs.vllm.ai/en/v0.31.0/api/vllm/entrypoints/openai/completion/serving/)
 
-Install the optional `tokenizers` package to use `--tokenizer-json PATH` with a local tokenizer from the same pinned model revision. This also enables preparation without importing a scorer. To audit an asset before running, use `python -m src.ablate.tokenizer_check --tokenizer-json PATH --traces .runs/qwen-pilot/traces.jsonl`. `--require-text-round-trip` makes the audit return a nonzero exit code when the edited body changes after decode and re-encode.
+For already-scored output from Alan's native `collab/smoke/shared_qwen_pilot.py`, reproduce the paired figure without model access as follows. The normalizer checks the output against the frozen gold labels, manifest and per-condition token lengths. The scorer uses item-seeded `random.Random` masks and Python `round`, which differ from the general runner's mask generator. Keep the run IDs separate.
+
+```sh
+python -m src.ablate.actor_export --rows .runs/qwen17-frozen-pilot/interventions.jsonl --manifest .runs/qwen17-frozen-pilot/answer_manifest.v3.json --items data/items.jsonl --out .runs/qwen17-frozen-pilot/analysis_rows.jsonl
+python -m src.eval.ablation .runs/qwen17-frozen-pilot/analysis_rows.jsonl --csv results/ablation/qwen17-frozen-pilot.csv --figure results/ablation/qwen17-frozen-pilot.png
+```
+
+Install the optional `tokenizers` package to use `--tokenizer-json PATH` with a local tokenizer from the same pinned model revision. This also enables preparation without importing a scorer. To audit an asset before running, use `python -m src.ablate.tokenizer_check --tokenizer-json PATH --traces .runs/qwen-pilot/traces.jsonl`. `--require-text-round-trip` makes the audit return a nonzero exit code when the edited body changes after decode and re-encode. Use `--expected .runs/PREPARED_RUN/edits.jsonl` on the analysis command when a scorer writes only completed results and you need to count entirely missing items.
 
 The tokenizer-only Qwen3-1.7B check used revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` with tokenizer SHA-256 `aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4`. Dash, space, and underscore each preserved ID length on three example bodies. Each filler changed IDs on all three decode-and-re-encode checks, demonstrating the need for a native token-ID replay route in these cases.
 

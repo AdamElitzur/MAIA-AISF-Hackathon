@@ -1,9 +1,9 @@
 # hard - text route (`or_text_prefill`)
 
-Status: PARTIAL snapshot (current stage: incorrect)  (2026-12-06 19:47 UTC)
+Status: PARTIAL snapshot (current stage: incorrect)  (2026-12-06 20:12 UTC)
 
 Route: OpenRouter text-conditioned prefill, NOT exact token replay. Models: thinkingmachines/inkling-2-mini (N=3 passes, provider PrimeIntellect), qwen/qwen3-32b (provider DeepInfra).
-Items: synthetic k=6..8, 30 items/k; v3 export has 90 items, 360 traces, 135 interventions.
+Items: synthetic k=6..8, 30 items/k; v3 export has 90 items, 360 traces, 4520 interventions.
 Run id: `hard_or_text_v1`. Raw run dir `.runs/hard` is gitignored; shards/ holds the v3 export (gz).
 
 Files: SUMMARY.md/rates.csv/coverage.csv/fig_* (injection scorer), analysis/ (ablation, monitor, incorrect figures), shards/.

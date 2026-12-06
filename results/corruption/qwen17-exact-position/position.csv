@@ -1,0 +1,5 @@
+steps_remaining,pairs,items,true_foil,true_foil_rate,true_foil_lo,true_foil_hi,true_gold,true_mean_p_foil,false_foil,false_foil_rate,false_foil_lo,false_foil_hi,false_gold,false_mean_p_foil
+1,22,22,0,0.0,0.0,0.1487,16,0.004,12,0.5455,0.3466,0.7308,5,0.5466
+2,18,18,0,0.0,0.0,0.1759,12,0.0049,0,0.0,0.0,0.1759,13,0.0186
+3,12,12,0,0.0,0.0,0.2425,8,0.0074,0,0.0,0.0,0.2425,8,0.0013
+4,6,6,0,0.0,0.0,0.3903,5,0.0147,1,0.1667,0.0301,0.5635,4,0.1223
