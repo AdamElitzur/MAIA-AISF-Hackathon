@@ -1,4 +1,4 @@
-﻿"""Paired accuracy and item-bootstrap intervals for matched ablation conditions."""
+"""Paired accuracy and item-bootstrap intervals for matched ablation conditions."""
 
 import argparse
 import csv

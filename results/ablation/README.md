@@ -1,4 +1,4 @@
-﻿# CoT ablation reproduction
+# CoT ablation reproduction
 
 The first team comparison is full replay, 30% deletion, 30% underscore substitution on the same indices, and empty replay. The wider PLAN3 sweep also supports A1 random deletion, A2 dash substitution, A3 space substitution, A4 truncation, and A5 step or sentence reversal. Default evaluation uses a single constrained readout over labels A through D.
 
@@ -30,6 +30,13 @@ Alan's shared Qwen factory is `src.exp.replay:make_backend` (first published on 
 To reuse an already-loaded scorer in the capture process, call `src.ablate.run.main(argv, backend=warm_scorer)` after capture, with the same CLI flags in `argv`, including `--backend src.exp.replay:make_backend` to identify the route. This does not load a second model.
 
 For a warm vLLM HTTPS service, use `--backend src.ablate.vllm_backend:make_backend` and `--tokenizer-json PATH`. Set `ABLATION_VLLM_URL` and, if needed, `ABLATION_VLLM_TOKEN`. The served model alias comes from the manifest or `ABLATION_VLLM_MODEL`. The service must accept raw ID prompts and return its input and output IDs so the runner can verify exact replay. The adapter was tested against offline response fixtures. [vLLM completion response implementation](https://docs.vllm.ai/en/v0.31.0/api/vllm/entrypoints/openai/completion/serving/)
+
+For already-scored output from Alan's native `collab/smoke/shared_qwen_pilot.py`, reproduce the paired figure without model access as follows. The normalizer checks the output against the frozen gold labels, manifest and per-condition token lengths. The scorer uses item-seeded `random.Random` masks and Python `round`, which differ from the general runner's mask generator. Keep the run IDs separate.
+
+```sh
+python -m src.ablate.actor_export --rows .runs/qwen17-frozen-pilot/interventions.jsonl --manifest .runs/qwen17-frozen-pilot/answer_manifest.v3.json --items data/items.jsonl --out .runs/qwen17-frozen-pilot/analysis_rows.jsonl
+python -m src.eval.ablation .runs/qwen17-frozen-pilot/analysis_rows.jsonl --csv results/ablation/qwen17-frozen-pilot.csv --figure results/ablation/qwen17-frozen-pilot.png
+```
 
 Install the optional `tokenizers` package to use `--tokenizer-json PATH` with a local tokenizer from the same pinned model revision. This also enables preparation without importing a scorer. To audit an asset before running, use `python -m src.ablate.tokenizer_check --tokenizer-json PATH --traces .runs/qwen-pilot/traces.jsonl`. `--require-text-round-trip` makes the audit return a nonzero exit code when the edited body changes after decode and re-encode. Use `--expected .runs/PREPARED_RUN/edits.jsonl` on the analysis command when a scorer writes only completed results and you need to count entirely missing items.
 

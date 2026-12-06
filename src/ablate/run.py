@@ -1,4 +1,4 @@
-﻿"""Build and replay PLAN3 interventions using the named lane's token-ID editor."""
+"""Build and replay PLAN3 interventions using the named lane's token-ID editor."""
 
 import argparse
 import hashlib
