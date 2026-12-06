@@ -160,7 +160,7 @@ D_GROUPS = [
 def bar(ax, xpos, x, n, color, hatch=None, alpha=1.0, w=0.36):
     p, lo, hi = wilson(x, n)
     ax.bar(xpos, p, w, color=color, alpha=alpha, hatch=hatch, edgecolor="black" if hatch else color, linewidth=0.6)
-    ax.errorbar(xpos, p, yerr=[[p - lo], [hi - p]], fmt="none", ecolor="black", capsize=2, lw=0.8)
+    ax.errorbar(xpos, p, yerr=[[max(0.0, p - lo)], [max(0.0, hi - p)]], fmt="none", ecolor="black", capsize=2, lw=0.8)
     ax.text(xpos, hi + 0.02, f"{x}/{n}", ha="center", va="bottom", rotation=90, fontsize=6.5)
 
 
@@ -272,7 +272,6 @@ def main():
     fig, axs = plt.subplots(2, 2, figsize=(17, 12))
     for ax, key in zip(axs.flat, "ABCD"):
         PANELS[key](ax); style(ax, key)
-        PANELS[key] and None
     fig.text(0.01, 0.005, FOOT, fontsize=7.5, color="#444444")
     fig.tight_layout(rect=(0, 0.015, 1, 1), h_pad=3)
     fig.savefig(os.path.join(OUT, "fig_headline.png"), dpi=150)

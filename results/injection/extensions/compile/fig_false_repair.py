@@ -111,12 +111,12 @@ ax.spines[["top", "right"]].set_visible(False)
 sub = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[0, 1], wspace=0.12)
 for j, m in enumerate(["inkling", "qwen32b"]):
     a = fig.add_subplot(sub[0, j])
-    series = [("chaindose: facts next to question, continue 600 tok",
+    series = [("chaindose, facts near, 600 tok",
                [(int(r["dose"]), int(r["foil"]), int(r["n"])) for r in dose if r["model"] == m],
                "-", "o", 0.0)]
     if cc:
-        for cond, ls, mk, off, lab in [("open", ":", "s", -0.12, "closedchain OPEN: continue 300 tok"),
-                                       ("distant", "--", "^", 0.12, "closedchain DISTANT (~2,000 filler tokens), 300 tok")]:
+        for cond, ls, mk, off, lab in [("open", ":", "s", -0.12, "closedchain OPEN, 300 tok"),
+                                       ("distant", "--", "^", 0.12, "closedchain DISTANT, 300 tok")]:
             pts = sorted((int(r["dose"]), int(r["foil"]), int(r["n"])) for r in cc
                          if r["model"] == m and r["mode"] == "cont" and r["cond"] == cond)
             series.append((lab, pts, ls, mk, off))
