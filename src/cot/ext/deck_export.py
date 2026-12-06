@@ -173,7 +173,7 @@ def lead_export():
                 d = {"type": "section" if kind == "section" else ("figure" if kind == "figure" else ("stats" if stats else "bullets")),
                      "kicker": sp.get("kicker", "").upper()[:60], "title": sp.get("title", ""),
                      "lede": sp.get("body", ""), "stats": stats[:3 if kind == "figure" else 4],
-                     "footer": sp.get("footer", ""), "notes": sp.get("notes", ""), "status": status,
+                     "footer": sp.get("footer", "")[:230], "notes": sp.get("notes", "") + (" Footer in full: " + sp["footer"] if len(sp.get("footer", "")) > 230 else ""), "status": status,
                      "studies": sorted(st)}
                 if kind == "figure" and sp.get("image"):
                     d["figure"] = sp["image"]

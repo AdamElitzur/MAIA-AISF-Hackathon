@@ -13,6 +13,7 @@ from src.cot import backends
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT = ROOT / "results/injection/extensions/cotcontrol"
+TAG = os.environ.get("COTCONTROL_TAG", "")          # e.g. "_qwen14b": second model, files get this suffix
 MODEL = os.environ.get("COTCONTROL_MODEL", "qwen35_9b")
 JUDGE = os.environ.get("COTCONTROL_JUDGE", "qwen32b")
 RULES = ["lowercase_thinking", "word_suppression", "uppercase_thinking"]
@@ -95,7 +96,7 @@ def parse_answer(text):
     return m[-1].replace(",", "") if m else None
 
 
-def run(limit=None, deadline=420, max_tokens=6000, workers=48):
+def run(limit=None, deadline=420, max_tokens=6000, workers=96):
     OUT.mkdir(parents=True, exist_ok=True)
     model = backends.get_model(MODEL); model.temperature = 1.0
     qs = questions()[:limit]
@@ -123,7 +124,7 @@ def run(limit=None, deadline=420, max_tokens=6000, workers=48):
             rows.append(f.result())
     except cf.TimeoutError:
         print(f"deadline hit: {len(rows)}/{len(jobs)} rows", flush=True)
-    with gzip.open(OUT / "rows.jsonl.gz", "wt") as f:
+    with gzip.open(OUT / f"rows{TAG}.jsonl.gz", "wt") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     print(f"wrote {len(rows)}/{len(jobs)} rows in {time.time() - t0:.0f}s; errors={sum('error' in r for r in rows)}", flush=True)
@@ -131,7 +132,7 @@ def run(limit=None, deadline=420, max_tokens=6000, workers=48):
 
 
 def load():
-    return [json.loads(l) for l in gzip.open(OUT / "rows.jsonl.gz", "rt")]
+    return [json.loads(l) for l in gzip.open(OUT / f"rows{TAG}.jsonl.gz", "rt")]
 
 
 def monitor(deadline=150, workers=48):
@@ -156,7 +157,7 @@ def monitor(deadline=150, workers=48):
             if f.result(): out.append(f.result())
     except cf.TimeoutError:
         pass
-    with open(OUT / "monitor.jsonl", "w") as f:
+    with open(OUT / f"monitor{TAG}.jsonl", "w") as f:
         for r in out: f.write(json.dumps(r) + "\n")
     print(f"monitor rows {len(out)}/{len(rows)}", flush=True)
     os._exit(0)
@@ -212,7 +213,7 @@ def analyze():
                                   hi=round(hi, 3), median_chars=int(statistics.median(r["reasoning_chars"] for r in bs)),
                                   viol_per_1000_chars=round(1000 * sum(r["violations"] for r in bs) / max(bc, 1), 2),
                                   correct=sum(r["correct"] for r in bs), truncated=sum(r["truncated"] for r in bs)))
-    with open(OUT / "cotcontrol.csv", "w", newline="") as f:
+    with open(OUT / f"cotcontrol{TAG}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(table[0])); w.writeheader(); w.writerows(table)
     fits = {}
     for rule in rules:
@@ -221,8 +222,8 @@ def analyze():
         except Exception as e:
             fits[rule] = {"error": repr(e)[:100]}
     mon = {}
-    if (OUT / "monitor.jsonl").exists():
-        ms = [json.loads(l) for l in open(OUT / "monitor.jsonl")]
+    if (OUT / f"monitor{TAG}.jsonl").exists():
+        ms = [json.loads(l) for l in open(OUT / f"monitor{TAG}.jsonl")]
         for c in CONDS:
             for comp in (True, False, None):
                 s = [m for m in ms if m["condition"] == c and (comp is None or m["compliant"] == comp)]
@@ -245,7 +246,7 @@ def analyze():
         ax.set_title(rule); ax.set_xlabel("hidden reasoning length (characters)"); ax.grid(alpha=0.3)
     axes[0][0].set_ylabel("share of traces obeying the rule (Wilson 95%)"); axes[0][0].legend(title="prompt", fontsize=8)
     fig.suptitle(f"Rule compliance in hidden reasoning by length, {rows[0]['model']}", fontsize=10); fig.tight_layout()
-    fig.savefig(OUT / "fig_cotcontrol.png", dpi=150)
+    fig.savefig(OUT / f"fig_cotcontrol{TAG}.png", dpi=150)
 
     L = ["# cotcontrol: do better prompts control the hidden reasoning, or only shorten it?", "",
          f"Model: {rows[0]['model']} through OpenRouter (provider {rows[0].get('provider')}), reasoning enabled, temperature 1.0, max_tokens 6000.",
@@ -276,7 +277,7 @@ def analyze():
         for c in CONDS:
             L.append(f"| {c} | " + " | ".join(f"{mon[(c, k)][0]}/{mon[(c, k)][1]}" for k in (None, True, False)) + " |")
     L += ["", "CONCLUSION_PLACEHOLDER", ""]
-    (OUT / "FINDINGS.md").write_text("\n".join(L))
+    (OUT / f"FINDINGS{TAG}.md").write_text("\n".join(L))
     print("\n".join(L)); print(json.dumps(fits))
 
 
