@@ -31,7 +31,7 @@ Limits:
 - 71 rows are labelled `silent_recovery` (gold letter, true step not rewritten in the last continuation): 68 at two insertions and 3 at one (Inkling 2 Mini 71). None is evidence of hidden recovery. In 65 the true entity is still present earlier in the edited prefix, because the runner rewrites only the first mention. In the other 6 (puzzles `hop8-heldout-026`, `hop8-heldout-035`) the continuation follows the false chain to the decoy's entity and then writes the gold letter ("So answer B) Buneka" where B is the gold option and Buneka is option C). By content those rows followed the false step; by letter they are scored correct.
 - Rows share puzzles (several steps per puzzle), hence the bootstrap over puzzles.
 
-Complete: 10,856 rows scored (published rows as of 4:15 p.m. EST). Reproduce without a model call:
+Complete: 10,856 rows scored (published rows as of 4:25 p.m. EST). Reproduce without a model call:
 
 ```sh
 R=results/injection/text_route
