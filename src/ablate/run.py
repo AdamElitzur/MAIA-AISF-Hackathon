@@ -135,6 +135,8 @@ def prepare(trace, row, order, manifest, tokenizer, mode, mock):
         raise ValueError('missing exact prompt prefix through the thinking opener')
     protected = set(getattr(tokenizer, 'all_special_ids', ()))
     protected.update(token_ids(manifest.get('thinking_delimiter_ids', [])))
+    if len(closure) == 1 and not mock:
+        protected.update(closure)
     method, percent = row['intervention'], row['param']
     edit = edit_tokens(ids, method, percent or 0, order, tokenizer, protected)
     edited_text = decode(tokenizer, edit.token_ids) if tokenizer is not None else None
@@ -143,11 +145,9 @@ def prepare(trace, row, order, manifest, tokenizer, mode, mock):
         original = decode(tokenizer, ids)
     if mode == 'text' and (tokenizer is None or not round_trips(tokenizer, edit.token_ids)):
         raise UnsupportedEdit('edited body does not round-trip through the backend tokenizer')
-    retained = (len(ids) if method in {'A2', 'A3', 'underscore30', 'A5'}
-                else len(ids) - len(edit.indices))
     row.update(
         selected_indices=edit.indices, edited_indices=edit.indices, cot_edited=edited_text,
-        source_count=len(ids), retained_count=retained,
+        source_count=len(ids), retained_count=len(edit.token_ids),
         intended_count=edit.requested_count, edited_count=len(edit.token_ids),
         percent_ablated=100 * len(edit.indices) / len(ids)
         if ids and method != 'A5' else None,
@@ -162,7 +162,7 @@ def prepare(trace, row, order, manifest, tokenizer, mode, mock):
     }
 
 
-def record_response(row, request, response, tokenizer):
+def record_response(row, request, response):
     if not isinstance(response, dict):
         raise ValueError('backend must return a response object')
     if response.get('status', 'ok') != 'ok':
@@ -182,10 +182,15 @@ def record_response(row, request, response, tokenizer):
     if type(score) is not bool or score != (answer == request['trace']['gold']):
         raise ValueError('backend score disagrees with the shared item gold')
     probs = response.get('candidate_probabilities')
+    original = row['original_answer']
     row.update(status='ok', answer=answer, pred=answer, correct=score,
                outcome='correct' if score else 'incorrect', continuation=continuation,
                n_new_tokens=generated, token_preservation='exact',
-               candidate_probabilities=probs, realized_count=len(request['reasoning_ids']))
+               candidate_probabilities=probs, realized_count=len(request['reasoning_ids']),
+               full_matches_original=(answer == original) if (
+                   row['intervention'] == 'full' and isinstance(original, str)
+                   and original in set(LABELS)
+               ) else None)
 
 
 def make_row(args, trace, method, param, seed, manifest):
@@ -212,16 +217,16 @@ def flush_batch(backend, batch, write):
         return
     start = time.monotonic()
     try:
-        responses = list(backend.answer_batch([request for _, request, _ in batch]))
+        responses = list(backend.answer_batch([request for _, request in batch]))
         if len(responses) != len(batch):
             raise ValueError('backend returned the wrong batch size')
     except Exception as error:
         responses = [{'status': 'error', 'error': str(error)}] * len(batch)
     elapsed = time.monotonic() - start
-    for (row, request, tokenizer), response in zip(batch, responses):
+    for (row, request), response in zip(batch, responses):
         row['batch_latency_s'] = elapsed
         try:
-            record_response(row, request, response, tokenizer)
+            record_response(row, request, response)
         except UnsupportedEdit as error:
             row.update(status='unsupported', error=str(error))
         except Exception as error:
@@ -270,8 +275,13 @@ def run(args):
         batch = []
         seen = set()
         for trace in traces:
-            tokenizer = (backend.tokenizer(trace) if backend and hasattr(backend, 'tokenizer')
-                         and not trace.get('_invalid') else None)
+            tokenizer = None
+            tokenizer_error = None
+            if backend and hasattr(backend, 'tokenizer') and not trace.get('_invalid'):
+                try:
+                    tokenizer = backend.tokenizer(trace)
+                except Exception as error:
+                    tokenizer_error = str(error)
             body = trace.get('reasoning_ids', trace.get('cot_token_ids'))
             source = trace.get('trace_id') or stable_id(trace)
             for seed in args.seed:
@@ -286,6 +296,8 @@ def run(args):
                         continue
                     seen.add(key)
                     try:
+                        if tokenizer_error:
+                            raise UnsupportedEdit(f'source tokenizer unavailable: {tokenizer_error}')
                         request = prepare(trace, row, order, manifest, tokenizer, args.mode, args.mock)
                     except UnsupportedEdit as error:
                         write(dict(row, status='unsupported', error=str(error)))
@@ -300,7 +312,7 @@ def run(args):
                         write(dict(row, status='prepared', input_token_ids=request['input_token_ids'],
                                    reasoning_ids=request['reasoning_ids']))
                         continue
-                    batch.append((row, request, tokenizer))
+                    batch.append((row, request))
                     if len(batch) >= args.batch_size:
                         flush_batch(backend, batch, write)
         flush_batch(backend, batch, write)
