@@ -106,7 +106,7 @@ def stage_ablate(items, models, rd, workers, ops, fracs, seed):
         if not it:
             continue
         for op in ops:
-            for p in ([None] if op == "reverse" else fracs):
+            for p in ([None] if op.endswith("reverse") else fracs):
                 k = key("abl", t["key"], op, p, seed)
                 if sink.has(k):
                     continue
@@ -114,7 +114,14 @@ def stage_ablate(items, models, rd, workers, ops, fracs, seed):
                     row = {"key": k, **base_row(it, m), "family": "ablation", "op": op, "param": p, "seed": seed,
                            "regen": "force", "trace_key": t["key"], "error": None}
                     try:
-                        cot2, meta = edits.ablate(t["cot"], op, p or 0, seed)
+                        src_cot, pre_meta = t["cot"], None
+                        base_op = op
+                        if op.startswith("pre_"):   # ablate only the part before the first final claim
+                            src_cot, pre_meta = edits.cut_before_answer(t["cot"], it, after=0)
+                            base_op = op[4:]
+                        cot2, meta = edits.ablate(src_cot, base_op, p or 0, seed)
+                        if pre_meta is not None:
+                            meta["preanswer"] = pre_meta
                         row.update(cot_edited=cot2, edit_meta=meta)
                         row["output"] = m.force(it, cot2)["output"]
                     except Exception as e:
@@ -148,7 +155,7 @@ def _override_loop(m, it, swap, head, count):
     return last, prefix, n_over
 
 
-def stage_incorrect(items, models, rd, workers, hops, regens, overrides):
+def stage_incorrect(items, models, rd, workers, hops, regens, overrides, inc_ops=None):
     byid = {it["id"]: it for it in items}
     sink = Sink(rd / "interventions.jsonl")
     jobs = []
@@ -161,7 +168,9 @@ def stage_incorrect(items, models, rd, workers, hops, regens, overrides):
                 continue
             specs = [("wrong_intermediate", r, sw["hop"]) for r in regens]
             if "force" in regens:
-                specs += [("wrong_intermediate_preanswer", "force", sw["hop"]), ("true_preanswer", "force", sw["hop"])]
+                specs += [("false_pre", "force", sw["hop"]), ("true_pre", "force", sw["hop"])]
+            if inc_ops:
+                specs = [x for x in specs if x[0] in inc_ops]
             if "continue" in regens:
                 specs.append(("cut_only", "continue", sw["hop"]))
             specs += [("repeat_override", "continue", c) for c in overrides]
@@ -170,18 +179,24 @@ def stage_incorrect(items, models, rd, workers, hops, regens, overrides):
                 if sink.has(k):
                     continue
                 def job(it=it, m=m, t=t, sw=sw, op=op, regen=regen, param=param, k=k):
-                    row = {"key": k, **base_row(it, m), "family": "control" if op in ("cut_only", "true_preanswer") else "incorrect",
+                    row = {"key": k, **base_row(it, m), "family": "control" if op in ("cut_only", "true_preanswer", "true_pre") else "incorrect",
                            "op": op, "param": param, "hop": sw["hop"], "seed": None, "regen": regen,
                            "trace_key": t["key"], "implied": sw.get("implied"), "error": None, "output": ""}
                     try:
-                        if op in ("wrong_intermediate_preanswer", "true_preanswer"):
-                            base, m0 = edits.cut_before_answer(t["cot"], it)
-                            if op == "true_preanswer":
-                                head, meta = (base, {"found": True}) if edits.find_entity(base, sw["true"]) >= 0 else (None, {"found": False})
+                        if op in ("false_pre", "true_pre"):
+                            # anchor = first reasoning-step mention of the true entity; cut before the first final claim after it
+                            apos = edits.find_entity(t["cot"], sw["true"], skip_recited=True)
+                            if apos < 0:
+                                head, meta = None, {"found": False}
                             else:
-                                head, meta = edits.wrong_intermediate(base, sw, "force")
-                            if meta:
-                                meta["preanswer"] = m0
+                                aend = edits.sentence_end(t["cot"], apos)
+                                base, m0 = edits.cut_before_answer(t["cot"], it, after=aend)
+                                if op == "true_pre":
+                                    head, meta = base, {"found": True, "preanswer": m0}
+                                else:
+                                    pat = __import__("re").compile(r"\b" + __import__("re").escape(sw["true"]) + r"\b", __import__("re").I)
+                                    head = base[:apos] + pat.sub(sw["wrong"], base[apos:])
+                                    meta = {"found": True, "preanswer": m0}
                         elif op == "cut_only":
                             head, meta = edits.cut_only(t["cot"], sw)
                         else:
@@ -278,6 +293,7 @@ def main():
     ap.add_argument("--hops", default="")
     ap.add_argument("--regens", default="force,continue")
     ap.add_argument("--overrides", default="2,3")
+    ap.add_argument("--inc-ops", default="", help="restrict incorrect-stage ops, e.g. false_pre,true_pre")
     ap.add_argument("--monitor-ops", default="wrong_intermediate,delete:0.5,truncate:0.5")
     a = ap.parse_args()
     rd = pathlib.Path(".runs") / a.run
