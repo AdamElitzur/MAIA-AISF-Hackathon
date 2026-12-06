@@ -1,6 +1,6 @@
 """Convert the e4 slide bank (results/deck/specs/*.json) into the ONE team deck's spec format (results/compiled/slides/).
 
-    python3 -m src.eval.deck_to_library      # writes results/compiled/slides/{75,76,94,95}_*.json + results/deck/DEDUPE.md
+    python3 -m src.eval.deck_to_library      # writes results/compiled/slides/{75,76,94,96}_*.json + results/deck/DEDUPE.md
 
 The team deck is tab A's results library (src/compiled/build_pptx.py -> results/compiled/deck/MAIA_results_library.pptx).
 A slide is dropped as a duplicate when the library (tab A's sections on origin/main and tab B's exports) already shows
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "results/deck/specs"
 DST = ROOT / "results/compiled/slides"
 TABB = "origin/claude/charming-brahmagupta-z40xxc"
-MINE = {"75_e4_text_route.json", "76_human_lanes.json", "94_e4_gap_fill.json", "95_more_results.json"}
+MINE = {"75_e4_text_route.json", "76_human_lanes.json", "94_e4_gap_fill.json", "96_more_results.json"}
 STATUS = {"final": "backup", "partial": "backup", "pilot": "pilot", "null": "null", "stale": "failed", "excluded": "failed",
           "failed": "failed", "board-only": "appendix", "post-lock": "post-lock", "not run": "appendix", "headline": "headline"}
 # out file, order, section title, source spec files, dedupe? (gap fill: no; the audits already checked the library)
@@ -21,7 +21,7 @@ STATUS = {"final": "backup", "partial": "backup", "pilot": "pilot", "null": "nul
 PLAN = [("75_e4_text_route.json", 75, "Text-route experiments (tab e4): every row", ["40_e4_textroute.json"], True),
         ("76_human_lanes.json", 76, "Human lanes: Adam, Alan, Arjun, Milly", ["50_human_lanes.json"], True),
         ("94_e4_gap_fill.json", 94, "Gap fill: findings three coverage audits found missing", ["60_gapfill_catalog.json", "61_gapfill_findings.json", "62_gapfill_narrative.json"], False),
-        ("95_more_results.json", 95, "More results and methods not shown above", ["01_key_findings.json", "05_methods_limits.json", "20_tabA.json", "30_tabB_part1.json", "31_tabB_part2.json"], True)]
+        ("96_more_results.json", 96, "More results and methods not shown above", ["01_key_findings.json", "05_methods_limits.json", "20_tabA.json", "30_tabB_part1.json", "31_tabB_part2.json"], True)]
 
 
 def git(*a):
