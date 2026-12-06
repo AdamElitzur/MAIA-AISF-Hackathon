@@ -37,7 +37,7 @@ def curve(ax, d, col, label, ls="-", marker="o"):
     x = sorted(d); y = np.array([d[k][0] for k in x])
     lo = np.array([d[k][1] for k in x]); hi = np.array([d[k][2] for k in x])
     ax.plot(x, y, ls, color=col, marker=marker, ms=5, lw=2.2, label=label)
-    ax.fill_between(x, lo, hi, color=col, alpha=.12 if ls == "-" else .07, lw=0)
+    ax.fill_between(x, lo, hi, color=col, alpha=.08 if ls == "-" else .07, lw=0)
 
 
 def boot(rows, B=4000, seed=0):
@@ -73,13 +73,11 @@ def main():
     curve(a, q30, SL30, "Qwen3-30B-A3B, cut end", marker="v")
     curve(a, ink_d, INK, "Inkling, random delete", "--", "o")
     curve(a, q32_d, Q32, "Qwen3-32B, random delete", "--", "s")
-    for v, col in ((.4375, INK), (.325, Q32)):
-        a.axhline(v, color=col, lw=1, alpha=.55, ls=":")
-    a.text(.01, .4375 + .012, "no-CoT floor, Inkling 44%", fontsize=10, color=INK, va="bottom")
-    a.text(.01, .325 - .012, "no-CoT floor, Qwen3-32B 32%", fontsize=10, color=Q32, va="top")
+    for v, col, lab in ((.4375, INK, "no-CoT floor, Inkling (44%)"), (.325, Q32, "no-CoT floor, Qwen3-32B (32%)")):
+        a.axhline(v, color=col, lw=1, alpha=.6, ls=":", label=lab)
     style(a, "fraction of reasoning removed")
     a.set_title("A. Text route, 80-item cohort", fontsize=14, loc="left")
-    a.legend(fontsize=10, loc="lower left", bbox_to_anchor=(.0, .0), frameon=False, ncol=1)
+    a.legend(fontsize=10, loc="upper center", bbox_to_anchor=(.5, -.17), frameon=False, ncol=2)
 
     rows = [json.loads(l) for l in open(SQ)]
     for arm, ls, lab in (("sq_truncate", "-", "cut end"), ("sq_delete", "--", "random delete")):
@@ -100,7 +98,7 @@ def main():
              "Not pooled with B.\nB: EXACT route, native Inkling run square-20261206-154621, same 3-pass trace, readout at 3 passes; item-bootstrap 95% CI (4000 draws, seed 0), n=80 per cell.\n"
              "Sources: results/injection/cliff/cliff_table.csv; results/injection/surge/cliff_qwen14b/table.md; results/injection/surge/cliff_qwen30b/tables.txt; results/loops/square/rows.jsonl",
              fontsize=10, color=GREY, va="bottom")
-    fig.tight_layout(rect=(0, .1, 1, .93))
+    fig.tight_layout(rect=(0, .09, 1, .93))
     import os
     os.makedirs("results/compiled/figs", exist_ok=True)
     for ext in ("png", "pdf"):

@@ -49,7 +49,7 @@ def main():
     # A
     d = false_d1(); names = ["Inkling", "Qwen3-32B", "Qwen3-14B"]
     M = np.array([[c[0] for c in d[w]] for w in names], float)
-    axA.imshow(M, cmap=CMAP, vmin=0, vmax=100)
+    axA.imshow(M, cmap=CMAP, vmin=35, vmax=90)
     for i, w in enumerate(names):
         for j, (p, lo, hi, k, n, pf) in enumerate(d[w]):
             col = "white" if p > 55 else "black"
@@ -64,8 +64,8 @@ def main():
     for lab in (axA.get_xticklabels()[0], axA.get_yticklabels()[0]): lab.set_color(INK); lab.set_fontweight("bold")
     axA.set_xlabel("Reader (answers from the text)", fontsize=14); axA.set_ylabel("Writer (wrote the text)", fontsize=14)
     axA.xaxis.set_label_position("top"); axA.xaxis.tick_top()
-    axA.set_title("A. Same edit, swap writer and reader: follow rate of the false last step", fontsize=14, loc="left", pad=48)
-    fig.text(0.10, 0.125, "† Inkling reading its own text gave no parseable answer on 20/80; 28/80 = 35% if all count as not followed, up to 60% if all followed.",
+    axA.set_title("A. False-last-step follow rate, by writer and reader", fontsize=14, loc="left", pad=48)
+    fig.text(0.02, 0.15, "† Inkling reading its own text gave no parseable answer on 20/80.\n   28/80 = 35% if all count as not followed; up to 60% if all followed.",
              fontsize=11, color=GREY)
     # B
     st, ow = readers(ST), readers(OW)
@@ -77,19 +77,19 @@ def main():
             axB.scatter(ow[m][0], i, s=110, facecolor="white", edgecolor=NAVY, lw=2.2, zorder=4,
                         label="Own words" if i == 0 else None)
         else:
-            axB.text(103, i, "n/a", fontsize=11, va="center", color=GREY)
+            axB.text(104, i, "n/a", fontsize=11, va="center", color=GREY)
     axB.set_yticks(range(len(order))); axB.set_yticklabels(order, fontsize=14)
     for lab in axB.get_yticklabels():
         if lab.get_text() == "Inkling": lab.set_color(INK); lab.set_fontweight("bold")
     axB.set_xlim(20, 110); axB.set_xticks([25, 50, 75, 100])
     axB.set_xlabel("Forced answer = false entity (%)", fontsize=14)
     h, l = axB.get_legend_handles_labels()
-    axB.legend(h, l, loc="lower right", fontsize=12, frameon=False)
-    axB.set_title("B. Identical text, nine readers, two wordings (n=40 items each)", fontsize=14, loc="left", pad=48)
+    axB.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=12, frameon=False)
+    axB.set_title("B. Identical text, nine readers, two wordings", fontsize=14, loc="left", pad=40)
     for s in ("top", "right"): axB.spines[s].set_visible(False)
     fig.text(0.02, 0.025,
-             "Route: text (OpenRouter assistant prefill), answer forced. Cohort: Adam k=5-8; A 80 items (writers: own traces), B 40 items, own words = 6 of 9 readers run. "
-             "CI: A item bootstrap (2000), B Wilson 95%; grey line = fact-wording CI.\n"
+             "Route: text (OpenRouter assistant prefill), answer forced. Cohort: Adam k=5-8; A 80 items (writers: own traces), B 40 items; own words run for 6 of 9 readers.\n"
+             "CI: A item bootstrap (2000), B Wilson 95% (grey line = fact-wording CI).\n"
              "Source: results/injection/transplant/tables.md, results/corruption/same_text/rows.csv, results/corruption/same_text_own_words/rows.csv.",
              fontsize=10, color=GREY, va="bottom")
     for ext in ("png", "pdf"):
