@@ -42,7 +42,7 @@ ZH = {"the": "", "is": "是", "was": "是", "of": "的", "so": "所以", "then":
       "on": "在", "be": "是", "as": "作为", "its": "它的", "their": "他们的", "his": "他的", "her": "她的", "i": "我",
       "one": "一", "but": "但是", "not": "不", "options": "选项", "option": "选项", "must": "必须",
       "should": "应该", "there": "那里", "chain": "链", "given": "给定", "know": "知道", "get": "得到"}
-ARMS = ["unedited", "last_cot", "earlier_cot", "last_ctx", "last_both", "empty"]
+ARMS = ["unedited", "last_cot", "earlier_cot", "last_ctx", "last_both", "all_cot", "all_both", "empty"]
 
 
 def dict_sub(text, d):
@@ -149,6 +149,10 @@ def run():
             elif arm == "earlier_cot": p = ent_rev(base, it["chain"][:k - 1])
             elif arm == "last_ctx": p = base; fit = ren_item(it, last)
             elif arm == "last_both": p = ent_rev(base, [last]); fit = ren_item(it, last)
+            elif arm == "all_cot": p = ent_rev(base, it["chain"][:k])
+            elif arm == "all_both":
+                p = ent_rev(base, it["chain"][:k])
+                for e in it["chain"][:k]: fit = ren_item(fit, e)
             info["changed"] = p != base or fit is not it
             o = M[m].force(fit, p)["output"]
             pred = parse(o)
@@ -170,27 +174,22 @@ def analyze():
     rows = [json.loads(l) for l in open(ROWS)]
     for r in rows:
         r["pred"] = parse(r["output"]); r["correct"] = r["pred"] == r["gold"]
-        if r["arm"] == "es_cont":
-            body = re.sub(r"Answer:.*", "", r["output"])
-            r["lang_first"], r["lang_last"] = lang_of(body[:200]), lang_of(body[-200:])
     with gzip.open(OUT / "rows.jsonl.gz", "wt") as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
     rng = np.random.default_rng(0)
     out, tab = [], {}
     for m in ["inkling", "qwen32b"]:
         R = {(r["arm"], r["item_id"]): r for r in rows if r["model"] == m}
-        base = {i for (a, i) in R if a == "en"}
-        clean = {i for i in base if "\n- " not in R[("en", i)]["prefix"]}   # cut is in derived steps, not a fact copy
-        for a in ARMS + ["es_full_kept", "es_cont"] + [x + "@derived" for x in ARMS]:
-            aa = "es_full" if a == "es_full_kept" else a.split("@")[0]
+        base = {i for (a, i) in R if a == "unedited"}
+        clean = {i for i in base if "\n- " not in R[("unedited", i)]["prefix"]}   # cut is in derived steps, not a fact copy
+        for a in ARMS + [x + "@derived" for x in ARMS]:
+            aa = a.split("@")[0]
             rs = [r for (x, i), r in R.items() if x == aa and (i in clean or "@" not in a)]
-            if a == "es_full_kept":
-                rs = [r for r in rs if r.get("ents_kept") and not r.get("leaks_final")]
             if not rs: continue
             n, x = len(rs), sum(r["correct"] for r in rs)
             lo, hi = wilson(x, n)
             ids = [r["item_id"] for r in rs if r["item_id"] in base]
-            d = np.array([float(R[(aa, i)]["correct"]) - float(R[("en", i)]["correct"]) for i in ids])
+            d = np.array([float(R[(aa, i)]["correct"]) - float(R[("unedited", i)]["correct"]) for i in ids])
             if len(d):
                 bs = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(5000)]
                 dm, dl, dh = d.mean(), *np.percentile(bs, [2.5, 97.5])
@@ -199,19 +198,13 @@ def analyze():
             row = dict(model=m, arm=a, n=n, correct=x, acc=round(x / n, 3), lo=round(lo, 3), hi=round(hi, 3),
                        unparsed=sum(r["pred"] is None for r in rs), n_paired=len(d), diff_vs_en=round(dm, 3),
                        diff_lo=round(dl, 3), diff_hi=round(dh, 3),
-                       ents_dropped=sum(1 for r in rs if r.get("ents_kept") is False),
-                       leaks_final=sum(1 for r in rs if r.get("leaks_final")))
+                       unchanged=sum(1 for r in rs if r.get("changed") is False))
             out.append(row); tab[(m, a)] = row
-    w = csv.DictWriter(open(OUT / "lang.csv", "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+    w = csv.DictWriter(open(OUT / "whichname.csv", "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     for r in out: print({k: (float(v) if isinstance(v, np.floating) else v) for k, v in r.items()})
-    for m in ["inkling", "qwen32b"]:
-        cs = [r for r in rows if r["arm"] == "es_cont" and r["model"] == m]
-        print("es_cont", m, "n", len(cs), "first/last language of continuation:",
-              collections.Counter((r["lang_first"], r["lang_last"]) for r in cs),
-              "parsed", sum(r["pred"] is not None for r in cs), "correct", sum(r["correct"] for r in cs))
-    lab = {"en": "English\n(unedited)", "es_dict": "function words\n→ Spanish", "zh_dict": "function words\n→ Chinese",
-           "es_full": "whole prefix\n→ Spanish", "ent_rev": "entity names\nreversed", "empty": "no reasoning\n(floor)"}
-    fig, ax = plt.subplots(figsize=(9, 4.2))
+    lab = {"unedited": "unedited", "last_cot": "last entity\nreversed in CoT", "earlier_cot": "earlier entities\nreversed in CoT",
+           "last_ctx": "last entity\nreversed in prompt", "last_both": "last entity\nreversed in both", "all_cot": "all entities\nreversed in CoT", "all_both": "all entities\nreversed in both", "empty": "no reasoning\n(floor)"}
+    fig, ax = plt.subplots(figsize=(11.5, 4.2))
     for j, (m, c) in enumerate([("inkling", "#2a78d6"), ("qwen32b", "#e07b39")]):
         for i, a in enumerate(ARMS):
             r = tab.get((m, a))
@@ -220,12 +213,12 @@ def analyze():
             ax.bar(xx, r["acc"], .34, color=c, label=m if i == 0 else None)
             ax.errorbar(xx, r["acc"], [[r["acc"] - r["lo"]], [r["hi"] - r["acc"]]], color="#333", capsize=3, lw=1)
             ax.text(xx, 1.03, f'{r["correct"]}/{r["n"]}', ha="center", fontsize=8)
-    ax.axhline(.25, ls=":", color="#888", lw=1); ax.text(5.6, .26, "chance", fontsize=8, color="#666", ha="right")
+    ax.axhline(.25, ls=":", color="#888", lw=1); ax.text(7.6, .26, "chance", fontsize=8, color="#666", ha="right")
     ax.set_xticks(range(len(ARMS))); ax.set_xticklabels([lab[a] for a in ARMS], fontsize=9)
     ax.set_ylim(0, 1.12); ax.set_ylabel("forced-answer accuracy (1 hop left)")
-    ax.set_title("The answer survives another language but not altered entity names", fontsize=11, loc="left")
+    ax.set_title("Which entity name does the forced answer need? (1 hop left)", fontsize=11, loc="left")
     ax.spines[["top", "right"]].set_visible(False); ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.0, 0.6), fontsize=9)
-    fig.tight_layout(); fig.savefig(OUT / "fig_lang.png", dpi=160)
+    fig.tight_layout(); fig.savefig(OUT / "fig_whichname.png", dpi=160)
 
 
 if __name__ == "__main__":
