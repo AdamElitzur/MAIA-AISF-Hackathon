@@ -48,6 +48,7 @@ The false entity's original value, no longer in the prompt, is never chosen (0/4
 <div class="fig">{chart}</div>
 <p class="note">Allowed to keep reasoning (400 tokens), the models still follow the tampering 60/60 (Inkling) and 58/60 (Qwen3-32B), and object to a step 0/120 times.
 Route: OpenRouter text prefill, T=0, forced A–D answer; n=20 per cell, Wilson 95% intervals. Constructed terse step list with one hop left, so only within-design contrasts transfer.</p>
+<p class="note"><b>Qualifier from round 8 (tab B, text route, n=32 and 36).</b> The written names act as pointers that must <em>match the context</em>: names reversed in the reasoning only, so they no longer match the facts, cut accuracy only to 19/32 (Inkling) and 17/32 (Qwen3-32B), and reversing them in reasoning <em>and</em> context restores 30/32 and 30/32 (<code>whichname</code>). Replacing names with code words plus a <em>wrong</em> legend sends the answer to the foil 18/36 and 33/36 (<code>alias</code>). So "last written entity" means the entity the writing points to in the current context, not a particular token string.</p>
 {h["source"]("results/injection/extensions/conflict/conflict.csv", "python -m src.cot.ext.conflict run && python -m src.cot.ext.conflict analyze")}
 </section>"""
 
@@ -153,10 +154,24 @@ PLAN = [("r3", "e4-conflict", "2×2 test", sec_conflict), ("e4-conflict", "e4-sa
         ("takeaways", "e4-catalog", "All experiments", sec_catalog)]
 
 
+def _load_parts():
+    """Extra sections from src/eval/dash_e4_parts/*.py: each module defines PARTS = [(after_id, new_id, nav_label, builder(h))].
+    A part that fails to import is skipped; the page still renders."""
+    import importlib.util as u
+    out = []
+    for f in sorted((ROOT / "src/eval/dash_e4_parts").glob("[0-9]*.py")):
+        try:
+            spec = u.spec_from_file_location(f"dash_e4_{f.stem}", f); m = u.module_from_spec(spec); spec.loader.exec_module(m)
+            out += list(m.PARTS)
+        except Exception:
+            pass
+    return out
+
+
 def extend(parts, nav, h):
     """parts: list of section html; nav: list of (id, label); h: dashboard globals. Returns new (parts, nav)."""
     parts, nav = list(parts), list(nav)
-    for after, sid, label, fn in PLAN:
+    for after, sid, label, fn in PLAN + _load_parts():
         try:
             html = fn(h)
         except Exception as e:  # never break the page

@@ -1,0 +1,80 @@
+{
+ "group": "Half-written chain vs fresh question",
+ "title": "Qwen's shortfall on fresh 3-hop questions from mid-chain is mostly fact-set size (155/210 with full facts vs 202/210 with only 12 facts), not which relations are chained.",
+ "question": "Is the weak fresh-question baseline for Qwen caused by which relations are chained or by the number of facts?",
+ "design": "42 items k=6-8 (7 synthetic_hard + 7 frozen held-out per k), every start j=0..k-3 giving 210 fresh 3-hop sub-questions per cell (j=5 only k=8, n=14; j=4 k=7-8, n=28); options are the 4 chains' level-(j+3) entities, letters reshuffled. Immediate answer (no CoT), text route, T=0; 840 calls, 0 unparsed. Full facts vs pruned (12 facts). Pooled synthetic + frozen.",
+ "rows": [
+  {
+   "label": "j=0 (language) full / pruned",
+   "inkling": "41/42 (98%) / 42/42; diff +2pp [0,+7]",
+   "qwen32b": "36/42 (86%) [72,93] / 42/42 (100%); +14pp [+5,+26]",
+   "other": ""
+  },
+  {
+   "label": "j=1 (script) full / pruned",
+   "inkling": "41/42 / 42/42; +2pp [0,+7]",
+   "qwen32b": "26/42 (62%) [47,75] / 41/42 (98%); +36pp [+19,+52]",
+   "other": ""
+  },
+  {
+   "label": "j=2 (inventor) full / pruned",
+   "inkling": "40/42 / 41/42; +2pp [-5,+12]",
+   "qwen32b": "35/42 (83%) / 42/42; +17pp [+7,+29]",
+   "other": ""
+  },
+  {
+   "label": "j=3 (academy) full / pruned",
+   "inkling": "35/42 (83%) / 42/42; +17pp [+7,+29]",
+   "qwen32b": "26/42 (62%) / 35/42 (83%); +21pp [+7,+38]",
+   "other": "only academy-ending relation below 98% when pruned"
+  },
+  {
+   "label": "j=4 (river) full / pruned",
+   "inkling": "27/28 / 28/28; +4pp [0,+11]",
+   "qwen32b": "19/28 (68%) / 28/28; +32pp [+14,+50]",
+   "other": ""
+  },
+  {
+   "label": "j=5 (mountain) full / pruned",
+   "inkling": "14/14 / 14/14; 0pp",
+   "qwen32b": "13/14 (93%) / 14/14; +7pp [0,+21]",
+   "other": ""
+  },
+  {
+   "label": "all start positions",
+   "inkling": "198/210 (94%) [90,97] / 209/210 (100%); +5pp [+2,+9]",
+   "qwen32b": "155/210 (74%) [67,79] / 202/210 (96%) [93,98]; +22pp [+15,+30]",
+   "other": ""
+  },
+  {
+   "label": "j>0 only",
+   "inkling": "157/168 / 167/168; +6pp [+2,+11]",
+   "qwen32b": "119/168 (71%) / 160/168 (95%); +24pp [+16,+33]",
+   "other": ""
+  },
+  {
+   "label": "j=k-3 (the old setup)",
+   "inkling": "42/42 / 42/42",
+   "qwen32b": "31/42 (74%) [59,85] / 39/42 (93%) [81,98]; +19pp [+5,+33]",
+   "other": ""
+  },
+  {
+   "label": "Qwen decomposition of the 29pp shortfall (j>0 vs native 3-hop)",
+   "inkling": "",
+   "qwen32b": "fact-set size 24pp (160/168 vs 119/168, CI +16 to +33) + relation identity 5pp + about 0 residual",
+   "other": "full j=0 86% already shows a size effect with identical relations"
+  }
+ ],
+ "status": "final",
+ "caveat": "Position is confounded with which items and k contribute (j=4,5 come only from k>=7); relation identity is inferred from a single pruned level with n=42 per cell; 'pruned' keeps all 4 chains but shrinks the prompt (24-32 vs 12 facts), so it tests fact count not chain structure; the size explanation is not tested with intermediate fact counts (inference). Cells at the 100% ceiling have degenerate CIs. Inkling's shortfall is small and mostly at j=3. The full-curve is non-monotone in j (62, 83, 62, 68 for Qwen), so no 'later relations are harder' gradient.",
+ "figures": [
+  "results/injection/extensions/relorder/fig_relorder.png"
+ ],
+ "sources": [
+  "results/injection/extensions/relorder/FINDINGS.md",
+  "results/injection/extensions/relorder/by_position.csv",
+  "results/injection/extensions/relorder/tables.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.relorder run && python -m src.cot.ext.relorder analyze",
+ "study": "relorder"
+}

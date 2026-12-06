@@ -6,9 +6,13 @@ Correct a number there, not here, via a `finding: to shared-results — …` boa
 
 **Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.
 
-Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `813c280`).
+Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (source: `origin/main` @ `c61ed3b`).
 
 **Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead); see also [`FINAL_RESULTS.md`](../final/FINAL_RESULTS.md), [`CORRECTIONS.md`](../final/CORRECTIONS.md) and [`catalog/`](../final/catalog/).
+
+**The one plain-language summary:** [`results/compiled/HUMAN_SUMMARY.md`](../compiled/HUMAN_SUMMARY.md).
+
+**Every result on one page:** `python3 src/loops/dashboard.py` (serves http://localhost:8791; section 11 lists every experiment, figure and board finding).
 
 **All figures in one place:** [`FIGURES/README.md`](../../FIGURES/README.md) (captions and source paths; the deck set is `FIGURES/01_deck/`).
 
@@ -59,6 +63,8 @@ Run IDs `square-20261206-154621`, `forced-20261206-153542`; n=80 per cell, hops 
 
 | section | claim | file | on main? |
 |---|---|---|---|
+| Shared results: 4:00 PM EST consolidation  | **All figures in one place:** [`FIGURES/README.md`](../FIGURES/README.md) on main: 101 fig | `FIGURES/README.md` | yes |
+| Shared results: 4:00 PM EST consolidation  | **All figures in one place:** [`FIGURES/README.md`](../FIGURES/README.md) on main: 101 fig | `results/final/ALL_EXPERIMENTS.md` | yes |
 | Key idea: the final written step carries t | 2. **Truncating the end of the CoT is a cliff; random deletion is not** | `results/injection/cliff/CLIFF.md` | yes |
 | Key idea: the final written step carries t | 2. **Truncating the end of the CoT is a cliff; random deletion is not** | `results/injection/cliff/fig_cliff.png` | yes |
 | Key idea: the final written step carries t | 5. **Swap the context fact behind the last step and the answer flips while the written steps are the model's own, unedited** | `results/injection/text_route/e4_scale/fig_ctxswap.png` | yes |
@@ -145,7 +151,7 @@ Run IDs `square-20261206-154621`, `forced-20261206-153542`; n=80 per cell, hops 
 | Lane write-ups | Tab B, all extensions in one file: `results/injection/extensions/RESEARCH.md`; answers to  | `results/injection/extensions/synthesis/ANSWERS.md` | yes |
 | Lane write-ups | Every section recounted from committed rows, with a 28-row corrections table: `results/fin | `results/final/FINAL_RESULTS.md` | yes |
 
-112 cited files; 0 not yet on main.
+114 cited files; 0 not yet on main.
 
 ## Flags
 
@@ -161,4 +167,4 @@ These have **no stated n or route**. Do not put one on a slide until its owner a
 - `results/compiled/figs/`: 7 figures (fig01_hero, fig02_cliff, fig03_loops, fig04_repair, fig05_monitor, fig06_scope…)
 - `results/replay/qwen17-frozen-heldout-k1-k5/`: 1 figure (accuracy_by_hop)
 
-Covered by a cited folder but not cited by file: 125 figures (per-arm breakdowns).
+Covered by a cited folder but not cited by file: 222 figures (per-arm breakdowns).

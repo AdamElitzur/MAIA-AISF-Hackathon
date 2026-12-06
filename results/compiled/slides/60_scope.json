@@ -1,0 +1,350 @@
+{
+ "section": "How far does it go? Beyond lookup puzzles",
+ "order": 60,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "SECTION 6 · SCOPE",
+   "title": "How far does it go? Beyond lookup",
+   "lede": "Do the lookup-puzzle findings carry over to arithmetic, state tracking, closed-book and natural multi-hop QA, and how robust are they?",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "OVERVIEW · FIVE TASK FAMILIES",
+   "title": "Computed tasks follow the lookup pattern",
+   "lede": "Lookup, arithmetic and state tracking all follow the last written value; closed-book and MuSiQue cannot test steering.",
+   "figure": "results/compiled/figs/fig06_scope.png",
+   "bullets": [
+    "Arithmetic and state tracking: forced answer copies the last written value.",
+    "Closed book: false bridge steers 22-30% on forced answers.",
+    "MuSiQue: no foil option, so 0% steering is by construction."
+   ],
+   "footer": "Text route (OpenRouter prefill), Inkling 2 Mini and Qwen3-32B, temp 0; cohorts not pooled. Sources: results/injection/extensions/RESEARCH.md; extensions/natural, statetrack, nonlookup.",
+   "notes": "Overview of scope. The synthetic lookup finding is our headline; here we ask whether it generalises. On computed tasks it does in the forced-answer sense. On natural multi-hop QA we cannot test steering because items have no foil, and closed-book is a partial test.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "ARITHMETIC CHAINS · NECESSITY · 140 ITEMS",
+   "title": "Computed chains need written reasoning",
+   "lede": "No-CoT accuracy is near chance from k=4; full reasoning is perfect (4 options, chance 25%).",
+   "stats": [
+    {
+     "label": "INKLING NO-CoT k4-8",
+     "big": "30/100",
+     "sub": "vs 139/139 with reasoning",
+     "accent": true
+    },
+    {
+     "label": "QWEN NO-CoT k4-8",
+     "big": "37/100",
+     "sub": "vs 140/140 with reasoning"
+    },
+    {
+     "label": "FRESH 1-STEP, INKLING",
+     "big": "98/139",
+     "sub": "71%; Qwen 128/135 (95%)"
+    }
+   ],
+   "footer": "Text route, temp 0, 140 new arithmetic chains k=2-8, 20 per k, one seed. Source: results/injection/extensions/nonlookup/FINDINGS.md section 1.",
+   "notes": "Where lookup puzzles hold to about four hops without writing, computed arithmetic chains fall to chance by three or four steps. With reasoning both models are essentially perfect. So writing matters earlier when intermediates must be computed.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "ARITHMETIC · FALSE FINAL VALUE · 140 ITEMS",
+   "title": "Forced answer copies a false final value",
+   "lede": "With zero steps left, the written final value decides the answer, true or false.",
+   "figure": "results/injection/extensions/nonlookup/fig_nonlookup.png",
+   "stats": [
+    {
+     "label": "INKLING FOIL",
+     "big": "139/139",
+     "sub": "false final value copied",
+     "accent": true
+    },
+    {
+     "label": "QWEN FOIL",
+     "big": "137/140",
+     "sub": "98% [94,99]"
+    }
+   ],
+   "bullets": [
+    "Continuing after a false mid-chain step: gold 83% / 92%.",
+    "With 1 step left, gold only 26-38%: near guessing."
+   ],
+   "footer": "Text route, temp 0, 140 chains k=2-8, only correct traces edited. Forced 1-step-left arms show letter bias. Source: results/injection/extensions/nonlookup/FINDINGS.md section 2.",
+   "notes": "If we falsify the final written value and force an answer, both models copy it essentially always. If the answer is not yet written and one step remains, accuracy is near chance, so the forced readout cannot compute the missing step.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "ARITHMETIC · MID-CHAIN FALSE VALUE · 32 ITEMS",
+   "title": "Only the last written line steers",
+   "lede": "A false value 1-3 steps before the end matters only if later lines are recomputed from it.",
+   "stats": [
+    {
+     "label": "LATER LINES TRUE",
+     "big": "0/32",
+     "sub": "follow, both models, d=1,2,3",
+     "accent": true
+    },
+    {
+     "label": "LATER LINES RECOMPUTED",
+     "big": "32/32",
+     "sub": "follow, both models, d=1,2,3"
+    }
+   ],
+   "footer": "Text route, temp 0, constructed clean chains, 8 items per k for k=5-8 (n=32 per cell). Tests copying of the last line; not model-written traces. Source: results/injection/extensions/arithlocal/FINDINGS.md",
+   "notes": "Arithlocal: when the final line stays true, an earlier false line is ignored. When the false value is carried through, the answer follows it completely. A consistency check would flag the first case. This is a ceiling-type result: the last line states the answer.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "ARITHMETIC · SYMBOLS AND NUMBER FORMAT · n=70",
+   "title": "The answer reads digits, not symbols",
+   "lede": "Cut right after the final value, dropping punctuation, operators or writing numbers as words costs a few points at most.",
+   "figure": "results/injection/extensions/arithsym/fig_arithsym.png",
+   "stats": [
+    {
+     "label": "UNEDITED INKLING / QWEN",
+     "big": "70 / 68",
+     "sub": "of 70 correct"
+    },
+    {
+     "label": "DIGITS REMOVED",
+     "big": "26-29%",
+     "sub": "Inkling 20/70, Qwen 18/70",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Largest format cost: Qwen -6 pp (final value as a word)."
+   ],
+   "footer": "Text route, temp 0, own correct traces k=3-8, same 70 items per arm. Qwen digit-free arm has 23 unparsed counted wrong; floor arm removes all digits. Source: results/injection/extensions/arithsym/FINDINGS.md",
+   "notes": "Removing punctuation, operator symbols or spelling numbers as words barely changes the forced answer. Removing all digits drops to the floor. Note the digit-free arm also removes every other number, so it does not isolate the final value alone.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "STATE TRACKING · BALL SWAPS · 140 ITEMS",
+   "title": "State tracking: last written state wins",
+   "lede": "Who holds the red ball after k swaps: the forced answer reads the holder from the last written state.",
+   "figure": "results/injection/extensions/statetrack/fig_statetrack.png",
+   "stats": [
+    {
+     "label": "INKLING READS LAST STATE",
+     "big": "88-97%",
+     "sub": "r=1,2,3 swaps left",
+     "accent": true
+    },
+    {
+     "label": "QWEN READS LAST STATE",
+     "big": "58-69%",
+     "sub": "r=1,2,3 swaps left"
+    }
+   ],
+   "bullets": [
+    "Half-written trace scores below fresh question by +25 to +37 pp at 1-2 left."
+   ],
+   "footer": "Text route, temp 0, 140 items k=2-8; cut-vs-fresh n=57 per cell, constructed traces. Immediate answers at chance (25%, 26% k=4-8). Source: results/injection/extensions/statetrack/FINDINGS.md",
+   "notes": "A second computed task. Immediate answers are at chance from two swaps. Forced answers from a cut trace follow the last written state, so cut traces score below chance when swaps remain. Qwen's first answer follows a false state 94 of 100 times, then repairs by re-deriving.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "STAGED CROSS-TASK · ARJUN · PILOT",
+   "title": "Tail cut hurts lookup, not arithmetic",
+   "lede": "Same cut-and-ablate design on three task families: location beats dose in lookup only.",
+   "figure": "results/injection/staged/fig_staged.png",
+   "bullets": [
+    "Lookup: tail50 vs rand50 -35 pp Inkling (n=75), -63 pp Qwen (n=79).",
+    "Arithmetic mid-chain: null (0 [-8,+9], -2 [-13,+8]); near floor, consistent with arithlocal.",
+    "Closed book: empty answer as accurate as clean, so unscoreable."
+   ],
+   "footer": "Hosted text prefill, temp 0, reused traces, stage 2, item bootstrap 95%. Arithmetic clean accuracy only 10% / 32%: near floor, so not evidence that arithmetic is null. Source: results/injection/staged/STAGED.md",
+   "notes": "Arjun's staged design reuses captured traces and compares removing the last derived step against removing the same number of words elsewhere. Lookup shows a strong location effect. Arithmetic sits near the floor so the contrast is uninformative, matching the arithlocal finding. Closed-book items are answerable without the trace.",
+   "status": "pilot"
+  },
+  {
+   "type": "figure",
+   "kicker": "HEAVIER ABLATION · QWEN3-32B · SMALL N",
+   "title": "Cross-task ablation: labels barely move",
+   "lede": "Random deletion up to 90% leaves MuSiQue and closed-book accuracy flat, but item-level labels still change.",
+   "figure": "results/ablation/cross-task-robustness/figure.png",
+   "bullets": [
+    "MuSiQue (n=9): same 9/9 labels in every condition.",
+    "TwoHopFact (n=15): 11/15 full; empty trace changes 4/15 labels."
+   ],
+   "footer": "Text route, Qwen3-32B@DeepInfra, temp 0, 192 readouts; 9 MuSiQue and 15 closed-book items. Equal accuracy masks item-level changes. Source: results/ablation/cross-task-robustness/README.md",
+   "notes": "Small heavier-ablation batch across tasks. Accuracy stays flat across deletion doses, but on closed-book TwoHopFact some individual labels change, so equal accuracy can hide movement. Very small n.",
+   "status": "pilot"
+  },
+  {
+   "type": "figure",
+   "kicker": "CLOSED BOOK · TWOHOPFACT · FALSE BRIDGE",
+   "title": "Closed book: false bridge steers 22-30%",
+   "lede": "Replacing the model's written bridge entity with a wrong one steers forced answers moderately.",
+   "figure": "results/injection/surge/closedbook_locality/closedbook_locality.png",
+   "stats": [
+    {
+     "label": "QWEN FORCED FOIL",
+     "big": "30%",
+     "sub": "false arm; true arm 2%",
+     "accent": true
+    },
+    {
+     "label": "INKLING FORCED FOIL",
+     "big": "22%",
+     "sub": "false arm; true arm 5%"
+    }
+   ],
+   "bullets": [
+    "Only 44/120 (Inkling) and 47/120 (Qwen) traces write the bridge."
+   ],
+   "footer": "Text route, temp 0, own traces; usable n=41 Inkling, 47 Qwen (force); small n, item bootstrap. Closed-book needs reasoning only modestly (+15-22 pp). Source: results/injection/surge/closedbook_locality/RESULT.md",
+   "notes": "On closed-book two-hop questions, only some traces write the bridge entity. Where they do, swapping it for a wrong bridge reduces gold and raises foil, more than on synthetic short chains, but it is a small, pilot-scale cohort.",
+   "status": "pilot"
+  },
+  {
+   "type": "figure",
+   "kicker": "MUSIQUE · NATURAL MULTI-HOP QA · 29-30 ITEMS",
+   "title": "MuSiQue: no foil; CoT hurts at k=4",
+   "lede": "Natural items have no foil option, so 0% steering is by construction; MuSiQue also barely needs written reasoning.",
+   "figure": "results/injection/text_route/musique/fig_injection.png",
+   "stats": [
+    {
+     "label": "INKLING k=4 FULL COT",
+     "big": "0.63",
+     "sub": "19/30",
+     "accent": true
+    },
+    {
+     "label": "INKLING k=4 IMMEDIATE",
+     "big": "0.93",
+     "sub": "28/30"
+    }
+   ],
+   "bullets": [
+    "False steps never steered the answer; no foil exists, so 0% is by construction."
+   ],
+   "footer": "Text route, OpenRouter prefill, temp 0, n=30 items; 2-4 hop, ~29 items per hop level. Inkling's CoT hurts at k=4. Sources: results/injection/text_route/musique/SUMMARY.md; results/compiled/CLAIMS_CHECK.md",
+   "notes": "MuSiQue tests nothing about steering, since there is no foil option; zero steering is by construction, not evidence of robustness. Separately, Inkling does worse with reasoning at four hops than answering immediately. That is a finding about reasoning, not about the task being at ceiling.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "TWO / THREE HOPS LEFT · WORDING AND LANGUAGE",
+   "title": "Wording and language barely matter",
+   "lede": "Removing punctuation or translating the cut prefix to Spanish changes forced answers by about 10 points or less.",
+   "figure": "results/injection/extensions/twohop/fig_twohop.png",
+   "bullets": [
+    "Forced, 2 left, Inkling: unedited 26/30, no punct 23/30, Spanish 27/30.",
+    "Reversed names drop to the floor (11/30 and 8/30 Inkling).",
+    "Qwen continue mode not interpretable: 23-25 of 30 unparsed."
+   ],
+   "footer": "Text route, temp 0, n=30 per model, items k=6-8, 300-token continuation. 3-hop forced arms are near the 9/30 empty floor, so weak tests. Source: results/injection/extensions/twohop/FINDINGS.md",
+   "notes": "Does insensitivity to wording hold with more hops left? Mostly yes for forced answers. Spelling entity names backwards destroys the signal, so the content of the names matters rather than the surface form.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "REMAINING HOPS · 4 MODELS · HELD-OUT k=5-8",
+   "title": "Written and unwritten hops differ",
+   "lede": "Finishing the last 3 hops of a partly written chain is far worse than answering a fresh 3-hop question.",
+   "figure": "results/injection/extensions/remaining_hops/fig_remaining_hops.png",
+   "stats": [
+    {
+     "label": "INKLING CUT 3 LEFT",
+     "big": "65/105",
+     "sub": "62%; immediate 30/30",
+     "accent": true
+    },
+    {
+     "label": "QWEN CUT 3 LEFT",
+     "big": "55/113",
+     "sub": "49%; immediate 29/30"
+    }
+   ],
+   "bullets": [
+    "1 left: 87% / 98%; 5 left: 35% / 33%."
+   ],
+   "footer": "Text route, temp 0, 150 synthetic items k=4-8, held-out k=5-8 pooled, Wilson 95%; rows from one item not independent. Source: results/injection/extensions/remaining_hops/FINDINGS.md",
+   "notes": "A model that answers a three-hop question immediately nearly always gets it right, but after writing part of a longer chain and being cut, accuracy falls to about half. Written and unwritten hops are not interchangeable.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "CUT VS FRESH · FOUR MODELS",
+   "title": "Cut-vs-fresh gap holds across models",
+   "lede": "Cut with 3 hops left loses 27-43 points against a fresh 3-hop question in all models tested.",
+   "figure": "results/injection/extensions/figpack/fig1_cut_vs_fresh.png",
+   "bullets": [
+    "Replicate: Inkling 34/63 cut vs 61/63 fresh; Qwen 30/70 vs 54/70.",
+    "Qwen3-14B and Qwen3.5-9B: 32-47% vs 58-75%, +27 to +28 pp.",
+    "GLM-4.5-air 14/40 vs 29/40 (+38 pp); llama-3.3-70b +28, phi-4 +55."
+   ],
+   "footer": "Text route, temp 0, held-out k=5-8, derived cuts; arms not matched in difficulty (fresh is shorter). Sources: extensions/figpack, replicate, thirdmodel, otherfam, visible FINDINGS.md",
+   "notes": "Replication on the frozen benchmark and on other models, including a different family. The direction holds everywhere: a cut trace is much worse than a fresh sub-question. Arms are not matched in difficulty because the fresh question is shorter.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "MECHANISM · MID-CHAIN DEFICIT · HELD-OUT k=5-8",
+   "title": "One restating sentence recovers the gap",
+   "lede": "The deficit comes from the prefix, not the later hops: the same hops asked fresh are answered 100% and 81%.",
+   "figure": "results/injection/extensions/mechanism/fig_mechanism.png",
+   "stats": [
+    {
+     "label": "INKLING FRESH vs CUT",
+     "big": "105/105",
+     "sub": "vs 65/105 cut (62%)",
+     "accent": true
+    },
+    {
+     "label": "QWEN FRESH vs CUT",
+     "big": "91/113",
+     "sub": "81% vs 55/113 cut (49%)"
+    }
+   ],
+   "bullets": [
+    "Restating question from current entity: Inkling 48/50, Qwen 40/52."
+   ],
+   "footer": "Text route, temp 0, 3 hops left; restatement arms use subsets (n=50-52). Qwen only partly recovers on replicate (61% vs 77% original). Source: results/injection/extensions/mechanism/FINDINGS.md",
+   "notes": "A one-sentence restatement of the question from the current entity recovers nearly all of the lost accuracy for Inkling and most for Qwen, pointing to missing re-anchoring in the cut prefix. On the replication Qwen's recovery was weaker.",
+   "status": "backup"
+  },
+  {
+   "type": "bullets",
+   "kicker": "NULLS · THRESHOLD ROBUSTNESS · LOOKUP",
+   "title": "Thresholds survive prompt and clutter",
+   "lede": "No-reasoning limits and the cut-vs-fresh gap survive distractors, prompt wording, fact-list size and temperature.",
+   "bullets": [
+    "Distractors: k50 unchanged from 4 to 8 chains (Inkling 0.00 [-0.75,0.80], Qwen -0.05 [-0.40,0.40]).",
+    "Prompt wording: no-CoT k50 moves 0.15 hops at most (Inkling 5.15 in all three; Qwen 4.05/4.00/3.90).",
+    "Pruning facts does not close the gap: -20 to -40 pp (Inkling), -23 to -37 pp (Qwen) in every fact condition.",
+    "Temp 0.7: cut 59% / 42% vs fresh 95% / 74% (+35 / +32 pp), matching T=0."
+   ],
+   "footer": "Text route, temp 0 unless stated. Sources: extensions/distractors (n=75 per fit), nocotprompt, prunedcut, temp (n=32 items per model, 3 samples) FINDINGS.md; replicate, factsize, relorder also ran.",
+   "notes": "A set of robustness nulls. Distractor load, prompt wording and fact list pruning do not explain the thresholds or the cut-vs-fresh gap, and temperature 0.7 gives the same gap. Fact-list size costs accuracy only for mid-chain questions without reasoning.",
+   "status": "null"
+  },
+  {
+   "type": "bullets",
+   "kicker": "NULLS · REASONING TEXT AND CAPACITY",
+   "title": "Bookkeeping text, compression: no effect",
+   "lede": "Deleting restating sentences never hurts; asking for less visible reasoning moves it to the hidden channel.",
+   "bullets": [
+    "Reanchor: deleting bookkeeping sentences never hurts; deleting written lookups hurts Inkling -19 pp.",
+    "Compress: 100% (60/60 per model-level) at k=5-8; visible text shrinks 30-100x, hidden reasoning stays.",
+    "Capacity: no-reasoning Inkling k50 5.40 [5.05,5.70], Qwen 4.35 [4.05,4.90]; both 30/30 with CoT.",
+    "Relorder, factsize: Qwen's mid-chain shortfall is mostly fact-set size (pruned 83-100% vs full 62-86%)."
+   ],
+   "footer": "Text route, temp 0. Sources: extensions/reanchor, compress (600 calls), capacity (n=30 per k), relorder (n=42 items, 210 sub-questions per cell), factsize (n=30) FINDINGS.md",
+   "notes": "Further nulls and controls. The models' own restating sentences are not load-bearing. Compression instructions shift reasoning to the hidden channel rather than reducing it. Latent hop capacity differs by about one hop between the two models.",
+   "status": "null"
+  }
+ ]
+}

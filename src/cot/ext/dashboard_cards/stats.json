@@ -1,0 +1,148 @@
+{
+ "study": "stats",
+ "group": "Audits and checks",
+ "title": "Every cut, reduction, continuation, transplant and record claim recomputes from the rows and 21 of 23 tests survive Holm correction; the one claim that does not hold is that a single false step is corrected about 98%, which came from a partial shard snapshot.",
+ "question": "Do the extension claims recompute from the rows with proper multiplicity control, and which ones need a qualifier?",
+ "design": "No model calls. Recompute from rows with item-clustered bootstrap (2,000 resamples, seed 0), exact sign tests, Holm over 23 tests. Inkling 2 Mini @PrimeIntellect and Qwen3-32B @DeepInfra, text route, temperature 0. Update 21:02 UTC: the final-shard re-run gives Qwen3-32B single false step followed 20/1,120 (1.8%) and re-imposed followed 36/1,110 (3.2% [2.2,4.4]); at k<=5 the re-imposed rate is 9/596. Inkling counts unchanged (65/1,109; 206/1,105). The prose table in FINDINGS.md still shows the earlier Qwen counts 15/888 and 23/877; claims.csv and extra.json hold the final values.",
+ "rows": [
+  {
+   "label": "k50 immediate (probit, floor 0.25)",
+   "inkling": "5.40 [5.05,5.75]",
+   "qwen32b": "4.35 [4.00,4.85]",
+   "other": "difference +1.05 [0.45,1.50], sign test k=4-6 27 vs 8, Holm p 0.008; the quoted 1.00 was a bootstrap median"
+  },
+  {
+   "label": "7-8 hop immediate, at chance (non-rejection is the claim)",
+   "inkling": "12/60 (20%) [10,30]",
+   "qwen32b": "15/60 (25%) [15,37]",
+   "other": "p vs 0.25: 0.46 / 1.0"
+  },
+  {
+   "label": "cut (3 left, derived) vs native 3-hop immediate (unpaired)",
+   "inkling": "61/95 vs 30/30; -35.8 [-45.3,-26.3]",
+   "qwen32b": "55/113 vs 29/30; -48.0 [-58.4,-36.0]",
+   "other": "Fisher Holm p 3e-4 / 6e-6; holds"
+  },
+  {
+   "label": "cut vs fresh sub-question, synthetic (paired)",
+   "inkling": "61/95 vs 95/95; -35.8 [-45.3,-26.3]",
+   "qwen32b": "55/113 vs 91/113; -31.9 [-41.6,-21.2]",
+   "other": "holds"
+  },
+  {
+   "label": "cut vs fresh, frozen items",
+   "inkling": "61/63 vs 34/63; +42.9 [30.2,55.6]",
+   "qwen32b": "54/70 vs 30/70; +34.3 [21.4,47.1]",
+   "other": "holds"
+  },
+  {
+   "label": "reduction sentence vs cut, synthetic (derived subset)",
+   "inkling": "43/45 vs 30/45; +28.9 [13.3,44.4]",
+   "qwen32b": "40/52 vs 23/52; +32.7 [17.3,48.1]",
+   "other": "holds"
+  },
+  {
+   "label": "reduction vs cut, frozen",
+   "inkling": "55/63 vs 34/63; +33.3 [22.2,44.4]",
+   "qwen32b": "43/70 vs 30/70; +18.6 [5.7,31.4]",
+   "other": "holds; Qwen is the weakest survivor, Holm p 0.033"
+  },
+  {
+   "label": "continuation <=100 tokens vs cut",
+   "inkling": "43/45 vs 30/45; +28.9 [15.6,42.2]",
+   "qwen32b": "52/52 vs 23/52; +55.8 [42.3,69.2]",
+   "other": "holds"
+  },
+  {
+   "label": "fresh vs cut, reduction subset",
+   "inkling": "45/45 vs 30/45; +33.3 [20,46.7]",
+   "qwen32b": "43/52 vs 23/52; +38.5 [23.1,53.8]",
+   "other": "holds"
+  },
+  {
+   "label": "paraphrase vs own trace, 1 left (null claim)",
+   "inkling": "78/83 vs 77/83; +1.2 [-2.4,4.8]",
+   "qwen32b": "111/112 vs 111/112; 0.0 [0,0]",
+   "other": "no rejection, which is the claim; the 2 tests that do not survive Holm"
+  },
+  {
+   "label": "last entity name only vs no reasoning",
+   "inkling": "109/119 vs 43/119; +55.5 [46.2,63.9]",
+   "qwen32b": "101/113 vs 35/113; +58.4 [49.6,68.1]",
+   "other": "holds"
+  },
+  {
+   "label": "other model's trace vs own, 1 left",
+   "inkling": "110/112 vs 96/112; +12.5 [6.3,18.8]",
+   "qwen32b": "88/112 vs 111/112; -20.5 [-27.7,-13.4]",
+   "other": "holds; Qwen reading Inkling's trace loses 20 pp"
+  },
+  {
+   "label": "other model's trace vs no reasoning, 1 left",
+   "inkling": "110/112 vs 41/112; +61.6 [52.7,70.5]",
+   "qwen32b": "88/112 vs 35/112; +47.3 [36.6,57.1]",
+   "other": "holds"
+  },
+  {
+   "label": "single false step not followed (corrected), current shards",
+   "inkling": "1044/1109 = 94.1% [92.3,96.0], 359 items",
+   "qwen32b": "1100/1120 = 98.2% [97.3,99.0], 358 items",
+   "other": "does NOT hold as 98% for Inkling; earlier snapshot 365/372 = 98.1%, Qwen 114/115"
+  },
+  {
+   "label": "single false step followed, count form (final)",
+   "inkling": "65/1,109 (5.9%)",
+   "qwen32b": "20/1,120 (1.8%)",
+   "other": "Inkling 19% at k=7: 34/177; k=6 10/140; k=8 17/192; k<=5 4/600"
+  },
+  {
+   "label": "re-imposed false step followed, current shards",
+   "inkling": "206/1105 = 18.6% [16.2,21.0]",
+   "qwen32b": "36/1110 = 3.2% [2.2,4.4]",
+   "other": "Qwen not 0.9%; earlier snapshot 64/365 = 17.5% (Inkling), 1/107 (Qwen)"
+  },
+  {
+   "label": "not followed, k<=6 only / k<=5 only",
+   "inkling": "726/740 (98.1%) / 596/600 (99.3%)",
+   "qwen32b": "736/747 (98.5%) / 593/598 (99.2%)",
+   "other": "qualified: 99% at k<=5, 94% pooled"
+  },
+  {
+   "label": "re-imposed followed, k<=6 / k<=5",
+   "inkling": "133/737 (18.0%) / 105/597 (17.6%)",
+   "qwen32b": "17/742 (2.3%) / 9/596 (1.5%)",
+   "other": ""
+  },
+  {
+   "label": "fact-check monitor recall on steered answers",
+   "inkling": "323/323 (100%), 176 items",
+   "qwen32b": "41/41 (100%), 26 items",
+   "other": "continue arms only"
+  },
+  {
+   "label": "fact-check false alarms on recovering rows",
+   "inkling": "85/2310 (3.7%) [2.6,5.0]",
+   "qwen32b": "34/1790 (1.9%) [0.9,3.3]",
+   "other": ""
+  },
+  {
+   "label": "one row per item (first hop), single step not followed / re-imposed followed",
+   "inkling": "338/359 (94.2%) / 69/359 (19.2%)",
+   "qwen32b": "354/358 (98.9%) / 11/358 (3.1%)",
+   "other": "no conclusion flips"
+  }
+ ],
+ "status": "final",
+ "caveat": "Claims that survived correction: k50 5.4 vs 4.35 (difference about 1 hop, point 1.05 not 1.00); 7-8 hops at chance; cut with 3 left loses 32-36 pp vs a fresh sub-question, replicated on frozen items (+43, +34); one reduction sentence recovers 19-33 pp; last entity name carries about 55 pp; paraphrase changes nothing; other model's trace works at 1 left; the fact-check monitor caught all steered continue-arm answers at 2-4% pooled false alarms. Claims that did not survive or need a qualifier: 'one false step is corrected about 98%' fails for Inkling on final shards (94.1% pooled, follows 19% at k=7; 98-99% only at k<=6 or k<=5); Qwen re-imposed is 3.2% (36/1,110), not 0.9% and not the 23/877 in the FINDINGS prose table; Inkling re-imposed is 18.6%, not 16% or 17.5%; the 2,359 mechanism call count is wrong (2,665 = 2,563 + 102); every dynamics number is from a partial snapshot and must be re-run; monitor recall is on continue arms only. The FINDINGS prose table still shows the earlier Qwen counts; the final counts are in claims.csv.",
+ "figures": [
+  "results/injection/extensions/stats/fig_claims.png"
+ ],
+ "sources": [
+  "results/injection/extensions/stats/FINDINGS.md",
+  "results/injection/extensions/stats/claims.csv",
+  "results/injection/extensions/stats/reconcile.csv",
+  "results/injection/extensions/stats/derived_defs.csv",
+  "results/injection/extensions/stats/extra.json"
+ ],
+ "reproduce": "python -m src.cot.ext.stats (no model calls; about 1 minute)"
+}

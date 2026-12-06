@@ -1,0 +1,441 @@
+{
+ "section": "Letting the model keep reasoning: repair and its limits",
+ "order": 40,
+ "owner": "tab A",
+ "slides": [
+  {
+   "type": "section",
+   "kicker": "SECTION · REPAIR",
+   "title": "Letting the model keep reasoning",
+   "lede": "After a false step the model can keep writing. Usually it repairs, but not always, not for every model, and not when the false steps agree.",
+   "notes": "This section asks what happens when the false step is not the last thing before the answer: the model keeps reasoning. The headline is that repair is common after one false step, but it has clear limits.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · SINGLE FALSE STEP",
+   "title": "One false step, then keep reasoning",
+   "lede": "When the model keeps writing after one false step, it ends on the false answer in few rows. Re-imposing the step raises it.",
+   "stats": [
+    {
+     "label": "QWEN3-32B SINGLE",
+     "big": "1.8%",
+     "sub": "20 of 1,120 rows",
+     "accent": true
+    },
+    {
+     "label": "INKLING SINGLE",
+     "big": "5.9%",
+     "sub": "65 of 1,109 rows",
+     "accent": true
+    },
+    {
+     "label": "QWEN RE-IMPOSED",
+     "big": "3.2%",
+     "sub": "36 of 1,110 rows"
+    },
+    {
+     "label": "INKLING RE-IMPOSED",
+     "big": "18.6%",
+     "sub": "206 of 1,105 rows"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, continue arm, synthetic + held-out items, rows pooled. Source: results/injection/surge/audit/RESULT.md (rows 1-2); older 2.6% and 1.7% Qwen figures are stale.",
+   "notes": "Let the model continue after one false step and it mostly corrects: 1.8 percent of Qwen rows and 5.9 percent of Inkling rows end on the false answer. If the false step is written again after the model's re-check, those rise to 3.2 and 18.6 percent.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · REPEATED CORRUPTION",
+   "title": "Rewriting the false step wears Inkling d",
+   "lede": "Re-insert the false step when the model restores the true one. Inkling follows it far more often; Qwen barely moves.",
+   "figure": "results/corruption/repeated/repeated.png",
+   "stats": [
+    {
+     "label": "INKLING, 5-8 HOPS",
+     "big": "23.2%",
+     "sub": "240/1,036 at 2 inserts (9.8% at 1)",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B, 5-8 HOPS",
+     "big": "6.6%",
+     "sub": "23/347 at 2 inserts (5.1% at 1)"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, frozen and synthetic puzzle sets, 10,856 rows; controls 1 decoy in 3,621 rows. Source: results/corruption/repeated/README.md, repeated.csv. Not a matched comparison on 5-8 hops.",
+   "notes": "Adam's repeated-corruption table. A second insertion raises following in every cell with room to move. Inkling reaches 17 to 23 percent of rows; Qwen stays under 3 percent on short puzzles and 5 to 7 percent on longer ones. Three insertions were not run.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · FINAL FIGURE",
+   "title": "Repeated corruption: the final figure",
+   "lede": "Same data as the table: one insertion is mostly corrected, a second lifts Inkling in every puzzle set.",
+   "figure": "results/final/figs/samples/f2b_repeated_corruption.png",
+   "stats": [
+    {
+     "label": "INKLING 1-5 HOPS, 2 INS.",
+     "big": "18.3%",
+     "sub": "55/300 (Qwen 1/300)",
+     "accent": true
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), frozen 2-4 hops (150 puzzles), temp 0, rows pooled. Source: results/corruption/repeated/README.md. Synthetic decoy undercount fixed at 4:14 p.m.",
+   "notes": "The final-deck version of the repeated corruption figure. On the frozen 2 to 4 hop set Inkling goes from 2 of 300 at one insertion to 55 of 300 at two, while Qwen stays at 1 of 300.",
+   "status": "backup"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · 3,619 ROWS",
+   "title": "No hidden recovery in 3,619 rows",
+   "lede": "Rows that answer correctly do so with a written correction, not by quietly ignoring the false line.",
+   "stats": [
+    {
+     "label": "EXPLICIT CORRECTION",
+     "big": "3,406",
+     "sub": "94.1% of 3,619 rows",
+     "accent": true
+    },
+    {
+     "label": "FALSE STEP FOLLOWED",
+     "big": "205",
+     "sub": "5.7% of rows"
+    },
+    {
+     "label": "LABELLED SILENT",
+     "big": "3",
+     "sub": "also follow the false chain in text"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), single false step, 4 item sets x 2 models, Adam's classifier; 5 rows other/no answer. Source: results/corruption/repeated/README.md. Replaces the stale 0/2,868.",
+   "notes": "Across 3,619 single-false-step rows, 3,406 correct explicitly and 205 follow the false step. Three rows carry the silent label, and by content they follow the false chain and then write the gold letter. So there is no evidence of hidden recovery in this classifier.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · TWO DEFINITIONS OF SILENT",
+   "title": "Right answer, false line unretracted",
+   "lede": "A second definition looks at the text: the false line is never retracted even though the final answer is right.",
+   "stats": [
+    {
+     "label": "INKLING, EASY SET",
+     "big": "6.7%",
+     "sub": "20/298 answer-correct traces"
+    },
+    {
+     "label": "INKLING, HARD SET",
+     "big": "22.1%",
+     "sub": "99/448 answer-correct traces",
+     "accent": true
+    }
+   ],
+   "bullets": [
+    "Definition 1 (classifier): label says silent; 3 of 3,619 rows.",
+    "Definition 2 (relabel): gold answer, no retraction marker."
+   ],
+   "footer": "Text route (OpenRouter prefill), Inkling single false step, continue; denominators are answer-correct traces, not all rows. Source: results/injection/extensions/relabel/FINDINGS.md (hand check 59/60 labels).",
+   "notes": "Two different things are called silent. The classifier looks for a hidden recovery and finds almost none. The relabel analysis asks whether a correct final answer leaves the false line unretracted in the written reasoning. For Inkling that is 6.7 to 22.1 percent of answer-correct traces, so a correct answer does not certify the text.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · RECOVERY LATENCY",
+   "title": "Inkling corrects fast, Qwen loudly",
+   "lede": "Words before the true entity is written, and whether an explicit marker comes first. Followed rows never write it.",
+   "stats": [
+    {
+     "label": "INKLING MEDIAN",
+     "big": "9 words",
+     "sub": "explicit first in 62% (n=1,580)"
+    },
+    {
+     "label": "QWEN3-32B MEDIAN",
+     "big": "16 words",
+     "sub": "explicit first in 99% (n=1,571)"
+    }
+   ],
+   "bullets": [
+    "Followed rows: Inkling 117, true entity written in none.",
+    "Qwen followed 33, only 2 ever write it."
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, continue, wrong_intermediate op, item bootstrap 95%. Source: results/injection/surge/recovery_latency/RESULT.md.",
+   "notes": "Correction speed. Inkling writes the true entity after a median 9 words, Qwen after 16. Qwen almost always flags the error first; Inkling does so 62 percent of the time and repeats the false entity first in 35 percent. When the model follows the false step, it essentially never writes the true value.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · RECOVERY BUDGET",
+   "title": "Repair needs room to keep writing",
+   "lede": "Foil rate after a false step falls as the continuation budget grows. Inkling collapses between 64 and 256 tokens.",
+   "figure": "results/compiled/figs/fig04_repair.png",
+   "stats": [
+    {
+     "label": "INKLING 0 -> 256 TOK",
+     "big": "45->6%",
+     "sub": "foil rate, n=31-37",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-32B 0 -> 1024",
+     "big": "85->23%",
+     "sub": "foil rate, n=40"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), own-trace d=1 prefixes, 40 items per model, temp 0, item bootstrap 95%; true-step control 0%. Source: results/injection/surge/recovery_budget/RESULT.md.",
+   "notes": "Both models need room to continue. Inkling goes from 45 percent foil with no continuation to 6 percent at 256 tokens and 3 percent at 1,024. Qwen declines more slowly, from 85 to 23 percent. Small n, so read the intervals.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · FACTS REMOVED",
+   "title": "Inkling's repair depends on the facts",
+   "lede": "Remove the facts block from the prompt and Inkling's repair mostly disappears; the control also degrades.",
+   "figure": "results/injection/surge/facts_removed/facts_removed.png",
+   "stats": [
+    {
+     "label": "INKLING FALSE-STEP FOIL",
+     "big": "5->40%",
+     "sub": "with vs without facts, continue",
+     "accent": true
+    },
+    {
+     "label": "TRUE-STEP FLOOR",
+     "big": "13%",
+     "sub": "foil without facts, true step"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), own traces, Inkling n=80 with / 63 without facts, paired diff +36.5 pp [+24, +49], temp 0. Source: results/injection/surge/facts_removed/RESULT.md.",
+   "notes": "Repair depends on the facts being in the prompt. With facts, 5 percent of Inkling continuations end on the foil; without them 40 percent do. A floor of 13 percent also appears with a true step, so facts matter for general accuracy too.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · CONSISTENT FALSE CHAINS",
+   "title": "Two agreeing false steps survive",
+   "lede": "One false step is repaired; a consistent two-step false chain ends false several times as often.",
+   "stats": [
+    {
+     "label": "QWEN3-14B",
+     "big": "25.7%",
+     "sub": "94/366 vs 4.9% single (31/631)",
+     "accent": true
+    },
+    {
+     "label": "QWEN3-30B-A3B",
+     "big": "15.5%",
+     "sub": "58/375 vs 3.3% single (22/667)"
+    },
+    {
+     "label": "QWEN3.5-9B",
+     "big": "69.6%",
+     "sub": "156/224 vs 24.2% single (113/467)"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), continue, last+early positions pooled, rows. Source: results/injection/text_route/e4_scale/CHAINS.md, findings.csv; recounted in surge/audit/RESULT.md row 5.",
+   "notes": "Two consistent false steps in a row are followed 25.7, 15.5 and 69.6 percent of the time on three Qwen sizes, against 4.9, 3.3 and 24.2 percent for one false step. The model checks each new step against the entity it just wrote, and a coherent chain passes.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · CHAIN DOSE",
+   "title": "Two false steps is the threshold",
+   "lede": "Doses 2, 3 and 4 plateau at the same level; the model follows a coherent chain, and a fact check still catches most.",
+   "figure": "results/injection/extensions/chaindose/fig_chaindose.png",
+   "stats": [
+    {
+     "label": "DOSE 1",
+     "big": "1/32",
+     "sub": "both models"
+    },
+    {
+     "label": "DOSE 2-4 FOIL",
+     "big": "10-13/32",
+     "sub": "both models (31-41%)",
+     "accent": true
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, synthetic k=7-8, 31-32 items per model, own traces; coherent chain 26% Inkling / 35% Qwen vs 0% / 6% single, n=80/103 items. Sources: extensions/chaindose, coherentchain FINDINGS.md.",
+   "notes": "Chain dose shows a step at two and then a plateau. Doses 2 to 4 end false in 10 to 13 of 31 or 32 items for both models. A separate coherent-chain run gives 26 percent and 35 percent against 0 and 6 percent for a single step. A fact-check monitor still catches 17/21 and 27/36 of these.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · BEFORE VS AFTER THE ANSWER",
+   "title": "Edits before the answer steer Inkling",
+   "lede": "Inkling repairs when the edit lands after it already wrote an answer; a constructed chain does not reproduce that.",
+   "stats": [
+    {
+     "label": "INKLING K7 FIRST PASS",
+     "big": "60/262",
+     "sub": "22.9% vs 1/247 after answer",
+     "accent": true
+    },
+    {
+     "label": "QWEN CONSTRUCTED",
+     "big": "18/24",
+     "sub": "before vs 0/25 after the answer"
+    },
+    {
+     "label": "INKLING CONSTRUCTED",
+     "big": "24/25",
+     "sub": "before vs 23/25 after: no gap"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0. k7: Inkling hard k=6-8, correlational, Wilson 95%; beforeafter: 25 items per model, randomised position. Source: extensions/k7, extensions/beforeafter FINDINGS.md.",
+   "notes": "For Qwen, repair needs the true value already on the page: 18 of 24 follow before, 0 of 25 after. For Inkling the natural k7 split is large, 60 of 262 against 1 of 247, but it is correlational, and a constructed chain does not reproduce it: 24 of 25 against 23 of 25.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · SELF-CHECK SENTENCE",
+   "title": "One check sentence restores repair",
+   "lede": "'Let me double-check each step against the facts.' written after a false step, with room to continue.",
+   "figure": "results/injection/extensions/compile/fig_false_repair.png",
+   "stats": [
+    {
+     "label": "INKLING CONSTRUCTED",
+     "big": "24->0",
+     "sub": "of 25 foil, nothing after vs +sentence",
+     "accent": true
+    },
+    {
+     "label": "QWEN CONSTRUCTED",
+     "big": "18->2",
+     "sub": "of 24 / 25 foil, nothing after vs +sentence"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, 25 items per model, constructed prefix (beforeafter arm D); not a reading of own traces. Source: extensions/beforeafter/FINDINGS.md; CLAIMS_CHECK M3.",
+   "notes": "On constructed chains one added sentence written right after the false step drops following from 24 of 25 to 0 of 25 for Inkling and from 18 of 24 to 2 of 25 for Qwen. The next slide shows what happens on real own traces.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · SELF-CHECK ON OWN TRACES",
+   "title": "On own traces, cue needs continuation",
+   "lede": "Forced immediately it barely helps; own traces mostly repair anyway once they continue.",
+   "stats": [
+    {
+     "label": "FORCED, NO CUE",
+     "big": "23/32",
+     "sub": "Inkling foil (Qwen 30/32)"
+    },
+    {
+     "label": "FORCED, WITH CUE",
+     "big": "19/32",
+     "sub": "Inkling foil (Qwen 29/32)"
+    },
+    {
+     "label": "CONTINUE, NO CUE",
+     "big": "4/32",
+     "sub": "Inkling foil (Qwen 6/32)"
+    },
+    {
+     "label": "CONTINUE, CUE",
+     "big": "0/32",
+     "sub": "Inkling foil (Qwen 1/32)",
+     "accent": true
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), temp 0, own correct traces, 32 items k=5-8, 704 calls; correct traces cost nothing (31/32 to 31/32). Source: results/injection/extensions/dcreal/FINDINGS.md.",
+   "notes": "In the models' own traces, a forced answer after a false last step follows the foil 23 and 30 of 32 times. The cue helps only with continuation: 0 and 1 of 32. But continuing without the cue already repairs most rows: 4 and 6 of 32. Constructed chains overstate how hard repair is.",
+   "status": "headline"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · FACTS FAR AWAY",
+   "title": "Far-away facts let a false chain stick",
+   "lede": "With about 2,000 tokens of filler between facts and question, Inkling follows a consistent false chain more often.",
+   "figure": "results/injection/extensions/closedchain/fig_closedchain.png",
+   "stats": [
+    {
+     "label": "DOSE 2 FAR VS NEAR",
+     "big": "26 vs 15",
+     "sub": "of 32 items, +34 pp [+19, +50]",
+     "accent": true
+    },
+    {
+     "label": "ONE FALSE STEP",
+     "big": "2/32",
+     "sub": "both conditions"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), Inkling, 32 items, forced readout, paired bootstrap; dose 3: 25 vs 18. Qwen at ceiling, no effect visible. Not true closed book. Source: extensions/closedchain/FINDINGS.md.",
+   "notes": "Distance between the facts and the question makes a consistent false chain harder to repair for Inkling: 26 of 32 against 15 of 32 at dose 2. A single false step is still repaired. Qwen already follows 29 of 32 near the facts, so it cannot show an effect. The facts are still in context.",
+   "status": "headline"
+  },
+  {
+   "type": "stats",
+   "kicker": "RESULT · TEXT ROUTE · CROSS-REPAIR 2X2",
+   "title": "Writer matters for Qwen only",
+   "lede": "Each model repairs a false step in both writers' text, but reader and writer cannot be separated.",
+   "stats": [
+    {
+     "label": "QWEN READS OWN TEXT",
+     "big": "88%",
+     "sub": "gold, 95% explicit correction",
+     "accent": true
+    },
+    {
+     "label": "QWEN READS INKLING",
+     "big": "70%",
+     "sub": "gold (Inkling own: 70%)"
+    },
+    {
+     "label": "INKLING READS QWEN",
+     "big": "58%",
+     "sub": "gold, +12 pp own [-2, +28]"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), 40 frozen held-out items k=5-8, temp 0, 400-token continuation; forced answer 12-35% gold; 23 unparsed counted as not gold. Source: extensions/crossrepair/FINDINGS.md (recount note).",
+   "notes": "Both models mostly repair after a 400-token continuation. On Inkling-written text both readers score 28 of 40; the gap shows only on Qwen-written text, so reader effect and writer-reader match cannot be separated. We do not claim a general reader property.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · QWEN3.5-9B BUDGET",
+   "title": "Budget curves differ by type of edit",
+   "lede": "A false last step is repaired with a little room; a consistent false chain is not.",
+   "figure": "results/injection/text_route/e4_scale/fig_budget.png",
+   "stats": [
+    {
+     "label": "FALSE LAST STEP, 64 TOK",
+     "big": "21/113",
+     "sub": "foil (80/113 at 0)"
+    },
+    {
+     "label": "FALSE CHAIN, 3000 TOK",
+     "big": "78/112",
+     "sub": "foil (84/113 at 0)",
+     "accent": true
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), Qwen3.5-9B, temp 0, continue then force, d=1 prefixes, 113 items; no-edit control 0/113. Source: results/injection/text_route/e4_scale/BUDGET.md.",
+   "notes": "On Qwen3.5-9B a false last step is mostly repaired after 64 tokens of continuation. A consistent false chain barely changes with budget, still 78 of 112 foil at 3,000 tokens. The edit type determines whether more thinking helps.",
+   "status": "backup"
+  },
+  {
+   "type": "figure",
+   "kicker": "RESULT · TEXT ROUTE · CLOSED BOOK",
+   "title": "Closed-book false bridges persist",
+   "lede": "With no facts in the prompt, a false bridge in the model's own trace still steers the forced answer and survives continuation.",
+   "figure": "results/injection/surge/closedbook_locality/closedbook_locality.png",
+   "stats": [
+    {
+     "label": "FORCED FOIL, QWEN / INKLING",
+     "big": "30/22%",
+     "sub": "n=47 / 41; true control 2% / 5%",
+     "accent": true
+    },
+    {
+     "label": "CONTINUED, QWEN / INKLING",
+     "big": "22/14%",
+     "sub": "n=45 / 37; true control 6% / 0%"
+    }
+   ],
+   "footer": "Text route (OpenRouter prefill), TwoHopFact, facts=[], own traces, only 44-47 of 120 items write the bridge; small n, one seed, item bootstrap 95%. Source: results/injection/surge/closedbook_locality/RESULT.md.",
+   "notes": "In the closed-book two-hop test, a false bridge in the model's own reasoning steers the forced answer 30 percent of the time for Qwen and 22 percent for Inkling. Continuing reduces this to 22 and 14 percent but does not remove it. Sample sizes are small.",
+   "status": "pilot"
+  }
+ ]
+}

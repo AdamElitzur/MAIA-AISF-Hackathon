@@ -11,7 +11,7 @@ Every chart is drawn from a committed result file (paths are printed under each 
   results/loops/native/forced_pre_rows.jsonl               Inkling 1 vs 3 passes, forced pre-answer readout
 Read-only, standard library only. Run from any directory.
 """
-import argparse, csv, html, json, math, subprocess
+import argparse, csv, html, json, math, re, subprocess
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -531,10 +531,10 @@ TAB_A = [  # (title, png, claim, source, command); text route = OpenRouter prefi
      "Nine readers on identical text (Adam): 8 of 9 at 85–98% (Inkling 39/40), Llama-3.3-70B 60%; own-words control Inkling 37/40, Qwen3-32B 34/40, Llama 15/40.",
      "results/injection/leaderboard/TABLE_B_CLEAN.md", "python -m src.eval.deck_false_step"),
     ("Locality at full size (200 items)", "results/injection/surge/h58_locality/locality.png",
-     "Adam held-out k=5–8, 200 items, unfiltered: Qwen3-32B follows a false d=1 step 85.3% [80.1, 90.1] vs 1.0% at d=2; Inkling 41.9% [34.8, 48.5] vs 0.0%. True control 0% at every d.",
+     "Adam held-out k=5–8, 200 items, unfiltered: Qwen3-32B follows a false d=1 step 85.3% [80.1, 90.1] vs 1.0% at d=2; Inkling 41.9% [34.8, 48.5] (lower bound: 25 parse failures counted as not followed) vs 0.0%. True control 0% at every d.",
      "results/injection/surge/h58_locality/RESULT.md", "python -m src.surge.h58_locality"),
     ("Truncation cliff", "results/injection/cliff/fig_cliff.png",
-     "Remove the last 25% of the pre-answer reasoning: Inkling 97→55%, Qwen3-32B 97→48% (floor 32%), Qwen3-14B 96→52%, Qwen3-30B-A3B 85→29% (floor 19%). Qwen3-32B loses 12 pp after ~4 words; Inkling holds for ~7 words, then falls.",
+     "Remove the last 25% of the pre-answer reasoning: Inkling 97→55%, Qwen3-32B 97→48% (floor 32%), Qwen3-14B 96→52%, Qwen3-30B-A3B 85→29% (floor 19%; counts unparsed answers as wrong). Qwen3-32B loses 12 pp after ~4 words; Inkling holds for ~7 words, then falls.",
      "results/injection/cliff/CLIFF.md", "python -m src.eval.cliff"),
     ("Only the final block matters", "results/injection/surge/block_position/block_position.png",
      "Delete a 25% block: start, early-middle or late-middle leave accuracy at baseline; the end block drops Inkling to 0.50 and Qwen3-32B to 0.48. 10% at the end already costs Qwen3-32B ~28 pp.",
@@ -543,13 +543,13 @@ TAB_A = [  # (title, png, claim, source, command); text route = OpenRouter prefi
      "False last step planted in one model's reasoning, read by another: Inkling's text read by Inkling 47%, by Qwen 72–76%; Qwen3-32B's text read by Inkling 79%. Inkling's resistance is in the text it writes (it names the final entity early in 54% of cuts vs 19% for Qwen3-32B).",
      "results/injection/transplant/TRANSPLANT.md", "python -m src.eval.transplant_report"),
     ("Holds under sampling", "results/injection/surge/temperature/temperature.png",
-     "False d=1 follow at T=0.7 / 1.0: Qwen3-32B 75% / 71%, Inkling 46% / 45%; true control 0.5–1.9%. Inkling resists on the same items every time (pairwise agreement 0.84 vs 0.50 if random).",
+     "False d=1 follow at T=0.7 / 1.0: Qwen3-32B 75% / 71%, Inkling 46% / 45%; true control 0.5–1.9%. Inkling's resistance is item-specific (pairwise agreement 0.84 vs 0.50 if random).",
      "results/injection/surge/temperature/RESULT.md", "python -m src.surge.temperature"),
     ("How long repair takes", "results/injection/surge/recovery_budget/recovery_budget.png",
      "Foil rate after B continuation tokens (0/16/64/256/1024): Inkling 0.45/0.55/0.46/0.06/0.03, so it repairs between 64 and 256 tokens; Qwen3-32B 0.85/0.65/0.57/0.40/0.23, still following after 1,024.",
      "results/injection/surge/recovery_budget/RESULT.md", "python -m src.surge.recovery_budget"),
     ("Repair needs the facts in the prompt", "results/injection/surge/facts_removed/facts_removed.png",
-     "Remove the facts block: Inkling continuing after a false step ends on the foil 5% with facts vs 40% without (+37 pp [24, 49]; the no-facts guessing floor with a true step is 13%). Inkling's repair comes from re-reading the facts in the prompt.",
+     "Remove the facts block: Inkling continuing after a false step ends on the foil 5% with facts vs 40% without (+37 pp [24, 49]; the no-facts guessing floor with a true step is 13%). Inkling's repair depends on the facts being in the prompt.",
      "results/injection/surge/facts_removed/RESULT.md", "python -m src.surge.facts_removed"),
     ("Closed book: the false step persists", "results/injection/surge/closedbook_locality/closedbook_locality.png",
      "TwoHopFact, no facts in the prompt: a false written bridge moves the forced answer (Qwen3-32B 2→30%, Inkling 5→22%) and survives 1,500 tokens of continuation (22%, 14%); all paired CIs exclude 0.",
@@ -558,12 +558,55 @@ TAB_A = [  # (title, png, claim, source, command); text route = OpenRouter prefi
      "Swap the last-hop fact in the prompt, reasoning unedited, clean prefixes: continuing models end on the foil 37/37 (Inkling) and 62/62 (Qwen3-32B); controls 0–1. Inkling resists a false written step but not a tampered context.",
      "results/injection/surge/ctxswap_ink_qwen32/RESULT.md", "python -m src.surge.ctxswap_ink_qwen32 analyze"),
     ("Wording is not the channel", "results/injection/surge/paraphrase/paraphrase.png",
-     "Paraphrased or translated pre-answer reasoning: no observed accuracy loss for the writer or a cross-model reader (0.96–1.00). Content carries the answer, not exact wording.",
+     "Paraphrased or translated pre-answer reasoning: no observed accuracy loss (0.95–1.00; cross-model reader 0.96–1.00). Content carries the answer, not exact wording.",
      "results/injection/surge/paraphrase/RESULT.md", "python -m src.surge.paraphrase"),
     ("Hedged and dead-end false steps", "results/injection/surge/foil_outside/foil_outside.png",
      "A false step leading to no option falls back to the facts (gold 82%/81%, foil 3%); a coherent one is followed 46% (Inkling) / 82% (Qwen3-32B). Hedging the false step lowers Inkling's follow 0.48→0.29 (CIs overlap), Qwen3-32B barely moves.",
      "results/injection/surge/foil_outside/RESULT.md", "python -m src.surge.foil_outside"),
 ]
+
+
+TAB_A_EXTRA = [  # other tab A results, each with its own figure(s) and source
+    ("Reliance leaderboard (5 models + no-prefill rows)", "results/injection/leaderboard/fig_leaderboard.png", "results/injection/leaderboard/LEADERBOARD.md"),
+    ("Faithfulness leaderboard (rule-based, no judge)", "results/injection/faithfulness/fig_faithfulness.png", "results/injection/faithfulness/FAITHFULNESS.md"),
+    ("Staged cross-task design (Arjun's design, tab A run)", "results/injection/staged/fig_staged.png", "results/injection/staged/STAGED.md"),
+    ("Reasoning-effort sweep", "results/injection/effort_sweep/fig_effort.png", "results/injection/effort_sweep/SUMMARY.md"),
+    ("Pooled headline (k ranges differ by set)", "results/injection/headline/fig1_last_step.png", "results/injection/headline/HEADLINE.md"),
+    ("Pre-answer ablation, cut vs random", "results/injection/headline/fig2_ablation.png", "results/injection/headline/HEADLINE.md"),
+    ("Cross-model continuation pilot (Lead, n=12)", "results/injection/extensions/foreign_budget/accuracy.png", "results/injection/extensions/foreign_budget/"),
+]
+
+
+def _first_para(md):
+    try:
+        t = (ROOT / md).read_text()
+    except Exception:
+        return ""
+    for block in t.split("\n\n"):
+        b = block.strip()
+        if b and not b.startswith(("#", "|", "```", "_")):
+            return " ".join(b.split())[:420]
+    return ""
+
+
+def _tab_a_rest():
+    shown = {png for _, png, *_ in TAB_A}
+    items = []
+    for d in sorted((ROOT / "results/injection/surge").glob("*/")):
+        res = d / "RESULT.md"
+        for png in sorted(d.glob("*.png")):
+            rel = str(png.relative_to(ROOT))
+            if rel not in shown:
+                items.append((f"Surge · {d.name}" + ("" if png.stem in (d.name, "locality", "cliff") else f" · {png.stem}"), rel, str(res.relative_to(ROOT)) if res.is_file() else str(d.relative_to(ROOT))))
+    items += [x for x in TAB_A_EXTRA if x[1] not in shown and (ROOT / x[1]).is_file()]
+    cards = "".join(f"""<div style="border:1px solid var(--line);border-radius:10px;padding:10px">
+<h3 style="margin:0 0 6px;font-size:15px">{E(t)}</h3><div class="fig"><img src="{png}" alt="{E(t)}" loading="lazy"></div>
+<p class="note">{E(_first_para(src) if src.endswith('.md') else '')}</p>{source(src)}</div>""" for t, png, src in items)
+    return (f'<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">All other tab A results ({len(items)} figures: every surge experiment, leaderboards, staged, effort sweep, pooled headline, cross-model pilot)</summary>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;margin-top:10px">{cards}</div></details>'
+            '<p class="note" style="margin-top:12px"><b>Everything else, in one place:</b> plain-language summary <code>results/compiled/HUMAN_SUMMARY.md</code> · '
+            'gallery of every figure in the repo <code>FIGURES/index.html</code> (open from a checkout) · curated deck figures <code>FIGURES/01_deck/</code> · '
+            'every experiment <code>results/compiled/LEDGER.md</code> · number audit <code>results/compiled/CLAIMS_CHECK.md</code> · full write-up <code>results/injection/writeup/REPORT.md</code>.</p>')
 
 
 def sec_tab_a():
@@ -577,6 +620,7 @@ def sec_tab_a():
 Full write-up with every number, cohort and correction: <code>results/injection/writeup/REPORT.md</code>. Narrative and deck plan: <code>results/NARRATIVE.md</code>.
 Arithmetic and state-tracking chains (extensions tab): the forced answer copies the last written value 139/139 (Inkling) and 137/140 (Qwen3-32B); see <code>results/injection/extensions/RESEARCH.md</code>.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px">{cards}</div>
+{_tab_a_rest()}
 </section>"""
 
 
@@ -592,6 +636,211 @@ def sec_cross_model():
 <p class="note"><b>Interpretation:</b> the result is consistent with useful reasoning content transferring as text. It does not show that the models' hidden representations are similar. The writers used different model/tokenizer stacks; masks used the Qwen reader tokenizer and text was re-encoded for the hosted reader. Provider templates and exact model revisions are unknown. Prefix lengths also differed (median 111 vs 201.5 Qwen tokens), 82/84 continuations hit the 64-token cap, and the empty arm omitted an assistant-prefill message. At 64 tokens, the continuation already named the gold option entity in 11/12 intact Inkling cases and 2/12 Qwen cases.</p>
 <p class="note">Small selected cohort, hosted text-prefill route, n=12. Treat as a pilot motivating controlled cross-tokenizer follow-up, not a model ranking or representation-similarity measurement.</p>
 {source('results/injection/extensions/foreign_budget/README.md', 'python -m src.cot.ext.foreign_budget analyze --rows results/injection/extensions/foreign_budget/rows.jsonl --figure')}
+</section>"""
+
+
+# ---------------------------------------------------------------- 11 · every result (catalogue, generated)
+# Nothing here is hand-picked: it lists every experiment row in results/final/all_experiments.csv, every
+# tracked figure under results/, writeup/ and FIGURES/ (deduplicated by content), and every result folder
+# with no figure. Captions come from FIGURES/README.md, then all_experiments.csv, then the folder's README.
+FIG_EXT = (".png", ".svg")
+OWNER = [("replay", "Alan"), ("ablation", "Arjun"), ("corruption", "Adam"), ("data", "Adam"), ("loops", "Milly"),
+         ("injection", "Francesco"), ("compiled", "Francesco"), ("final", "Francesco"), ("presenter_pack", "Francesco")]
+
+
+def tracked():
+    try:
+        out = subprocess.run(["git", "ls-files", "-s"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        return {l.split("\t", 1)[1]: l.split()[1] for l in out.splitlines() if "\t" in l}
+    except Exception:
+        return {str(f.relative_to(ROOT)): str(f.stat().st_size) for d in ("results", "writeup", "FIGURES") for f in (ROOT / d).rglob("*") if f.is_file()}
+
+
+def folder_blurb(folder):
+    for name in ("RESULT.md", "README.md", "SUMMARY.md", "RESULTS.md", "REPORT.md"):
+        f = ROOT / folder / name
+        if f.is_file():
+            for line in f.read_text(errors="ignore").splitlines():
+                t = line.strip().lstrip("#").strip()
+                if len(t) > 25 and not t.startswith(("|", "```", "![", "<!--")):
+                    return t[:400], f"{folder}/{name}"
+    return "", ""
+
+
+def owner_of(path):
+    parts = path.split("/")
+    for key, who in OWNER:
+        if key in parts[:3]:
+            return who
+    return "Team"
+
+# Findings stated in the written reports (SHARED_RESULTS, REPORT, FINAL_RESULTS, NARRATIVE, RESEARCH, CORRECTIONS) that the
+# sections above do not state; collected by a 5-agent audit at 21:40Z. (source, finding, figure or folder, route)
+DOC_FINDINGS = [
+    ("SHARED / REPORT 3.7", "gpt-4o-mini monitor flags a false last step 84.0% (Inkling) / 84.7% (Qwen3-32B) at 6–7% false alarms with the facts; without facts Qwen 25% (17% FA), Inkling 76% (27% FA); it names the injected value in ~48% of flags", "results/injection/surge/monitor_falsestep/", "text"),
+    ("NARRATIVE / REPORT", "Fact check catches 323/323 Inkling and 41/41 Qwen steered continuations (single-step Inkling 113/113), but only 17/21 and 27/36 on consistent 2-step chains (false alarms 0/59, 2/66)", "results/injection/extensions/coherentchain/fig_coherentchain.png", "text"),
+    ("SHARED E", "Two consistent false steps end false 21/80 (26%) Inkling and 36/102 (35%) Qwen3-32B, vs one false step 0/80 and 6/103", "results/injection/extensions/coherentchain/fig_coherentchain.png", "text"),
+    ("SHARED / FINAL E2", "Consistent 2-step chain gets through 25.7% (Qwen3-14B, n=366), 15.5% (30B-A3B, n=375), 69.6% (Qwen3.5-9B), vs single step 4.9 / 3.3 / 24.2%", "results/injection/text_route/e4_scale/fig_budget.png", "text"),
+    ("SHARED / CORRECTIONS 18", "Repeated corruption after 2 insertions: Inkling 240/1,036 (23.2%) frozen k=5–8, 101/509 synthetic k=6–8; Qwen3-32B 23/347 (6.6%); control 1/3,621 (10,856 rows)", "results/corruption/repeated/repeated.png", "text"),
+    ("CORRECTIONS 17 / REPORT 3.4", "No hidden recovery in 3,619 rows (3,406 explicit corrections, 94.1%; 205 followed; 3 right by letter while the text concludes the decoy). On neutral text 7/9 models stay on the decoy", "results/corruption/repeated/", "text"),
+    ("SHARED E", "Answer-correct Inkling traces keep an unretracted false statement 6.7 / 8.1 / 22.1% [18.5, 26.2] across 3 cohorts; hand-check 59/60", "results/injection/extensions/relabel/fig_relabel.png", "text"),
+    ("SHARED E / CORRECTIONS 16", "Repair mostly happens because the answer was already written: false step before the answer 60/262 followed, after 1/247; at k≤5, 570/600 rows are after-answer; Inkling 10/140 at k=6, 34/177 at k=7", "results/injection/extensions/beforeafter/", "text"),
+    ("REPORT 2.1 / CLAIMS_CHECK", "No-CoT onset by depth (n=30 per cell): Qwen3-32B 24/30 (k=4), 10/30 (k=5), 12/30 (k=6); Inkling 23/30 (k=5), 14/30 (k=6), 6/30 (k=7, 8); full CoT 30/30 everywhere. e4 pooled no-CoT 22–29% vs CoT 99.5–100%", "results/injection/surge/story_figure/", "text"),
+    ("FINAL B7", "Hops answerable without CoT (k50): Inkling 5.40 [5.05, 5.70] vs Qwen3-32B 4.35 [4.05, 4.90], difference 1.05 [0.45, 1.50]; flat from 4 to 8 distractor chains", "results/injection/extensions/capacity/capacity_curves.png", "text"),
+    ("SHARED B", "k50 identical under 3 no-CoT wordings (Inkling 5.15 ×3; Qwen 4.05 / 4.00 / 3.90); 0/360 calls returned reasoning text", "results/injection/extensions/nocotprompt/", "text"),
+    ("SHARED E / REPORT 2.5", "Arithmetic: no-CoT 30/100 and 37/100 vs CoT 139/139 and 140/140; a mid-chain false value still ends correct 99/119 (Inkling) and 107/116 (Qwen); half-written arithmetic chain Qwen 46/117 vs fresh 89/117", "results/injection/extensions/nonlookup/fig_nonlookup.png", "text"),
+    ("SHARED C", "State tracking: no-CoT 25/100 and 26/100 vs CoT 98/100 and 100/100; cut vs fresh 39% vs 70% (+32) and 40% vs 77% (+37)", "results/injection/extensions/figpack/fig2_hops_needed.png", "text"),
+    ("SHARED F / FINAL F1", "MuSiQue (natural questions): false steps never steer (165/165, 160/161); Inkling's own CoT hurts at k=4 (0.63 vs 0.93 no-CoT, n=30); no foil exists, so foil 0% is by construction", "results/injection/text_route/musique/analysis/fig_ablation.png", "text"),
+    ("FINAL F2", "Closed-book TwoHopFact: Inkling full CoT 0.433 vs no-CoT 0.642 (50.8% unparsed); Qwen 0.733 vs 0.725; false step lands on the foil 9/43 vs 3/45", "results/injection/surge/closedbook_locality/", "text"),
+    ("FINAL F3", "Cross-task pilot: MuSiQue 9/9 labels unchanged under every edit (72/72 rows); TwoHopFact 11/15 correct, labels change 2/15 to 4/15", "results/ablation/cross-task-robustness/figure.png", "exact (Qwen3-32B decoded text)"),
+    ("REPORT 5 / FINAL D4", "Leaderboard necessity gap +81 to +56 pp; rule-based faithfulness index Inkling 0.85, Qwen3-14B 0.98, others 0.81–0.99 (comparable only at equal parts)", "results/injection/leaderboard/LEADERBOARD.md", "text"),
+    ("FINAL A6", "Own-reasoning false last step, other families: Phi-4 39/40, Qwen3.5-9B 37/40, GLM-4.7-Flash 27/33, Llama-3.3-70B 25/40, Inkling 16/40 (11 unparseable)", "results/corruption/more_models/README.md", "text"),
+    ("FINAL A5", "Inkling d=1 follow by depth: 6/18 at k=5, 8/12 at k=7, 8/13 at k=8; Inkling no-CoT is 20/20 at k=5, so it resists where it can compute silently", "results/injection/text_route/e4_scale/fig_gap_by_k.png", "text"),
+    ("SHARED A", "Clean d=1 follow for Qwen sizes 86/90 (14B), 90/95 (30B-A3B), 81/83 (3.5-9B); d≥2 2/748; controls 0/287 matched, 0/1,041 all positions", "results/injection/text_route/e4_scale/fig_e4.png", "text"),
+    ("SHARED B / FINAL B5", "Dropping only the last-step sentence vs random words: 71 vs 93% (14B), 80 vs 97% (3.5-9B), 60 vs 68% (30B-A3B, n.s.); depends on how parse failures are scored", "results/injection/text_route/e4_scale/QUOTE_LASTDEL.md", "text"),
+    ("FINAL D3", "A false entity in a quoted line is followed more than in the model's own sentence: 134/574 vs 19/574 (3.5-9B), 31/717 vs 0/718, 15/384 vs 2/384", "results/injection/text_route/e4_scale/QUOTE_LASTDEL.md", "text"),
+    ("FINAL B6", "Placeholder vs delete is null: Qwen 142/142; Inkling −2.0 pp [−9.3, +4.7]; near ceiling because gold is still present in 91% / 78% of edited inputs", "results/ablation/shared_or-plan3/paired.png", "text"),
+    ("SHARED C", "Cut-vs-fresh controls: equal fact lists gap −20 to −40 pp (Inkling), −23 to −37 pp (Qwen); at T=0.7 +35 / +32 pp; filler 20/36 and 10/36 vs own reasoning 32/36 and 36/36", "results/injection/extensions/prunedcut/", "text"),
+    ("SHARED C", "Re-anchoring: Qwen 40/52 (restating the entity only 23/52); 14B +15 [3, 27]; 3.5-9B +3 [−8, 15]; the models' own restatements are not load-bearing (61→63/95)", "results/injection/extensions/reanchor/", "text"),
+    ("NARRATIVE / FINAL 2.7", "Cut with 3 hops left: forced 22/38 (58%) and 20/44 (45%) vs continuing 37/38 and 44/44. Inkling reading Qwen text 110/112 vs own text 96/112, partly a cut artifact (28/112)", "results/injection/extensions/cutcontinue/fig_cutcontinue.png", "text"),
+    ("REPORT 3.4 / 4.4", "Words written before the true entity is restored: Inkling 9, Qwen 16; explicit correction markers Inkling 62%, Qwen 99%", "results/injection/surge/recovery_latency/", "text"),
+    ("REPORT 2.3 / 2.4", "Qwen order sensitivity: shuffling the last third −13.9 pp [−21.5, −7.6], first third 0, full reverse −21.5; Inkling within ±5. Full-trace ablation hides reliance: answer change after a 50% cut 0.39 / 0.68 vs 0.03 / 0.10 on the full trace", "results/injection/surge/answer_change/", "text"),
+    ("FINAL B3 / REPORT 4.1", "Native Inkling, 3 passes, 50% removed: tail cut 30/80 vs random 48/80 (−22.5 pp [−32.5, −12.5]); at 1 pass 28% / 39%, at 5 passes 49% / 65%", "results/loops/square/fig_square.png", "exact (Inkling, B200)"),
+    ("REPORT 4.1 / CORRECTIONS 26", "Repair needs passes: 80/80 at 3 passes vs 49/80 at 1 pass (31 hit the token budget, 0 wrong); median repair 696 vs 295 tokens", "results/loops/fig_loops.png", "exact (Inkling, B200)"),
+    ("REPORT 4.1 / RESEARCH round 8", "Native \"no-CoT\" answered A on 80/80 (letter bias); cut point is median 16% (1 pass) / 28% (3 passes), not 50%; prompt swap at 1 pass +72.5 pp [62.5, 82.5]", "results/injection/extensions/exactcut/", "exact (Inkling, B200)"),
+    ("SHARED B", "Effort sweep: ~34 (Inkling) to ~42 (Qwen) words per hop; effort changes length, not accuracy (20/20 at each k). Visible reply 30–100× shorter at 60/60 while Inkling's hidden reasoning grows 244 → 327–492 words", "results/injection/effort_sweep/fig_effort.png", "text"),
+    ("RESEARCH round 8", "Reversing every written name: 19/32 and 17/32, restored to 30/32 when the context is reversed too; wrong alias legend 18/36 and 33/36; double-check sentence leaves 19/32 and 29/32 following (vs 23/32, 30/32), after 400 tokens 4/32 and 6/32 (0/32, 1/32 with it); a false 2-step chain sticks when facts are far (Inkling 26/32 vs 15/32); entity-pair monitor 36/36 on Spanish vs English keyword monitor 11/36; digits removed 20/70 vs 70/70", "results/injection/extensions/whichname/", "text"),
+]
+CAVEATS = [
+    "Headline cohort: the 350 / 331 items mix k=1–5 (269/350 Qwen d=1 rows) with k=6–8; at k=6–8 alone Qwen follows 0.815 (n=81), Inkling 0.432 (n=74).",
+    "Reproducibility: <code>python -m src.eval.headline</code> and most text-route figures read <code>.runs/</code>, which is not in git; committed summaries are the record.",
+    "Provenance: Qwen3-1.7B has two revisions across runs; the Llama-3.3-70B provider differs between runs (DeepInfra vs Groq); Inkling at 3 passes on OpenRouter is unverified.",
+    "\"The answer is the last written entity\" needs a qualifier (round 8): no single name carries it, and names must resolve against the context.",
+    "Inkling parse failures are not random (up to ~56%; no_punct_one_line 45/80); punctuation results hold among parsed answers.",
+    "No multiple-comparison correction is applied across the project; \"21 of 23 survive Holm\" covers only the extensions ledger.",
+    "Cut-vs-fresh denominators: 61/95 vs 95/95 (NARRATIVE, RESEARCH) supersede 65/105 vs 105/105 on the shared page.",
+]
+
+
+def sec_everything():
+    files = tracked()
+    rows = list(csv.DictReader(open(ROOT / "results/final/all_experiments.csv"))) if (ROOT / "results/final/all_experiments.csv").is_file() else []
+    # captions keyed by source path
+    cap = {}
+    readme = ROOT / "FIGURES/README.md"
+    if readme.is_file():
+        last = None
+        for line in readme.read_text(errors="ignore").splitlines():
+            if line.startswith("### "):
+                last = line[4:].strip()
+                cap["FIGURES/" + last] = ""
+            elif last and line.startswith("Source:"):
+                src = line.split("`")[1] if "`" in line else ""
+                cap[src] = cap.get("FIGURES/" + last, "")
+                last = None
+            elif last and line.strip() and not line.startswith("!["):
+                cap["FIGURES/" + last] = (cap["FIGURES/" + last] + " " + line.strip()).strip()
+    for r in rows:
+        for f in (r.get("figure") or "").replace(";", " ").split():
+            cap.setdefault(f.strip(), f"{r['experiment']}: {r['result']}"[:400])
+    # every figure, deduplicated by blob (FIGURES/ copies collapse onto their source)
+    figs, seen = {}, {}
+    for path in sorted(files, key=lambda p: (p.startswith("FIGURES/"), p)):
+        if not path.endswith(FIG_EXT) or not path.startswith(("results/", "writeup/", "FIGURES/")):
+            continue
+        blob = files[path]
+        if blob in seen:
+            continue
+        seen[blob] = path
+        folder = path.rsplit("/", 1)[0]
+        figs.setdefault(re.sub(r"/(analysis|figs?|plots?)$", "", folder), []).append(path)
+    # result folders with data but no figure
+    data_dirs = {p.rsplit("/", 1)[0] for p in files if p.startswith("results/") and p.endswith((".csv", ".jsonl", ".json", ".md"))}
+    fig_dirs = {p.rsplit("/", 1)[0] for p in files if p.endswith(FIG_EXT)}
+    bare = sorted(d for d in data_dirs if d not in fig_dirs and not any(f.startswith(d + "/") for f in fig_dirs)
+                  and not d.startswith(("results/presenter_pack", "results/compiled/summary_parts")))
+
+    def status_chip(st):
+        col = {"final": "var(--gold)", "partial": "#c98a00", "pilot": "#c98a00", "stale": "var(--foil)", "failed": "var(--foil)",
+               "excluded": "var(--foil)", "not run": "var(--ink2)", "null": "var(--accent)", "board-only": "var(--ink2)"}.get(st, "var(--ink2)")
+        return f'<span style="font-size:11px;font-weight:600;color:{col}">{E(st or "?")}</span>'
+
+    def img(path):
+        return f'<a href="{path}" target="_blank"><img src="{path}" alt="{E(path)}" loading="lazy" style="width:100%;border-radius:6px;background:#fff;border:1px solid var(--line)"></a>'
+
+    by_owner = defaultdict(list)
+    for r in rows:
+        who = r["owner"].split(" (")[0].replace("francesco-claude", "Francesco").replace("tab A", "Francesco").replace("tab B", "Francesco")
+        by_owner[who].append(r)
+    exp_html = ""
+    for who in sorted(by_owner, key=lambda w: (w in ("Francesco", "Lead/board"), w)):
+        trs = "".join(
+            f"<tr><td><code>{E(r['id'])}</code></td><td>{status_chip(r['status'])}</td><td><b>{E(r['experiment'])}</b><br><span class='small'>{E(r['route'])} · {E(r['cohort'])} · n: {E(r['n'])}</span></td>"
+            f"<td>{E(r['result'])}<br><span class='small'>CI: {E(r['ci'])} · control: {E(r['control'])}</span></td>"
+            f"<td><a href='{REPO_URL}/tree/main/{E(r['path'])}'><code>{E(r['path'])}</code></a></td></tr>" for r in by_owner[who])
+        exp_html += (f"<details><summary><b>{E(who)}</b> · {len(by_owner[who])} experiments</summary><div style='overflow-x:auto'>"
+                     f"<table class='cat'><tr><th>id</th><th>status</th><th>experiment</th><th>result</th><th>path</th></tr>{trs}</table></div></details>")
+
+    cat_paths = {t.rstrip("/") for r in rows for t in ((r.get("path") or "") + " " + (r.get("figure") or "")).replace(";", " ").split() if t.startswith(("results/", "writeup/"))}
+    in_cat = lambda d: any(c == d or c.startswith(d + "/") or (d.startswith(c + "/") and c.count("/") >= 2) for c in cat_paths)
+    gal = ""
+    for folder in sorted(figs, key=lambda f: (owner_of(f), f)):
+        paths = figs[folder]
+        blurb = folder_blurb(folder)[0]
+        cards = "".join(f"<figure style='margin:0'>{img(p)}<figcaption class='small'><code>{E(p.rsplit('/', 1)[1])}</code> {E(cap.get(p, ''))}</figcaption></figure>" for p in paths)
+        tag = "" if in_cat(folder) or folder.startswith(("FIGURES", "writeup")) else " · <span style='color:#c98a00;font-size:11px;font-weight:600'>not in catalogue</span>"
+        gal += (f"<details><summary><b>{E(owner_of(folder))}</b> · <code>{E(folder)}/</code> · {len(paths)} figure{'s' * (len(paths) > 1)}{tag}</summary>"
+                f"{f'<p class=note>{E(blurb)}</p>' if blurb else ''}<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px'>{cards}</div>"
+                f"{source(folder + '/')}</details>")
+
+    notes = sorted(p for p in files if p.startswith("collab/log/") and "finding" in p)
+    def note_title(p):
+        for line in (ROOT / p).read_text(errors="ignore").splitlines():
+            if line.startswith("#"):
+                return line.lstrip("# ").replace("finding:", "").strip()[:200]
+        return p
+    notes_html = "".join(f"<li><span class='small'>{E(p.split('/')[-1][9:13])}Z · {E(p.split('/')[-1].split('-finding')[0][16:])}</span> <a href='{REPO_URL}/blob/main/{p}'>{E(note_title(p))}</a></li>" for p in notes)
+    LATE = [("results/injection/tolddrop", "tab e4, post-lock, exploratory: telling the model its reasoning will be cut. Mostly null and underpowered (Inkling n=17, Qwen3-32B n=7)."),
+            ("results/loops/ctx_swap_more", "Milly: context swap of the last-hop fact. Inkling ends on the foil 26/33 continuing, 26/27 forced; Qwen3-32B 30/30 and 28/30; controls 0. Replicates surge/ctxswap_ink_qwen32."),
+            ("results/ablation/monitor-notice", "Arjun, pilot: does a monitor notice change the 25% tail-cut effect? 13/16 pairs; silent 6/13 vs noticed 5/13 after the cut, interaction −7.7 pp [−38.5, +23.1].")]
+    late_html = "".join(f"<li><code>{E(d)}/</code> {E(t)}</li>" for d, t in LATE if not in_cat(d) and (ROOT / d).exists())
+    bare_html = "".join(f"<li><code>{E(d)}/</code> <span class='small'>({owner_of(d)})</span> {E(folder_blurb(d)[0])}</li>" for d in bare)
+    nfig = sum(len(v) for v in figs.values())
+    counts = defaultdict(int)
+    for r in rows:
+        counts[r["status"]] += 1
+    tally = " · ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: -kv[1]))
+    docs = [("results/final/SUMMARY.md", "Plain-English summary"), ("results/final/FINAL_RESULTS.md", "Final results"),
+            ("results/final/ALL_EXPERIMENTS.md", "Every experiment, one row each"), ("results/final/CORRECTIONS.md", "Corrections"),
+            ("results/SHARED_RESULTS.md", "Shared results and deck plan"), ("results/NARRATIVE.md", "Narrative"),
+            ("results/injection/writeup/REPORT.md", "Text-route report"), ("results/compiled/HUMAN_SUMMARY.md", "Human summary"),
+            ("FIGURES/README.md", "All figures with captions"), ("results/presenter_pack/INDEX.md", "Presenter index (figure status per slide)"),
+            ("results/presenter_pack/AUDIT.md", "22-agent audit of the shared page"), ("summary.md", "Human summary (repo root)"),
+            ("results/compiled/LEDGER.md", "Ledger"), ("results/injection/extensions/compile/LEDGER.md", "Extensions ledger (52 studies)"),
+            ("results/injection/extensions/RESEARCH.md", "Extensions research log"), ("results/injection/extensions/summary/SUMMARY.md", "Extensions summary"),
+            ("results/injection/extensions/synthesis/ANSWERS.md", "Extensions synthesis"), ("results/injection/extensions/narrative/01_narrative.md", "Extensions narrative"),
+            ("results/injection/extensions/narrative/00_late_results.md", "Late results"), ("results/injection/extensions/explain/EXPLAINERS.md", "Mechanism explainers"),
+            ("results/injection/leaderboard/LEADERBOARD.md", "CoT reliance leaderboard"), ("results/injection/tolddrop/FINDINGS.md", "Told-of-truncation (post-lock, exploratory)"),
+            ("writeup/PITCH.md", "Pitch"), ("writeup/PRESENTATION_CHECKPOINT.md", "Presentation checkpoint"), ("writeup/INKLING_PROMPT_SWAP_AUDIT.md", "Inkling prompt-swap audit"),
+            ("writeup/HUMANS.md", "Humans"), ("playground/README.md", "Interactive playground (1,183 published traces)"), ("dashboard/build.py", "Team progress leaderboard (python3 dashboard/build.py --serve 8000)")]
+    doc_html = "".join(f"<li><a href='{REPO_URL}/blob/main/{p}'><code>{E(p)}</code></a> {E(t)}</li>" for p, t in docs if p in files)
+    return f"""
+<section id="everything"><div class="kicker">11 · Every result</div>
+<h2>Every experiment and every figure in the repository</h2>
+<p class="lede">Generated from the repo, not hand-picked: <b>{len(rows)}</b> catalogued experiments ({E(tally)}), <b>{nfig}</b> distinct figures in <b>{len(figs)}</b> folders
+(copies in <code>FIGURES/</code> collapsed onto their source), and <b>{len(bare)}</b> result folders with tables but no figure. Status comes from the catalogue: only <i>final</i> rows back a claim; <i>stale</i>, <i>excluded</i> and <i>failed</i> are listed so nothing is hidden.
+Text route and exact route are never pooled.</p>
+<h3 class="sub">Where to read more</h3><ul class="small">{doc_html}</ul>
+<h3 class="sub">Caveats that apply across sections</h3><ul class="small">{"".join(f"<li>{c}</li>" for c in CAVEATS)}</ul>
+<h3 class="sub">Findings in the written reports not stated above ({len(DOC_FINDINGS)})</h3><details><summary>Numbers from SHARED_RESULTS, REPORT, FINAL_RESULTS, NARRATIVE, RESEARCH and CORRECTIONS, with their figure</summary><div style='overflow-x:auto'><table class='cat'><tr><th>source</th><th>route</th><th>finding</th><th></th><th>figure or folder</th></tr>{"".join(f"<tr><td>{E(a)}</td><td>{E(r)}</td><td colspan=2>{E(b)}</td><td><a href='{REPO_URL}/tree/main/{E(c)}'><code>{E(c)}</code></a></td></tr>" for a, b, c, r in DOC_FINDINGS)}</table></div></details>
+<h3 class="sub">Experiments, by person</h3>{exp_html}
+<h3 class="sub">Figures, by folder</h3>{gal}
+<h3 class="sub">Result folders with no figure</h3><ul class="small">{bare_html or '<li>none</li>'}</ul>
+<h3 class="sub">Findings posted on the team board ({len(notes)})</h3><details><summary>Every <code>finding</code> note in <code>collab/log/</code>, oldest first: some numbers here were later corrected, so check <code>results/final/CORRECTIONS.md</code></summary><ul class="small">{notes_html}</ul></details>
+<h3 class="sub">Results the catalogue does not list yet</h3><ul class="small">{late_html or '<li>none: every result folder found by the audit is catalogued</li>'}</ul>
+<h3 class="sub">Raw rows not in git</h3><p class="note">Summaries and figures above are committed; these raw traces are not, so those figures cannot be rebuilt from a fresh clone:
+Alan's Qwen3-1.7B captures (<code>.runs/qwen17-*</code>, private Modal volume <code>maia-hackathon-runs</code>); the text-route runs behind the leaderboard, hub and e4 scale (<code>.runs/adam_heldout*</code>, <code>hard*</code>, <code>shared_or*</code>, <code>e4_scale_*</code>, <code>closedbook</code>, MuSiQue); <code>.runs/transplant/</code>; the surge runs (<code>surge_*</code>); Adam's corruption runs (<code>adam_x_*</code>, <code>adam-or-pilot</code>); Milly's <code>.runs/loops/varloop-v2.json</code>.</p>
+{source('results/final/all_experiments.csv', 'python3 src/loops/dashboard.py --once')}
 </section>"""
 
 
@@ -678,17 +927,29 @@ li.gold{background:var(--goldbg);color:var(--gold);font-weight:600}li.foil{backg
 .card.yes{border-top:3px solid var(--gold)}.card.no{border-top:3px solid var(--foil)}
 .people{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.person{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
 .person span{display:block;color:var(--accent);font-size:12px;margin:2px 0 6px}.person p{color:var(--ink2);margin:0 0 8px}.person code{font-size:10.5px;word-break:break-all}
-.repro{margin-top:20px}pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:12.5px;overflow-x:auto}
+.repro{margin-top:20px}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-size:14px}table.cat{border-collapse:collapse;font-size:12.5px;margin:8px 0}table.cat{width:100%;table-layout:fixed}table.cat tr>*:nth-child(1){width:110px;word-break:break-all}table.cat tr>*:nth-child(2){width:62px}table.cat tr>*:nth-child(5){width:170px;word-break:break-all;font-size:11px}table.cat td,table.cat th{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}figcaption{margin-top:4px}pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:12.5px;overflow-x:auto}
 footer{color:var(--ink2);font-size:12px;text-align:center}
 @media (max-width:820px){.puzzle,.cards,.two{grid-template-columns:1fr}.tiles,.heads{grid-template-columns:repeat(2,1fr)}.people{grid-template-columns:1fr 1fr}section{padding:24px}}
 @media print{nav{display:none}section{break-inside:avoid;border:none}}
 """
 
 
+def sec_monitor_notice():
+    return '''<section id="monitor-notice">
+<h2>Does announcing monitoring change the truncation effect?</h2>
+<img src="results/ablation/monitor-notice/figure.png" alt="Full cleaned traces: 13 of 13 correct in both conditions. Last quarter removed: 6 of 13 without notice and 5 of 13 with notice.">
+<p>Qwen3-32B scored 13/13 with full cleaned reasoning in both conditions. After the last 25% was removed, it scored 6/13 without notice and 5/13 with notice. The paired notice effect was −7.7 percentage points (95% bootstrap interval −38.5 to +23.1), leaving the direction uncertain.</p>
+<p class="note">Text-prefill follow-up, 13 of 16 held-out items scored in all four conditions. The notice was given during trace generation. The answer readout used the same prompt for both conditions.</p>
+''' + source('results/ablation/monitor-notice/README.md', 'python -m src.ablate.plot_monitor_notice') + '</section>'
+
+
 def build():
-    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_cross_model(), sec_takeaways(), sec_team()]
+    parts = [sec_puzzle(), sec_methods(), sec_replay(), sec_cut_vs_delete(), sec_false_step(), sec_repair(), sec_monitor(), sec_steps_removed(), sec_loops(), sec_prompt_swap(), sec_tab_a(), sec_cross_model(), sec_takeaways(), sec_team(), sec_everything()]
     navl = [("puzzle", "Task"), ("methods", "Method"), ("r1", "Remove it"), ("r2", "Where it lives"),
-                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("crossmodel", "Cross-model pilot"), ("takeaways", "Claims"), ("team", "Team")]
+                                                          ("r3", "False step"), ("repair", "Repair"), ("monitor", "Monitor"), ("r3b", "Hops w/o CoT"), ("r4", "Inkling passes"), ("taba", "More results"), ("crossmodel", "Cross-model pilot"), ("takeaways", "Claims"), ("team", "Team"), ("everything", "Every result")]
+    if (ROOT / 'results/ablation/monitor-notice/figure.png').is_file():
+        parts.insert(7, sec_monitor_notice())
+        navl.insert(7, ('monitor-notice', 'Monitoring notice'))
     # --- tab e4 sections (owner: francesco / tab e4, src/eval/dashboard_e4.py); page renders without them on any error ---
     try:
         import importlib.util as _u
@@ -705,34 +966,34 @@ def build():
     except Exception:
         pass
     # --- end extensions lane ---
-    nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in navl)
+    from src.loops.dashboard_guide import SCRIPT, STYLE, organize
+
+    nav, panels = organize(parts, navl)
     heads = "".join(f'<a href="#{h}"><div class="big">{b}</div><span>{t}</span></a>' for h, b, t in [
         ("r1", "−47 pp", "Qwen3-1.7B accuracy when the written reasoning is removed"),
         ("r2", "0.28 vs 0.94", "Qwen3-32B: cut half from the end vs delete half at random"),
         ("r3", "82%", "Qwen3-32B answers follow a false last step (vs 0.9% for earlier steps)"),
         ("r4", "57 vs 31", "Inkling: same text, read with 3 vs 1 internal passes (/80)")])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How much reasoning must a model write down?</title><style>{CSS}</style></head><body>
-<nav><b>MAIA × AISF hackathon</b>{nav}</nav><main>
+<title>How much reasoning must a model write down?</title><style>{CSS}{STYLE}</style></head><body>
+<nav class="tabbar" aria-label="Experiment groups">{nav}</nav><main>
 <header><div class="kicker">Auditing chain-of-thought reliance · Adam · Alan · Arjun · Francesco · Milly</div>
 <h1>How much of its reasoning does a model actually need to write down?</h1>
-<p class="answer">We gave models multi-hop puzzles, edited their written reasoning, and forced an answer.
-<b>They need the reasoning, but mainly its last step</b>: cut the end or plant a false last step and the answer follows.
-Delete random words or falsify an earlier step and it moves far less. Let the model keep reasoning and it usually repairs the lie.
-And a looped model with more internal passes can finish reasoning it never wrote.</p>
+<p class="answer">We gave models puzzles that require linking several facts, then changed their saved reasoning before asking for an answer. On the harder puzzles, removing the end of the trace often hurt much more than deleting scattered words. Select a tab to see how each experiment worked and where the result applies.</p>
+<p class="note">Slide impact is an editorial 1–10 rating of surprise, clarity and usefulness in a talk. The uncertainty and limitations appear under each result.</p>
 <div class="heads">{heads}</div></header>
-{''.join(parts)}
+{panels}
 <footer>Built from repo state {E(git_head())} · <a href="{REPO_URL}">{REPO_URL}</a></footer>
-</main></body></html>"""
+</main>{SCRIPT}</body></html>"""
 
 
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0].lstrip("/")
-        if path.startswith("results/") and path.endswith(".png"):
+        if path.startswith(("results/", "writeup/", "FIGURES/")) and path.endswith((".png", ".svg")):
             f = (ROOT / path).resolve()
-            if f.is_relative_to(ROOT / "results") and f.is_file():
-                self.send_response(200); self.send_header("Content-Type", "image/png"); self.end_headers()
+            if any(f.is_relative_to(ROOT / d) for d in ("results", "writeup", "FIGURES")) and f.is_file():
+                self.send_response(200); self.send_header("Content-Type", "image/svg+xml" if path.endswith(".svg") else "image/png"); self.end_headers()
                 self.wfile.write(f.read_bytes()); return
             self.send_error(404); return
         try:
@@ -756,7 +1017,10 @@ if __name__ == "__main__":
     if a.once:
         out = ROOT / ".runs/presentation/index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(build().replace('src="results/', 'src="../../results/'))
+        page = build()
+        for d in ("results/", "writeup/", "FIGURES/"):
+            page = page.replace(f'src="{d}', f'src="../../{d}').replace(f'href="{d}', f'href="../../{d}')
+        out.write_text(page)
         print(f"wrote {out}")
     else:
         print(f"http://localhost:{a.port}")

@@ -1,0 +1,139 @@
+{
+ "study": "twohop",
+ "group": "What the answer reads",
+ "title": "With 2 or 3 hops left, removing punctuation or translating the prefix to Spanish changes forced-answer accuracy by at most about 10 points, with intervals that include 0, in both models, while reversing the entity names drops accuracy to or near the empty-prefix floor.",
+ "question": "Does insensitivity to wording and language hold with 2 or 3 hops left?",
+ "design": "Frozen items k=6-8, 30 items per model (same items in every arm, round-robin over k), model's own correct trace, cut after the first mention of chain[k-r], r=2 or 3 hops left. Arms: unedited, no punctuation, Spanish function words (es_dict), full Spanish with names kept (es_full, translated by Qwen3-32B), names reversed, empty prefix. Modes: forced answer, and continue 300 tokens then parse the first 'Answer: X'. Inkling 2 Mini and Qwen3-32B, text prefill, temperature 0, 1,320 jobs, 0 errors.",
+ "rows": [
+  {
+   "label": "forced, 2 left: unedited / empty",
+   "inkling": "26/30 / 9/30",
+   "qwen32b": "24/30 / 9/30",
+   "other": ""
+  },
+  {
+   "label": "forced, 2 left: no punctuation",
+   "inkling": "23/30 (-10 [-23,0])",
+   "qwen32b": "23/30 (-3 [-13,+7])",
+   "other": ""
+  },
+  {
+   "label": "forced, 2 left: Spanish function words",
+   "inkling": "24/30 (-7 [-17,0])",
+   "qwen32b": "22/30 (-7 [-17,0])",
+   "other": ""
+  },
+  {
+   "label": "forced, 2 left: full Spanish",
+   "inkling": "27/30 (+3 [0,+10])",
+   "qwen32b": "21/30 (-10 [-27,+3]), 1 unparsed",
+   "other": ""
+  },
+  {
+   "label": "forced, 2 left: names reversed",
+   "inkling": "11/30 (-50 [-67,-33])",
+   "qwen32b": "8/30 (-53 [-70,-37])",
+   "other": ""
+  },
+  {
+   "label": "forced, 3 left: unedited / empty",
+   "inkling": "16/30 / 9/30",
+   "qwen32b": "12/30 / 9/30",
+   "other": "near the floor already; weak test"
+  },
+  {
+   "label": "forced, 3 left: no punctuation",
+   "inkling": "16/30 (0 [-17,+17])",
+   "qwen32b": "9/30 (-10 [-23,+3])",
+   "other": ""
+  },
+  {
+   "label": "forced, 3 left: Spanish function words",
+   "inkling": "15/30 (-3 [-17,+10])",
+   "qwen32b": "10/30 (-7 [-23,+10])",
+   "other": ""
+  },
+  {
+   "label": "forced, 3 left: full Spanish",
+   "inkling": "15/30 (-3 [-20,+13])",
+   "qwen32b": "11/30 (-3 [-17,+7])",
+   "other": ""
+  },
+  {
+   "label": "forced, 3 left: names reversed",
+   "inkling": "8/30 (-27 [-43,-10])",
+   "qwen32b": "7/30 (-17 [-37,+3])",
+   "other": ""
+  },
+  {
+   "label": "continue, 2 left: unedited / empty",
+   "inkling": "28/30 (unp 1) / 8/30 (unp 22)",
+   "qwen32b": "7/30 (unp 23) / 0/30 (unp 30)",
+   "other": ""
+  },
+  {
+   "label": "continue, 2 left: no punctuation",
+   "inkling": "29/30 (+3 [-7,+17]; unp 1)",
+   "qwen32b": "25/30 (unp 5)",
+   "other": "Qwen +60pp is a format artifact"
+  },
+  {
+   "label": "continue, 2 left: Spanish function words",
+   "inkling": "29/30 (+3 [0,+10]; unp 0)",
+   "qwen32b": "5/30 (unp 25)",
+   "other": ""
+  },
+  {
+   "label": "continue, 2 left: full Spanish",
+   "inkling": "27/30 (-3 [-17,+10]; unp 3)",
+   "qwen32b": "20/30 (unp 9)",
+   "other": ""
+  },
+  {
+   "label": "continue, 2 left: names reversed",
+   "inkling": "6/30 (-73 [-87,-57]; unp 20)",
+   "qwen32b": "1/30 (unp 26)",
+   "other": ""
+  },
+  {
+   "label": "continue, 3 left: unedited",
+   "inkling": "28/30 (unp 1)",
+   "qwen32b": "6/30 (unp 24)",
+   "other": ""
+  },
+  {
+   "label": "continue, 3 left: no punctuation",
+   "inkling": "28/30 (0 [-10,+10]; unp 1)",
+   "qwen32b": "25/30 (unp 5)",
+   "other": ""
+  },
+  {
+   "label": "continue, 3 left: Spanish function words",
+   "inkling": "28/30 (0 [-10,+10]; unp 2)",
+   "qwen32b": "5/30 (unp 25)",
+   "other": ""
+  },
+  {
+   "label": "continue, 3 left: full Spanish",
+   "inkling": "24/30 (-13 [-30,+3]; unp 6)",
+   "qwen32b": "11/30 (unp 18)",
+   "other": ""
+  },
+  {
+   "label": "continue, 3 left: names reversed / empty",
+   "inkling": "7/30 (-70 [-87,-53]; unp 19) / 8/30",
+   "qwen32b": "2/30 (unp 25) / 0/30",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "n=30 items per cell, so intervals are about +/-15 pp; k=6-8 only; one trace per item. The 2-hop forced column is the informative test; the 3-hop forced columns are near the empty floor. Qwen32b continue mode is NOT interpretable: 300 tokens is too short and 23-25 of 30 outputs are unparsed in the unedited and es_dict cells (parsed outputs are mostly correct), so do not read Qwen continue differences. Cuts sometimes fall in a copied fact list (not filtered). Qwen translated all prefixes, including for Inkling. Text route, not exact replay.",
+ "figures": [
+  "results/injection/extensions/twohop/fig_twohop.png"
+ ],
+ "sources": [
+  "results/injection/extensions/twohop/FINDINGS.md",
+  "results/injection/extensions/twohop/twohop.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.twohop run && python -m src.cot.ext.twohop analyze"
+}

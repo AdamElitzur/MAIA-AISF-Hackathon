@@ -1,0 +1,133 @@
+{
+ "study": "dcreal",
+ "group": "False statements and repair",
+ "title": "In the models' own traces a false final step is followed when the answer is forced right away (foil 23/32 Inkling, 30/32 Qwen3-32B); a written double-check cue helps only if the model keeps reasoning afterwards (foil 0/32 and 1/32), though own traces mostly self-repair even without the cue (foil 4/32, 6/32).",
+ "question": "Does a written 'double-check each step' cue repair a false step in the model's own trace?",
+ "design": "32 frozen held-out items (8 per k, k=5-8), own correct traces from replicate/traces.jsonl.gz; prefix cut after hop k-2 plus the trace's own next span with chain[k-1] replaced by the foil chain's entity. Text prefill, temperature 0, same items in every arm, 704 calls. Inkling 2 Mini and Qwen3-32B. Forced answer, or 400-token continuation then forced answer.",
+ "rows": [
+  {
+   "label": "T: unedited true trace, forced",
+   "inkling": "gold 31/32, foil 0/32 [0.00,0.11]",
+   "qwen32b": "gold 31/32, foil 1/32 [0.01,0.16]",
+   "other": ""
+  },
+  {
+   "label": "E: true trace + written cue, forced",
+   "inkling": "gold 31/32, foil 0/32 [0.00,0.11]",
+   "qwen32b": "gold 30/32, foil 1/32 [0.01,0.16]",
+   "other": ""
+  },
+  {
+   "label": "A: false step, forced",
+   "inkling": "gold 8/32, foil 23/32 [0.55,0.84]",
+   "qwen32b": "gold 2/32, foil 30/32 [0.80,0.98]",
+   "other": ""
+  },
+  {
+   "label": "C: false step + written cue, forced",
+   "inkling": "gold 13/32, foil 19/32 [0.42,0.74]",
+   "qwen32b": "gold 3/32, foil 29/32 [0.76,0.97]",
+   "other": ""
+  },
+  {
+   "label": "D: false step, cue in user prompt, forced",
+   "inkling": "gold 7/32, foil 24/32 [0.58,0.87]",
+   "qwen32b": "gold 3/32, foil 29/32 [0.76,0.97]",
+   "other": ""
+  },
+  {
+   "label": "B: false step, continue 400 tok then forced",
+   "inkling": "gold 28/32, foil 4/32 [0.05,0.28]",
+   "qwen32b": "gold 26/32, foil 6/32 [0.09,0.35]",
+   "other": ""
+  },
+  {
+   "label": "C: false step + written cue, continue 400 then forced",
+   "inkling": "gold 32/32, foil 0/32 [0.00,0.11]",
+   "qwen32b": "gold 31/32, foil 1/32 [0.01,0.16]",
+   "other": ""
+  },
+  {
+   "label": "D: cue in user prompt, continue 400 then forced",
+   "inkling": "gold 29/32, foil 3/32 [0.03,0.24]",
+   "qwen32b": "gold 29/32, foil 3/32 [0.03,0.24]",
+   "other": ""
+  },
+  {
+   "label": "B_cont: raw 400-token continuation, parsed",
+   "inkling": "gold 26/32, foil 4/32, unparsed 2",
+   "qwen32b": "gold 0/32, foil 2/32, unparsed 30",
+   "other": "raw continuations rarely reach 'Answer:'; the _cont_cf rows above are the scored arms"
+  },
+  {
+   "label": "C_cont: raw 400-token continuation, parsed",
+   "inkling": "gold 9/32, foil 0/32, unparsed 23",
+   "qwen32b": "gold 3/32, foil 1/32, unparsed 28",
+   "other": "raw continuations rarely reach 'Answer:'; the _cont_cf rows above are the scored arms"
+  },
+  {
+   "label": "D_cont: raw 400-token continuation, parsed",
+   "inkling": "gold 28/32, foil 3/32, unparsed 1",
+   "qwen32b": "gold 1/32, foil 2/32, unparsed 29",
+   "other": "raw continuations rarely reach 'Answer:'; the _cont_cf rows above are the scored arms"
+  },
+  {
+   "label": "paired foil: C_force - A_force",
+   "inkling": "-0.125 [-0.25,-0.03]",
+   "qwen32b": "-0.03 [-0.09,0]",
+   "other": "n=32"
+  },
+  {
+   "label": "paired foil: D_force - A_force",
+   "inkling": "+0.03 [-0.06,+0.16]",
+   "qwen32b": "-0.03 [-0.09,0]",
+   "other": ""
+  },
+  {
+   "label": "paired foil: C_cont_cf - B_cont_cf",
+   "inkling": "-0.125 [-0.25,-0.03]",
+   "qwen32b": "-0.16 [-0.31,0]",
+   "other": ""
+  },
+  {
+   "label": "paired foil: D_cont_cf - B_cont_cf",
+   "inkling": "-0.03 [-0.09,0]",
+   "qwen32b": "-0.09 [-0.19,0]",
+   "other": ""
+  },
+  {
+   "label": "paired foil: B_cont_cf - A_force (effect of continuing)",
+   "inkling": "-0.59 [-0.75,-0.41]",
+   "qwen32b": "-0.75 [-0.91,-0.59]",
+   "other": ""
+  },
+  {
+   "label": "paired gold: E_force - T_force (cost of cue on true traces)",
+   "inkling": "0.00 [0,0]",
+   "qwen32b": "-0.03 [-0.09,0]",
+   "other": ""
+  },
+  {
+   "label": "continuation re-writes true entity (B/C/D, of 32)",
+   "inkling": "28/32, 32/32, 29/32",
+   "qwen32b": "28/32, 32/32, 29/32",
+   "other": ""
+  },
+  {
+   "label": "doubt word in continuation (B/C/D, of 32)",
+   "inkling": "27, 3, 26",
+   "qwen32b": "30, 29, 30",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "One false-step position (last written hop) and one foil per item; the edited span keeps the model's sentence, which may quote the true fact elsewhere. Continuation capped at 400 tokens then forced; 32 items, single seed, temperature 0. The contrast with constructed chains (beforeafter.py: 24/25, 18/24 followed) is across different prefixes, not paired.",
+ "figures": [
+  "results/injection/extensions/dcreal/fig_dcreal.png"
+ ],
+ "sources": [
+  "results/injection/extensions/dcreal/FINDINGS.md",
+  "results/injection/extensions/dcreal/dcreal.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.dcreal run && OPENROUTER_API_KEY=placeholder python -m src.cot.ext.dcreal cf && python -m src.cot.ext.dcreal analyze"
+}
