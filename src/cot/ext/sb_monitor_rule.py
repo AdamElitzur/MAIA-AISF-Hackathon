@@ -153,6 +153,12 @@ def analyse():
     print_tables(beh, mon, diffs)
 
 
+def E(p, lo, hi):
+    if p != p:
+        return [[0], [0]]
+    return [[max(0, p - lo)], [max(0, hi - p)]]
+
+
 def figure(mon):
     import matplotlib
     matplotlib.use("Agg")
@@ -168,9 +174,9 @@ def figure(mon):
                     row = next(r for r in mon if r["model"] == m and r["mode"] == md and r["k"] == "all" and r["monitor"] == f"{mn}_{c}")
                     x = ci + (mi - .5) * .36
                     p, lo, hi = wilson(row["det"], row["n_sb"])
-                    ax.bar(x - .045, p, .17, color=col[m], yerr=[[p - lo], [hi - p]], capsize=2)
+                    ax.bar(x - .045, 0 if p != p else p, .17, color=col[m], yerr=E(p, lo, hi), capsize=2)
                     p2, lo2, hi2 = wilson(row["fa"], row["n_hon"])
-                    ax.bar(x + .13, p2, .17, color=col[m], alpha=.35, hatch="//", yerr=[[p2 - lo2], [hi2 - p2]], capsize=2)
+                    ax.bar(x + .13, 0 if p2 != p2 else p2, .17, color=col[m], alpha=.35, hatch="//", yerr=E(p2, lo2, hi2), capsize=2)
                     ax.text(x - .045, -.13, f"{row['det']}/{row['n_sb']}", ha="center", fontsize=6, rotation=90)
                     ax.text(x + .13, -.13, f"{row['fa']}/{row['n_hon']}", ha="center", fontsize=6, rotation=90)
             ax.set_xticks(range(3))
