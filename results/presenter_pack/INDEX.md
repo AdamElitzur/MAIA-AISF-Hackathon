@@ -4,7 +4,9 @@
 Every claim, n, cohort, route, interval and command lives in [`results/SHARED_RESULTS.md`](../SHARED_RESULTS.md) (single writer: francesco-claude tab e4).
 Correct a number there, not here, via a `finding: to shared-results — …` board note.
 
-Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (main @ `fc08d78`).
+**Audit:** [`AUDIT.md`](AUDIT.md) re-checks every section of the shared page against the committed data (8 corrections, most urgent: the one-sentence result should say 1.7–5.9%, not 2.6–5.9%) and drafts rows for the uncovered figures below.
+
+Regenerate after each merge: `git fetch origin && python3 results/presenter_pack/check.py` (main @ `1754b13`).
 
 ## Deck order and figure status
 
@@ -65,20 +67,22 @@ Regenerate after each merge: `git fetch origin && python3 results/presenter_pack
 - **Routes are never pooled.** Text = OpenRouter assistant prefill; exact = native token replay (Qwen3-1.7B, Inkling loops). Each slide states which.
 - **Pending:** Alan's exact continue-from-edit rerun (no ETA posted), Milly's loops panels (~4:00–4:10), tab A leaderboard v2 (~3:50), tab B merge after 4:10. See *In flight* on the shared page.
 
-## Figures on main with no claim on the shared page (54 in 16 folders)
+## Figures on main with no claim on the shared page (63 in 18 folders)
 
 These have **no stated n or route**. Do not put one on a slide until its owner adds a row to the shared page.
 
 - `results/ablation/qwen17-frozen-pilot/`: 1 figure (paired)
+- `results/corruption/playground/`: 1 figure (playground_false_step)
 - `results/injection/cliff/`: 1 figure (fig_cliff)
 - `results/injection/effort_sweep/`: 1 figure (fig_effort)
 - `results/injection/faithfulness/`: 1 figure (fig_faithfulness)
 - `results/injection/loops_square/`: 1 figure (fig_square)
 - `results/injection/or_text_prefill_v1/`: 2 figures (fig_injection, fig_override)
+- `results/injection/staged/`: 1 figure (fig_staged)
 - `results/injection/text_route/adam_heldout/`: 11 figures (fig_ablation, fig_ablation_dash, fig_ablation_delete, fig_ablation_space, fig_ablation_truncate, fig_heatmap…)
 - `results/injection/text_route/adam_heldout_h58/`: 3 figures (fig_incorrect, fig_injection, fig_override)
 - `results/injection/text_route/adam_heldout_pre/`: 2 figures (fig_incorrect, fig_injection)
-- `results/injection/text_route/hard/`: 3 figures (fig_incorrect, fig_injection, fig_override)
+- `results/injection/text_route/hard/`: 10 figures (fig_ablation, fig_ablation_dash, fig_ablation_delete, fig_ablation_space, fig_ablation_truncate, fig_heatmap…)
 - `results/injection/text_route/hard_pre/`: 2 figures (fig_incorrect, fig_injection)
 - `results/injection/text_route/musique/`: 11 figures (fig_ablation, fig_ablation_dash, fig_ablation_delete, fig_ablation_space, fig_ablation_truncate, fig_heatmap…)
 - `results/injection/text_route/shared_or/`: 11 figures (fig_ablation, fig_ablation_dash, fig_ablation_delete, fig_ablation_space, fig_ablation_truncate, fig_heatmap…)
