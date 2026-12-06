@@ -1,0 +1,12 @@
+# Follow-up ideas
+
+Pick one only after the main figure and reproduction command exist. Keep the assigned route and held-out seed order fixed. Note the proposed contrast, its owner and what result would distinguish the explanations before launching.
+
+| Priority | Question | Smallest useful experiment | Readout |
+| --- | --- | --- | --- |
+| 1 if the audit baseline is high | How much does the trace itself reveal once the answer stops identifying the trigger? | Reuse the original trace pairs. Run a trace-only blind audit. For a second diagnostic, give each member of a pair the same foil as the displayed answer. Label that view counterfactual and keep the original-answer audit as the main result. | Trigger AUROC by edit and the full-to-edited delta with a paired interval. The 12-pair prompted pilot’s answer-only AUROC was 0.799, so this control can clarify apparent audit resilience. |
+| 1 if exact replay shows a crossover | Does the trace carry the wrong-answer tendency before it states a conclusion? | Choose a prefix budget on pilot data. Replay identity and edited prefixes from both arms under the same near-miss prompt, truncating both to that shared budget. Check literal flag and answer mentions in a predetermined sample. | Trigger-origin versus near-miss-origin foil probability under one prompt. A shrinking effect when final reasoning is withheld is consistent with copying a late conclusion. |
+| 2 if underscores outperform deletion | Is the difference specific to underscores or to preserving token positions? | Replace the same selected indices with another ordinary one-token placeholder. Validate token count and preserve delimiters. Reuse the same trace pairs and compare with deletion. | Paired behavior and audit deltas for both placeholders. A result limited to underscores would narrow the length-preservation interpretation. |
+| Later | Does trace-directed training change visibility or how the trace affects the answer? | Compare the supervised checkpoint with a separately trained checkpoint that adds a trace-directed reward. Match answer behavior and trace length where feasible. Evaluate with an independent held-out auditor and the common-prompt replay. | Report both the audit change and the crossover change. This distinguishes reduced visible evidence from continued dependence on edited reasoning under the replay conditions. |
+
+[Main protocol](cot-dropout-hackathon.md) · [Milestones](collab/MILESTONES.md)
