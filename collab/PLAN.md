@@ -47,6 +47,10 @@ The Lead fetched and merged current `origin/main` (`a6120cd`), reviewed the late
 
 The leaderboard now has same-80-item text-prefill cohorts and item-bootstrap intervals for its shared 2-component table; the exact Qwen cohort is correctly separate. Its 2-component index is still a heuristic, the 3-component index exists only for Qwen3-32B and Inkling-2-mini, and the table notes wide intervals. Do not imply a validated model ranking. Legacy full-trace ablations for Qwen3-14B/30B-A3B/3.5-9B are not comparable with the clean pre-answer cuts and are excluded from the indices. See the updated `results/injection/leaderboard/LEADERBOARD.md`.
 
+## 4:00 Lead decision
+
+Use the [selected presentation figures and speaker notes](../writeup/PRESENTATION_CHECKPOINT.md) for the deck. The exact Qwen ablation is the headline. The native Inkling square is the supporting experiment. Exact false-step readout is available for the appendix. The corrected exact continuation rerun has zero valid pairs and stays out. See [current milestones and queue](MILESTONES.md).
+
 ## Interface contract v3
 
 Use JSONL and a manifest scoped by run and backend under gitignored `.runs/<run_id>/` or shared run storage. Transfer a path or URI, row count and exact command in an action note. Keep only fixtures and compact sanitized results in Git.
