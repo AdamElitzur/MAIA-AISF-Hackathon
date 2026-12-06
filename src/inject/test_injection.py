@@ -2,7 +2,8 @@
 
 import unittest
 
-from src.inject.injection import (build_edits, build_preanswer_edits, classify_outcome, find_text_anchors, outcome_table,
+from src.inject.injection import (build_chain_edits, build_edits, build_preanswer_edits, classify_outcome,
+                                  find_text_anchors, outcome_table,
                                   run_injection, token_offsets)
 
 
@@ -262,6 +263,38 @@ class PreanswerEditTests(unittest.TestCase):
         tokenizer, _, traces, data, _ = fixture()
         rows, summary = build_preanswer_edits([dict(traces[0], status="cap_hit")], data, tokenizer)
         self.assertEqual([(row["status"], row["eligible"]) for row in rows], [("ineligible_trace", False)])
+
+
+class ChainEditTests(unittest.TestCase):
+    def test_consistent_chain_broken_link_and_identity_share_cut_and_budget(self):
+        tokenizer, _, traces, data, _ = fixture()
+        words = "Start gives BridgeGold . BridgeGold gives BridgeGoldN2 . Then BridgeGoldN2 gives AnswerGold final answer A"
+        traces[0]["reasoning_ids"] = tokenizer.encode(words)
+        rows, summary = build_chain_edits(traces, data, tokenizer)
+        by = {row["intervention"]: row for row in rows}
+        self.assertEqual(sorted(by), ["broken_link", "consistent2_false", "consistent2_true"])
+        self.assertEqual(tokenizer.decode(by["consistent2_true"]["reasoning_ids"]),
+                         "Start gives BridgeGold . BridgeGold gives BridgeGoldN2 .")
+        self.assertEqual(tokenizer.decode(by["consistent2_false"]["reasoning_ids"]),
+                         "Start gives BridgeFoil . BridgeFoil gives BridgeFoilN2 .")
+        self.assertEqual(tokenizer.decode(by["broken_link"]["reasoning_ids"]),
+                         "Start gives BridgeFoil . BridgeFoil gives BridgeGoldN2 .")
+        ids = traces[0]["reasoning_ids"]
+        for row in rows:
+            self.assertEqual(row["prefix_ids"] + row["replacement_ids"], row["reasoning_ids"])
+            self.assertEqual((row["budget"], row["cut_token"], row["steps_remaining"], row["hop_index"], row["primary"]),
+                             (len(ids) - 8, 8, 1, 1, True))
+            self.assertTrue(row["checks"]["length_matched"] and row["checks"]["gold_answer_absent"])
+        self.assertEqual(by["consistent2_true"]["reasoning_ids"], ids[:8])
+        self.assertEqual((by["consistent2_false"]["mentions_replaced"], by["broken_link"]["mentions_replaced"]), (3, 2))
+        self.assertEqual(summary["counts"]["pairs_primary"], 1)
+
+    def test_two_hop_items_have_no_chain_pair(self):
+        tokenizer, _, traces, data, _ = fixture()
+        short = dict(data[0], hop_count=2, gold_path=["Start", "BridgeGold", "AnswerGold"],
+                     foil_path=["Start", "BridgeFoil", "AnswerFoil"])
+        rows, _ = build_chain_edits(traces, [short], tokenizer)
+        self.assertEqual([(row["status"], row["eligible"]) for row in rows], [("fewer_than_two_intermediates", False)])
 
 
 if __name__ == "__main__":
