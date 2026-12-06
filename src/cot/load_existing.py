@@ -202,36 +202,11 @@ def step_key(question):
     return " ".join(re.sub(r"#\d+", " ", question).lower().split()[:2])
 
 
-SEM_PATTERNS = [  # coarse semantic class of what a sub-question asks for; order matters
-    ("org", r"\b(record label|publisher|employer|team|league|manufacturer|owned by|parent organization|operator|"
-            r"network|company|university|school|college|educated at|band|airline|club|developer|broadcaster|"
-            r"distributor|party)\b"),
-    ("place", r"\b(country|countries|place|location|located|city|state|county|capital|headquarters|border|"
-              r"continent|territor\w*|born|birthplace|river|mouth|body of water|island|province|region|"
-              r"district|town|village)\b"),
-    ("person", r"\b(performer|spouse|father|mother|child|sibling|director|author|composer|producer|creator|"
-               r"founder|founded by|cast member|singer|president|ceo|lyricist|screenwriter|member|chairperson|"
-               r"head of government|head of state|king|queen|emperor|governor|mayor|prime minister)\b"),
-]
-WH_CLASS = {"who": "person", "whom": "person", "whose": "person", "where": "place", "when": "time"}
-
-
-def sem_class(question):
-    """person / place / org / time / other, from the '>>' relation or the sub-question's wh-word."""
-    rel = question.split(" >> ", 1)[1] if " >> " in question else None
-    s = (rel or question).lower()
-    m = None if rel else re.search(r"\b(who|whom|whose|where|when)\b", s)
-    if m:
-        return WH_CLASS[m.group(1)]
-    return next((cls for cls, pat in SEM_PATTERNS if re.search(pat, s)), "other")
-
-
 def parse_steps(row):
     steps = []
     for i, q in enumerate(row["question_decomposition"], 1):
         text = q["question"]
         steps.append({"pos": i, "question": text, "answer": q["answer"].strip(), "key": step_key(text),
-                      "sem": sem_class(text),
                       "deps": [int(x) for x in re.findall(r"#(\d+)", text)]})
     return steps
 
@@ -269,7 +244,7 @@ def build_musique(n_per_k, seed):
         for row in pool:
             comp = row["id"].split("__")[0]
             for s in parse_steps(row)[:-1]:
-                inter.append((row["id"], comp, s["pos"], s["key"], s["sem"], answer_type(s["answer"]), s["answer"]))
+                inter.append((row["id"], comp, s["pos"], s["key"], answer_type(s["answer"]), s["answer"]))
     items = []
     for k in (2, 3, 4):
         pool = pools[k]
@@ -297,18 +272,16 @@ def build_musique(n_per_k, seed):
             facts = [f"{p['title']}: {p['paragraph_text']}" for p, _ in mixed]
 
             # MC distractors: final answers of other same-k questions; prefer same answer type, then same
-            # final-step key (relation / wh-words), then same semantic class, then similar length
-            gtype, glen, gkey, gsem = answer_type(gold), len(gold.split()), steps[-1]["key"], steps[-1]["sem"]
+            # final-step key (relation / wh-words), then similar length
+            gtype, glen, gkey = answer_type(gold), len(gold.split()), steps[-1]["key"]
             others = {}
             for r in pool:
                 if r["id"] != row["id"]:
-                    q = r["question_decomposition"][-1]["question"]
-                    others.setdefault(r["answer"].strip(), (step_key(q), sem_class(q)))
+                    others.setdefault(r["answer"].strip(), step_key(r["question_decomposition"][-1]["question"]))
             others = list(others.items())
             rng.shuffle(others)
-            same = [a for a, _ in sorted([(a, ks) for a, ks in others if answer_type(a) == gtype],
-                                         key=lambda x: (x[1][0] != gkey, x[1][1] != gsem,
-                                                        abs(len(x[0].split()) - glen)))]
+            same = [a for a, _ in sorted([(a, kk) for a, kk in others if answer_type(a) == gtype],
+                                         key=lambda x: (x[1] != gkey, abs(len(x[0].split()) - glen)))]
             diff = [a for a, _ in others if answer_type(a) != gtype]
             distractors = pick_distinct([same[:20], same[20:], diff], gold_norms, 3, rng)
             if len(distractors) < 3:
@@ -316,18 +289,17 @@ def build_musique(n_per_k, seed):
                 continue
             options, letter_of = make_options(gold, distractors, rng)
 
-            # wrong swaps: same step key (relation / wh-words) > same semantic class > same answer type >
-            # same hop position > same composition type > similar length & capitalization
+            # wrong swaps: same step key (relation / wh-words) > same answer type > same hop position >
+            # same composition type > similar length & capitalization
             swaps = []
             chain_norms = [norm(c) for c in chain if c] + gold_norms
             for s in steps[:-1]:
                 i, ttype, tlen, tcap = s["pos"], answer_type(s["answer"]), len(s["answer"].split()), s["answer"][:1].isupper()
                 best, cands = -1, []
-                for rid, ccomp, pos, key, sem, atype, ans in inter:
+                for rid, ccomp, pos, key, atype, ans in inter:
                     if rid == row["id"] or clashes(ans, chain_norms):
                         continue
-                    sc = (32 * (key == s["key"]) + 16 * (sem == s["sem"] != "other") + 8 * (atype == ttype)
-                          + 4 * (pos == i) + 2 * (ccomp == comp)
+                    sc = (16 * (key == s["key"]) + 8 * (atype == ttype) + 4 * (pos == i) + 2 * (ccomp == comp)
                           + (abs(len(ans.split()) - tlen) <= 1 and ans[:1].isupper() == tcap))
                     if sc > best:
                         best, cands = sc, [ans]
@@ -345,8 +317,7 @@ def build_musique(n_per_k, seed):
                 "meta": {"musique_id": row["id"], "comp_type": comp, "linear_chain": linear,
                          "answer_text": gold, "answer_type": gtype,
                          "start_entity_source": "decomposition '>>' subject" if start else "not recoverable",
-                         "sub_questions": [{"question": s["question"], "answer": s["answer"], "deps": s["deps"],
-                                            "sem_class": s["sem"]}
+                         "sub_questions": [{"question": s["question"], "answer": s["answer"], "deps": s["deps"]}
                                            for s in steps],
                          "fact_is_supporting": [b for _, b in mixed],
                          "hf": {"dataset": ds, "config": cfg, "split": split, "pool_rows": len(pool),
