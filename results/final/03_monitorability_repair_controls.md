@@ -378,7 +378,7 @@ These implications rest only on the numbers above. All are text-route results on
 **Audit corrections respected.**
 - Wording: "the written steps are the model's own, unedited".
 - Unfiltered swap counts stated.
-- Qwen3-32B single-step 1.7% (15/888) kept as the ledger value.
+- Qwen3-32B single-step follow is reported from the single-step metric, not the re-imposed one. The audit's 1.7% (15/888) is superseded by the ledger's own 21:00 UTC re-run, 1.8% (20/1,120).
 - Closed-book deficit not attributed to the token cap.
 - Two-step chain 25.7 / 15.5 / 69.6%.
 
@@ -388,7 +388,7 @@ The audit's facts-hidden control "13.5%" for 14B is 23/173 = 13.3%.
 
 ## Open issues
 
-1. **Qwen3-32B full-shard rates moved after the claims ledger.** The 20:50 UTC auto-snapshot grew `hard` (Qwen single step from 290 to 522 rows). Single-step following went from 15/888 (1.7%) to 20/1,120 (1.8%) and re-imposed from 23/877 (2.6%) to 36/1,110 (3.2%). The conclusion does not change, but `python -m src.cot.ext.stats` should be re-run before numbers are quoted. The relabel pass used yet another snapshot (Qwen hard 433 rows).
+1. **Qwen3-32B full-shard rates moved after the first ledger run.** The 20:50 UTC auto-snapshot grew `hard` (Qwen single step from 290 to 522 rows). Single-step following went from 15/888 (1.7%) to 20/1,120 (1.8%) and re-imposed from 23/877 (2.6%) to 36/1,110 (3.2%). The ledger was re-run at 21:00 UTC, but its prose table still shows the old counts; only the header note and `claims.csv` are updated. `SHARED_RESULTS.md` and the presenter audit still quote 1.7% (15/888) and 2.6%. The relabel pass used yet another snapshot (Qwen `hard` 433 rows, follow 19/1,032 pooled).
 2. **The repeated-corruption README undercounts following on synthetic sets** (item-level foil vs hop-specific foil; see E4). It also predates the growth of `adam_heldout_h58`: Inkling now has about 1,035 rows per arm, and 104–110 Qwen3-32B rows exist although the README says Qwen was not run on frozen k=5–8. It needs a re-run with a hop-specific decoy.
 3. **Context-swap leak filter.** It needs the CoT text in `.runs/e4_scale_<m>/`, which is not in git, so the filtered counts cannot be regenerated from the repo. Three files are stale:
    - `CTX_SWAP_raw.txt` (30B-A3B block shows 92/92)
