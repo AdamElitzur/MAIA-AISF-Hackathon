@@ -72,10 +72,10 @@ def analyze(args):
     rows = [json.loads(l) for l in open(RUN)]
     with gzip.open(OUT / "rows.jsonl.gz", "wt") as f:
         for r in rows: f.write(json.dumps(r) + "\n")
-    t0 = {}
+    T0 = {}
     for l in gzip.open(REP / "rows.jsonl.gz", "rt"):
         r = json.loads(l)
-        if r["remaining"] == 3 and r["cond"] in ("cut", "fresh"): t0[(r["model"], r["item_id"], r["cond"])] = r["correct"]
+        if r["remaining"] == 3 and r["cond"] in ("cut", "fresh"): T0[(r["model"], r["item_id"], r["cond"])] = r["correct"]
     by = collections.defaultdict(list)
     for r in rows: by[(r["model"], r["item_id"], r["arm"])].append(r)
     md = ["| model | arm | items | acc T=0.7 (sample-level) [Wilson] | item-mean acc | acc T=0 same items | mean per-item agreement with own modal answer | all-3-same |", "|---|---|---|---|---|---|---|---|"]
@@ -88,7 +88,7 @@ def analyze(args):
             x = sum(r["correct"] for k in ks for r in by[k]); n = 3 * len(ks)
             lo, hi = wilson(x, n)[1:]
             ia = {k[1]: sum(r["correct"] for r in by[k]) / 3 for k in ks}; item_acc[a] = ia
-            t0 = [t0[(m, k[1], a)] for k in ks if (m, k[1], a) in t0] if False else [globals()["t0"].get((m, k[1], a)) for k in ks]
+            t0 = [T0.get((m, k[1], a)) for k in ks]
             t0a = sum(v for v in t0 if v is not None) / max(1, sum(v is not None for v in t0))
             agr = []; same = 0
             for k in ks:
@@ -99,7 +99,7 @@ def analyze(args):
         ids = sorted(set(item_acc["cut"]) & set(item_acc["fresh"]))
         d = [item_acc["fresh"][i] - item_acc["cut"][i] for i in ids]
         rng = random.Random(0); bs = sorted(sum(rng.choice(d) for _ in d) / len(d) for _ in range(5000))
-        t0d = [t0[(m, i, "fresh")] - t0[(m, i, "cut")] for i in ids if (m, i, "fresh") in t0 and (m, i, "cut") in t0]
+        t0d = [T0[(m, i, "fresh")] - T0[(m, i, "cut")] for i in ids if (m, i, "fresh") in T0 and (m, i, "cut") in T0]
         gaps[m] = (len(d), sum(d) / len(d), bs[125], bs[4875], sum(t0d) / max(1, len(t0d)))
     md.append("\n| model | items | fresh - cut at T=0.7 [item-clustered 95% bootstrap] | same items at T=0 |\n|---|---|---|---|")
     for m, (n, g, lo, hi, g0) in gaps.items():
