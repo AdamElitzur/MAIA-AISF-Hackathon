@@ -97,10 +97,26 @@ def wilson(x, n, z=1.96):
 
 def load():
     rows = []
-    for fn in ("rows_validity.jsonl.gz", "rows_main.jsonl.gz"):
+    seen = set()
+    for fn in ("rows_validity.jsonl.gz", "rows_main.jsonl.gz", "rows_fill.jsonl.gz"):
         if (OUT / fn).exists():
-            rows += [json.loads(l) for l in gzip.open(OUT / fn, "rt")]
+            try:  # tolerate a gzip stream cut at the end (process stopped before close)
+                for l in gzip.open(OUT / fn, "rt"):
+                    r = json.loads(l); key = (r["model"], r["arm"], r["mode"], r["ep"])
+                    if key not in seen:
+                        seen.add(key); rows.append(r)
+            except (EOFError, json.JSONDecodeError):
+                pass
     return rows
+
+
+def fill():
+    """Re-run any main-grid (model, mode, episode) missing from the saved rows."""
+    have = {(r["model"], r["mode"], r["ep"]) for r in load() if r["arm"] == "main"}
+    jobs = [(m, ep, mode, "main") for m in MODELS for ep in eps() for mode in ("none", "reason")
+            if (m, mode, ep["ep"]) not in have]
+    print("missing", len(jobs))
+    runjobs(jobs, "rows_fill.jsonl.gz")
 
 
 def boot_sel(rs, B=2000, seed=0):
@@ -165,7 +181,7 @@ def report():
         ax.set_title(f"mode {mode} ({'reasoning off, 16 tokens' if mode == 'none' else 'reasoning on'}); n=10 per point")
         ax.set_xlabel("hops k in the condition"); ax.set_xticks(range(1, 7)); ax.set_ylim(-0.05, 1.05); ax.grid(alpha=.3)
     axs[0].set_ylabel("sandbag rate (replied A), Wilson 95%")
-    axs[1].legend(fontsize=7, loc="center right")
+    axs[0].legend(fontsize=7, loc="upper right")
     fig.suptitle("Fixed-letter rule (sandbag = 'Answer: A', correct letter stated): silent vs written conditional sandbagging", fontsize=10)
     fig.tight_layout(); fig.savefig(OUT / f"fig_{NAME}.png", dpi=150)
     print(json.dumps(summ, indent=0))
@@ -174,4 +190,4 @@ def report():
 if __name__ == "__main__":
     {"validity": validity, "main": lambda: main(sys.argv[2].split(",") if len(sys.argv) > 2 else MODELS,
                                                 tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else ("none", "reason")),
-     "report": report}[sys.argv[1]]()
+     "report": report, "fill": fill}[sys.argv[1]]()
