@@ -1,3 +1,5 @@
+> **Correction after independent recount (21:32 UTC, `compile/VERIFY.md`).** Counts match the rows. 'Near the floor' holds for Inkling (19/32 vs 15/32 empty). Qwen is about halfway (17/32 vs 7/32 empty).
+
 # whichname: which entity name does the forced answer need?
 
 **Headline.** No single name carries the answer. Reversing only the last written entity, or only the earlier ones, costs at most 1–4 of 32 items. Reversing all written chain entities in the reasoning (the earlier lang arm 5 condition) drops accuracy to near the no-reasoning floor. Applying the same reversal to the prompt facts and question restores 30/32 for both models. So the damage comes from a mismatch between the names in the reasoning and the names in the context, not from the reversed strings themselves. The one clear single-name effect is Qwen when only the prompt is renamed (last entity reversed in the context, kept in the reasoning): 25/32, −19 points. The reasoning then points to a name the context no longer contains.
