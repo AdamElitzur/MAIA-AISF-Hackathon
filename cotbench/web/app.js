@@ -339,7 +339,10 @@ function builderFromConfig(cfg) {
   B.customModels = (cfg.models || []).filter((m) => !S.catalog.models.some((x) => x.key === m));
   B.ivs = new Map();
   const grouped = {};
-  for (const arm of cfg.arms || []) (grouped[arm.id] = grouped[arm.id] || []).push(arm);
+  for (const arm of cfg.arms || []) {
+    if (!ivInfo(arm.id)) { toast(`Edit “${arm.id}” is not loaded in this server (a plugin?); left out.`); continue; }
+    (grouped[arm.id] = grouped[arm.id] || []).push(arm);
+  }
   for (const [id, arms] of Object.entries(grouped)) {
     const params = {};
     for (const p of ivInfo(id)?.params || []) {

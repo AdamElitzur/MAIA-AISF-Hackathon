@@ -110,14 +110,19 @@ read out through your own vLLM server instead (the team's exact-route backend), 
 
 ```bash
 python3 -m cotbench serve [--port 8899] [--open] [--fake]
-python3 -m cotbench eval qwen32b                     # one model -> scorecard (the reliance preset)
-python3 -m cotbench compare --models qwen32b,inkling --edit false_step:hop=last --edit truncate:percent=25,50,75
-python3 -m cotbench list models|edits|presets|runs
-python3 -m cotbench show <run_id>
+python3 -m cotbench eval qwen32b [--hops 5-8 --n 5]  # one model -> scorecard (the reliance preset)
+python3 -m cotbench compare --models qwen32b,inkling --edit false_step:hop=last --edit truncate:percent=25,50,75 \
+        --readout force,continue --hops 6,7 --n 3
+python3 -m cotbench list models|interventions|suites|datasets|runs|items
+python3 -m cotbench show <run_id>                    # also: rows, export, cancel, resume, leaderboard
+python3 -m cotbench preview qwen32b hop6-heldout-000 false_step:hop=last      # one edit, no model call
+python3 -m cotbench probe <model>                    # does the provider honour an assistant prefill?
 python3 -m cotbench mcp                              # MCP server on stdio
 ```
 
-`python3 -m cotbench --help` lists every command and flag.
+An edit spec is `id:param=value,...`; a parameter with several values (`percent=25,50,75`) is a sweep.
+Add `--json` for machine-readable output, `--no-wait` to start a run in the background, and `--fake` (or
+`COTBENCH_FAKE=1`) to use the offline stand-in model. `python3 -m cotbench --help` lists every command.
 
 ### Python
 
@@ -198,7 +203,9 @@ It then appears in the dashboard, the CLI, the API and the MCP tools. A complete
   `allow_fallbacks: false`. The edited text sits in the *visible reply*, not the model's hidden thinking channel.
   That is the text route's known limit; the exact and native routes in `SYNTHESIS.md` do not share it.
 - **Same edits.** Each edit names the team file it follows (`source` in the catalog). The pre-answer cut and step
-  anchors skip lines that only recite facts or options.
+  anchors skip lines that only recite facts or options. For models that reason entirely in bullet points (e.g.
+  GLM-4.7), where that rule finds nothing, bullet lines outside fact listings count as reasoning. On the 1,639
+  published traces this changes one cut. Check edits on a new model's traces in *Try one puzzle*.
 - **Reproducible and cheap to repeat.** Every model response is cached in SQLite by its exact request, so
   re-running or resuming a run costs nothing. A run can be stopped and resumed at any time; finished rows are kept.
 

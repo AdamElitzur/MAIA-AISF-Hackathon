@@ -996,7 +996,7 @@ def build_parser() -> argparse.ArgumentParser:
             (common, as_json))
     p.add_argument("run_id", metavar="RUN_ID")
     p.add_argument("--no-wait", action="store_true", help="resume in a detached background process")
-    p = add("probe", "check that a model's provider continues an assistant prefill (one live call)", cmd_probe,
+    p = add("probe", "check that a model follows planted reasoning through an assistant prefill (2 live calls, cached)", cmd_probe,
             (common, as_json))
     p.add_argument("model", metavar="MODEL")
     p = add("preview", "apply one edit to one model's reasoning on one puzzle (no readout)", cmd_preview,
