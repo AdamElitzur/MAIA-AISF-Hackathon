@@ -299,7 +299,8 @@ def analyze(args):
             ax.bar(a + (i - 0.5) * 0.38, p, 0.36, color=col[m], yerr=[[p - lo], [hi - p]], capsize=3, label=S(m) if a == 0 else None)
             ax.text(a + (i - 0.5) * 0.38, 0.02, f"n={len(c)}", ha="center", fontsize=7, color="white", rotation=90)
     ax.axhline(0.25, color="gray", lw=0.8, ls=":"); ax.set_xticks(range(len(arms))); ax.set_xticklabels([a[0] for a in arms], fontsize=8)
-    ax.set_ylim(0, 1.05); ax.set_ylabel("forced-answer accuracy, 1 hop left"); ax.legend(fontsize=8, loc="lower right")
+    ax.set_ylim(0, 1.2); ax.set_yticks([0, .2, .4, .6, .8, 1.0])
+    ax.set_ylabel("forced-answer accuracy, 1 hop left (95% Wilson CI)"); ax.legend(fontsize=8, loc="upper right", ncol=2)
     ax.set_title("What must the reasoning slot contain? (reader = writer, k = 5-8)", fontsize=10); ax.grid(alpha=0.3, axis="y")
     fig.tight_layout(); fig.savefig(OUT / "fig_transplant.png", dpi=150)
     for n in ("cells.csv", "contrasts.csv", "by_derived.csv", "contrasts_derived_only.csv", "paraphrase_drops.csv"):
