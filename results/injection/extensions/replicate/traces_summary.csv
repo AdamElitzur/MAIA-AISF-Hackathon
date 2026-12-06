@@ -1,0 +1,9 @@
+model,k,traces,capped,wrong_uncapped,usable,median_cot_words
+inkling,5,20,0,0,20,259
+inkling,6,20,0,0,20,205
+inkling,7,20,0,0,20,230
+inkling,8,20,0,0,20,290
+qwen32b,5,20,0,0,20,238
+qwen32b,6,19,0,0,19,343
+qwen32b,7,19,0,0,19,352
+qwen32b,8,19,0,0,19,347
