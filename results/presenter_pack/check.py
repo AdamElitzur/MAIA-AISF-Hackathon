@@ -122,6 +122,8 @@ def main():
          "",
          *([f"**Every experiment:** [`results/final/ALL_EXPERIMENTS.md`](../final/ALL_EXPERIMENTS.md) and [`all_experiments.csv`](../final/all_experiments.csv) (catalogue for the Lead); see also [`FINAL_RESULTS.md`](../final/FINAL_RESULTS.md), [`CORRECTIONS.md`](../final/CORRECTIONS.md) and [`catalog/`](../final/catalog/).", ""]
            if "results/final/ALL_EXPERIMENTS.md" in trees["origin/main"] else []),
+         *(["**Plain-English summary:** [`results/final/SUMMARY.md`](../final/SUMMARY.md); every figure on one local page: [`SUMMARY.html`](../final/SUMMARY.html) (open it from a checkout).", ""]
+           if "results/final/SUMMARY.md" in trees["origin/main"] else []),
          *(["**All figures in one place:** [`FIGURES/README.md`](../../FIGURES/README.md) (captions and source paths; the deck set is `FIGURES/01_deck/`).", ""]
            if "FIGURES/README.md" in trees["origin/main"] else []),
          "## Deck plan v2: slide figures", "",
