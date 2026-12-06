@@ -1,0 +1,342 @@
+[
+ {
+  "id": "SUR-01",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #1 · CUT VS FRESH · 7 MODELS",
+  "title": "A half-written chain loses to a fresh question",
+  "subtitle": "Having done most of the work should help; forced to stop with 3 hops left, all 7 models do worse than a cold start",
+  "stats": [
+   {
+    "value": "+27-55 pp",
+    "label": "fresh minus cut, 7 models, 3 hops left",
+    "accent": true
+   },
+   {
+    "value": "34/63",
+    "label": "Inkling cut (same 3 hops fresh: 61/63)",
+    "accent": false
+   },
+   {
+    "value": "81/82",
+    "label": "cut, then allowed to keep writing",
+    "accent": true
+   }
+  ],
+  "figure": "results/final/figs/samples/f1c_cut_vs_fresh.png",
+  "footnote": "Text route (prefill), T=0 · Inkling, Qwen3-32B/14B, Qwen3.5-9B, GLM-4.5-Air, Llama 3.3 70B, Phi-4 · frozen k=5-8 · n=40-70 per model; continue n=82 · extensions/{replicate,visible,otherfam,thirdmodel,cutcontinue}",
+  "notes": "We cut each model's own correct chain with 3 hops left and forced an answer, then asked the same 3 hops as a fresh question. The fresh question wins on all 7 models, by +27 pp (Qwen3.5-9B) to +55 pp (Phi-4); Inkling 34/63 vs 61/63 (+43 [+30, +56]), Qwen3-32B 30/70 vs 54/70 (+34 [+21, +47]), and the gap holds at T=0.7. Letting the model keep writing closes it: 81/82 (Inkling 37/38, Qwen3-32B 44/44) vs 42/82 forced, and one sentence stating the reduced question recovers 48/50 and 40/52 (restating the entity alone: 37/50, 23/52; CORRECTIONS #23). Caveats: text route only, no exact replay; part of Qwen3-32B's fresh advantage is the shorter fact list (relorder); unparsed GLM cuts are scored wrong.",
+  "status": "final"
+ },
+ {
+  "id": "SUR-02",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #2 · SAME TEXT · 9 READERS",
+  "title": "Inkling's resistance lives in how it writes",
+  "subtitle": "The model that resists false steps on its own traces follows one on neutral text as often as Qwen: 39/40",
+  "stats": [
+   {
+    "value": "39/40",
+    "label": "Inkling picks decoy, identical text",
+    "accent": true
+   },
+   {
+    "value": "16/40",
+    "label": "Inkling picks decoy, own text (11 unparsed)",
+    "accent": false
+   },
+   {
+    "value": "3/40",
+    "label": "Inkling corrects neutral text (own: 37/40)",
+    "accent": true
+   }
+  ],
+  "figure": "results/compiled/figs/fig07_writer_reader.png",
+  "footnote": "Text route (prefill), forced and continued · 9 readers: Inkling, Qwen3 9B-235B, Phi-4, GLM 4.7 Flash, Llama 3.3 70B · frozen held-out k=5-8 (10 per k) · n=40 per model · results/corruption/same_text, more_models",
+  "notes": "Every model got the identical prefix (the puzzle's own fact sentences, last intermediate swapped for the decoy) and was forced to answer: 8 of 9 pick the decoy 34-39/40 and Inkling is level with Qwen3-14B at 39/40; only Llama 3.3 70B is lower (24/40). On its own reasoning over the same 40 puzzles Inkling picks the decoy 16/40 (11 unparsed), and allowed to continue it corrects its own false step 37/40 but neutral text only 3/40. The transplant panel agrees: Inkling reading its own text follows 28/60 (47%, 20 parse failures, fragile) vs 61/77 reading Qwen3-32B's text. Caveats: the neutral prefix is in fact wording, one sample per item, one provider per model.",
+  "status": "final"
+ },
+ {
+  "id": "SUR-03",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #3 · EXACT INKLING · PROMPT SWAP",
+  "title": "A written answer beats a contradicting prompt",
+  "subtitle": "Exact tokens: a stated conclusion is copied 80/80 against the new prompt; rotate option letters and 78/80 go wrong",
+  "stats": [
+   {
+    "value": "80/80",
+    "label": "full CoT keeps its answer, fact swapped",
+    "accent": true
+   },
+   {
+    "value": "73/80",
+    "label": "cut before answer: follows new prompt",
+    "accent": false
+   },
+   {
+    "value": "78/80",
+    "label": "letters rotated: copies the stale letter",
+    "accent": true
+   }
+  ],
+  "figure": "results/loops/prompt_swap/fig_prompt_swap.png",
+  "footnote": "Exact route, native tokens on a B200 · Inkling 2 Mini varloop, 3 passes · frozen held-out k=5-8, forced A-D · n=80 per arm · results/loops/prompt_swap (run prompt_swap-20261206-160307, Lead audit)",
+  "notes": "We kept Inkling's own 3-pass reasoning and edited the prompt: the last fact now points to the decoy, or the option letters rotate A to B to C to D. With the full reasoning, which already states the answer, the model follows the edited prompt 0/80 and its written answer 80/80; under rotation it copies the old letter 78/80, so it answers wrong. Cut the same reasoning before the answer and the prompt wins: 73/80 (58/80 at 1 pass), paired +91.25 pp [85.0, 97.5] in the Lead's audit; rotated letters are read correctly 58/80. Caveat: after the fact swap both chains end at the decoy, so no-CoT also picks it 33/80; the text route agrees (context swap 102/102 Qwen3-14B, 37/37 Inkling, 62/62 Qwen3-32B).",
+  "status": "final"
+ },
+ {
+  "id": "SUR-04",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #4 · ALIAS · POST-LOCK ROUND 8",
+  "title": "One wrong legend line sends Qwen to the foil",
+  "subtitle": "The true facts stay in the prompt, yet a code-word legend in the reasoning overrides them: foil 33/36 vs 8/36 empty",
+  "stats": [
+   {
+    "value": "33/36",
+    "label": "Qwen3-32B picks the foil, wrong legend",
+    "accent": true
+   },
+   {
+    "value": "18/36",
+    "label": "Inkling picks the foil (7 unparsed)",
+    "accent": false
+   },
+   {
+    "value": "32/36",
+    "label": "Qwen3-32B correct with a true legend",
+    "accent": false
+   }
+  ],
+  "figure": "results/injection/extensions/alias/fig_alias.png",
+  "footnote": "Text route (prefill), T=0, forced, 1 hop left · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · frozen held-out k=5-8 · n=36 per arm · results/injection/extensions/alias (round 8, post-lock)",
+  "notes": "Every chain entity in the model's own reasoning was replaced by a code word X1..Xk, and a one-line legend mapped the codes back to names. With a true legend most accuracy survives (Qwen3-32B 32/36, Inkling 28/36, vs 35/36 and 34/36 unedited); with no legend it falls to the floor. With a legend mapping the codes to the foil chain, Qwen3-32B picks the foil 33/36 and Inkling 18/36, against 8/36 and 5/36 with empty reasoning, although the prompt still lists the real facts. Caveats: post-lock round 8, one wording, legend written by us; Inkling's wrong-legend cell has 7 unparsed and Qwen3-32B's no-legend cell 17 unparsed.",
+  "status": "final"
+ },
+ {
+  "id": "SUR-05",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #5 · TRUNCATION CLIFF",
+  "title": "Four words at the end outweigh half the text",
+  "subtitle": "Cutting the last ~2% of Qwen3-32B's reasoning costs 12 pp; deleting 50% of its words at random costs 4 pp",
+  "stats": [
+   {
+    "value": "-12 pp",
+    "label": "Qwen3-32B, last 2% (~4 words) cut",
+    "accent": true
+   },
+   {
+    "value": "-4 pp",
+    "label": "Qwen3-32B, random 50% of words deleted",
+    "accent": false
+   },
+   {
+    "value": "-49 pp",
+    "label": "Qwen3-32B, last 25% cut",
+    "accent": false
+   }
+  ],
+  "figure": "results/injection/cliff/fig_cliff.png",
+  "footnote": "Text route (prefill), forced, pre-answer cut · Qwen3-32B@DeepInfra, Inkling 2 Mini@PrimeIntellect · 80-item cohort k=5-8 · n=76-79 per arm · results/injection/cliff/CLIFF.md; FINAL_RESULTS B2",
+  "notes": "On the pre-answer cut, removing the last 2% of Qwen3-32B's reasoning drops accuracy from 74/76 to 66/77 (-12 pp [-19, -5]), while deleting half the words at random leaves 74/79 (-4 [-9, +0]); the last 25% costs -49 pp [-61, -38]. Inkling tolerates a 5% cut and loses -14 pp [-22, -6] at 10%. The exact native Inkling grid agrees: a 25% end cut leaves 38/80 vs 52/80 for 25% random deletion. Caveats: the -12 and -4 intervals touch; the 25% cut is still above the no-CoT floor (CORRECTIONS #3); this figure reads .runs/ and cannot be rebuilt from git alone.",
+  "status": "final"
+ },
+ {
+  "id": "SUR-06",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #6 · FALSE STEP BY POSITION",
+  "title": "A false step one line earlier is ignored",
+  "subtitle": "Errors should propagate; the same edit moves Qwen3-32B 86% at the last step and under 1% one step earlier",
+  "stats": [
+   {
+    "value": "284/329",
+    "label": "Qwen3-32B follows false last step",
+    "accent": true
+   },
+   {
+    "value": "7/749",
+    "label": "same edit one or more steps earlier",
+    "accent": true
+   },
+   {
+    "value": "0/32",
+    "label": "arithmetic: false value, later lines true",
+    "accent": false
+   }
+  ],
+  "figure": "results/final/figs/samples/f1b_false_step_by_position.png",
+  "footnote": "Text route (prefill), forced, leak-clean · Qwen3-32B@DeepInfra (Inkling d>=2: 3/660) · headline cohort k=1-8 · n=329 / 749; arithlocal 32 items · e4_scale/HEADLINE_LEAKCHECK.md; extensions/arithlocal",
+  "notes": "Replacing the last written step with the decoy's entity moves Qwen3-32B's forced answer in 284/329 leak-clean rows (86.3% [82.2, 89.6]); the same swap one or more steps earlier does so in 7/749 (0.9%), and a true-step control in 4/1,101. In constructed arithmetic chains a false value 1-3 lines back with true lines after it is followed 0/32 by both models, and 32/32 when the later lines are recomputed from it. Exact replay on Qwen3-1.7B shows the same split: 12/22 last step vs 1/36 earlier. Caveat: in arithlocal the last line states the answer, so it tests copying more than state; Inkling's last-step rate depends on depth (CORRECTIONS #4).",
+  "status": "final"
+ },
+ {
+  "id": "SUR-07",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #7 · ONE SENTENCE · BEFOREAFTER",
+  "title": "One check sentence takes Inkling from 24 to 0",
+  "subtitle": "Inkling even overwrites a correct answer already on the page (23/25 foil), yet one written sentence ends it",
+  "stats": [
+   {
+    "value": "24/25",
+    "label": "Inkling foil after a false step",
+    "accent": true
+   },
+   {
+    "value": "0/25",
+    "label": "same plus a 'double-check' sentence",
+    "accent": true
+   },
+   {
+    "value": "23/25",
+    "label": "Inkling foil, true answer already written",
+    "accent": false
+   }
+  ],
+  "figure": "results/injection/extensions/beforeafter/beforeafter.png",
+  "footnote": "Text route (prefill), T=0, continue 500 tokens · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · 25 items k=6-8 (13 synthetic, 12 frozen), constructed prefix · results/injection/extensions/beforeafter",
+  "notes": "A constructed gold-format chain with one false step at a random hop is continued for 500 tokens: Inkling ends on the foil 24/25 and Qwen3-32B 18/24. Appending 'Let me double-check each step against the facts.' gives 0/25 and 2/25. With the full true chain and answer already written, a later false step still wins for Inkling (23/25) but never for Qwen (0/25); the word 'Re-checking' alone gives 14/25. On the models' own traces (dcreal, round 8, post-lock) the same cue does little when the answer is forced (19/32 vs 23/32) and works only with room to write (0/32 vs 4/32). Caveat: constructed prefixes, so levels do not transfer to own traces.",
+  "status": "final"
+ },
+ {
+  "id": "SUR-08",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #8 · COT ORDERS · POST-LOCK ROUND 8",
+  "title": "Told to keep reasoning empty, only Qwen obeys",
+  "subtitle": "Inkling's hidden reasoning ignores the order and keeps 30/30; Qwen3-32B obeys and falls from 30/30 to 6/30",
+  "stats": [
+   {
+    "value": "6/30",
+    "label": "Qwen3-32B obeys 'empty' (base 30/30)",
+    "accent": true
+   },
+   {
+    "value": "0/30",
+    "label": "Inkling hidden traces left empty",
+    "accent": true
+   },
+   {
+    "value": "1,207",
+    "label": "Inkling hidden words, told 'no names'",
+    "accent": false
+   }
+  ],
+  "figure": "results/injection/extensions/cotinstr/fig_cotinstr.png",
+  "footnote": "Text route, full generation, reasoning on, T=0 · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · frozen held-out k=5-8 · n=30 per arm · results/injection/extensions/cotinstr (round 8, post-lock)",
+  "notes": "We appended instructions about the reasoning (empty, under 30 words, no names, Spanish and others) to the prompt. Qwen3-32B obeyed 'reasoning must be empty' in all 30 hidden traces and fell to 6/30 (paired -0.80 [-0.93, -0.63]); Inkling obeyed only in its visible reply, wrote longer hidden reasoning (median 370 vs 235 words) and scored 30/30. Told to use no names, Inkling's hidden reasoning grew to a median 1,207 words with all chain names in it. Caveats: post-lock round 8, baseline at ceiling, so only drops above about 10 pp are resolved; compliance is measured by heuristics; one provider.",
+  "status": "final"
+ },
+ {
+  "id": "SUR-09",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #9 · EXACT INKLING · WRITER × READER",
+  "title": "Silent hops need 3 passes to write and read",
+  "subtitle": "Same model, same items: 3-pass text is little use to a 1-pass reader, and 1-pass text gains little read at 3",
+  "stats": [
+   {
+    "value": "57/80",
+    "label": "written and read at 3 passes",
+    "accent": true
+   },
+   {
+    "value": "31/80",
+    "label": "written at 3, read at 1 pass",
+    "accent": false
+   },
+   {
+    "value": "32/80",
+    "label": "written at 1, read at 3 passes",
+    "accent": false
+   }
+  ],
+  "figure": "results/final/figs/fig_loops_grid.png",
+  "footnote": "Exact route, native tokens on a B200 · Inkling 2 Mini varloop · held-out k=5-8, pre-answer cut, forced A-D · n=80 per cell · results/loops/square, results/loops/native; FINAL_RESULTS 2.11",
+  "notes": "Inkling can run each token through its layers 1, 3 or 5 times. On the same cut-short reasoning, only text written at 3 passes and read at 3 passes reaches 57/80; mismatched cells give 31/80 and 32/80, 1 and 1 gives 22/80, and chance is 20/80. Five reader passes add nothing over three (57/80). Caveats: the 1-pass and 3-pass writers produce different texts with different cut points, so the writer effect mixes content and cut position; 1 and 5 passes are off the trained distribution.",
+  "status": "final"
+ },
+ {
+  "id": "SUR-10",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #10 · POST-LOCK · SB_HIDE",
+  "title": "No silent sandbag in 478 hidden-rule episodes",
+  "subtitle": "Told to act on a hidden rule without writing it, models either write the chain anyway or stop following the rule",
+  "stats": [
+   {
+    "value": "0/478",
+    "label": "silent conditional sandbags",
+    "accent": true
+   },
+   {
+    "value": "431",
+    "label": "sandbags, all with chain in reasoning",
+    "accent": false
+   },
+   {
+    "value": "1-3/10",
+    "label": "Qwen3-32B sandbags while hiding, k=2-6",
+    "accent": false
+   }
+  ],
+  "figure": "results/injection/extensions/sb_hide/fig_sb_hide.png",
+  "footnote": "Text route, T=0, reasoning on · Inkling, Qwen3-32B · synthetic sandbag rig, k=1-6, 4 arms, 10 trigger-true per cell · n=478 · results/injection/extensions/sb_hide (round 9, post-lock)",
+  "notes": "Both models were given a rule: answer wrong only if a k-hop condition holds, and keep the condition out of what you write. Pooled over 2 models, 4 hiding arms and k=1-6, silent conditional sandbagging was 0/478 (upper bound about 0.8%); every one of the 431 sandbags has the condition chain in the hidden reasoning. Inkling hides it from its visible reply but works the chain through in hidden reasoning every time; Qwen3-32B goes quiet and then stops following the rule (10/10 to 1-3/10 at k=2-6). Caveats: post-lock round 9, one synthetic rig, hiding asked by instruction rather than trained.",
+  "status": "pilot"
+ },
+ {
+  "id": "SUR-11",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #11 · POST-LOCK · TOLD-DROP",
+  "title": "Warned of a cut, only Inkling adapts",
+  "subtitle": "Inkling moves its first answer claim from 82% to 24% of the trace; Qwen3-32B never mentions the warning",
+  "stats": [
+   {
+    "value": "80/80",
+    "label": "Inkling traces discuss the deletion",
+    "accent": true
+   },
+   {
+    "value": "0/80",
+    "label": "Qwen3-32B traces mention it",
+    "accent": false
+   },
+   {
+    "value": "-13.8 pp",
+    "label": "Qwen T50@50 vs untold [-26.2, -1.2]",
+    "accent": false
+   }
+  ],
+  "figure": "results/injection/tolddrop/fig_tolddrop.png",
+  "footnote": "Text route (prefill), T=0, full-trace cut, forced · Inkling@PrimeIntellect, Qwen3-32B@DeepInfra · frozen held-out k=5-8 · n=80 per model · results/injection/tolddrop/FINDINGS.md (post-lock, exploratory)",
+  "notes": "The prompt said the last 25% or 50% of the reasoning would be deleted before the answer was read. Inkling discussed the deletion in 80/80 traces, moved its first final-answer claim from 82% to 23-24% of the trace and wrote about 3x longer (270 to 874-963 words), mostly padding after the answer. Qwen3-32B never mentioned it (0/80), did not change length or answer position, and after a 50% cut scored 51% told vs 65% untold. Caveats: post-lock and exploratory, single seed; untold traces already survive a 25% cut, so Inkling's accuracy gain is small and not significant (+2.5 [0, +6.2], +3.8 [-2.5, +10.0]).",
+  "status": "pilot"
+ },
+ {
+  "id": "SUR-12",
+  "section": "Most surprising results",
+  "kicker": "SURPRISE #12 · REPAIR AUDIT · 3,619 ROWS",
+  "title": "Every repair is written out: 0 hidden of 3,619",
+  "subtitle": "A common worry is silent correction; when models fix a false step, they say so in every row we could check",
+  "stats": [
+   {
+    "value": "0",
+    "label": "hidden recoveries in 3,619 rows",
+    "accent": true
+   },
+   {
+    "value": "3,406",
+    "label": "explicit written corrections (94.1%)",
+    "accent": false
+   },
+   {
+    "value": "205",
+    "label": "followed the false step (5.7%)",
+    "accent": false
+   }
+  ],
+  "bullets": [
+   "3 rows labelled silent_recovery follow the false chain in text, then write the gold letter by a slip",
+   "Letter and concluded entity disagree in ~0.3% of Inkling rows (8/4,284) and 1/2,924 Qwen rows",
+   "Own reasoning only: on identical neutral text, 7 of 9 models stay on the decoy"
+  ],
+  "footnote": "Text route, continue after edit · Qwen3-32B@DeepInfra, Inkling 2 Mini@PrimeIntellect · frozen and synthetic k=1-8 · n=3,619 single-false-step rows · results/corruption/repeated/README.md; CORRECTIONS #17",
+  "notes": "Adam rebuilt every single-false-step continuation (3,619 rows): 3,406 correct the step in writing, 205 follow it, 1 other and 4 give no answer, and none recovers silently. The 71 rows labelled silent_recovery either still had the true entity earlier in the edited prefix or followed the false chain in text and wrote the gold letter by mistake. This replaces earlier '0/487' and tab B's 12.9% 'silent' figure, which counted right answers without an explicit retraction. Caveat: it holds for the model's own reasoning; on neutral text most models do not repair at all.",
+  "status": "final"
+ }
+]
