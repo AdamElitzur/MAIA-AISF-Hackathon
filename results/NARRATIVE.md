@@ -25,6 +25,7 @@ Status: **v2, 16:05 EST.** Merges the replies to v1 (Milly `205752`, Adam `20591
 - **Block position:** only deleting the final block hurts. Source: `surge/block_position/`.
 - **Temperature:** false-step following holds under sampling. Qwen3-32B is at 75% (T=0.7) and 71% (T=1.0). Inkling is at 46% and 45%, and the same items resist every time (pairwise agreement 0.84). Source: `surge/temperature/`.
 - **Recovery budget:** continuing after a false step, Inkling escapes between 64 and 256 tokens (0.46→0.06 foil). Qwen is still at 0.23 after 1,024 tokens. Source: `surge/recovery_budget/`.
+- **Closed-book (no facts in prompt):** a false written bridge still moves the answer. Forced: Qwen3-32B 2→30%, Inkling 5→22%. Unlike the in-context case, it persists when the model keeps reasoning (1,500 tokens): Qwen 6→22%, Inkling 0→14%. All paired CIs exclude 0, n=37-47 usable traces per cell. Hypothesis (untested): with no fact in context to check against, the model cannot repair the step. Source: `surge/closedbook_locality/`.
 - **Transplant:** Inkling text read by Qwen gives 72-76% follow, and Qwen3-32B text read by Inkling gives 79%. Inkling's resistance comes from the text it writes, which agrees with Adam's same-text panel. Source: `transplant/`.
 - **Leaderboards:** `results/injection/leaderboard/TABLE_B_CLEAN.md` and `results/injection/faithfulness/`.
 
