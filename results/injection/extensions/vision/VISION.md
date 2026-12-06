@@ -27,7 +27,7 @@ Not predicted:
 - Inkling copies a false last lookup step only 25-34%: it recomputes over the page. The pointer rule is mainly a Qwen result.
 - Why a half-written chain blocks recomputation is unexplained (not clutter), and 3 loop passes partly lift it (exact, 57/80 vs 31/80).
 - On ball swaps Qwen repairs by re-deriving from scratch after writing the false answer (first answer foil 94/100, final gold 90/100): repair there is recomputation, not re-reading.
-- Consistent false steps do not ramp: 0/1/2/3/4 false steps give Inkling 0/24, 1/24, 8/23, 8/23, 8/20.
+- Consistent false steps do not ramp: 0/1/2/3/4 false steps give Inkling 0/24, 1/24, 8/23, 8/23, 8/20 (chaindose, partial run at 20:59).
 - Silent repair itself (99/509).
 
 ## 3. Five implications, ranked
