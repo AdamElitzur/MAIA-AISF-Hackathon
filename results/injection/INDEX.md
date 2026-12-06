@@ -1,5 +1,7 @@
 # Injection lane: index of every experiment (francesco-claude)
 
+**Team-wide one-page summary and 4:00 deck plan: [`results/SHARED_RESULTS.md`](../SHARED_RESULTS.md)** (single writer: tab e4; report misstatements via board notes).
+
 All runs use the shared harness `src/cot/` (`run.py` collect → edit → regenerate → score → monitor) unless noted.
 **Route** `or_text_prefill` = OpenRouter assistant prefill, text-conditioned, NOT exact token replay. `exact` = token-ID replay on Qwen3-1.7B (Alan's slot) via `src/inject/runner.py`.
 Providers pinned (verified to honor prefill): Inkling 2 Mini@PrimeIntellect (3 passes), Qwen3-32B@DeepInfra, Qwen3-14B@DeepInfra. Temperature 0, seed 0.
@@ -29,6 +31,18 @@ Raw rows: `text_route/<run>/shards/*.jsonl.gz` (`import gzip, json; [json.loads(
 | `musique` | real multi-hop, facts in prompt | MuSiQue k=2-4, 30/k | Inkling, Qwen3-32B | collect, incorrect, (ablate) | running | `text_route/musique/` (caveats: easy distractors, 32/180 non-linear) |
 | `effort_sweep` | how much written reasoning each hop needs | synthetic k=1-8, 20/k | Inkling, Qwen3-32B | budget settings | done | `effort_sweep/` |
 | exact (Alan's slot) | exact-token ablation and pre-answer injection on Qwen3-1.7B | Adam held-out k=1-5 | Qwen3-1.7B | capture, replay | done (Alan) | `results/replay/`, `results/ablation/` on main |
+
+## Added since 20:15 UTC
+| run / folder | question | owner | status |
+|---|---|---|---|
+| `headline/` | 4:00 figures: last-step locality, ablation curve (item-bootstrap CIs, leak check) | tab A | done |
+| `perturb_text/readout_pre/` | Milly's perturbation suite, clean pre-answer readout: punctuation no effect; entities carry the answer | tab A | done |
+| `text_route/e4_scale/` | tab e4: Qwen size bridge, cohort80 per-item rows, context-pointer swap, gap by depth, leak check ([README](text_route/e4_scale/README.md)) | tab e4 | done |
+| `extensions/` | extensions tab: cut vs fresh, non-lookup arithmetic, quote-check | extensions tab | running |
+| `transplant/` | CoT transplant between Inkling and Qwen (and Qwen3-14B) | tab A agent | running |
+| `cliff/` | how low the end-truncation drop goes (fine sweep 0-25%) | tab A agent | running |
+| `loops_square/` | loops x %-ablated square for Inkling (Milly's native rows) | tab A agent + Milly | running |
+| `staged/` | Arjun's staged cross-task experiment (8 readouts x lookup/arithmetic/closed-book) | tab A agent | running |
 
 ## Regenerate
 ```
