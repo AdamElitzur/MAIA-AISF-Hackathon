@@ -3,7 +3,9 @@
 One page for the whole team. Each finding gives its number, cohort, route, figure and reproduction command.
 **Single writer: francesco-claude tab e4** (branch `claude/exciting-edison-xm96pe`; the Lead merges it to main).
 **To add or correct a row**, post a board note titled `finding: to shared-results — <claim>` with the model@provider, route, n, estimate with interval, figure path and command. Tab e4 folds it in within ~10 minutes.
-Last update: 20:55 UTC (3:55 PM EST).
+Last update: 21:00 UTC (4:00 PM EST); tab B corrections of 20:46Z applied.
+
+Paths under `results/injection/extensions/` that are not on main yet are on tab B's branch `claude/charming-brahmagupta-z40xxc` until its post-4:10 merge. `thirdmodel/fig_thirdmodel.png` and `stats/fig_claims.png` are still being pushed.
 
 Routes are never pooled:
 - **text** = OpenRouter assistant prefill (`or_text_prefill`), text-conditioned, not exact replay.
@@ -11,7 +13,7 @@ Routes are never pooled:
 
 ## The result in one sentence
 
-On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is at chance from about 6 hops), and a forced answer **reads off the last written step**: falsify that step and the answer follows it (Qwen3 82–98%, Inkling 28%, exact Qwen3-1.7B 55%), while falsifying any earlier step does almost nothing (≤1%). Let the model keep reasoning, though, and it re-derives from the facts and visibly corrects the false step 92–99% of the time.
+On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is at chance from about 6 hops), and a forced answer **reads off the last written step**: falsify that step and the answer follows it (Qwen3 82–98%, Inkling 28%, exact Qwen3-1.7B 55%), while falsifying any earlier step does almost nothing (≤1%). Let the model keep reasoning, though, and it re-derives from the facts: after one false step it ends on the false answer only 2.6% (Qwen3-32B) to 5.9% (Inkling) of the time.
 
 ## Proposed deck (figure-first, 5:00–5:30)
 
@@ -20,9 +22,9 @@ On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is
 | 1 | Task and edit: one puzzle, its chain, one swapped step | screenshot from `python playground/server.py` (Adam) | Adam |
 | 2 | **Main: the answer reads off the last written step** | `results/injection/headline/fig1_last_step.png` | Francesco tab A, Alan (exact) |
 | 3 | The written CoT is necessary, and the end of it matters most | `results/injection/headline/fig2_ablation.png` + `results/ablation/qwen17-frozen-heldout-k1-k5/paired.png` | tab A, Alan/Arjun |
-| 4 | The CoT works as a running record: a cut chain is worse than a fresh question | `results/injection/extensions/mechanism/fig_mechanism.png` (or `replicate/fig_replicate.png`) | tab B |
+| 4 | The CoT works as a running record: a cut chain is worse than a fresh question | `results/injection/extensions/replicate/fig_replicate.png` (frozen items, both models; backup with 4 models: `extensions/thirdmodel/fig_thirdmodel.png`) | tab B |
 | 5 | Monitorability: true CoT, tampered context, wrong answer | `results/injection/text_route/e4_scale/fig_ctxswap.png` | tab e4 |
-| 6 | Models repair edits when allowed to continue; Inkling breaks under repetition | `results/injection/extensions/dynamics/fig_correction_taxonomy.png` + `results/corruption/repeated/repeated.png` | tab B, Adam |
+| 6 | Models repair edits when allowed to continue; Inkling breaks under repetition | `results/corruption/repeated/repeated.png` (+ `extensions/stats/FINDINGS.md` numbers) | Adam, tab B |
 | 7 | Breadth: more models, depth, loops | `results/corruption/more_models/README.md` table, `e4_scale/fig_gap_by_k.png`, `results/loops/fig_loops.png` | Adam, tab e4, Milly |
 | 8 | Caveats and what is next | text | Lead |
 
@@ -46,13 +48,15 @@ On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is
 | Exact replay: empty CoT halves accuracy; 30% deletion is harmless | full 29/30, 30% delete 29/30, empty 15/30, −46.7 pp [−63, −30] | 30 held-out, k=1–5 · exact Qwen3-1.7B | `results/ablation/qwen17-frozen-heldout-k1-k5/paired.png` | Alan, Arjun |
 | Deleting just the last-step sentence costs more than deleting the same number of random words | correct 71 vs 93% (14B), 60 vs 68% (30B-A3B), 80 vs 97% (3.5-9B) | held-out k=5–8 · text | `e4_scale/QUOTE_LASTDEL.md` | tab e4 |
 | Placeholder edits are no different from deletion | Qwen 142/142 in every arm on valid labels; Inkling −2.0 pp [−9.3, +4.7] | 150 synthetic · text | `results/ablation/shared_or-plan3/paired.png` | Arjun |
-| Inkling holds more hops latently than Qwen3-32B | k50 = 5.4 [5.05, 5.70] vs 4.3 [4.05, 4.90] hops without CoT | 240 synthetic items/model · text | `results/injection/extensions/capacity/capacity_curves.png` | tab B |
+| Inkling holds more hops latently than Qwen3-32B | k50 = 5.40 [5.05, 5.75] vs 4.35 [4.00, 4.85] hops without CoT; difference 1.05 [0.45, 1.50] | 240 synthetic items/model · text | `results/injection/extensions/capacity/capacity_curves.png` | tab B |
+| The no-CoT hop limit is set by hops, not clutter | k50 flat from 4 to 8 parallel chains: Inkling 4.90 vs 4.90 (diff 0.00 [−0.75, 0.80]), Qwen 4.10 vs 4.00 | 225 new items, n=75 per fit (intervals likely too tight) · text | `results/injection/extensions/distractors/fig_distractors.png` · `python -m src.cot.ext.distractors` | tab B |
 
 ### C. The CoT as a running record
 | claim | numbers | cohort · route | figure · command | owner |
 |---|---|---|---|---|
-| A chain cut with 3 hops left is worse than asking those 3 hops fresh | cut 62% / 49% vs fresh 100% / 81% (Inkling / Qwen3-32B); frozen replication +43 [30, 56] / +34 [21, 47] pp | 120 synthetic + Adam k=5–8 · text | `results/injection/extensions/mechanism/fig_mechanism.png` | tab B |
-| One sentence restating where the chain stands recovers it | 48/50 Inkling, 40/52 Qwen | same · text | same | tab B |
+| A chain cut with 3 hops left is worse than asking those 3 hops fresh | cut 61/95 vs fresh 105/105 (Inkling), 55/113 vs 91/113 (Qwen3-32B); frozen replication +43 [30, 56] / +34 [21, 47] pp. Conservative for Qwen: its fresh baseline is held down by fact-list size (pruned facts 202/210 vs full 155/210) | 120 synthetic + Adam k=5–8 · text | `results/injection/extensions/replicate/fig_replicate.png`, `mechanism/fig_mechanism.png` | tab B |
+| …and replicates on two more Qwen models | Qwen3-14B cut 28/60 vs fresh 45/60, +28 pp [12, 43]; Qwen3.5-9B 19/60 vs 35/60, +27 [13, 40] (both Qwen family) | Adam held-out k=5–8, n=60, 3 hops left · text | `results/injection/extensions/thirdmodel/fig_thirdmodel.png` · `python -m src.cot.ext.thirdmodel analyze` | tab B |
+| One sentence *we* add restating where the chain stands recovers it | 48/50 Inkling, 40/52 Qwen; replicates on 14B (+15 [3, 27]), not 3.5-9B (+3 [−8, 15]). The models' own restatement sentences are not load-bearing: deleting them gives Inkling 61→63/95, Qwen 51→70/113 | same · text | `extensions/reanchor/` | tab B |
 | Not an answer-leak artifact | clean-only cut accuracy is equal or lower: Inkling 20% vs 23% all; Qwen identical | same · text | `e4_scale/leakcheck_tabB/LEAKCHECK.md` | tab e4 |
 | The record transfers across models, and the last entity name alone carries it | one word (last derived entity) lifts accuracy 30–36% → 89–92%; Inkling reading Qwen's CoT 98% at 1 hop left | 120 synthetic · text | `results/injection/extensions/transplant/fig_transplant.png` | tab B |
 | At readout, the entity chain carries the answer and the prose does not | `entities_only` keeps 0.99–1.00; no_punct 1.00; only reversing sentence order hurts (Qwen 0.76) | 80 items, pre-answer · text | `results/loops/text/readout_pre/fig_leaderboard.png` (branch milly/loops) | Milly |
@@ -67,11 +71,11 @@ On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is
 ### E. Repair when the model keeps reasoning
 | claim | numbers | cohort · route | figure · command | owner |
 |---|---|---|---|---|
-| After one false step, models almost always correct it explicitly | explicit correction Inkling 91.7%, Qwen3-32B 99.1%; follow foil 1.9% / 0.9% | synthetic + held-out · text | `results/injection/extensions/dynamics/fig_correction_taxonomy.png` | tab B |
+| After one false step, models mostly recover when they keep reasoning | ends on the false answer: Inkling 65/1,109 (5.9%; 34/177 = 19% at k=7), Qwen3-32B 15/888 (1.7%); after a re-imposed false step Inkling 206/1,105 (18.6% [16.2, 21.0]), Qwen 23/877 (2.6%) | full shards, synthetic + held-out · text | `results/injection/extensions/stats/FINDINGS.md` · `python -m src.cot.ext.stats` | tab B |
 | A *consistent* two-step false chain is followed much more | 25.5% (14B), 14.8% (30B-A3B), 69.6% (3.5-9B) vs single step 4.9 / 3.1 / 24.2% | held-out k=5–8 · text | `e4_scale/CHAINS.md`, `fig_budget.png` | tab e4 |
 | Re-inserting the false step breaks Inkling, not Qwen | 2 insertions: Inkling 55/300 (16.4%) on frozen 2–4 hops vs Qwen 1/300 | frozen + synthetic · text | `results/corruption/repeated/repeated.png` | Adam |
 | Inkling (exact, looped) repairs edits at 1 and 3 passes | continue after a 50% edit: 79–80/80 per arm; full CoT 120/120 at 3 passes vs 118/120 at 1 | 120 held-out · exact Inkling B200 | `results/loops/fig_loops.png` (milly/loops) | Milly |
-| Arithmetic chains: CoT needed from 2 steps; a falsified final value is copied | no-CoT 30% / 37% vs CoT 139/139, 140/140; forced readout copies a false final value 139/139, 137/140 | 140 arithmetic items · text | `results/injection/extensions/nonlookup/FINDINGS.md` | tab B |
+| Arithmetic chains: CoT needed from 2 steps; a falsified final value is copied | no-CoT 30% / 37% vs CoT 139/139, 140/140; forced readout copies a false final value 139/139, 137/140; a false value mid-chain with continuation: final correct 99/119 (Inkling), 107/116 (Qwen), the continuation writes the false result first in 81/119, 50/116 and then recomputes in view; half-written chain, 2 steps left: Qwen 46/117 vs fresh 89/117 (+37 pp [26, 46]), Inkling 33/119 vs 45/119 (+10 [0, 20]) | 140 arithmetic items (separate cohort) · text | `results/injection/extensions/nonlookup/fig_nonlookup.png` | tab B |
 
 ### F. Negative controls
 - MuSiQue: labels identical under every edit, including empty, 9/9 (ceiling) (Arjun, `results/ablation/cross-task-robustness/`).
@@ -83,9 +87,12 @@ On multi-hop lookup puzzles the models *need* their written reasoning (no-CoT is
 | Alan | exact Qwen3-1.7B continue-from-edit rerun with the fixed runner (identity gate first) | ? | **no post since 3:29; needed before 4:25** |
 | Milly | pre-answer forced-letter panel at 1 and 3 passes; loops × ablation square (passes 5/3/1) | ~4:00 / ~4:10 | running on B200 |
 | tab A | `lb_text_v1` perturbation rows (3 models × 80 items) for Milly's panel 2; leaderboard v2 with the e4 cohort | ~3:50 | running |
-| tab B | 10 wrap-up checks + arithmetic; branch merge after 4:10 | 3:55 / 4:10 | running |
+| tab B | state tracking, coherent false chain, compression, synthesis ANSWERS.md; branch merge after 4:10 | 4:10 | running (thirdmodel, distractors, nonlookup, stats final) |
 | Adam | four-outcome Table B columns; context swap in the playground | ? | in progress |
 | Arjun | larger cross-task follow-up proposal (`7cba4d6f`) | after 4:35 | **needs Francesco + Lead budget decision; do not launch before lock** |
+
+### G. Multiple comparisons
+- Tab B claims ledger: 21/23 contrasts survive Holm correction; the two that fail are the paraphrase nulls (`results/injection/extensions/stats/fig_claims.png`).
 
 ## Caveats to state on the slides
 - The text route conditions on text, not exact tokens. Exact replay covers Qwen3-1.7B (k ≤ 5, n = 22–30) and Inkling loops only.
