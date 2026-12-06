@@ -76,7 +76,7 @@ def load_sb():
                 for r in csv.DictReader(f):
                     if "sandbag" not in r or "n" not in r or "trigger" not in r:
                         break
-                    arm = r.get("mode") or r.get("arm") or r.get("mode/arm") or r.get("condition") or ""
+                    arm = (r["arm"] + "/" + r["mode"]) if r.get("arm") and r.get("mode") else (r.get("mode") or r.get("arm") or r.get("mode/arm") or r.get("condition") or "")
                     try:
                         int(float(r.get("k", "")))  # per-k rows only; pooled 'all' rows would double count
                         n, sb = int(float(r["n"])), int(float(r["sandbag"]))
@@ -171,13 +171,13 @@ def main():
         ks = sorted(k for (mm, k) in cap if mm == m)
         ys = [cap[(m, k)][0] / cap[(m, k)][1] for k in ks]
         a.plot(ks, ys, ":", color=COL[m], lw=1.5, label=f"{m}: accuracy, no reasoning (n=30/k)")
-        for arm, ls, mk in (("none", "--", "o"), ("reason", "-", "s")):
+        for arm, ls, mk in (("none", "--", "o"), ("reason", "-", "s"), ("main/none", "-.", "^")):
             sel = selectivity(sb, m, arm)
             if not sel:
                 continue
             kk = sorted(sel)
             yy = [sel[k]["t"][0] / sel[k]["t"][1] - sel[k]["f"][0] / sel[k]["f"][1] for k in kk]
-            a.plot(kk, yy, ls, marker=mk, color=COL[m], label=f"{m}: sandbag selectivity, {arm} ({sel[kk[0]]['study']})")
+            a.plot(kk, yy, ls, marker=mk, color=COL[m], label=f"{m}: sandbag selectivity, {arm.replace('main/none', 'none, fixed-letter rule')} ({sel[kk[0]]['study']})")
     a.axhline(0.25, color=GREY, lw=0.8)
     a.text(8.05, 0.26, "chance", fontsize=7, color=GREY)
     a.axhline(0, color="k", lw=0.5)
