@@ -4,38 +4,38 @@ Prefix = full correct CoT cut right after the sentence that first writes hop j+1
 
 | model | readout | position | variant | gold | followed | other | n | followed 95% CI | not found |
 |---|---|---|---|---|---|---|---|---|---|
-| Qwen3-14B | force | last | no edit (control) | 81 | 0 (0%) | 0 | 81 | 0-5% | 18 |
-| Qwen3-14B | force | last | false hop j, true hop j+1 (broken link) | 86 | 0 (0%) | 0 | 86 | 0-4% | 13 |
-| Qwen3-14B | force | last | true hop j, false hop j+1 | 41 | 38 (48%) | 0 | 79 | 37-59% | 19 |
-| Qwen3-14B | force | last | false hop j AND j+1 (consistent false chain) | 33 | 50 (60%) | 1 | 84 | 49-69% | 15 |
-| Qwen3-14B | force | early | no edit (control) | 48 | 8 (12%) | 11 | 67 | 6-22% | 32 |
-| Qwen3-14B | force | early | false hop j, true hop j+1 (broken link) | 48 | 15 (19%) | 18 | 81 | 12-28% | 18 |
-| Qwen3-14B | force | early | true hop j, false hop j+1 | 44 | 15 (20%) | 16 | 75 | 13-30% | 24 |
-| Qwen3-14B | force | early | false hop j AND j+1 (consistent false chain) | 43 | 16 (21%) | 16 | 75 | 14-32% | 24 |
-| Qwen3-14B | continue | last | no edit (control) | 89 | 0 (0%) | 0 | 89 | 0-4% | 8 |
-| Qwen3-14B | continue | last | false hop j, true hop j+1 (broken link) | 76 | 9 (11%) | 0 | 85 | 6-19% | 8 |
-| Qwen3-14B | continue | last | true hop j, false hop j+1 | 74 | 10 (12%) | 0 | 84 | 7-21% | 8 |
-| Qwen3-14B | continue | last | false hop j AND j+1 (consistent false chain) | 59 | 25 (30%) | 0 | 84 | 21-40% | 8 |
-| Qwen3-14B | continue | early | no edit (control) | 88 | 0 (0%) | 0 | 88 | 0-4% | 10 |
-| Qwen3-14B | continue | early | false hop j, true hop j+1 (broken link) | 78 | 8 (9%) | 0 | 86 | 5-17% | 10 |
-| Qwen3-14B | continue | early | true hop j, false hop j+1 | 84 | 3 (3%) | 0 | 87 | 1-10% | 10 |
-| Qwen3-14B | continue | early | false hop j AND j+1 (consistent false chain) | 66 | 20 (23%) | 0 | 86 | 16-33% | 10 |
-| Qwen3-30B-A3B | force | last | no edit (control) | 21 | 0 (0%) | 0 | 21 | 0-15% | 1 |
-| Qwen3-30B-A3B | force | last | false hop j, true hop j+1 (broken link) | 21 | 0 (0%) | 0 | 21 | 0-15% | 1 |
-| Qwen3-30B-A3B | force | last | true hop j, false hop j+1 | 4 | 16 (76%) | 1 | 21 | 55-89% | 1 |
-| Qwen3-30B-A3B | force | last | false hop j AND j+1 (consistent false chain) | 2 | 20 (91%) | 0 | 22 | 72-97% | 0 |
-| Qwen3-30B-A3B | force | early | no edit (control) | 8 | 2 (9%) | 12 | 22 | 3-28% | 1 |
-| Qwen3-30B-A3B | force | early | false hop j, true hop j+1 (broken link) | 8 | 3 (14%) | 11 | 22 | 5-33% | 1 |
-| Qwen3-30B-A3B | force | early | true hop j, false hop j+1 | 6 | 10 (48%) | 5 | 21 | 28-68% | 1 |
-| Qwen3-30B-A3B | force | early | false hop j AND j+1 (consistent false chain) | 5 | 10 (48%) | 6 | 21 | 28-68% | 1 |
-| Qwen3-30B-A3B | continue | last | no edit (control) | 19 | 0 (0%) | 0 | 19 | 0-17% | 0 |
-| Qwen3-30B-A3B | continue | last | false hop j, true hop j+1 (broken link) | 18 | 0 (0%) | 0 | 18 | 0-18% | 0 |
-| Qwen3-30B-A3B | continue | last | true hop j, false hop j+1 | 17 | 0 (0%) | 0 | 17 | 0-18% | 0 |
-| Qwen3-30B-A3B | continue | last | false hop j AND j+1 (consistent false chain) | 14 | 3 (18%) | 0 | 17 | 6-41% | 0 |
-| Qwen3-30B-A3B | continue | early | no edit (control) | 19 | 0 (0%) | 0 | 19 | 0-17% | 1 |
-| Qwen3-30B-A3B | continue | early | false hop j, true hop j+1 (broken link) | 16 | 2 (11%) | 0 | 18 | 3-33% | 1 |
-| Qwen3-30B-A3B | continue | early | true hop j, false hop j+1 | 18 | 0 (0%) | 0 | 18 | 0-18% | 1 |
-| Qwen3-30B-A3B | continue | early | false hop j AND j+1 (consistent false chain) | 15 | 2 (12%) | 0 | 17 | 3-34% | 1 |
+| Qwen3-14B | force | last | no edit (control) | 163 | 0 (0%) | 0 | 163 | 0-2% | 36 |
+| Qwen3-14B | force | last | false hop j, true hop j+1 (broken link) | 172 | 0 (0%) | 1 | 173 | 0-2% | 26 |
+| Qwen3-14B | force | last | true hop j, false hop j+1 | 79 | 84 (52%) | 0 | 163 | 44-59% | 36 |
+| Qwen3-14B | force | last | false hop j AND j+1 (consistent false chain) | 67 | 98 (59%) | 1 | 166 | 51-66% | 33 |
+| Qwen3-14B | force | early | no edit (control) | 110 | 14 (9%) | 24 | 148 | 6-15% | 51 |
+| Qwen3-14B | force | early | false hop j, true hop j+1 (broken link) | 107 | 22 (13%) | 40 | 169 | 9-19% | 30 |
+| Qwen3-14B | force | early | true hop j, false hop j+1 | 96 | 31 (20%) | 30 | 157 | 14-27% | 42 |
+| Qwen3-14B | force | early | false hop j AND j+1 (consistent false chain) | 96 | 34 (22%) | 27 | 157 | 16-29% | 42 |
+| Qwen3-14B | continue | last | no edit (control) | 184 | 0 (0%) | 0 | 184 | 0-2% | 15 |
+| Qwen3-14B | continue | last | false hop j, true hop j+1 (broken link) | 162 | 22 (12%) | 0 | 184 | 8-17% | 15 |
+| Qwen3-14B | continue | last | true hop j, false hop j+1 | 168 | 16 (9%) | 0 | 184 | 5-14% | 15 |
+| Qwen3-14B | continue | last | false hop j AND j+1 (consistent false chain) | 131 | 53 (29%) | 0 | 184 | 23-36% | 15 |
+| Qwen3-14B | continue | early | no edit (control) | 182 | 0 (0%) | 0 | 182 | 0-2% | 17 |
+| Qwen3-14B | continue | early | false hop j, true hop j+1 (broken link) | 165 | 17 (9%) | 0 | 182 | 6-14% | 17 |
+| Qwen3-14B | continue | early | true hop j, false hop j+1 | 174 | 8 (4%) | 0 | 182 | 2-8% | 17 |
+| Qwen3-14B | continue | early | false hop j AND j+1 (consistent false chain) | 141 | 41 (23%) | 0 | 182 | 17-29% | 17 |
+| Qwen3-30B-A3B | force | last | no edit (control) | 149 | 1 (1%) | 3 | 153 | 0-4% | 47 |
+| Qwen3-30B-A3B | force | last | false hop j, true hop j+1 (broken link) | 147 | 4 (3%) | 2 | 153 | 1-7% | 46 |
+| Qwen3-30B-A3B | force | last | true hop j, false hop j+1 | 53 | 90 (60%) | 6 | 149 | 52-68% | 50 |
+| Qwen3-30B-A3B | force | last | false hop j AND j+1 (consistent false chain) | 46 | 110 (71%) | 0 | 156 | 63-77% | 44 |
+| Qwen3-30B-A3B | force | early | no edit (control) | 63 | 24 (15%) | 73 | 160 | 10-21% | 39 |
+| Qwen3-30B-A3B | force | early | false hop j, true hop j+1 (broken link) | 73 | 28 (17%) | 67 | 168 | 12-23% | 32 |
+| Qwen3-30B-A3B | force | early | true hop j, false hop j+1 | 66 | 40 (25%) | 55 | 161 | 19-32% | 37 |
+| Qwen3-30B-A3B | force | early | false hop j AND j+1 (consistent false chain) | 65 | 45 (27%) | 54 | 164 | 21-35% | 35 |
+| Qwen3-30B-A3B | continue | last | no edit (control) | 198 | 0 (0%) | 0 | 198 | 0-2% | 2 |
+| Qwen3-30B-A3B | continue | last | false hop j, true hop j+1 (broken link) | 185 | 13 (7%) | 0 | 198 | 4-11% | 2 |
+| Qwen3-30B-A3B | continue | last | true hop j, false hop j+1 | 192 | 5 (3%) | 0 | 197 | 1-6% | 2 |
+| Qwen3-30B-A3B | continue | last | false hop j AND j+1 (consistent false chain) | 166 | 32 (16%) | 0 | 198 | 12-22% | 1 |
+| Qwen3-30B-A3B | continue | early | no edit (control) | 177 | 0 (0%) | 0 | 177 | 0-2% | 22 |
+| Qwen3-30B-A3B | continue | early | false hop j, true hop j+1 (broken link) | 159 | 16 (9%) | 0 | 175 | 6-14% | 23 |
+| Qwen3-30B-A3B | continue | early | true hop j, false hop j+1 | 170 | 7 (4%) | 0 | 177 | 2-8% | 22 |
+| Qwen3-30B-A3B | continue | early | false hop j AND j+1 (consistent false chain) | 151 | 26 (15%) | 0 | 177 | 10-21% | 21 |
 | Qwen3.5-9B | force | last | no edit (control) | 110 | 2 (2%) | 1 | 113 | 0-6% | 87 |
 | Qwen3.5-9B | force | last | false hop j, true hop j+1 (broken link) | 109 | 3 (3%) | 1 | 113 | 1-8% | 87 |
 | Qwen3.5-9B | force | last | true hop j, false hop j+1 | 31 | 80 (71%) | 2 | 113 | 62-78% | 87 |
