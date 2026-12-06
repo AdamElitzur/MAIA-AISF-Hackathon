@@ -1,9 +1,9 @@
 ---
 title: Arjun: score same-index CoT interventions
-status: open
+status: claimed
 lane: ablation
-owner: -
-branch: -
+owner: arjun-codex
+branch: arjun/ablation
 created: 2026-12-06 named team assignments
 result: -
 ---
