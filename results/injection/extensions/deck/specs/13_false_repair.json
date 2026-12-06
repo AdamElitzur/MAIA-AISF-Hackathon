@@ -529,7 +529,7 @@
    }
   ],
   "footer": "Text route, T=0, rule-based labels. Inkling 3 passes and Qwen3-32B, synthetic cohorts. Source: results/injection/extensions/dynamics/. The plotted bars come from a partial snapshot; use the relabel counts.",
-  "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 15/888 and 23/877. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics. Definition: 'no correction word' means our keyword classifier found no explicit correction phrase in the continuation although the answer was right (12.9% of 1,109 Inkling rows). This is a looser label than the team's 'silent recovery' classifier, which labels 3 of 3,619 single-false-step rows; the two do not conflict. Full title before shortening: Repair after a false step is explicit but not always."
+  "notes": "This slide shows the original dynamics figure, which was drawn from a partial shard snapshot and is superseded. The headline 'about 98% corrected' there is wrong as a general claim; do not quote it without the hop count. On the full shards Inkling ends on the false answer after a single false step in 65/1,109 rows and after a re-imposed one in 206/1,105; Qwen3-32B in 20/1,120 and 36/1,110. Rule labels, no judge. Reproduce: python -m src.cot.ext.dynamics --out results/injection/extensions/dynamics. Definition: 'no correction word' means our keyword classifier found no explicit correction phrase in the continuation although the answer was right (12.9% of 1,109 Inkling rows). This is a looser label than the team's 'silent recovery' classifier, which labels 3 of 3,619 single-false-step rows; the two do not conflict. Full title before shortening: Repair after a false step is explicit but not always."
  },
  {
   "type": "figure",
@@ -563,7 +563,7 @@
  {
   "type": "figure",
   "kicker": "EXTENSIONS · false statements and repair · k7",
-  "title": "The k=7 spike is about step placement",
+  "title": "The 7-hop spike is about step placement",
   "body": "Inkling follows a single false step 60/262 when it lands in the first derivation, but only 1/247 after the answer is written.",
   "image": "results/injection/extensions/k7/fig_k7.png",
   "stats": [
