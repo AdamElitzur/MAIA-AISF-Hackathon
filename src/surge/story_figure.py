@@ -53,7 +53,7 @@ a.axvspan(4.5, 8.5, color="#eeeeee", zorder=0)
 a.set_xlabel("Hops needed (k)"); a.set_ylabel("Accuracy (%)"); a.set_ylim(0, 108); a.set_xticks(range(1, 9))
 a.set_title("A. Written reasoning is needed from ~5 hops", loc="left", fontweight="bold")
 a.legend(loc="lower left", frameon=False)
-a.text(0.99, 0.99, "text route, OpenRouter prefill\nsynthetic hop puzzles, 4-way MC\nn=30 items per point", transform=a.transAxes, ha="right", va="top", fontsize=16, color=GREY)
+a.text(0.99, 0.58, "text route, OpenRouter prefill\nsynthetic hop puzzles, 4-way MC\nn=30 items per point", transform=a.transAxes, ha="right", va="top", fontsize=16, color=GREY)
 
 # B
 b = ax[0, 1]
@@ -99,7 +99,7 @@ for j, (lab, v) in enumerate(D.items()):
         x = i + (j - 1) * w
         e.bar(x, 100 * k / n, w * 0.92, color=cols[j], edgecolor=IK if j == 1 else cols[j], lw=2, label=lab if i == 0 else None)
         e.text(x, 100 * k / n + 1.5, f"{k}/{n}", ha="center", fontsize=15)
-e.axhline(20, color="k", ls=":", lw=2); e.text(1.45, 21.5, "chance 20%", ha="right", fontsize=15)
+e.axhline(20, color="k", ls=":", lw=2); e.text(0.5, 21.5, "chance 20%", ha="center", fontsize=15, bbox=dict(fc="white", ec="none", pad=1))
 e.set_xticks([0, 1]); e.set_xticklabels(["Read with 1 pass", "Read with 3 passes"])
 e.set_ylabel("Accuracy, 50% of CoT cut (%)"); e.set_ylim(0, 100)
 e.set_title("D. More loops finish the unwritten hops silently", loc="left", fontweight="bold")
