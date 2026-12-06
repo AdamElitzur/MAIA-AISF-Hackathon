@@ -108,7 +108,8 @@ def assemble(shards):
             if score['status'] == 'ok' and score['eligible']:
                 answer = answer if isinstance(answer, str) and answer in item['options'] else None
                 correct = answer == item['gold']
-                if correct != (score['outcome'] == 'gold') or (answer is None and score['outcome'] != 'parse_fail'):
+                if (correct != (score['outcome'] == 'gold')
+                        or (answer is None and score['outcome'] != 'parse_fail')):
                     raise ValueError(f'{key} {arm}: gold outcome mismatch')
                 outcomes[arm] = (answer, correct, bool(entity.search(edit['edited_text'])))
         if len(masks) > 1:
@@ -145,7 +146,7 @@ def statistics(cohort, draws, seed):
                            estimate=mean(values) if values else None, ci_lo=lo, ci_hi=hi,
                            n=len(values), attempted=len(cohort), missing=len(cohort) - len(available),
                            items_with_parse_failure=len(available) - len(parsed),
-                           count=sum(values) if not metric.endswith('_minus_full') and '_minus_' not in metric else None)
+                           count=sum(values) if '_minus_' not in metric else None)
 
 
 def report(entries, draws, seed):
@@ -183,7 +184,7 @@ def plot(rows, output):
             for series, (metric, label) in enumerate(selection):
                 group = [row for row in rows if row['model'] == model and row['metric'] == metric
                          and row['experiment'] == ('placeholder' if i == 0 else 'truncation')
-                         and row['estimand'] == 'parsed_pairs'
+                         and row['estimand'] == 'parse_fail_as_incorrect'
                          and row['hop_count'] is not None and row['estimate'] is not None]
                 x = [row['hop_count'] + (series - 1) * .08 for row in group]
                 points = [row['estimate'] for row in group]
@@ -195,7 +196,7 @@ def plot(rows, output):
             ax.grid(axis='y', alpha=.22)
             ax.legend(loc='lower left', fontsize=8)
             if i == 1:
-                ax.set_xlabel('Reasoning hops and complete items')
+                ax.set_xlabel('Reasoning hops and attempted items with all responses')
     figure.savefig(output, dpi=170)
     plt.close(figure)
 
