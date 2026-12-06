@@ -18,7 +18,7 @@ Terms used here. **Chain of thought (CoT)**: the step-by-step reasoning a model 
 
 **7. Single seed.** Temperature 0.7 with three seeds reproduces cut-vs-fresh. Inkling: +35 [+24, +48], 32 items. Qwen: +32 [+18, +47]. Greedy decoding had given +41 and +34 on the same items (temp/).
 
-**8. Item clustering and post-hoc arms.** Some cell intervals are Wilson intervals on rows, but items repeat, so those intervals are too narrow. stats/ re-ran the paired contrasts with an item-clustered bootstrap. 21 of 23 tests survive Holm correction, and the 2 that fail are claims of no change. The reduction-sentence and arithmetic zero-steps-left arms were added after the fact. The reduction effect holds in 3 of 4 models (Qwen3.5-9B: +3 [−8, +15]).
+**8. Item clustering and post-hoc arms.** Some cell intervals count repeated rows from the same item, so they are too narrow (see the intervals question in section 2). The reduction-sentence and arithmetic zero-steps-left arms were added after the fact. The reduction effect holds in 3 of 4 models (Qwen3.5-9B: +3 [−8, +15]).
 
 **9. Stale numbers, now corrected.** An early figure said "~98% of false steps corrected". That ran on a partial snapshot. Current rows: Inkling repairs explicitly in 81.2% [78.8, 83.4] of rows, repairs silently in 12.9% and follows the false step in 5.9% (n = 1,109; relabel/). Most corrections at k ≤ 5 are of edits that land after the model has already written the answer once: 4/570 followed. Edits that land in the first derivation are followed 60/262 (22.9% [18.2, 28.4]; k7/). Scoring itself checks out. A hand-read of 96 raw rows found 0 parsing or labelling errors (upper bound 3.8%). An automated re-score of 13,433 rows found 0 mismatches (handcheck/).
 
@@ -30,7 +30,7 @@ Terms used here. **Chain of thought (CoT)**: the step-by-step reasoning a model 
 
 **Your model repairs errors, so isn't the reasoning unimportant?** No. A repair re-reads the fact from the prompt, and that needs the facts to be visible. With facts hidden, a false last step and no edit both sit near chance: 15-22% vs 13-21% (tab e4). Swap the context fact and the answer flips while every written step stays true: 102/102 (Qwen3-14B). Repair is also weaker than it first looked: Inkling follows 22.9% of edits placed in its first derivation.
 
-**Does the monitor only work because you planted the errors?** Largely, yes. The prompt fact-check catches 323/323 Inkling and 41/41 Qwen steered answers. But a steered continuation restates the false link last, so this is close to true by construction (redteam/). On self-consistent false chains, recall drops to 17/21 and 27/36. Just before a forced answer, every monitor is at chance. No monitor has been tested on natural errors.
+**Does the monitor only work because you planted the errors?** Largely, yes. The prompt fact-check catches 323/323 Inkling and 41/41 Qwen steered answers. But a steered continuation restates the false link last, so this is close to true by construction (redteam/). On self-consistent false chains, recall drops to 17/21 and 27/36. Just before a forced answer, every monitor is at chance. On arithmetic, a recompute monitor misses every wrong answer whose written reasoning is correct: Inkling 0/33, Qwen 1/73 (compmonitor/). No monitor has been tested on natural errors.
 
 **What about models that reason in hidden passes?** Inkling can loop its layers. Read with 3 passes, the same pre-answer text gives 57/80 correct vs 31/80 at 1 pass (exact Inkling; chance is 20/80 for this cohort; Milly). Extra passes finish hops that were never written. The full square of 1, 3 and 5 passes was still running at writing time.
 
@@ -42,9 +42,9 @@ Terms used here. **Chain of thought (CoT)**: the step-by-step reasoning a model 
 
 **Can a coherent lie survive?** Yes. Two consistent false steps steer 21/80 (Inkling) and 36/102 (Qwen3-32B), vs 0/80 and 6/103 for one step. In Qwen3.5-9B the rate is 156/224 (tab e4).
 
-**Would sampling change anything?** Not the cut-vs-fresh gap (limit 7). Answers after a cut are less stable across seeds than fresh answers: agreement 0.79-0.81 vs 0.93-0.99.
+**Are your intervals too narrow, given the many rows per item?** Some cell intervals are. The paired claims were re-run with an item-clustered bootstrap, and 21 of 23 survive Holm correction. Keeping only one row per item changes nothing. For example, Inkling follows a re-imposed false step in 69/359 items (19.2%), and the pooled rate is 18.6% (stats/).
 
-**Do the forced-answer numbers hold at the exact route for continuation?** We do not know. The rerun with the fixed runner did not land before the cutoff.
+**Does correction during continued reasoning hold inside hidden thinking?** We do not know. The exact rerun with the fixed runner had not landed when this was written.
 
 **Does any of this transfer to frontier models with hidden reasoning?** We do not know. gpt-oss-20b blocked our edits, and we tested no closed model.
 
