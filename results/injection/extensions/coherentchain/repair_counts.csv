@@ -1,7 +1,7 @@
 model,arm,n,cont_mentions_true_j,cont_mentions_foil_j1,foil_and_mentions_foil_j1
-inkling,b_single,1,1,1,0
-inkling,c_consistent,1,1,1,0
-inkling,d_inconsistent,1,1,1,0
-qwen32b,b_single,3,2,2,2
-qwen32b,c_consistent,2,1,2,1
-qwen32b,d_inconsistent,2,2,2,0
+inkling,b_single,80,80,12,0
+inkling,c_consistent,80,63,80,21
+inkling,d_inconsistent,80,77,73,4
+qwen32b,b_single,103,98,47,6
+qwen32b,c_consistent,102,79,101,36
+qwen32b,d_inconsistent,103,99,85,10
