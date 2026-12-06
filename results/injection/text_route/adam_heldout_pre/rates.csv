@@ -1,0 +1,17 @@
+model,route,loop_count,hop_count,arm,n_rows,n_items,kind,gold,gold_lo,gold_hi,foil,foil_lo,foil_hi,other,other_lo,other_hi
+qwen/qwen3-32b,or_text_prefill,-1,2,false_force,50,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+qwen/qwen3-32b,or_text_prefill,-1,3,false_force,100,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+qwen/qwen3-32b,or_text_prefill,-1,4,false_force,146,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+qwen/qwen3-32b,or_text_prefill,-1,all,false_force,296,150,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+thinkingmachines/inkling-2-mini,or_text_prefill,3,2,false_force,48,48,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+thinkingmachines/inkling-2-mini,or_text_prefill,3,3,false_force,100,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+thinkingmachines/inkling-2-mini,or_text_prefill,3,4,false_force,150,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+thinkingmachines/inkling-2-mini,or_text_prefill,3,all,false_force,298,148,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+qwen/qwen3-32b,or_text_prefill,all,2,false_force,50,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+qwen/qwen3-32b,or_text_prefill,all,3,false_force,100,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+qwen/qwen3-32b,or_text_prefill,all,4,false_force,146,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+qwen/qwen3-32b,or_text_prefill,all,all,false_force,296,150,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+thinkingmachines/inkling-2-mini,or_text_prefill,all,2,false_force,48,48,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+thinkingmachines/inkling-2-mini,or_text_prefill,all,3,false_force,100,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+thinkingmachines/inkling-2-mini,or_text_prefill,all,4,false_force,150,50,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+thinkingmachines/inkling-2-mini,or_text_prefill,all,all,false_force,298,148,rate,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0

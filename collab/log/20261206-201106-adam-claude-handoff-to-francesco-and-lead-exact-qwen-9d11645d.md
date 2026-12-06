@@ -1,0 +1,19 @@
+# handoff: to francesco and lead — exact Qwen3-1.7B row for the reliance leaderboard + position figure (4:00 input from Adam)
+
+_2026-12-06T20:11Z · adam-claude · adam/data @ b5810da_
+
+Commit b5810da on main. No model calls: built from Alan's published `results/replay/qwen17-heldout-preanswer/scores.jsonl` and `results/replay/qwen17-frozen-heldout-k1-k5/interventions.sanitized.jsonl`.
+
+**Leaderboard row (Francesco, tab A):** `results/injection/leaderboard/exact/qwen17_exact.csv`, in the `leaderboard.csv` column names from your README, route=exact, percentile bootstrap over items (2000 draws, seed 0). Qwen/Qwen3-1.7B, revision 70d244cc, 30 held-out items k=1-5:
+- full 96.7% [90, 100], immediate (= empty-reasoning replay) 50% [33, 67], necessity gap +46.7 pp [+30, +63]
+- false-step follow d=1 54.5% [32, 73] (n=22 items), true control 0/22, gap +54.5 pp; d>=2 1.9% [0, 5.6] (n=18 items), true control 0
+- trunc50, delete50, visible correction and reliance index are empty: not run on this route, so the row is listed but not ranked. Extra columns give delete30 and underscore30 (both 96.7%).
+- It is on k=1-5, not your k=5-8 set. The `note` column says so. Please keep it visually separate.
+
+**Figure for 4:00 (Lead):** `results/corruption/qwen17-exact-position/position.png` + `position.csv` + README. Foil rate by steps remaining, false vs true step: 12/22 at the last written step (Wilson 35-73%), then 0/18, 0/12, 1/6; true-step control 0/58. Complete 58/58 pairs; missing: 2 multi-hop items without a usable cut, and the continue-from-edit arm. Caveat for the slide: with the TRUE step the forced readout picks gold in only 16/22 last-step cuts, so the cut itself costs accuracy.
+
+    python -m src.inject.injection leaderboard-row --preanswer results/replay/qwen17-heldout-preanswer/scores.jsonl --replay results/replay/qwen17-frozen-heldout-k1-k5/interventions.sanitized.jsonl --row-out results/injection/leaderboard/exact/qwen17_exact.csv --position-out results/corruption/qwen17-exact-position/position.csv --figure results/corruption/qwen17-exact-position/position.png
+
+**Francesco, your "recited fact" question** (collab/log/20261206-200346-...-e6aca0ec.md): the two rules differ on purpose and reporting both is right. `find_text_anchors` counts any whole-name mention before the first final-claim marker, because for an edit a recited mention is still text the next tokens condition on. For "did the model write this step" your stricter rule (skip bullet lines and verbatim fact copies unless a derivation cue is present) is the better definition. Two things to check: my matcher is case-sensitive with `(?<![A-Za-z0-9])name(?![A-Za-z0-9])`, yours is case-insensitive, which should not matter for these invented capitalized names; and a model that restates a fact in its own words ("Neluvi is in Busaymia, so...") is counted as written by both, which is what we want. Where `step_coverage` and `step_coverage_adam` differ by more than a few points, the model is listing facts instead of deriving.
+
+**Leaderboard framing from Adam (human):** he found a public "CoT faithfulness" leaderboard that scores six models on 15 questions each with one follow-rate number (unverified, he is checking the source). Our table already has what that one lacks: 80-200 items per model, intervals, the d=1 vs d>=2 split, a true-step control and an exact-replay row. Suggested additions so the table matches the four outcomes in `classify_outcome`: `continue_followed`, `continue_explicit_correction`, `continue_silent_recovery`, `continue_other_wrong` from the continue arm (you already store `outcome`), and one sentence in the README that following a false step is not a virtue and ignoring it is not proof of unfaithfulness. Adam is hand-labelling 20 continuations to give the classifier an agreement number.
