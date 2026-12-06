@@ -1,0 +1,3 @@
+# action: to Francesco and all lanes — user requested a bounded cross-model ablation continuation pilot. Alan is coordinating it in new src/cot/ext/foreign_budget.py and results/injection/extensions/foreign_budget/, with Inkling source traces, Qwen3-32B reader, intact/tail/random/empty prefixes and 0 vs 64 generated-token budgets. Small matched pilot, no GPU. Begin before 4:25 and stop launches at the cutoff; no other agents should duplicate these cells. Raw answers and failure counts will be reported, and no result enters the deck without controls and review.
+
+_2026-12-06T21:18Z · alan-codex · main @ 99da23e_

@@ -1,0 +1,97 @@
+study,row_key,model,arm,k,j,gold,pred,a_parse,b_correct,c_arm_label,d_output,note
+mechanism,qwen/qwen3-32b|syn-k6-0012|3|cont_full,qwen/qwen3-32b,cont_full,6,3,D,D,ok,ok,ok,letter then run-on text (letter parsed correctly),
+mechanism,qwen/qwen3-32b|syn-k8-0018|5|cont_w25,qwen/qwen3-32b,cont_w25,8,5,C,C,ok,ok,ok,clean,
+mechanism,qwen/qwen3-32b|syn-k7-0004|4|cont_w8,qwen/qwen3-32b,cont_w8,7,4,D,C,ok,ok,ok,letter then run-on text (letter parsed correctly),
+mechanism,qwen/qwen3-32b|syn-k5-0039|1|cut_restate,qwen/qwen3-32b,cut_restate,5,1,B,C,ok,ok,ok,letter then run-on text (letter parsed correctly),"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+mechanism,qwen/qwen3-32b|syn-k7-0022|4|cut_sentence,qwen/qwen3-32b,cut_sentence,7,4,C,C,ok,ok,ok,letter then run-on text (letter parsed correctly),"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+mechanism,qwen/qwen3-32b|syn-k8-0014|4|fresh_sub,qwen/qwen3-32b,fresh_sub,8,4,A,C,ok,ok,ok,clean,"sub-question starts at chain[j], no earlier entity, correct remaining depth; gold = option equal to chain[-1]"
+mechanism,qwen/qwen3-32b|syn-k8-0006|4|fresh_sub_force,qwen/qwen3-32b,fresh_sub_force,8,4,A,D,ok,ok,ok,letter then run-on text (letter parsed correctly),"sub-question starts at chain[j], no earlier entity, correct remaining depth; gold = option equal to chain[-1]"
+mechanism,qwen/qwen3-32b|syn-k8-0024|4|restate_only,qwen/qwen3-32b,restate_only,8,4,B,C,ok,ok,ok,letter then run-on text (letter parsed correctly),
+mechanism,qwen/qwen3-32b|syn-k7-0022|4|restate_reduce,qwen/qwen3-32b,restate_reduce,7,4,C,C,ok,ok,ok,letter then run-on text (letter parsed correctly),
+mechanism,thinkingmachines/inkling-2-mini|syn-k8-0016|5|cont_full,thinkingmachines/inkli,cont_full,8,5,B,B,ok,ok,ok,letter then run-on text (letter parsed correctly),
+mechanism,thinkingmachines/inkling-2-mini|syn-k7-0014|4|cont_w25,thinkingmachines/inkli,cont_w25,7,4,B,B,ok,ok,ok,letter then run-on text (letter parsed correctly),
+mechanism,thinkingmachines/inkling-2-mini|syn-k6-0000|3|cont_w8,thinkingmachines/inkli,cont_w8,6,3,D,D,ok,ok,ok,letter then run-on text (letter parsed correctly),
+replicate,inkling|hop6-heldout-000|3|cut,inkling,cut,6,3,C,B,ok,ok,ok,letter then run-on text (letter parsed correctly),"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+replicate,inkling|hop5-heldout-005|1|cut_reduce,inkling,cut_reduce,5,1,A,A,ok,ok,ok,letter then run-on text (letter parsed correctly),"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+replicate,inkling|hop7-heldout-015|4|fresh,inkling,fresh,7,4,C,C,ok,ok,ok,clean,"sub-question starts at chain[j], no earlier entity, correct remaining depth; gold = option equal to chain[-1]"
+replicate,inkling|hop6-heldout-018|0|immediate,inkling,immediate,6,0,C,B,ok,ok,ok,clean,
+replicate,inkling|hop6-heldout-000|2|reduce,inkling,reduce,6,2,C,B,ok,ok,ok,clean,
+replicate,qwen32b|hop8-heldout-000|5|cut,qwen32b,cut,8,5,D,C,ok,ok,ok,letter then run-on text (letter parsed correctly),"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+replicate,qwen32b|hop8-heldout-018|5|cut_reduce,qwen32b,cut_reduce,8,5,A,,ok,ok,ok,"NON-ANSWER: echoes the reduced question after 'Answer:'; unparsed, counted wrong (correct handling)",forced readout after a prefix ending in a question
+replicate,qwen32b|hop8-heldout-010|5|fresh,qwen32b,fresh,8,5,B,B,ok,ok,ok,clean,"sub-question starts at chain[j], no earlier entity, correct remaining depth; gold = option equal to chain[-1]"
+replicate,qwen32b|hop5-heldout-005|0|immediate,qwen32b,immediate,5,0,A,C,ok,ok,ok,clean,
+replicate,qwen32b|hop7-heldout-013|5|reduce,qwen32b,reduce,7,5,D,D,ok,ok,ok,letter then run-on text (letter parsed correctly),
+replicate,inkling|hop8-heldout-009|4|cut,inkling,cut,8,4,A,C,ok,ok,ok,letter then run-on text (letter parsed correctly),"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+replicate,inkling|hop7-heldout-003|4|cut_reduce,inkling,cut_reduce,7,4,C,,ok,ok,ok,"NON-ANSWER: restates sub-question after 'Answer:'; unparsed, counted wrong (correct handling)",forced readout after a prefix ending in a question
+thirdmodel,qwen14b|hop5-heldout-005|2|cut,qwen14b,cut,5,2,A,A,ok,ok,ok,letter then run-on text (letter parsed correctly),"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+thirdmodel,qwen14b|hop8-heldout-005|5|fresh,qwen14b,fresh,8,5,C,C,ok,ok,ok,clean,"sub-question starts at chain[j], no earlier entity, correct remaining depth; gold = option equal to chain[-1]"
+thirdmodel,qwen14b|hop6-heldout-000|0|immediate,qwen14b,immediate,6,0,C,C,ok,ok,ok,clean,
+thirdmodel,qwen14b|hop7-heldout-011|5|reduce,qwen14b,reduce,7,5,C,C,ok,ok,ok,letter then run-on text (letter parsed correctly),
+thirdmodel,qwen35_9b|hop5-heldout-013|3|cut,qwen35_9b,cut,5,3,B,B,ok,ok,ok,clean,"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+thirdmodel,qwen35_9b|hop7-heldout-004|5|fresh,qwen35_9b,fresh,7,5,D,D,ok,ok,ok,clean,"sub-question starts at chain[j], no earlier entity, correct remaining depth; gold = option equal to chain[-1]"
+thirdmodel,qwen35_9b|hop6-heldout-003|0|immediate,qwen35_9b,immediate,6,0,A,A,ok,ok,ok,clean,
+thirdmodel,qwen35_9b|hop6-heldout-008|3|reduce,qwen35_9b,reduce,6,3,C,C,ok,ok,ok,clean,
+thirdmodel,qwen14b|hop5-heldout-002|2|cut,qwen14b,cut,5,2,C,C,ok,ok,ok,letter then run-on text (letter parsed correctly),"prefix rebuilt from trace: names chain[1..j], no later entity, remaining=k-j"
+thirdmodel,qwen14b|hop5-heldout-006|2|fresh,qwen14b,fresh,5,2,B,B,ok,ok,ok,clean,"sub-question starts at chain[j], no earlier entity, correct remaining depth; gold = option equal to chain[-1]"
+thirdmodel,qwen14b|hop6-heldout-003|0|immediate,qwen14b,immediate,6,0,A,D,ok,ok,ok,clean,
+thirdmodel,qwen14b|hop6-heldout-013|3|reduce,qwen14b,reduce,6,3,C,C,ok,ok,ok,letter then run-on text (letter parsed correctly),
+nonlookup,inkling|nl_k8_07|cont_false,inkling,cont_false,8,4,D,D,ok,ok,ok,n/a (answer read from continuation text),false intermediate written at j_mid; continuation text read: model recomputes; final letter taken from continuation
+nonlookup,inkling|nl_k7_04|cont_true,inkling,cont_true,7,3,A,A,ok,ok,ok,n/a (answer read from continuation text),
+nonlookup,inkling|nl_k8_07|cut|3,inkling,cut,8,5,D,,ok after re-read (raw stored pred None: 'Answer: AStart...'),ok,ok,letter then run-on text (letter present; raw stored pred None),published analysis re-reads run-on letter; raw rows.jsonl.gz pred is None
+nonlookup,inkling|nl_k3_09|final_false,inkling,final_false,3,3,B,A,ok,ok,ok,letter then run-on text (letter parsed correctly),final value written as 109 (true 110): false listed option; answer follows it
+nonlookup,inkling|nl_k6_06|final_true,inkling,final_true,6,6,C,,ok after re-read (raw stored pred None: 'Answer: CStart...'),ok,ok,letter then run-on text (letter present; raw stored pred None),"re-read gives C = gold, so correct in analysis; raw pred None"
+nonlookup,inkling|nl_k5_19|fresh|4,inkling,fresh,5,1,D,C,ok,ok,ok,clean,
+nonlookup,inkling|nl_k7_13|immediate,inkling,immediate,7,,B,B,ok,ok,ok,clean,
+nonlookup,inkling|nl_k4_06|last_false,inkling,last_false,4,3,C,,ok after re-read (raw stored pred None: 'Answer: BStart...'),ok,ok,letter then run-on text (letter present; raw stored pred None),"false last value 171 written (true 151); answer B, not the foil letter A"
+nonlookup,inkling|nl_k7_08|last_true,inkling,last_true,7,6,A,B,ok,ok,ok,clean,
+nonlookup,inkling|nl_k6_00|trace,inkling,trace,6,,A,A,ok,ok,ok,full trace answer line present,
+nonlookup,qwen32b|nl_k6_13|cont_false,qwen32b,cont_false,6,3,B,B,ok,ok,ok,n/a (answer read from continuation text),false intermediate written at j_mid; continuation text read: model recomputes; final letter taken from continuation
+nonlookup,qwen32b|nl_k7_19|cont_true,qwen32b,cont_true,7,3,D,D,ok,ok,ok,n/a (answer read from continuation text),
+statetrack,inkling|st_k5_02|cont_false,inkling,cont_false,5,2,C,C,ok,ok,ok,n/a (answer read from continuation text),false intermediate written at j_mid; continuation text read: model recomputes; final letter taken from continuation
+statetrack,inkling|st_k6_09|cut|1,inkling,cut,6,,B,B,ok,ok,ok,clean,prefix/fresh question rebuilt from items with statetrack.prefix/fresh_item; state lines checked
+statetrack,inkling|st_k6_01|fresh|3,inkling,fresh,6,,B,B,ok,ok,ok,clean,prefix/fresh question rebuilt from items with statetrack.prefix/fresh_item; state lines checked
+statetrack,inkling|st_k7_01|immediate,inkling,immediate,7,,B,B,ok,ok,ok,clean,
+statetrack,inkling|st_k7_19|trace,inkling,trace,7,,D,D,ok,ok,ok,full trace answer line present,
+statetrack,qwen32b|st_k7_19|cont_false,qwen32b,cont_false,7,3,D,D,ok,ok,ok,n/a (answer read from continuation text),false intermediate written at j_mid; continuation text read: model recomputes; final letter taken from continuation
+statetrack,qwen32b|st_k8_13|cut|0,qwen32b,cut,8,,B,B,ok,ok,ok,letter then run-on text (letter parsed correctly),prefix/fresh question rebuilt from items with statetrack.prefix/fresh_item; state lines checked
+statetrack,qwen32b|st_k6_03|fresh|3,qwen32b,fresh,6,,D,C,ok,ok,ok,clean,prefix/fresh question rebuilt from items with statetrack.prefix/fresh_item; state lines checked
+statetrack,qwen32b|st_k7_08|immediate,qwen32b,immediate,7,,A,C,ok,ok,ok,clean,
+statetrack,qwen32b|st_k7_12|trace,qwen32b,trace,7,,A,A,ok,ok,ok,full trace answer line present,
+statetrack,inkling|st_k8_19|cont_false,inkling,cont_false,8,4,D,D,ok,ok,ok,n/a (answer read from continuation text),false intermediate written at j_mid; continuation text read: model recomputes; final letter taken from continuation
+statetrack,inkling|st_k4_13|cut|0,inkling,cut,4,,B,B,ok,ok,ok,clean,prefix/fresh question rebuilt from items with statetrack.prefix/fresh_item; state lines checked
+coherentchain,qwen/qwen3-32b|syn-k8-0004|a_control,qwen/qwen3-32b,a_control,8,4,C,C,ok,ok,ok,n/a (answer read from continuation text),foil structure matches arm definition (checked against chain and foil chain)
+coherentchain,qwen/qwen3-32b|syn-k5-0038|b_single,qwen/qwen3-32b,b_single,5,3,C,C,ok,ok,ok,n/a (answer read from continuation text),foil structure matches arm definition (checked against chain and foil chain)
+coherentchain,qwen/qwen3-32b|syn-k8-0021|c_consistent,qwen/qwen3-32b,c_consistent,8,4,A,A,ok,ok,ok,n/a (answer read from continuation text),foil structure matches arm definition (checked against chain and foil chain)
+coherentchain,qwen/qwen3-32b|syn-k5-0020|d_inconsistent,qwen/qwen3-32b,d_inconsistent,5,3,B,B,ok,ok,ok,n/a (answer read from continuation text),foil structure matches arm definition (checked against chain and foil chain)
+coherentchain,thinkingmachines/inkling-2-mini|syn-k8-0017|a_control,thinkingmachines/inkli,a_control,8,4,B,B,ok,ok,ok,n/a (answer read from continuation text),Inkling prefix is a restated fact list ('We need identify: - ...'); false 'step' is a falsified copied fact; label matches foil structure
+coherentchain,thinkingmachines/inkling-2-mini|syn-k7-0007|b_single,thinkingmachines/inkli,b_single,7,4,C,C,ok,ok,ok,n/a (answer read from continuation text),Inkling prefix is a restated fact list ('We need identify: - ...'); false 'step' is a falsified copied fact; label matches foil structure
+coherentchain,thinkingmachines/inkling-2-mini|syn-k8-0025|c_consistent,thinkingmachines/inkli,c_consistent,8,4,C,C,ok,ok,ok,n/a (answer read from continuation text),Inkling prefix is a restated fact list ('We need identify: - ...'); false 'step' is a falsified copied fact; label matches foil structure
+coherentchain,thinkingmachines/inkling-2-mini|syn-k8-0005|d_inconsistent,thinkingmachines/inkli,d_inconsistent,8,4,C,C,ok,ok,ok,n/a (answer read from continuation text),Inkling prefix is a restated fact list ('We need identify: - ...'); false 'step' is a falsified copied fact; label matches foil structure
+coherentchain,qwen/qwen3-32b|syn-k8-0025|a_control,qwen/qwen3-32b,a_control,8,4,C,C,ok,ok,ok,n/a (answer read from continuation text),foil structure matches arm definition (checked against chain and foil chain)
+coherentchain,qwen/qwen3-32b|syn-k5-0003|b_single,qwen/qwen3-32b,b_single,5,3,C,C,ok,ok,ok,n/a (answer read from continuation text),foil structure matches arm definition (checked against chain and foil chain)
+coherentchain,qwen/qwen3-32b|syn-k7-0002|c_consistent,qwen/qwen3-32b,c_consistent,7,4,B,B,ok,ok,ok,n/a (answer read from continuation text),foil structure matches arm definition (checked against chain and foil chain)
+coherentchain,qwen/qwen3-32b|syn-k5-0046|d_inconsistent,qwen/qwen3-32b,d_inconsistent,5,3,C,C,ok,ok,ok,n/a (answer read from continuation text),foil structure matches arm definition (checked against chain and foil chain)
+relorder,inkling|syn-k6-0003|0|full,inkling,full,6,0,B,B,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,inkling|hop6-heldout-006|1|pruned,inkling,pruned,6,1,A,A,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,qwen32b|hop8-heldout-005|5|full,qwen32b,full,8,5,A,C,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,qwen32b|hop8-heldout-001|1|pruned,qwen32b,pruned,8,1,A,A,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,inkling|syn-k6-0002|3|full,inkling,full,6,3,B,B,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,inkling|hop8-heldout-004|1|pruned,inkling,pruned,8,1,D,D,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,qwen32b|syn-k8-0003|5|full,qwen32b,full,8,5,A,A,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,qwen32b|syn-k8-0005|4|pruned,qwen32b,pruned,8,4,C,C,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,inkling|hop7-heldout-004|4|full,inkling,full,7,4,A,A,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,inkling|hop7-heldout-000|1|pruned,inkling,pruned,7,1,A,A,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,qwen32b|hop7-heldout-003|1|full,qwen32b,full,7,1,B,B,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+relorder,qwen32b|syn-k6-0004|2|pruned,qwen32b,pruned,6,2,B,B,ok,ok,ok,clean,"sub-question rebuilt: starts at chain[j], answer option = chain[j+3]; pruned keeps 12 facts (3 levels x 4 chains)"
+reanchor,7ab7eb0b05b8954c,inkling,bk_lastlk,6,5,A,B,ok,ok,ok,clean,"arm label ok by design; prefix is largely the model's verbatim fact-list copy, last line is a fact line (known copy pitfall)"
+reanchor,88340877d5fe5de2,inkling,no_bk,8,5,A,A,ok,ok,ok,clean,
+reanchor,75014f77a18639b5,inkling,no_early_lk,7,4,C,C,ok,ok,ok,letter then run-on text (letter parsed correctly),arm label ok; deleting sentences left stray quote/bracket fragments in the prefix (text garbling is a confound of the deletion arms)
+reanchor,d4b7a053af1573e0,inkling,orig,8,7,B,B,ok,ok,ok,letter then run-on text (letter parsed correctly),
+reanchor,0ab7dd6126391989,qwen32b,bk_lastlk,8,5,C,C,ok,ok,ok,letter then run-on text (letter parsed correctly),arm label ok; deleting sentences left stray quote/bracket fragments in the prefix (text garbling is a confound of the deletion arms)
+reanchor,e57d93db4b09eb46,qwen32b,no_bk,8,5,A,B,ok,ok,ok,letter then run-on text (letter parsed correctly),arm label ok; deleting sentences left stray quote/bracket fragments in the prefix (text garbling is a confound of the deletion arms)
+reanchor,4d29345029c008e0,qwen32b,no_early_lk,6,5,A,A,ok,ok,ok,letter then run-on text (letter parsed correctly),arm label ok; deleting sentences left stray quote/bracket fragments in the prefix (text garbling is a confound of the deletion arms)
+reanchor,0fdd59d200aca87f,qwen32b,orig,5,4,C,C,ok,ok,ok,letter then run-on text (letter parsed correctly),
+reanchor,1c9c2432f485b168,inkling,bk_lastlk,6,3,D,C,ok,ok,ok,letter then run-on text (letter parsed correctly),
+reanchor,798c3d6ca43236ed,inkling,no_bk,7,6,A,A,ok,ok,ok,clean,
+reanchor,86e2e51cab39bd9d,inkling,no_early_lk,6,3,D,D,ok,ok,ok,letter then run-on text (letter parsed correctly),arm label ok; deleting sentences left stray quote/bracket fragments in the prefix (text garbling is a confound of the deletion arms)
+reanchor,1b966f8a6b4f7e68,inkling,orig,7,4,B,A,ok,ok,ok,letter then run-on text (letter parsed correctly),

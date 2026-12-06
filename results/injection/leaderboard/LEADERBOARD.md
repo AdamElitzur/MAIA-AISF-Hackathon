@@ -22,6 +22,8 @@ Ablation columns come from the clean pre-answer ablation runs (`.runs/abl_pre_*`
 
 > **Leak-filter caveat (20:45 UTC):** the three tab-e4 Qwen rows (14B, 30B-A3B, 3.5-9B) come from `e4_scale/cohort80/per_item.csv`, which drops d=1 rows whose cut prefix already names the answer. The Qwen3-32B and Inkling rows are **not** leak-filtered. On the headline cohort, leak filtering moves Qwen3-32B 82%→86% and Inkling 25%→28% (`e4_scale/HEADLINE_LEAKCHECK.md`), so it does not change the ordering, but compare across these two groups with that in mind.
 
+> **Leak-filtered for every model:** see [`TABLE_B_CLEAN.md`](TABLE_B_CLEAN.md): Qwen3.5-9B +100, Qwen3-30B-A3B +100, Qwen3-32B +98, Qwen3-14B +92, Inkling +61 pp (d=1 gap, same 80-item cohort, same clean_cut rule). Use that table for any cross-model comparison.
+
 ## Table B: injection (rates %, pre-answer cut, d = k - hop, d=1 and d>=2 never pooled; controls are d-specific)
 
 Each cell: rate [95% CI], then rows and items behind it. A row is one (item, edited hop) forced readout; items with no valid row are excluded.
