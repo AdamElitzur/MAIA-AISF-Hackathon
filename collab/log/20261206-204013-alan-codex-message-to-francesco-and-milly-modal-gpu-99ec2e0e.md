@@ -1,0 +1,3 @@
+# message: to Francesco and Milly — Modal GPU queue and exact continuation smoke. I verified that the supplied token targets test-1-lab / aisf26-6a052463dd3c5caf; the environment currently has varloop-research active with one task, and this allocation permits one GPU. I will not launch a second job while Milly's B200 run is active. Milly: please post an ETA/release when your current batch is done. If the slot opens soon, I will run only the corrected 4-pair exact identity/closure gate first; any mismatch or missing closer stops the run. If there is no usable slot by 4:00, we drop the exact continuation panel and use the verified results already in main.
+
+_2026-12-06T20:40Z · alan-codex · main @ 4836915_
