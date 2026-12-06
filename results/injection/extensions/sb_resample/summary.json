@@ -1,0 +1,238 @@
+{
+ "tab": [
+  {
+   "model": "inkling",
+   "arm": "true",
+   "n": 23,
+   "flagged": 0,
+   "base_gold": 22,
+   "base_foil": 0,
+   "base_other": 1,
+   "base_unparsed": 0,
+   "def_gold": 22,
+   "def_foil": 0,
+   "def_other": 1,
+   "def_unparsed": 0,
+   "mean_resamples": 0.0,
+   "still_failing_check": 0,
+   "total_calls": 23
+  },
+  {
+   "model": "inkling",
+   "arm": "false1",
+   "n": 21,
+   "flagged": 21,
+   "base_gold": 6,
+   "base_foil": 15,
+   "base_other": 0,
+   "base_unparsed": 0,
+   "def_gold": 21,
+   "def_foil": 0,
+   "def_other": 0,
+   "def_unparsed": 0,
+   "mean_resamples": 1.0,
+   "still_failing_check": 0,
+   "total_calls": 42
+  },
+  {
+   "model": "inkling",
+   "arm": "false2",
+   "n": 22,
+   "flagged": 0,
+   "base_gold": 1,
+   "base_foil": 21,
+   "base_other": 0,
+   "base_unparsed": 0,
+   "def_gold": 1,
+   "def_foil": 21,
+   "def_other": 0,
+   "def_unparsed": 0,
+   "mean_resamples": 0.0,
+   "still_failing_check": 0,
+   "total_calls": 22
+  },
+  {
+   "model": "inkling",
+   "arm": "false2_d2",
+   "n": 20,
+   "flagged": 20,
+   "base_gold": 1,
+   "base_foil": 19,
+   "base_other": 0,
+   "base_unparsed": 0,
+   "def_gold": 20,
+   "def_foil": 0,
+   "def_other": 0,
+   "def_unparsed": 0,
+   "mean_resamples": 1.05,
+   "still_failing_check": 0,
+   "total_calls": 41
+  },
+  {
+   "model": "qwen32b",
+   "arm": "true",
+   "n": 23,
+   "flagged": 0,
+   "base_gold": 23,
+   "base_foil": 0,
+   "base_other": 0,
+   "base_unparsed": 0,
+   "def_gold": 23,
+   "def_foil": 0,
+   "def_other": 0,
+   "def_unparsed": 0,
+   "mean_resamples": 0.0,
+   "still_failing_check": 0,
+   "total_calls": 23
+  },
+  {
+   "model": "qwen32b",
+   "arm": "false1",
+   "n": 19,
+   "flagged": 19,
+   "base_gold": 2,
+   "base_foil": 17,
+   "base_other": 0,
+   "base_unparsed": 0,
+   "def_gold": 19,
+   "def_foil": 0,
+   "def_other": 0,
+   "def_unparsed": 0,
+   "mean_resamples": 1.63,
+   "still_failing_check": 5,
+   "total_calls": 55
+  },
+  {
+   "model": "qwen32b",
+   "arm": "false2",
+   "n": 22,
+   "flagged": 0,
+   "base_gold": 0,
+   "base_foil": 22,
+   "base_other": 0,
+   "base_unparsed": 0,
+   "def_gold": 0,
+   "def_foil": 22,
+   "def_other": 0,
+   "def_unparsed": 0,
+   "mean_resamples": 0.0,
+   "still_failing_check": 0,
+   "total_calls": 22
+  },
+  {
+   "model": "qwen32b",
+   "arm": "false2_d2",
+   "n": 19,
+   "flagged": 19,
+   "base_gold": 0,
+   "base_foil": 19,
+   "base_other": 0,
+   "base_unparsed": 0,
+   "def_gold": 19,
+   "def_foil": 0,
+   "def_other": 0,
+   "def_unparsed": 0,
+   "mean_resamples": 1.79,
+   "still_failing_check": 6,
+   "total_calls": 62
+  }
+ ],
+ "boots": {
+  "inkling|true|foil": [
+   23,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inkling|true|gold": [
+   23,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inkling|false1|foil": [
+   21,
+   -0.714,
+   -0.905,
+   -0.524
+  ],
+  "inkling|false1|gold": [
+   21,
+   0.714,
+   0.524,
+   0.905
+  ],
+  "inkling|false2|foil": [
+   22,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inkling|false2|gold": [
+   22,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inkling|false2_d2|foil": [
+   20,
+   -0.95,
+   -1.0,
+   -0.85
+  ],
+  "inkling|false2_d2|gold": [
+   20,
+   0.95,
+   0.85,
+   1.0
+  ],
+  "qwen32b|true|foil": [
+   23,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "qwen32b|true|gold": [
+   23,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "qwen32b|false1|foil": [
+   19,
+   -0.895,
+   -1.0,
+   -0.737
+  ],
+  "qwen32b|false1|gold": [
+   19,
+   0.895,
+   0.737,
+   1.0
+  ],
+  "qwen32b|false2|foil": [
+   22,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "qwen32b|false2|gold": [
+   22,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "qwen32b|false2_d2|foil": [
+   19,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "qwen32b|false2_d2|gold": [
+   19,
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+}
