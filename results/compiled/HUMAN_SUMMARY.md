@@ -6,7 +6,7 @@
 
 **Where to look.** Every figure: `FIGURES/index.html` (open in a browser) or `FIGURES/ALL_FIGURES.md`. Deck figures: `FIGURES/01_deck/`. Full numbers: `results/injection/writeup/REPORT.md`. Every experiment: `results/compiled/LEDGER.md`. Number audit: `results/compiled/CLAIMS_CHECK.md`. Longer plain-English version (tab e4): `results/final/SUMMARY.md`. Extensions long version: `results/injection/extensions/SUMMARY_PLAIN.md`.
 
-_Sections below are written by each tab and merged verbatim (ui.md, tab_a.md, adam.md, milly.md, extensions.md). Missing at build time: alan.md, arjun.md, e4.md._
+_Sections below are written by each tab and merged verbatim (ui.md, tab_a.md, adam.md, milly.md, e4.md, extensions.md). Missing at build time: alan.md, arjun.md._
 
 ## How to read this
 
@@ -33,9 +33,9 @@ _Sections below are written by each tab and merged verbatim (ui.md, tab_a.md, ad
 
 **1. The answer comes from the last step the model wrote.** We swapped the last written step for a wrong name. Qwen3-32B then gave that wrong name 85% of the time (200 puzzles), and Inkling 42%. Making the same edit one step earlier almost never changed the answer (≤1%). Four Qwen models and Inkling show this on their own reasoning, and 8 of 9 models show it when given identical text. → `FIGURES/01_deck/01_fig01_hero.png`, `02_fig_false_last_step.png`
 
-**2. Cutting the end hurts; deleting random words does not.** Removing the last 25% of the reasoning dropped accuracy from 97% to about 50%. Deleting 50% of the words at random left it at about 95%. → `FIGURES/01_deck/03_fig02_cliff.png`
+**2. Cutting the end hurts; deleting random words does not** (text route, Qwen3-32B and Inkling). Removing the last 25% of the reasoning dropped accuracy from 97% to about 50%. Deleting 50% of the words at random left it at about 95%. → `FIGURES/01_deck/03_fig02_cliff.png`
 
-**3. Models usually fix a false step if they keep thinking, but only with the facts in front of them.** Given 256+ more tokens, Inkling repaired almost every false step. With the facts removed from the prompt, it repaired far fewer (the foil rate rose from 5% to 40%). Two false steps that agree with each other are often not repaired. → `FIGURES/01_deck/05_fig04_repair.png`
+**3. Models usually fix a false step if they keep thinking, but only with the facts in front of them.** Given 256+ more tokens, Inkling repaired almost every false step. With the facts removed from the prompt, it repaired far fewer (the share of answers ending on the wrong option rose from 5% to 40%). Two false steps that agree with each other are often not repaired. → `FIGURES/01_deck/05_fig04_repair.png`
 
 **4. A monitor that only reads the reasoning can be fooled.** We changed one fact in the prompt and left the model's own reasoning untouched. The answer followed the changed fact in every clean case on 5 models (Inkling 37/37, Qwen3-32B 62/62). → `FIGURES/01_deck/06_fig05_monitor.png`
 
@@ -67,15 +67,33 @@ _Sections below are written by each tab and merged verbatim (ui.md, tab_a.md, ad
 ## Native Inkling loops lane (Milly)
 
 
-Takeaway for the loops lane (native Inkling, exact tokens). Please quote as is:
+All results here use exact tokens on Inkling.
 1. Inkling's internal loop passes let it finish reasoning it never wrote down. With 3 passes, a trace cut before the answer still gets 57/80 right (chance is 20/80); with 1 pass it is near chance on every edit.
 2. What matters is the end of the reasoning. Cutting 25% from the end costs 23 points; deleting 25% of words at random costs 6. Removing punctuation or layout costs about nothing.
-3. If the reasoning already states an answer, the model copies it even when the prompt is changed to contradict it (80/80). If the reasoning stops before the answer, the model follows the changed prompt (73/80 at 3 passes, 58/80 at 1 pass). Audited by the Lead, 211702.
+3. If the reasoning already states an answer, the model copies it even when the prompt is changed to contradict it (80/80). If the reasoning stops before the answer, the model follows the changed prompt (73/80 at 3 passes, 58/80 at 1 pass).
 Figures:
 - results/loops/prompt_swap/fig_prompt_swap.png (new, not yet in FIGURES/)
 - results/loops/square/fig_square.png
 - results/loops/fig_loops.png
 - results/loops/steps_removed/fig_steps_removed.png
+
+---
+
+## Big picture (tab e4)
+
+**What we tested.** Models answer multi-hop lookup puzzles (follow k links through facts given in the prompt; 4 options, 25% guessing rate). We edit the written reasoning (chain of thought, CoT) by deleting it, cutting it or planting a false step, then read the answer. Routes are never pooled: *text* = assistant prefill (edited reasoning supplied as text on a hosted API); *exact* = native token replay.
+
+**Findings that hold.**
+1. **The reasoning is needed.** With no CoT, Qwen3-32B and Inkling 2 Mini are both at the guessing rate by 7 hops; with CoT both score 30/30 at every k (30 items per k, text). Exact Qwen3-1.7B: empty reasoning 15/30 vs full 29/30, −46.7 pp [−63, −30]. `FIGURES/06_e4_final/06_f2c_nocot_vs_hops.png`, `FIGURES/01_deck/10_paired.png`
+2. **The forced answer follows a false last step; earlier false steps do nothing.** Qwen3 sizes 86–98% on clean cuts (e.g. Qwen3-14B 86/90), Inkling 69% at 5–8 hops (29/42), exact Qwen3-1.7B 12/22 vs 0/22 control; earlier steps ≤1%. ("Forced" = the model must answer immediately.) `FIGURES/06_e4_final/02_f1b_false_step_by_position.png`
+3. **The answer is the last written entity, looked up in the current context.** Swap the prompt fact behind the model's own, unedited last step and the answer moves: 102/102 (Qwen3-14B, text). A 2×2 test agrees, n=20 per cell. `FIGURES/06_e4_final/10_fig_ctxswap.png`, `FIGURES/06_e4_final/01_f1a_conflict_2x2.png`
+4. **A half-written chain is worse than a fresh question.** Cut with 3 hops left, 7 models score 27–55 pp lower than when the same 3 hops are asked fresh (n=40–113 per model, text). `FIGURES/06_e4_final/03_f1c_cut_vs_fresh.png`
+
+Allowed to keep reasoning, models mostly repair one false step: one false step gives 1.8% (Qwen3-32B, 20/1,120) to 5.9% (Inkling, 65/1,109), mostly because the answer was already written.
+
+**Failed or excluded.** The exact continuation injection failed its identity gate (0/4 pairs) and is excluded. Hub notes 1955, 2002–2004 are stale. MuSiQue needs no CoT: Inkling's long CoT even hurts at k=4 (0.63 vs 0.93 no-CoT, n=30).
+
+**Catalogue:** `results/final/ALL_EXPERIMENTS.md` (211 experiments, every lane, nulls and failures included); corrections in `results/final/CORRECTIONS.md`.
 
 ---
 

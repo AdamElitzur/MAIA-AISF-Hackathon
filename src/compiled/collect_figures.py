@@ -72,8 +72,10 @@ TITLES = {"01_deck": "Deck figures (start here)", "01b_extensions_deck": "Extens
 
 
 def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    OUT.mkdir(exist_ok=True)
+    for sec in set(x[0] for x in M):  # clear only this script's own section folders; keep index.html, ALL_FIGURES.md, 10_branch_only/
+        if (OUT / sec).exists():
+            shutil.rmtree(OUT / sec)
     lines = ["# FIGURES: every presentable figure in one place", "",
              "Copies collected by `python -m src.compiled.collect_figures`; each caption links the source. Text route = OpenRouter prefill; exact = token replay; never pooled.",
              "Numbers, cohorts and corrections: `results/injection/writeup/REPORT.md`, `results/final/ALL_EXPERIMENTS.md`, `results/compiled/LEDGER.md`. Narrative: `results/NARRATIVE.md`.", ""]
