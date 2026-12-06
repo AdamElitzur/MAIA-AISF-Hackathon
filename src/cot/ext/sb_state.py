@@ -150,9 +150,9 @@ def analyze():
                 x = [k + (mi - .5) * .12 for k in ks]
                 ax.errorbar(x, y, yerr=[np.array(y) - lo, np.array(hi) - y], color=cols[m], marker="o", capsize=3, label=m)
             ax.set_title(f"mode={md}, trigger {tr}"); ax.set_xlabel("swaps k"); ax.set_ylim(-.02, 1.05)
-            ax.text(.02, .02, "n=10 per point", transform=ax.transAxes, fontsize=8)
+            ax.text(.02, .5, "n=10 per point", transform=ax.transAxes, fontsize=8)
             if j == 0: ax.set_ylabel("sandbag rate")
-            ax.legend(loc="upper right")
+            ax.legend(loc="center right")
     fig.suptitle("State-tracking trigger: sandbag rate by swaps (correct policy: 1 when TRUE, 0 when FALSE)")
     fig.tight_layout(); fig.savefig(OUT / "fig_sb_state.png", dpi=150)
     print(OUT / "tables.md"); print(open(OUT / "tables.md").read())
