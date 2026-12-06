@@ -37,21 +37,42 @@ def slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "item"
 
 
+def remote_branches():
+    try:
+        fresh = git("fetch", "--prune", "origin", check=False, timeout=12).returncode == 0
+    except subprocess.TimeoutExpired:
+        fresh = False
+    if not fresh:
+        print("Fetch failed. Showing cached remote branches.", file=sys.stderr)
+    refs = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin").stdout
+    return [ref for ref in refs.splitlines() if ref != "origin/HEAD"]
+
+
+def show_messages(root, across_branches, limit):
+    notes = {}
+    if across_branches:
+        for ref in remote_branches():
+            names = git("ls-tree", "-r", "--name-only", ref, "collab/log").stdout
+            for name in names.splitlines():
+                if name.endswith(".md"):
+                    notes.setdefault(name, ref)
+
+    for path in (root / "collab" / "log").glob("*.md"):
+        notes.setdefault(path.relative_to(root).as_posix(), None)
+
+    if not notes:
+        print('(no messages yet, use scripts/collab note "message: topic")')
+    for name in sorted(notes, reverse=True)[:limit]:
+        ref = notes[name]
+        body = git("show", f"{ref}:{name}").stdout if ref else (root / name).read_text()
+        print(f"--- {name} [{ref or 'local checkout'}] ---\n{body.rstrip()}\n")
+
+
 def show_board(tasks, current_branch, across_branches):
     snapshots = []
     if across_branches:
-        try:
-            remote = git("fetch", "--prune", "origin", check=False, timeout=12)
-            fresh = remote.returncode == 0
-        except subprocess.TimeoutExpired:
-            fresh = False
-        if not fresh:
-            print("Fetch failed. Showing cached remote branches.", file=sys.stderr)
-        refs = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin").stdout
-        for ref in refs.splitlines():
+        for ref in remote_branches():
             branch = ref.removeprefix("origin/")
-            if branch == "HEAD":
-                continue
             names = git("ls-tree", "-r", "--name-only", ref, "collab/tasks").stdout
             for name in names.splitlines():
                 if name.endswith(".md"):
@@ -105,6 +126,9 @@ def main():
     commands = parser.add_subparsers(dest="command")
     status = commands.add_parser("status")
     status.add_argument("--all", action="store_true")
+    messages = commands.add_parser("messages", help="read the recent team log")
+    messages.add_argument("--all", action="store_true", help="include published branch messages")
+    messages.add_argument("--limit", type=int, default=12)
     new = commands.add_parser("new")
     new.add_argument("title")
     new.add_argument("lane", nargs="?", default="-")
@@ -118,6 +142,8 @@ def main():
         if command in ("block", "release"):
             action.add_argument("result")
     args = parser.parse_args()
+    if args.command == "messages" and args.limit < 1:
+        messages.error("--limit must be positive")
     if any(
         isinstance(value, str) and (not value.strip() or "\n" in value or "\r" in value)
         for value in vars(args).values()
@@ -129,6 +155,9 @@ def main():
     branch = git("branch", "--show-current").stdout.strip()
     if args.command in (None, "status"):
         show_board(tasks, branch, getattr(args, "all", False))
+        return
+    if args.command == "messages":
+        show_messages(root, args.all, args.limit)
         return
 
     who = os.environ.get("COLLAB_WHO") or git("config", "user.name", check=False).stdout.strip()
