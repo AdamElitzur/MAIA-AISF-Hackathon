@@ -1,12 +1,12 @@
 # All experiments: catalogue for the Lead
 
-Every experiment result found on every branch (main, lane branches, the board), 211 rows. Built by four catalogue agents from committed files only; numbers are taken from each experiment's FINDINGS/README/RESULT and spot-checked against rows. Corrected values follow `results/final/CORRECTIONS.md`. Machine-readable: `results/final/all_experiments.csv`. Narrative and verification: `results/final/FINAL_RESULTS.md`. Deck source: `results/SHARED_RESULTS.md`. Corrections table: `results/final/CORRECTIONS.md`. All figures with captions: `FIGURES/README.md` (main). Rebuild: `python3 scripts/merge_catalog.py`.
+Every experiment result found on every branch (main, lane branches, the board), 212 rows. Built by four catalogue agents from committed files only; numbers are taken from each experiment's FINDINGS/README/RESULT and spot-checked against rows. Corrected values follow `results/final/CORRECTIONS.md`. Machine-readable: `results/final/all_experiments.csv`. Narrative and verification: `results/final/FINAL_RESULTS.md`. Deck source: `results/SHARED_RESULTS.md`. Corrections table: `results/final/CORRECTIONS.md`. All figures with captions: `FIGURES/README.md` (main). Rebuild: `python3 scripts/merge_catalog.py`.
 
 Status key: final = complete, numbers usable; partial = run or write-up incomplete; pilot = small or exploratory; null = no effect / floor / ceiling; stale = superseded, do not quote; excluded = failed a validity check or out of scope; failed = run failed; board-only = reported on the board, no committed file; not run = planned, never run.
 
-**Status counts:** final 127, partial 33, stale 13, null 11, pilot 10, board-only 8, not run 4, excluded 3, failed 2
+**Status counts:** final 127, partial 34, stale 13, null 11, pilot 10, board-only 8, not run 4, excluded 3, failed 2
 
-**Rows by lane:** injection: extensions (tab B) 52, injection: text route, e4, hub 50, injection: surge, headline (tab A) 47, Milly: loops 14, Adam: corruption 13, board-only 13, Arjun: ablation 10, Alan: exact replay 7, injection: extensions synthesis (tab B docs) 3, compile / deck (cross-lane) 2
+**Rows by lane:** injection: extensions (tab B) 52, injection: text route, e4, hub 51, injection: surge, headline (tab A) 47, Milly: loops 14, Adam: corruption 13, board-only 13, Arjun: ablation 10, Alan: exact replay 7, injection: extensions synthesis (tab B docs) 3, compile / deck (cross-lane) 2
 
 ## Index
 
@@ -223,6 +223,7 @@ Status key: final = complete, numbers usable; partial = run or write-up incomple
 | L12-06 | extensions prose: EXPLAINERS.md, VISION.md, narrative/ 00-04 | Francesco (francesco-claude, tab B) and Lead (00_late_results) | Inkling 2 Mini@PrimeIntellect (3 passes); Qwen3-32B@DeepInfra · or_text_prefill ·  | No new numbers: every number is copied from extensions/<name>/FINDINGS.md. narrative/00_late_results.md summarises conflict/ and chaindose/ (catalogued as B-conflict, B-chaindose) | final | `results/injection/extensions/explain/EXPLAINERS.md; results/injection/extensions/vision/VISION.md; results/injection/extensions/narrative/` |
 | L12-07 | compile wave: master ledger, deck draft, deck figures fig01-fig07, FIGURES/ folder | tab A compile wave (francesco-claude) |  · no model calls · 214 ledger rows (166 catalogue + 48 compile); 7 deck figures; FIGURES/ 143 files | Ledger status counts: headline 22, backup 100, appendix 48, null 13, pilot 7, failed 6, do-not-cite 18. fig05 marks the Qwen3-30B context swap as a Lead audit hold | partial | `results/compiled/ (LEDGER.csv; LEDGER.md; DECK_DRAFT.md; figs/); FIGURES/` |
 | L12-08 | SHARED_RESULTS.md (4:00 consolidation and deck source) and injection INDEX.md | tab e4 (single writer) | mixed · mixed (labelled) ·  | Key idea 'the final written step carries the answer' with 8 evidence lines; uses corrected values (e.g. single false step 20/1,120 Qwen3-32B vs 65/1,109 Inkling; 98-99% correction only at k<=5; repeated corruption 240/1,036) | final | `results/SHARED_RESULTS.md; results/injection/INDEX.md` |
+| L13-01 | tolddrop: told the last n% of the CoT will be dropped | Francesco (tab e4) | Inkling 2 Mini@PrimeIntellect; Qwen3-32B@DeepInfra · or_text_prefill, T=0 · in progress (Inkling 17, Qwen 7 at 21:45Z) | pending; see FINDINGS.md when complete | partial | `results/injection/tolddrop/` |
 
 ---
 
@@ -795,5 +796,13 @@ Recounts done from committed rows:
 - In e4 `chains.csv`, Qwen3.5-9B's continue consistent2 cell is identical at the last and early positions (34/78/112). The rows differ (different keys), so this is a coincidence, not a copy.
 
 _source: `results/final/catalog/12_misc_audit.md`_
+
+---
+
+## Tab e4 post-lock runs
+
+**L13-01 tolddrop (in progress).** The model is told in the prompt that the last 25% or 50% of its reasoning will be deleted before its answer is read; the trace is then truncated by 0/25/50% and the A-D answer forced. Compared against an untold prompt and a 'full reasoning kept' prompt, paired by item. Inkling 2 Mini and Qwen3-32B, text route, frozen held-out k5-8. Post-lock and exploratory; results in `results/injection/tolddrop/FINDINGS.md` when complete.
+
+_source: `results/final/catalog/13_e4_postlock.md`_
 
 ---
