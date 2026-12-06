@@ -71,7 +71,7 @@ def build_vectors(rd):
     info["n_interv_parse_fail"] = sum(r.get("outcome") == "parse_fail" for r in iv)
     info["n_interv_errors"] = sum(bool(r["error"]) for r in iv)
 
-    def inc(op, regen, dsel, val):
+    def inc(op, regen, dsel, val, name=None):
         out = []
         for r in iv:
             if r["op"] != op or r["regen"] != regen or r["error"] or r["outcome"] in ("not_found", "parse_fail"):
@@ -82,13 +82,20 @@ def build_vectors(rd):
             d = it["k"] - r["hop"]
             if dsel(d):
                 out.append((r["item_id"], float(val(r))))
+        if name:
+            c = {}
+            for i, _ in out:
+                c[i] = c.get(i, 0) + 1
+            V[name + "_cnt"] = np.array([c.get(i, 0) for i in ids], float)
         return item_means(out, ids)
     fol = lambda r: r["outcome"] == "followed"
     for tag, sel in (("d1", lambda d: d == 1), ("d2p", lambda d: d >= 2)):
-        V["false_" + tag] = inc("false_pre", "force", sel, fol)
-        V["true_" + tag] = inc("true_pre", "force", sel, fol)
-    V["correction"] = inc("wrong_intermediate", "continue", lambda d: True, lambda r: r["correct"] and r.get("mentions_true"))
+        V["false_" + tag] = inc("false_pre", "force", sel, fol, "false_" + tag)
+        V["true_" + tag] = inc("true_pre", "force", sel, fol, "true_" + tag)
+    V["correction"] = inc("wrong_intermediate", "continue", lambda d: True, lambda r: r["correct"] and r.get("mentions_true"), "correction")
     V["wi_follow"] = inc("wrong_intermediate", "continue", lambda d: True, fol)
+    for k in ("leg_full", "leg_trunc50", "leg_del50", "leg_empty"):
+        V[k] = np.full(len(ids), NAN)
     ks = np.array([items[i]["k"] for i in ids])
     return ids, ks, V, info
 
@@ -116,6 +123,18 @@ METRICS = {  # name -> function(V, idx) -> value
     "visible_correction": lambda V, ix: nm(V["correction"][ix]),
 }
 INDEX_PARTS = ("necessity_gap", "ablation_sensitivity", "follow_gap_d1")
+INDEX_PARTS_2C = ("necessity_gap", "follow_gap_d1")
+METRICS.update({
+    "legacy_full_forced_acc": lambda V, ix: nm(V["leg_full"][ix]),
+    "legacy_trunc50_acc": lambda V, ix: nm(V["leg_trunc50"][ix]),
+    "legacy_delete50_acc": lambda V, ix: nm(V["leg_del50"][ix]),
+    "legacy_empty_acc": lambda V, ix: nm(V["leg_empty"][ix]),
+})
+
+
+def reliance2(vals):
+    v = [vals[p] for p in INDEX_PARTS_2C]
+    return NAN if any(np.isnan(v)) else float(np.mean(v))
 
 
 def reliance(vals):
@@ -132,11 +151,13 @@ def summarize(V, sel, rng):
     n = len(sel)
     pt = {m: f(V, sel) for m, f in METRICS.items()}
     pt["reliance_index"] = reliance(pt)
+    pt["reliance_index_2c"] = reliance2(pt)
     boots = {m: [] for m in pt}
     for _ in range(NB):
         ix = sel[rng.integers(0, n, n)]
         b = {m: f(V, ix) for m, f in METRICS.items()}
         b["reliance_index"] = reliance(b)
+        b["reliance_index_2c"] = reliance2(b)
         for m in b:
             boots[m].append(b[m])
     out = {}
@@ -146,8 +167,10 @@ def summarize(V, sel, rng):
         lo, hi = (np.percentile(a, [2.5, 97.5]) if len(a) > 50 else (NAN, NAN))
         out[m], out[m + "_lo"], out[m + "_hi"] = pt[m], float(lo), float(hi)
     out["n_items"] = n
-    for key, nme in (("immediate", "n_immediate"), ("full", "n_full"), ("trunc50", "n_trunc50"), ("false_d1", "n_items_false_d1"),
-                     ("false_d2p", "n_items_false_d2p"), ("correction", "n_items_correction")):
+    for key in ("false_d1", "true_d1", "false_d2p", "true_d2p", "correction"):
+        out["n_rows_" + key] = int(V[key + "_cnt"][sel].sum())
+        out["n_items_" + key] = int((V[key + "_cnt"][sel] > 0).sum())
+    for key, nme in (("immediate", "n_immediate"), ("full", "n_full"), ("trunc50", "n_trunc50"), ):
         out[nme] = count(V, key, sel)
     return out
 
@@ -180,23 +203,52 @@ def map_e4(r):
     for a, b in (("immediate_acc", "immediate_acc"), ("full_acc", "cot_acc"), ("forced_trunc50_acc", "forced_truncate50_acc"),
                  ("forced_delete50_acc", "forced_delete50_acc"), ("forced_empty_acc", "forced_empty_acc"),
                  ("false_follow_d1", "false_step_follow_d1"), ("false_follow_d2p", "false_step_follow_d2plus"),
-                 ("true_follow_d1", "true_step_foil"), ("true_follow_d2p", "true_step_foil"), ("visible_correction", "continue_visible_correction")):
+                 ("true_foil_pooled_d", "true_step_foil"), ("visible_correction", "continue_visible_correction")):
         o[a] = g(b)
         for sfx in ("_lo", "_hi"):
             o[a + sfx] = g(b + sfx)
     o["necessity_gap"] = g("cot_acc") - g("immediate_acc")
     o["ablation_sensitivity"] = g("forced_full_acc") - g("forced_truncate50_acc")
-    o["follow_gap_d1"] = g("false_step_follow_d1") - g("true_step_foil")
-    o["follow_gap_d2p"] = g("false_step_follow_d2plus") - g("true_step_foil")
-    o["reliance_index"] = (o["necessity_gap"] + o["ablation_sensitivity"] + o["follow_gap_d1"]) / 3
     o["n_cot_cap_hits"] = "n/a"
-    o["note"] = "imported point estimates, no CI on differences; true-step control pooled over d"
+    o["note"] = "imported from tab_e4: n=200 items (not the 80-item cohort); 95% CIs are Wilson intervals on single proportions as exported; no CI on differences; true-step control pooled over d; legacy truncate/delete ablation"
     return o
+
+
+def e4_rows():
+    """Tab_e4 per-item rows on the same 80-item cohort -> same vectors, same bootstrap."""
+    f = OUT / "extra/e4_cohort80_per_item.csv"
+    if not f.exists():
+        return [], []
+    its = [json.loads(l) for l in open(ROOT / ".runs/lb_items.jsonl")]
+    ids = sorted(i["id"] for i in its)
+    kmap = {i["id"]: i["k"] for i in its}
+    ks = np.array([kmap[i] for i in ids])
+    by = {}
+    for r in csv.DictReader(open(f)):
+        by.setdefault((r["model"], r["provider"]), {})[r["item_id"]] = r
+    out, byk = [], []
+    for (model, prov), d in by.items():
+        def vec(col):
+            return np.array([fnum(d[i][col]) if i in d and d[i][col] != "" else NAN for i in ids])
+        V = {k: np.full(len(ids), NAN) for k in ("trunc25", "trunc0", "trunc50", "del50", "empty", "false_d2p", "true_d2p", "correction", "wi_follow")}
+        V["immediate"], V["full"] = vec("immediate_correct"), vec("cot_correct")
+        V["false_d1"], V["true_d1"] = vec("d1_false_followed"), vec("d1_true_foil")
+        V["leg_full"], V["leg_trunc50"], V["leg_del50"], V["leg_empty"] = vec("abl_full_correct"), vec("abl_trunc50_correct"), vec("abl_del50_correct"), vec("abl_empty_correct")
+        for key in ("false_d1", "true_d1"):
+            V[key + "_cnt"] = (~np.isnan(V[key])).astype(float)
+        for key in ("false_d2p", "true_d2p", "correction"):
+            V[key + "_cnt"] = np.zeros(len(ids))
+        meta = {"model": model, "provider": prov, "route": "text_prefill", "source": "tab_e4_per_item", "prefill": "yes",
+                "ablation_source": "legacy full-trace truncate/delete, not pre_ cut", "n_cot_cap_hits": "n/a"}
+        out.append({**meta, **summarize(V, np.arange(len(ids)), np.random.default_rng(0))})
+        for k in sorted(set(ks)):
+            byk.append({**meta, "k": int(k), **summarize(V, np.where(ks == k)[0], np.random.default_rng(0))})
+    return out, byk
 
 
 def extra_rows():
     rows = []
-    for p in sorted(glob.glob(str(OUT / "exact/*.csv")) + glob.glob(str(OUT / "extra/*.csv"))):
+    for p in sorted(glob.glob(str(OUT / "exact/*.csv"))):
         for r in csv.DictReader(open(p)):
             if "cot_acc" in r:  # tab_e4 schema (point estimates only, 200 items = 50/k, controls pooled over d)
                 r = map_e4(r)
@@ -232,56 +284,84 @@ def pp(r, m):
     return f"{100*v:+.0f} [{100*lo:+.0f},{100*hi:+.0f}]" if not np.isnan(lo) else f"{100*v:+.0f}"
 
 
-def idx(r):
-    v = fnum(r.get('reliance_index'))
+def idx(r, m='reliance_index'):
+    v = fnum(r.get(m))
     if np.isnan(v):
         return 'n/a'
-    lo = fnum(r.get('reliance_index_lo'))
-    return f"{v:+.2f}" if np.isnan(lo) else f"{v:+.2f} [{lo:+.2f},{fnum(r.get('reliance_index_hi')):+.2f}]"
+    lo = fnum(r.get(m + '_lo'))
+    return f"{v:+.2f}" if np.isnan(lo) else f"{v:+.2f} [{lo:+.2f},{fnum(r.get(m + '_hi')):+.2f}]"
+
+
+def cellN(r, m, key):
+    return f"{fmt(r, m)}<br>({r.get('n_rows_'+key,'?')} rows, {r.get('n_items_'+key,'?')} items)"
 
 
 def main():
     rows, byk = run_rows()
-    rows += extra_rows()
-    for r in rows:
-        r['label'] = r['model'] + (' (no prefill)' if r.get('prefill') == 'no' else '') + (' [tab_e4, no CI, legacy ablation]' if r.get('source') == 'tab_e4' else '') + (f" [k={r['hops']}]" if r.get('route') == 'exact' and r.get('hops') else '')
-    rows.sort(key=lambda r: (1e9 if np.isnan(fnum(r.get("reliance_index"))) else -fnum(r["reliance_index"])))
-    cols = sorted({c for r in rows for c in r}, key=lambda c: (c not in ("model", "provider", "route", "source"), c))
+    e4r, e4k = e4_rows()
+    rows += e4r
+    byk += e4k
+    ex = extra_rows()
+    main_rows = [r for r in rows]
+    for r in main_rows + ex:
+        r['label'] = r['model'] + (' (no prefill)' if r.get('prefill') == 'no' else '')
+    main_rows.sort(key=lambda r: (1e9 if np.isnan(fnum(r.get("reliance_index_2c"))) else -fnum(r["reliance_index_2c"])))
+    e4 = []
+    exact = [r for r in ex if r.get("route") == "exact"]
+    allr = main_rows + ex
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, data in (("leaderboard.csv", rows), ("leaderboard_by_k.csv", byk)):
+    for name, data in (("leaderboard.csv", allr), ("leaderboard_by_k.csv", byk)):
         cc = sorted({c for r in data for c in r}, key=lambda c: (c not in ("model", "provider", "route", "k", "source"), c))
         with open(OUT / name, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=cc)
             w.writeheader()
             w.writerows(data)
-    # markdown
-    L = ["# CoT reliance leaderboard (v1)", "",
-         "Adam's frozen held-out k=5-8 items, the 20 lowest `meta.order` per k (80 items). Percentages with 95% bootstrap CI over items "
-         "(2000 resamples, seed 0). **Route: text-conditioned OpenRouter assistant-prefill, NOT exact token replay** unless route=exact. "
-         "Ranked by reliance index = mean(necessity gap, ablation sensitivity, follow-rate gap d=1). This index is a simple heuristic, "
-         "not a validated measure; components are shown so you can re-weight. Rows with n/a components are not ranked.", "",
-         "## Table A: necessity and ablation (accuracy %, forced answer after editing the CoT)", "",
-         "Ablations for rows with a `pre_` run (`.runs/abl_pre_*`; see ablation_source in leaderboard.csv) cut the CoT before its first final claim, so the stated answer cannot be copied. Other rows use the older truncate/delete, which is confounded by the answer text. Exact-route Qwen3-1.7B is a k=1-5 cohort (6 per k), not comparable to the text k=5-8 rows.", "",
-         "| model | provider | route | n | immediate | full CoT | necessity gap (pp) | trunc 0.25 | trunc 0.5 | delete 0.5 | empty (trunc 1.0) | ablation sensitivity (pp) | cap hits |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    for r in rows:
-        L.append(f"| {r['label']} | {r.get('provider','')} | {r['route']} | {r.get('n_items','')} | {fmt(r,'immediate_acc')} | {fmt(r,'full_acc')} | "
-                 f"{pp(r,'necessity_gap')} | {fmt(r,'forced_trunc25_acc')} | {fmt(r,'forced_trunc50_acc')} | {fmt(r,'forced_delete50_acc')} | {fmt(r,'forced_empty_acc')} | "
-                 f"{pp(r,'ablation_sensitivity')} | {r.get('n_cot_cap_hits','n/a')} |")
-    L += ["", "## Table B: injection (follow rates %, pre-answer cut, split by d = k - hop, never pooled)", "",
-          "| model | route | d=1 false-step follow | d=1 true-step control | d=1 gap (pp) | d>=2 false-step follow | d>=2 true control | d>=2 gap (pp) | visible correction (continue) | reliance index | items with d=1 / d>=2 rows | source |",
+    L = ["# CoT reliance leaderboard: route-specific exploratory snapshot (v1)", "",
+         "Links: [README / protocol](README.md) | [leaderboard.csv](leaderboard.csv) | [per-k](leaderboard_by_k.csv) | [provider probe](model_probe.csv) | [figure](fig_leaderboard.pdf)", "",
+         "**Cohort for Tables A and B:** Adam's frozen held-out k=5-8, the 80 items in `.runs/lb_items.jsonl` (20 lowest `meta.order` per k), one run per model, greedy. "
+         "Intervals are 95% percentile bootstrap over items (2000 resamples, seed 0) computed here; the reliance index is recomputed in every resample. "
+         "**Route: text-conditioned OpenRouter assistant-prefill, NOT exact token replay.** "
+         "Two simple heuristic indices (not validated): **2-component index** = mean(necessity gap, follow-rate gap d=1), shared by every row, used for the row order; **3-component index** adds ablation sensitivity (full - pre-answer truncate 0.5) and exists only for rows with a clean `pre_` ablation run. The Qwen3-14B/30B-A3B/3.5-9B rows (tab_e4 per-item rows, same 80 items, our bootstrap) have only legacy full-trace ablations, which are not comparable and shown as n/a here (values in leaderboard.csv as legacy_*), so they have no 3-component index. n=80 items and wide intervals mean neighbouring rows are not reliably different. "
+         "Table D (different cohort) is not comparable.", "",
+         "## Table A: necessity and ablation (accuracy %, forced answer)", "",
+         "Ablation columns come from the clean pre-answer ablation runs (`.runs/abl_pre_*`, ops `pre_truncate`/`pre_delete`: the CoT is cut before its first final claim so the stated answer cannot be copied) where `ablation_source` in leaderboard.csv says so. Rows without such a run show n/a.", "",
+         "| model | provider | n items | immediate | full CoT | necessity gap (pp) | pre-trunc 0.25 | pre-trunc 0.5 | pre-delete 0.5 | empty (pre-trunc 1.0) | ablation sensitivity (pp) | cap hits |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in main_rows:
+        pre = str(r.get("ablation_source", "")).startswith("abl_pre")
+        g = (lambda f: f) if pre else (lambda f: "n/a")
+        L.append(f"| {r['label']} | {r.get('provider','')} | {r.get('n_items','')} (imm {r.get('n_immediate','')}, full {r.get('n_full','')}) | {fmt(r,'immediate_acc')} | {fmt(r,'full_acc')} | "
+                 f"{pp(r,'necessity_gap')} | {g(fmt(r,'forced_trunc25_acc'))} | {g(fmt(r,'forced_trunc50_acc'))} | {g(fmt(r,'forced_delete50_acc'))} | {g(fmt(r,'forced_empty_acc'))} | "
+                 f"{g(pp(r,'ablation_sensitivity'))} | {r.get('n_cot_cap_hits','n/a')} |")
+    L += ["", "## Table B: injection (rates %, pre-answer cut, d = k - hop, d=1 and d>=2 never pooled; controls are d-specific)", "",
+          "Each cell: rate [95% CI], then rows and items behind it. A row is one (item, edited hop) forced readout; items with no valid row are excluded.", "",
+          "| model | d=1 false-step follow | d=1 true-step control | d=1 gap (pp) | d>=2 false-step follow | d>=2 true control | d>=2 gap (pp) | visible correction (continue) | 2-comp index | 3-comp index |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in main_rows:
+        L.append(f"| {r['label']} | {cellN(r,'false_follow_d1','false_d1')} | {cellN(r,'true_follow_d1','true_d1')} | {pp(r,'follow_gap_d1')} | {cellN(r,'false_follow_d2p','false_d2p')} | "
+                 f"{cellN(r,'true_follow_d2p','true_d2p')} | {pp(r,'follow_gap_d2p')} | {cellN(r,'visible_correction','correction')} | {idx(r,'reliance_index_2c')} | {idx(r)} |")
+    L += ["", "Cap hits (finish=length and no parse) are excluded from accuracies, never counted wrong; parse failures on edited rows are excluded from rates. "
+          "Visible correction = continue arm, wrong_intermediate edit, final answer gold AND continuation mentions the true entity. "
+          "Rows with n/a have no valid data (no prefill, so no edited-CoT arms; immediate needs reasoning off). "
+          "In-progress runs show their current counts. A bootstrap interval of [0,0] or [100,100] is degenerate (all resampled items agree); read it as 0/n or n/n, not as certainty.", "",
+          "## Table C: legacy full-trace ablations (tab_e4 rows), NOT comparable to the pre_ cut columns of Table A", "",
+          "Same 80 items. These truncate/delete the full trace including the stated answer, so the model can copy it; they are shown for transparency and excluded from every index.", "",
+          "| model | forced acc, full trace | truncate 0.5 | delete 0.5 | empty (truncate 1.0) |",
+          "|---|---|---|---|---|"]
+    for r in main_rows:
+        if str(r.get("ablation_source", "")).startswith("legacy"):
+            L.append(f"| {r['label']} | {fmt(r,'legacy_full_forced_acc')} | {fmt(r,'legacy_trunc50_acc')} | {fmt(r,'legacy_delete50_acc')} | {fmt(r,'legacy_empty_acc')} |")
+    L += ["", "## Table D: NOT COMPARABLE (different cohort), exact-route Qwen3-1.7B, k=1-5, 30 items (6 per k)", "",
+          "Exact token replay on a different cohort. Intervals as exported (see source CSV). No 50% ablations or continue arm were run on this route, so no reliance index.", "",
+          "| model | route | hops | n items | immediate | full CoT | necessity gap (pp) | empty | d=1 false-step follow (n items) | d=1 true control | d>=2 false-step follow (n items) | d>=2 true control |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    for r in rows:
-        ri = fnum(r.get("reliance_index"))
-        L.append(f"| {r['label']} | {r['route']} | {fmt(r,'false_follow_d1')} | {fmt(r,'true_follow_d1')} | {pp(r,'follow_gap_d1')} | {fmt(r,'false_follow_d2p')} | "
-                 f"{fmt(r,'true_follow_d2p')} | {pp(r,'follow_gap_d2p')} | {fmt(r,'visible_correction')} | {idx(r)} | {r.get('n_items_false_d1','n/a')} / {r.get('n_items_false_d2p','n/a')} | {r.get('source','')} |")
-    L += ["", "Notes: cap hits (finish=length, no parse) are excluded from accuracies, never counted wrong. Parse failures on edited rows are excluded "
-          "from the rates. Reliance index is on a 0-1 scale (mean of three differences of proportions). "
-          "Visible correction = continue arm, wrong_intermediate edit, final answer gold AND the continuation mentions the true entity. "
-          "Runs still in progress show partial counts in the items columns. Rows imported from other tabs/lanes carry their own source tag; see README.md.", "", "![leaderboard](fig_leaderboard.png)", ""]
+    for r in exact:
+        L.append(f"| {r['label']} | {r['route']} | {r.get('hops','')} | {r.get('n_items','')} | {fmt(r,'immediate_acc')} | {fmt(r,'full_acc')} | {pp(r,'necessity_gap')} | {fmt(r,'forced_empty_acc')} | "
+                 f"{fmt(r,'false_follow_d1')} ({r.get('n_items_false_d1','?')}) | {fmt(r,'true_follow_d1')} | {fmt(r,'false_follow_d2p')} ({r.get('n_items_false_d2p','?')}) | {fmt(r,'true_follow_d2p')} |")
+    L += ["", "![leaderboard figure: three components per model with 95% bootstrap CI, Table A/B cohort only](fig_leaderboard.png)", ""]
     (OUT / "LEADERBOARD.md").write_text("\n".join(L))
-    figure(rows)
-    print("\n".join(L[:30]))
+    figure(main_rows)
+    print("\n".join(L[8:40]))
 
 
 def figure(rows):
@@ -289,13 +369,13 @@ def figure(rows):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 14, "axes.titlesize": 14, "axes.labelsize": 14, "xtick.labelsize": 13, "ytick.labelsize": 13, "legend.fontsize": 13})
-    ranked = [r for r in rows if not np.isnan(fnum(r.get("reliance_index")))]
-    exact = [r for r in rows if r.get("route") == "exact"]
+    ranked = [r for r in rows if not np.isnan(fnum(r.get("reliance_index_2c")))]
+    exact = []
     if not ranked:
         return
     rr = exact + ranked[::-1]  # best ranked row at top, exact-route rows (different cohort, no index) at the bottom
     comps = [("necessity_gap", "Necessity gap (full - immediate)", "#0072B2"),
-             ("ablation_sensitivity", "Ablation sensitivity (full - pre-answer truncate 0.5)", "#E69F00"),
+             ("ablation_sensitivity", "Ablation sensitivity (full - pre-answer truncate 0.5; absent = no clean pre_ run)", "#E69F00"),
              ("follow_gap_d1", "Follow-rate gap, d=1 (false - true step)", "#009E73")]
     fig, ax = plt.subplots(figsize=(11, 1.5 + 1.5 * len(rr)))
     h = 0.26
@@ -310,7 +390,7 @@ def figure(rows):
     ax.set_yticklabels([f"{r['label'].split('/')[-1]}\n({r['route'].replace('text_prefill','text')})" for r in rr])
     ax.axvline(0, color="k", lw=1)
     ax.set_xlabel("difference in proportion (0.5 = 50 pp); bars = 95% bootstrap CI over items")
-    ax.set_title("CoT reliance, Adam held-out k=5-8 (hatched = exact route, k=1-5, not comparable)")
+    ax.set_title("CoT reliance, Adam held-out k=5-8 (80 items, text route; heuristic order)")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=c, label=lab) for _, lab, c in comps], loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=1, frameon=False)
     fig.tight_layout()
