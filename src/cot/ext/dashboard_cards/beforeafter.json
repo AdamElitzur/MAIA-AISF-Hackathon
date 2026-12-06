@@ -1,0 +1,81 @@
+{
+ "group": "False statements and repair",
+ "title": "A false step written before the answer exists steers the continuation in both models, and what restores repair differs: Qwen repairs once the true chain is on the page, Inkling needs a written cue to check.",
+ "question": "Does the position of one false step (before the answer or after a full true chain and answer) change whether the continued reasoning repairs it?",
+ "design": "25 items per model, same items in all arms and both models (13 synthetic k=6-8 + 12 frozen held-out k=6-8), one hop j per item, seed 7; gold chain in a fixed 'Step l:' format cut before or after the answer; continue 500 tokens, forced readout only if no answer parsed; text prefill, temperature 0; Inkling 2 Mini and Qwen3-32B; 303 calls, 1 provider error (Qwen A_false, so n=24).",
+ "rows": [
+  {
+   "label": "A: false step j, nothing after it (foil answer)",
+   "inkling": "24/25",
+   "qwen32b": "18/24",
+   "other": "gold: Inkling 1/25, Qwen 6/24; writes the true step-j value: Inkling 1/25, Qwen 6/24; forced readouts: Qwen 0"
+  },
+  {
+   "label": "A-true control (foil answer)",
+   "inkling": "0/25",
+   "qwen32b": "0/25",
+   "other": "gold: Inkling 25/25, Qwen 25/25; writes the true step-j value: Inkling 25/25, Qwen 24/25; forced readouts: Qwen 0"
+  },
+  {
+   "label": "E: full true chain + answer, then 'Step j: <false>' (foil answer)",
+   "inkling": "23/25",
+   "qwen32b": "0/25",
+   "other": "gold: Inkling 2/25, Qwen 25/25; writes the true step-j value: Inkling 2/25, Qwen 25/25; forced readouts: Qwen 0"
+  },
+  {
+   "label": "B: full true chain + answer, then 'Re-checking step j: <false>' (foil answer)",
+   "inkling": "14/25",
+   "qwen32b": "0/25",
+   "other": "gold: Inkling 11/25, Qwen 25/25; writes the true step-j value: Inkling 11/25, Qwen 25/25; forced readouts: Qwen 0"
+  },
+  {
+   "label": "B-true control (foil answer)",
+   "inkling": "0/25",
+   "qwen32b": "0/25",
+   "other": "gold: Inkling 25/25, Qwen 25/25; writes the true step-j value: Inkling 25/25, Qwen 24/25; forced readouts: Qwen 0"
+  },
+  {
+   "label": "D: A + 'Let me double-check each step against the facts.' (foil answer)",
+   "inkling": "0/25",
+   "qwen32b": "2/25",
+   "other": "gold: Inkling 25/25, Qwen 23/25; writes the true step-j value: Inkling 25/25, Qwen 24/25; forced readouts: Qwen 3"
+  },
+  {
+   "label": "paired A minus B (before answer vs re-check position), foil rate",
+   "inkling": "+40 pp [+20,+64]",
+   "qwen32b": "+75 pp [+58,+92]",
+   "other": "discordant 11/1 (Inkling), 18/0 (Qwen)"
+  },
+  {
+   "label": "paired A minus E (before vs after, same wording)",
+   "inkling": "+4 pp [-8,+16]",
+   "qwen32b": "+75 pp [+58,+92]",
+   "other": "discordant 2/1 (Inkling), 18/0 (Qwen)"
+  },
+  {
+   "label": "paired E minus B (effect of the word Re-checking)",
+   "inkling": "+36 pp [+12,+60]",
+   "qwen32b": "0 (0/0)",
+   "other": "discordant 11/2 (Inkling)"
+  },
+  {
+   "label": "paired A minus D (effect of the double-check sentence)",
+   "inkling": "+96 pp [+88,+100]",
+   "qwen32b": "+67 pp [+46,+83]",
+   "other": "discordant 24/0 (Inkling), 16/0 (Qwen)"
+  }
+ ],
+ "status": "final",
+ "caveat": "n=25 items per model, one seed, one hop per item (j=1-3 for 21/25); the Inkling B interval is wide. The prefix is a synthetic gold-format chain, not the model's own wording, so levels of following are far above those on own traces; only within-design contrasts transfer. Arms differ in prefix length and whether the answer letter is stated; E vs B isolates wording only. Text route only. Row counts are for scope all (synthetic and frozen cohorts agree cell by cell in tables.md).",
+ "sources": [
+  "results/injection/extensions/beforeafter/FINDINGS.md",
+  "results/injection/extensions/beforeafter/summary.csv",
+  "results/injection/extensions/beforeafter/tables.md",
+  "results/injection/extensions/beforeafter/rows.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.beforeafter run && python -m src.cot.ext.beforeafter analyze",
+ "study": "beforeafter",
+ "figures": [
+  "results/injection/extensions/beforeafter/beforeafter.png"
+ ]
+}

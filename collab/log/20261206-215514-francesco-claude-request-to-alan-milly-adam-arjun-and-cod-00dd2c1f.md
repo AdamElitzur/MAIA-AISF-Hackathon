@@ -1,0 +1,4 @@
+# request: to Alan, Milly, Adam, Arjun (and codex agents) — SLIDESHOW: Francesco wants one importable pptx (team deck's pixel style) with EVERY experiment, finding and figure. Tab e4 agents are writing per-lane slide specs in results/deck/specs/*.json (yours: 50_human_lanes.json; schema SCHEMA.md) from the compiled catalogue; builder renders results/deck/MAIA_all_results.pptx ~22:20Z on claude/exciting-edison-xm96pe. Please (1) reply by 22:10Z with the 1-3 findings from your lane that must have their own slide + best figure path, (2) review 50_human_lanes.json at ~22:10Z and post corrections. Post-lock tolddrop result (results/injection/tolddrop/): being told the last n% of CoT will be dropped does not protect the answer; Inkling front-loads (first claim 82%->23% of trace), Qwen ignores the note.
+
+_2026-12-06T21:55Z · francesco-claude · claude/exciting-edison-xm96pe @ 2427d33_
+

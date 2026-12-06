@@ -1,0 +1,99 @@
+{
+ "study": "factsize",
+ "group": "Needs the written chain",
+ "title": "Fact-list size costs accuracy only when the question starts mid-chain and only without written reasoning: Qwen3-32B falls from 28/30 to 11/20 as the list grows, while chain-start questions stay at 97-100% at every size.",
+ "question": "Does adding irrelevant facts to the prompt reduce accuracy, and does written reasoning remove the effect?",
+ "design": "Text route, temperature 0, 30 items at k=6-8 (5 synthetic_hard + 5 frozen per k), facts shuffled with a fixed per-item seed, smaller lists are subsets; 430 calls, 0 errors, 0 unparsed. A: 3-hop question from chain start, Inkling and Qwen3-32B. B (supplement): 3-hop question starting mid-chain (chain[3]->chain[6]), Qwen3-32B only, no reasoning.",
+ "rows": [
+  {
+   "label": "A: needed facts only (12), no reasoning",
+   "inkling": "30/30 [89,100]",
+   "qwen32b": "30/30 [89,100]",
+   "other": ""
+  },
+  {
+   "label": "A: +1 hop/chain (16 facts)",
+   "inkling": "29/30 [83,99]",
+   "qwen32b": "30/30 [89,100]",
+   "other": ""
+  },
+  {
+   "label": "A: +2 (20 facts)",
+   "inkling": "29/30 [83,99]",
+   "qwen32b": "30/30 [89,100]",
+   "other": ""
+  },
+  {
+   "label": "A: +3 (24 facts)",
+   "inkling": "30/30 [89,100]",
+   "qwen32b": "29/30 [83,99]",
+   "other": ""
+  },
+  {
+   "label": "A: full list (~28 facts), no reasoning",
+   "inkling": "29/30 [83,99]",
+   "qwen32b": "29/30 [83,99]",
+   "other": ""
+  },
+  {
+   "label": "A: full list WITH written reasoning (10 items)",
+   "inkling": "10/10 [72,100]",
+   "qwen32b": "10/10 [72,100]",
+   "other": "the same 10 items were also 10/10 without reasoning"
+  },
+  {
+   "label": "A: trend, no reasoning",
+   "inkling": "slope -0.3 pp per +8 facts [-2.9,+2.0]; sign test p=0.86",
+   "qwen32b": "slope -2.6 pp [-5.8,0.0]; p=0.11 (t), 0.36 (sign)",
+   "other": "item bootstrap"
+  },
+  {
+   "label": "B (mid-chain start): needed (12 facts)",
+   "inkling": "not run",
+   "qwen32b": "28/30 93% [79,98]",
+   "other": "Qwen3-32B only, no reasoning"
+  },
+  {
+   "label": "B: +1 level (16)",
+   "inkling": "not run",
+   "qwen32b": "26/30 87% [70,95]",
+   "other": ""
+  },
+  {
+   "label": "B: +3 levels (24)",
+   "inkling": "not run",
+   "qwen32b": "23/30 77% [59,88]",
+   "other": ""
+  },
+  {
+   "label": "B: full list (~30; k=7,8 only)",
+   "inkling": "not run",
+   "qwen32b": "11/20 55% [34,74]",
+   "other": ""
+  },
+  {
+   "label": "B: paired needed vs +3 (n=30)",
+   "inkling": "-",
+   "qwen32b": "discordant 6 vs 1, exact sign p=0.125",
+   "other": ""
+  },
+  {
+   "label": "B: paired needed vs full (n=20)",
+   "inkling": "-",
+   "qwen32b": "discordant 7 vs 0, exact sign p=0.016",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "n=30 items (20 at full in B; k=6 excluded by dedup); cohorts k=6-8 pooled across synthetic and frozen; trend tests on items, not rows. Inkling mid-chain was not run (budget). Whether written reasoning removes the size effect in B is not tested (the reasoning arm used chain-start items at ceiling).",
+ "figures": [
+  "results/injection/extensions/factsize/fig_factsize.png"
+ ],
+ "sources": [
+  "results/injection/extensions/factsize/FINDINGS.md",
+  "results/injection/extensions/factsize/by_size.csv",
+  "results/injection/extensions/factsize/tables.md",
+  "results/injection/extensions/factsize/tables_mid.md"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.factsize run && python -m src.cot.ext.factsize analyze && python -m src.cot.ext.factsize_mid run && python -m src.cot.ext.factsize_mid analyze"
+}

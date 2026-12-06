@@ -10,4 +10,4 @@ All results use two models (Inkling 2 Mini, then Qwen3-32B), look-up puzzles wit
 
 6. **Instructions about the reasoning rarely cost accuracy.** Of 15 instructions tried (Spanish, under 30 words, code words, misleading reasoning, numbered list and others; 24-30 items each), all stayed at 23-30 of 24-30 except "reasoning must be empty", which Qwen obeyed and fell from 30/30 to 6/30. The models followed most instructions in the visible reply only; the hidden reasoning kept writing the full chain. Figure: `FIGURES/01b_extensions_deck/07_fig_instructions.png`.
 
-**What did not work:** no exact-replay test of finding 1 was possible (no endpoint), and a closed-book version of finding 4 became a test of distance only.
+**What did not work:** no exact-replay test of finding 1 was possible (no model server allowed exact replay of this test), and a closed-book version of finding 4 became a test of distance only.

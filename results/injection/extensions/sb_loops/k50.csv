@@ -1,0 +1,4 @@
+arm,passes,ks,k50_probit,lo,hi,c,s,k50_interp
+no_think_block,1,1-8,2.23,1.89,2.82,2.1,0.3,2.4
+no_think_block,3,1-8,4.67,3.59,5.35,4.2,1.1,5.0
+api_inkling_3pass_n30,3,1-8,5.79,5.36,6.17,5.4,0.9,5.89

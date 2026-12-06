@@ -1,0 +1,92 @@
+{
+ "group": "Needs the written chain",
+ "title": "A model that answers a 3-hop question without reasoning 97-100% of the time gets only 49-62% when it has to finish the last 3 hops of a longer chain it started writing.",
+ "question": "Are written and unwritten hops interchangeable: does finishing a partly written chain cost more than starting a short one?",
+ "design": "Synthetic items k=4-8, 30 per k (150 items), 1,981 forced-answer calls, 0 API errors, 19 unparsed counted wrong. Each correct full trace cut right after the first mention of the hop-j entity (prefix names no later chain entity), forced readout, compared with the immediate answer on an item with that many hops. Text route (assistant prefill, not exact replay), T=0, seed 0; Inkling 2 Mini@PrimeIntellect (3 passes), Qwen3-32B@DeepInfra. k=5-8 pooled, j>=1; chance 25%.",
+ "rows": [
+  {
+   "label": "1 hop left: cut trace (immediate)",
+   "inkling": "104/119 (87%) (30/30)",
+   "qwen32b": "111/113 (98%) (30/30)",
+   "other": "derived-only: Inkling 90/96, Qwen 111/113"
+  },
+  {
+   "label": "2 hops left",
+   "inkling": "88/105 (84%) (30/30)",
+   "qwen32b": "91/113 (81%) (30/30)",
+   "other": "derived-only: Inkling 81/91, Qwen 91/113"
+  },
+  {
+   "label": "3 hops left",
+   "inkling": "65/105 (62%) [52,71] (30/30)",
+   "qwen32b": "55/113 (49%) [40,58] (29/30)",
+   "other": "derived-only: Inkling 61/95 (64%), Qwen 55/113 (49%)"
+  },
+  {
+   "label": "4 hops left",
+   "inkling": "43/100 (43%) [34,53] (28/30)",
+   "qwen32b": "38/113 (34%) [26,43] (24/30)",
+   "other": "derived-only: Inkling 43/97 (44%), Qwen 38/113 (34%)"
+  },
+  {
+   "label": "5 hops left",
+   "inkling": "30/85 (35%) (23/30)",
+   "qwen32b": "27/83 (33%) (10/30)",
+   "other": ""
+  },
+  {
+   "label": "6 hops left",
+   "inkling": "13/58 (22%) (14/30)",
+   "qwen32b": "21/60 (35%) (12/30)",
+   "other": ""
+  },
+  {
+   "label": "7 hops left",
+   "inkling": "7/29 (24%) (6/30)",
+   "qwen32b": "7/30 (23%) (8/30)",
+   "other": ""
+  },
+  {
+   "label": "0 hops left (k=5-8, by_remaining.csv)",
+   "inkling": "104/120 (87%)",
+   "qwen32b": "114/120 (95%)",
+   "other": "derived-only: Inkling 93/98, Qwen 113/113"
+  },
+  {
+   "label": "control: empty prefix (j=0) forced readout vs immediate, k=4-8",
+   "inkling": "28, 22, 10, 6, 5 of 30 (immediate 28, 23, 14, 6, 6)",
+   "qwen32b": "24, 10, 10, 10, 6 of 30 (immediate 24, 10, 12, 8, 7)",
+   "other": "readout is not the cause"
+  },
+  {
+   "label": "fixed k=8, by hops written j=0..8 (of 30)",
+   "inkling": "5, 7/29, 7, 12, 15, 20/29, 26, 29, 29",
+   "qwen32b": "6, 7, 13, 10, 9, 13, 22, 29, 30",
+   "other": "Qwen needs all but the last one or two hops written; Inkling degrades more gradually"
+  },
+  {
+   "label": "fact-list cuts (not derived), 0 left",
+   "inkling": "11/22",
+   "qwen32b": "1/7",
+   "other": "excluded from headline numbers"
+  },
+  {
+   "label": "fact-list cuts, 1 / 2 / 3 / 4 left",
+   "inkling": "14/23, 7/14, 4/10, 0/3",
+   "qwen32b": "none",
+   "other": "explain Inkling's shortfall at 0-1 hops left (derived 94-95%)"
+  }
+ ],
+ "status": "final",
+ "caveat": "Correction (20:09 UTC): some cut prefixes were a restatement of the fact list; the headline is unchanged on derived cuts and the derived-only numbers should be used (FINDINGS reports them as derived vs fact-list; the main table pools both). One synthetic item family, 30 items per k, two models, text route; the prefix is in the reply channel, which may differ from the model's reasoning channel. The cut ends mid-sentence at an entity name; a sentence-boundary cut and a small-token-budget continuation are the next controls. Wilson intervals over rows, rows from one item not independent. Cut coverage 1,981 of 2,100. Capacity half-way point from immediate answers (5.4 hops Inkling, 4.35 Qwen) overstates mid-chain ability; from a cut trace it is roughly 3 hops left for both.",
+ "figures": [
+  "results/injection/extensions/remaining_hops/fig_remaining_hops.png"
+ ],
+ "sources": [
+  "results/injection/extensions/remaining_hops/FINDINGS.md",
+  "results/injection/extensions/remaining_hops/by_remaining.csv",
+  "results/injection/extensions/remaining_hops/by_k_j.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=... python -m src.cot.ext.remaining_hops run && python -m src.cot.ext.remaining_hops analyze",
+ "study": "remaining_hops"
+}

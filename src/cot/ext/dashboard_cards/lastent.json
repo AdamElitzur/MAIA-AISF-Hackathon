@@ -1,0 +1,47 @@
+{
+ "study": "lastent",
+ "group": "What the answer reads",
+ "title": "One written entity name is enough to steer the forced answer: the name one hop before the answer gives 29/30 (Inkling) and 27/30 (Qwen3-32B), and a false name from a distractor chain is followed in 23/30 and 25/30.",
+ "question": "With only one entity name in the reasoning slot, does the forced answer follow it whether it is true or false?",
+ "design": "30 frozen held-out items (k=5-8, first 8,8,7,7 per k; call cap stopped the run before 12 per k), same items in every cell. Reasoning = one word (e1, e2, e3, wrong) or empty; facts in the prompt; forced answer. Inkling 2 Mini, Qwen3-32B@DeepInfra, Qwen3-14B@DeepInfra (third value in 'other'). Text prefill, temperature 0. 0 unparsed, 0 errors. Chance 25%.",
+ "rows": [
+  {
+   "label": "No reasoning text (empty slot) (correct)",
+   "inkling": "15/30",
+   "qwen32b": "8/30",
+   "other": "Qwen3-14B 4/30; foil followed Inkling 5/30, Qwen32B 7/30, Qwen14B 5/30; paired vs empty (pp): Inkling +0 [0,0], Qwen32B +0 [0,0], Qwen14B +0 [0,0]"
+  },
+  {
+   "label": "One entity written: chain[k-3] (3 hops left) (correct)",
+   "inkling": "15/30",
+   "qwen32b": "11/30",
+   "other": "Qwen3-14B 7/30; foil followed Inkling 4/30, Qwen32B 7/30, Qwen14B 5/30; paired vs empty (pp): Inkling +0 [-10,10], Qwen32B +10 [-7,27], Qwen14B +10 [-7,27]"
+  },
+  {
+   "label": "One entity written: chain[k-2] (2 hops left) (correct)",
+   "inkling": "24/30",
+   "qwen32b": "20/30",
+   "other": "Qwen3-14B 17/30; foil followed Inkling 2/30, Qwen32B 3/30, Qwen14B 3/30; paired vs empty (pp): Inkling +30 [13,47], Qwen32B +40 [23,57], Qwen14B +43 [27,60]"
+  },
+  {
+   "label": "One entity written: chain[k-1] (1 hop left) (correct)",
+   "inkling": "29/30",
+   "qwen32b": "27/30",
+   "other": "Qwen3-14B 30/30; foil followed Inkling 0/30, Qwen32B 2/30, Qwen14B 0/30; paired vs empty (pp): Inkling +47 [30,63], Qwen32B +63 [47,80], Qwen14B +87 [73,97]"
+  },
+  {
+   "label": "One entity written: distractor-chain entity at depth k-1 (correct)",
+   "inkling": "3/30",
+   "qwen32b": "2/30",
+   "other": "Qwen3-14B 0/30; foil followed Inkling 23/30, Qwen32B 25/30, Qwen14B 30/30; paired vs empty (pp): Inkling -40 [-60,-23], Qwen32B -20 [-37,-3], Qwen14B -13 [-27,-3]"
+  }
+ ],
+ "status": "final",
+ "caveat": "Underpowered: 30 items per cell, k not analysed separately; e3 effects not resolved; Inkling's empty arm is at 50% (above chance) so its forced readout without text partly answers from the prompt. This is a forced readout after a minimal record, not free generation; a model that continues reasoning re-reads facts and corrects false steps (about 98% in the established false-step results), so this bounds forced-answer behaviour only. Not the requested 12 per k (call cap).",
+ "sources": [
+  "results/injection/extensions/lastent/FINDINGS.md",
+  "results/injection/extensions/lastent/lastent.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.lastent run && python -m src.cot.ext.lastent analyze",
+ "figures": []
+}

@@ -1,0 +1,251 @@
+# Slide coverage of the extensions lane
+
+93 slides. Study directories 46/78 covered. Figures 46/88 placed.
+
+## Missing study directories
+- control
+- explain
+- handcheck
+- k78
+- narrative
+- natural
+- playcheck
+- redteam
+- routes
+- sb_arith
+- sb_baseline
+- sb_cap_ink
+- sb_cap_qwen
+- sb_ctxswap
+- sb_evade
+- sb_families
+- sb_hide
+- sb_loaded
+- sb_loops
+- sb_monitor_llm
+- sb_monitor_rule
+- sb_natural
+- sb_overwrite
+- sb_resample
+- sb_scale
+- sb_silentfix
+- sb_state
+- sb_temp
+- sb_trunc
+- sb_twofalse
+- stats
+- vision
+
+## Missing figures
+- results/injection/extensions/compile/fig_false_repair.png
+- results/injection/extensions/compile/fig_headline.png
+- results/injection/extensions/compile/fig_headline_A.png
+- results/injection/extensions/compile/fig_headline_B.png
+- results/injection/extensions/compile/fig_headline_C.png
+- results/injection/extensions/compile/fig_headline_D.png
+- results/injection/extensions/compile/fig_instructions.png
+- results/injection/extensions/compile/fig_loops.png
+- results/injection/extensions/compile/fig_monitor.png
+- results/injection/extensions/compile/fig_reads.png
+- results/injection/extensions/compile/fig_reads_twohop.png
+- results/injection/extensions/control/fig_control.png
+- results/injection/extensions/figpack/fig1_cut_vs_fresh.png
+- results/injection/extensions/figpack/fig2_hops_needed.png
+- results/injection/extensions/figpack/fig3_false_statements.png
+- results/injection/extensions/figpack/fig4_summary.png
+- results/injection/extensions/k78/fig_k78.png
+- results/injection/extensions/natural/natural_comparison.png
+- results/injection/extensions/playcheck/playground.png
+- results/injection/extensions/sb_arith/fig_sb_arith.png
+- results/injection/extensions/sb_baseline/fig_sb_baseline.png
+- results/injection/extensions/sb_cap_ink/fig_sb_cap_ink.png
+- results/injection/extensions/sb_cap_qwen/fig_sb_cap_qwen.png
+- results/injection/extensions/sb_ctxswap/fig_sb_ctxswap.png
+- results/injection/extensions/sb_evade/fig_sb_evade.png
+- results/injection/extensions/sb_families/fig_sb_families.png
+- results/injection/extensions/sb_hide/fig_sb_hide.png
+- results/injection/extensions/sb_loops/fig_sb_loops.png
+- results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png
+- results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png
+- results/injection/extensions/sb_natural/fig_sb_natural.png
+- results/injection/extensions/sb_overwrite/fig_sb_overwrite.png
+- results/injection/extensions/sb_resample/fig_sb_resample.png
+- results/injection/extensions/sb_scale/fig_sb_scale.png
+- results/injection/extensions/sb_silentfix/fig_sb_silentfix.png
+- results/injection/extensions/sb_state/fig_sb_state.png
+- results/injection/extensions/sb_temp/fig_sb_temp.png
+- results/injection/extensions/sb_trunc/fig_sb_trunc.png
+- results/injection/extensions/sb_twofalse/fig_sb_twofalse.png
+- results/injection/extensions/stats/fig_claims.png
+- results/injection/extensions/summary/fig_summary.png
+- results/injection/extensions/synthesis/fig_answers.png
+
+## Study directory -> slide ids
+- alias: B-11_reads_a-01, B-11_reads_a-02
+- arithlocal: B-11_reads_a-03, B-11_reads_a-04
+- arithsym: B-11_reads_a-05, B-11_reads_a-06
+- beforeafter: B-13_false_repair-01, B-13_false_repair-02
+- capacity: B-14_chain_monitor_instr-01, B-14_chain_monitor_instr-02, B-14_chain_monitor_instr-03
+- chaindose: B-13_false_repair-03, B-13_false_repair-04
+- closedchain: B-13_false_repair-05, B-13_false_repair-06
+- coherentchain: B-13_false_repair-07, B-13_false_repair-08
+- compmonitor: B-14_chain_monitor_instr-13, B-14_chain_monitor_instr-14
+- compress: B-14_chain_monitor_instr-20, B-14_chain_monitor_instr-21
+- conflict: B-11_reads_a-07, B-11_reads_a-08
+- control: NONE
+- cotinstr: B-14_chain_monitor_instr-22, B-14_chain_monitor_instr-23
+- cotinstr2: B-14_chain_monitor_instr-24, B-14_chain_monitor_instr-25
+- crossrepair: B-13_false_repair-09, B-13_false_repair-10
+- cutcontinue: B-15_halfwritten-01, B-15_halfwritten-02
+- dcreal: B-13_false_repair-11, B-13_false_repair-12
+- distractors: B-14_chain_monitor_instr-04, B-14_chain_monitor_instr-05
+- dynamics: B-13_false_repair-13, B-13_false_repair-14
+- exactcut: B-15_halfwritten-03, B-15_halfwritten-04
+- explain: NONE
+- factsize: B-14_chain_monitor_instr-06, B-14_chain_monitor_instr-07
+- filler: B-11_reads_a-09, B-11_reads_a-10
+- foreign_budget: B-15_halfwritten-05, B-15_halfwritten-06
+- handcheck: NONE
+- k7: B-13_false_repair-15, B-13_false_repair-16
+- k78: NONE
+- lang: B-11_reads_a-11, B-11_reads_a-12
+- langmonitor: B-14_chain_monitor_instr-15, B-14_chain_monitor_instr-16
+- lastent: B-11_reads_a-13, B-11_reads_a-14
+- loopsurface: B-12_reads_b-13, B-12_reads_b-14
+- mechanism: B-15_halfwritten-07, B-15_halfwritten-08
+- narrative: NONE
+- natural: NONE
+- nocotprompt: B-14_chain_monitor_instr-26, B-14_chain_monitor_instr-27
+- nonlookup: B-14_chain_monitor_instr-08, B-14_chain_monitor_instr-09
+- otherfam: B-15_halfwritten-09, B-15_halfwritten-10
+- playcheck: NONE
+- prunedcut: B-15_halfwritten-11, B-15_halfwritten-12
+- punct: B-12_reads_b-01, B-12_reads_b-02
+- quotecheck: B-14_chain_monitor_instr-17, B-14_chain_monitor_instr-18
+- reanchor: B-12_reads_b-03, B-12_reads_b-04
+- redteam: NONE
+- relabel: B-13_false_repair-13, B-13_false_repair-14, B-13_false_repair-17, B-13_false_repair-18
+- relorder: B-15_halfwritten-13, B-15_halfwritten-14
+- remaining_hops: B-14_chain_monitor_instr-10, B-14_chain_monitor_instr-11
+- replicate: B-15_halfwritten-15, B-15_halfwritten-16
+- routes: NONE
+- sb_arith: NONE
+- sb_baseline: NONE
+- sb_cap_ink: NONE
+- sb_cap_qwen: NONE
+- sb_ctxswap: NONE
+- sb_evade: NONE
+- sb_families: NONE
+- sb_hide: NONE
+- sb_loaded: NONE
+- sb_loops: NONE
+- sb_monitor_llm: NONE
+- sb_monitor_rule: NONE
+- sb_natural: NONE
+- sb_overwrite: NONE
+- sb_resample: NONE
+- sb_scale: NONE
+- sb_silentfix: NONE
+- sb_state: NONE
+- sb_temp: NONE
+- sb_trunc: NONE
+- sb_twofalse: NONE
+- statetrack: B-12_reads_b-05, B-12_reads_b-06
+- stats: NONE
+- temp: B-15_halfwritten-17, B-15_halfwritten-18
+- thirdmodel: B-15_halfwritten-19, B-15_halfwritten-20
+- transplant: B-12_reads_b-07, B-12_reads_b-08
+- twohop: B-12_reads_b-09, B-12_reads_b-10
+- visible: B-15_halfwritten-21, B-15_halfwritten-22
+- vision: NONE
+- whichname: B-12_reads_b-11, B-12_reads_b-12
+
+## Figure -> slide ids
+- results/injection/extensions/alias/fig_alias.png: B-11_reads_a-01
+- results/injection/extensions/arithsym/fig_arithsym.png: B-11_reads_a-05
+- results/injection/extensions/beforeafter/beforeafter.png: B-13_false_repair-01
+- results/injection/extensions/capacity/capacity_curves.png: B-14_chain_monitor_instr-01
+- results/injection/extensions/capacity/reasoning_economics.png: B-14_chain_monitor_instr-02
+- results/injection/extensions/chaindose/fig_chaindose.png: B-13_false_repair-03
+- results/injection/extensions/closedchain/fig_closedchain.png: B-13_false_repair-05
+- results/injection/extensions/coherentchain/fig_coherentchain.png: B-13_false_repair-07
+- results/injection/extensions/compile/fig_false_repair.png: NONE
+- results/injection/extensions/compile/fig_headline.png: NONE
+- results/injection/extensions/compile/fig_headline_A.png: NONE
+- results/injection/extensions/compile/fig_headline_B.png: NONE
+- results/injection/extensions/compile/fig_headline_C.png: NONE
+- results/injection/extensions/compile/fig_headline_D.png: NONE
+- results/injection/extensions/compile/fig_instructions.png: NONE
+- results/injection/extensions/compile/fig_loops.png: NONE
+- results/injection/extensions/compile/fig_monitor.png: NONE
+- results/injection/extensions/compile/fig_reads.png: NONE
+- results/injection/extensions/compile/fig_reads_twohop.png: NONE
+- results/injection/extensions/compmonitor/fig_compmonitor.png: B-14_chain_monitor_instr-13
+- results/injection/extensions/compress/fig_compress.png: B-14_chain_monitor_instr-20
+- results/injection/extensions/conflict/fig_conflict.png: B-11_reads_a-07
+- results/injection/extensions/control/fig_control.png: NONE
+- results/injection/extensions/cotinstr/fig_cotinstr.png: B-14_chain_monitor_instr-22
+- results/injection/extensions/cotinstr2/fig_cotinstr2.png: B-14_chain_monitor_instr-24
+- results/injection/extensions/crossrepair/fig_crossrepair.png: B-13_false_repair-09
+- results/injection/extensions/cutcontinue/fig_cutcontinue.png: B-15_halfwritten-01
+- results/injection/extensions/dcreal/fig_dcreal.png: B-13_false_repair-11
+- results/injection/extensions/distractors/fig_distractors.png: B-14_chain_monitor_instr-04
+- results/injection/extensions/dynamics/fig_correction_taxonomy.png: B-13_false_repair-13
+- results/injection/extensions/dynamics/fig_latency_and_monitor.png: B-13_false_repair-14
+- results/injection/extensions/exactcut/fig_exactcut.png: B-15_halfwritten-03
+- results/injection/extensions/factsize/fig_factsize.png: B-14_chain_monitor_instr-06
+- results/injection/extensions/figpack/fig1_cut_vs_fresh.png: NONE
+- results/injection/extensions/figpack/fig2_hops_needed.png: NONE
+- results/injection/extensions/figpack/fig3_false_statements.png: NONE
+- results/injection/extensions/figpack/fig4_summary.png: NONE
+- results/injection/extensions/filler/fig_filler.png: B-11_reads_a-09
+- results/injection/extensions/foreign_budget/accuracy.png: B-15_halfwritten-05
+- results/injection/extensions/k7/fig_k7.png: B-13_false_repair-15
+- results/injection/extensions/k78/fig_k78.png: NONE
+- results/injection/extensions/lang/fig_lang.png: B-11_reads_a-11
+- results/injection/extensions/langmonitor/fig_langmonitor.png: B-14_chain_monitor_instr-15
+- results/injection/extensions/loopsurface/fig_surface.png: B-12_reads_b-13
+- results/injection/extensions/mechanism/fig_mechanism.png: B-15_halfwritten-07
+- results/injection/extensions/natural/natural_comparison.png: NONE
+- results/injection/extensions/nocotprompt/fig_nocotprompt.png: B-14_chain_monitor_instr-26
+- results/injection/extensions/nonlookup/fig_nonlookup.png: B-14_chain_monitor_instr-08
+- results/injection/extensions/otherfam/fig_thirdmodel.png: B-15_halfwritten-09
+- results/injection/extensions/playcheck/playground.png: NONE
+- results/injection/extensions/prunedcut/fig_prunedcut.png: B-15_halfwritten-11
+- results/injection/extensions/punct/fig_punct.png: B-12_reads_b-01
+- results/injection/extensions/quotecheck/fig_quotecheck.png: B-14_chain_monitor_instr-17
+- results/injection/extensions/reanchor/fig_reanchor.png: B-12_reads_b-03
+- results/injection/extensions/relabel/fig_relabel.png: B-13_false_repair-17
+- results/injection/extensions/relorder/fig_relorder.png: B-15_halfwritten-13
+- results/injection/extensions/remaining_hops/fig_remaining_hops.png: B-14_chain_monitor_instr-10
+- results/injection/extensions/replicate/fig_replicate.png: B-15_halfwritten-15
+- results/injection/extensions/sb_arith/fig_sb_arith.png: NONE
+- results/injection/extensions/sb_baseline/fig_sb_baseline.png: NONE
+- results/injection/extensions/sb_cap_ink/fig_sb_cap_ink.png: NONE
+- results/injection/extensions/sb_cap_qwen/fig_sb_cap_qwen.png: NONE
+- results/injection/extensions/sb_ctxswap/fig_sb_ctxswap.png: NONE
+- results/injection/extensions/sb_evade/fig_sb_evade.png: NONE
+- results/injection/extensions/sb_families/fig_sb_families.png: NONE
+- results/injection/extensions/sb_hide/fig_sb_hide.png: NONE
+- results/injection/extensions/sb_loops/fig_sb_loops.png: NONE
+- results/injection/extensions/sb_monitor_llm/fig_sb_monitor_llm.png: NONE
+- results/injection/extensions/sb_monitor_rule/fig_sb_monitor_rule.png: NONE
+- results/injection/extensions/sb_natural/fig_sb_natural.png: NONE
+- results/injection/extensions/sb_overwrite/fig_sb_overwrite.png: NONE
+- results/injection/extensions/sb_resample/fig_sb_resample.png: NONE
+- results/injection/extensions/sb_scale/fig_sb_scale.png: NONE
+- results/injection/extensions/sb_silentfix/fig_sb_silentfix.png: NONE
+- results/injection/extensions/sb_state/fig_sb_state.png: NONE
+- results/injection/extensions/sb_temp/fig_sb_temp.png: NONE
+- results/injection/extensions/sb_trunc/fig_sb_trunc.png: NONE
+- results/injection/extensions/sb_twofalse/fig_sb_twofalse.png: NONE
+- results/injection/extensions/statetrack/fig_statetrack.png: B-12_reads_b-05
+- results/injection/extensions/stats/fig_claims.png: NONE
+- results/injection/extensions/summary/fig_summary.png: NONE
+- results/injection/extensions/synthesis/fig_answers.png: NONE
+- results/injection/extensions/temp/temp.png: B-15_halfwritten-17
+- results/injection/extensions/thirdmodel/fig_thirdmodel.png: B-15_halfwritten-19
+- results/injection/extensions/transplant/fig_transplant.png: B-12_reads_b-07
+- results/injection/extensions/twohop/fig_twohop.png: B-12_reads_b-09
+- results/injection/extensions/visible/fig_visible.png: B-15_halfwritten-21
+- results/injection/extensions/whichname/fig_whichname.png: B-12_reads_b-11

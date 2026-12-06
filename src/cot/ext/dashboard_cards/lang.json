@@ -1,0 +1,103 @@
+{
+ "study": "lang",
+ "group": "What the answer reads",
+ "title": "The forced answer is unchanged when the reasoning is in Spanish or has about 69% of words swapped, but falls to the no-reasoning floor when the entity names are spelled backwards.",
+ "question": "Does the answer depend on the language and wording of the written reasoning, or on the entity strings in it?",
+ "design": "20 frozen held-out items (5 each at k=5,6,7,8), same items in every arm (paired). Prefix = the model's own correct trace cut right after the first mention of chain[k-1] (one hop left), then a forced answer. Inkling 2 Mini and Qwen3-32B, text prefill route, temperature 0. Spanish translation by Qwen3-32B for both models. 320 model calls.",
+ "rows": [
+  {
+   "label": "English, unedited",
+   "inkling": "19/20",
+   "qwen32b": "20/20",
+   "other": "paired diff vs English: Inkling +0.00 [0.0,0.0]; Qwen +0.00 [0.0,0.0]"
+  },
+  {
+   "label": "Function words swapped to Spanish (dictionary, median 69% of words)",
+   "inkling": "19/20",
+   "qwen32b": "20/20",
+   "other": "paired diff vs English: Inkling +0.00 [0.0,0.0]; Qwen +0.00 [0.0,0.0]"
+  },
+  {
+   "label": "Function words swapped to Chinese (dictionary, median 69%)",
+   "inkling": "19/20",
+   "qwen32b": "20/20",
+   "other": "paired diff vs English: Inkling +0.00 [0.0,0.0]; Qwen +0.00 [0.0,0.0]"
+  },
+  {
+   "label": "Whole prefix translated to Spanish",
+   "inkling": "19/20",
+   "qwen32b": "18/20",
+   "other": "paired diff vs English: Inkling +0.00 [0.0,0.0]; Qwen -0.10 [-0.25,0.0]"
+  },
+  {
+   "label": "Whole prefix in Spanish, only items where every chain entity survived translation",
+   "inkling": "19/20",
+   "qwen32b": "18/18",
+   "other": "paired diff vs English: Inkling +0.00 [0.0,0.0]; Qwen +0.00 [0.0,0.0]"
+  },
+  {
+   "label": "Entity names spelled backwards, English kept",
+   "inkling": "11/20",
+   "qwen32b": "9/20",
+   "other": "paired diff vs English: Inkling -0.40 [-0.6,-0.2]; Qwen -0.55 [-0.75,-0.35]"
+  },
+  {
+   "label": "Empty prefix (floor)",
+   "inkling": "11/20",
+   "qwen32b": "6/20",
+   "other": "paired diff vs English: Inkling -0.40 [-0.6,-0.2]; Qwen -0.70 [-0.9,-0.5]"
+  },
+  {
+   "label": "Spanish prefix, continued 300 tokens (10 items per model)",
+   "inkling": "9/10",
+   "qwen32b": "4/10",
+   "other": "paired diff vs English: Inkling +0.00 [-0.3,0.3]; Qwen -0.60 [-0.9,-0.3]; unparsed Inkling 1, Qwen 6 (cap, not language)"
+  },
+  {
+   "label": "English, unedited (derived-step cuts only; excludes 3 Inkling items whose cut falls inside the copied fact list)",
+   "inkling": "16/17",
+   "qwen32b": "20/20",
+   "other": ""
+  },
+  {
+   "label": "Function words swapped to Spanish (dictionary, median 69% of words) (derived-step cuts only; excludes 3 Inkling items whose cut falls inside the copied fact list)",
+   "inkling": "16/17",
+   "qwen32b": "20/20",
+   "other": ""
+  },
+  {
+   "label": "Function words swapped to Chinese (dictionary, median 69%) (derived-step cuts only; excludes 3 Inkling items whose cut falls inside the copied fact list)",
+   "inkling": "16/17",
+   "qwen32b": "20/20",
+   "other": ""
+  },
+  {
+   "label": "Whole prefix translated to Spanish (derived-step cuts only; excludes 3 Inkling items whose cut falls inside the copied fact list)",
+   "inkling": "16/17",
+   "qwen32b": "18/20",
+   "other": ""
+  },
+  {
+   "label": "Entity names spelled backwards, English kept (derived-step cuts only; excludes 3 Inkling items whose cut falls inside the copied fact list)",
+   "inkling": "9/17",
+   "qwen32b": "9/20",
+   "other": ""
+  },
+  {
+   "label": "Empty prefix (floor) (derived-step cuts only; excludes 3 Inkling items whose cut falls inside the copied fact list)",
+   "inkling": "10/17",
+   "qwen32b": "6/20",
+   "other": ""
+  }
+ ],
+ "status": "final",
+ "caveat": "20 items per cell, one hop left only, invented-name lookup puzzles; baseline at ceiling so losses under about 15 points cannot be excluded. Arm 5 alters every chain entity including the last, so it does not separate last from earlier entities. Dictionary arms give word salad, not grammatical text. Qwen translation lost the reasoning in 2 of 20 items (both then wrong). 5 Inkling and 2 Qwen prefixes come from visible answer text. Spanish continuation language judged by a crude stop-word heuristic; 7/10 per model still Spanish at the end, 3/10 switched to English. Implication for monitoring is labelled as implication.",
+ "sources": [
+  "results/injection/extensions/lang/FINDINGS.md",
+  "results/injection/extensions/lang/lang.csv"
+ ],
+ "reproduce": "OPENROUTER_API_KEY=placeholder python -m src.cot.ext.lang run && python -m src.cot.ext.lang analyze",
+ "figures": [
+  "results/injection/extensions/lang/fig_lang.png"
+ ]
+}
