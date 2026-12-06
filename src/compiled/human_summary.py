@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / "FIGURES"
 PARTS = ["ui.md", "tab_a.md", "adam.md", "milly.md", "alan.md", "arjun.md", "e4.md", "extensions.md"]
 BRANCHES = ["origin/claude/exciting-edison-xm96pe", "origin/claude/charming-brahmagupta-z40xxc", "origin/main"]
-LANE_BRANCHES = ["origin/milly/loops", "origin/adam/data", "origin/alan/replay", "origin/arjun/ablation", "origin/milly/proposal"]
+LANE_BRANCHES = ["origin/milly/loops", "origin/adam/data", "origin/alan/replay", "origin/arjun/ablation", "origin/milly/proposal",
+                 "origin/claude/exciting-edison-xm96pe", "origin/claude/charming-brahmagupta-z40xxc", "origin/claude/determined-darwin-ntdnix"]
 DNC = re.compile(r"(text_route/[^/]+/fig_injection\.png|or_text_prefill_v1|qwen17-frozen-pilot|text_route/adam_heldout_h58/)")
 
 
@@ -56,7 +57,7 @@ def main():
             "",
             "**Short answer.** On multi-step puzzles the answer is read off the *last steps the model wrote*. Cut or falsify the end of the reasoning and the answer changes; damage earlier parts and it barely moves. Models usually fix a false step if allowed to keep thinking, but only when the true facts are in front of them. Changing a fact in the prompt moves the answer even though the written reasoning looks fine, so reading the reasoning alone is not enough to catch tampering. Extra silent computation (Inkling's internal loop passes) lets a model finish steps it never wrote.",
             "",
-            f"**Where to look.** Every figure: `FIGURES/index.html` (open in a browser) or `FIGURES/ALL_FIGURES.md`. Deck figures: `FIGURES/01_deck/`. Full numbers: `results/injection/writeup/REPORT.md`. Every experiment: `results/compiled/LEDGER.md`. Number audit: `results/compiled/CLAIMS_CHECK.md`.",
+            f"**Where to look.** Every figure: `FIGURES/index.html` (open in a browser) or `FIGURES/ALL_FIGURES.md`. Deck figures: `FIGURES/01_deck/`. Full numbers: `results/injection/writeup/REPORT.md`. Every experiment: `results/compiled/LEDGER.md`. Number audit: `results/compiled/CLAIMS_CHECK.md`. Longer plain-English version (tab e4): `results/final/SUMMARY.md`. Extensions long version: `results/injection/extensions/SUMMARY_PLAIN.md`.",
             "", f"_Sections below are written by each tab and merged verbatim ({', '.join(have) or 'tab A only'}). Missing at build time: {', '.join(n for n, t in parts if not t.strip()) or 'none'}._", ""]
     body = "\n\n---\n\n".join(t.strip() for n, t in parts if t.strip())
     md = "\n".join(head) + "\n" + body + "\n"

@@ -1,6 +1,6 @@
 # Every figure
 
-275 figures on main (linked in place) + 22 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
+288 figures on main (linked in place) + 10 only on lane branches (copied to `10_branch_only/`). **DNC** = do-not-cite (legacy or superseded). Curated copies with captions: `README.md`. Gallery: `index.html`.
 
 ## results/ablation (4)
 - [results/ablation/cross-task-robustness/figure.png](../results/ablation/cross-task-robustness/figure.png)
@@ -299,6 +299,9 @@
 - [results/injection/text_route/shared_or_pre/analysis/fig_incorrect.png](../results/injection/text_route/shared_or_pre/analysis/fig_incorrect.png)
 - [results/injection/text_route/shared_or_pre/fig_injection.png](../results/injection/text_route/shared_or_pre/fig_injection.png) **DNC**
 
+## results/injection/tolddrop (1)
+- [results/injection/tolddrop/fig_tolddrop.png](../results/injection/tolddrop/fig_tolddrop.png)
+
 ## results/injection/transplant (1)
 - [results/injection/transplant/fig_transplant.png](../results/injection/transplant/fig_transplant.png)
 
@@ -317,7 +320,21 @@
 ## writeup/fig_inkling_checkpoint.png (1)
 - [writeup/fig_inkling_checkpoint.png](../writeup/fig_inkling_checkpoint.png)
 
-## branch-only (22)
+## writeup/pixel_deck (12)
+- [writeup/pixel_deck/png/cliff.png](../writeup/pixel_deck/png/cliff.png)
+- [writeup/pixel_deck/png/cover.png](../writeup/pixel_deck/png/cover.png)
+- [writeup/pixel_deck/png/exact.png](../writeup/pixel_deck/png/exact.png)
+- [writeup/pixel_deck/png/laststep.png](../writeup/pixel_deck/png/laststep.png)
+- [writeup/pixel_deck/png/loops.png](../writeup/pixel_deck/png/loops.png)
+- [writeup/pixel_deck/png/monitor.png](../writeup/pixel_deck/png/monitor.png)
+- [writeup/pixel_deck/png/need.png](../writeup/pixel_deck/png/need.png)
+- [writeup/pixel_deck/png/repair.png](../writeup/pixel_deck/png/repair.png)
+- [writeup/pixel_deck/png/scope.png](../writeup/pixel_deck/png/scope.png)
+- [writeup/pixel_deck/png/setup.png](../writeup/pixel_deck/png/setup.png)
+- [writeup/pixel_deck/png/takeaway.png](../writeup/pixel_deck/png/takeaway.png)
+- [writeup/pixel_deck/png/thanks.png](../writeup/pixel_deck/png/thanks.png)
+
+## branch-only (10)
 - [origin/milly/loops:FIGURES/05_milly_loops/02_fig_steps_removed.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__02_fig_steps_removed.png)
 - [origin/milly/loops:FIGURES/05_milly_loops/03_fig_loops.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__03_fig_loops.png)
 - [origin/milly/loops:FIGURES/05_milly_loops/05_fig_leaderboard.png](10_branch_only/milly_loops/FIGURES__05_milly_loops__05_fig_leaderboard.png)
@@ -328,15 +345,3 @@
 - [origin/milly/loops:FIGURES/06_e4_final/05_fig_e4.png](10_branch_only/milly_loops/FIGURES__06_e4_final__05_fig_e4.png)
 - [origin/milly/loops:FIGURES/06_e4_final/06_fig_gap_by_k.png](10_branch_only/milly_loops/FIGURES__06_e4_final__06_fig_gap_by_k.png)
 - [origin/milly/loops:FIGURES/06_e4_final/07_fig_budget.png](10_branch_only/milly_loops/FIGURES__06_e4_final__07_fig_budget.png)
-- [origin/adam/data:writeup/pixel_deck/png/cliff.png](10_branch_only/adam_data/writeup__pixel_deck__png__cliff.png)
-- [origin/adam/data:writeup/pixel_deck/png/cover.png](10_branch_only/adam_data/writeup__pixel_deck__png__cover.png)
-- [origin/adam/data:writeup/pixel_deck/png/exact.png](10_branch_only/adam_data/writeup__pixel_deck__png__exact.png)
-- [origin/adam/data:writeup/pixel_deck/png/laststep.png](10_branch_only/adam_data/writeup__pixel_deck__png__laststep.png)
-- [origin/adam/data:writeup/pixel_deck/png/loops.png](10_branch_only/adam_data/writeup__pixel_deck__png__loops.png)
-- [origin/adam/data:writeup/pixel_deck/png/monitor.png](10_branch_only/adam_data/writeup__pixel_deck__png__monitor.png)
-- [origin/adam/data:writeup/pixel_deck/png/need.png](10_branch_only/adam_data/writeup__pixel_deck__png__need.png)
-- [origin/adam/data:writeup/pixel_deck/png/repair.png](10_branch_only/adam_data/writeup__pixel_deck__png__repair.png)
-- [origin/adam/data:writeup/pixel_deck/png/scope.png](10_branch_only/adam_data/writeup__pixel_deck__png__scope.png)
-- [origin/adam/data:writeup/pixel_deck/png/setup.png](10_branch_only/adam_data/writeup__pixel_deck__png__setup.png)
-- [origin/adam/data:writeup/pixel_deck/png/takeaway.png](10_branch_only/adam_data/writeup__pixel_deck__png__takeaway.png)
-- [origin/adam/data:writeup/pixel_deck/png/thanks.png](10_branch_only/adam_data/writeup__pixel_deck__png__thanks.png)

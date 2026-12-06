@@ -4,7 +4,7 @@
 
 **Short answer.** On multi-step puzzles the answer is read off the *last steps the model wrote*. Cut or falsify the end of the reasoning and the answer changes; damage earlier parts and it barely moves. Models usually fix a false step if allowed to keep thinking, but only when the true facts are in front of them. Changing a fact in the prompt moves the answer even though the written reasoning looks fine, so reading the reasoning alone is not enough to catch tampering. Extra silent computation (Inkling's internal loop passes) lets a model finish steps it never wrote.
 
-**Where to look.** Every figure: `FIGURES/index.html` (open in a browser) or `FIGURES/ALL_FIGURES.md`. Deck figures: `FIGURES/01_deck/`. Full numbers: `results/injection/writeup/REPORT.md`. Every experiment: `results/compiled/LEDGER.md`. Number audit: `results/compiled/CLAIMS_CHECK.md`.
+**Where to look.** Every figure: `FIGURES/index.html` (open in a browser) or `FIGURES/ALL_FIGURES.md`. Deck figures: `FIGURES/01_deck/`. Full numbers: `results/injection/writeup/REPORT.md`. Every experiment: `results/compiled/LEDGER.md`. Number audit: `results/compiled/CLAIMS_CHECK.md`. Longer plain-English version (tab e4): `results/final/SUMMARY.md`. Extensions long version: `results/injection/extensions/SUMMARY_PLAIN.md`.
 
 _Sections below are written by each tab and merged verbatim (ui.md, tab_a.md, adam.md, milly.md, extensions.md). Missing at build time: alan.md, arjun.md, e4.md._
 
