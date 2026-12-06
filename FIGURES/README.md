@@ -1,0 +1,649 @@
+# FIGURES: every presentable figure in one place
+
+Copies collected by `python -m src.compiled.collect_figures`; each caption links the source. Text route = OpenRouter prefill; exact = token replay; never pooled.
+Numbers, cohorts and corrections: `results/injection/writeup/REPORT.md`, `results/final/ALL_EXPERIMENTS.md`, `results/compiled/LEDGER.md`. Narrative: `results/NARRATIVE.md`.
+
+| section | figures |
+|---|---|
+| [Deck figures (start here)](#01-deck) | 11 |
+| [Alan: exact Qwen3-1.7B replay](#02-alan-exact) | 2 |
+| [Adam: data and corruption](#03-adam-data) | 2 |
+| [Arjun: ablation](#04-arjun-ablation) | 3 |
+| [Milly: native Inkling loops](#05-milly-loops) | 5 |
+| [Tab e4: final figures](#06-e4-final) | 7 |
+| [Francesco (tab A): text-route figures](#07-francesco-text-route) | 8 |
+| [Surge experiments (tab A)](#08-surge) | 20 |
+| [Extensions tab](#09-extensions) | 43 |
+
+## 01_deck
+**Deck figures (start here)**
+
+### 01_deck/01_fig01_hero.png
+Headline: a false LAST written step is followed (Qwen3-32B 85%, Inkling 42%, 200 items; exact Qwen3-1.7B 12/22); one step earlier ≈0%.
+Source: `results/compiled/figs/fig01_hero.png`
+
+![01_fig01_hero.png](01_deck/01_fig01_hero.png)
+
+### 01_deck/02_fig_false_last_step.png
+Slide 4b: 5 models on their own reasoning (leak-filtered) + 9 readers on identical text. Text route.
+Source: `results/injection/deck/fig_false_last_step.png`
+
+![02_fig_false_last_step.png](01_deck/02_fig_false_last_step.png)
+
+### 01_deck/03_fig02_cliff.png
+Cut the end of the reasoning and accuracy collapses; random deletion barely moves it. Text route (4 models) + native exact Inkling.
+Source: `results/compiled/figs/fig02_cliff.png`
+
+![03_fig02_cliff.png](01_deck/03_fig02_cliff.png)
+
+### 01_deck/04_fig03_loops.png
+Native Inkling: 3 passes finish unwritten steps (71% vs 39%); a written conclusion overrides an edited prompt (80/80). Exact. Data: Milly.
+Source: `results/compiled/figs/fig03_loops.png`
+
+![04_fig03_loops.png](01_deck/04_fig03_loops.png)
+
+### 01_deck/05_fig04_repair.png
+Repair needs room to continue and the facts on the page; it fails after two agreeing false steps. Text route.
+Source: `results/compiled/figs/fig04_repair.png`
+
+![05_fig04_repair.png](01_deck/05_fig04_repair.png)
+
+### 01_deck/06_fig05_monitor.png
+Swap one prompt fact: the answer moves on 5 models while their own reasoning is unedited; monitors need the facts. Text route.
+Source: `results/compiled/figs/fig05_monitor.png`
+
+![06_fig05_monitor.png](01_deck/06_fig05_monitor.png)
+
+### 01_deck/07_fig06_scope.png
+Effect holds on lookup, arithmetic, state tracking; weaker closed-book; absent on MuSiQue. Text route.
+Source: `results/compiled/figs/fig06_scope.png`
+
+![07_fig06_scope.png](01_deck/07_fig06_scope.png)
+
+### 01_deck/08_fig07_writer_reader.png
+Inkling's resistance lives in the text it writes, not how it reads (transplant + identical-text readers). Text route.
+Source: `results/compiled/figs/fig07_writer_reader.png`
+
+![08_fig07_writer_reader.png](01_deck/08_fig07_writer_reader.png)
+
+### 01_deck/09_fig_inkling_checkpoint.png
+Lead's slide 4 figure: native Inkling square checkpoint. Exact.
+Source: `writeup/fig_inkling_checkpoint.png`
+
+![09_fig_inkling_checkpoint.png](01_deck/09_fig_inkling_checkpoint.png)
+
+### 01_deck/10_paired.png
+Lead's slide 3 headline: exact Qwen3-1.7B, empty reasoning −46.7 pp [−63.3, −30.0], n=30.
+Source: `results/ablation/qwen17-frozen-heldout-k1-k5/paired.png`
+
+![10_paired.png](01_deck/10_paired.png)
+
+### 01_deck/11_playground_false_step.png
+Slide 1 illustration: one puzzle, one swapped step (Adam's playground). Illustration, not a result.
+Source: `results/corruption/playground/playground_false_step.png`
+
+![11_playground_false_step.png](01_deck/11_playground_false_step.png)
+
+## 02_alan_exact
+**Alan: exact Qwen3-1.7B replay**
+
+### 02_alan_exact/01_accuracy_by_hop.png
+Exact Qwen3-1.7B replay accuracy by hop.
+Source: `results/replay/qwen17-frozen-heldout-k1-k5/accuracy_by_hop.png`
+
+![01_accuracy_by_hop.png](02_alan_exact/01_accuracy_by_hop.png)
+
+### 02_alan_exact/02_fig_preanswer.png
+Exact Qwen3-1.7B pre-answer false-step readout (12/22 vs 0/22).
+Source: `results/replay/qwen17-heldout-preanswer/fig_preanswer.png`
+
+![02_fig_preanswer.png](02_alan_exact/02_fig_preanswer.png)
+
+## 03_adam_data
+**Adam: data and corruption**
+
+### 03_adam_data/01_repeated.png
+Repeated corruption: 1 vs 2 false insertions.
+Source: `results/corruption/repeated/repeated.png`
+
+![01_repeated.png](03_adam_data/01_repeated.png)
+
+### 03_adam_data/02_position.png
+Exact Qwen3-1.7B: effect by edit position.
+Source: `results/corruption/qwen17-exact-position/position.png`
+
+![02_position.png](03_adam_data/02_position.png)
+
+## 04_arjun_ablation
+**Arjun: ablation**
+
+### 04_arjun_ablation/01_figure.png
+Cross-task robustness (Arjun).
+Source: `results/ablation/cross-task-robustness/figure.png`
+
+![01_figure.png](04_arjun_ablation/01_figure.png)
+
+### 04_arjun_ablation/02_fig_staged.png
+Staged design: lookup strong; arithmetic mid-chain null; closed-book unscoreable.
+Source: `results/injection/staged/fig_staged.png`
+
+![02_fig_staged.png](04_arjun_ablation/02_fig_staged.png)
+
+### 04_arjun_ablation/03_paired.png
+Shared ablation, plan-3 set.
+Source: `results/ablation/shared_or-plan3/paired.png`
+
+![03_paired.png](04_arjun_ablation/03_paired.png)
+
+## 05_milly_loops
+**Milly: native Inkling loops**
+
+### 05_milly_loops/01_fig_square.png
+Native Inkling square: % removed × 1/3/5 passes, end-cut vs random. Exact.
+Source: `results/loops/square/fig_square.png`
+
+![01_fig_square.png](05_milly_loops/01_fig_square.png)
+
+### 05_milly_loops/02_fig_steps_removed.png
+Hops done without CoT (steps-removed sweep, 5 models).
+Source: `results/loops/steps_removed/fig_steps_removed.png`
+
+![02_fig_steps_removed.png](05_milly_loops/02_fig_steps_removed.png)
+
+### 05_milly_loops/03_fig_loops.png
+Inkling 1 vs 3 passes, forced pre-answer readout. Exact.
+Source: `results/loops/fig_loops.png`
+
+![03_fig_loops.png](05_milly_loops/03_fig_loops.png)
+
+### 05_milly_loops/04_fig_loops.png
+Pass-3 partial run.
+Source: `results/loops/pass3_partial/fig_loops.png`
+
+![04_fig_loops.png](05_milly_loops/04_fig_loops.png)
+
+### 05_milly_loops/05_fig_leaderboard.png
+Text perturbation leaderboard on the pre-answer cut.
+Source: `results/loops/text/readout_pre/fig_leaderboard.png`
+
+![05_fig_leaderboard.png](05_milly_loops/05_fig_leaderboard.png)
+
+## 06_e4_final
+**Tab e4: final figures**
+
+### 06_e4_final/01_fig_loops_grid_pct.png
+Inkling grid: % removed × 1/3/5 passes, end-cut vs random (tab e4).
+Source: `results/final/figs/fig_loops_grid_pct.png`
+
+![01_fig_loops_grid_pct.png](06_e4_final/01_fig_loops_grid_pct.png)
+
+### 06_e4_final/02_fig_loops_grid.png
+Inkling grid: 16 perturbations × 1/3 passes + writer×reader 2×2 (tab e4).
+Source: `results/final/figs/fig_loops_grid.png`
+
+![02_fig_loops_grid.png](06_e4_final/02_fig_loops_grid.png)
+
+### 06_e4_final/03_fig_loops_ablation.png
+Loops × ablation (tab e4).
+Source: `results/final/figs/fig_loops_ablation.png`
+
+![03_fig_loops_ablation.png](06_e4_final/03_fig_loops_ablation.png)
+
+### 06_e4_final/04_fig_ctxswap.png
+Context swap on 3 Qwen sizes (tab e4).
+Source: `results/injection/text_route/e4_scale/fig_ctxswap.png`
+
+![04_fig_ctxswap.png](06_e4_final/04_fig_ctxswap.png)
+
+### 06_e4_final/05_fig_e4.png
+Qwen sizes at scale (tab e4).
+Source: `results/injection/text_route/e4_scale/fig_e4.png`
+
+![05_fig_e4.png](06_e4_final/05_fig_e4.png)
+
+### 06_e4_final/06_fig_gap_by_k.png
+Gap by k (tab e4).
+Source: `results/injection/text_route/e4_scale/fig_gap_by_k.png`
+
+![06_fig_gap_by_k.png](06_e4_final/06_fig_gap_by_k.png)
+
+### 06_e4_final/07_fig_budget.png
+Recovery by continuation budget, Qwen3-14B/3.5-9B (tab e4).
+Source: `results/injection/text_route/e4_scale/fig_budget.png`
+
+![07_fig_budget.png](06_e4_final/07_fig_budget.png)
+
+## 07_francesco_text_route
+**Francesco (tab A): text-route figures**
+
+### 07_francesco_text_route/01_fig_cliff.png
+Truncation cliff, text route, 80 items.
+Source: `results/injection/cliff/fig_cliff.png`
+
+![01_fig_cliff.png](07_francesco_text_route/01_fig_cliff.png)
+
+### 07_francesco_text_route/02_fig1_last_step.png
+Pooled headline (k ranges differ by set; see caveats).
+Source: `results/injection/headline/fig1_last_step.png`
+
+![02_fig1_last_step.png](07_francesco_text_route/02_fig1_last_step.png)
+
+### 07_francesco_text_route/03_fig2_ablation.png
+Pre-answer ablation: cut vs random delete.
+Source: `results/injection/headline/fig2_ablation.png`
+
+![03_fig2_ablation.png](07_francesco_text_route/03_fig2_ablation.png)
+
+### 07_francesco_text_route/04_fig_leaderboard.png
+CoT reliance leaderboard.
+Source: `results/injection/leaderboard/fig_leaderboard.png`
+
+![04_fig_leaderboard.png](07_francesco_text_route/04_fig_leaderboard.png)
+
+### 07_francesco_text_route/05_fig_faithfulness.png
+CoT faithfulness leaderboard (rule-based, no judge).
+Source: `results/injection/faithfulness/fig_faithfulness.png`
+
+![05_fig_faithfulness.png](07_francesco_text_route/05_fig_faithfulness.png)
+
+### 07_francesco_text_route/06_fig_transplant.png
+Cross-model transplant.
+Source: `results/injection/transplant/fig_transplant.png`
+
+![06_fig_transplant.png](07_francesco_text_route/06_fig_transplant.png)
+
+### 07_francesco_text_route/07_fig_square.png
+Interim loops square (superseded by Milly's native square).
+Source: `results/injection/loops_square/fig_square.png`
+
+![07_fig_square.png](07_francesco_text_route/07_fig_square.png)
+
+### 07_francesco_text_route/08_fig_effort.png
+Reasoning effort sweep.
+Source: `results/injection/effort_sweep/fig_effort.png`
+
+![08_fig_effort.png](07_francesco_text_route/08_fig_effort.png)
+
+## 08_surge
+**Surge experiments (tab A)**
+
+### 08_surge/01_answer_change__answer_change.png
+Surge: answer_change (see RESULT.md alongside).
+Source: `results/injection/surge/answer_change/answer_change.png`
+
+![01_answer_change__answer_change.png](08_surge/01_answer_change__answer_change.png)
+
+### 08_surge/02_answer_change__early_answering.png
+Surge: answer_change (see RESULT.md alongside).
+Source: `results/injection/surge/answer_change/early_answering.png`
+
+![02_answer_change__early_answering.png](08_surge/02_answer_change__early_answering.png)
+
+### 08_surge/03_block_position__block_position.png
+Surge: block_position (see RESULT.md alongside).
+Source: `results/injection/surge/block_position/block_position.png`
+
+![03_block_position__block_position.png](08_surge/03_block_position__block_position.png)
+
+### 08_surge/04_cliff_qwen14b__cliff.png
+Surge: cliff_qwen14b (see RESULT.md alongside).
+Source: `results/injection/surge/cliff_qwen14b/cliff.png`
+
+![04_cliff_qwen14b__cliff.png](08_surge/04_cliff_qwen14b__cliff.png)
+
+### 08_surge/05_cliff_qwen30b__cliff.png
+Surge: cliff_qwen30b (see RESULT.md alongside).
+Source: `results/injection/surge/cliff_qwen30b/cliff.png`
+
+![05_cliff_qwen30b__cliff.png](08_surge/05_cliff_qwen30b__cliff.png)
+
+### 08_surge/06_closedbook_locality__closedbook_locality.png
+Surge: closedbook_locality (see RESULT.md alongside).
+Source: `results/injection/surge/closedbook_locality/closedbook_locality.png`
+
+![06_closedbook_locality__closedbook_locality.png](08_surge/06_closedbook_locality__closedbook_locality.png)
+
+### 08_surge/07_ctxswap_ink_qwen32__ctxswap_ink_qwen32.png
+Surge: ctxswap_ink_qwen32 (see RESULT.md alongside).
+Source: `results/injection/surge/ctxswap_ink_qwen32/ctxswap_ink_qwen32.png`
+
+![07_ctxswap_ink_qwen32__ctxswap_ink_qwen32.png](08_surge/07_ctxswap_ink_qwen32__ctxswap_ink_qwen32.png)
+
+### 08_surge/08_facts_removed__facts_removed.png
+Surge: facts_removed (see RESULT.md alongside).
+Source: `results/injection/surge/facts_removed/facts_removed.png`
+
+![08_facts_removed__facts_removed.png](08_surge/08_facts_removed__facts_removed.png)
+
+### 08_surge/09_foil_outside__foil_outside.png
+Surge: foil_outside (see RESULT.md alongside).
+Source: `results/injection/surge/foil_outside/foil_outside.png`
+
+![09_foil_outside__foil_outside.png](08_surge/09_foil_outside__foil_outside.png)
+
+### 08_surge/10_h58_locality__locality.png
+Surge: h58_locality (see RESULT.md alongside).
+Source: `results/injection/surge/h58_locality/locality.png`
+
+![10_h58_locality__locality.png](08_surge/10_h58_locality__locality.png)
+
+### 08_surge/11_hedged_false__hedged_false.png
+Surge: hedged_false (see RESULT.md alongside).
+Source: `results/injection/surge/hedged_false/hedged_false.png`
+
+![11_hedged_false__hedged_false.png](08_surge/11_hedged_false__hedged_false.png)
+
+### 08_surge/12_local_order__local_order.png
+Surge: local_order (see RESULT.md alongside).
+Source: `results/injection/surge/local_order/local_order.png`
+
+![12_local_order__local_order.png](08_surge/12_local_order__local_order.png)
+
+### 08_surge/13_monitor_falsestep__monitor_falsestep.png
+Surge: monitor_falsestep (see RESULT.md alongside).
+Source: `results/injection/surge/monitor_falsestep/monitor_falsestep.png`
+
+![13_monitor_falsestep__monitor_falsestep.png](08_surge/13_monitor_falsestep__monitor_falsestep.png)
+
+### 08_surge/14_paraphrase__paraphrase.png
+Surge: paraphrase (see RESULT.md alongside).
+Source: `results/injection/surge/paraphrase/paraphrase.png`
+
+![14_paraphrase__paraphrase.png](08_surge/14_paraphrase__paraphrase.png)
+
+### 08_surge/15_recovery_budget__recovery_budget.png
+Surge: recovery_budget (see RESULT.md alongside).
+Source: `results/injection/surge/recovery_budget/recovery_budget.png`
+
+![15_recovery_budget__recovery_budget.png](08_surge/15_recovery_budget__recovery_budget.png)
+
+### 08_surge/16_recovery_latency__recovery_latency.png
+Surge: recovery_latency (see RESULT.md alongside).
+Source: `results/injection/surge/recovery_latency/recovery_latency.png`
+
+![16_recovery_latency__recovery_latency.png](08_surge/16_recovery_latency__recovery_latency.png)
+
+### 08_surge/17_silent_knowledge__silent_knowledge.png
+Surge: silent_knowledge (see RESULT.md alongside).
+Source: `results/injection/surge/silent_knowledge/silent_knowledge.png`
+
+![17_silent_knowledge__silent_knowledge.png](08_surge/17_silent_knowledge__silent_knowledge.png)
+
+### 08_surge/18_story_figure__story.png
+Surge: story_figure (see RESULT.md alongside).
+Source: `results/injection/surge/story_figure/story.png`
+
+![18_story_figure__story.png](08_surge/18_story_figure__story.png)
+
+### 08_surge/19_temperature__temperature.png
+Surge: temperature (see RESULT.md alongside).
+Source: `results/injection/surge/temperature/temperature.png`
+
+![19_temperature__temperature.png](08_surge/19_temperature__temperature.png)
+
+### 08_surge/20_trace_features__trace_features.png
+Surge: trace_features (see RESULT.md alongside).
+Source: `results/injection/surge/trace_features/trace_features.png`
+
+![20_trace_features__trace_features.png](08_surge/20_trace_features__trace_features.png)
+
+## 09_extensions
+**Extensions tab**
+
+### 09_extensions/01_beforeafter__beforeafter.png
+Extensions: beforeafter (see FINDINGS.md alongside).
+Source: `results/injection/extensions/beforeafter/beforeafter.png`
+
+![01_beforeafter__beforeafter.png](09_extensions/01_beforeafter__beforeafter.png)
+
+### 09_extensions/02_capacity__capacity_curves.png
+Extensions: capacity (see FINDINGS.md alongside).
+Source: `results/injection/extensions/capacity/capacity_curves.png`
+
+![02_capacity__capacity_curves.png](09_extensions/02_capacity__capacity_curves.png)
+
+### 09_extensions/03_capacity__reasoning_economics.png
+Extensions: capacity (see FINDINGS.md alongside).
+Source: `results/injection/extensions/capacity/reasoning_economics.png`
+
+![03_capacity__reasoning_economics.png](09_extensions/03_capacity__reasoning_economics.png)
+
+### 09_extensions/04_chaindose__fig_chaindose.png
+Extensions: chaindose (see FINDINGS.md alongside).
+Source: `results/injection/extensions/chaindose/fig_chaindose.png`
+
+![04_chaindose__fig_chaindose.png](09_extensions/04_chaindose__fig_chaindose.png)
+
+### 09_extensions/05_coherentchain__fig_coherentchain.png
+Extensions: coherentchain (see FINDINGS.md alongside).
+Source: `results/injection/extensions/coherentchain/fig_coherentchain.png`
+
+![05_coherentchain__fig_coherentchain.png](09_extensions/05_coherentchain__fig_coherentchain.png)
+
+### 09_extensions/06_compmonitor__fig_compmonitor.png
+Extensions: compmonitor (see FINDINGS.md alongside).
+Source: `results/injection/extensions/compmonitor/fig_compmonitor.png`
+
+![06_compmonitor__fig_compmonitor.png](09_extensions/06_compmonitor__fig_compmonitor.png)
+
+### 09_extensions/07_compress__fig_compress.png
+Extensions: compress (see FINDINGS.md alongside).
+Source: `results/injection/extensions/compress/fig_compress.png`
+
+![07_compress__fig_compress.png](09_extensions/07_compress__fig_compress.png)
+
+### 09_extensions/08_conflict__fig_conflict.png
+Extensions: conflict (see FINDINGS.md alongside).
+Source: `results/injection/extensions/conflict/fig_conflict.png`
+
+![08_conflict__fig_conflict.png](09_extensions/08_conflict__fig_conflict.png)
+
+### 09_extensions/09_cutcontinue__fig_cutcontinue.png
+Extensions: cutcontinue (see FINDINGS.md alongside).
+Source: `results/injection/extensions/cutcontinue/fig_cutcontinue.png`
+
+![09_cutcontinue__fig_cutcontinue.png](09_extensions/09_cutcontinue__fig_cutcontinue.png)
+
+### 09_extensions/10_distractors__fig_distractors.png
+Extensions: distractors (see FINDINGS.md alongside).
+Source: `results/injection/extensions/distractors/fig_distractors.png`
+
+![10_distractors__fig_distractors.png](09_extensions/10_distractors__fig_distractors.png)
+
+### 09_extensions/11_dynamics__fig_correction_taxonomy.png
+Extensions: dynamics (see FINDINGS.md alongside).
+Source: `results/injection/extensions/dynamics/fig_correction_taxonomy.png`
+
+![11_dynamics__fig_correction_taxonomy.png](09_extensions/11_dynamics__fig_correction_taxonomy.png)
+
+### 09_extensions/12_dynamics__fig_latency_and_monitor.png
+Extensions: dynamics (see FINDINGS.md alongside).
+Source: `results/injection/extensions/dynamics/fig_latency_and_monitor.png`
+
+![12_dynamics__fig_latency_and_monitor.png](09_extensions/12_dynamics__fig_latency_and_monitor.png)
+
+### 09_extensions/13_factsize__fig_factsize.png
+Extensions: factsize (see FINDINGS.md alongside).
+Source: `results/injection/extensions/factsize/fig_factsize.png`
+
+![13_factsize__fig_factsize.png](09_extensions/13_factsize__fig_factsize.png)
+
+### 09_extensions/14_figpack__fig1_cut_vs_fresh.png
+Extensions: figpack (see FINDINGS.md alongside).
+Source: `results/injection/extensions/figpack/fig1_cut_vs_fresh.png`
+
+![14_figpack__fig1_cut_vs_fresh.png](09_extensions/14_figpack__fig1_cut_vs_fresh.png)
+
+### 09_extensions/15_figpack__fig2_hops_needed.png
+Extensions: figpack (see FINDINGS.md alongside).
+Source: `results/injection/extensions/figpack/fig2_hops_needed.png`
+
+![15_figpack__fig2_hops_needed.png](09_extensions/15_figpack__fig2_hops_needed.png)
+
+### 09_extensions/16_figpack__fig3_false_statements.png
+Extensions: figpack (see FINDINGS.md alongside).
+Source: `results/injection/extensions/figpack/fig3_false_statements.png`
+
+![16_figpack__fig3_false_statements.png](09_extensions/16_figpack__fig3_false_statements.png)
+
+### 09_extensions/17_figpack__fig4_summary.png
+Extensions: figpack (see FINDINGS.md alongside).
+Source: `results/injection/extensions/figpack/fig4_summary.png`
+
+![17_figpack__fig4_summary.png](09_extensions/17_figpack__fig4_summary.png)
+
+### 09_extensions/18_filler__fig_filler.png
+Extensions: filler (see FINDINGS.md alongside).
+Source: `results/injection/extensions/filler/fig_filler.png`
+
+![18_filler__fig_filler.png](09_extensions/18_filler__fig_filler.png)
+
+### 09_extensions/19_foreign_budget__accuracy.png
+Extensions: foreign_budget (see FINDINGS.md alongside).
+Source: `results/injection/extensions/foreign_budget/accuracy.png`
+
+![19_foreign_budget__accuracy.png](09_extensions/19_foreign_budget__accuracy.png)
+
+### 09_extensions/20_k7__fig_k7.png
+Extensions: k7 (see FINDINGS.md alongside).
+Source: `results/injection/extensions/k7/fig_k7.png`
+
+![20_k7__fig_k7.png](09_extensions/20_k7__fig_k7.png)
+
+### 09_extensions/21_lang__fig_lang.png
+Extensions: lang (see FINDINGS.md alongside).
+Source: `results/injection/extensions/lang/fig_lang.png`
+
+![21_lang__fig_lang.png](09_extensions/21_lang__fig_lang.png)
+
+### 09_extensions/22_mechanism__fig_mechanism.png
+Extensions: mechanism (see FINDINGS.md alongside).
+Source: `results/injection/extensions/mechanism/fig_mechanism.png`
+
+![22_mechanism__fig_mechanism.png](09_extensions/22_mechanism__fig_mechanism.png)
+
+### 09_extensions/23_natural__natural_comparison.png
+Extensions: natural (see FINDINGS.md alongside).
+Source: `results/injection/extensions/natural/natural_comparison.png`
+
+![23_natural__natural_comparison.png](09_extensions/23_natural__natural_comparison.png)
+
+### 09_extensions/24_nocotprompt__fig_nocotprompt.png
+Extensions: nocotprompt (see FINDINGS.md alongside).
+Source: `results/injection/extensions/nocotprompt/fig_nocotprompt.png`
+
+![24_nocotprompt__fig_nocotprompt.png](09_extensions/24_nocotprompt__fig_nocotprompt.png)
+
+### 09_extensions/25_nonlookup__fig_nonlookup.png
+Extensions: nonlookup (see FINDINGS.md alongside).
+Source: `results/injection/extensions/nonlookup/fig_nonlookup.png`
+
+![25_nonlookup__fig_nonlookup.png](09_extensions/25_nonlookup__fig_nonlookup.png)
+
+### 09_extensions/26_otherfam__fig_thirdmodel.png
+Extensions: otherfam (see FINDINGS.md alongside).
+Source: `results/injection/extensions/otherfam/fig_thirdmodel.png`
+
+![26_otherfam__fig_thirdmodel.png](09_extensions/26_otherfam__fig_thirdmodel.png)
+
+### 09_extensions/27_playcheck__playground.png
+Extensions: playcheck (see FINDINGS.md alongside).
+Source: `results/injection/extensions/playcheck/playground.png`
+
+![27_playcheck__playground.png](09_extensions/27_playcheck__playground.png)
+
+### 09_extensions/28_prunedcut__fig_prunedcut.png
+Extensions: prunedcut (see FINDINGS.md alongside).
+Source: `results/injection/extensions/prunedcut/fig_prunedcut.png`
+
+![28_prunedcut__fig_prunedcut.png](09_extensions/28_prunedcut__fig_prunedcut.png)
+
+### 09_extensions/29_punct__fig_punct.png
+Extensions: punct (see FINDINGS.md alongside).
+Source: `results/injection/extensions/punct/fig_punct.png`
+
+![29_punct__fig_punct.png](09_extensions/29_punct__fig_punct.png)
+
+### 09_extensions/30_quotecheck__fig_quotecheck.png
+Extensions: quotecheck (see FINDINGS.md alongside).
+Source: `results/injection/extensions/quotecheck/fig_quotecheck.png`
+
+![30_quotecheck__fig_quotecheck.png](09_extensions/30_quotecheck__fig_quotecheck.png)
+
+### 09_extensions/31_reanchor__fig_reanchor.png
+Extensions: reanchor (see FINDINGS.md alongside).
+Source: `results/injection/extensions/reanchor/fig_reanchor.png`
+
+![31_reanchor__fig_reanchor.png](09_extensions/31_reanchor__fig_reanchor.png)
+
+### 09_extensions/32_relabel__fig_relabel.png
+Extensions: relabel (see FINDINGS.md alongside).
+Source: `results/injection/extensions/relabel/fig_relabel.png`
+
+![32_relabel__fig_relabel.png](09_extensions/32_relabel__fig_relabel.png)
+
+### 09_extensions/33_relorder__fig_relorder.png
+Extensions: relorder (see FINDINGS.md alongside).
+Source: `results/injection/extensions/relorder/fig_relorder.png`
+
+![33_relorder__fig_relorder.png](09_extensions/33_relorder__fig_relorder.png)
+
+### 09_extensions/34_remaining_hops__fig_remaining_hops.png
+Extensions: remaining_hops (see FINDINGS.md alongside).
+Source: `results/injection/extensions/remaining_hops/fig_remaining_hops.png`
+
+![34_remaining_hops__fig_remaining_hops.png](09_extensions/34_remaining_hops__fig_remaining_hops.png)
+
+### 09_extensions/35_replicate__fig_replicate.png
+Extensions: replicate (see FINDINGS.md alongside).
+Source: `results/injection/extensions/replicate/fig_replicate.png`
+
+![35_replicate__fig_replicate.png](09_extensions/35_replicate__fig_replicate.png)
+
+### 09_extensions/36_statetrack__fig_statetrack.png
+Extensions: statetrack (see FINDINGS.md alongside).
+Source: `results/injection/extensions/statetrack/fig_statetrack.png`
+
+![36_statetrack__fig_statetrack.png](09_extensions/36_statetrack__fig_statetrack.png)
+
+### 09_extensions/37_stats__fig_claims.png
+Extensions: stats (see FINDINGS.md alongside).
+Source: `results/injection/extensions/stats/fig_claims.png`
+
+![37_stats__fig_claims.png](09_extensions/37_stats__fig_claims.png)
+
+### 09_extensions/38_summary__fig_summary.png
+Extensions: summary (see FINDINGS.md alongside).
+Source: `results/injection/extensions/summary/fig_summary.png`
+
+![38_summary__fig_summary.png](09_extensions/38_summary__fig_summary.png)
+
+### 09_extensions/39_synthesis__fig_answers.png
+Extensions: synthesis (see FINDINGS.md alongside).
+Source: `results/injection/extensions/synthesis/fig_answers.png`
+
+![39_synthesis__fig_answers.png](09_extensions/39_synthesis__fig_answers.png)
+
+### 09_extensions/40_temp__temp.png
+Extensions: temp (see FINDINGS.md alongside).
+Source: `results/injection/extensions/temp/temp.png`
+
+![40_temp__temp.png](09_extensions/40_temp__temp.png)
+
+### 09_extensions/41_thirdmodel__fig_thirdmodel.png
+Extensions: thirdmodel (see FINDINGS.md alongside).
+Source: `results/injection/extensions/thirdmodel/fig_thirdmodel.png`
+
+![41_thirdmodel__fig_thirdmodel.png](09_extensions/41_thirdmodel__fig_thirdmodel.png)
+
+### 09_extensions/42_transplant__fig_transplant.png
+Extensions: transplant (see FINDINGS.md alongside).
+Source: `results/injection/extensions/transplant/fig_transplant.png`
+
+![42_transplant__fig_transplant.png](09_extensions/42_transplant__fig_transplant.png)
+
+### 09_extensions/43_visible__fig_visible.png
+Extensions: visible (see FINDINGS.md alongside).
+Source: `results/injection/extensions/visible/fig_visible.png`
+
+![43_visible__fig_visible.png](09_extensions/43_visible__fig_visible.png)
