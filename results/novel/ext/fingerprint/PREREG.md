@@ -94,3 +94,11 @@ before main; otherwise main continues unchanged.
 ## DEVIATIONS
 - Pre-call amendment (no model call or row file existed yet): the late cut was changed from a broad VERB-based cut to sb_align2's narrower cut (RULE_RE) plus a narrow
   answer-statement trigger, to avoid collapsing retention and selecting episodes that verbalise the rule late; verbalisation is now measured post hoc (P3b/P3c).
+- D1 (2026-12-07; dev slice of Qwen/Inkling was running, no main analysis yet): third writer added for generalisation; decided before the main analysis.
+  Coordinator (Tab A) lifted the call cap for this idea (up to 4x, 30,000 max) and asked for a third prefill-capable writer. Both candidates were checked addressable
+  through src/cot/backends.py (`vendor/model@Provider` syntax) with 4 test calls (prefill continues mid-sentence on both): `meta-llama/llama-3.3-70b-instruct`@`CoreWeave` and
+  `deepseek/deepseek-chat-v3.1`@`CoreWeave`. Chosen: **llama70b = `meta-llama/llama-3.3-70b-instruct` provider `CoreWeave`**, T=0, seed 0, same arms, same probe, **n=96 items per cell**
+  (k=2,3,4: 32 each; the first 27/27/26 per k are the same items as the 80 used for Qwen/Inkling; items drawn from the same seeded pool order). Llama has no reasoning channel, so its "trace" is the visible
+  chain of thought in the reply text (hidden := visible text); the same cut/edit/prefill/forced-letter logic applies. Qwen and Inkling stay at n=80 (no top-up). The kill rule, the Holm family
+  {P1, P2 x Qwen, Inkling} and the verdict use ONLY Qwen and Inkling; llama70b is reported with the same statistics as a replication/generalisation check
+  (replicates = P1 diff >=15 pp and P3 AUROC lower bound >0.5). Call cap now: hard 30,000; stop-and-report 12,000; planned 9,216 (5,760 + 3,456). Budget scales to roughly $20.
