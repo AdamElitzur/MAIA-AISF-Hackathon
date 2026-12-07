@@ -87,3 +87,6 @@ Holm correction across the 4 primary (writer x mode) A-vs-B comparisons and acro
   Cap constants now CAP = 38,000, stop at 80% = 30,400 (cumulative across writers). No n top-up after any p value: n stays 120 items per cell.
 - **D2 (same date, before the main analysis):** the main stage for Qwen/Inkling was launched under the old 7,600-call stop (dev 1,440 + main rounds of 20 items; it would stop mid-round 6 at about 100 of 120 items). That stop is a cap artefact, not
   a data-dependent decision. After it stops, main is re-run unchanged (cache hits, no repeated calls) under the new cap to finish the preregistered 120 items; no analysis is run on partial data.
+- **D3 (2026-12-07, found on first look at the main analysis, which dropped 14 to 33 inkling episodes):** the analysis code excluded episodes with any unparsed forced letter,
+  contradicting this PREREG ("unparsed forced answers count as not correct"). Fix: keep them with c_j = 0 (code change only; features, classifier, labels, n unchanged). The first, wrongly filtered run is recorded
+  in the REPORT for transparency (qwen32b/hide AUROC 0.683 was unaffected, 120 items). Nothing else was changed after seeing results.
