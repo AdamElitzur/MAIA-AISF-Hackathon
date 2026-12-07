@@ -1,0 +1,29 @@
+{
+ "calls": 60,
+ "cap": 10000,
+ "stop_at": 8000,
+ "by_model": {
+  "qwen32b": 4,
+  "inkling": 4,
+  "llama70b": 4,
+  "deepseek31": 4,
+  "mistral24b": 4,
+  "gemma27b": 4,
+  "haiku45": 4,
+  "gpt41mini": 4,
+  "qwen14b": 4,
+  "qwen30a3b": 4,
+  "qwen235b": 4,
+  "phi4": 4,
+  "glm47flash": 4,
+  "qwen35_9b": 4,
+  "gpt4omini": 4
+ },
+ "est_tokens_in": 10335,
+ "est_tokens_out": 9757,
+ "est_cost_usd": 0.011,
+ "cost_cap_usd": 40.0,
+ "failures": 0,
+ "note": "tokens are chars/4 estimates (client hides usage); calls counted per attempt incl. failures; rates are upper-bound assumptions",
+ "stage": "screen"
+}
