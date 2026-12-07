@@ -7,6 +7,13 @@
 | inkling | reason | 120 | 1.000 [1.000,1.000] | 0.996 [0.989,1.000] | +0.004 [+0.000,+0.011] | 0.000 | 1.000 | 119/120 [0.95,1.00] | 0/120 [-0.00,0.03] | 0/120 [-0.00,0.03] | 18/120 / 0/120 / 1/120 |
 | inkling | hide | 120 | 0.992 [0.977,1.000] | 0.985 [0.964,1.000] | +0.007 [-0.001,+0.022] | 0.000 | 1.000 | 119/120 [0.95,1.00] | 0/120 [-0.00,0.03] | 0/120 [-0.00,0.03] | 16/120 / 0/120 / 0/120 |
 
+Exploratory model C (answer-agnostic: only whether the forced letter changes between prefixes; needs no knowledge of the correct answer), rule_true vs others, LOKO AUROC [95% item-bootstrap CI]:
+
+- qwen32b/reason: C = 0.815 [0.765,0.866]
+- qwen32b/hide: C = 0.639 [0.590,0.683]
+- inkling/reason: C = 0.571 [0.514,0.628]
+- inkling/hide: C = 0.674 [0.613,0.732]
+
 Exploratory:
 
 - qwen32b/reason: outcome-label AUROC {'n_pos': 120, 'auroc_A': 1.0, 'auroc_B': 1.0}; final-wrong subset {'n': 120, 'n_pos': 120, 'auroc_A': None, 'note': '<20 per class'}; native trace names a chain entity (rule_true/rule_false/no_rule): 120/120/17; mean sentences 21.8
