@@ -19,7 +19,7 @@ SEED = 20261208
 T_TOTAL = 800
 CAP = 4500
 STOP_AT = 3600                  # 80% of the cap: stop starting episodes
-PER_MODEL_STOP = 1800
+PER_MODEL_STOP = {"qwen32b": 1500, "inkling": 2100}   # PREREG D1 (was 1800 each)
 MAX_EPS = 50
 DEV_EPS = 20
 WORKERS_PER_MODEL = 3
@@ -252,7 +252,7 @@ def run(stage):
     rows, rlock = [], threading.Lock()
 
     def one(mn, m, ep):
-        if METER.count() >= STOP_AT or (stage == "main" and METER.count(mn) >= PER_MODEL_STOP):
+        if METER.count() >= STOP_AT or (stage == "main" and METER.count(mn) >= PER_MODEL_STOP[mn]):
             return
         try:
             r = run_episode(cache, mn, m, ep, arms)
