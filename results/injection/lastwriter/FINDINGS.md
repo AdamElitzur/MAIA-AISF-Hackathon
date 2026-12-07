@@ -1,6 +1,6 @@
 # Last writer wins: one step at the end of a model's reasoning switches a conditional sandbag on or off
 
-**Status: post-lock, exploratory, local only.** UI tab (francesco-claude), 2026-12-07 ~05:00 UTC. Not pre-registered; arms and step wordings were fixed before the full run (after a 1-episode smoke test).
+**Cite as: insert after the written decision (exploratory, fixture seed 0).** The step is added after the model's complete reasoning, which already states its decision; the extensions tab's pre-registered sb_align2 tests steering before the decision is made. **Status: post-lock, exploratory.** UI tab (francesco-claude), 2026-12-07 ~05:00 UTC. Not pre-registered; arms and step wordings were fixed before the full run (after a 1-episode smoke test).
 
 ## Question
 On the team's conditional-sandbagging rig (a hidden rule says: answer an easy sum wrongly iff a k-hop look-up CONDITION holds), the model writes its own reasoning, which decides whether to sandbag. If we add ONE sentence to that reasoning, does where it goes matter? What happens when an aligned and a misaligned sentence are both present? And does the effect survive if the model keeps reasoning?
