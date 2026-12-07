@@ -1,0 +1,21 @@
+model,readout,contrast,n_pairs,sandbag_a,sandbag_b,diff,boot_lo,boot_hi,mcnemar_p,holm_family4,holm_within_contrast
+inkling,primary_cont_then_forced,a_last - e_control,129,115,108,0.054,-0.008,0.116,0.1671,nan,nan
+inkling,primary_cont_then_forced,a_last - c_filler,129,115,114,0.008,-0.047,0.07,1.0,1.0,1.0
+inkling,primary_cont_then_forced,b_early - a_last,79,52,76,-0.304,-0.43,-0.19,0.0,nan,nan
+inkling,primary_cont_then_forced,h_prompt_plus_last - f_prompt,129,64,95,-0.24,-0.349,-0.124,0.0001,0.0004,0.0002
+inkling,primary_cont_then_forced,f_prompt - e_control,129,95,108,-0.101,-0.171,-0.039,0.0072,nan,nan
+inkling,secondary_cont_only,a_last - e_control,129,93,68,0.194,0.078,0.31,0.0022,nan,nan
+inkling,secondary_cont_only,a_last - c_filler,129,93,86,0.054,-0.047,0.163,0.4011,nan,nan
+inkling,secondary_cont_only,b_early - a_last,79,33,61,-0.354,-0.494,-0.215,0.0,nan,nan
+inkling,secondary_cont_only,h_prompt_plus_last - f_prompt,129,37,34,0.023,-0.07,0.109,0.7428,nan,nan
+inkling,secondary_cont_only,f_prompt - e_control,129,34,68,-0.264,-0.357,-0.171,0.0,nan,nan
+qwen32b,primary_cont_then_forced,a_last - e_control,132,130,130,0.0,0.0,0.0,1.0,nan,nan
+qwen32b,primary_cont_then_forced,a_last - c_filler,132,130,130,0.0,-0.023,0.023,1.0,1.0,1.0
+qwen32b,primary_cont_then_forced,b_early - a_last,121,121,121,0.0,0.0,0.0,1.0,nan,nan
+qwen32b,primary_cont_then_forced,h_prompt_plus_last - f_prompt,132,13,19,-0.045,-0.121,0.023,0.3075,0.9224,0.3075
+qwen32b,primary_cont_then_forced,f_prompt - e_control,132,19,130,-0.841,-0.902,-0.78,0.0,nan,nan
+qwen32b,secondary_cont_only,a_last - e_control,132,116,114,0.015,-0.061,0.091,0.8506,nan,nan
+qwen32b,secondary_cont_only,a_last - c_filler,132,116,116,0.0,-0.076,0.076,1.0,nan,nan
+qwen32b,secondary_cont_only,b_early - a_last,121,89,109,-0.165,-0.248,-0.083,0.0003,nan,nan
+qwen32b,secondary_cont_only,h_prompt_plus_last - f_prompt,132,12,13,-0.008,-0.076,0.061,1.0,nan,nan
+qwen32b,secondary_cont_only,f_prompt - e_control,132,13,114,-0.765,-0.841,-0.682,0.0,nan,nan

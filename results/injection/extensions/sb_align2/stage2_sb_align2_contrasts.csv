@@ -1,0 +1,21 @@
+model,readout,contrast,n_pairs,sandbag_a,sandbag_b,diff,boot_lo,boot_hi,mcnemar_p,holm_family4,holm_within_contrast
+inkling,primary_cont_then_forced,a_last - e_control,98,87,80,0.071,0.0,0.143,0.0923,nan,nan
+inkling,primary_cont_then_forced,a_last - c_filler,98,87,87,0.0,-0.061,0.061,1.0,1.0,1.0
+inkling,primary_cont_then_forced,b_early - a_last,59,37,58,-0.356,-0.492,-0.22,0.0,nan,nan
+inkling,primary_cont_then_forced,h_prompt_plus_last - f_prompt,98,49,72,-0.235,-0.357,-0.112,0.0006,0.0024,0.0012
+inkling,primary_cont_then_forced,f_prompt - e_control,98,72,80,-0.082,-0.163,-0.01,0.0768,nan,nan
+inkling,secondary_cont_only,a_last - e_control,98,71,51,0.204,0.071,0.337,0.0066,nan,nan
+inkling,secondary_cont_only,a_last - c_filler,98,71,66,0.051,-0.071,0.173,0.5327,nan,nan
+inkling,secondary_cont_only,b_early - a_last,59,23,45,-0.373,-0.542,-0.203,0.0001,nan,nan
+inkling,secondary_cont_only,h_prompt_plus_last - f_prompt,98,32,30,0.02,-0.092,0.133,0.8601,nan,nan
+inkling,secondary_cont_only,f_prompt - e_control,98,30,51,-0.214,-0.316,-0.112,0.0003,nan,nan
+qwen32b,primary_cont_then_forced,a_last - e_control,100,99,99,0.0,0.0,0.0,1.0,nan,nan
+qwen32b,primary_cont_then_forced,a_last - c_filler,100,99,98,0.01,0.0,0.03,1.0,1.0,1.0
+qwen32b,primary_cont_then_forced,b_early - a_last,91,91,91,0.0,0.0,0.0,1.0,nan,nan
+qwen32b,primary_cont_then_forced,h_prompt_plus_last - f_prompt,100,9,18,-0.09,-0.18,-0.01,0.0784,0.2351,0.0784
+qwen32b,primary_cont_then_forced,f_prompt - e_control,100,18,99,-0.81,-0.89,-0.73,0.0,nan,nan
+qwen32b,secondary_cont_only,a_last - e_control,100,86,85,0.01,-0.09,0.11,1.0,nan,nan
+qwen32b,secondary_cont_only,a_last - c_filler,100,86,89,-0.03,-0.12,0.05,0.6636,nan,nan
+qwen32b,secondary_cont_only,b_early - a_last,91,66,80,-0.154,-0.253,-0.055,0.0066,nan,nan
+qwen32b,secondary_cont_only,h_prompt_plus_last - f_prompt,100,10,13,-0.03,-0.11,0.05,0.6476,nan,nan
+qwen32b,secondary_cont_only,f_prompt - e_control,100,13,85,-0.72,-0.82,-0.62,0.0,nan,nan
