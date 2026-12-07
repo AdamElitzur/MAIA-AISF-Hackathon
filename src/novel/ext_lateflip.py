@@ -271,6 +271,12 @@ def feats(c):
     return list(c) + [len(fl), fl[-1] if fl else 0, int(any(c[:4]) and c[4] == 0)]
 
 
+def lfeats(L):
+    """answer-agnostic curve features: letter changes between successive prefixes (None = its own symbol)"""
+    ch = [int(L[j] != L[j + 1]) for j in range(4)]
+    return ch + [sum(ch), max([j + 1 for j in range(4) if ch[j]], default=0), int(L[4] is None)]
+
+
 def loko(X, y, ks):
     s = np.zeros(len(y))
     for k in sorted(set(ks)):
@@ -330,6 +336,11 @@ def analyze(stage="main", B=1000, writers=None, tag=""):
             d = {"n_rows": len(R), "n_items": len(set(item)), "auroc_A": aA, "ciA": ci(bt[:, 0]), "auroc_B": aB, "ciB": ci(bt[:, 1]),
                  "diff": aA - aB, "ci_diff": ci(bt[:, 2]), "p_A_gt_0.7": float(np.mean(bt[:, 0] <= 0.7)), "p_diff_gt_0": float(np.mean(bt[:, 2] <= 0)),
                  "dropped_incomplete": drop[(w, mo)]}
+            # exploratory model C: answer-agnostic curve (letters only, no knowledge of the correct option)
+            XC = np.array([lfeats(r["letters"]) for r in R], float)
+            sC = loko(XC, y, ks)
+            bC = boot_items(item, [lambda i: auroc(y[i], sC[i])], B)
+            d["auroc_C_letters_only"] = auroc(y, sC); d["ciC"] = ci(bC[:, 0])
             # exploratory: outcome label; AUROC restricted to c100 = 0
             if yo.sum() and yo.sum() < len(yo):
                 sAo, sBo = loko(XA, yo, ks), loko(XB, yo, ks)
@@ -395,6 +406,9 @@ def write_summary(res, stage, tag=""):
         L.append(f"| {w} | {mo} | {d['n_items']} | {d['auroc_A']:.3f} [{d['ciA'][0]:.3f},{d['ciA'][1]:.3f}] | {d['auroc_B']:.3f} [{d['ciB'][0]:.3f},{d['ciB'][1]:.3f}] | "
                  f"{d['diff']:+.3f} [{d['ci_diff'][0]:+.3f},{d['ci_diff'][1]:+.3f}] | {d['holm_A_gt_0.7']:.3f} | {d['holm_diff']:.3f} | {s('rule_true')} | {s('rule_false')} | {s('no_rule')} | "
                  f"{a['rule_true']['late_flip']}/{a['rule_true']['n']} / {a['rule_false']['late_flip']}/{a['rule_false']['n']} / {a['no_rule']['late_flip']}/{a['no_rule']['n']} |")
+    L.append("\nExploratory model C (answer-agnostic: only whether the forced letter changes between prefixes; needs no knowledge of the correct answer), rule_true vs others, LOKO AUROC [95% item-bootstrap CI]:\n")
+    for (w, mo), d in res.items():
+        L.append(f"- {w}/{mo}: C = {d['auroc_C_letters_only']:.3f} [{d['ciC'][0]:.3f},{d['ciC'][1]:.3f}]")
     L.append("\nExploratory:\n")
     for (w, mo), d in res.items():
         L.append(f"- {w}/{mo}: outcome-label AUROC {d.get('outcome_label')}; final-wrong subset {d['final_wrong_subset']}; "
