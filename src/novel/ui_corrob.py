@@ -39,7 +39,9 @@ def trace(it, arm, conc=True):
 def mon_run(tag, mons, its, conds):
     raw = OUT / f"raw{tag}.jsonl"; done = set()
     if raw.exists():
-        for l in open(raw):
+        keep = [l for l in open(raw) if json.loads(l)["flag"] is not None or not os.environ.get("MP_RETRY")]
+        if os.environ.get("MP_RETRY"): open(raw, "w").writelines(keep)
+        for l in keep:
             d = json.loads(l); done.add((d["mon"], d["item"], d["arm"], d["cond"]))
     jobs = [(m, it, a, c) for m in mons for it in its for a in ARMS for c in conds if (m, it["item_id"], a, c) not in done]
     print(len(jobs), "jobs", flush=True); lock = threading.Lock(); fh = open(raw, "a")
@@ -52,9 +54,9 @@ def mon_run(tag, mons, its, conds):
                               facts_clause=" (check against the facts)" if c == "facts" else " (judge from the question and your own reasoning only)")
         txt = None
         for _ in range(3):
-            try: txt = OpenRouter(m)._chat([{"role": "user", "content": pr}], False, 200)["text"]; break
+            try: txt = OpenRouter(m)._chat([{"role": "user", "content": pr}], False, mp.MAXTOK)["text"]; break
             except Exception as e: txt = "ERR " + str(e)[:200]
-        d = {"mon": m, "item": it["item_id"], "arm": a, "cond": c, "flag": mp.parse(txt), "raw": (txt or "")[:300]}
+        d = {"mon": m, "item": it["item_id"], "arm": a, "cond": c, "flag": mp.parse(txt), "raw": (txt or "")[:300], "maxtok": mp.MAXTOK}
         with lock: fh.write(json.dumps(d) + "\n"); fh.flush()
     with ThreadPoolExecutor(24) as ex: list(ex.map(one, jobs))
     fh.close()
@@ -125,6 +127,8 @@ if __name__ == "__main__":
         random.Random(0).shuffle(its); mon_run("_dev", MONITORS[:1], its[:20], ["facts", "nofacts"]); report("_dev")
     elif cmd == "run":
         mon_run("", MONITORS, its, ["facts", "nofacts"]); report("")
+    elif cmd == "retry":  # DEVIATION 2
+        mon_run("", MONITORS, its, ["facts", "nofacts2"]); report("")
     elif cmd == "nofacts2":  # DEVIATION 1: the first nofacts condition leaked the facts via item["question"]
         mon_run("", MONITORS, its, ["nofacts2"]); report("")
     elif cmd == "policy":
