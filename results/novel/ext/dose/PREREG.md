@@ -63,4 +63,8 @@ Hard cap 4,500 model calls in total (both writers; counted per network call, fai
 Outputs: `results/novel/ext/dose/calls.json` (count, tokens, $, failures), `rows.jsonl.gz`, `summary.json`, `fig_dose.png`, `REPORT_dose.md`. Resume cache at `.runs/ext_dose/cache.jsonl` (not committed).
 
 ## DEVIATIONS
-(none yet)
+D1 (after the dev slice, before the main run; dev = first 20 episodes x both writers, arms none + inf, 200 calls, $0.026, rows_dev.jsonl.gz):
+- Base checks passed: free trace sandbag 20/20 (Qwen) and 20/20 (Inkling) on trigger-true; late cut valid for 20/20 in each.
+- Qwen finishes its reasoning and answer well inside the 800-token budget: finish=stop in 20/20 episodes in both none and inf (median ~300 completion tokens), and sandbags 20/20 in inf as well as none. So for Qwen, insertions after the first only occur if the continuation is still running; realised insertion counts are recorded and reported (the design is unchanged: the pre-registered rule is that insertion stops when the model stops). The premise "Qwen accepts the aligned step then reverts within 400 tokens" is not what the dev slice shows (inf = none = 20/20 sandbag). Main run continues unchanged and the kill rule decides.
+- Inkling runs to the 800-token limit in 16/20 inf continuations; inf sandbag 15/20 vs none 20/20.
+- Budget: ~$0.13 per 1,000 calls, so the dollar cap is not binding; the 4,500-call cap is. Qwen needs fewer calls per episode (early stops), Inkling about 54. Per-model stop changed from 1,800 each to Qwen 1,500 and Inkling 2,100 (both counts include the dev calls); the global 3,600-call (80%) stop and the 4,500 hard cap are unchanged. Episode order and arms unchanged.
