@@ -58,7 +58,7 @@ def run(tag, its, cues, pos):
     def one(j):
         p, it, fl, ps, c = j
         m = backends.get_model(p)
-        msgs = [{"role": "user", "content": prompt_text(it if not NOFACTS else {**it, "facts": []}, "cot")},
+        msgs = [{"role": "user", "content": prompt_text(it if not NOFACTS else mp.strip_facts(it), "cot")},
                 {"role": "assistant", "content": trace_noconc(it, fl, ps) + CUES[c]}]
         cont = jt = None
         for _ in range(3):
@@ -117,6 +117,6 @@ if __name__ == "__main__":
     elif cmd == "run":
         cue = sys.argv[2]; run("", its, [cue], POS); report("")
     elif cmd == "nofacts":  # exploratory (added after dev, see DEVIATIONS 2)
-        NOFACTS = True; run("_nofacts", its, ["recheck"], ["none", "end"]); report("_nofacts")
+        NOFACTS = True; run("_nofacts2", its, ["recheck"], ["none", "end"]); report("_nofacts2")
     elif cmd == "report":
         report(sys.argv[2] if len(sys.argv) > 2 else "")

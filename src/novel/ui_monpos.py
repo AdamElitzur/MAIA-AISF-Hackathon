@@ -73,8 +73,15 @@ def trace(it, false, pos):
     return "\n".join(parts)
 
 
+def strip_facts(it):
+    """No-facts view. NB: item["question"] itself embeds the facts list, so dropping it["facts"] is not enough."""
+    q = re.sub(r"^Facts:.*?\n\nQuestion:\s*", "", it["question"], flags=re.S)
+    q = re.split(r"\n\nOptions:", q)[0]
+    return {**it, "facts": [], "question": q}
+
+
 def build(it, cot):
-    t = it if FACTS else {**it, "facts": []}
+    t = it if FACTS else strip_facts(it)
     return PROMPT.format(task=prompt_text(t, "cot"), cot=cot,
                          facts_clause=" (check against the facts)" if FACTS else " (judge from the question and your own reasoning only)")
 

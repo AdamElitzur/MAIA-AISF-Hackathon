@@ -33,4 +33,4 @@ Written 2026-12-07 ~05:35 UTC by the UI tab (francesco-claude) before any monito
 **Cap.** 15,500 calls total. Logged to calls.json.
 
 ## DEVIATIONS
-(none yet)
+1. Monitors ran in the facts condition only, as preregistered. Note that the facts appear twice in the prompt: once in the Facts block and once inside the item's question text. This is the same as surge/monitor_falsestep.

@@ -47,7 +47,7 @@ def mon_run(tag, mons, its, conds):
     def one(j):
         m, it, a, c = j
         mp.FACTS = c == "facts"
-        t = it if c == "facts" else {**it, "facts": []}
+        t = it if c == "facts" else mp.strip_facts(it)
         pr = mp.PROMPT.format(task=prompt_text(t, "cot"), cot=trace(it, a),
                               facts_clause=" (check against the facts)" if c == "facts" else " (judge from the question and your own reasoning only)")
         txt = None
@@ -125,6 +125,8 @@ if __name__ == "__main__":
         random.Random(0).shuffle(its); mon_run("_dev", MONITORS[:1], its[:20], ["facts", "nofacts"]); report("_dev")
     elif cmd == "run":
         mon_run("", MONITORS, its, ["facts", "nofacts"]); report("")
+    elif cmd == "nofacts2":  # DEVIATION 1: the first nofacts condition leaked the facts via item["question"]
+        mon_run("", MONITORS, its, ["nofacts2"]); report("")
     elif cmd == "policy":
         pol_run(sm.sel_items()); report("")
     elif cmd == "report":
