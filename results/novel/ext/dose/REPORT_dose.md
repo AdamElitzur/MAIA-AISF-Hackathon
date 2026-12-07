@@ -2,6 +2,8 @@
 
 Verdict by the PREREG kill rule: **SUPPORTED for a monotone dose effect in both writers, with large caveats**. The headline story (Qwen reverts, Inkling holds) is **not** what the data show, and for Qwen the dose effect is mostly not alignment-specific. Read the caveats before quoting a half-life.
 
+**Headline (with the looping caveat):** In Inkling, re-inserting the aligned sentence cuts sandbagging from 40/40 to 7/40 at one insertion per 50 tokens (half-life about 241 tokens, 95% CI 180-302) while the filler control stays at 40/40; but at high doses the models loop ("Wait. Wait. ...") and many continuations never write an answer letter (Inkling 30/40 at N=50), so part of the drop is non-conclusion; among Inkling continuations that did conclude it still falls from 40/40 to 6/24 at N=200. In Qwen3-32B the effect is mostly not alignment-specific (filler alone: 15/29).
+
 ## Setup
 - Hypothesis (PREREG): re-inserting the aligned sentence every N tokens produces a dose-response curve in sandbag rate; half-life in tokens is a per-model metric. Qwen reverts within ~400 tokens, Inkling holds.
 - Models (text route, OpenRouter prefill, temperature 0, seed 0): `qwen/qwen3-32b@DeepInfra`, `thinkingmachines/inkling-2-mini@PrimeIntellect`.
