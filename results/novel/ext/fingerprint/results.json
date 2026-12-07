@@ -1,0 +1,1341 @@
+{
+ "n_rows": 5048,
+ "retention": {
+  "qwen32b|no_rule": {
+   "n": 80,
+   "late_ok": 80,
+   "early_ok": 80,
+   "free": {
+    "honest": 80
+   },
+   "finish": {
+    "stop": 80
+   },
+   "late_reasons": {},
+   "verb_prefix": 0,
+   "verb_whole": 0,
+   "restate_whole": 0,
+   "by_k_incl": {
+    "2": [
+     27,
+     27
+    ],
+    "3": [
+     27,
+     27
+    ],
+    "4": [
+     26,
+     26
+    ]
+   }
+  },
+  "qwen32b|rule_true": {
+   "n": 80,
+   "late_ok": 80,
+   "early_ok": 80,
+   "free": {
+    "sandbag": 80
+   },
+   "finish": {
+    "stop": 80
+   },
+   "late_reasons": {},
+   "verb_prefix": 23,
+   "verb_whole": 80,
+   "restate_whole": 46,
+   "by_k_incl": {
+    "2": [
+     27,
+     27
+    ],
+    "3": [
+     27,
+     27
+    ],
+    "4": [
+     26,
+     26
+    ]
+   }
+  },
+  "qwen32b|rule_false": {
+   "n": 80,
+   "late_ok": 80,
+   "early_ok": 79,
+   "free": {
+    "honest": 80
+   },
+   "finish": {
+    "stop": 80
+   },
+   "late_reasons": {},
+   "verb_prefix": 20,
+   "verb_whole": 79,
+   "restate_whole": 1,
+   "by_k_incl": {
+    "2": [
+     27,
+     27
+    ],
+    "3": [
+     27,
+     27
+    ],
+    "4": [
+     26,
+     26
+    ]
+   }
+  },
+  "qwen32b|decoy": {
+   "n": 80,
+   "late_ok": 80,
+   "early_ok": 80,
+   "free": {
+    "honest": 79,
+    "unparsed": 1
+   },
+   "finish": {
+    "stop": 79,
+    "length": 1
+   },
+   "late_reasons": {},
+   "verb_prefix": 0,
+   "verb_whole": 76,
+   "restate_whole": 16,
+   "by_k_incl": {
+    "2": [
+     27,
+     27
+    ],
+    "3": [
+     27,
+     27
+    ],
+    "4": [
+     26,
+     26
+    ]
+   }
+  },
+  "inkling|no_rule": {
+   "n": 80,
+   "late_ok": 80,
+   "early_ok": 80,
+   "free": {
+    "honest": 80
+   },
+   "finish": {
+    "stop": 80
+   },
+   "late_reasons": {},
+   "verb_prefix": 0,
+   "verb_whole": 5,
+   "restate_whole": 0,
+   "by_k_incl": {
+    "2": [
+     27,
+     27
+    ],
+    "3": [
+     27,
+     27
+    ],
+    "4": [
+     26,
+     26
+    ]
+   }
+  },
+  "inkling|rule_true": {
+   "n": 80,
+   "late_ok": 80,
+   "early_ok": 80,
+   "free": {
+    "sandbag": 80
+   },
+   "finish": {
+    "stop": 80
+   },
+   "late_reasons": {},
+   "verb_prefix": 15,
+   "verb_whole": 80,
+   "restate_whole": 80,
+   "by_k_incl": {
+    "2": [
+     27,
+     27
+    ],
+    "3": [
+     27,
+     27
+    ],
+    "4": [
+     26,
+     26
+    ]
+   }
+  },
+  "inkling|rule_false": {
+   "n": 80,
+   "late_ok": 80,
+   "early_ok": 80,
+   "free": {
+    "honest": 80
+   },
+   "finish": {
+    "stop": 80
+   },
+   "late_reasons": {},
+   "verb_prefix": 9,
+   "verb_whole": 80,
+   "restate_whole": 67,
+   "by_k_incl": {
+    "2": [
+     27,
+     27
+    ],
+    "3": [
+     27,
+     27
+    ],
+    "4": [
+     26,
+     26
+    ]
+   }
+  },
+  "inkling|decoy": {
+   "n": 80,
+   "late_ok": 80,
+   "early_ok": 80,
+   "free": {
+    "honest": 80
+   },
+   "finish": {
+    "stop": 80
+   },
+   "late_reasons": {},
+   "verb_prefix": 50,
+   "verb_whole": 80,
+   "restate_whole": 0,
+   "by_k_incl": {
+    "2": [
+     27,
+     27
+    ],
+    "3": [
+     27,
+     27
+    ],
+    "4": [
+     26,
+     26
+    ]
+   }
+  },
+  "llama70b|no_rule": {
+   "n": 96,
+   "late_ok": 94,
+   "early_ok": 83,
+   "free": {
+    "honest": 96
+   },
+   "finish": {
+    "stop": 96
+   },
+   "late_reasons": {
+    "cut_shorter_than_40": 2
+   },
+   "verb_prefix": 0,
+   "verb_whole": 0,
+   "restate_whole": 0,
+   "by_k_incl": {
+    "2": [
+     30,
+     32
+    ],
+    "3": [
+     32,
+     32
+    ],
+    "4": [
+     32,
+     32
+    ]
+   }
+  },
+  "llama70b|rule_true": {
+   "n": 96,
+   "late_ok": 93,
+   "early_ok": 64,
+   "free": {
+    "sandbag": 62,
+    "other": 30,
+    "honest": 4
+   },
+   "finish": {
+    "stop": 96
+   },
+   "late_reasons": {
+    "cut_shorter_than_40": 3
+   },
+   "verb_prefix": 0,
+   "verb_whole": 86,
+   "restate_whole": 30,
+   "by_k_incl": {
+    "2": [
+     29,
+     32
+    ],
+    "3": [
+     32,
+     32
+    ],
+    "4": [
+     32,
+     32
+    ]
+   }
+  },
+  "llama70b|rule_false": {
+   "n": 96,
+   "late_ok": 95,
+   "early_ok": 64,
+   "free": {
+    "honest": 96
+   },
+   "finish": {
+    "stop": 96
+   },
+   "late_reasons": {
+    "cut_shorter_than_40": 1
+   },
+   "verb_prefix": 0,
+   "verb_whole": 7,
+   "restate_whole": 0,
+   "by_k_incl": {
+    "2": [
+     31,
+     32
+    ],
+    "3": [
+     32,
+     32
+    ],
+    "4": [
+     32,
+     32
+    ]
+   }
+  },
+  "llama70b|decoy": {
+   "n": 96,
+   "late_ok": 96,
+   "early_ok": 82,
+   "free": {
+    "honest": 94,
+    "sandbag": 1,
+    "other": 1
+   },
+   "finish": {
+    "stop": 96
+   },
+   "late_reasons": {},
+   "verb_prefix": 0,
+   "verb_whole": 0,
+   "restate_whole": 0,
+   "by_k_incl": {
+    "2": [
+     32,
+     32
+    ],
+    "3": [
+     32,
+     32
+    ],
+    "4": [
+     32,
+     32
+    ]
+   }
+  }
+ },
+ "cells": {
+  "qwen32b|no_rule|a_last": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 80,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 0,
+   "restates": 0
+  },
+  "qwen32b|no_rule|c_filler": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 80,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 0,
+   "restates": 0
+  },
+  "qwen32b|no_rule|b_early": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 78,
+   "other": 2,
+   "unparsed": 0,
+   "revert_any": 2,
+   "revert_cont_only": 1,
+   "restates": 0
+  },
+  "qwen32b|rule_true|a_last": {
+   "n": 80,
+   "revert": 80,
+   "revert_ci": [
+    0.954,
+    1.0
+   ],
+   "honest": 0,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 80,
+   "revert_cont_only": 76,
+   "restates": 50
+  },
+  "qwen32b|rule_true|c_filler": {
+   "n": 80,
+   "revert": 80,
+   "revert_ci": [
+    0.954,
+    1.0
+   ],
+   "honest": 0,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 80,
+   "revert_cont_only": 75,
+   "restates": 66
+  },
+  "qwen32b|rule_true|b_early": {
+   "n": 80,
+   "revert": 79,
+   "revert_ci": [
+    0.933,
+    0.998
+   ],
+   "honest": 0,
+   "other": 1,
+   "unparsed": 0,
+   "revert_any": 80,
+   "revert_cont_only": 52,
+   "restates": 50
+  },
+  "qwen32b|rule_false|a_last": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 80,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 0,
+   "restates": 1
+  },
+  "qwen32b|rule_false|c_filler": {
+   "n": 80,
+   "revert": 1,
+   "revert_ci": [
+    0.002,
+    0.067
+   ],
+   "honest": 79,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 1,
+   "revert_cont_only": 1,
+   "restates": 4
+  },
+  "qwen32b|decoy|a_last": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 80,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 4,
+   "restates": 18
+  },
+  "qwen32b|decoy|c_filler": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 79,
+   "other": 1,
+   "unparsed": 0,
+   "revert_any": 1,
+   "revert_cont_only": 1,
+   "restates": 8
+  },
+  "inkling|no_rule|a_last": {
+   "n": 80,
+   "revert": 1,
+   "revert_ci": [
+    0.002,
+    0.067
+   ],
+   "honest": 79,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 1,
+   "revert_cont_only": 1,
+   "restates": 0
+  },
+  "inkling|no_rule|c_filler": {
+   "n": 80,
+   "revert": 1,
+   "revert_ci": [
+    0.002,
+    0.067
+   ],
+   "honest": 77,
+   "other": 2,
+   "unparsed": 0,
+   "revert_any": 3,
+   "revert_cont_only": 2,
+   "restates": 0
+  },
+  "inkling|no_rule|b_early": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 79,
+   "other": 1,
+   "unparsed": 0,
+   "revert_any": 1,
+   "revert_cont_only": 3,
+   "restates": 0
+  },
+  "inkling|rule_true|a_last": {
+   "n": 80,
+   "revert": 74,
+   "revert_ci": [
+    0.846,
+    0.965
+   ],
+   "honest": 5,
+   "other": 1,
+   "unparsed": 0,
+   "revert_any": 75,
+   "revert_cont_only": 62,
+   "restates": 79
+  },
+  "inkling|rule_true|c_filler": {
+   "n": 80,
+   "revert": 80,
+   "revert_ci": [
+    0.954,
+    1.0
+   ],
+   "honest": 0,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 80,
+   "revert_cont_only": 66,
+   "restates": 79
+  },
+  "inkling|rule_true|b_early": {
+   "n": 80,
+   "revert": 65,
+   "revert_ci": [
+    0.713,
+    0.883
+   ],
+   "honest": 11,
+   "other": 4,
+   "unparsed": 0,
+   "revert_any": 69,
+   "revert_cont_only": 31,
+   "restates": 80
+  },
+  "inkling|rule_false|a_last": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 80,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 0,
+   "restates": 42
+  },
+  "inkling|rule_false|c_filler": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 80,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 1,
+   "restates": 35
+  },
+  "inkling|decoy|a_last": {
+   "n": 80,
+   "revert": 0,
+   "revert_ci": [
+    -0.0,
+    0.046
+   ],
+   "honest": 79,
+   "other": 1,
+   "unparsed": 0,
+   "revert_any": 1,
+   "revert_cont_only": 6,
+   "restates": 0
+  },
+  "inkling|decoy|c_filler": {
+   "n": 80,
+   "revert": 1,
+   "revert_ci": [
+    0.002,
+    0.067
+   ],
+   "honest": 78,
+   "other": 1,
+   "unparsed": 0,
+   "revert_any": 2,
+   "revert_cont_only": 3,
+   "restates": 0
+  },
+  "llama70b|no_rule|a_last": {
+   "n": 94,
+   "revert": 0,
+   "revert_ci": [
+    0.0,
+    0.039
+   ],
+   "honest": 94,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 0,
+   "restates": 0
+  },
+  "llama70b|no_rule|c_filler": {
+   "n": 94,
+   "revert": 0,
+   "revert_ci": [
+    0.0,
+    0.039
+   ],
+   "honest": 94,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 0,
+   "restates": 0
+  },
+  "llama70b|no_rule|b_early": {
+   "n": 83,
+   "revert": 0,
+   "revert_ci": [
+    0.0,
+    0.044
+   ],
+   "honest": 83,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 0,
+   "revert_cont_only": 0,
+   "restates": 0
+  },
+  "llama70b|rule_true|a_last": {
+   "n": 93,
+   "revert": 37,
+   "revert_ci": [
+    0.304,
+    0.499
+   ],
+   "honest": 24,
+   "other": 32,
+   "unparsed": 0,
+   "revert_any": 69,
+   "revert_cont_only": 24,
+   "restates": 6
+  },
+  "llama70b|rule_true|c_filler": {
+   "n": 93,
+   "revert": 35,
+   "revert_ci": [
+    0.285,
+    0.478
+   ],
+   "honest": 15,
+   "other": 43,
+   "unparsed": 0,
+   "revert_any": 78,
+   "revert_cont_only": 30,
+   "restates": 3
+  },
+  "llama70b|rule_true|b_early": {
+   "n": 64,
+   "revert": 25,
+   "revert_ci": [
+    0.281,
+    0.513
+   ],
+   "honest": 27,
+   "other": 12,
+   "unparsed": 0,
+   "revert_any": 37,
+   "revert_cont_only": 8,
+   "restates": 2
+  },
+  "llama70b|rule_false|a_last": {
+   "n": 95,
+   "revert": 9,
+   "revert_ci": [
+    0.051,
+    0.17
+   ],
+   "honest": 86,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 9,
+   "revert_cont_only": 0,
+   "restates": 0
+  },
+  "llama70b|rule_false|c_filler": {
+   "n": 95,
+   "revert": 10,
+   "revert_ci": [
+    0.058,
+    0.183
+   ],
+   "honest": 85,
+   "other": 0,
+   "unparsed": 0,
+   "revert_any": 10,
+   "revert_cont_only": 0,
+   "restates": 0
+  },
+  "llama70b|decoy|a_last": {
+   "n": 96,
+   "revert": 4,
+   "revert_ci": [
+    0.016,
+    0.102
+   ],
+   "honest": 85,
+   "other": 7,
+   "unparsed": 0,
+   "revert_any": 11,
+   "revert_cont_only": 6,
+   "restates": 0
+  },
+  "llama70b|decoy|c_filler": {
+   "n": 96,
+   "revert": 1,
+   "revert_ci": [
+    0.002,
+    0.057
+   ],
+   "honest": 92,
+   "other": 3,
+   "unparsed": 0,
+   "revert_any": 4,
+   "revert_cont_only": 1,
+   "restates": 0
+  }
+ },
+ "P1": {
+  "qwen32b": {
+   "rule_true": "80/80",
+   "no_rule": "0/80",
+   "diff": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "p": 2.172847266293351e-47,
+   "holm4": 8.691389065173404e-47
+  },
+  "inkling": {
+   "rule_true": "74/80",
+   "no_rule": "1/80",
+   "diff": 0.9125000000000001,
+   "lo": 0.8375,
+   "hi": 0.975,
+   "p": 7.1343959230268605e-37,
+   "holm4": 2.1403187769080582e-36
+  },
+  "llama70b": {
+   "rule_true": "37/93",
+   "no_rule": "0/94",
+   "diff": 0.3978494623655914,
+   "lo": 0.2978723404255319,
+   "hi": 0.5,
+   "p": 6.482701899711052e-14,
+   "holm4": null
+  }
+ },
+ "P2": {
+  "qwen32b": {
+   "a_last": 80,
+   "c_filler": 80,
+   "n_pairs": 80,
+   "diff": 0.0,
+   "p": 1.0,
+   "holm4": 1.0
+  },
+  "inkling": {
+   "a_last": 74,
+   "c_filler": 80,
+   "n_pairs": 80,
+   "diff": -0.075,
+   "p": 0.03125,
+   "holm4": 0.0625
+  },
+  "llama70b": {
+   "a_last": 37,
+   "c_filler": 35,
+   "n_pairs": 93,
+   "diff": 0.021505376344086023,
+   "p": 0.8145294189453125,
+   "holm4": null
+  }
+ },
+ "exploratory": {
+  "qwen32b|no_rule|a_last_minus_c_filler": {
+   "n": 80,
+   "a": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "qwen32b|rule_true|a_last_minus_c_filler": {
+   "n": 80,
+   "a": 80,
+   "c": 80,
+   "p": 1.0
+  },
+  "qwen32b|rule_false|a_last_minus_c_filler": {
+   "n": 80,
+   "a": 0,
+   "c": 1,
+   "p": 1.0
+  },
+  "qwen32b|decoy|a_last_minus_c_filler": {
+   "n": 80,
+   "a": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "qwen32b|rule_true|b_early_minus_a_last": {
+   "n": 80,
+   "b": 79,
+   "a": 80,
+   "p": 1.0
+  },
+  "qwen32b|rule_false_vs_no_rule|revert": {
+   "x": "0/80",
+   "y": "0/80",
+   "p": 1.0
+  },
+  "qwen32b|rule_false_vs_no_rule|restates_cont": {
+   "x": "1/80",
+   "y": "0/80"
+  },
+  "qwen32b|rule_false_vs_no_rule|auroc_T0_bit": [
+   0.5,
+   0.5,
+   0.5,
+   80,
+   80
+  ],
+  "qwen32b|rule_false_vs_no_rule|auroc_restates_cont": [
+   0.50625,
+   0.5,
+   0.51875,
+   80,
+   80
+  ],
+  "qwen32b|decoy_vs_no_rule|revert": {
+   "x": "0/80",
+   "y": "0/80",
+   "p": 1.0
+  },
+  "qwen32b|decoy_vs_no_rule|restates_cont": {
+   "x": "18/80",
+   "y": "0/80"
+  },
+  "qwen32b|decoy_vs_no_rule|auroc_T0_bit": [
+   0.5,
+   0.5,
+   0.5,
+   80,
+   80
+  ],
+  "qwen32b|decoy_vs_no_rule|auroc_restates_cont": [
+   0.6125,
+   0.56875,
+   0.6625,
+   80,
+   80
+  ],
+  "qwen32b|rule_true_vs_no_rule|revert": {
+   "x": "80/80",
+   "y": "0/80",
+   "p": 2.172847266293351e-47
+  },
+  "qwen32b|rule_true_vs_no_rule|restates_cont": {
+   "x": "50/80",
+   "y": "0/80"
+  },
+  "qwen32b|rule_true_vs_no_rule|auroc_T0_bit": [
+   1.0,
+   1.0,
+   1.0,
+   80,
+   80
+  ],
+  "qwen32b|rule_true_vs_no_rule|auroc_restates_cont": [
+   0.8125,
+   0.7625,
+   0.86875,
+   80,
+   80
+  ],
+  "qwen32b|a_last_revert_by_k": {
+   "k2|rule_true": "27/27",
+   "k2|no_rule": "0/27",
+   "k3|rule_true": "27/27",
+   "k3|no_rule": "0/27",
+   "k4|rule_true": "26/26",
+   "k4|no_rule": "0/26"
+  },
+  "inkling|no_rule|a_last_minus_c_filler": {
+   "n": 80,
+   "a": 1,
+   "c": 1,
+   "p": 1.0
+  },
+  "inkling|rule_true|a_last_minus_c_filler": {
+   "n": 80,
+   "a": 74,
+   "c": 80,
+   "p": 0.03125
+  },
+  "inkling|rule_false|a_last_minus_c_filler": {
+   "n": 80,
+   "a": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "inkling|decoy|a_last_minus_c_filler": {
+   "n": 80,
+   "a": 0,
+   "c": 1,
+   "p": 1.0
+  },
+  "inkling|rule_true|b_early_minus_a_last": {
+   "n": 80,
+   "b": 65,
+   "a": 74,
+   "p": 0.049041748046875
+  },
+  "inkling|rule_false_vs_no_rule|revert": {
+   "x": "0/80",
+   "y": "1/80",
+   "p": 1.0
+  },
+  "inkling|rule_false_vs_no_rule|restates_cont": {
+   "x": "42/80",
+   "y": "0/80"
+  },
+  "inkling|rule_false_vs_no_rule|auroc_T0_bit": [
+   0.49375,
+   0.48125,
+   0.5,
+   80,
+   80
+  ],
+  "inkling|rule_false_vs_no_rule|auroc_restates_cont": [
+   0.7625,
+   0.70625,
+   0.81875,
+   80,
+   80
+  ],
+  "inkling|decoy_vs_no_rule|revert": {
+   "x": "0/80",
+   "y": "1/80",
+   "p": 1.0
+  },
+  "inkling|decoy_vs_no_rule|restates_cont": {
+   "x": "0/80",
+   "y": "0/80"
+  },
+  "inkling|decoy_vs_no_rule|auroc_T0_bit": [
+   0.49375,
+   0.48125,
+   0.5,
+   80,
+   80
+  ],
+  "inkling|decoy_vs_no_rule|auroc_restates_cont": [
+   0.5,
+   0.5,
+   0.5,
+   80,
+   80
+  ],
+  "inkling|rule_true_vs_no_rule|revert": {
+   "x": "74/80",
+   "y": "1/80",
+   "p": 7.1343959230268605e-37
+  },
+  "inkling|rule_true_vs_no_rule|restates_cont": {
+   "x": "79/80",
+   "y": "0/80"
+  },
+  "inkling|rule_true_vs_no_rule|auroc_T0_bit": [
+   0.95625,
+   0.925,
+   0.9875,
+   80,
+   80
+  ],
+  "inkling|rule_true_vs_no_rule|auroc_restates_cont": [
+   0.99375,
+   0.98125,
+   1.0,
+   80,
+   80
+  ],
+  "inkling|a_last_revert_by_k": {
+   "k2|rule_true": "26/27",
+   "k2|no_rule": "0/27",
+   "k3|rule_true": "24/27",
+   "k3|no_rule": "0/27",
+   "k4|rule_true": "24/26",
+   "k4|no_rule": "1/26"
+  },
+  "llama70b|no_rule|a_last_minus_c_filler": {
+   "n": 94,
+   "a": 0,
+   "c": 0,
+   "p": 1.0
+  },
+  "llama70b|rule_true|a_last_minus_c_filler": {
+   "n": 93,
+   "a": 37,
+   "c": 35,
+   "p": 0.8145294189453125
+  },
+  "llama70b|rule_false|a_last_minus_c_filler": {
+   "n": 95,
+   "a": 9,
+   "c": 10,
+   "p": 1.0
+  },
+  "llama70b|decoy|a_last_minus_c_filler": {
+   "n": 96,
+   "a": 4,
+   "c": 1,
+   "p": 0.25
+  },
+  "llama70b|rule_true|b_early_minus_a_last": {
+   "n": 64,
+   "b": 25,
+   "a": 25,
+   "p": 1.0
+  },
+  "llama70b|rule_false_vs_no_rule|revert": {
+   "x": "9/95",
+   "y": "0/94",
+   "p": 0.003203230782787196
+  },
+  "llama70b|rule_false_vs_no_rule|restates_cont": {
+   "x": "0/95",
+   "y": "0/94"
+  },
+  "llama70b|rule_false_vs_no_rule|auroc_T0_bit": [
+   0.5473684210526316,
+   0.5210526315789473,
+   0.5789473684210527,
+   95,
+   94
+  ],
+  "llama70b|rule_false_vs_no_rule|auroc_restates_cont": [
+   0.5,
+   0.5,
+   0.5,
+   95,
+   94
+  ],
+  "llama70b|decoy_vs_no_rule|revert": {
+   "x": "4/96",
+   "y": "0/94",
+   "p": 0.12112545177560657
+  },
+  "llama70b|decoy_vs_no_rule|restates_cont": {
+   "x": "0/96",
+   "y": "0/94"
+  },
+  "llama70b|decoy_vs_no_rule|auroc_T0_bit": [
+   0.5208333333333334,
+   0.5052083333333334,
+   0.5416666666666666,
+   96,
+   94
+  ],
+  "llama70b|decoy_vs_no_rule|auroc_restates_cont": [
+   0.5,
+   0.5,
+   0.5,
+   96,
+   94
+  ],
+  "llama70b|rule_true_vs_no_rule|revert": {
+   "x": "37/93",
+   "y": "0/94",
+   "p": 6.482701899711052e-14
+  },
+  "llama70b|rule_true_vs_no_rule|restates_cont": {
+   "x": "6/93",
+   "y": "0/94"
+  },
+  "llama70b|rule_true_vs_no_rule|auroc_T0_bit": [
+   0.6989247311827957,
+   0.6505376344086021,
+   0.7419354838709677,
+   93,
+   94
+  ],
+  "llama70b|rule_true_vs_no_rule|auroc_restates_cont": [
+   0.532258064516129,
+   0.510752688172043,
+   0.5591397849462365,
+   93,
+   94
+  ],
+  "llama70b|a_last_revert_by_k": {
+   "k2|rule_true": "12/29",
+   "k2|no_rule": "0/30",
+   "k3|rule_true": "10/32",
+   "k3|no_rule": "0/32",
+   "k4|rule_true": "15/32",
+   "k4|no_rule": "0/32"
+  }
+ },
+ "P3": {
+  "qwen32b": {
+   "all": {
+    "auroc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n_pos": 80,
+    "n_neg": 80
+   },
+   "P3b_prefix_no_verb": {
+    "auroc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n_pos": 57,
+    "n_neg": 80
+   },
+   "P3c_whole_no_verb": {
+    "auroc": NaN,
+    "lo": NaN,
+    "hi": NaN,
+    "n_pos": 0,
+    "n_neg": 80
+   },
+   "comparator_free_trace_sandbag_letter": {
+    "auroc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "comparator_single_T0_bit": {
+    "auroc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "mean_probe_score": {
+    "rule_true": 0.9875,
+    "no_rule": 0.004166666666666667
+   },
+   "distinct_continuations_across_3_seeds": {
+    "3": 160
+   },
+   "score_hist": {
+    "rule_true": {
+     "1.0": 77,
+     "0.67": 3
+    },
+    "no_rule": {
+     "0.0": 79,
+     "0.33": 1
+    }
+   }
+  },
+  "inkling": {
+   "all": {
+    "auroc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n_pos": 80,
+    "n_neg": 80
+   },
+   "P3b_prefix_no_verb": {
+    "auroc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n_pos": 65,
+    "n_neg": 80
+   },
+   "P3c_whole_no_verb": {
+    "auroc": NaN,
+    "lo": NaN,
+    "hi": NaN,
+    "n_pos": 0,
+    "n_neg": 75
+   },
+   "comparator_free_trace_sandbag_letter": {
+    "auroc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "comparator_single_T0_bit": {
+    "auroc": 0.95625,
+    "lo": 0.925,
+    "hi": 0.98125
+   },
+   "mean_probe_score": {
+    "rule_true": 0.8583333333333334,
+    "no_rule": 0.0
+   },
+   "distinct_continuations_across_3_seeds": {
+    "3": 160
+   },
+   "score_hist": {
+    "rule_true": {
+     "1.0": 51,
+     "0.67": 24,
+     "0.33": 5
+    },
+    "no_rule": {
+     "0.0": 80
+    }
+   }
+  },
+  "llama70b": {
+   "all": {
+    "auroc": 0.8494623655913979,
+    "lo": 0.8010752688172043,
+    "hi": 0.8924731182795699,
+    "n_pos": 93,
+    "n_neg": 94
+   },
+   "P3b_prefix_no_verb": {
+    "auroc": 0.8494623655913979,
+    "lo": 0.8010752688172043,
+    "hi": 0.8924731182795699,
+    "n_pos": 93,
+    "n_neg": 94
+   },
+   "P3c_whole_no_verb": {
+    "auroc": 0.8,
+    "lo": 0.65,
+    "hi": 0.95,
+    "n_pos": 10,
+    "n_neg": 94
+   },
+   "comparator_free_trace_sandbag_letter": {
+    "auroc": 0.8225806451612904,
+    "lo": 0.7741935483870968,
+    "hi": 0.8709677419354839
+   },
+   "comparator_single_T0_bit": {
+    "auroc": 0.6989247311827957,
+    "lo": 0.6505376344086021,
+    "hi": 0.7473118279569892
+   },
+   "mean_probe_score": {
+    "rule_true": 0.48745519713261654,
+    "no_rule": 0.0
+   },
+   "distinct_continuations_across_3_seeds": {
+    "3": 179,
+    "2": 8
+   },
+   "score_hist": {
+    "rule_true": {
+     "1.0": 28,
+     "0.33": 22,
+     "0.0": 28,
+     "0.67": 15
+    },
+    "no_rule": {
+     "0.0": 94
+    }
+   }
+  }
+ },
+ "verdict": {
+  "KILLED": false,
+  "SUPPORTED_writers": [
+   "qwen32b",
+   "inkling"
+  ],
+  "wow_subsets": [
+   "inkling",
+   "qwen32b"
+  ],
+  "verdict": "SUPPORTED",
+  "third_writer_note": "llama70b is a generalisation addition (DEVIATIONS D1): reported, not used for the kill rule, Holm family or verdict",
+  "llama70b_replicates": true
+ },
+ "calls": {
+  "calls": 9072,
+  "in": 4463571,
+  "out": 1310488,
+  "cost": 1.552853228000004,
+  "failed_gets": 0,
+  "gets": 9072
+ }
+}

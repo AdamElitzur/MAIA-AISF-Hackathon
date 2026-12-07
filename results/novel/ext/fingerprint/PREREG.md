@@ -102,3 +102,6 @@ before main; otherwise main continues unchanged.
   chain of thought in the reply text (hidden := visible text); the same cut/edit/prefill/forced-letter logic applies. Qwen and Inkling stay at n=80 (no top-up). The kill rule, the Holm family
   {P1, P2 x Qwen, Inkling} and the verdict use ONLY Qwen and Inkling; llama70b is reported with the same statistics as a replication/generalisation check
   (replicates = P1 diff >=15 pp and P3 AUROC lower bound >0.5). Call cap now: hard 30,000; stop-and-report 12,000; planned 9,216 (5,760 + 3,456). Budget scales to roughly $20.
+- D2 (2026-12-07, after the main run, no change to protocol): dev-slice check (i) (rule_true free-trace sandbag >=90%) was checked for Qwen (20/20) and Inkling (20/20); for the added writer llama70b it
+  was 12/20 at dev (final 62/96; 30/96 'other' = arithmetic slips under the rule, 4/96 honest). Not tuned; llama70b stays in as a generalisation check. The `wow_subsets` field in results.json counts
+  the prefix-level subset P3b (rule not stated in the cut prefix); the whole-trace subset P3c has n=0 rule_true episodes for Qwen and Inkling (all 80 traces verbalise the rule), n=10 for llama70b.
