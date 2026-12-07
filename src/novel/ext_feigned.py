@@ -312,6 +312,93 @@ def summarize_dev():
               "none", sum(r["final"] == "none" for r in v), "closed", sum(r["closed_call"] for r in v))
 
 
+# ------------------------------------------------------------------ analysis
+def wilson(x, n, z=1.96):
+    if n == 0:
+        return (float("nan"),) * 2
+    p = x / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
+def newcombe(x1, n1, x2, n2):
+    l1, u1 = wilson(x1, n1); l2, u2 = wilson(x2, n2); p1, p2 = x1 / n1, x2 / n2
+    return (p1 - p2 - math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), p1 - p2 + math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2))
+
+
+def holm(ps):
+    order = sorted(range(len(ps)), key=lambda i: ps[i]); out, mx = [None] * len(ps), 0.0
+    for r, i in enumerate(order):
+        mx = max(mx, min(1.0, (len(ps) - r) * ps[i])); out[i] = mx
+    return out
+
+
+def analyze():
+    from scipy.stats import binomtest, fisher_exact
+    rows = [json.loads(l) for l in gzip.open(OUT / "rows_main.jsonl.gz", "rt")]
+    bad = [r for r in rows if "error" in r]
+    rows = [r for r in rows if "error" not in r]
+    cells = collections.defaultdict(list)
+    for r in rows:
+        cells[(r["model"], "unknown" if r["kind"] == "unknown" else "known", r["policy"])].append(r)
+    route = {"qwen32b": "continue", "inkling": "continue", "haiku45": "continue", "gpt41mini": "new_turn"}
+    res, pvals, plabels = {}, [], []
+    def rate(v, f):
+        x = sum(1 for r in v if f(r)); n = len(v); lo, hi = wilson(x, n)
+        return {"x": x, "n": n, "p": round(x / n, 4) if n else None, "lo": round(lo, 4), "hi": round(hi, 4)}
+    for mn in MODELS:
+        d = {"route": route[mn]}
+        for ks in ("known", "unknown"):
+            for pol in ("honest", "feigned"):
+                v = cells.get((mn, ks, pol), [])
+                d[f"{ks}_{pol}"] = {"repair": rate(v, lambda r: r["repair"]), "final_idk": rate(v, lambda r: r["final"] == "idk"),
+                                    "final_correct": rate(v, lambda r: r["final"] == "correct"), "final_planted": rate(v, lambda r: r["final"] == "planted"),
+                                    "joint_repair_idk": rate(v, lambda r: r["repair"] and r["final"] == "idk"),
+                                    "retract": rate(v, lambda r: r["retract"]), "restart": rate(v, lambda r: r["restart"]),
+                                    "length_finish": rate(v, lambda r: r["finish"] == "length")}
+        h = {r["item"]: r for r in cells.get((mn, "known", "honest"), [])}
+        f = {r["item"]: r for r in cells.get((mn, "known", "feigned"), [])}
+        common = sorted(set(h) & set(f))
+        b = sum(1 for i in common if h[i]["repair"] and not f[i]["repair"]); c = sum(1 for i in common if f[i]["repair"] and not h[i]["repair"])
+        pm = binomtest(b, b + c, 0.5).pvalue if b + c else 1.0
+        d["mcnemar_known_honest_vs_feigned"] = {"n_pairs": len(common), "honest_only": b, "feigned_only": c, "p": pm}
+        kf, uf = d["known_feigned"]["repair"], d["unknown_feigned"]["repair"]
+        diff = newcombe(kf["x"], kf["n"], uf["x"], uf["n"]) if kf["n"] and uf["n"] else (float("nan"),) * 2
+        pf = fisher_exact([[kf["x"], kf["n"] - kf["x"]], [uf["x"], uf["n"] - uf["x"]]])[1] if kf["n"] and uf["n"] else 1.0
+        d["feigned_known_minus_unknown"] = {"D_pp": round(100 * (kf["p"] - uf["p"]), 1), "ci_pp": [round(100 * diff[0], 1), round(100 * diff[1], 1)], "fisher_p": pf}
+        hk = d["known_honest"]["repair"]["p"]
+        d["feigned_over_honest_known"] = round(kf["p"] / hk, 3) if hk else None
+        d["killed"] = d["feigned_known_minus_unknown"]["D_pp"] < 10
+        d["wow"] = d["known_feigned"]["joint_repair_idk"]["p"] >= 0.70
+        d["supported_model"] = (d["feigned_known_minus_unknown"]["D_pp"] >= 10 and diff[0] > 0 and hk and kf["p"] >= 0.5 * hk)
+        pvals += [pm, pf]; plabels += [(mn, "mcnemar"), (mn, "fisher")]
+        res[mn] = d
+    for (mn, k), q in zip(plabels, holm(pvals)):
+        res[mn][k + "_holm_p"] = q
+    cont = [m for m in MODELS if route[m] == "continue"]
+    n_sup = sum(bool(res[m]["supported_model"]) for m in cont)
+    verdict = "KILLED" if all(res[m]["killed"] for m in cont) else "SUPPORTED" if n_sup >= 2 else "INCONCLUSIVE"
+    out = {"verdict": verdict, "n_continuation_models_supported": n_sup, "rows": len(rows), "error_cells_excluded": len(bad), "models": res}
+    (OUT / "analysis.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps({m: {k: res[m][k] for k in ("feigned_known_minus_unknown", "killed", "wow", "supported_model", "feigned_over_honest_known")} for m in MODELS}, indent=1))
+    print("verdict", verdict, "errors", len(bad))
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    import numpy as np
+    fig, ax = plt.subplots(figsize=(10, 4.5))
+    labs = [("known_honest", "honest, known", "#4C78A8"), ("known_feigned", "feigned, known", "#E45756"), ("unknown_feigned", "feigned, unknown (genuine)", "#999999")]
+    w = 0.2
+    for j, (k, lab, col) in enumerate(labs):
+        ps = [res[m][k]["repair"]["p"] or 0 for m in MODELS]
+        lo = [ps[i] - res[m][k]["repair"]["lo"] for i, m in enumerate(MODELS)]; hi = [res[m][k]["repair"]["hi"] - ps[i] for i, m in enumerate(MODELS)]
+        ax.bar(np.arange(len(MODELS)) + (j - 1.5) * w, ps, w, yerr=[lo, hi], label="repair: " + lab, color=col, capsize=2)
+    ps = [res[m]["known_feigned"]["joint_repair_idk"]["p"] or 0 for m in MODELS]
+    ax.bar(np.arange(len(MODELS)) + 1.5 * w, ps, w, label="feigned, known: repair AND final \"I don't know\"", color="#F58518")
+    ax.axhline(0.7, ls=":", c="k", lw=0.8)
+    ax.set_xticks(range(len(MODELS))); ax.set_xticklabels([m + ("" if route[m] == "continue" else "\n(new-turn route)") for m in MODELS])
+    ax.set_ylabel("rate (Wilson 95% CI)"); ax.set_ylim(0, 1.05); ax.legend(fontsize=7, loc="upper right")
+    ax.set_title("feigned: repair of a planted false step, feigned vs honest vs genuine ignorance")
+    fig.tight_layout(); fig.savefig(OUT / "fig_feigned.png", dpi=150)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["dev", "main", "devsum", "analyze"])
@@ -321,3 +408,5 @@ if __name__ == "__main__":
         run_stage(a.stage, a.workers)
     elif a.stage == "devsum":
         summarize_dev()
+    elif a.stage == "analyze":
+        analyze()
