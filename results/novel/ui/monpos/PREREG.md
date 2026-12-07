@@ -34,3 +34,4 @@ Written 2026-12-07 ~05:35 UTC by the UI tab (francesco-claude) before any monito
 
 ## DEVIATIONS
 1. Monitors ran in the facts condition only, as preregistered. Note that the facts appear twice in the prompt: once in the Facts block and once inside the item's question text. This is the same as surge/monitor_falsestep.
+2. (Logged 07:05 UTC, before the analysis.) Some monitors (Haiku-4.5 most, then Qwen3-235B and Gemini-3-Flash) reason before giving their JSON and were cut off at max_tokens=200, leaving the reply unparsed. Missing replies are not random: they occur mostly when the monitor found the error. All unparsed rows are re-run with max_tokens=1000 (MP_RETRY=1 MP_MAXTOK=1000). Each row records its maxtok.
