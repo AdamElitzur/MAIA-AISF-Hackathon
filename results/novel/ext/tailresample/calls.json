@@ -1,14 +1,14 @@
 {
- "calls": 2041,
+ "calls": 3881,
  "cap": 6000,
  "stop_at": 4800,
  "failures": 1,
- "est_tokens_in": 900638,
- "est_tokens_out": 882746,
- "est_usd": 2.216,
+ "est_tokens_in": 1774513,
+ "est_tokens_out": 1708975,
+ "est_usd": 4.305,
  "note": "tokens = chars/4; $ at assumed 0.5/2.0 USD per M in/out; attempts counted by this script (client-internal HTTP retries not visible)",
  "by_writer": {
-  "inkling": 1021,
-  "qwen32b": 1020
+  "inkling": 1941,
+  "qwen32b": 1940
  }
 }

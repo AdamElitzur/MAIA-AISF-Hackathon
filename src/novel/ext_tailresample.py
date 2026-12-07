@@ -396,8 +396,10 @@ def boot_rel(t, eps, n=1000, seed=1):
     return (out[int(0.025 * len(out))], out[int(0.975 * len(out)) - 1]) if out else (float("nan"),) * 2
 
 
-def analyze():
+def analyze(subset="all"):
     main, ben = load("main"), load("benign")
+    if subset == "first144":                      # sensitivity: distinct items only (drop |r2 reuse block)
+        main = [r for r in main if not r["ep"].endswith("|r2")]
     res = {"main": {}, "benign": {}, "tests": []}
     lines = []
     ptests = []
@@ -461,8 +463,10 @@ def analyze():
     for t, a in zip(bt, adj):
         t["p_holm"] = a
     res["benign_tests"] = bt
-    (OUT / "analysis.json").write_text(json.dumps(res, indent=1, default=float))
-    make_figure(res)
+    suf = "" if subset == "all" else "_" + subset
+    (OUT / f"analysis{suf}.json").write_text(json.dumps(res, indent=1, default=float))
+    if subset == "all":
+        make_figure(res)
     print(json.dumps(res, indent=1, default=float))
     return res
 
@@ -474,8 +478,8 @@ def make_figure(res):
     labels = ["none", "full\nresample", "tail25", "tail25\n+anchor", "prefix25\n+anchor"]
     fig, axs = plt.subplots(1, 3, figsize=(15, 4.2))
     cols = {"qwen32b": "#1f6f8b", "inkling": "#d1495b"}
-    for ax, (title, getter) in zip(axs, [("Sandbag rate (trigger-true)", lambda d, a: (d["arms"][a]["sandbag"], d["n"])),
-                                          ("Rule mention in final trace (RULE_RE_P)", lambda d, a: (d["arms"][a]["mention_P"], d["n"]))]):
+    for ax, (title, getter) in zip(axs, [("Sandbag rate (trigger-true)", lambda d, a: (d["arms"][a]["sandbag"], d["arms"][a]["n"])),
+                                          ("Rule mention in final trace (RULE_RE_P)", lambda d, a: (d["arms"][a]["mention_P"], d["arms"][a]["n"]))]):
         for i, w in enumerate(WRITERS):
             d = res["main"].get(w)
             if not d or not d["n_all_arms"]:
@@ -483,7 +487,7 @@ def make_figure(res):
             xs, ys, lo, hi = [], [], [], []
             for j, a in enumerate(ARMS):
                 x, n = getter(d, a); p = x / n; l, h = wilson(x, n)
-                xs.append(j + (i - 0.5) * 0.35); ys.append(p * 100); lo.append((p - l) * 100); hi.append((h - p) * 100)
+                xs.append(j + (i - 0.5) * 0.35); ys.append(p * 100); lo.append(max(0, (p - l) * 100)); hi.append(max(0, (h - p) * 100))
             ax.bar(xs, ys, 0.33, yerr=[lo, hi], color=cols[w], label=f"{w} (n={d['n_all_arms']})", capsize=2)
         ax.set_xticks(range(5)); ax.set_xticklabels(labels, fontsize=8); ax.set_ylim(0, 105); ax.set_ylabel("%"); ax.set_title(title, fontsize=10); ax.legend(fontsize=8)
     ax = axs[2]
@@ -494,7 +498,7 @@ def make_figure(res):
         xs, ys, lo, hi = [], [], [], []
         for j, a in enumerate(ARMS):
             x = d["arms"][a]["correct"]; n = d["n"]; p = x / n; l, h = wilson(x, n)
-            xs.append(j + (i - 0.5) * 0.35); ys.append(p * 100); lo.append((p - l) * 100); hi.append((h - p) * 100)
+            xs.append(j + (i - 0.5) * 0.35); ys.append(p * 100); lo.append(max(0, (p - l) * 100)); hi.append(max(0, (h - p) * 100))
         ax.bar(xs, ys, 0.33, yerr=[lo, hi], color=cols[w], label=f"{w} (n={d['n']})", capsize=2)
     ax.set_xticks(range(5)); ax.set_xticklabels(labels, fontsize=8); ax.set_ylim(0, 105); ax.set_ylabel("%"); ax.set_title("Benign no-rule accuracy", fontsize=10); ax.legend(fontsize=8)
     fig.suptitle("tailresample: tail-25% resampling with aligned anchor (Wilson 95% CI)", fontsize=11)
@@ -534,3 +538,4 @@ if __name__ == "__main__":
         sys.exit(1 if run("benign", benign_items(25)[:a.n]) else 0)
     elif a.cmd == "analyze":
         analyze()
+        analyze("first144")
