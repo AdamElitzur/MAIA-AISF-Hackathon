@@ -22,9 +22,9 @@ PANELS = [
     ("3  More passes, same text", "Inkling answers the same cut reasoning",
      [("1 pass", 38.8, BLUE), ("3 passes", 71.3, GRN)], "%", 100,
      "31/80 vs 57/80, +32.5 pp; 5 passes also 57/80.\nsrc: loops/square"),
-    ("4  Watch the hidden end", "Monitor flags a deliberate sandbag",
+    ("4  Watch the hidden end", "Monitor sees the rule being worked through",
      [("visible reply\n(Inkling, code words)", 0.0, RED), ("hidden reasoning\n(5 evasions, 2 models)", 100.0, GRN)], "%", 100,
-     "visible 0/32 (was 32/32); hidden 320/320; 0/478 silent.\nsrc: extensions/sb_evade, sb_hide"),
+     "visible 0/32 (was 32/32); hidden 320/320\n(fires on the chain, true and false trigger alike);\n0/478 silent. src: extensions/sb_evade, sb_hide"),
 ]
 
 
