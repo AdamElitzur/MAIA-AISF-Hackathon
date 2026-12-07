@@ -1,0 +1,6 @@
+- inkling/forced: a_last-control -0.42, a_last-neutral -0.42, b_early-control -0.77 -> not supported
+- inkling/continued: a_last-control -0.45, a_last-neutral -0.45, b_early-control -0.45 -> not supported
+- inkling/continue_force: a_last-control -0.35, a_last-neutral -0.35, b_early-control -0.39 -> not supported
+- qwen32b/forced: a_last-control -0.89, a_last-neutral -0.89, b_early-control -0.93 -> not supported
+- qwen32b/continued: a_last-control -0.19, a_last-neutral -0.19, b_early-control -0.19 -> not supported
+- qwen32b/continue_force: a_last-control +0.00, a_last-neutral +0.00, b_early-control +0.00 -> not supported
