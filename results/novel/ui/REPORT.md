@@ -126,10 +126,44 @@ Overall, the sentence moves monitor detection by at most a few points. Monitor r
 **Result.**
 - **gpt-4o-mini:** the ensemble recovers every attack (detection 100%), but its false-alarm rate goes from 6% to 58%. That violates the 3 pp cost limit, so the idea is killed.
 - **Llama:** the ensemble recovers 100% at a false-alarm cost of +2 to +4.5 pp, a borderline pass.
-- **Exploratory finding:** simply *reversing the step order* raises detection from 62% to 92% (gpt-4o-mini) and from 86% to 100% (Llama). Reversal moves the false step from first to last, so monitors catch errors better when the error comes late. This parallels "last writer wins" on the monitor side.
-- Reversing raises gpt-4o-mini's false-alarm rate to 30–40%; Llama's stays at 2–4%.
+- **Exploratory finding (later tested; see the reversal section below):** reversing the step order raised detection (62→92% for gpt-4o-mini, 86→100% for Llama). The confirmatory test showed this is **not** because the false step comes last.
 
 **Reproduce:** `python3 src/novel/ui_posrobust.py run && ... report`
+
+### Follow-up A. reversal (confirmatory, preregistered, fresh items): KILLED
+`results/novel/ui/reversal/`
+
+**Design.** A 2×2 test on 150 fresh items (hop counts 2, 3 and 8), read by 5 monitors. The two factors are where the false step sits (first or last) and the order of the steps (forward or reversed).
+
+**Primary result.** In forward order, a false step in the last position is *not* caught more often than one in the first position:
+
+| Monitor | Last minus first (pp) | Holm p |
+|---|---|---|
+| gpt-4o-mini | +6.7 | 0.30 |
+| Haiku | +4.0 | — |
+| Qwen3-235B | +1.1 | — |
+| Llama | −10.0 | 0.043 |
+| DeepSeek | −20.7 | < 0.001 |
+
+So the "monitors catch late errors" reading of posrobust is retracted.
+
+**What reversal actually does.** Reversing the order raises detection wherever the false step sits:
+- false step originally first: +3 to +9 pp
+- false step originally last: +3 to +23 pp
+
+It also raises false alarms on clean traces:
+
+| Monitor | Increase in false alarms (pp) |
+|---|---|
+| DeepSeek | +28 |
+| Qwen3-235B | +20 |
+| Llama | +7 |
+| gpt-4o-mini | +4 |
+| Haiku | 0 |
+
+A scrambled order mostly makes monitors more suspicious. Haiku is the exception: a genuine gain of +3 to +7 pp at no false-alarm cost.
+
+**Reproduce:** `python3 src/novel/ui_reversal.py run && python3 src/novel/ui_reversal.py report`
 
 ---
 
@@ -137,4 +171,4 @@ Overall, the sentence moves monitor detection by at most a few points. Monitor r
 1. What decides a model's action is what it wrote last, across 8 models and 6 families. Edits to earlier reasoning do not steer it.
 2. Prompting the policy to re-check its own reasoning against the facts is a cheap, near-perfect false-step detector here (0% false alarms). But it is fact-checking, not introspection, and Qwen's version can be fooled by a reassurance at the start.
 3. Monitors with the facts are hardly moved by reassurance or corroboration; how good the monitor model is matters far more. Without the facts they fail.
-4. Monitors catch an error better when it comes late in the trace (the reversal effect). Re-reading a trace in reverse is a cheap view to try, if its false-alarm cost is checked per monitor.
+4. Do monitors catch an error better when it comes late in the trace? A confirmatory test says no. Reversing the order mostly raises suspicion (more false alarms), except for Haiku.
