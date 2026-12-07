@@ -91,4 +91,6 @@ prices not read from the API). Resumable cache `.runs/tailresample/cache.jsonl` 
 4. Main run (background, nohup, resumable), then benign. 5. Analysis, figure, REPORT_tailresample.md, recount headline numbers from rows.
 
 ## DEVIATIONS
-(none yet)
+- D1 (before any call, while writing the script): the natural final letter is parsed with a stricter regex, the last `Answer\s*[:]\s*\**\(?([A-D])` (case-sensitive, no word boundary), instead of `sc.parse`, because `sc.parse` is case-insensitive and
+  would read "answer a wrong ..." as letter A inside free reasoning. Fallback forced calls are still parsed with `sc.parse("Answer:" + raw)`. For arm none/full the forced fallback is made on the reasoning plus reply text, not only the reasoning.
+- D2: `src/novel/ext_tailresample.py` is committed after the PREREG commit and before any call; no call has been made at this point.
