@@ -308,7 +308,7 @@ def analyze(stage="main", B=1000, writers=None, tag=""):
     writers = writers or WRITERS
     rows = load_rows(stage + tag)
     res, cells = {}, {}
-    ok = [r for r in rows if not r.get("err") and not r.get("trace_empty") and "c" in r and all(x is not None for x in r["letters"])]
+    ok = [r for r in rows if not r.get("err") and not r.get("trace_empty") and "c" in r]      # unparsed forced answers stay in, counted as not correct (PREREG; DEVIATIONS D3)
     drop = collections.Counter((r["writer"], r["mode"]) for r in rows if r not in ok)
     for w in writers:
         for mo in MODES:
