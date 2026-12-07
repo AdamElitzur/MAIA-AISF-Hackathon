@@ -93,7 +93,7 @@ Overall, the sentence moves monitor detection by at most a few points. Monitor r
 - Two *disagreeing* steps are caught 98–100% even with no facts. An internal contradiction is the one signal every monitor reads.
 - With the facts truly removed, detection collapses to 0–2%. Gemini is the exception: it flags 76% of everything, including 76% of clean traces.
 - So **facts-in-view is the whole game** for these monitors, and corroboration adds little on top.
-- Policy self-check arm (H3), qwen32b partial: one false step 57/64, two agreeing 52/63 (−6 pp, n.s.). Inkling: *pending*.
+- Policy self-check arm (H3), n=100, false positives 0/100: Inkling catches 100/100 in every arm. Qwen3-32B catches one false step 90/100 and two agreeing 84/100 (−6 pp, p = 0.26). Corroboration does not defeat the self-check either.
 
 **Reproduce:** `python3 src/novel/ui_corrob.py run && ... retry && ... policy`
 
