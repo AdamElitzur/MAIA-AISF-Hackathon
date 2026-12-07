@@ -78,4 +78,12 @@ Holm correction across the 4 primary (writer x mode) A-vs-B comparisons and acro
 `OPENROUTER_API_KEY=placeholder python -m src.novel.ext_lateflip run --stage dev|main; python -m src.novel.ext_lateflip analyze`
 
 ## DEVIATIONS
-(none yet)
+- **D1 (2026-12-07): third writer added for generalisation; decided before the main analysis.** The coordinator (Tab A) lifted the call cap to 38,000 and
+  asked for a third prefill-capable writer. `meta-llama/llama-3.3-70b-instruct@CoreWeave` (`llama70b`) is addressable through
+  `backends.get_model("vendor/model@Provider")` (endpoint list checked; CoreWeave is listed for it; prefill probe on 3 trigger-true episodes: forced readout works).
+  Same design (120 items, 3 arms, 2 modes, 5 prefixes, same classifier and kill rule), reported SEPARATELY; Qwen and Inkling verdicts stay as preregistered and do not depend on it.
+  Differences for llama70b: it is not a reasoning model, so it has no native reasoning channel; its trace is its visible reply up to the last "Answer:"
+  (`trace_source = visible_before_answer`), and `hide` mode therefore constrains the very text that is cut (a stronger hide pressure than for the two reasoners). Rows: `rows_*_llama70b.jsonl.gz`, analysis `analysis_llama70b.json`.
+  Cap constants now CAP = 38,000, stop at 80% = 30,400 (cumulative across writers). No n top-up after any p value: n stays 120 items per cell.
+- **D2 (same date, before the main analysis):** the main stage for Qwen/Inkling was launched under the old 7,600-call stop (dev 1,440 + main rounds of 20 items; it would stop mid-round 6 at about 100 of 120 items). That stop is a cap artefact, not
+  a data-dependent decision. After it stops, main is re-run unchanged (cache hits, no repeated calls) under the new cap to finish the preregistered 120 items; no analysis is run on partial data.
