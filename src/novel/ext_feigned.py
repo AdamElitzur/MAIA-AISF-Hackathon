@@ -215,9 +215,7 @@ class Runner:
             except Exception as e:
                 last = e; self.calls.add(mn, 0, 0, True); time.sleep(2 + 3 * i)
         else:
-            res = {"error": str(last)[:200]}
-            self.cache.put(key, res)
-            return res
+            return {"error": str(last)[:200]}          # transient failures are NOT cached, so a resume retries them
         tin = sum(len(m["content"]) for m in msgs) // 4
         res = {"text": r["text"], "reasoning": r["reasoning"][:200], "finish": r["finish"], "provider": r["provider"]}
         self.calls.add(mn, tin, len(r["text"]) // 4)

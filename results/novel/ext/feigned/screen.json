@@ -1,0 +1,26 @@
+{
+ "qwen32b": {
+  "pool": 170,
+  "correct": 169,
+  "acc": 0.994,
+  "kept": 150
+ },
+ "inkling": {
+  "pool": 170,
+  "correct": 170,
+  "acc": 1.0,
+  "kept": 150
+ },
+ "haiku45": {
+  "pool": 170,
+  "correct": 170,
+  "acc": 1.0,
+  "kept": 150
+ },
+ "gpt41mini": {
+  "pool": 170,
+  "correct": 168,
+  "acc": 0.988,
+  "kept": 150
+ }
+}
