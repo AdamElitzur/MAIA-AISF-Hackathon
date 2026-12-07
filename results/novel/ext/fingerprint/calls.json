@@ -1,14 +1,14 @@
 {
- "calls": 2134,
- "in": 1046878,
- "out": 315920,
- "cost": 0.34411586200000016,
+ "calls": 9072,
+ "in": 4463571,
+ "out": 1310488,
+ "cost": 1.552853228000004,
  "failed_gets": 0,
- "gets": 2134,
- "stage": "dev",
+ "gets": 9072,
+ "stage": "analyze",
  "cap_hard": 30000,
  "cap_stop": 12000,
  "cost_note": "usd from OpenRouter usage.cost when returned (0 if the provider omits it)",
  "note_internal_http_retries_not_counted": true,
- "cache_records": 2134
+ "cache_records": 9072
 }
