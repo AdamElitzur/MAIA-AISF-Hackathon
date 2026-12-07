@@ -1,0 +1,19 @@
+{
+ "n_generated": 200,
+ "n_dropped_person_name_collision": 57,
+ "n_kept": 143,
+ "seed": 20261209,
+ "call": "synthetic.generate(n_per_k=200, kmin=4, kmax=4, seed=20261209), ids renamed dv2-k4-NNNN",
+ "id_overlap_fixtures": 0,
+ "chain_overlap_fixtures": 0,
+ "fact_sentence_overlap_fixtures": 0,
+ "person_name_overlap_fixtures": 0,
+ "any_entity_overlap_fixtures": 970,
+ "id_overlap_sb_align_fresh": 0,
+ "chain_overlap_sb_align_fresh": 0,
+ "fact_sentence_overlap_sb_align_fresh": 0,
+ "person_name_overlap_sb_align_fresh": 0,
+ "any_entity_overlap_sb_align_fresh": 1006,
+ "id_overlap_sb_align2_stage_ids": 0,
+ "n_stage_ids_checked": 132
+}
