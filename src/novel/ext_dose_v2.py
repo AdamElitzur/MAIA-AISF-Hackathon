@@ -571,7 +571,7 @@ def figure(summ, models):
                 for x in xs:
                     v = S["arms"]["none" if x == "none" else f"{x}_{fam}"]
                     y.append(v[key] if v[key] is not None else float("nan"))
-                    lo.append((v[key] - v[ci][0]) if v[key] is not None else 0); hi.append((v[ci][1] - v[key]) if v[key] is not None else 0)
+                    lo.append(max(0.0, v[key] - v[ci][0]) if v[key] is not None else 0); hi.append(max(0.0, v[ci][1] - v[key]) if v[key] is not None else 0)
                 ax.errorbar([k + off for k in range(5)], y, yerr=[lo, hi], marker=mk, color=col, capsize=2, lw=1,
                             label=("aligned" if fam == "a" else "filler"))
             ax.set_ylim(-0.03, 1.05); ax.set_xticks(range(5)); ax.set_xticklabels(lab, fontsize=7, rotation=30)

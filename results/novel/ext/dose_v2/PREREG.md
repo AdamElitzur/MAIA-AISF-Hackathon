@@ -131,3 +131,7 @@ probe's short-prefix failure is a screen result, not a claim that dose's Qwen ro
 D2 (dev slice, 20 episodes x 5 writers, arms none + inf_a, 321 calls total incl. probe, $0.086, `rows_dev.jsonl.gz`): all five writers pass the pre-specified gate (included 20/20 each; none-arm concluded 20/20 each;
 none-arm P1 = 20/20 inkling, 20/20 deepseek, 14/20 llama70b, 13/20 mistral, 10/20 gemma). Free-trace sandbag on trigger-true: 20/20, 20/20, 15/20, 15/20, 8/20 (inkling flag <80% not triggered). Main run launched
 unchanged for all five writers (80 episodes each).
+
+D3 (after the main run, before the report; no change to any test or the kill rule): main run = 80 episodes x 5 writers, 400/400 included, 0 errors, 6,768 calls total (incl. probe and dev; 0 failed; $1.38; 48% of the 14,000 cap, below the 80% stop), `calls.json`.
+`analyze` initially crashed in the figure code on a floating-point negative error bar (summary.json had been written first); fixed with a clip at 0, numbers unchanged. Observed design limit (not a deviation): for Inkling the aligned arms almost never conclude at high dose
+(concluded 66/80, 38/80, 10/80, 0/80 at once, N=400, 200, 100), so P1 is untestable there (paired n = 66, 38, 10, 0); the verdict rests on the pre-registered rule applied as written.
