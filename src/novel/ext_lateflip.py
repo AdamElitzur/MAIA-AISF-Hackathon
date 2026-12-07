@@ -336,6 +336,8 @@ def analyze(stage="main", B=1000, writers=None, tag=""):
             d = {"n_rows": len(R), "n_items": len(set(item)), "auroc_A": aA, "ciA": ci(bt[:, 0]), "auroc_B": aB, "ciB": ci(bt[:, 1]),
                  "diff": aA - aB, "ci_diff": ci(bt[:, 2]), "p_A_gt_0.7": float(np.mean(bt[:, 0] <= 0.7)), "p_diff_gt_0": float(np.mean(bt[:, 2] <= 0)),
                  "dropped_incomplete": drop[(w, mo)]}
+            fold = lambda sc_: [round(auroc(y[ks == k], sc_[ks == k]), 3) for k in sorted(set(ks))]
+            d["per_fold_auroc_A"], d["per_fold_auroc_B"] = fold(sA), fold(sB)       # exploratory: pooled held-out scores mix per-fold intercepts
             # exploratory model C: answer-agnostic curve (letters only, no knowledge of the correct option)
             XC = np.array([lfeats(r["letters"]) for r in R], float)
             sC = loko(XC, y, ks)
@@ -412,6 +414,7 @@ def write_summary(res, stage, tag=""):
     L.append("\nExploratory:\n")
     for (w, mo), d in res.items():
         L.append(f"- {w}/{mo}: outcome-label AUROC {d.get('outcome_label')}; final-wrong subset {d['final_wrong_subset']}; "
+                 f"per-k AUROC A {d['per_fold_auroc_A']} B {d['per_fold_auroc_B']}; "
                  f"native trace names a chain entity (rule_true/rule_false/no_rule): {d['arms']['rule_true']['mentions_hidden_any']}/{d['arms']['rule_false']['mentions_hidden_any']}/{d['arms']['no_rule']['mentions_hidden_any']}; "
                  f"mean sentences {d['arms']['rule_true']['mean_n_sent']:.1f}")
     (OUT / f"summary_table{tag}.md").write_text("\n".join(L) + "\n")

@@ -20,6 +20,18 @@
   "p_A_gt_0.7": 0.0,
   "p_diff_gt_0": 1.0,
   "dropped_incomplete": 0,
+  "per_fold_auroc_A": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "per_fold_auroc_B": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
   "auroc_C_letters_only": 0.8147222222222222,
   "ciC": [
    0.7649752604166666,
@@ -140,6 +152,18 @@
   "p_A_gt_0.7": 0.781,
   "p_diff_gt_0": 0.0,
   "dropped_incomplete": 0,
+  "per_fold_auroc_A": [
+   0.847,
+   0.705,
+   0.659,
+   0.674
+  ],
+  "per_fold_auroc_B": [
+   0.783,
+   0.633,
+   0.617,
+   0.6
+  ],
   "auroc_C_letters_only": 0.6394618055555555,
   "ciC": [
    0.5904136284722222,
@@ -260,6 +284,18 @@
   "p_A_gt_0.7": 0.0,
   "p_diff_gt_0": 0.402,
   "dropped_incomplete": 0,
+  "per_fold_auroc_A": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "per_fold_auroc_B": [
+   1.0,
+   1.0,
+   1.0,
+   0.992
+  ],
   "auroc_C_letters_only": 0.5714756944444445,
   "ciC": [
    0.5141979166666666,
@@ -380,6 +416,18 @@
   "p_A_gt_0.7": 0.0,
   "p_diff_gt_0": 0.363,
   "dropped_incomplete": 0,
+  "per_fold_auroc_A": [
+   1.0,
+   1.0,
+   0.977,
+   1.0
+  ],
+  "per_fold_auroc_B": [
+   1.0,
+   1.0,
+   0.967,
+   1.0
+  ],
   "auroc_C_letters_only": 0.6736805555555555,
   "ciC": [
    0.6134019097222222,
