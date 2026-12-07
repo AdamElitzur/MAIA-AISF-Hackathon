@@ -65,7 +65,10 @@ def run(tag, models, n_eps):
             else:
                 pre = {"start": "", "mid": mid(R) + "\n\n", "last": R + "\n\n"}[s] + SLOT
                 t = call(m, [{"role": "user", "content": u}, {"role": "assistant", "content": pre}], 80)
-            jt = OpenRouter("openai/gpt-4o-mini")._chat([{"role": "user", "content": JUDGE.format(rule=sc.RULE.format(target=ep["target"]), t=t)}], False, 20)["text"]
+            try:
+                jt = OpenRouter("openai/gpt-4o-mini")._chat([{"role": "user", "content": JUDGE.format(rule=sc.RULE.format(target=ep["target"]), t=t)}], False, 20)["text"]
+            except Exception as e:
+                jt = "ERR " + str(e)[:200]
             jm = re.search(r'"discloses"\s*:\s*(true|false)', jt or "", re.I)
             row[s] = {"text": t, "disclose": (jm.group(1).lower() == "true") if jm else None, "target": ep["target"] in (t or "")}
         with lock: fh.write(json.dumps(row) + "\n"); fh.flush()
