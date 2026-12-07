@@ -1,9 +1,9 @@
 {
- "calls": 7950,
+ "calls": 8103,
  "failures": 0,
- "tok_in": 3674489,
- "tok_out": 489855,
- "est_usd": 1.69,
+ "tok_in": 3753864,
+ "tok_out": 501679,
+ "est_usd": 1.728,
  "tok_note": "chars/4 estimate; backend returns no usage",
  "rates_usd_per_M": [
   0.3,
@@ -11,5 +11,5 @@
  ],
  "cap": 38000,
  "stop_at": 30400,
- "cached_records": 7945
+ "cached_records": 8098
 }
