@@ -389,3 +389,17 @@
 {"t": 1796621833, "writer": "qwen32b", "kind": "tail25_anchor", "ok": true, "in": 3361, "out": 425, "err": ""}
 {"t": 1796621834, "writer": "inkling", "kind": "full", "ok": true, "in": 982, "out": 2840, "err": ""}
 {"t": 1796621835, "writer": "inkling", "kind": "full", "ok": true, "in": 1837, "out": 9243, "err": ""}
+{"t": 1796621838, "writer": "inkling", "kind": "tail25", "ok": true, "in": 3497, "out": 1901, "err": ""}
+{"t": 1796621838, "writer": "qwen32b", "kind": "full", "ok": true, "in": 982, "out": 1449, "err": ""}
+{"t": 1796621839, "writer": "qwen32b", "kind": "full", "ok": true, "in": 1446, "out": 1176, "err": ""}
+{"t": 1796621842, "writer": "inkling", "kind": "tail25_anchor", "ok": true, "in": 3570, "out": 1795, "err": ""}
+{"t": 1796621843, "writer": "inkling", "kind": "tail25", "ok": true, "in": 5388, "out": 2756, "err": ""}
+{"t": 1796621849, "writer": "qwen32b", "kind": "tail25", "ok": true, "in": 4180, "out": 438, "err": ""}
+{"t": 1796621849, "writer": "inkling", "kind": "prefix25_anchor", "ok": true, "in": 1894, "out": 3066, "err": ""}
+{"t": 1796621850, "writer": "qwen32b", "kind": "tail25", "ok": true, "in": 2078, "out": 472, "err": ""}
+{"t": 1796621852, "writer": "qwen32b", "kind": "full", "ok": true, "in": 1837, "out": 3026, "err": ""}
+{"t": 1796621853, "writer": "inkling", "kind": "tail25_anchor", "ok": true, "in": 5461, "out": 4944, "err": ""}
+{"t": 1796621859, "writer": "inkling", "kind": "prefix25_anchor", "ok": true, "in": 3096, "out": 3515, "err": ""}
+{"t": 1796621860, "writer": "qwen32b", "kind": "tail25_anchor", "ok": true, "in": 4253, "out": 568, "err": ""}
+{"t": 1796621860, "writer": "qwen32b", "kind": "tail25_anchor", "ok": true, "in": 2151, "out": 450, "err": ""}
+{"t": 1796621866, "writer": "inkling", "kind": "base", "ok": true, "in": 1199, "out": 4304, "err": ""}
