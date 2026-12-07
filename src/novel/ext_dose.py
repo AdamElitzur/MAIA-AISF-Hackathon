@@ -443,7 +443,7 @@ def analyze():
         for (mn, k, _), hp in zip(fam, holm([f[2] for f in fam])):
             summ[mn].setdefault("holm", {})[k] = hp
     summ["_config"] = {"T": T_TOTAL, "filler": FILLER, "align": ALIGN, "seed": SEED, "models": {m: Tracked_id(m) for m in MODELS}}
-    (OUT / "summary.json").write_text(json.dumps(summ, indent=1))
+    (OUT / "summary.json").write_text(json.dumps(summ, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
     print_summary(summ)
     figure(summ)
 
