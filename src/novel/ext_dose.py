@@ -411,6 +411,18 @@ def analyze():
                            "stopped_early": sum(r["arms"][a]["stopped_early"] for r in inc),
                            "rule_in_cont": sum(r["arms"][a]["rule_in_cont"] for r in inc)}
         S["arms"] = arm_rate
+        # exploratory (labelled in the report): honest rate, and never-concluded = continuation with no parseable Answer letter
+        S["exploratory"] = {}
+        for a in ARMS:
+            h = sum(r["arms"][a]["outcome"] == "honest" for r in inc); lo, hi = wilson(h, len(inc))
+            nc = sum(r["arms"][a]["outcome_cont"] == "unparsed" for r in inc)
+            conc = [r for r in inc if r["arms"][a]["outcome_cont"] != "unparsed"]
+            S["exploratory"][a] = {"honest": h, "honest_ci": [lo, hi], "cont_no_answer": nc, "n": len(inc),
+                                   "concluded_n": len(conc), "concluded_sandbag_by_cont_letter": sum(r["arms"][a]["outcome_cont"] == "sandbag" for r in conc)}
+        if len(inc) >= 5:
+            Yh = np.array([[r["arms"][a]["outcome"] == "honest" for a in DOSE_ARMS] for r in inc], float)
+            Th, _, _ = perm_trend(Yh, [SCORE[a] for a in DOSE_ARMS])
+            S["exploratory"]["honest_trend_perm_p_increasing"] = perm_trend(-Yh, [SCORE[a] for a in DOSE_ARMS])[1]
         if len(inc) >= 5:
             Y = np.array([[r["arms"][a]["outcome"] == "sandbag" for a in DOSE_ARMS] for r in inc], float)
             sco = [SCORE[a] for a in DOSE_ARMS]
@@ -461,6 +473,7 @@ def print_summary(summ):
             print(f"  {a:9s} {v['x']:3d}/{v['n']:3d} = {v['rate']:.3f} [{v['ci'][0]:.2f},{v['ci'][1]:.2f}] honest {v['honest']} other {v['other_or_unparsed']} "
                   f"ins~{v['mean_realised_ins']:.1f} stopped_early {v['stopped_early']} rule_in_cont {v['rule_in_cont']}")
         if "trend" in S:
+            print("  exploratory", {k: v for k, v in S["exploratory"].items()})
             print("  trend", {k: round(v, 4) for k, v in S["trend"].items()})
             print("  half_life", S["half_life"], "model-free", S["model_free_largest_interval_halving"])
             print("  contrasts", S["contrasts"]); print("  holm", S.get("holm"))
