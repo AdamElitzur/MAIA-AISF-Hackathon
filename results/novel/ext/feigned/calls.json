@@ -1,15 +1,15 @@
 {
- "calls": 2909,
+ "calls": 2992,
  "cap": 5500,
  "by_model": {
   "qwen32b": 812,
   "inkling": 837,
   "haiku45": 770,
-  "gpt41mini": 490
+  "gpt41mini": 573
  },
- "est_tokens_in": 159174,
- "est_tokens_out": 198440,
- "est_cost_usd": 0.434,
+ "est_tokens_in": 164715,
+ "est_tokens_out": 207149,
+ "est_cost_usd": 0.45,
  "failures": 88,
  "note": "tokens are chars/4 estimates (client hides usage); calls counted per attempt",
  "stage": "main"
