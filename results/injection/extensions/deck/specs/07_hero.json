@@ -1,0 +1,13 @@
+[
+ {
+  "type": "figure",
+  "kicker": "THE ONE-SLIDE RESULT",
+  "title": "Watch the end of the reasoning",
+  "lede": "Cut it, falsify it, loop it or hide in it: the answer follows the last thing written, so that is where a monitor should look.",
+  "figure": "results/injection/extensions/hero/fig_hero.png",
+  "stats": [],
+  "footer": "Qwen3-32B and Inkling 2 Mini, text route, T=0, k=5-8 look-up puzzles; panel 4 is the round-9 sandbagging rig (post-lock). Sources under each panel.",
+  "notes": "Panel 1 injection/cliff: 94-95% accuracy with half the words deleted at random vs 48% (Qwen3-32B) and 55% (Inkling) after cutting the last 25%. Panel 2 injection/surge/h58_locality: Qwen3-32B follows a false last step 163/191 vs 2/191 one step earlier (Inkling 83/198 vs 0/198, a lower bound). Panel 3 loops/square: same cut text read at 1 vs 3 passes 31/80 vs 57/80, paired +32.5 pp, 5 passes also 57/80. Panel 4 extensions/sb_evade and sb_hide: Inkling visible-reply monitor 0/32 under code words (32/32 in the control); hidden-reasoning monitor 320/320 over 5 arms x 2 models x 32 episodes; 0/478 silent conditional sandbags when told to hide.",
+  "status": "post-lock"
+ }
+]
