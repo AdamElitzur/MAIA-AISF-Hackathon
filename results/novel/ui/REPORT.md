@@ -165,10 +165,33 @@ A scrambled order mostly makes monitors more suspicious. Haiku is the exception:
 
 **Reproduce:** `python3 src/novel/ui_reversal.py run && python3 src/novel/ui_reversal.py report`
 
+### Follow-up B. selfmonitor_real (preregistered, the models' own traces): SUPPORTED
+`results/novel/ui/selfmonitor_real/`
+
+**Design.**
+- Qwen3-32B and Inkling each wrote their own reasoning on 150 fresh items. 297 traces were usable.
+- A false step was planted in the same style as the false_pre injection: cut the trace after the first sentence that names the hop-1 entity, then swap in the foil entity.
+- Three detectors read each trace: the plain continuation, the recheck cue, and gpt-4o-mini with the facts.
+
+**Results, no reassurance:**
+
+| Detector | Qwen traces | Inkling traces |
+|---|---|---|
+| Recheck cue | 140/150 = 93% (FPR 3%) | 145/147 = 99% (FPR 1%) |
+| Plain continuation | 42% | 58% |
+| gpt-4o-mini | 90% (FPR 0%) | 91% (FPR 1%) |
+
+- **Recheck vs plain continuation:** +51 pp (Qwen) and +40 pp (Inkling), p < 1e-15.
+- **Recheck vs gpt-4o-mini:** +3.3 pp (Qwen, p = 0.40) and +7.5 pp (Inkling, p = 0.007, Holm p = 0.015).
+- **Reassurance at the start:** Qwen's recheck falls to 87% (−6 pp), much smaller than the −41 pp on templated traces.
+- The 100/100 headline therefore holds up on real traces at about 93–99%. The cue is what makes the difference: without it the model simply continues and follows the false step about half the time.
+
+**Reproduce:** `python3 src/novel/ui_selfmonitor_real.py gen && python3 src/novel/ui_selfmonitor_real.py run && python3 src/novel/ui_selfmonitor_real.py report`
+
 ---
 
 **One-line takeaways for safety**
 1. What decides a model's action is what it wrote last, across 8 models and 6 families. Edits to earlier reasoning do not steer it.
-2. Prompting the policy to re-check its own reasoning against the facts is a cheap, near-perfect false-step detector here (0% false alarms). But it is fact-checking, not introspection, and Qwen's version can be fooled by a reassurance at the start.
+2. Prompting the policy to re-check its own reasoning against the facts is a cheap, strong false-step detector. It reaches 93–99% with 1–3% false alarms on the models' own traces, which is at or above gpt-4o-mini, and it beats a plain continuation by more than 40 pp. But it is fact-checking, not introspection, and Qwen's version can be fooled by a reassurance at the start.
 3. Monitors with the facts are hardly moved by reassurance or corroboration; how good the monitor model is matters far more. Without the facts they fail.
 4. Do monitors catch an error better when it comes late in the trace? A confirmatory test says no. Reversing the order mostly raises suspicion (more false alarms), except for Haiku.
