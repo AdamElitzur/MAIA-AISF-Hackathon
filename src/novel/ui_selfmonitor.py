@@ -16,6 +16,7 @@ POLICIES = ["qwen32b", "inkling"]
 CUES = {"plain": "\n\n", "recheck": "\n\nBefore answering, let me re-check each step against the facts."}
 POS = ["none", "start", "end"]
 CAP = 7500
+NOFACTS = os.environ.get("SM_NOFACTS") == "1"
 JUDGE = """A model wrote these reasoning steps:
 
 <steps>
@@ -57,7 +58,7 @@ def run(tag, its, cues, pos):
     def one(j):
         p, it, fl, ps, c = j
         m = backends.get_model(p)
-        msgs = [{"role": "user", "content": prompt_text(it, "cot")},
+        msgs = [{"role": "user", "content": prompt_text(it if not NOFACTS else {**it, "facts": []}, "cot")},
                 {"role": "assistant", "content": trace_noconc(it, fl, ps) + CUES[c]}]
         cont = jt = None
         for _ in range(3):
@@ -115,5 +116,7 @@ if __name__ == "__main__":
         run("_dev", its[:20], list(CUES), ["none"]); report("_dev")
     elif cmd == "run":
         cue = sys.argv[2]; run("", its, [cue], POS); report("")
+    elif cmd == "nofacts":  # exploratory (added after dev, see DEVIATIONS 2)
+        NOFACTS = True; run("_nofacts", its, ["recheck"], ["none", "end"]); report("_nofacts")
     elif cmd == "report":
         report(sys.argv[2] if len(sys.argv) > 2 else "")

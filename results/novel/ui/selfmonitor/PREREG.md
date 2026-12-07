@@ -37,3 +37,4 @@ Written 2026-12-07 ~05:45 UTC by the UI tab, before any call for this idea.
    - **Secondary detector:** judge v2, gpt-4o-mini shown both the steps and the continuation and asked whether the continuation corrects any step, even silently.
    - These additions take each row to 3 calls and raise the cap to 7,500.
    - The v1 dev rows are kept as raw_dev_v1_judgeonly.jsonl. The dev slice is re-run with v2.
+2. (Added before the main run was analysed, at Tab A's suggestion. EXPLORATORY.) Recheck cue with the facts REMOVED from the policy's prompt, positions none and end, both policies, 100 items: 800 rows × 3 calls = 2,400 calls, raising the cap to 9,900. Question: is self-monitoring only "re-reading the facts"? Note that the templated traces cannot be contradicted without the facts, so this arm can only measure the FPR and any spontaneous doubt.
