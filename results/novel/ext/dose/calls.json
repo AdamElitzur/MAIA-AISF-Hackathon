@@ -1,17 +1,17 @@
 {
  "cap": 4500,
- "calls": 2555,
+ "calls": 2903,
  "failures": 0,
- "prompt_tokens": 2484857,
- "completion_tokens": 288990,
- "cost_usd": 0.18201,
+ "prompt_tokens": 2842460,
+ "completion_tokens": 321342,
+ "cost_usd": 0.20454,
  "by_model": {
-  "qwen32b": 636,
-  "inkling": 1919
+  "qwen32b": 745,
+  "inkling": 2158
  },
  "by_stage": {
   "dev": 200,
-  "main": 2355
+  "main": 2703
  },
  "note": "calls = _chat invocations incl. failed; backends._post retries inside a call are not visible",
  "sb_align2_sha256": "22c24c398e2997a7",
