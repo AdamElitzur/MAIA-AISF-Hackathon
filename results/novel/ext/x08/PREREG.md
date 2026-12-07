@@ -5,6 +5,6 @@ Test: paired exact McNemar of aligned vs filler at each budget, per model; no mu
 Pinned: script src/novel/ext_x08.py; no calls after 17:51:30 UTC (key expiry); cells not completed by then are reported as missing, never filled in. Deviations are listed at the bottom of this file.
 
 ## Deviations / notes (written after the run)
-- Qwen n=26 pairs of 31 episodes: the remaining episodes had no valid late cut or incomplete cells (see rows.jsonl.gz status field); none were filled in.
+- Qwen n=26 pairs of 31 episodes: 6 Qwen cells hit HTTP 429 (provider rate limit) and 3 had no usable pair; Inkling had 2 episodes with no valid late cut (n=30). None were retried or filled in.
 - Budgets 100/200/400 are the 800-token T=0 continuation truncated at 4 characters per token (approximate).
 - All 124 cells ran before the 17:51:30 UTC deadline unless the status field says otherwise.
