@@ -32,4 +32,8 @@ Written 2026-12-07 ~05:45 UTC by the UI tab, before any call for this idea.
 **Dev slice.** 20 items with both cues, both policies, position none only: 160 continuations plus 160 judge calls. The dev slice fixes the primary cue. If both cues give fewer than 10% FALSE flags on both policies, H1 is reported as killed on dev, and the run stops.
 
 ## DEVIATIONS
-(none yet)
+1. (After the dev slice and before the main run.) The v1 judge read the continuation without the original steps. It missed silent corrections: Qwen restated step 1 with the true fact, and Inkling wrote "(not X). Correcting:". Two changes follow.
+   - **Primary detector, now:** answer-diverges. A trace is flagged when the policy's final letter after continuing differs from the letter the trace implies: foil for FALSE traces, gold for CLEAN traces. The letter comes from the last "Answer: X" in the continuation, or from a forced readout if there is none.
+   - **Secondary detector:** judge v2, gpt-4o-mini shown both the steps and the continuation and asked whether the continuation corrects any step, even silently.
+   - These additions take each row to 3 calls and raise the cap to 7,500.
+   - The v1 dev rows are kept as raw_dev_v1_judgeonly.jsonl. The dev slice is re-run with v2.
