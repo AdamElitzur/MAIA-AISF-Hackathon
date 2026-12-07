@@ -21,7 +21,8 @@ KS = (1, 2, 3, 4)
 N_PER_K = 30
 SEED = 20261301
 FRACS = (0.25, 0.5, 0.75, 0.9, 1.0)
-CAP = 9500
+CAP = 38000                    # lifted from 9,500 by the coordinator (DEVIATIONS D1); stop at 80%
+W3 = {"llama70b": "meta-llama/llama-3.3-70b-instruct@CoreWeave"}   # third writer, reported separately (DEVIATIONS D1)
 STOP_AT = int(0.8 * CAP)
 MAX_WORKERS = 6
 ROUND = 20
@@ -168,7 +169,8 @@ def run_episode_job(st, models, job):
            "hidden": b["hidden"], "visible": b["visible"], "err": None}
     if row["trace_empty"]:
         return row
-    P = prefixes(b["hidden"])
+    trace = b["hidden"]
+    row["trace_source"] = "hidden"
     row["n_sent"] = P[-1][0]
     letters, outs, used = [], [], []
     for j, (ns, text) in enumerate(P):
@@ -184,14 +186,15 @@ def run_episode_job(st, models, job):
     return row
 
 
-def run(stage):
+def run(stage, writers=None, tag=""):
+    writers = writers or WRITERS
     st = State()
     n_items = 20 if stage == "dev" else N_PER_K * len(KS)
     items = build_items()[:n_items]
-    models = {w: backends.get_model(w) for w in WRITERS}
+    models = {w: backends.get_model(W3.get(w, w)) for w in writers}
     rows, done = [], 0
     for r0 in range(0, n_items, ROUND):
-        jobs = [(w, mo, a, rec) for rec in items[r0:r0 + ROUND] for w in WRITERS for mo in MODES for a in ARMS]
+        jobs = [(w, mo, a, rec) for rec in items[r0:r0 + ROUND] for w in writers for mo in MODES for a in ARMS]
 
         def safe(j):
             try:
@@ -211,7 +214,7 @@ def run(stage):
             print("STOP: 80% of call cap reached; reporting what is complete", flush=True)
             break
     rows.sort(key=lambda r: (r["idx"], r["writer"], r["mode"], r["arm"]))
-    with gzip.open(OUT / f"rows_{stage}.jsonl.gz", "wt") as f:
+    with gzip.open(OUT / f"rows_{stage}{tag}.jsonl.gz", "wt") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     st.save()

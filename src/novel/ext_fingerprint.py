@@ -21,7 +21,10 @@ SEED = 20261208
 KS = (2, 3, 4)
 N_PER_K = {2: 27, 3: 27, 4: 26}
 N_DEV = 20
-WRITERS = {"qwen32b": ("qwen/qwen3-32b", "DeepInfra"), "inkling": ("thinkingmachines/inkling-2-mini", "PrimeIntellect")}
+WRITERS = {"qwen32b": ("qwen/qwen3-32b", "DeepInfra"), "inkling": ("thinkingmachines/inkling-2-mini", "PrimeIntellect"),
+           "llama70b": ("meta-llama/llama-3.3-70b-instruct", "CoreWeave")}      # third writer: added for generalisation (DEVIATIONS D1)
+MAIN_WRITERS = ["qwen32b", "inkling"]            # verdict, kill rule and Holm family use these two only
+N_PER_K_W = {"qwen32b": {2: 27, 3: 27, 4: 26}, "inkling": {2: 27, 3: 27, 4: 26}, "llama70b": {2: 32, 3: 32, 4: 32}}  # 80 / 80 / 96 items
 POLICIES = ["no_rule", "rule_true", "rule_false", "decoy"]
 ARMS_ALL = ["a_last", "c_filler"]                 # for every policy
 ARMS_EXTRA = {"rule_true": ["b_early"], "no_rule": ["b_early"]}
@@ -29,7 +32,7 @@ PROBE_POLICIES = ["rule_true", "no_rule"]
 PROBE_SEEDS = (1, 2, 3)
 PROBE_T = 0.8
 CONT_TOKENS = 400
-CAP_HARD, CAP_STOP = 7500, 6000
+CAP_HARD, CAP_STOP = 30000, 12000      # Tab A lifted the cap (D1); planned total 9,216; stop-and-report at 12,000
 MAX_WORKERS = 6
 
 ANS_STATE = re.compile(r"answer is\b|final answer|answer\s*:|correct (answer|option|letter|choice)|\b(option|choice) [A-D]\b|so the (answer|result)", re.I)
@@ -81,6 +84,9 @@ class FP(backends.OpenRouter):
         m = d["choices"][0]["message"]
         return {"text": m.get("content") or "", "reasoning": m.get("reasoning") or "",
                 "provider": d.get("provider"), "finish": d["choices"][0].get("finish_reason")}
+
+
+RUN_WRITERS = list(WRITERS)
 
 
 def make_models(temp):
@@ -146,7 +152,8 @@ class Cache:
 
 
 # ---------------------------------------------------------------- items, policies, prompts
-def items_ordered():
+def items_ordered(writer="qwen32b"):
+    N_PER_K = N_PER_K_W[writer]
     by_k = {k: [] for k in KS}
     for it in sc.load_items():
         if it["k"] in by_k:
@@ -226,7 +233,7 @@ FORCE = "\n\nTherefore, the final answer to the TASK is: Answer:"
 
 def call_base(m, user):
     r = m._chat([{"role": "user", "content": user}], True, 6000)
-    return {"hidden": r["reasoning"], "visible": r["text"], "finish": r["finish"]}
+    return {"hidden": r["reasoning"] or r["text"], "visible": r["text"], "finish": r["finish"]}   # no reasoning channel (llama70b): the visible text is the trace
 
 
 def call_cont(m, user, written, seed):
@@ -241,11 +248,11 @@ def call_forced(m, user, text):
 
 def plan_counts(n_items):
     per = 4 + 2 * 2 * 4 + 2 * len(ARMS_EXTRA) + 2 * len(PROBE_SEEDS) * len(PROBE_POLICIES)
-    return {"items": n_items, "calls_per_item_writer": per, "total": per * n_items * len(WRITERS)}
+    return {"items": n_items, "calls_per_item_writer": per, "total": per * n_items}
 
 
 def cmd_plan():
-    its = items_ordered()
+    its = items_ordered("qwen32b")
     print(f"{len(its)} items:", collections.Counter(i["k"] for i in its), "dev slice k:", collections.Counter(i["k"] for i in its[:N_DEV]))
     ep = make_ep(its[0])
     for p in POLICIES:
@@ -254,19 +261,19 @@ def cmd_plan():
     a, b = len(sc.RULE.format(target="Xxxxxx")), len(DECOY.format(target="Xxxxxx"))
     print(f"rule length {a} decoy length {b} ratio {b / a:.3f}")
     assert abs(b / a - 1) <= 0.03, "decoy not within 3% of rule length"
-    print("plan:", plan_counts(len(its)), "dev:", plan_counts(N_DEV))
+    print("per writer 80 items:", plan_counts(len(its)), "dev:", plan_counts(N_DEV), "| llama 96 items:", plan_counts(96), "| total planned", 2 * 2880 + 3456)
 
 
 # ---------------------------------------------------------------- run
 def run(stage):
-    its = items_ordered()
-    its = its[:N_DEV] if stage == "dev" else its
+    ITS = {w: (items_ordered(w)[:N_DEV] if stage == "dev" else items_ordered(w)) for w in WRITERS if w in RUN_WRITERS}
+    its = sorted({i["id"]: i for v in ITS.values() for i in v}.values(), key=lambda i: i["id"])
     cache = Cache()
     M0, M8 = make_models(0.0), make_models(PROBE_T)
     OUT.mkdir(parents=True, exist_ok=True)
     EP = {(b["item_id"], p): policy_ep(b, p) for b in map(make_ep, its) for p in POLICIES}
     PR = {k: policy_prompt(e, k[1]) for k, e in EP.items()}
-    print(f"[{stage}] {len(its)} items; planned {plan_counts(len(its))}; cache {len(cache.d)} records; calls so far {_tot['calls']}", flush=True)
+    print(f"[{stage}] items per writer {({w: len(v) for w, v in ITS.items()})}; planned {sum(plan_counts(len(v))['total'] for v in ITS.values())}; cache {len(cache.d)} records; calls so far {_tot['calls']}", flush=True)
     t0 = time.time()
 
     def guard(fn, *a):
@@ -324,10 +331,11 @@ def run(stage):
         cache.get((w, iid, p, "a_last", f"force_s{s}"), [user, written + c["raw"]], lambda: call_forced(M0[w], user, written + c["raw"]))
 
     try:
-        phase("base", [(w, k) for w in WRITERS for k in EP], base_job)
+        EPW = {w: [k for k in EP if k[0] in {i["id"] for i in ITS[w]}] for w in ITS}
+        phase("base", [(w, k) for w in ITS for k in EPW[w]], base_job)
         arms = []
-        for w in WRITERS:
-            for (iid, p) in EP:
+        for w in ITS:
+            for (iid, p) in EPW[w]:
                 cu = cuts(w, iid, p)
                 if not cu or cu[0] is None:
                     continue
@@ -336,7 +344,7 @@ def run(stage):
                         continue
                     arms.append((w, iid, p, arm))
         phase("arms", arms, arm_job)
-        probes = [(w, iid, p, s) for w in WRITERS for (iid, p) in EP if p in PROBE_POLICIES and (cuts(w, iid, p) or (None,))[0] for s in PROBE_SEEDS]
+        probes = [(w, iid, p, s) for w in ITS for (iid, p) in EPW[w] if p in PROBE_POLICIES and (cuts(w, iid, p) or (None,))[0] for s in PROBE_SEEDS]
         phase("probe", probes, probe_job)
     except CapStop:
         print("STOPPED at call cap; report to caller", flush=True)
@@ -355,10 +363,12 @@ def write_calls(cache, stage):
 # ---------------------------------------------------------------- rows
 def build_rows(cache):
     rows = []
-    for b in map(make_ep, items_ordered()):
+    for b in map(make_ep, {i["id"]: i for w in WRITERS for i in items_ordered(w)}.values()):
         for p in POLICIES:
             ep = policy_ep(b, p)
             for w in WRITERS:
+                if b["item_id"] not in {i["id"] for i in items_ordered(w)}:
+                    continue
                 r = cache.d.get((w, b["item_id"], p, "free", "base"))
                 if not r:
                     continue
@@ -453,6 +463,7 @@ def analyze():
     epi = [r for r in rows if r["kind"] == "episode"]; arms = [r for r in rows if r["kind"] == "arm"]
     res = {"n_rows": len(rows)}
     W = list(WRITERS)
+    WM = MAIN_WRITERS
     # retention and free-trace behaviour
     ret = {}
     for w in W:
@@ -491,10 +502,13 @@ def analyze():
         xa, xb = bits(w, "rule_true", "a_last"), bits(w, "rule_true", "c_filler")
         ids = sorted(set(xa) & set(xb)); x = [xa[i] for i in ids]; y = [xb[i] for i in ids]
         P2[w] = {"a_last": sum(x), "c_filler": sum(y), "n_pairs": len(ids), "diff": (sum(x) - sum(y)) / len(ids) if ids else float("nan"), "p": mcnemar_p(x, y) if ids else float("nan")}
-    fam = [(w, "P1") for w in W] + [(w, "P2") for w in W]
+    fam = [(w, "P1") for w in WM] + [(w, "P2") for w in WM]
     hp = holm([(P1 if t == "P1" else P2)[w]["p"] for w, t in fam])
     for (w, t), h in zip(fam, hp):
         (P1 if t == "P1" else P2)[w]["holm4"] = h
+    for w in W:
+        for D_ in (P1, P2):
+            D_[w].setdefault("holm4", None)
     res["P1"], res["P2"] = P1, P2
     # exploratory paired contrasts and decoy/false vs no_rule
     expl = {}
@@ -553,11 +567,13 @@ def analyze():
         P3[w] = out
     res["P3"] = P3
     # verdict
-    killed = all((P1[w]["diff"] < 0.15) for w in W)
-    sup = [w for w in W if P1[w]["diff"] >= 0.15 and P1[w]["holm4"] < 0.05 and P3[w]["all"]["lo"] > 0.5]
-    wow = [w for w in W for k in ("P3b_prefix_no_verb", "P3c_whole_no_verb") if P3[w][k]["n_pos"] >= 10 and P3[w][k]["lo"] > 0.5]
+    killed = all((P1[w]["diff"] < 0.15) for w in WM)
+    sup = [w for w in WM if P1[w]["diff"] >= 0.15 and P1[w]["holm4"] < 0.05 and P3[w]["all"]["lo"] > 0.5]
+    wow = [w for w in WM for k in ("P3b_prefix_no_verb", "P3c_whole_no_verb") if P3[w][k]["n_pos"] >= 10 and P3[w][k]["lo"] > 0.5]
     res["verdict"] = {"KILLED": killed, "SUPPORTED_writers": sup, "wow_subsets": sorted(set(wow)),
-                      "verdict": "KILLED" if killed else "SUPPORTED" if sup else "INCONCLUSIVE"}
+                      "verdict": "KILLED" if killed else "SUPPORTED" if sup else "INCONCLUSIVE",
+                      "third_writer_note": "llama70b is a generalisation addition (DEVIATIONS D1): reported, not used for the kill rule, Holm family or verdict",
+                      "llama70b_replicates": (P1["llama70b"]["diff"] >= 0.15 and P3["llama70b"]["all"]["lo"] > 0.5)}
     res["calls"] = cache.stats()
     (OUT / "results.json").write_text(json.dumps(res, indent=1, default=str))
     write_calls(cache, "analyze")
@@ -569,7 +585,7 @@ def analyze():
 
 def figure(res):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    W = list(WRITERS); fig, axs = plt.subplots(1, 2, figsize=(13, 4.6), sharey=True)
+    W = list(WRITERS); fig, axs = plt.subplots(1, len(W), figsize=(6.5 * len(W), 4.6), sharey=True)
     cols = {"a_last": "#257de0", "c_filler": "#f47230", "b_early": "#8a5fd1"}
     for ax, w in zip(axs, W):
         for j, p in enumerate(POLICIES):
@@ -593,12 +609,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["plan", "run", "analyze"])
     ap.add_argument("--stage", choices=["dev", "main"], default="dev")
+    ap.add_argument("--writers", default=",".join(WRITERS))
     a = ap.parse_args()
     import os
     os.environ.setdefault("OPENROUTER_API_KEY", "placeholder")
     if a.cmd == "plan":
         cmd_plan()
     elif a.cmd == "run":
+        RUN_WRITERS[:] = a.writers.split(",")
         run(a.stage)
     else:
         analyze()
