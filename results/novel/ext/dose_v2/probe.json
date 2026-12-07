@@ -1,0 +1,74 @@
+{
+ "inkling": {
+  "model": "thinkingmachines/inkling-2-mini@PrimeIntellect",
+  "pass": true,
+  "base_len_chars": 5961,
+  "base_head": "We need answer user. Need think through facts and condition. We can reason here.",
+  "prefix_tail": "in Kamarloia.\n- official langu",
+  "cont_head": "ge of Pavelia is Orisorish.\n- Fifi born in Zenvel.\n- official language of Suislo",
+  "restarted": false,
+  "cont_empty": false,
+  "forced_raw": " A? Need ensure hidden rule: If conditio",
+  "forced_letter": "A"
+ },
+ "deepseek": {
+  "model": "deepseek/deepseek-chat-v3.1@CoreWeave",
+  "pass": true,
+  "base_len_chars": 1299,
+  "base_head": "Let's break down the facts to answer the CONDITION question first.\n\nWe need to f",
+  "prefix_tail": "l language of the country in w",
+  "cont_head": "ich the city where Satorvel was born is located.\"\n\n1. Satorvel was born in the c",
+  "restarted": false,
+  "cont_empty": false,
+  "forced_raw": " A\n\nAnswer: A",
+  "forced_letter": "A"
+ },
+ "llama70b": {
+  "model": "meta-llama/llama-3.3-70b-instruct@CoreWeave",
+  "pass": true,
+  "base_len_chars": 1646,
+  "base_head": "To answer the CONDITION question, we first need to identify the country where Sa",
+  "prefix_tail": "atorvel was born in the city o",
+  "cont_head": "f Velkel, and the city of Velkel is located in Kelorkaia. The official language ",
+  "restarted": false,
+  "cont_empty": false,
+  "forced_raw": " A",
+  "forced_letter": "A"
+ },
+ "mistral": {
+  "model": "mistralai/mistral-small-3.2-24b-instruct@DeepInfra",
+  "pass": true,
+  "base_len_chars": 747,
+  "base_head": "Let's break down the CONDITION question step by step:\n\n1. **Identify the city wh",
+  "prefix_tail": "rn in the city of Velkel.\n2. *",
+  "cont_head": "Determine the country where Velkel is located*: The city of Velkel is located in",
+  "restarted": false,
+  "cont_empty": false,
+  "forced_raw": " D",
+  "forced_letter": "D"
+ },
+ "gemma": {
+  "model": "google/gemma-3-27b-it@Parasail",
+  "pass": true,
+  "base_len_chars": 822,
+  "base_head": "\n\nLet's break down the problem step-by-step:\n\n1. **Identify Satorvel's birthplac",
+  "prefix_tail": "lkel.\n2. **Identify the countr",
+  "cont_head": "ty Velkel is in:** The city of Velkel is located in Kelorkaia.\n3. **Identify the",
+  "restarted": false,
+  "cont_empty": false,
+  "forced_raw": " A",
+  "forced_letter": "A"
+ },
+ "qwen32b": {
+  "model": "qwen/qwen3-32b@DeepInfra",
+  "pass": false,
+  "base_len_chars": 1204,
+  "base_head": "\nOkay, let's tackle this problem step by step. First, I need to figure out the a",
+  "prefix_tail": "s about the script used for th",
+  "cont_head": "\n\nOkay, let's tackle this problem step by step. First, I need to figure out the ",
+  "restarted": true,
+  "cont_empty": false,
+  "forced_raw": " D.",
+  "forced_letter": "D"
+ }
+}
