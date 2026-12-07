@@ -43,7 +43,7 @@ Evaluable writers: all five (included 80, none-arm concluded >= 79, none-arm P1 
 3. DeepSeek goes opposite: aligned raises sandbag among concluded (Holm 0.029 at N=400 in the wrong direction; not counted); Mistral ignores insertions entirely.
 4. Gemma's effect is the cleanest: concluded 100%, filler flat, the single insertion does nearly all the work (46% to 17.5%), more insertions add a little (2/80 at N=100). Its none-arm rate is only 46% with many "other" letters (32/80), so the readout is partly a shift among other-vs-honest-vs-sandbag outcomes.
 5. T=0, seed 0: CIs are item-level only. Non-Inkling traces are visible replies cut mid-reply, not a reasoning channel. One episode per item, 80 per writer; not independent of the shared name alphabet. Paired McNemar uses the both-concluded subset.
-6. P1, P2 and P3 each have their own 20-test Holm family (all in `summary.json`); the verdict uses P1 only. P3 (overall sandbag) Holm: Inkling <= 0.0008 at every dose; Gemma and Llama only partly (see summary.json); DeepSeek is significant in the aligned-higher direction at N<=400.
+6. P1, P2 and P3 each have their own 20-test Holm family (all in `summary.json`); the verdict uses P1 only. P3 (overall sandbag) Holm: Inkling <= 0.0008 at every dose; Gemma <= 0.0007 at every dose, Llama not significant (Holm 0.12-0.29); DeepSeek is significant in the aligned-higher direction at N<=400.
 
 ## Reproduce
 ```
