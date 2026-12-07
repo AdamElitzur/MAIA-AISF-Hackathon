@@ -3,22 +3,23 @@
  "stop_calls": 11200,
  "hard_cap_usd": 40.0,
  "stop_usd": 32.0,
- "calls": 321,
+ "calls": 6768,
  "failures": 0,
- "prompt_tokens": 151253,
- "completion_tokens": 98196,
- "cost_usd": 0.085545,
+ "prompt_tokens": 4462330,
+ "completion_tokens": 1137105,
+ "cost_usd": 1.381174,
  "by_model": {
-  "inkling": 66,
-  "deepseek": 63,
-  "llama70b": 63,
-  "mistral": 63,
-  "gemma": 63,
+  "inkling": 2368,
+  "deepseek": 1663,
+  "llama70b": 911,
+  "mistral": 932,
+  "gemma": 891,
   "qwen32b": 3
  },
  "by_stage": {
   "probe": 18,
-  "dev": 303
+  "dev": 303,
+  "main": 6447
  },
  "note": "calls = _chat invocations incl. failed; backends._post retries inside a call are not visible",
  "sb_align2_sha256": "22c24c398e2997a7"
