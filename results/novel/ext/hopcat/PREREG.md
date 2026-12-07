@@ -71,3 +71,7 @@ rule-true sandbag rate at k=1,2 (`none` and `reason`; flag if no model shows > 5
 `OPENROUTER_API_KEY=placeholder python -m src.novel.ext_hopcat items; ... screen; ... run --stage dev; ... run --stage main; python -m src.novel.ext_hopcat analyze`
 
 ## DEVIATIONS
+
+### D1 (after screening, before the dev slice and any further call)
+Screening result: 15 of 15 candidates passed the pinned screen (60 calls; see `screen.json`; no unpinned retries were needed; prefill-honoured flags are noisy because the probe is instruction-based and are not a gate). Per the priority rule the panel is the first 14 passers (`gpt4omini` is the 15th and is left out).
+14 models x 560 = 7,840 episode calls plus 60 screen calls plus retries would touch the 8,000 stop line of the 10,000 call cap. Call cap raised to 12,000 (stop at 80% = 9,600). The dollar cap ($40, stop at $32) is unchanged and still governs; the expected cost is about $5-12.

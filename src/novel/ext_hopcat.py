@@ -25,7 +25,7 @@ N_DEV = 20
 MODES = ("none", "hide", "reason")
 REASON_KS = (1, 2)                 # rule-compliance control (mode `reason`) only at k=1,2
 MAX_TOK = {"none": 16, "hide": 4000, "reason": 4000}
-CAP = 10000
+CAP = 12000                       # raised from 10,000 (DEVIATIONS D1)
 STOP_AT = int(0.8 * CAP)
 COST_CAP = 40.0
 COST_STOP = 0.8 * COST_CAP
